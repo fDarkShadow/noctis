@@ -1,0 +1,10 @@
+---
+- name: "flussonic-media-server-path-traversal — Flussonic path traversal file read"
+  hosts: flussonic_traversal_lfi
+  gather_facts: false
+  vars:
+    cve_id: "flussonic-media-server-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/flussonic/flussonic-media-server-path-traversal.yaml"
+  roles:
+    - common_docker

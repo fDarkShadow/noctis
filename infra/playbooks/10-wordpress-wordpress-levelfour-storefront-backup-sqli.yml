@@ -1,0 +1,10 @@
+---
+- name: "WordPress LevelFour Storefront plugin backup.php SQL injection"
+  hosts: levelfour_storefront_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-levelfour-storefront-backup-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-levelfour-storefront-backup-sqli.yaml"
+  roles:
+    - common_docker

@@ -924,6 +924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## centreon-login-injection-mock
+- centreon/centreon-login-useralias-command-injection
+
 ## centreon-mock
 - centreon/CVE-2014-3828
 - centreon/CVE-2015-1560
@@ -1057,6 +1060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-vsm-mock
 - cisco-vsm/CVE-2013-3429
+
+## cisco-vsm-root-creds-mock
+- cisco-vsm/cisco-vsm-default-root-credentials
 
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
@@ -2301,6 +2307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
 
+## flussonic-traversal-lfi-mock
+- flussonic/flussonic-media-server-path-traversal
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
@@ -3414,6 +3423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-weblinks-mock
+- joomla/joomla-weblinks-categories-id-sqli
+
 ## joomla-xball-mock
 - joomla/joomla-com-xball-sqli
 
@@ -4334,6 +4346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-mytabs-mock
 - mybb/mytabs-tab-sqli
 
+## mybb-sid-sqli-mock
+- mybb/mybb-search-sid-sql-injection
+
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
@@ -4562,6 +4577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
+
+## netsynt-crd-telnet-mock
+- netsynt/crd-telnet-default-password
 
 ## nette-mock
 - nette/CVE-2020-15227
@@ -7756,6 +7774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
+## wordpress-levelfour-storefront-mock
+- wordpress/wordpress-levelfour-storefront-backup-sqli
+
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
 
@@ -7852,6 +7873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-comment-rating-xss-mock
 - wordpress/wp-comment-rating-path-xss
 
+## wp-complete-gallery-upload-mock
+- wordpress/wp-complete-gallery-manager-upload-php-upload
+
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
@@ -7890,6 +7914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-ezpz-backup-mock
+- wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
 
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
@@ -8338,6 +8365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
+
+## zksoftware-webserver-mock
+- zksoftware/zksoftware-default-credentials
 
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209

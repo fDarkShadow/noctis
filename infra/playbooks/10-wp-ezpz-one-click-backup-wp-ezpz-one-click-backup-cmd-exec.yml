@@ -1,0 +1,10 @@
+---
+- name: "wp-ezpz-one-click-backup-cmd-exec — WordPress EZPZ One Click Backup command execution"
+  hosts: wp_ezpz_cmd_exec
+  gather_facts: false
+  vars:
+    cve_id: "wp-ezpz-one-click-backup-cmd-exec"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec.yaml"
+  roles:
+    - common_docker
