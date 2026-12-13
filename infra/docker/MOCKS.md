@@ -5422,6 +5422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
 
+## pfsense-wizard-xml-mock
+- pfsense/pfsense-wizard-xml-dir-traversal
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
