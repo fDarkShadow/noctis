@@ -6392,6 +6392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
+## sourcefire-report-cgi-lfi-mock
+- sourcefire-defense-center/sourcefire-report-cgi-file-lfi
+
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 
