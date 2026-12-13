@@ -2265,6 +2265,7 @@ group "default" {
     "vtiger-crm-3910-mock",
     "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
+    "vtiger-graph-mock",
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
@@ -22797,6 +22798,15 @@ target "vtiger-crm-mock" {
   context    = "../docker/vtiger-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-graph-mock" {
+  name       = "vtiger-graph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-graph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-graph-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
