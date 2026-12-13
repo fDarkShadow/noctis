@@ -1294,6 +1294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
 
+## cubecart-salecat-xss-mock
+- cubecart/cubecart-sale-cat-xss
+
 ## cucm-3315-mock
 - cucm/CVE-2011-3315
 
