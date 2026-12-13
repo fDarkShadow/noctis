@@ -2947,6 +2947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interworx-2035-mock
 - interworx/CVE-2014-2035
 
+## intramaps-application-xss-mock
+- intramaps/intramaps-application-aspx-xss
+
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
 

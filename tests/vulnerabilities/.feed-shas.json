@@ -1051,6 +1051,7 @@
   "interspire-articlelive/CVE-2005-0881.yaml": "53190a0877d88290f6029fbc1c96565a4c19cfbb671b3edbbcb2fa9d790ec2b7",
   "interspire-iem/CVE-2017-14322.yaml": "2ca8c8c8e5f1138d0954d09b8824e398e0b4e338c55d29ec0e6eaaca797986f6",
   "interworx/CVE-2014-2035.yaml": "93a09ab7a5d182f5377df57e4af6a895935a97e541f3f99b010cd986f40b9133",
+  "intramaps/intramaps-application-aspx-xss.yaml": "eec48db1943c0f4a826cae39136e572f4674b8f316840d5611e1e097f93d44b2",
   "invision-power-board/CVE-2004-1578.yaml": "e12868243b2aa6523bfd16e150157439c3b4ba4d8f8e644fd9cfbc1d6c73ffd7",
   "invision-power-board/CVE-2004-1785.yaml": "8ea55e594187ba9f7b4fdbcbd14ea17a95f907d2a463db8c6e15e32ffbe88f39",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
