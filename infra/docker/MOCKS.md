@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
+## abantecart-limit-xss-mock
+- abantecart/abantecart-limit-xss
+
 ## abtp-portal-mock
 - abtp-portal/abtp-portal-skel-null-lfi
 
@@ -4037,6 +4040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-event-booking-mock
 - joomla-event-booking/joomla-event-booking-date-sqli
 
+## joomla-events-booking-pro-xss-mock
+- joomla-events-booking-pro/tooltip-info-xss
+
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
 
@@ -7818,6 +7824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
 
+## slideshow-gallery-xss-mock
+- wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 
@@ -9684,6 +9693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-amazon-associate-callback-xss-mock
 - wordpress-amazon-associate/amazon-associate-callback-xss
+
+## wp-amerisale-re-edit-xss-mock
+- wordpress-amerisale-re/amerisale-re-upload-edit-xss
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515

@@ -1,0 +1,10 @@
+---
+- name: "abantecart-limit-xss — AbanteCart limit parameter reflected XSS"
+  hosts: abantecart_limit_xss
+  gather_facts: false
+  vars:
+    cve_id: "abantecart-limit-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/abantecart/abantecart-limit-xss.yaml"
+  roles:
+    - common_docker

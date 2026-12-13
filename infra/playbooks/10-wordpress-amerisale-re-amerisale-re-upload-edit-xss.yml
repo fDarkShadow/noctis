@@ -1,0 +1,10 @@
+---
+- name: "amerisale-re-upload-edit-xss — WordPress Amerisale-Re XSS"
+  hosts: amerisale_grp
+  gather_facts: false
+  vars:
+    cve_id: "amerisale-re-upload-edit-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-amerisale-re/amerisale-re-upload-edit-xss.yaml"
+  roles:
+    - common_docker
