@@ -1467,6 +1467,7 @@ group "default" {
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
+    "ollance-member-login-mock",
     "omnipro-httpd-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
@@ -15653,6 +15654,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ollance-member-login-mock" {
+  name       = "ollance-member-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ollance-member-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ollance-member-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
