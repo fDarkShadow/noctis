@@ -893,6 +893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-webaxs-password-mock
 - buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure
 
+## buffy-ftp-mock
+- buffy/buffy-ftp-retr-traversal
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 

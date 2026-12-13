@@ -306,6 +306,7 @@
   "buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure.yaml": "9ee1e109cda0b801fa93ff7ea245742214ca7c7af7f84a26e6ad804d9b1b9d3a",
   "buffalo-terastation/buffalo-terastation-sync-cgi-file-download.yaml": "9f56c2674549beced6021eaf1c05ed1774da3c6bf27d32796f50016c78fa2519",
   "buffalo/CVE-2021-20090.yaml": "2f71171ba05e8f5020a960408a7aee530e55d8b587e6b7af35e8dd4196eb6b79",
+  "buffy/buffy-ftp-retr-traversal.yaml": "dc80775fb6492d55c03178c4837c5317129fcdd770d6aeeb9676cba1e86838c2",
   "bugbear/CVE-2001-0154.yaml": "bc9add0da1cf737c22fae651eac12d3fbef3021c3976a9e70c3d122f485066cb",
   "bugbear/bugbear-b-backdoor.yaml": "4d21d01f11a12c9adf3319d0a311a2619e27cbb54d6949cfdd00cdd175ee3a79",
   "bugbear/bugbear-b-web-backdoor.yaml": "300add76eefdcb424e4eef59b1f49a79c29ceab0174f2c02533699c6e3ba20ee",
