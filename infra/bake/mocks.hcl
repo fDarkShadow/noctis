@@ -2532,6 +2532,7 @@ group "default" {
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
+    "wp-taggedalbums-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -2598,6 +2599,7 @@ group "default" {
     "zabbix-4498-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
+    "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
@@ -25290,6 +25292,15 @@ target "wp-symposium-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-taggedalbums-mock" {
+  name       = "wp-taggedalbums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-taggedalbums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-theme-tuner-mock" {
   name       = "wp-theme-tuner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25880,6 +25891,15 @@ target "zabbix-mock" {
   context    = "../docker/zabbix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-popup-bitem-sqli-mock" {
+  name       = "zabbix-popup-bitem-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-popup-bitem-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

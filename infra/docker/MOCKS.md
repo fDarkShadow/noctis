@@ -7870,6 +7870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
+## wp-taggedalbums-mock
+- wordpress/tagged-albums-id-sqli
+
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
 
@@ -8073,6 +8076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-mock
 - zabbix/CVE-2011-4674
 - zabbix/CVE-2013-5743
+
+## zabbix-popup-bitem-sqli-mock
+- zabbix/popup-bitem-itemid-sqli
 
 ## zavio-mock
 - zavio/CVE-2013-2567
