@@ -1,0 +1,98 @@
+# SyndeoCMS starnet/addons/scroll_page.php speed parameter reflected cross-site scripting (no CVE)
+#
+# scroll_page.php writes the speed parameter into an inline script block without escaping, so
+# speed=--></script></head><script>...</script> breaks out of the block.
+#
+# Detection (QoD 75), under the web root, /syndeocms and /SyndeoCMS:
+#   1. speed=--></script></head><script>noctis-<token></script> must come back with the script tag intact in a 200.
+#   2. Control: the same payload in an unrelated parameter (q) must not, so servers that echo the whole query are not
+#      reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_syndeocms_47018.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103127); improvement: random token and unrelated-parameter control.
+uid: ce7d07d1-cb2d-45f9-939f-47f6bdc8b700
+name: "SyndeoCMS scroll_page.php speed parameter reflected cross-site scripting"
+description: |
+  The starnet/addons/scroll_page.php script of SyndeoCMS writes its speed parameter into the page inside an inline
+  script block without escaping it.
+
+  This check requests scroll_page.php under the web root, /syndeocms and /SyndeoCMS with a payload that closes the
+  script block and opens a new one carrying a random token. The finding is reported when the new script tag comes
+  back intact in a 200 reply; the same payload sent in an unrelated parameter must not be echoed, so servers that
+  reflect the whole query are not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [syndeocms, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=syndeocms"
+  # OpenVAS/Greenbone NASL 2011/gb_syndeocms_47018.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/syndeocms", "/SyndeoCMS"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/starnet/addons/scroll_page.php?speed=--%3E%3C/script%3E%3C/head%3E%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/starnet/addons/scroll_page.php?q=--%3E%3C/script%3E%3C/head%3E%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "inj.status == 200"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let tag = "<script>noctis-" + g.tok + "</script>";
+      #{ ok: inj.status == 200 && stridx(ib, tag) >= 0 && ctl.status > 0 && stridx(cb, tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SyndeoCMS scroll_page.php speed parameter reflected cross-site scripting"
+        description: "The speed parameter of starnet/addons/scroll_page.php came back with an intact script tag carrying a random token, while the same payload in another parameter did not."
+        remediation: "Upgrade SyndeoCMS to a fixed release or remove starnet/addons/scroll_page.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/starnet/addons/scroll_page.php?speed=--></script></head><script>noctis-{{g.tok}}</script> reflected the script tag"
+      stop: true

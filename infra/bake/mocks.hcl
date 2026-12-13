@@ -2087,6 +2087,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
@@ -21215,6 +21216,15 @@ target "symantec-web-security-mock" {
   context    = "../docker/symantec-web-security-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-web-security-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "syndeocms-scroll-mock" {
+  name       = "syndeocms-scroll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syndeocms-scroll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syndeocms-scroll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
