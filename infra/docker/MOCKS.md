@@ -7203,6 +7203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
 
+## qnap-qts-qname-mock
+- qnap-qts/qnap-qts-qname-xss
+
 ## qnap-user-index-xss-mock
 - qnap-qts/user-index-sid-xss
 
