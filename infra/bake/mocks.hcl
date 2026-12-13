@@ -1998,6 +1998,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
+    "php-utility-belt-ajax-code-execution-mock",
     "php-version-mock",
     "php-video-conference-mock",
     "phpaacms-mock",
@@ -21049,6 +21050,15 @@ target "php-support-tickets-page-mock" {
   context    = "../docker/php-support-tickets-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-support-tickets-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-utility-belt-ajax-code-execution-mock" {
+  name       = "php-utility-belt-ajax-code-execution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-utility-belt-ajax-code-execution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-utility-belt-ajax-code-execution-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
