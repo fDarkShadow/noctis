@@ -645,6 +645,7 @@ group "default" {
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "finger-mock",
+    "firebird-4330-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -1038,6 +1039,7 @@ group "default" {
     "linksys-snapshot-cgi-mock",
     "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
+    "linux-rootkit-nginx-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
@@ -1079,6 +1081,7 @@ group "default" {
     "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
+    "mailspect-login-xss-mock",
     "majordomo2-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
@@ -1454,6 +1457,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-mock",
     "panos-0108-mock",
@@ -2045,6 +2049,7 @@ group "default" {
     "typo3-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
+    "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -8151,6 +8156,15 @@ target "finger-mock" {
   tags       = ["noctis/finger-mock:${variant}"]
 }
 
+target "firebird-4330-mock" {
+  name       = "firebird-4330-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firebird-4330-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firebird-4330-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fishcart-mock" {
   name       = "fishcart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11658,6 +11672,15 @@ target "linksys-wap610n-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linux-rootkit-nginx-mock" {
+  name       = "linux-rootkit-nginx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linux-rootkit-nginx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "litespeed-2333-mock" {
   name       = "litespeed-2333-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12022,6 +12045,15 @@ target "mailreader-mock" {
   context    = "../docker/mailreader-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailreader-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailspect-login-xss-mock" {
+  name       = "mailspect-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailspect-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15377,6 +15409,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panasonic-camera-mock" {
+  name       = "panasonic-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panasonic-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panasonic-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20655,6 +20696,15 @@ target "ubiquiti-airos-mock" {
   context    = "../docker/ubiquiti-airos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ubiquiti-airos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ubiquiti-unifi-video-default-mock" {
+  name       = "ubiquiti-unifi-video-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubiquiti-unifi-video-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubiquiti-unifi-video-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

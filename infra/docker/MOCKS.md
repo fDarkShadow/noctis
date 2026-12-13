@@ -2035,6 +2035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0612
 - general/finger-exposed
 
+## firebird-4330-mock
+- firebird/firebird-default-credentials
+
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 
@@ -3249,6 +3252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 
+## linux-rootkit-nginx-mock
+- linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
+
 ## litespeed-2333-mock
 - litespeed/CVE-2010-2333
 
@@ -3373,6 +3379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailreader-mock
 - mailreader/mailreader-configlanguage-traversal
+
+## mailspect-login-xss-mock
+- mailspect/mailspect-login-cgi-xss
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
@@ -4534,6 +4543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pagekit-mock
 - pagekit/CVE-2014-8070
+
+## panasonic-camera-mock
+- panasonic-ip-camera/panasonic-ip-camera-default-credentials
 
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
@@ -6388,6 +6400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ubiquiti-airos-mock
 - ubiquiti-airos/airos-admin-cgi-command-injection
+
+## ubiquiti-unifi-video-default-mock
+- ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
