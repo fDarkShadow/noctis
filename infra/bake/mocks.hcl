@@ -474,6 +474,7 @@ group "default" {
     "dlink-dns320-sms-test-mock",
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
+    "dlink-dsl320b-config-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -6583,6 +6584,15 @@ target "dlink-dsl-15656-mock" {
   context    = "../docker/dlink-dsl-15656-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl-15656-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsl320b-config-mock" {
+  name       = "dlink-dsl320b-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsl320b-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsl320b-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

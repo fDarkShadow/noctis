@@ -1,0 +1,10 @@
+---
+- name: "D-Link DSL-320B configuration file disclosure"
+  hosts: dsl320b_config
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dsl-320b-config-bin-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dsl/dlink-dsl-320b-config-bin-disclosure.yaml"
+  roles:
+    - common_docker
