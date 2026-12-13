@@ -6846,6 +6846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
 
+## smallftpd-mock
+- smallftpd/smallftpd-retr-directory-traversal
+
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
 
