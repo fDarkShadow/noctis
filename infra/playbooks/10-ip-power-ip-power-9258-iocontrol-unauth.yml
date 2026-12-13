@@ -1,0 +1,10 @@
+---
+- name: "ip-power-9258-iocontrol-unauth — IP Power 9258 iocontrol unauthenticated"
+  hosts: ip_power_9258_iocontrol_unauth
+  gather_facts: false
+  vars:
+    cve_id: "ip-power-9258-iocontrol-unauth"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ip-power/ip-power-9258-iocontrol-unauth.yaml"
+  roles:
+    - common_docker

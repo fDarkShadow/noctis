@@ -1,0 +1,10 @@
+---
+- name: "version-4-0-11 — CollabNet Subversion Edge 4.0.11 multiple vulnerabilities"
+  hosts: collabnet_svn_edge
+  gather_facts: false
+  vars:
+    cve_id: "version-4-0-11"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/collabnet-svn-edge/version-4-0-11.yaml"
+  roles:
+    - common_docker

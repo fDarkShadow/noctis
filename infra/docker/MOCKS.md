@@ -1307,6 +1307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
 
+## collabnet-svn-edge-mock
+- collabnet-svn-edge/version-4-0-11
+
 ## collabtive-mock
 - collabtive/CVE-2010-5284
 - collabtive/CVE-2010-5285
@@ -1669,6 +1672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
+
+## dienstplan-predictable-password-mock
+- dienstplan/dienstplan-predictable-password-generation
 
 ## digital-college-49830-mock
 - digital-college/digital-college-basepath-lfi
@@ -3254,6 +3260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
+## ip-power-9258-iocontrol-unauth-mock
+- ip-power/ip-power-9258-iocontrol-unauth
+
 ## ip-video-camera-server-mock
 - ip-video-camera-server/default-credentials
 
@@ -3593,6 +3602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-joomshopping-wfl-mock
 - joomla/joomla-joomshopping-products-module-sql-injection
+
+## joomla-joomtouch-controller-lfi-mock
+- joomla-joomtouch/joomla-joomtouch-controller-lfi
 
 ## joomla-jooproperty-mock
 - joomla/jooproperty-product-id-sqli
@@ -6840,6 +6852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
 
+## smallftpd-mock
+- smallftpd/smallftpd-retr-directory-traversal
+
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
 
@@ -7471,6 +7486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
+
+## timelive-filedownload-mock
+- timelive/timelive-filedownload-web-config-disclosure
 
 ## timthumb-mock
 - wordpress/CVE-2014-4663
