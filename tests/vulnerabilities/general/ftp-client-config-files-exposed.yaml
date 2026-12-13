@@ -1,0 +1,120 @@
+# SFTP / FTP client configuration files left in the web root
+#
+# Deployment plug-ins and FTP clients (Sublime SFTP, FTPSync, FileZilla, WS_FTP, WinSCP, VS Code SFTP, Atom
+# remote-sync...) store the server, user name and often the password in a config file inside the project folder. When
+# the folder is published, anyone can download the file.
+#
+# Detection (QoD 75, read-only): GET each well-known file name under the web root and require HTTP 200 and a line
+# of the format the client writes (for example "username": "...", <Host>...</Host> or [_config_]). A control request
+# for the same file name under an absent random directory must not match, so a server that answers every request with
+# the same page is not reported. Only the file name is reported; the values (host, user, password) are never copied.
+#
+# Source: Greenbone/OpenVAS NASL 2018/gb_sftp_ftp_pw_exposure.nasl (OID 1.3.6.1.4.1.25623.1.0.108346, GPL-2.0-only).
+# No CVE is assigned. Difference: the NASL list is longer; this feed covers the fifteen file names shown in the
+# available excerpt, and adds the absent-directory control.
+uid: 276177aa-2cb4-4cc5-833f-b842cbbb737f
+name: "SFTP / FTP client configuration file exposed in the web root"
+description: |
+  FTP and SFTP clients and editor deployment plug-ins keep the server address, user name and often the password in a
+  configuration file inside the project folder. When that folder is published, the file can be downloaded by anyone.
+
+  The test requests well-known file names (sftp-config.json, FileZilla recentservers.xml / sitemanager.xml,
+  WS_FTP.ini, WinSCP.ini, the VS Code SFTP files and similar) and reports the first one that answers 200 with the
+  format of the client's file. A request for the same name under an absent random directory must not match. Only the
+  file name appears in the finding, never the credentials it holds.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [exposure, ftp, sftp, credentials, config-file, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information"
+# Greenbone/OpenVAS NASL: 2018/gb_sftp_ftp_pw_exposure.nasl
+
+steps:
+  - id: build
+    action: script
+    store_as: rnd
+    code: |
+      #{ tok: rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: file
+      over: ["/sftp-config.json", "/ftpsync.settings", "/recentservers.xml", "/sitemanager.xml", "/filezilla.xml", "/FileZilla.xml", "/WS_FTP.ini", "/ws_ftp.ini", "/WS_FTP.INI", "/WinSCP.ini", "/winscp.ini", "/.vscode/sftp.json", "/.vscode/ftp-sync.json", "/deployment-config.json", "/.remote-sync.json"]
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{file}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: r
+
+  - id: judge
+    action: script
+    store_as: j
+    code: |
+      let f = file;
+      let b = if r.status == 200 { r.body } else { "" };
+      let json_cred = "(?m)^\\s*(\"username\": ?\".+\",|\"password\": ?\".+\",|\"passphrase\": ?\".+\",|\"privateKeyPath\": ?\".+\",)";
+      let fz = "(?m)^\\s*(<FileZilla[0-9]?>|<(Host|Protocol|User|Pass)>.+</(Host|Protocol|User|Pass)>)";
+      let pat = if f == "/sftp-config.json" { "(?m)^[\\s/]*(The tab key will cycle through the settings|\"type\": ?\"s?ftps?\",|\"username\": ?\".+\",|\"password\": ?\".+\",)" }
+        else if f == "/ftpsync.settings" { "(?m)^\\s*(upload_on_save: ?(true|false),|username: ?.+,|password: ?.+,)" }
+        else if f == "/recentservers.xml" || f == "/sitemanager.xml" || f == "/filezilla.xml" || f == "/FileZilla.xml" { fz }
+        else if f == "/WS_FTP.ini" || f == "/ws_ftp.ini" || f == "/WS_FTP.INI" { "(?m)^\\s*\\[_config_\\]" }
+        else if f == "/WinSCP.ini" || f == "/winscp.ini" { "(?m)^\\s*\\[(Configuration|SshHostKeys)\\]" }
+        else if f == "/deployment-config.json" { "(?m)^\\s*(\"type\": ?\"s?ftp\",|\"user\": ?\".+\",|\"password\": ?\".+\",|\"passphrase\": ?\".+\",|\"sshKeyFile\": ?\".+\",)" }
+        else if f == "/.remote-sync.json" { "(?m)^\\s*(\"transport\": ?\"(ftp|scp)\",|\"username\": ?\".+\",|\"password\": ?\".+\",|\"passphrase\": ?\".+\",|\"keyfile\": ?\".+\",)" }
+        else { json_cred };
+      #{ pat: pat, hit: strlen(b) > 0 && ereg(pat, b) }
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/noctis-absent-{{rnd.tok}}{{file}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    condition: "j.hit"
+    store_as: c
+
+  - id: control-judge
+    action: script
+    store_as: cj
+    code: |
+      #{ ok: j.hit && !(c.status == 200 && ereg(j.pat, c.body)) }
+
+  - id: report
+    action: match
+    source: cj.ok
+    pattern: "^true$"
+    condition: "cj.ok"
+    on_match:
+      finding:
+        title: "SFTP / FTP client configuration file exposed in the web root"
+        description: "{{file}} on port {{port}} answered 200 with the format of an FTP/SFTP client configuration file (server and credential entries), while the same name under an absent directory did not. Anyone can download it."
+        remediation: "Remove the file from the web root, rotate every credential it contains and exclude deployment configuration files from published folders."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{file}} returned the FTP/SFTP client configuration format (values not recorded)"
+      stop: true

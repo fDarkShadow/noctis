@@ -381,6 +381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-mod-negotiation-multiviews-disclosure-mock
 - apache-httpd/apache-mod-negotiation-multiviews-disclosure
 
+## apache-mod-perl-status-exposed-mock
+- apache-httpd/apache-mod-perl-status-exposed
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -769,6 +772,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
+
+## beward-cgi-view-image-unauthenticated-mock
+- beward/beward-cgi-view-image-unauthenticated
 
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
@@ -1952,6 +1958,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
 
+## dlink-dsl6850u-mock
+- dlink-dsl/dlink-dsl6850u-default-credentials
+
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
 
@@ -2774,6 +2783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## froxlor-mock
 - froxlor/CVE-2015-5959
+
+## ftp-client-config-files-exposed-mock
+- general/ftp-client-config-files-exposed
 
 ## ftp-mock
 - general/CVE-1999-0527
@@ -7764,6 +7776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-config-browser-exposed-mock
 - struts/struts-config-browser-exposed
+
+## struts-debug-mode-mock
+- struts/debug-mode-enabled
 
 ## struts-mock
 - struts/CVE-2024-53677
