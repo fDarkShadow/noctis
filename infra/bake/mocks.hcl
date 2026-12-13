@@ -2596,6 +2596,7 @@ group "default" {
     "tikiwiki-4454-mock",
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
+    "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
     "tinx-cms-mock",
@@ -26384,6 +26385,15 @@ target "tikiwiki-4602-mock" {
   context    = "../docker/tikiwiki-4602-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-4602-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-flv-stream-mock" {
+  name       = "tikiwiki-flv-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-flv-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-flv-stream-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
