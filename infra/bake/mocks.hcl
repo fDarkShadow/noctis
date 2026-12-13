@@ -1389,6 +1389,7 @@ group "default" {
     "ntp-mock",
     "ntpsec-mock",
     "nubuilder-mock",
+    "nubuilder-report-lfi-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -14886,6 +14887,15 @@ target "nubuilder-mock" {
   context    = "../docker/nubuilder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nubuilder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nubuilder-report-lfi-mock" {
+  name       = "nubuilder-report-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nubuilder-report-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nubuilder-report-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
