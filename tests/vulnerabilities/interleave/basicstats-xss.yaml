@@ -1,0 +1,115 @@
+# Interleave <= 5.5.0.2 — basicstats.php 'repository' parameter reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_interleave_46771.nasl.
+# The NASL sends a <script>alert()</script> payload; this feed sends a harmless random tag instead:
+#   0. GET basicstats.php?repository=<random tag> must return the tag unescaped (QoD 75).
+#   1. Control: the same payload sent to a non-existent .php script, and a harmless value sent in
+#      another parameter of basicstats.php, must NOT be repeated unescaped (an echo server is not the product).
+# Directories tried: site root, /interleave, /Interleave.
+uid: e7a3c5b9-1d46-4b82-8f07-2c9d6a4e1b58
+name: "Interleave basicstats.php repository parameter reflected XSS"
+description: |
+  Interleave 5.5.0.2 prints the repository parameter of basicstats.php back in
+  the page without encoding it, so a crafted link runs script in the context of
+  the Interleave site.
+
+  This check requests basicstats.php with a repository value that ends in a
+  random, harmless HTML tag and confirms the page repeats that markup verbatim.
+  As controls, a script name that does not exist and an unrelated parameter of
+  basicstats.php must not repeat the markup. Nothing is changed
+  on the server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [interleave, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/46771"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ tag: "<" + t + ">", enc: "10%3C" + t + "%3E", miss: "noctis" + rand_hex(6) }
+    store_as: sc
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["", "/interleave", "/Interleave"]
+      var: base
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: init-ctl2
+    action: set_var
+    var_name: ctl2
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/basicstats.php?repository={{sc.enc}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/{{sc.miss}}.php?repository={{sc.enc}}"
+    condition: "probe.status > 0 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.tag) >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl
+
+  - id: control2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/basicstats.php?noctis_x={{sc.enc}}"
+    condition: "probe.status > 0 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.tag) >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl2
+
+  - id: check
+    action: script
+    code: |
+      let hit = probe.status > 0 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.tag) >= 0
+        && ctl.status > 0 && type_of(ctl.body) == "string"
+        && stridx(ctl.body, sc.tag) < 0
+        && ctl2.status > 0 && type_of(ctl2.body) == "string"
+        && stridx(ctl2.body, sc.tag) < 0;
+      #{ hit: hit, found: if hit { "REFLECTED" } else { "" } }
+    store_as: pr
+
+  - id: report
+    action: match
+    source: pr.found
+    pattern: "^REFLECTED$"
+    condition: "pr.hit"
+    on_match:
+      finding:
+        title: "Interleave basicstats.php repository parameter reflected XSS"
+        description: "{{base}}/basicstats.php repeats the repository parameter unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/basicstats.php?repository={{sc.tag}} answered {{probe.status}} containing the markup verbatim"
+        remediation: "Update Interleave to a release that encodes repository, or filter basicstats.php input."
+      stop: true
