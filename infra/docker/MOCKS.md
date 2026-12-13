@@ -4446,6 +4446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## notftp-mock
 - notftp/CVE-2009-1407
 
+## noticeboardpro-version-mock
+- noticeboardpro/noticeboardpro-1-0-vulnerable-release
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
