@@ -1,0 +1,171 @@
+# ATutor AContent frame_header.php XSS and search.php SQL injection (no CVE)
+#
+# AContent (ATutor's content authoring tool) reflects the p parameter of documentation/frame_header.php unescaped and
+# puts the query parameter of documentation/search.php into an SQL statement.
+#
+# Detection (QoD 75), under the web root and /AContent:
+#   1. home/index.php holds ">AContent Handbook<" and ">AContent</" (the NVT's gate).
+#   2. XSS: p="><script>noctis-<token></script> must come back with the script tag intact; control: the same
+#      payload in an unrelated parameter (q) must not, so servers that echo the whole query are not reported.
+#   3. SQL injection: query='111 must print "You have an error in your SQL syntax;"; control: query=111 must not.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_atutor_acontent_mult_sql_inj_n_xss_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.801985); improvement: tokenised payload and negative controls.
+uid: b935757c-a70e-45e1-8852-826ba437f777
+name: "ATutor AContent documentation XSS and SQL injection"
+description: |
+  The documentation pages of ATutor AContent reflect the p parameter of frame_header.php without escaping it and
+  insert the query parameter of search.php into an SQL statement.
+
+  This check confirms the AContent home page under the web root and /AContent, then sends a script tag carrying a
+  random token in p and a lone quote in query. A reflected script tag (absent when the same payload goes in an
+  unrelated parameter) or a MySQL syntax error (absent for a plain value) is reported. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [atutor, acontent, php, mysql, sqli, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/47593"
+  # OpenVAS/Greenbone NASL 2011/gb_atutor_acontent_mult_sql_inj_n_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/AContent"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: init-xctl
+    action: set_var
+    var_name: xctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-sql
+    action: set_var
+    var_name: sql
+    var_value: {status: 0, body: ""}
+
+  - id: init-sctl
+    action: set_var
+    var_name: sctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/home/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      #{ ok: home.status == 200 && stridx(b, ">AContent Handbook<") >= 0 && stridx(b, ">AContent</") >= 0 }
+    store_as: gt
+
+  - id: xss
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/documentation/frame_header.php?p=%22%3E%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: xss
+
+  - id: xss-control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/documentation/frame_header.php?q=%22%3E%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: xctl
+
+  - id: sql
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/documentation/search.php?p=home&query=%27111&search=Search"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: sql
+
+  - id: sql-control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/documentation/search.php?p=home&query=111&search=Search"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: sctl
+
+  - id: check
+    action: script
+    code: |
+      let xb = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let xc = if type_of(xctl.body) == "string" { xctl.body } else { "" };
+      let sb = if type_of(sql.body) == "string" { sql.body } else { "" };
+      let sc = if type_of(sctl.body) == "string" { sctl.body } else { "" };
+      let tag = "\"><script>noctis-" + g.tok + "</script>";
+      let err = "You have an error in your SQL syntax;";
+      #{ xss: gt.ok && xss.status == 200 && stridx(xb, tag) >= 0 && xctl.status > 0 && stridx(xc, tag) < 0,
+         sqli: gt.ok && sql.status > 0 && stridx(sb, err) >= 0 && sctl.status > 0 && stridx(sc, err) < 0 }
+    store_as: res
+
+  - id: report-sqli
+    action: match
+    source: res.sqli
+    pattern: "^true$"
+    condition: "res.sqli"
+    on_match:
+      finding:
+        title: "ATutor AContent search.php SQL injection"
+        description: "The query parameter of documentation/search.php produced a MySQL syntax error for a lone quote, while a plain value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Upgrade AContent to a fixed release or restrict the documentation pages."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/documentation/search.php?query=' returned a MySQL syntax error; query=111 did not"
+
+  - id: report-xss
+    action: match
+    source: res.xss
+    pattern: "^true$"
+    condition: "res.xss"
+    on_match:
+      finding:
+        title: "ATutor AContent frame_header.php reflected cross-site scripting"
+        description: "The p parameter of documentation/frame_header.php came back with an intact script tag carrying a random token, while the same payload in another parameter did not."
+        remediation: "Upgrade AContent to a fixed release or restrict the documentation pages."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/documentation/frame_header.php?p=\"><script>noctis-{{g.tok}}</script> reflected the script tag"
+      stop: true

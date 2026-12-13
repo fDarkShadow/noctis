@@ -54,6 +54,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
+## acontent-mock
+- atutor-acontent/atutor-acontent-xss-sqli
+
 ## acora-cms-4725-mock
 - acora-cms/CVE-2013-4725
 

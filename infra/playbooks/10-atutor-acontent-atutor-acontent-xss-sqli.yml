@@ -1,0 +1,10 @@
+---
+- name: "atutor-acontent-xss-sqli — ATutor AContent documentation XSS and SQL injection"
+  hosts: atutor_acontent_xss_sqli
+  gather_facts: false
+  vars:
+    cve_id: "atutor-acontent-xss-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atutor-acontent/atutor-acontent-xss-sqli.yaml"
+  roles:
+    - common_docker
