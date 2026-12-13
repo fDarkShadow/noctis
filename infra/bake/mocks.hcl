@@ -1343,6 +1343,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "motion-webcontrol-xss-mock",
     "movabletype-mock",
     "moveit-mock",
     "moxa-awk-8724-mock",
@@ -1403,6 +1404,7 @@ group "default" {
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
+    "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-mock",
@@ -14692,6 +14694,15 @@ target "moodle-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "motion-webcontrol-xss-mock" {
+  name       = "motion-webcontrol-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/motion-webcontrol-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/motion-webcontrol-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "movabletype-mock" {
   name       = "movabletype-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15225,6 +15236,15 @@ target "narcissus-mock" {
   context    = "../docker/narcissus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/narcissus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nas4free-default-credentials-mock" {
+  name       = "nas4free-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nas4free-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nas4free-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

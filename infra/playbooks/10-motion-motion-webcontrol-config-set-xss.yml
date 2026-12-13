@@ -1,0 +1,10 @@
+---
+- name: "motion-webcontrol-config-set-xss — Motion web control config/set process_id_file reflected cross-site scripting"
+  hosts: motion_webcontrol_config_set_xss
+  gather_facts: false
+  vars:
+    cve_id: "motion-webcontrol-config-set-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/motion/motion-webcontrol-config-set-xss.yaml"
+  roles:
+    - common_docker
