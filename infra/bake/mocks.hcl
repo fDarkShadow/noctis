@@ -413,6 +413,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
+    "cruxcms-template-lfi-mock",
     "cruxpa-mock",
     "cs-whois-lookup-mock",
     "cslu-mock",
@@ -475,6 +476,7 @@ group "default" {
     "dewes-mock",
     "dhcart-mock",
     "didiwiki-mock",
+    "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
@@ -614,6 +616,7 @@ group "default" {
     "efront-pathinfo-mock",
     "eftp-mock",
     "egroupware-mock",
+    "ehcp-applyforaccount-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -1076,6 +1079,7 @@ group "default" {
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
     "laravel-mock",
+    "lasernet-cms-sqli-mock",
     "ldap-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -6203,6 +6207,15 @@ target "cruxcms-2717-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cruxcms-template-lfi-mock" {
+  name       = "cruxcms-template-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxcms-template-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxcms-template-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cruxpa-mock" {
   name       = "cruxpa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6758,6 +6771,15 @@ target "didiwiki-mock" {
   context    = "../docker/didiwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/didiwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-college-49830-mock" {
+  name       = "digital-college-49830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-college-49830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-college-49830-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8003,6 +8025,15 @@ target "egroupware-mock" {
   context    = "../docker/egroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehcp-applyforaccount-mock" {
+  name       = "ehcp-applyforaccount-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehcp-applyforaccount-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12130,6 +12161,15 @@ target "laravel-mock" {
   context    = "../docker/laravel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/laravel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lasernet-cms-sqli-mock" {
+  name       = "lasernet-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lasernet-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

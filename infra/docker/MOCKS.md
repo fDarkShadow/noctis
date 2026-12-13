@@ -1287,6 +1287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxcms-2717-mock
 - cruxcms/CVE-2010-2717
 
+## cruxcms-template-lfi-mock
+- cruxcms/cruxcms-template-style-lfi
+
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
@@ -1476,6 +1479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
+
+## digital-college-49830-mock
+- digital-college/digital-college-basepath-lfi
 
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
@@ -1905,6 +1911,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - egroupware/CVE-2010-3313
 - egroupware/CVE-2010-3314
 - egroupware/CVE-2011-4948
+
+## ehcp-applyforaccount-mock
+- ehcp/ehcp-applyforaccount-ftp-account-bypass
 
 ## ektron-mock
 - ektron/CVE-2012-5357
@@ -3364,6 +3373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
+
+## lasernet-cms-sqli-mock
+- lasernet-cms/index-id-sqli
 
 ## ldap-mock
 - general/ldap-anonymous-bind
