@@ -7459,6 +7459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
 
+## twonky-console-mock
+- twonky/twonky-unprotected-web-console
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 
