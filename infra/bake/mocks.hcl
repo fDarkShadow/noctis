@@ -35,6 +35,7 @@ group "default" {
     "activemq-web-default-creds-mock",
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
+    "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
     "admentor-mock",
@@ -2874,6 +2875,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ad-manager-pro-mock" {
+  name       = "ad-manager-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ad-manager-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ad-manager-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

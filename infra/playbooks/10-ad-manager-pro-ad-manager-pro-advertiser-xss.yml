@@ -1,0 +1,10 @@
+---
+- name: "ad-manager-pro-advertiser-xss — Ad Manager Pro advertiser.php XSS"
+  hosts: ad_manager_pro_advertiser_xss
+  gather_facts: false
+  vars:
+    cve_id: "ad-manager-pro-advertiser-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ad-manager-pro/ad-manager-pro-advertiser-xss.yaml"
+  roles:
+    - common_docker
