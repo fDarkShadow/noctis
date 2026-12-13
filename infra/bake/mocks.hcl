@@ -857,6 +857,7 @@ group "default" {
     "ipb-1578-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
+    "ipmux-2l-telnet-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -1751,6 +1752,7 @@ group "default" {
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
+    "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
@@ -10010,6 +10012,15 @@ target "ipmi-v15-mock" {
   tags       = ["noctis/ipmi-v15-mock:${variant}"]
 }
 
+target "ipmux-2l-telnet-mock" {
+  name       = "ipmux-2l-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipmux-2l-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipmux-2l-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17991,6 +18002,15 @@ target "siemens-climatix-4174-mock" {
   context    = "../docker/siemens-climatix-4174-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-climatix-4174-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-gigaset-sx762-mock" {
+  name       = "siemens-gigaset-sx762-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-gigaset-sx762-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-gigaset-sx762-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
