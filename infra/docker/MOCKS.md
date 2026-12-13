@@ -7576,6 +7576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
 
+## stop-user-enumeration-mock
+- wordpress/stop-user-enumeration-post-bypass
+
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
 
