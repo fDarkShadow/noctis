@@ -355,6 +355,7 @@ group "default" {
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-mock",
+    "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
@@ -5868,6 +5869,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipperz-rpc-rce-mock" {
+  name       = "clipperz-rpc-rce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipperz-rpc-rce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipperz-rpc-rce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "Clipperz Password Manager setup rpc.php PHP code injection"
+  hosts: clipperz_rpc_rce
+  gather_facts: false
+  vars:
+    cve_id: "clipperz-rpc-objectname-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clipperz/clipperz-rpc-objectname-rce.yaml"
+  roles:
+    - common_docker
