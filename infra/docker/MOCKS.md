@@ -347,6 +347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
+## apoll-lostpass-mock
+- apoll/apoll-lost-pass-sqli
+
 ## apoll-mock
 - apoll/CVE-2008-6270
 
@@ -1271,6 +1274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cucm-mock
 - cucm/CVE-2026-20230
+
+## cuppa-cms-mock
+- cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
 
 ## cups-1748-mock
 - cups/CVE-2010-1748
@@ -2320,6 +2326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
+
+## getsimple-user-xml-mock
+- getsimple/getsimple-user-xml-disclosure
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -4848,6 +4857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-petition-sqli-mock
+- php-petition/login-sqli
+
 ## php-ping-mock
 - php-ping/CVE-2006-0475
 
@@ -6149,6 +6161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## sybase-ase-blank-password-mock
+- sybase-ase/sybase-ase-sa-blank-password
 
 ## sybase-easerver-61358-mock
 - sybase-easerver/sybase-easerver-xxe-file-read

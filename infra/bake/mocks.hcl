@@ -111,6 +111,7 @@ group "default" {
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
+    "apoll-lostpass-mock",
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
@@ -408,6 +409,7 @@ group "default" {
     "cubecart-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
     "cups-mock",
@@ -738,6 +740,7 @@ group "default" {
     "geovision-psia-4176-mock",
     "gestioip-mock",
     "getsimple-6621-mock",
+    "getsimple-user-xml-mock",
     "gforge-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -1557,6 +1560,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-petition-sqli-mock",
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
@@ -1972,6 +1976,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
+    "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -3435,6 +3440,15 @@ target "apisix-24112-mock" {
   context    = "../docker/apisix-24112-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apisix-24112-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apoll-lostpass-mock" {
+  name       = "apoll-lostpass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apoll-lostpass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apoll-lostpass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6093,6 +6107,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cuppa-cms-mock" {
+  name       = "cuppa-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cuppa-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cuppa-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9051,6 +9074,15 @@ target "getsimple-6621-mock" {
   context    = "../docker/getsimple-6621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/getsimple-6621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getsimple-user-xml-mock" {
+  name       = "getsimple-user-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getsimple-user-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getsimple-user-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16371,6 +16403,15 @@ target "php-nuke-mock" {
   tags       = ["noctis/php-nuke-mock:${variant}"]
 }
 
+target "php-petition-sqli-mock" {
+  name       = "php-petition-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-petition-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-petition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-ping-mock" {
   name       = "php-ping-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20071,6 +20112,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-ase-blank-password-mock" {
+  name       = "sybase-ase-blank-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-ase-blank-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-ase-blank-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
