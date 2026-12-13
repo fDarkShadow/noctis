@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # SECMGR_MODE: vuln (/store reads files), patched (/store rejects the traversal),
-# echo (login page absent, every request returns passwd), nogate (store vulnerable but no login page)
+# echo (login page served, every other request returns passwd), nogate (store vulnerable but no login page)
 MODE = os.environ.get("SECMGR_MODE", "patched")
 PASSWD = "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
 WININI = "; for 16-bit app support\n[fonts]\n[extensions]\n"
@@ -24,10 +24,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         p = self.path
-        if MODE == "echo":
-            return self._send(200, PASSWD, "text/plain")
         if p == "/SecurityManager.cc" and MODE != "nogate":
             return self._send(200, LOGIN)
+        if MODE == "echo":
+            return self._send(200, PASSWD, "text/plain")
         if p.startswith("/store?f="):
             if MODE in ("vuln", "nogate"):
                 f = p.split("f=", 1)[1].replace("..%2f", "")
