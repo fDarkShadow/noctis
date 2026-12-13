@@ -1,0 +1,10 @@
+---
+- name: "voxtronic-voxlog-get-php-file-read — VOXTRONIC Voxlog GET.PHP local file disclosure"
+  hosts: voxtronic_voxlog_get_php_file_read
+  gather_facts: false
+  vars:
+    cve_id: "voxtronic-voxlog-get-php-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/voxtronic-voxlog/voxtronic-voxlog-get-php-file-read.yaml"
+  roles:
+    - common_docker
