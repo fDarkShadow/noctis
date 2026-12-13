@@ -401,6 +401,7 @@ group "default" {
     "cisco-vsm-root-creds-mock",
     "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
+    "citrix-ica-browser-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -6795,6 +6796,14 @@ target "cisco-wsma-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-ica-browser-mock" {
+  name       = "citrix-ica-browser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-ica-browser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-ica-browser-mock:${variant}"]
 }
 
 target "citrix-nfuse-1157-mock" {
