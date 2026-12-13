@@ -1175,6 +1175,7 @@ group "default" {
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-boss-controller-lfi-mock",
+    "joomla-com-br-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -1576,6 +1577,7 @@ group "default" {
     "mybb-search-sqli-mock",
     "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
+    "mybb-tags-xss-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -1824,6 +1826,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
     "orangehrm-plugincontroller-lfi-mock",
@@ -13556,6 +13559,15 @@ target "joomla-com-boss-controller-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-br-controller-lfi-mock" {
+  name       = "joomla-com-br-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-br-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-br-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-car-mock" {
   name       = "joomla-com-car-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17144,6 +17156,15 @@ target "mybb-sid-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-tags-xss-mock" {
+  name       = "mybb-tags-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-tags-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-tags-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybloggie-mock" {
   name       = "mybloggie-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19362,6 +19383,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oraclejsp-demos-mock" {
+  name       = "oraclejsp-demos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oraclejsp-demos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oraclejsp-demos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

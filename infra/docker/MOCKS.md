@@ -3662,6 +3662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-boss-controller-lfi-mock
 - joomla-com-boss/joomla-com-boss-controller-lfi
 
+## joomla-com-br-controller-lfi-mock
+- joomla-com-br/joomla-com-br-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
@@ -4880,6 +4883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
 
+## mybb-tags-xss-mock
+- mybb/mybb-tags-tag-xss
+
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
@@ -5649,6 +5655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
+
+## oraclejsp-demos-mock
+- oracle-jsp/oraclejsp-demos-connstr-xss
 
 ## orange-livebox-default-mock
 - orange-livebox/orange-livebox-default-credentials

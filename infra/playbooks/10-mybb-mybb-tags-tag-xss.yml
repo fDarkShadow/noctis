@@ -1,0 +1,10 @@
+---
+- name: "MyBB tags.php tag parameter cross-site scripting"
+  hosts: mybb_tags_xss
+  gather_facts: false
+  vars:
+    cve_id: "mybb-tags-tag-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mybb-tags-tag-xss.yaml"
+  roles:
+    - common_docker
