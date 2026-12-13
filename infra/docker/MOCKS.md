@@ -9556,6 +9556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
+## wordpress-booking-system-eventslist-xss-mock
+- wordpress/wordpress-booking-system-eventslist-xss
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
