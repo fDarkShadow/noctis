@@ -1,0 +1,76 @@
+# Codoforum HybridAuth installer path info reflected cross-site scripting (no CVE)
+#
+# sys/Ext/hybridauth/install.php of Codoforum prints the path info that follows the script name without
+# encoding it, so a quote and script tag typed after install.php/ come back as markup.
+#
+# Detection (QoD 75, read-only), under the web root, /codoforum and /forum:
+#   GET <dir>/sys/Ext/hybridauth/install.php/";><script>alert('<random token>')</script> answers 200 with the
+#   installer page (">HybridAuth Installer<" and "codoforum") and the script text unencoded. The token is random per
+#   run, so a static page cannot contain it. The raw request is sent verbatim (HTTP/1.0).
+#
+# Ported from OpenVAS/Greenbone NASL 2015/gb_codoforum_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.806015); improvement: random token instead of document.cookie.
+uid: 2d9e4a71-8c05-4b3f-a6d2-c1f50e7b3984
+name: "Codoforum HybridAuth installer reflected cross-site scripting"
+description: |
+  The HybridAuth installer shipped with Codoforum prints the path info that follows install.php into the page
+  without encoding it, which allows script injection through a crafted link.
+
+  This check requests sys/Ext/hybridauth/install.php with a quote, a closing bracket and a script tag calling
+  alert() with a random token after the script name, under the web root, /codoforum and /forum. The finding is
+  reported when the installer page comes back with that script text unencoded. The request only reads.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [codoforum, hybridauth, xss, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=codoforum"
+  # OpenVAS/Greenbone NASL 2015/gb_codoforum_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/codoforum", "/forum"]
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/sys/Ext/hybridauth/install.php/\";><script>alert('{{g.tok}}')</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: xss
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(xss.banner) == "string" { xss.banner } else { "" };
+      #{ ok: xss.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, ">HybridAuth Installer<") >= 0
+            && stridx(b, "codoforum") >= 0 && stridx(b, "<script>alert('" + g.tok + "')</script>") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Codoforum HybridAuth installer reflected cross-site scripting"
+        description: "The HybridAuth installer of Codoforum returned the path info after install.php as unencoded script text."
+        remediation: "Delete the HybridAuth installer from the Codoforum installation and upgrade Codoforum."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/sys/Ext/hybridauth/install.php/ with a script tag after the script name returned it unencoded"
+      stop: true

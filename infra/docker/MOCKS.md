@@ -130,6 +130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adh-web-server-variable-cgi-mock
+- adh-web-server/adh-web-server-variable-cgi-config-disclosure
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -359,6 +362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
+
+## apc-nmc-telnet-mock
+- apc-nmc/apc-nmc-telnet-default-credentials
 
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
@@ -1189,6 +1195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
+## codoforum-hybridauth-mock
+- codoforum/codoforum-hybridauth-install-xss
 
 ## codoforum-mock
 - codoforum/CVE-2014-9261
@@ -3324,6 +3333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
+## joomla-contactformmaker-mock
+- joomla-contactformmaker/joomla-contactformmaker-id-sqli
+
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
@@ -3341,6 +3353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-foto-mock
 - joomla/foto-id-categoria-sqli
+
+## joomla-gallery-wd-theme-id-sqli-mock
+- joomla/joomla-gallery-wd-theme-id-sqli
 
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730
@@ -3836,6 +3851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
 
+## loxone-crlf-xss-mock
+- loxone/loxone-dev-cfg-version-crlf-xss
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
@@ -3881,6 +3899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
+
+## maian-gallery-mock
+- maian-gallery/maian-gallery-search-type-sqli
 
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389

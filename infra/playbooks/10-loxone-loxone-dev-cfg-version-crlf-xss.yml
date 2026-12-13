@@ -1,0 +1,10 @@
+---
+- name: "Loxone Miniserver /dev/cfg path CRLF injection and reflected cross-site scripting"
+  hosts: loxone_dev_cfg_version_crlf_xss
+  gather_facts: false
+  vars:
+    cve_id: "loxone-dev-cfg-version-crlf-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/loxone/loxone-dev-cfg-version-crlf-xss.yaml"
+  roles:
+    - common_docker
