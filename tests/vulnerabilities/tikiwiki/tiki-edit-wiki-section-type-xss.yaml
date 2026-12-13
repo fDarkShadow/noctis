@@ -1,0 +1,91 @@
+# Tiki Wiki CMS Groupware 5.2 tiki-edit_wiki_section.php type reflected cross-site scripting (no CVE)
+#
+# tiki-edit_wiki_section.php of Tiki Wiki CMS Groupware 5.2 prints its type parameter into the page without
+# escaping it, so a value that closes the attribute can add a script tag.
+#
+# Detection (QoD 75, read-only): under the web root, /tiki and /tikiwiki,
+# GET /tiki-edit_wiki_section.php?type="><script>alert('noctis<random>')</script> must return the script tag
+# unescaped, while the same query on a random script of the same directory must not return it (a server that
+# echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL 2010/gb_tiki_43507.nasl (GPL-2.0-only);
+# improvements: a random marker and a control request on an absent script.
+uid: a29483d2-b9eb-4034-8eac-99f8ffd30d4b
+name: "Tiki Wiki CMS Groupware tiki-edit_wiki_section.php type reflected cross-site scripting"
+description: |
+  Tiki Wiki CMS Groupware 5.2 reflects the type parameter of tiki-edit_wiki_section.php into the page without
+  escaping it, which allows cross-site scripting.
+
+  This check requests tiki-edit_wiki_section.php under the web root, /tiki and /tikiwiki with a type value that
+  closes the attribute and adds a script tag carrying a random marker. The issue is reported when the reply
+  returns the script tag unescaped, while a control request to a random script of the same directory does
+  not return it. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [tiki, tikiwiki, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "%22%3E%3Cscript%3Ealert(%27" + m + "%27)%3C/script%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/tiki", "/tikiwiki"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/tiki-edit_wiki_section.php?type={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?type={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Tiki Wiki CMS Groupware type parameter reflected cross-site scripting"
+        description: "A request to tiki-edit_wiki_section.php with a script tag in the type parameter returned the tag unescaped: the parameter is reflected and the page is open to cross-site scripting."
+        remediation: "Update Tiki Wiki CMS Groupware to a release that escapes the type parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/tiki-edit_wiki_section.php?type=\"><script>alert('marker')</script> reflected the script tag unescaped"
+      stop: true

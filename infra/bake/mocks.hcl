@@ -2381,6 +2381,7 @@ group "default" {
     "thttpd-mock",
     "tiandy-ipcam-mock",
     "tiger-dms-mock",
+    "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
@@ -24177,6 +24178,15 @@ target "tiger-dms-mock" {
   context    = "../docker/tiger-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiger-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tiki-type-xss-mock" {
+  name       = "tiki-type-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiki-type-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiki-type-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
