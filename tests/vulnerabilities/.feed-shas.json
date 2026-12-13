@@ -121,6 +121,7 @@
   "apoll/apoll-lost-pass-sqli.yaml": "9e7a598e8f18d031e2af25d8069417fab5a62849de79e1cd5870963eca8920b3",
   "apprain/CVE-2011-5228.yaml": "7953a768995a532bbfa9a772eb8a0de0bab0f7e3fc31205db8e8aacf34cf53c4",
   "apprain/CVE-2012-1153.yaml": "3cb39a98c2fa976846db5e30ae163fc002fa5c4d1f7fa198d38b9bfc2d890fa0",
+  "aproxengine/aproxengine-v6-vulnerable-release.yaml": "9924d4d2a70db28ee5ea7723a54c18fc2734c474fadd1e3d5ce0970656e9690e",
   "arbor-peakflow/CVE-2012-4685.yaml": "d49b1fef70e5f32f1c701b55ef15160a0caa2c03730dea9b250e1e8ed236652c",
   "arecont-vision/arecont-vision-nvr-default-credentials.yaml": "2a5550567c3c42ba6c2aa789825aee39cab99eefa7a0125344f614b79cf1435d",
   "arecont-vision/arecont-vision-nvr-no-admin.yaml": "2ba30b3fc556a1772965ad0c971537724a9a91ad78ba56cc01b27657dcdd2f1c",

@@ -1,0 +1,94 @@
+# AproxEngine V6 build 03.12.2009 vulnerable release (no CVE)
+#
+# AproxEngine V6 (build 03.12.2009) is affected by several input-validation flaws (SQL injection, HTML injection,
+# directory traversal, email spoofing). The include file /engine/inc/sql_login.inc is served as text and names the
+# release.
+#
+# Detection (QoD 70, release fingerprint; a version-only match because the flaws need no safe proof of their own):
+#   1. GET <dir>/engine/inc/sql_login.inc answers 200 and holds "AproxEngine Version V6 build 03.12.2009".
+#   2. Control: the same file under a folder that does not exist must not hold that text (catch-all servers).
+# The 5.3.04 branch of the original check relies on a version taken from a separate detection script and is not
+# reproduced here.
+#
+# Ported from OpenVAS/Greenbone NASL 2010/AproxEngine_37515.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.100426); improvement: absent-folder control.
+uid: fcff70fd-9bb0-43f6-b30a-a16d55459872
+name: "AproxEngine V6 build 03.12.2009 vulnerable release"
+description: |
+  AproxEngine V6 build 03.12.2009 is affected by several input-validation vulnerabilities, including SQL
+  injection, HTML injection, directory traversal and email spoofing. Its include file /engine/inc/sql_login.inc
+  is readable over HTTP and names the build.
+
+  This check requests that file under the web root and /aproxengine and reports the build text. The same path
+  under a folder that does not exist must not contain it, so servers that answer every URL the same way are not
+  reported. The requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [aproxengine, cms, php, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/37515"
+  # OpenVAS/Greenbone NASL 2010/AproxEngine_37515.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-inc
+    action: set_var
+    var_name: inc
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/aproxengine"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/engine/inc/sql_login.inc"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inc
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/noctis-absent-{{oob_token}}{{adir}}/engine/inc/sql_login.inc"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'inc.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inc.body) == "string" { inc.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let pat = "AproxEngine Version V6 build 03\\.12\\.2009";
+      #{ ok: inc.status == 200 && ereg(pat, b) && ctl.status > 0 && !ereg(pat, c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "AproxEngine V6 build 03.12.2009 vulnerable release"
+        description: "The include file /engine/inc/sql_login.inc named AproxEngine V6 build 03.12.2009, a release affected by several input-validation vulnerabilities; the same path under an absent folder did not show the text."
+        remediation: "Upgrade AproxEngine to a fixed release and block direct access to /engine/inc."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/engine/inc/sql_login.inc contained AproxEngine Version V6 build 03.12.2009"
+      stop: true
