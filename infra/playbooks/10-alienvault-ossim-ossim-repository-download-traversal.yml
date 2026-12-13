@@ -1,0 +1,10 @@
+---
+- name: "ossim-repository-download-traversal — OSSIM download.php directory traversal"
+  hosts: ossim_repository_download_traversal
+  gather_facts: false
+  vars:
+    cve_id: "ossim-repository-download-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alienvault-ossim/ossim-repository-download-traversal.yaml"
+  roles:
+    - common_docker
