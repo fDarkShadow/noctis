@@ -812,6 +812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendar-express-mock
 - calendar-express/calendar-express-search-xss
 
+## calendarix-cal-login-xss-mock
+- calendarix/calendarix-cal-login-xss
+
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
