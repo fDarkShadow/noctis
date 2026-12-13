@@ -2943,6 +2943,7 @@
   "tikiwiki/tiki-flv-stream-config-disclosure.yaml": "179ff3185c9de7aeb3d4cb21e32011da0d1f16313bd6c661413be4c8380c86df",
   "tikiwiki/tiki-url-xss.yaml": "e05180c3647b9c26f7169a773281ab4e237cdce0d654b2af3a7cec0204a634a4",
   "timelive/timelive-filedownload-web-config-disclosure.yaml": "44c250f09fa63e02bc84ce56e6ddd936d0fd1947b951b4925bbd169eaa4844f8",
+  "tine/tine-jama-download-xss.yaml": "8ba532231e5ef9d4bdb623231d41b2884c407e6be5abb066776aeeb3cfbfa0fc",
   "tinx-cms/CVE-2009-0825.yaml": "f24ffa6b9ca153502a4ff8e3b21be651c5c3d13e57b661b71662eb88a7adaa39",
   "tiny-http-server/tiny-http-server-path-traversal.yaml": "2f55df2dc5197ce87f3c87c497335ca0cd5beeb4fd61aa5689d99004d5b7ddbe",
   "tinybb/CVE-2011-0443.yaml": "3e47d176667693a64216128ba42c880d95f74fa754d496e532979c09e96d67c8",

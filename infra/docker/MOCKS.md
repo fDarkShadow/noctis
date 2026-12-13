@@ -8453,6 +8453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## timthumb-mock
 - wordpress/CVE-2014-4663
 
+## tine-jama-xss-mock
+- tine/tine-jama-download-xss
+
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
