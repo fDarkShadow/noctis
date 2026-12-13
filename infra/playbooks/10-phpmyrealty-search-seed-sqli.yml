@@ -1,0 +1,10 @@
+---
+- name: "phpMyRealty search.php seed parameter SQL injection"
+  hosts: phpmyrealty_search_seed_sqli
+  gather_facts: false
+  vars:
+    cve_id: "search-seed-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmyrealty/search-seed-sqli.yaml"
+  roles:
+    - common_docker

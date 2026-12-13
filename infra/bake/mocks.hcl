@@ -1687,6 +1687,7 @@ group "default" {
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
+    "phpmyrealty-49250-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
@@ -17627,6 +17628,15 @@ target "phpmygallery-conf-mock" {
   context    = "../docker/phpmygallery-conf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmygallery-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyrealty-49250-mock" {
+  name       = "phpmyrealty-49250-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyrealty-49250-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyrealty-49250-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
