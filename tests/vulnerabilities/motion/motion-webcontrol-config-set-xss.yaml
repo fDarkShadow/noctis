@@ -38,6 +38,11 @@ steps:
       #{ tok: t, inj: "</li><script>alert('" + t + "')</script><li>", ctl: "noctis" + rand_hex(4) }
     store_as: g
 
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
   - id: init-r
     action: set_var
     var_name: r
