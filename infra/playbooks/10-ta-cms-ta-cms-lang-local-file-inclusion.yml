@@ -1,0 +1,10 @@
+---
+- name: "TA.CMS lang parameter local file inclusion"
+  hosts: ta_cms_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ta-cms-lang-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ta-cms/ta-cms-lang-local-file-inclusion.yaml"
+  roles:
+    - common_docker
