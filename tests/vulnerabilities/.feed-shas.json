@@ -1595,6 +1595,7 @@
   "owncloud/owncloud-3-0-2-redirect-csrf-download-xss.yaml": "f86b0ab42fff758cbf4d98abcdf4595c24c3a01b42254fe6322c25ea3f2f573c",
   "pagekit/CVE-2014-8069.yaml": "5e15c0ca6ed11af22c7b57eadb0829aa952e613ad0bc3487c54edc0a675e9a9b",
   "pagekit/CVE-2014-8070.yaml": "29cfaf86212df11c35ad9334e2b7f4090ff03bc0ee0809dbff44c7e8a6f5579e",
+  "panasonic-ip-camera/panasonic-ip-camera-default-credentials.yaml": "525e3e75d0e5ebff331870405989352576e16eb5c652d3d2b1d45318a2f01a02",
   "pandora-fms/CVE-2010-4278.yaml": "5af3a47856e578d5be27dce0e784bfd4e3c0e8bb05d41a9fe3b12c9af871e9d9",
   "pandora-fms/CVE-2014-125115.yaml": "5a5afc72b53d8aa25aec8dea46615c02c41fe89bfe76b96180ef75109bcffd6e",
   "panos/CVE-2016-3657.yaml": "c5800e40bacead6b8df3823fe521ddf27a6af60dd5c73054295e3584019f0aee",
