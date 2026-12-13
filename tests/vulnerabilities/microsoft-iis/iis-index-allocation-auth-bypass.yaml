@@ -1,0 +1,129 @@
+# Microsoft IIS authentication bypass through ::$INDEX_ALLOCATION / :$i30:$INDEX_ALLOCATION (no CVE, BID 53906)
+#
+# IIS on NTFS resolves "dir::$INDEX_ALLOCATION/file" (PHP and others) and "dir:$i30:$INDEX_ALLOCATION/file" (ASP) to the
+# same file as "dir/file" but outside the folder authentication check, so a file under a password-protected folder is
+# served without credentials.
+#
+# Detection (read-only, QoD 75): the Server header must name Microsoft-IIS. The usual protected folders (/admin,
+# /administrator, /secure, /private, /manager, /protected) are tried with the file names of the original check
+# (index.php, admin.php, login.php, default.asp, login.asp): a plain request for the file must answer 401; the same
+# request with the stream suffix inserted after the folder name must answer 200. Control: the suffix request for a
+# random folder name must not answer 200 (rules out servers that answer 200 to any such path). The reply bodies are
+# not stored. Only GET requests are sent, nothing is written to the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_iis_53906.nasl (GPL-2.0-only), which tested the protected folders found by
+# the crawler of the scanner. Improvement over the NVT: a fixed list of common protected folders (this scanner has no
+# crawler) and the random-folder control.
+uid: 8b1e4d27-6c93-4a0f-b5d8-72f9c3e0a145
+name: "Microsoft IIS authentication bypass through the INDEX_ALLOCATION stream name"
+description: |
+  Detects an IIS server that serves files of a password-protected folder without credentials when the folder name is
+  followed by ::$INDEX_ALLOCATION (or :$i30:$INDEX_ALLOCATION for ASP pages).
+
+  Against a server announcing Microsoft-IIS, the check requests common file names under the usual protected folders
+  (/admin, /administrator, /secure, /private, /manager, /protected). A file that answers 401 is requested again with
+  the stream suffix inserted after the folder name, and the server is reported when that request answers 200 while the
+  same suffix request for a random folder name does not. Only GET requests are sent and reply bodies are not stored.
+cves: []
+cvss: 5.0
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [iis, microsoft, auth-bypass, ntfs]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://www.securityfocus.com/bid/53906"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(5) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: combo
+      over: ["/admin|index.php", "/admin|login.php", "/admin|default.asp", "/administrator|index.php", "/administrator|default.asp", "/secure|index.php", "/secure|default.asp", "/private|index.php", "/private|default.asp", "/manager|index.php", "/manager|default.asp", "/protected|index.php", "/protected|default.asp"]
+
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {connected: false, banner: ""}
+
+  - id: init-bypass
+    action: set_var
+    var_name: byp
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: parts
+    action: script
+    store_as: cp
+    code: |
+      let sp = combo.split("|");
+      let f = sp[1];
+      let ia = if f.contains(".asp") { ":$i30:$INDEX_ALLOCATION" } else { "::$INDEX_ALLOCATION" };
+      #{ dir: sp[0], file: f, ia: ia }
+
+  - id: plain
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{cp.dir}}/{{cp.file}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: plain
+
+  - id: plain-gate
+    action: script
+    store_as: pg
+    code: |
+      let b = if type_of(plain.banner) == "string" { plain.banner } else { "" };
+      plain.connected && ereg("^HTTP/1\\.[01] 401", b) && ereg("(?i)\\r?\\nServer:[ \\t]*Microsoft-IIS", b)
+
+  - id: bypass
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{cp.dir}}{{cp.ia}}/{{cp.file}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "pg"
+    timeout_secs: 10
+    store_as: byp
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /{{q.name}}{{cp.ia}}/{{cp.file}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "pg && byp.connected"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let b = if type_of(byp.banner) == "string" { byp.banner } else { "" };
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      pg && ereg("^HTTP/1\\.[01] 200", b) && ctl.connected && ereg("^HTTP/1\\.[01] ", c) && !ereg("^HTTP/1\\.[01] 200", c)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "IIS authentication bypass through INDEX_ALLOCATION: {{cp.dir}}/{{cp.file}}"
+        description: "{{cp.dir}}/{{cp.file}} answered 401 on port {{port}}, but the same file requested as {{cp.dir}}{{cp.ia}}/{{cp.file}} answered 200 without credentials, while the same stream suffix on a random folder name did not answer 200: the server serves protected files outside the folder authentication."
+        remediation: "Apply the Microsoft update for the IIS INDEX_ALLOCATION authentication bypass, and use URL filtering to reject request paths that contain ':$' stream names."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{cp.dir}}/{{cp.file}} answered 401 and {{cp.dir}}{{cp.ia}}/{{cp.file}} answered 200 on port {{port}}; a random folder with the same suffix did not answer 200"
+      stop: true

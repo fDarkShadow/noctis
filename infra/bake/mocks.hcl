@@ -1063,6 +1063,7 @@ group "default" {
     "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
+    "iis-index-allocation-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -12615,6 +12616,15 @@ target "iis-global-asa-mock" {
   context    = "../docker/iis-global-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-global-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-index-allocation-mock" {
+  name       = "iis-index-allocation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-index-allocation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-index-allocation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
