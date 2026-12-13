@@ -6943,6 +6943,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## raidenftpd-get-traversal-mock
+- raidenftpd/raidenftpd-get-traversal
+
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
@@ -7160,6 +7163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
+
+## sambar-sysadmin-mock
+- sambar/sysadmin-area-present
 
 ## sametime-1038-mock
 - ibm-lotus-sametime/CVE-2011-1038
@@ -7568,6 +7574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## snif-version-mock
+- snif/snif-index-version-file-disclosure
 
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126

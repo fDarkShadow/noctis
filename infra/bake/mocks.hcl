@@ -2247,6 +2247,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "rabbitwiki-title-xss-mock",
+    "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -2314,6 +2315,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
@@ -2446,6 +2448,7 @@ group "default" {
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
+    "snif-version-mock",
     "snipegallery-mock",
     "snipsnap-xss-mock",
     "snitz-forums-mock",
@@ -23339,6 +23342,14 @@ target "rabbitwiki-title-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raidenftpd-get-traversal-mock" {
+  name       = "raidenftpd-get-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenftpd-get-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenftpd-get-traversal-mock:${variant}"]
+}
+
 target "raidenftpd-mock" {
   name       = "raidenftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23935,6 +23946,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-sysadmin-mock" {
+  name       = "sambar-sysadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-sysadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-sysadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25111,6 +25131,15 @@ target "snapstream-pvs-mock" {
   context    = "../docker/snapstream-pvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snapstream-pvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snif-version-mock" {
+  name       = "snif-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snif-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snif-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
