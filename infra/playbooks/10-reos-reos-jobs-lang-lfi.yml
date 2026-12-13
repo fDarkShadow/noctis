@@ -1,0 +1,10 @@
+---
+- name: "reos-jobs-lang-lfi — ReOS lang LFI"
+  hosts: reos_jobs_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "reos-jobs-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/reos/reos-jobs-lang-lfi.yaml"
+  roles:
+    - common_docker

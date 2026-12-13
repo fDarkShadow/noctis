@@ -6696,6 +6696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reolink-ip-camera-default-credentials-mock
 - reolink/reolink-ip-camera-default-credentials
 
+## reos-jobs-lang-lfi-mock
+- reos/reos-jobs-lang-lfi
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
