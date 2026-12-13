@@ -1,0 +1,10 @@
+---
+- name: "webcamxp-backslash-traversal — webcamXP / Webcam 7 backslash traversal"
+  hosts: webcamxp_backslash_traversal
+  gather_facts: false
+  vars:
+    cve_id: "webcamxp-backslash-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webcamxp/webcamxp-backslash-traversal.yaml"
+  roles:
+    - common_docker

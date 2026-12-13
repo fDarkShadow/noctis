@@ -1,0 +1,10 @@
+---
+- name: "listserv-showtpl-xss — LISTSERV wa.exe SHOWTPL cross-site scripting"
+  hosts: listserv_showtpl_xss
+  gather_facts: false
+  vars:
+    cve_id: "listserv-showtpl-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/listserv/listserv-showtpl-xss.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,103 @@
+# WordPress Paid Memberships Pro memberslist-csv.php member data disclosure (no CVE)
+#
+# The Paid Memberships Pro plugin for WordPress lets anyone request adminpages/memberslist-csv.php, which returns the
+# members export (usernames, names and postal addresses) without any login.
+#
+# Detection (QoD 75, read-only), under the web root, /wordpress, /blog and /wp: GET
+# <dir>/wp-content/plugins/paid-memberships-pro/adminpages/memberslist-csv.php must answer 200 with the CSV header
+# columns "username", "firstname", "address1" and "zipcode". Control: a random absent php file in the same plugin folder
+# must not return those columns, so servers that return the same content for every path are not reported
+# (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_54443.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control.
+uid: e2a30159-62a3-4ed4-abf9-a8db7630145f
+name: "WordPress Paid Memberships Pro memberslist-csv.php member data disclosure"
+description: |
+  The Paid Memberships Pro plugin for WordPress returns its members export from adminpages/memberslist-csv.php without
+  requiring a login, which discloses usernames, names and addresses of the members.
+
+  This check requests that script under the web root, /wordpress, /blog and /wp, and reports the site when the reply is
+  a 200 whose content carries the export columns username, firstname, address1 and zipcode. A request for a random absent
+  script in the same folder must not return those columns. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, paid-memberships-pro, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wordpress.org/plugins/paid-memberships-pro/"
+  # OpenVAS/Greenbone NASL 2012/gb_wordpress_54443.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-csv
+    action: set_var
+    var_name: csv
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: csv
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/paid-memberships-pro/adminpages/memberslist-csv.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: csv
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(csv.body) == "string" { tolower(csv.body) } else { "" };
+      #{ ok: csv.status == 200 && stridx(b, "username") >= 0 && stridx(b, "firstname") >= 0 && stridx(b, "address1") >= 0 && stridx(b, "zipcode") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/paid-memberships-pro/adminpages/{{g.ctl}}.php"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !(stridx(b, "username") >= 0 && stridx(b, "zipcode") >= 0) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Paid Memberships Pro member data disclosure"
+        description: "adminpages/memberslist-csv.php of the Paid Memberships Pro plugin returned the members export columns (username, firstname, address1, zipcode) without a login, while a random absent script did not."
+        remediation: "Update the Paid Memberships Pro plugin to a release that checks the administrator capability, or block direct access to its adminpages folder."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/paid-memberships-pro/adminpages/memberslist-csv.php on port {{port}} returned the members export columns; a random absent script did not"
+      stop: true

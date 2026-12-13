@@ -554,6 +554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atlassian-crowd-3925-mock
 - atlassian-crowd/CVE-2013-3925
 
+## atmail-dbconfig-mock
+- atmail/atmail-dbconfig-ini-disclosure
+
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
@@ -2673,6 +2676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freenas-mock
 - freenas/CVE-2010-20059
 
+## freepbx-amp-conf-mock
+- freepbx/freepbx-gen-amp-conf-disclosure
+
 ## freepbx-hotelwakeup-mock
 - freepbx/freepbx-hotelwakeup-savecall-rce
 
@@ -3190,6 +3196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/httpdx-1-5-2-user-format-string
 - httpdx/httpdx-1-5-space-character-file-disclosure
 
+## https-cookie-secure-mock
+- general/https-cookie-missing-secure
+
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
 
@@ -3266,6 +3275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
+## icewarp-55507-mock
+- icewarp/webmail-pda-raw-phpinfo
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
@@ -3306,6 +3318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iis-global-asa-mock
 - microsoft-iis/iis-global-asa-retrieval
+
+## iis-index-allocation-mock
+- microsoft-iis/iis-index-allocation-auth-bypass
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -4182,6 +4197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
 
+## listserv-showtpl-mock
+- listserv/listserv-showtpl-xss
+
 ## literadius-mock
 - literadius/literadius-locator-sqli
 
@@ -5049,6 +5067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdecision-mock
 - netdecision/CVE-2012-1466
 
+## netdecision-traversal-mock
+- netdecision/netdecision-directory-traversal
+
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
@@ -5398,6 +5419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
+## omni-secure-browse-mock
+- omni-secure/omni-secure-browsefiles-file-disclosure
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
@@ -5707,6 +5731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-52336-mock
+- osclass/combine-traversal-config-disclosure
+
 ## osclass-mock
 - osclass/CVE-2012-0973
 
@@ -5813,6 +5840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pages-pro-mock
 - pages-pro/pages-pro-cd-note-traversal
+
+## paid-memberships-pro-mock
+- wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
@@ -8501,6 +8531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
 
+## webcamxp-traversal-mock
+- webcamxp/webcamxp-backslash-traversal
+
 ## webcollab-2652-mock
 - webcollab/CVE-2013-2652
 
@@ -8518,6 +8551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
+
+## weberp-pathprefix-lfi-mock
+- weberp/weberp-pathprefix-lfi
 
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss

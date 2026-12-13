@@ -1,0 +1,10 @@
+---
+- name: "weberp-pathprefix-lfi — webERP PathPrefix LFI"
+  hosts: weberp_pathprefix_lfi
+  gather_facts: false
+  vars:
+    cve_id: "weberp-pathprefix-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/weberp/weberp-pathprefix-lfi.yaml"
+  roles:
+    - common_docker
