@@ -562,6 +562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basilix-mock
 - basilix/CVE-2001-1045
 
+## basler-ip-camera-mock
+- basler-ip-camera/default-credentials
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -1771,6 +1774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elastix-6608-mock
 - elastix/CVE-2012-6608
+
+## elastix-vtigercrm-upload-mock
+- elastix/elastix-vtigercrm-graph-upload-rce
 
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923
@@ -5015,6 +5021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## postgresql-trust-mock
 - general/postgres-trust-auth
+
+## postgresql-weak-password-mock
+- postgresql/postgresql-weak-password
 
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253

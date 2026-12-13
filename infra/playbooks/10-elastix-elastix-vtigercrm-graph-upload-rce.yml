@@ -1,0 +1,10 @@
+---
+- name: "elastix-vtigercrm-graph-upload-rce — Elastix vtigercrm upload code execution"
+  hosts: elastix_vtigercrm_upload
+  gather_facts: false
+  vars:
+    cve_id: "elastix-vtigercrm-graph-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/elastix/elastix-vtigercrm-graph-upload-rce.yaml"
+  roles:
+    - common_docker

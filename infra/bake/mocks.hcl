@@ -177,6 +177,7 @@ group "default" {
     "barracuda-mock",
     "basilic-diff-mock",
     "basilix-mock",
+    "basler-ip-camera-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -570,6 +571,7 @@ group "default" {
     "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
+    "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -1609,6 +1611,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
+    "postgresql-weak-password-mock",
     "power-phlogger-mock",
     "powerportal-mock",
     "powerup-html-mock",
@@ -3935,6 +3938,15 @@ target "basilix-mock" {
   context    = "../docker/basilix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/basilix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basler-ip-camera-mock" {
+  name       = "basler-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basler-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basler-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7455,6 +7467,15 @@ target "elastix-6608-mock" {
   context    = "../docker/elastix-6608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elastix-6608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-vtigercrm-upload-mock" {
+  name       = "elastix-vtigercrm-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-vtigercrm-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-vtigercrm-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16743,6 +16764,14 @@ target "postgresql-trust-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgresql-trust-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "postgresql-weak-password-mock" {
+  name       = "postgresql-weak-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-weak-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-weak-password-mock:${variant}"]
 }
 
 target "power-phlogger-mock" {
