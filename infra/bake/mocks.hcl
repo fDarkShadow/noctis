@@ -170,6 +170,7 @@ group "default" {
     "astrospaces-mock",
     "asus-1437-mock",
     "asus-4497-mock",
+    "asus-dsl-n55u-mock",
     "asus-mock",
     "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
@@ -616,6 +617,7 @@ group "default" {
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
+    "dlink-dns-info-mock",
     "dlink-dns-login-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
@@ -1120,6 +1122,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
@@ -1234,6 +1237,7 @@ group "default" {
     "joomla-jobprofile-mock",
     "joomla-jomsocial-mock",
     "joomla-jomtube-mock",
+    "joomla-joomdoc-path-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-joomshopping-wfl-mock",
@@ -2109,6 +2113,7 @@ group "default" {
     "planet-ip-camera-mock",
     "planex-mock",
     "plantvisor-mock",
+    "platform-cgi-mock",
     "play-framework-mock",
     "playsms-mock",
     "playsms-page-forgot-mock",
@@ -4668,6 +4673,15 @@ target "asus-4497-mock" {
   context    = "../docker/asus-4497-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-4497-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asus-dsl-n55u-mock" {
+  name       = "asus-dsl-n55u-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-dsl-n55u-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-dsl-n55u-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8668,6 +8682,15 @@ target "dlink-dir8xx-mock" {
   context    = "../docker/dlink-dir8xx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir8xx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dns-info-mock" {
+  name       = "dlink-dns-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13183,6 +13206,15 @@ target "ioserver-4680-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ip-camera-chklogin-config-disclosure-mock" {
+  name       = "ip-camera-chklogin-config-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ip-camera-chklogin-config-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ip-camera-chklogin-config-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ip-power-9258-iocontrol-unauth-mock" {
   name       = "ip-power-9258-iocontrol-unauth-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14196,6 +14228,15 @@ target "joomla-jomtube-mock" {
   context    = "../docker/joomla-jomtube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jomtube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joomdoc-path-mock" {
+  name       = "joomla-joomdoc-path-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomdoc-path-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomdoc-path-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22035,6 +22076,15 @@ target "plantvisor-mock" {
   context    = "../docker/plantvisor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plantvisor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "platform-cgi-mock" {
+  name       = "platform-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/platform-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/platform-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

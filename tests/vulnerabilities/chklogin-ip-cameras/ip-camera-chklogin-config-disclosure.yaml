@@ -1,0 +1,88 @@
+# IP cameras — unauthenticated configuration file disclosure through chklogin.cgi
+#
+# The chklogin.cgi script of several IP cameras returns the content of the camera file named by its file parameter
+# without any login; config.ini holds the camera name and the administrator account (Name_Camera=, Adm_ID=).
+#
+# Detection (QoD 75, read-only): GET /cgi-bin/chklogin.cgi?file=config.ini must return a 200 reply holding both
+# "Name_Camera=" and "Adm_ID=", while the same request for a random absent .ini file must not (an echo/honeypot
+# server is not reported). The account values are never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_mult_ip_cameras_auth_bypass_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for an absent file, and the credentials are withheld.
+uid: bab903ad-f6f2-40d5-973d-f1522d7ae99c
+name: "IP camera chklogin.cgi configuration file disclosure"
+description: |
+  The chklogin.cgi script of several IP cameras returns the camera file named by its file parameter without
+  authentication. The config.ini file holds the camera name and the administrator account, so anyone who can reach
+  the web interface can take over the camera.
+
+  This check requests /cgi-bin/chklogin.cgi?file=config.ini and reports the camera when the reply is a 200 page
+  holding both the Name_Camera and Adm_ID settings, while a request for a random absent .ini file does not. The
+  account values are not recorded in the finding. Nothing is changed on the target.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [ip-camera, config-disclosure, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_mult_ip_cameras_auth_bypass_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".ini" }
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: read-cfg
+    action: http_request
+    method: GET
+    path: "/cgi-bin/chklogin.cgi?file=config.ini"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: cfg
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/cgi-bin/chklogin.cgi?file={{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "cfg.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "Name_Camera=") >= 0 && stridx(r.body, "Adm_ID=") >= 0;
+      #{ ok: hit.call(cfg) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IP camera chklogin.cgi configuration file disclosure"
+        description: "chklogin.cgi returned the camera configuration file (camera name and administrator account) without authentication, while a request for a random absent file did not: the camera can be taken over."
+        remediation: "Update the camera firmware, or do not expose the camera web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Unauthenticated GET /cgi-bin/chklogin.cgi?file=config.ini returned the Name_Camera and Adm_ID settings (values withheld)"
+      stop: true
