@@ -6799,6 +6799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
 
+## phpvideopro-medialist-xss-mock
+- phpvideopro/medialist-path-xss
+
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
 
@@ -9498,6 +9501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-buddystream-sharebox-content-xss-mock
+- wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
