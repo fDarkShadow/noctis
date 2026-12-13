@@ -22,7 +22,7 @@ description: |
   Tests a httpdASM web server for the directory traversal that lets a client
   read files outside the document root. The feed first checks that the front
   page answers without a Server header (httpdASM sends none), then sends raw
-  GET requests whose path is ninety percent-encoded "..\\" segments followed by
+  GET requests whose path is ninety percent-encoded backslash dot-dot segments followed by
   windows/win.ini or boot.ini. The [fonts] section of win.ini or the
   [boot loader] section of boot.ini in a 200 reply confirms that files outside
   the document root can be read. A control request with an absent random
