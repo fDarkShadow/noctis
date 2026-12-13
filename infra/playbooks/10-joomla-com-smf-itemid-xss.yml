@@ -1,0 +1,10 @@
+---
+- name: "itemid-xss — Joomla com_smf itemid XSS"
+  hosts: smf_xss
+  gather_facts: false
+  vars:
+    cve_id: "itemid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-com-smf/itemid-xss.yaml"
+  roles:
+    - common_docker

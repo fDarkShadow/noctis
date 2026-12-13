@@ -1237,6 +1237,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "jaow-add-ons-mock",
+    "jasig-cas-openid-username-xss-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -1296,6 +1297,7 @@ group "default" {
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
     "joomla-com-resman-xss-mock",
+    "joomla-com-smf-xss-mock",
     "joomla-com-some-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
@@ -3120,6 +3122,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-mobilechief-captcha-xss-mock",
+    "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
@@ -14461,6 +14464,15 @@ target "jaow-add-ons-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jasig-cas-openid-username-xss-mock" {
+  name       = "jasig-cas-openid-username-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jasig-cas-openid-username-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jasig-cas-openid-username-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "java-rmi-mock" {
   name       = "java-rmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14987,6 +14999,15 @@ target "joomla-com-resman-xss-mock" {
   context    = "../docker/joomla-com-resman-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-resman-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-smf-xss-mock" {
+  name       = "joomla-com-smf-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-smf-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-smf-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31312,6 +31333,15 @@ target "wordpress-mobilechief-captcha-xss-mock" {
   context    = "../docker/wordpress-mobilechief-captcha-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-mobilechief-captcha-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-newsletter-subscription-xss-mock" {
+  name       = "wordpress-newsletter-subscription-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-newsletter-subscription-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-newsletter-subscription-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
