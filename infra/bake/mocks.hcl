@@ -3108,6 +3108,7 @@ group "default" {
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
     "wordpress-duplicator-installer-mock",
+    "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-ebook-download-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -31212,6 +31213,15 @@ target "wordpress-duplicator-installer-mock" {
   context    = "../docker/wordpress-duplicator-installer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-duplicator-installer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-dzs-videogallery-source-xss-mock" {
+  name       = "wordpress-dzs-videogallery-source-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-dzs-videogallery-source-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-dzs-videogallery-source-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

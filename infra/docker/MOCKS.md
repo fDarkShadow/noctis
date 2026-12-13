@@ -9601,6 +9601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-duplicator-installer-mock
 - wordpress-duplicator/installer-files-exposed
 
+## wordpress-dzs-videogallery-source-xss-mock
+- wordpress/wordpress-dzs-videogallery-source-xss
+
 ## wordpress-dzs-videogallery-xss-mock
 - wordpress/wordpress-dzs-videogallery-ajax-xss
 
