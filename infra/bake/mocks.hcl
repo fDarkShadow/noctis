@@ -519,6 +519,7 @@ group "default" {
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
+    "demium-cms-lfi-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
     "devana-mock",
@@ -1359,6 +1360,7 @@ group "default" {
     "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
     "mediawiki-1765-mock",
@@ -1512,6 +1514,7 @@ group "default" {
     "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
+    "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
     "nec-aterm-mock",
@@ -1669,6 +1672,7 @@ group "default" {
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "openinferno-oiblogs-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmairie-opencourrier-mock",
@@ -7510,6 +7514,15 @@ target "deluxebb-mock" {
   context    = "../docker/deluxebb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deluxebb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "demium-cms-lfi-mock" {
+  name       = "demium-cms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/demium-cms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/demium-cms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15029,6 +15042,15 @@ target "measuresoft-scadapro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "media-in-spot-page-lfi-mock" {
+  name       = "media-in-spot-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/media-in-spot-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/media-in-spot-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mediahouse-statistics-server-mock" {
   name       = "mediahouse-statistics-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16393,6 +16415,15 @@ target "natterchat-mock" {
   context    = "../docker/natterchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/natterchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "navicopa-banner-overflow-mock" {
+  name       = "navicopa-banner-overflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/navicopa-banner-overflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/navicopa-banner-overflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17796,6 +17827,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openinferno-oiblogs-mock" {
+  name       = "openinferno-oiblogs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openinferno-oiblogs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openinferno-oiblogs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

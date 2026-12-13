@@ -1610,6 +1610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
 
+## demium-cms-lfi-mock
+- demium-cms/urheber-lfi
+
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
 
@@ -4219,6 +4222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
 
+## media-in-spot-page-lfi-mock
+- media-in-spot/media-in-spot-page-lfi
+
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
@@ -4689,6 +4695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## natterchat-mock
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
+
+## navicopa-banner-overflow-mock
+- navicopa/navicopa-banner-overflow
 
 ## navicopa-mock
 - navicopa/CVE-2009-4529
@@ -5170,6 +5179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openinferno-oiblogs-mock
+- openinferno/openinferno-oiblogs-loadscripts-lfi
 
 ## openmairie-openannuaire-mock
 - openmairie-openannuaire/CVE-2010-1920
