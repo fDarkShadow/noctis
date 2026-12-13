@@ -1726,6 +1726,7 @@ group "default" {
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
+    "netware-management-portal-mock",
     "netwave-mock",
     "netwin-webnews-mock",
     "network-query-tool-1964-mock",
@@ -18645,6 +18646,15 @@ target "nette-mock" {
   context    = "../docker/nette-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nette-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netware-management-portal-mock" {
+  name       = "netware-management-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netware-management-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netware-management-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
