@@ -1198,6 +1198,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## corehttp-mock
 - corehttp/CVE-2009-3586
+- corehttp/corehttp-cgi-command-execution
 
 ## cotonti-mock
 - cotonti/CVE-2013-4789
@@ -2311,6 +2312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gcards-mock
 - gcards/CVE-2006-1346
+
+## gdl-download-mock
+- gdl/gdl-download-id-sqli
 
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
@@ -5565,6 +5569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sahana-mock
 - sahana/CVE-2009-3625
+
+## salescart-login-mock
+- salescart/salescart-login-sqli
 
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846

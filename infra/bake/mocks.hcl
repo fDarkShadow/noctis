@@ -735,6 +735,7 @@ group "default" {
     "garrettcom-getsysteminformation-mock",
     "gate-one-mock",
     "gcards-mock",
+    "gdl-download-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
@@ -1784,6 +1785,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
+    "salescart-login-mock",
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
@@ -9042,6 +9044,15 @@ target "gcards-mock" {
   context    = "../docker/gcards-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gcards-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-download-mock" {
+  name       = "gdl-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18413,6 +18424,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "salescart-login-mock" {
+  name       = "salescart-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/salescart-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/salescart-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
