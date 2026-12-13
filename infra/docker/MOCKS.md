@@ -48,8 +48,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acemanager-mock
 - sierra-wireless-aleos/acemanager-default-password
 
+## achecker-4501-mock
+- achecker/achecker-sqli-xss
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
+
+## acontent-mock
+- atutor-acontent/atutor-acontent-xss-sqli
 
 ## acora-cms-4725-mock
 - acora-cms/CVE-2013-4725
@@ -721,6 +727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bonita-mock
 - bonita/CVE-2015-3897
 
+## bonza-digital-cart-xss-mock
+- bonza-digital-cart/bonza-digital-cart-searchresults-xss
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
@@ -811,6 +820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calendar-express-mock
 - calendar-express/calendar-express-search-xss
+
+## calendarix-cal-login-xss-mock
+- calendarix/calendarix-cal-login-xss
 
 ## calendarix-mock
 - calendarix/CVE-2005-1865
@@ -1236,6 +1248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
 
+## coursems-download-mock
+- coursems/coursems-download-file-path-traversal
+
 ## cp-creator-mock
 - cp-creator/CVE-2009-3330
 
@@ -1296,6 +1311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cubecart-mock
 - cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
+
+## cubecart-salecat-xss-mock
+- cubecart/cubecart-sale-cat-xss
 
 ## cucm-3315-mock
 - cucm/CVE-2011-3315
@@ -1639,6 +1657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dmanager-mock
 - dmanager/CVE-2010-0612
 
+## dmxready-sdl-mock
+- dmxready/dmxready-secure-document-library-itemid-sqli
+
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
@@ -1935,6 +1956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
+
+## escortservice-sqli-mock
+- escortservice/show-profile-sqli
 
 ## esesix-thintune-mock
 - esesix-thintune/CVE-2004-2048
@@ -4775,6 +4799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pagekit-mock
 - pagekit/CVE-2014-8070
+
+## paltalk-admin-bot-mock
+- paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
 ## panasonic-camera-mock
 - panasonic-ip-camera/panasonic-ip-camera-default-credentials

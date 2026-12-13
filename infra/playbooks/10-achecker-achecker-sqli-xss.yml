@@ -1,0 +1,10 @@
+---
+- name: "AChecker frame_header.php XSS and user_create_edit.php SQL injection"
+  hosts: achecker_sqli_xss
+  gather_facts: false
+  vars:
+    cve_id: "achecker-sqli-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/achecker/achecker-sqli-xss.yaml"
+  roles:
+    - common_docker

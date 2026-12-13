@@ -16,7 +16,9 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
+    "achecker-4501-mock",
     "acidcat-cms-mock",
+    "acontent-mock",
     "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
@@ -230,6 +232,7 @@ group "default" {
     "bofra-mock",
     "boltwire-2651-mock",
     "bonita-mock",
+    "bonza-digital-cart-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -259,6 +262,7 @@ group "default" {
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
+    "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
@@ -396,6 +400,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
@@ -416,6 +421,7 @@ group "default" {
     "ctek-skyrouter-mock",
     "cubecart-3152-mock",
     "cubecart-mock",
+    "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
     "cuppa-cms-mock",
@@ -528,6 +534,7 @@ group "default" {
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
+    "dmxready-sdl-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
@@ -624,6 +631,7 @@ group "default" {
     "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
     "esva-mock",
@@ -1533,6 +1541,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -2632,12 +2641,30 @@ target "acemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "achecker-4501-mock" {
+  name       = "achecker-4501-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achecker-4501-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achecker-4501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "acidcat-cms-mock" {
   name       = "acidcat-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acontent-mock" {
+  name       = "acontent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acontent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acontent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4548,6 +4575,15 @@ target "bonita-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bonza-digital-cart-xss-mock" {
+  name       = "bonza-digital-cart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bonza-digital-cart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bonza-digital-cart-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bookreview-mock" {
   name       = "bookreview-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4806,6 +4842,15 @@ target "calendar-express-mock" {
   context    = "../docker/calendar-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendar-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calendarix-cal-login-xss-mock" {
+  name       = "calendarix-cal-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendarix-cal-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendarix-cal-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6034,6 +6079,15 @@ target "count-per-day-3434-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "coursems-download-mock" {
+  name       = "coursems-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coursems-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coursems-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cp-creator-mock" {
   name       = "cp-creator-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6211,6 +6265,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-salecat-xss-mock" {
+  name       = "cubecart-salecat-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-salecat-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-salecat-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7222,6 +7285,15 @@ target "dmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dmxready-sdl-mock" {
+  name       = "dmxready-sdl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dmxready-sdl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dmxready-sdl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dnalims-mock" {
   name       = "dnalims-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8077,6 +8149,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "escortservice-sqli-mock" {
+  name       = "escortservice-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/escortservice-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/escortservice-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "esesix-thintune-mock" {
@@ -16202,6 +16283,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paltalk-admin-bot-mock" {
+  name       = "paltalk-admin-bot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paltalk-admin-bot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paltalk-admin-bot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
