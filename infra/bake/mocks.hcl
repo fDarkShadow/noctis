@@ -1656,6 +1656,7 @@ group "default" {
     "phpalbum-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
+    "phpbb-mypage-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -17362,6 +17363,15 @@ target "phpbazar-mock" {
   context    = "../docker/phpbazar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbazar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbb-mypage-mock" {
+  name       = "phpbb-mypage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbb-mypage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbb-mypage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5148,6 +5148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
 
+## phpbb-mypage-mock
+- phpbb-mypage/phpbb-mypage-plugin-id-sqli
+
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 
