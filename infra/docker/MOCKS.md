@@ -3634,6 +3634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
 
+## interleave-xss-mock
+- interleave/basicstats-xss
+
 ## interlogix-truvision-mock
 - interlogix-truvision/default-credentials
 
@@ -3958,6 +3961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-com-redirect-lfi-mock
 - joomla/com-redirect-view-lfi
+
+## joomla-com-resman-xss-mock
+- joomla-com-resman/joomla-com-resman-city-xss
 
 ## joomla-com-some-controller-lfi-mock
 - joomla-com-some/joomla-com-some-controller-lfi
