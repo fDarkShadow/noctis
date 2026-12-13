@@ -4,11 +4,12 @@
 #
 # Detection (QoD 70, read-only): under /amazon and the web root, search.php must answer 200; then
 # GET <dir>/search.php?query=1<script>alert('noctis<random>')</script>&mode=all must answer 200 with that script
-# tag reflected unescaped.
+# tag reflected unescaped, while the same query sent to a random non-existent script of the same directory must
+# not return it (a server that reflects every request is discarded).
 #
 # Ported from OpenVAS/Greenbone NVT 2009/gb_ghostscripter_amazon_shop_mult_vuln.nasl (GPL-2.0-only).
 # Improvement over the NASL: the payload carries a random marker, so a page that happens to contain a fixed
-# script snippet cannot match.
+# script snippet cannot match, and an anti-echo control request rules out servers that echo any request.
 uid: 1ae3a693-8e0f-4e34-9436-615a7403fc68
 name: "GhostScripter Amazon Shop search.php query reflected cross-site scripting"
 description: |
@@ -17,7 +18,8 @@ description: |
 
   This check requests search.php under /amazon and the web root, then sends a search whose query is a script
   tag carrying a random marker. The issue is reported when the reply is HTTP 200 and returns that script tag
-  unescaped. Nothing is written to the target.
+  unescaped, and a control request with the same query to a random non-existent path must not return it,
+  which rules out servers that simply echo every request. Nothing is written to the target.
 cves: []
 severity: high
 category: xss
@@ -36,7 +38,7 @@ steps:
     store_as: sc
     code: |
       let m = "noctis" + rand_hex(6);
-      #{ tag: "<script>alert('" + m + "')</script>" }
+      #{ tag: "<script>alert('" + m + "')</script>", rp: "/noctis" + rand_hex(6) + ".php" }
 
   - id: init-page
     action: set_var
@@ -49,6 +51,11 @@ steps:
   - id: init-resp
     action: set_var
     var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
     var_value: {status: 0, body: ""}
 
   - id: search-page
@@ -70,11 +77,21 @@ steps:
     condition: "page.status == 200"
     store_as: resp
 
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{sc.rp}}?query=1{{sc.tag}}&mode=all"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200"
+    store_as: ctl
+
   - id: verdict
     action: script
     store_as: v
     code: |
-      #{ ok: page.status == 200 && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 }
+      #{ ok: page.status == 200 && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.tag) >= 0) }
 
   - id: report
     action: match
