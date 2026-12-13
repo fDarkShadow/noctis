@@ -17,6 +17,8 @@ NFS_MODE:
                that demands a privileged source port): only the export list proves it.
   world_krb5   /srv/share exported to "*" with sec=krb5 only: MNT returns a handle
                but auth_flavors = [390003] and READDIR as AUTH_SYS -> NFS3ERR_PERM.
+  restricted_open  /srv/share exported to 10.0.0.0/8 only, yet MNT hands out a handle and READDIR lists
+               the files (the client restriction does not keep the scanner out).
   superfluous  empty export list (CVE-1999-0548: NFS server with nothing to serve).
 """
 import os
@@ -89,8 +91,8 @@ def dispatch(msg):
             return accepted(xid, 0, exports_body())
         if proc == 1 and vers == 3:  # MOUNTPROC3_MNT
             path, _ = read_opaque(args, 0)
-            if MODE in ("vuln", "world_krb5") and path == EXPORT_DIR:
-                flavor = 1 if MODE == "vuln" else 390003  # AUTH_SYS / RPCSEC_GSS krb5
+            if MODE in ("vuln", "world_krb5", "restricted_open") and path == EXPORT_DIR:
+                flavor = 390003 if MODE == "world_krb5" else 1  # AUTH_SYS / RPCSEC_GSS krb5
                 return accepted(xid, 0, xdr_u32(0) + xdr_opaque(FHANDLE) + xdr_u32(1) + xdr_u32(flavor))
             return accepted(xid, 0, xdr_u32(13))  # MNT3ERR_ACCES
         if proc == 3:  # MOUNTPROC_UMNT
@@ -98,7 +100,7 @@ def dispatch(msg):
         return accepted(xid, 3)  # PROC_UNAVAIL
     if prog == 100003 and vers == 3 and proc == 16:  # NFSPROC3_READDIR
         fh, _ = read_opaque(args, 0)
-        if MODE == "vuln" and fh == FHANDLE:
+        if MODE in ("vuln", "restricted_open") and fh == FHANDLE:
             return accepted(xid, 0, readdir_body())
         if MODE == "world_krb5" and fh == FHANDLE:
             return accepted(xid, 0, xdr_u32(1) + xdr_u32(0))  # NFS3ERR_PERM

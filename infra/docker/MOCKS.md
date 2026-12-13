@@ -4187,6 +4187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nforum/CVE-2009-0882
 
 ## nfs-mock
+- general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
 ## nisd-mock
