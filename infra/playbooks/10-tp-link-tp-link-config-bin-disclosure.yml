@@ -1,0 +1,10 @@
+---
+- name: "tp-link-config-bin-disclosure — TP-Link config.bin disclosure"
+  hosts: tp_link_config_bin_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "tp-link-config-bin-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tp-link/tp-link-config-bin-disclosure.yaml"
+  roles:
+    - common_docker

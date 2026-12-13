@@ -1,0 +1,10 @@
+---
+- name: "mongodb-webadmin-info — MongoDB HTTP status interface exposes server information"
+  hosts: mongodb_webadmin_info
+  gather_facts: false
+  vars:
+    cve_id: "mongodb-webadmin-info"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mongodb/mongodb-webadmin-info.yaml"
+  roles:
+    - common_docker
