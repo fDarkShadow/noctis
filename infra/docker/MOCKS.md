@@ -3305,6 +3305,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mambo-site-server-mock
 - mambo-site-server/CVE-2003-1204
+- mambo-site-server/CVE-2003-1205
 
 ## manageengine-10189-mock
 - manageengine/CVE-2020-10189
