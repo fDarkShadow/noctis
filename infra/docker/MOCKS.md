@@ -6705,6 +6705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
 
+## tecomat-foxtrot-mock
+- tecomat-foxtrot/tecomat-foxtrot-default-credentials
+
 ## teekai-2055-mock
 - teekai-tracking-online/CVE-2002-2055
 
