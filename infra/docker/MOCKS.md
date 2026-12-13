@@ -7982,6 +7982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-flash-album-gallery-mock
 - wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read
 
+## wp-flexolio-thumb-xss-mock
+- wordpress/wp-flexolio-thumb-xss
+
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 
