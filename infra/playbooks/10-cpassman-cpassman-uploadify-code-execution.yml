@@ -1,0 +1,10 @@
+---
+- name: "cpassman-uploadify-code-execution — cPassMan uploadify code execution"
+  hosts: cpassman_uploadify
+  gather_facts: false
+  vars:
+    cve_id: "cpassman-uploadify-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cpassman/cpassman-uploadify-code-execution.yaml"
+  roles:
+    - common_docker

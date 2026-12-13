@@ -1,0 +1,267 @@
+# Xataface WebAuction <= 0.3.6 / Librarian DB <= 0.2 — index.php -lang local file inclusion, -table SQL injection and -lang XSS
+#
+# The Xataface applications built on index.php take the -lang parameter into a file path (a null byte cuts the
+# suffix, PHP before 5.3.4), print MySQL's error text for a stray quote in -table and reflect -lang unescaped.
+#
+# Detection (benign, read-only), per install folder (/webauction, /librariandb, web root): index.php must be a
+# WebAuction or Librarian DB page (">WebAuction</" or "Books - Dataface Application<"); then
+#   - file inclusion: -lang=../../../../../../../../../etc/passwd%00 (and windows/win.ini for Windows) must print
+#     the file, while the same request for an absent random file must not print a file signature;
+#   - SQL injection: -table=' must print "The mysql error returned was" while -table=books must not;
+#   - XSS: -lang="<b id="noctis<token>"> (an inert random tag, nothing can run) must come back unescaped.
+# QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_xadataface_webauction_n_librariandb_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.801981, GPL-2.0-only). No CVE is assigned.
+uid: ca1893f6-f8c4-4426-9660-3d9762d9863b
+name: "Xataface WebAuction and Librarian DB file inclusion, SQL injection and cross-site scripting"
+description: |
+  The WebAuction (0.3.6 and earlier) and Librarian DB (0.2 and earlier) Xataface applications use the -lang
+  parameter of index.php in a file path, show database errors for a stray quote in -table and reflect -lang
+  without escaping. Under /webauction, /librariandb and the web root, the check first confirms a WebAuction or
+  Librarian DB page, then reports file inclusion when a traversal path ending in /etc/passwd%00 (or
+  windows/win.ini) prints the file while a request for an absent random file does not, SQL injection when
+  -table with a stray quote prints MySQL's error while a plain table name does not, and cross-site scripting
+  when an inert per-run HTML tag in -lang comes back unescaped. Nothing is written on the target.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [xataface, webauction, librariandb, php, lfi, sqli, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/48552"
+  # Greenbone/OpenVAS NASL: 2011/gb_xadataface_webauction_n_librariandb_mult_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit_lfi
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/webauction", "/librariandb", ""]
+
+  - id: init-hit-sqli
+    action: set_var
+    var_name: hit_sqli
+    var_value: false
+
+  - id: init-hit-xss
+    action: set_var
+    var_name: hit_xss
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-is-app
+    action: set_var
+    var_name: is_app
+    var_value: false
+
+  - id: init-passwd-r
+    action: set_var
+    var_name: passwd_r
+    var_value: {banner: ""}
+
+  - id: init-winini-r
+    action: set_var
+    var_name: winini_r
+    var_value: {banner: ""}
+
+  - id: init-ctrl-r
+    action: set_var
+    var_name: ctrl_r
+    var_value: {banner: ""}
+
+  - id: init-sqli-r
+    action: set_var
+    var_name: sqli_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-sqli-c
+    action: set_var
+    var_name: sqli_c
+    var_value: {status: 0, body: ""}
+
+  - id: init-xss-r
+    action: set_var
+    var_name: xss_r
+    var_value: {status: 0, body: ""}
+
+  - id: front-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: front
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      front.status == 200 && (b.contains(">WebAuction</") || b.contains("Books - Dataface Application<"))
+    store_as: is_app
+
+  - id: lfi-passwd
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?-table=books&-action=browse_by_cat&-cursor=0&-skip=0&-limit=30&-mode=list&-lang=../../../../../../../../../etc/passwd%00 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: "is_app == true"
+    store_as: passwd_r
+
+  - id: lfi-passwd-check
+    action: match
+    source: passwd_r.banner
+    pattern: "(?m)(?:^|>)root:[^:\\r\\n]*:0:[01]:"
+    condition: "is_app == true"
+    on_match:
+      set_vars:
+        hit_lfi: "etc/passwd"
+
+  - id: lfi-winini
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?-table=books&-action=browse_by_cat&-cursor=0&-skip=0&-limit=30&-mode=list&-lang=../../../../../../../../../windows/win.ini%00 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_app == true && hit_lfi == ""'
+    store_as: winini_r
+
+  - id: lfi-winini-check
+    action: match
+    source: winini_r.banner
+    pattern: "(?i)(; for 16-bit app support|\\[fonts\\])"
+    condition: 'is_app == true && hit_lfi == ""'
+    on_match:
+      set_vars:
+        hit_lfi: "windows/win.ini"
+
+  - id: lfi-control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?-table=books&-action=browse_by_cat&-cursor=0&-skip=0&-limit=30&-mode=list&-lang=../../../../../../../../../noctis-absent-{{tok}}/{{hit_lfi}}%00 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_app == true && hit_lfi != ""'
+    store_as: ctrl_r
+
+  - id: lfi-control-check
+    action: match
+    source: ctrl_r.banner
+    pattern: "(?i)((?m:(?:^|>)root:[^:\\r\\n]*:0:[01]:)|; for 16-bit app support|\\[fonts\\])"
+    condition: 'is_app == true && hit_lfi != ""'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: sqli-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?-table=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "is_app == true"
+    store_as: sqli_r
+
+  - id: sqli-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?-table=books"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "is_app == true"
+    store_as: sqli_c
+
+  - id: sqli-check
+    action: script
+    condition: "is_app == true"
+    code: |
+      let a = if type_of(sqli_r.body) == "string" { sqli_r.body } else { "" };
+      let c = if type_of(sqli_c.body) == "string" { sqli_c.body } else { "" };
+      let m = "The mysql error returned was";
+      sqli_r.status > 0 && sqli_c.status > 0 && a.contains(m) && !c.contains(m)
+    store_as: hit_sqli
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?-table=books&-action=browse_by_cat&-cursor=0&-skip=0&-limit=30&-mode=list&-lang=%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "is_app == true"
+    store_as: xss_r
+
+  - id: xss-check
+    action: script
+    condition: "is_app == true"
+    code: |
+      let b = if type_of(xss_r.body) == "string" { xss_r.body } else { "" };
+      xss_r.status == 200 && b.contains("\"><b id=\"noctis" + tok + "\">")
+    store_as: hit_xss
+
+  - id: report-lfi
+    action: match
+    source: hit_lfi
+    pattern: "^.+$"
+    condition: 'is_app == true && hit_lfi != "" && ctrl_r.banner != "" && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "Xataface WebAuction / Librarian DB -lang local file inclusion"
+        description: "The -lang parameter of index.php under {{dir}} is used in a file path: a traversal ending in {{hit_lfi}}%00 printed that file, while a request for an absent file did not. Any file the web server user can read can be disclosed."
+        remediation: "Upgrade WebAuction or Librarian DB (and its bundled Xataface) to a release that validates -lang, and run PHP 5.3.4 or later so that NUL bytes in paths are rejected."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?-lang=../../../../../../../../../{{hit_lfi}}%00 printed {{hit_lfi}}; the control request for an absent file did not"
+
+  - id: report-sqli
+    action: match
+    source: tok
+    pattern: "^.+$"
+    condition: "hit_sqli == true"
+    on_match:
+      finding:
+        title: "Xataface WebAuction / Librarian DB -table SQL injection"
+        description: "The -table parameter of index.php under {{dir}} reaches an SQL query unquoted: a stray quote printed MySQL's error message, while a plain table name did not."
+        remediation: "Upgrade WebAuction or Librarian DB to a release that validates -table, and turn off database error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?-table=' printed 'The mysql error returned was'; -table=books did not"
+
+  - id: report-xss
+    action: match
+    source: tok
+    pattern: "^.+$"
+    condition: "hit_xss == true"
+    on_match:
+      finding:
+        title: "Xataface WebAuction / Librarian DB -lang cross-site scripting"
+        description: "The -lang parameter of index.php under {{dir}} is reflected without escaping: an inert tag closing the attribute came back as markup, so script could be injected the same way."
+        remediation: "Upgrade WebAuction or Librarian DB to a release that escapes -lang."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?-lang=\"><b id=\"noctis{{tok}}\"> reflected the tag unescaped"
+      stop: true

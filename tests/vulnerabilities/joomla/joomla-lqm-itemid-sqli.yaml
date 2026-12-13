@@ -1,0 +1,98 @@
+# Joomla! com_lqm "Itemid" SQL injection (no CVE)
+#
+# The LQM component (index.php?option=com_lqm) pastes the Itemid parameter into an SQL query, so a quote breaks
+# the query and the page prints the MySQL error.
+#
+# Detection (QoD 75, nothing is changed), per Joomla! location (web root, /joomla):
+#   1. Control: GET <dir>/index.php?option=com_lqm&query=68&name=jsession_test&Itemid=<random number> must
+#      answer without a MySQL error.
+#   2. GET the same URL with Itemid=' : "error in your SQL syntax;" in a page that mentions Joomla while the
+#      control had none proves the injection. A server that prints the error for every request fails the
+#      control.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_joomla_com_lqm_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: a no-injection control.
+uid: 53549264-de5d-4ecb-89a7-a3af8e702d6d
+name: "Joomla! LQM component (com_lqm) Itemid parameter SQL injection"
+description: |
+  The LQM component (com_lqm) for Joomla! builds an SQL query from the Itemid parameter without escaping it.
+  Under the web root and /joomla, this check requests the component with a plain number, then with a single
+  quote, and reports the site when only the second reply is a Joomla! page carrying a MySQL syntax error.
+  The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, php, mysql, sqli, error-based, com_lqm]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=com_lqm"
+  # OpenVAS/Greenbone NASL 2012/gb_joomla_com_lqm_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ n: "" + rand_int(100000, 999999) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/joomla"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_lqm&query=68&name=jsession_test&Itemid={{g.n}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_lqm&query=68&name=jsession_test&Itemid=%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, "error in your SQL syntax;") < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let e_inj = stridx(b, "error in your SQL syntax;") >= 0 && stridx(tolower(b), "joomla") >= 0;
+      let e_ctl = stridx(c, "error in your SQL syntax;") >= 0;
+      #{ ok: inj.status == 200 && e_inj && !e_ctl }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla! LQM component Itemid SQL injection"
+        description: "A quote in the Itemid parameter of the LQM component (com_lqm) produced a MySQL error, while a request with a plain number did not: the value reaches an SQL query unescaped."
+        remediation: "Remove or update the LQM component; if no fixed release exists, uninstall it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php?option=com_lqm&query=68&name=jsession_test&Itemid=' returned a MySQL error; Itemid={{g.n}} did not"
+      stop: true
