@@ -1,0 +1,10 @@
+---
+- name: "uhttp-directory-traversal — uHTTP Server directory traversal"
+  hosts: uhttp_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "uhttp-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/uhttp/uhttp-directory-traversal.yaml"
+  roles:
+    - common_docker

@@ -7507,6 +7507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
+## uhttp-traversal-mock
+- uhttp/uhttp-directory-traversal
+
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal
 
