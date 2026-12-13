@@ -1083,6 +1083,7 @@ group "default" {
     "joomla-jomtube-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
+    "joomla-joomshopping-wfl-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
@@ -12422,6 +12423,15 @@ target "joomla-joomradio-mock" {
   context    = "../docker/joomla-joomradio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-joomradio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joomshopping-wfl-mock" {
+  name       = "joomla-joomshopping-wfl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomshopping-wfl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomshopping-wfl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

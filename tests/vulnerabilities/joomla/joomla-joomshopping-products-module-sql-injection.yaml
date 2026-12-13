@@ -1,0 +1,93 @@
+# Joomla! JoomShopping module mod_jshopping_products_wfl 'id' SQL injection (no CVE)
+#
+# modules/mod_jshopping_products_wfl/js/settings.php?id=' pastes the id value unescaped into a query, so a quote makes
+# the database answer with its syntax error, which the script prints.
+#
+# Detection (error-based, QoD 75, category sqli) for the web root and /joomla: id=' + random tag must return "You have an
+# error in your SQL syntax" together with the tag. Control: the same request without the quote (id=<tag>) must NOT
+# return that error, so a server that prints the error for every request is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_joomla_joomshopping_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement: random tag and a quote-less control request.
+uid: ccf6834a-4984-4c17-a77b-d77db61421f4
+name: "Joomla! JoomShopping products module id SQL injection"
+description: |
+  The settings.php script of the JoomShopping products module (mod_jshopping_products_wfl) for Joomla! does not
+  escape the id request parameter before it is used in a database query, so a remote attacker can inject SQL.
+
+  In the web root and in /joomla the test sends the id parameter with a quote followed by a random tag and
+  reports the site when the page carries the database syntax error that echoes the tag, while the same request
+  without the quote returns no such error. No data is read or changed.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomshopping, mod_jshopping_products_wfl, php, mysql, sqli, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tag: "NOCTIS-" + rand_hex(6) }
+    store_as: g
+
+  - id: init-e
+    action: set_var
+    var_name: e
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: quoted
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/modules/mod_jshopping_products_wfl/js/settings.php?id=%27{{g.tag}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: e
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/modules/mod_jshopping_products_wfl/js/settings.php?id={{g.tag}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "e.status > 0"
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let eb = if type_of(e.body) == "string" { e.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let m = "You have an error in your SQL syntax";
+      #{ hit: e.status > 0 && c.status > 0 && eb.contains(m) && eb.contains(g.tag) && !cb.contains(m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Joomla! JoomShopping products module id SQL injection"
+        description: "The id parameter of mod_jshopping_products_wfl/js/settings.php made the database return a syntax error that echoes the injected tag, while the same request without a quote returned none. The parameter is injectable."
+        remediation: "Remove or update the JoomShopping products module (mod_jshopping_products_wfl) and turn off database error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/modules/mod_jshopping_products_wfl/js/settings.php, id parameter: database syntax error returned for a quoted value"
+      stop: true
