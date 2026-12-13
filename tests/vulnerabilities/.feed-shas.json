@@ -179,6 +179,7 @@
   "asustor/CVE-2018-11509.yaml": "4d2fbfd17b62416826d09cb5fbdef462b47e8209dbe043e7ae5253b72bba765e",
   "asustor/asustor-adm-auth-bypass.yaml": "853c69ec5ba9e9f3ad5d7d7c390822faec33204544a68aa5644bb436acb5fa7a",
   "asustor/asustor-adm-snmp-password-disclosure.yaml": "dd2772d793f062de53032347f89d2206742e55813bb66bf0f3e98ddc03b0cde1",
+  "at-tftp/at-tftp-dir-traversal.yaml": "5ff87944dbfd1f9d77371078fe1b71eea895c2710fb7a2606d3b0259f5164b9d",
   "atcom-pbx/atcom-pbx-auth-bypass.yaml": "ff761b423fc8d7331d1822c5bb0c66b1a561018fc0eef621eb52a31cae87e215",
   "athena-web-registration/CVE-2004-1782.yaml": "953e544348e2883d5721b7d89797a9267493ac32461e7149307a46446e33c324",
   "atlassian-bamboo/CVE-2016-5229.yaml": "3f8ede6290f723b821b3431cd260fcad7f7aa0deb649a6eccc9cb0fd4da2097c",

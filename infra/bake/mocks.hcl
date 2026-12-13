@@ -166,6 +166,7 @@ group "default" {
     "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
+    "at-tftp-mock",
     "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
@@ -4430,6 +4431,14 @@ target "asustor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asustor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "at-tftp-mock" {
+  name       = "at-tftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/at-tftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/at-tftp-mock:${variant}"]
 }
 
 target "atcom-pbx-auth-bypass-mock" {
