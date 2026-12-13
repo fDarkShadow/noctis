@@ -2543,6 +2543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
+## freefloat-ftp-mock
+- freefloat-ftp/freefloat-ftp-cwd-traversal
+
 ## freenac-mock
 - freenac/CVE-2012-6559
 

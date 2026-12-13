@@ -813,6 +813,7 @@ group "default" {
     "free-directory-script-mock",
     "free-hosting-manager-mock",
     "freebsd-telnetd-mock",
+    "freefloat-ftp-mock",
     "freenac-mock",
     "freenas-mock",
     "freepbx-hotelwakeup-mock",
@@ -10196,6 +10197,15 @@ target "freebsd-telnetd-mock" {
   context    = "../docker/freebsd-telnetd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freebsd-telnetd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freefloat-ftp-mock" {
+  name       = "freefloat-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freefloat-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freefloat-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

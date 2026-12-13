@@ -852,6 +852,7 @@
   "free-directory-script/CVE-2008-6305.yaml": "98177c8e77dc6a22d32f8d7bde8a26795e7b6a906cd667a10747ba9c484a84ef",
   "free-hosting-manager/clients-packages-id-sqli.yaml": "daedf7607eae5e6abc997ac082489ae5ee9a8dc19021b72e2e64693822e4b800",
   "freebsd/CVE-2011-4862.yaml": "9635fe9885135af48f74448aa1f44eab9611f05497b6e8d99307b21926436b49",
+  "freefloat-ftp/freefloat-ftp-cwd-traversal.yaml": "61ed18691d1747b3a6b2b84f557070af8e704d155c3e7d19991db2db8ac07e16",
   "freenac/CVE-2012-6559.yaml": "58d1c50d106b22594a8f4cefe78dbe92046fad678187d6667fe2bdfc6741df8a",
   "freenas/CVE-2010-20059.yaml": "d08d400e77f81ed2924721795125a0f9d879723710ce9ccc4d2e493b7c6afc59",
   "freepbx/CVE-2012-4870.yaml": "cffd054b1e374ce19ce57f20aea456282d8f14a20ac5b37d076e7a7805118f28",
