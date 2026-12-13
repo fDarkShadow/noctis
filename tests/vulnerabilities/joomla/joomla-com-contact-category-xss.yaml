@@ -1,0 +1,119 @@
+# Joomla! <= 1.6.3 com_contact category view Itemid reflected cross-site scripting (no CVE)
+#
+# The com_contact category view of Joomla! 1.6.3 and earlier writes the Itemid request parameter into the page
+# without encoding the double quote, so a value that closes the attribute and opens a <script> element comes back
+# as markup (reflected cross-site scripting).
+#
+# Detection (QoD 75, read-only), per candidate Joomla directory (web root, /joomla, /cms):
+#   1. A baseline GET <dir>/index.php answers 200 and carries the Joomla! generator tag.
+#   2. GET <dir>/index.php?option=com_contact&view=category&catid=26&id=36&Itemid=-1"><script>noctis<random></script>
+#      answers 200 and contains "><script>noctis<random></script> unencoded.
+#   3. Witness: the same value in an unrelated parameter must NOT be reflected, so servers that echo any query
+#      value are discarded. The script body is a random identifier, never alert() or a real payload.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_joomla_mult_xss_vuln_jun11.nasl (GPL-2.0-only);
+# improvements: a random marker instead of alert(/XSS-Testing/), a Joomla! baseline and an echo-server witness.
+uid: 2ee8352b-b3c1-406e-aa52-08fecbaacb21
+name: "Joomla! com_contact category view reflected cross-site scripting"
+description: |
+  The com_contact category view of Joomla! 1.6.3 and earlier inserts the Itemid parameter into the page without
+  encoding double quotes, which allows reflected cross-site scripting against site visitors.
+
+  Under the usual locations (web root, /joomla, /cms), this check first requests index.php and requires a 200 reply
+  carrying the Joomla! generator tag. It then requests the contact category view with an Itemid that closes the
+  attribute and opens a script element holding a random identifier, and reports the issue when the reply contains
+  that element unencoded. The same value in an unrelated parameter must not be reflected, otherwise the server is
+  only echoing its query and nothing is reported. Nothing is written to the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [joomla, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, mark: "\"><script>" + m + "</script>" }
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/joomla", "/cms"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_contact&view=category&catid=26&id=36&Itemid=-1%22%3E%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && stridx(base_resp.body, "Joomla!") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_contact&view=category&catid=26&id=36&Itemid=-1&nosearch=%22%3E%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.mark) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && wit_resp.status == 200
+            && stridx(b, "Joomla!") >= 0 && stridx(x, "Joomla!") >= 0
+            && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 && stridx(w, q.mark) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla! com_contact category view reflected cross-site scripting"
+        description: "The Itemid parameter of the Joomla! com_contact category view came back in the page with its double quote unencoded and a script element intact, while the same value in an unrelated parameter did not: the value is inserted into the page without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Upgrade Joomla! to a release newer than 1.6.3 that encodes request parameters in the contact views."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php?option=com_contact&view=category with Itemid=-1\"><script><marker></script> reflected the script element unencoded on a Joomla! page; the same value in another parameter was not reflected"
+      stop: true

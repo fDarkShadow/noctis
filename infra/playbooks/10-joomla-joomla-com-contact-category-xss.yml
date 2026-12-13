@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-contact-category-xss — Joomla! com_contact category view reflected cross-site scripting"
+  hosts: jcc_xss
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-contact-category-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-contact-category-xss.yaml"
+  roles:
+    - common_docker
