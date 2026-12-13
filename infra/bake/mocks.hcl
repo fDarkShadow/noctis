@@ -3124,6 +3124,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
+    "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wu-imapd-1782-mock",
@@ -31201,6 +31202,14 @@ target "wptouch-redirect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wptouch-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "writesrv-mock" {
+  name       = "writesrv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/writesrv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/writesrv-mock:${variant}"]
 }
 
 target "wsn-software-directory-3820-mock" {
