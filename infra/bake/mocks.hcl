@@ -136,6 +136,7 @@ group "default" {
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
+    "aphpkb-login-xss-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-lostpass-mock",
@@ -4487,6 +4488,15 @@ target "aphpkb-4212-mock" {
   context    = "../docker/aphpkb-4212-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aphpkb-4212-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aphpkb-login-xss-mock" {
+  name       = "aphpkb-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aphpkb-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aphpkb-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
