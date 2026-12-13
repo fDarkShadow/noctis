@@ -595,6 +595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-verifycode-mock
+- avtech/ip-camera-default-credentials
+
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
 
@@ -3239,6 +3242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
 
+## interlogix-truvision-mock
+- interlogix-truvision/default-credentials
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
@@ -5380,6 +5386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-userstat-command-exec-mock
 - openwebmail/openwebmail-userstat-command-exec
 
+## openwga-contentmanager-mock
+- openwga/openwga-contentmanager-user-agent-xss
+
 ## openx-mock
 - openx/CVE-2013-4211
 - openx/CVE-2014-2230
@@ -5647,6 +5656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
+## pearl-ip-camera-mock
+- pearl-ip-camera/pearl-ip-camera-default-credentials
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
@@ -5911,6 +5923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
 
+## phpmongodb-mock
+- phpmongodb/phpmongodb-index-pathinfo-xss
+
 ## phpmyadmin-1902-mock
 - phpmyadmin/CVE-2012-1902
 
@@ -6133,11 +6148,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
 
+## planet-ip-camera-mock
+- planet/planet-ip-camera-default-credentials
+
 ## planex-mock
 - planex/CVE-2017-12574
 
 ## plantvisor-mock
 - plantvisor/CVE-2011-3487
+
+## play-framework-mock
+- play-framework/play-framework-public-traversal
 
 ## playsms-mock
 - playsms/CVE-2004-2263
@@ -7379,6 +7400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tdiary-mock
 - tdiary/CVE-2010-0726
 
+## teachpress-feed-root-lfi-mock
+- wordpress-teachpress/teachpress-feed-root-lfi
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 
@@ -8121,6 +8145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webid-getthumb-mock
 - webid/getthumb-file-disclosure
 
+## webid-include-path-mock
+- webid/webid-loader-include-path-lfi
+
 ## webid-loader-1046-mock
 - webid/webid-loader-js-path-traversal
 
@@ -8603,6 +8630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
+
+## wp-kento-post-view-counter-geo-xss-mock
+- wordpress/wp-kento-post-view-counter-geo-xss
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537

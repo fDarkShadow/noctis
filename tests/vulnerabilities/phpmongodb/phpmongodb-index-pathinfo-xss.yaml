@@ -1,0 +1,92 @@
+# PHPmongoDB 1.0.0 index.php PATH_INFO reflected cross-site scripting (no CVE)
+#
+# index.php of PHPmongoDB 1.0.0 prints the PATH_INFO appended after the script name into the sign-in page
+# without escaping it, so a value that closes the attribute can add a script tag.
+#
+# Detection (QoD 75, read-only): under the web root, /phpmongodb and /mongodb,
+# GET /index.php/"><script>alert('noctis<random>')</script> (quote, angle brackets percent-encoded) must return
+# the script tag unescaped in a page that identifies itself as PHPmongoDB (the three markers of the original
+# check: content="mongoDB, PHPmongoDB.org, >Sign In), while the same suffix on a random script of the same
+# directory must not be reflected (a server that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_phpmongodb_mult_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of document.cookie and a control request on an absent script.
+uid: 232eac6d-3b54-46c6-91b2-767edce92369
+name: "PHPmongoDB index.php PATH_INFO reflected cross-site scripting"
+description: |
+  PHPmongoDB 1.0.0 reflects the path appended after index.php into its sign-in page without escaping it,
+  which allows cross-site scripting.
+
+  This check requests index.php with a suffix that closes the attribute and adds a script tag carrying a random
+  marker, under the web root, /phpmongodb and /mongodb. The issue is reported when the reply identifies itself
+  as PHPmongoDB and returns the script tag unescaped, while the same suffix after a random absent script is
+  not reflected. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpmongodb, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "%22%3E%3Cscript%3Ealert(%27" + m + "%27)%3C/script%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/phpmongodb", "/mongodb"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/index.php/{{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}/{{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(resp.body, "PHPmongoDB.org") >= 0 && stridx(resp.body, "content=\"mongoDB") >= 0 && stridx(resp.body, ">Sign In") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PHPmongoDB index.php PATH_INFO reflected cross-site scripting"
+        description: "A request to index.php with a script tag appended as PATH_INFO returned the tag unescaped in a PHPmongoDB page: the path is reflected and the page is open to cross-site scripting."
+        remediation: "Escape the request path in the sign-in page, or replace PHPmongoDB, which is no longer maintained, and keep it off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/index.php/\"><script>alert('marker')</script> reflected the script tag unescaped in a PHPmongoDB page"
+      stop: true
