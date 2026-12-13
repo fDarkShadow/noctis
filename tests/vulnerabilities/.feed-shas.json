@@ -1696,6 +1696,7 @@
   "openbb/openbb-read-sqli-member-xss.yaml": "67772a7da880e47633c05f9c21c07adfb828671932636a576c0fc07bb51dfefc",
   "opencart/CVE-2009-1621.yaml": "123e30110e7eb2ce3a6c0e1ad17fa83fe5e8994c0a12bd5289d3de86032ea8db",
   "opencart/CVE-2010-0956.yaml": "07949bb374120b3cdc38aa4d3c693a7466abcac04ff3f3debee7b34846616502",
+  "opencart/opencart-error-log-exposure.yaml": "2d14f153cdbcf7297019e5a27ae8057b7d45515a98434d3d628942f27e223c2c",
   "opencast/opencast-default-credentials.yaml": "6196e0fee5dc688e4611bb4b18dae7ac25788f0179c4e684e663592b4b065e90",
   "opencimetiere/CVE-2010-1944.yaml": "29c12d40fbddc48fd739b71339f090a78916e4657f456f721df16f57af4ecc88",
   "opendocman/CVE-2009-3789.yaml": "9cbe050a9f970942ab335828d0d50fc73e6f3b42cd069ddc60aa9659fd6d6330",

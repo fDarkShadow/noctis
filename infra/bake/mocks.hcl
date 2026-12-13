@@ -1549,6 +1549,7 @@ group "default" {
     "open-xchange-mock",
     "openbb-mock",
     "opencart-1621-mock",
+    "opencart-error-log-mock",
     "opencart-mock",
     "opencast-login-mock",
     "opencatalogue-mock",
@@ -16542,6 +16543,15 @@ target "opencart-1621-mock" {
   context    = "../docker/opencart-1621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-1621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-error-log-mock" {
+  name       = "opencart-error-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-error-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-error-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
