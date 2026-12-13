@@ -2393,6 +2393,7 @@ group "default" {
     "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
+    "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
     "typo3-mock",
@@ -24224,6 +24225,15 @@ target "twonky-7171-mock" {
   context    = "../docker/twonky-7171-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-7171-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twonky-console-mock" {
+  name       = "twonky-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twonky-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twonky-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
