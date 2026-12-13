@@ -1,0 +1,92 @@
+# Ganesha Digital Library (GDL) — reflected cross-site scripting in the search keyword parameter
+#
+# gdl.php of Ganesha Digital Library prints the keyword parameter of its search module into the result page
+# without escaping it, so a value that closes the attribute can add a script tag.
+#
+# Detection (QoD 70, read-only): under the web root, /gdl and /diglib, GET /gdl.php?mod=search&action=folks&
+# keyword=''"><script>alert('noctis<random>')</script>&type=all&submit=OK must return a page that carries the
+# script tag unescaped and names GDL ("GDL" in the page, as the source checks), while the same query on a
+# random script of the same directory must not return it (a server that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_gdl_mult_xss_sqli_n_dir_trav_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker and a control request rules out echo servers.
+uid: b1fe1ad2-1380-49d6-aebb-bb2d3283e53b
+name: "Ganesha Digital Library search keyword reflected cross-site scripting"
+description: |
+  The search module of Ganesha Digital Library (gdl.php) reflects its keyword parameter into the result page
+  without escaping it, which allows cross-site scripting.
+
+  This check requests gdl.php under the web root and the common install directories with a keyword that
+  closes the attribute and adds a script tag carrying a random marker. The issue is reported when the reply
+  names GDL and returns the script tag unescaped, while a control request to a random script of the same
+  directory does not return it. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [gdl, ganesha-digital-library, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2014/gb_gdl_mult_xss_sqli_n_dir_trav_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "%27%27%22%3E%3Cscript%3Ealert('" + m + "')%3C/script%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/gdl", "/diglib"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/gdl.php?mod=search&action=folks&keyword={{sc.enc}}&type=all&submit=OK"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?mod=search&action=folks&keyword={{sc.enc}}&type=all&submit=OK"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(resp.body, "GDL") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Ganesha Digital Library search keyword reflected cross-site scripting"
+        description: "A request to gdl.php with a script tag in the search keyword parameter returned the tag unescaped: the parameter is reflected and the page is open to cross-site scripting."
+        remediation: "Update Ganesha Digital Library to a release that escapes the search keyword, or remove it from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/gdl.php?mod=search&action=folks&keyword=''\"><script>alert('marker')</script> reflected the script tag unescaped in a GDL page"
+      stop: true
