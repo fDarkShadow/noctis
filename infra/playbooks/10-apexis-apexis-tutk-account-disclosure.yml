@@ -1,0 +1,10 @@
+---
+- name: "apexis-tutk-account-disclosure — Apexis IP camera get_tutk_account.cgi account disclosure"
+  hosts: apexis_tutk_account_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "apexis-tutk-account-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apexis/apexis-tutk-account-disclosure.yaml"
+  roles:
+    - common_docker
