@@ -7222,6 +7222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## refbase-mock
 - refbase/CVE-2015-6007
 
+## register-plus-redux-xss-mock
+- wordpress-register-plus-redux/register-plus-redux-register-form-xss
+
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 

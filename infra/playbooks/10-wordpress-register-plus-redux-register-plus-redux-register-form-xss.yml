@@ -1,0 +1,10 @@
+---
+- name: "register-plus-redux-register-form-xss — Register Plus Redux registration form XSS"
+  hosts: register_plus_redux_xss
+  gather_facts: false
+  vars:
+    cve_id: "register-plus-redux-register-form-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-register-plus-redux/register-plus-redux-register-form-xss.yaml"
+  roles:
+    - common_docker
