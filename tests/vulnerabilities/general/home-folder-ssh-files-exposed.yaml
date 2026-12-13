@@ -1,0 +1,116 @@
+# Linux home folder SSH files reachable over HTTP (no CVE)
+#
+# A web server whose document root is (or maps to) a Linux user's home folder serves the files of the .ssh directory:
+# authorized_keys, known_hosts, ssh client config and the public / private key files.
+#
+# Detection (QoD 70, read-only GET requests, one per well-known file name):
+#   1. GET /.ssh/<file> must answer 200 with content that has the format of that file (key header, key type prefix or
+#      ssh client directives).
+#   2. Control: GET /.ssh/<random name> must not match the same format, so a catch-all server is not reported.
+# The evidence names the file only, never its content.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/sw_home_folder_accessible.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.111108); covers the .ssh file list shown in the plugin source; improvement: 200 status
+# requirement and nonexistent-file control.
+uid: 5129e5fe-8a6c-44c3-824a-08330d490f60
+name: "Linux home folder SSH files accessible over HTTP"
+description: |
+  The web server exposes files of a Linux home folder, the .ssh directory with its keys, authorized_keys,
+  known_hosts or client configuration. Private keys served over HTTP let anyone who fetches them log in as the
+  user.
+
+  The test requests the usual file names under /.ssh/ and reports the finding when a 200 reply has the format of
+  the file requested (key header, key type prefix or ssh client directives). A request for a random file name in the
+  same directory must not match that format. The requests only read and the file content is never copied into the
+  finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [exposure, ssh, home-folder, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information"
+  # OpenVAS/Greenbone NASL 2016/sw_home_folder_accessible.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: f
+      over: ["authorized_keys", "known_hosts", "config", "id_rsa", "id_rsa.pub", "id_dsa", "id_dsa.pub", "id_ecdsa", "id_ecdsa.pub", "id_ed25519", "id_ed25519.pub"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/.ssh/{{f}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let k = "(ecdsa-sha2-nistp256|ssh-rsa|ssh-dsa|ssh-dss|ssh-ed25519)";
+      let priv = "(?m)^-----(BEGIN|END) (RSA |DSA |EC |ENCRYPTED |OPENSSH )?PRIVATE KEY-----";
+      let p = "";
+      if f == "authorized_keys" || f == "known_hosts" { p = "(?m)" + k + " " }
+      if f == "config" { p = "(?m)^\\s*(Host \\S+|(HostName|LogLevel|Compression|IdentityFile|ForwardAgent|ForwardX11|ForwardX11Trusted|ProxyCommand|LocalForward) )" }
+      if f == "id_rsa" || f == "id_dsa" || f == "id_ecdsa" || f == "id_ed25519" { p = priv }
+      if f == "id_rsa.pub" { p = "(?m)^ssh-rsa " }
+      if f == "id_dsa.pub" { p = "(?m)^ssh-dss " }
+      if f == "id_ecdsa.pub" { p = "(?m)^ecdsa-sha2-nistp256 " }
+      if f == "id_ed25519.pub" { p = "(?m)^ssh-ed25519 " }
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ p: p, hit: r.status == 200 && p != "" && ereg(p, b) }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/.ssh/{{g.rnd}}"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: pt.hit && c.status > 0 && !ereg(pt.p, cb) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Linux home folder SSH file accessible over HTTP"
+        description: "A file of the .ssh directory of a Linux home folder was returned over HTTP, while a random file name in the same directory did not match that file format."
+        remediation: "Do not use a home folder as the web root. Remove the .ssh files from the web server's reach, and regenerate any private key that was served."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /.ssh/{{f}} on port {{port}} returned a 200 reply in the format of that SSH file"
+      stop: true

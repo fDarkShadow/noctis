@@ -1,0 +1,10 @@
+---
+- name: "struts-config-browser-exposed — Struts config-browser exposed"
+  hosts: struts_config_browser_exposed
+  gather_facts: false
+  vars:
+    cve_id: "struts-config-browser-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/struts/struts-config-browser-exposed.yaml"
+  roles:
+    - common_docker

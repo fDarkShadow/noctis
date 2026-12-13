@@ -1,0 +1,139 @@
+# Apache Struts Config Browser plugin exposed (no CVE)
+#
+# The Struts config-browser plugin lists the actions, results and interceptors
+# of the application at /config-browser/index.action. It is meant for
+# development only; left enabled it hands an attacker the application map.
+#
+# Detection (benign, read-only): for each usual application folder, GET
+# <dir>/config-browser/index.action (then /config-browser/index) must answer 200
+# with a page whose text holds "Struts Configuration Browser > ". QoD 75.
+#
+# Improvement over the reference check (2021/apache/gb_struts_config_browser_plugin_exposed_http.nasl):
+#   - a control request for an absent action in the same folder must NOT return
+#     that text, so a server that answers every path alike is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/apache/gb_struts_config_browser_plugin_exposed_http.nasl (GPL-2.0-only).
+uid: d2bb6f20-acb0-40d6-af6a-b440fe685a31
+name: "Apache Struts Config Browser plugin exposed"
+description: |
+  Tests Apache Struts applications for the config-browser development plugin left
+  enabled. For the web root and the usual Struts application folders (struts,
+  struts2-showcase, struts2-blank, starter and others) the feed requests
+  /config-browser/index.action and /config-browser/index and checks for a 200 reply
+  holding the "Struts Configuration Browser" page title, which lists the actions and
+  interceptors of the application. A control request for an absent action in the same
+  folder must not return that text, so a server that answers every path alike is not
+  reported.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [struts, config-browser, exposure, info-disclosure, misconfig, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  # Loop group: every following step runs once per (folder, extension) pair; each pass resets what it reads.
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: t
+      over:
+        - {d: "", e: ".action"}
+        - {d: "", e: ""}
+        - {d: "/struts", e: ".action"}
+        - {d: "/struts", e: ""}
+        - {d: "/struts2-showcase", e: ".action"}
+        - {d: "/struts2-showcase", e: ""}
+        - {d: "/struts2-blank", e: ".action"}
+        - {d: "/struts2-blank", e: ""}
+        - {d: "/struts2-basic", e: ".action"}
+        - {d: "/struts2-basic", e: ""}
+        - {d: "/struts2-mailreader", e: ".action"}
+        - {d: "/struts2-mailreader", e: ""}
+        - {d: "/struts2-portlet", e: ".action"}
+        - {d: "/struts2-portlet", e: ""}
+        - {d: "/struts2-rest-showcase", e: ".action"}
+        - {d: "/struts2-rest-showcase", e: ""}
+        - {d: "/struts-cookbook", e: ".action"}
+        - {d: "/struts-cookbook", e: ""}
+        - {d: "/struts-examples", e: ".action"}
+        - {d: "/struts-examples", e: ""}
+        - {d: "/starter", e: ".action"}
+        - {d: "/starter", e: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: ""
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{t.d}}/config-browser/index{{t.e}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: marker
+    action: match
+    source: resp.body
+    pattern: "Struts Configuration Browser > "
+    condition: "resp.status == 200"
+    store_as: m
+
+  - id: verdict
+    action: script
+    code: |
+      if resp.status == 200 && m.matched { "yes" } else { "" }
+    store_as: ok
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{t.d}}/config-browser/noctis-absent-{{oob_token}}{{t.e}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'ok == "yes"'
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.body
+    pattern: "Struts Configuration Browser"
+    condition: 'ok == "yes"'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^yes$"
+    condition: "ctrl.status != 0 && ctrl_hit == false"
+    on_match:
+      finding:
+        title: "Apache Struts Config Browser plugin exposed"
+        description: "An unauthenticated request for the config-browser plugin of an Apache Struts application returned its Struts Configuration Browser page, which lists the actions, results and interceptors of the application, while a request for an absent action next to it did not."
+        remediation: "Remove the struts2-config-browser-plugin from the deployed application (it is a development tool), or restrict /config-browser to administrators."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{t.d}}/config-browser/index{{t.e}} returned HTTP {{resp.status}} with the Struts Configuration Browser page; control for an absent action did not"
+      stop: true

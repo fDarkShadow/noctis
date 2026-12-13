@@ -390,6 +390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-server-info-mock
+- apache-httpd/apache-server-info-accessible
+
 ## apache-solr-8796-mock
 - apache-solr/CVE-2015-8796
 
@@ -1330,6 +1333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
+
+## codemeter-help-traversal-mock
+- codemeter/codemeter-webadmin-help-traversal
 
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
@@ -3091,6 +3097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## home-assistant-nopw-mock
 - home-assistant/no-password
+
+## home-folder-ssh-mock
+- general/home-folder-ssh-files-exposed
 
 ## home-ftp-server-mock
 - home-ftp-server/home-ftp-server-retr-traversal
@@ -5943,6 +5952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pages-pro-mock
 - pages-pro/pages-pro-cd-note-traversal
 
+## pagespeed-admin-mock
+- general/pagespeed-admin-pages
+
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
@@ -7726,6 +7738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-9805-mock
 - struts/CVE-2017-9805
 
+## struts-config-browser-exposed-mock
+- struts/struts-config-browser-exposed
+
 ## struts-mock
 - struts/CVE-2024-53677
 
@@ -9260,6 +9275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
 
+## wp-import-csv-mock
+- wordpress-import-csv/wordpress-import-csv-fichier-traversal
+
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
@@ -9630,6 +9648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-4498-mock
 - zabbix/CVE-2009-4498
+
+## zabbix-guest-account-dashboard-mock
+- zabbix/zabbix-guest-account-dashboard
 
 ## zabbix-locales-mock
 - zabbix/locales-extlang-code-injection
