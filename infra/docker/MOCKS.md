@@ -3296,6 +3296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
 
+## joomla-sanpham-mock
+- joomla-sanpham/joomla-sanpham-kindid-sqli
+
 ## joomla-scriptegrator-mock
 - joomla/joomla-scriptegrator-cssloader-lfi
 

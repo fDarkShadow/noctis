@@ -1,0 +1,10 @@
+---
+- name: "joomla-sanpham-kindid-sqli — Joomla! Sanpham component kindid SQL injection"
+  hosts: joomla_sanpham_kindid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-sanpham-kindid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-sanpham/joomla-sanpham-kindid-sqli.yaml"
+  roles:
+    - common_docker
