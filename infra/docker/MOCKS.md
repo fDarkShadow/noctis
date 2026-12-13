@@ -5294,6 +5294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## preprojects-sqli-mock
+- preprojects/page-id-sqli
+
 ## prestashop-1175-mock
 - prestashop/CVE-2015-1175
 
