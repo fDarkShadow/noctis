@@ -4445,6 +4445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mercur-imap-mock
 - mercur/CVE-2006-1255
 
+## mereo-traversal-mock
+- mereo/mereo-http-path-traversal
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 

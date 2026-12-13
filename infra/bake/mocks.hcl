@@ -1434,6 +1434,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
@@ -15820,6 +15821,15 @@ target "mercur-imap-mock" {
   context    = "../docker/mercur-imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mercur-imap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mereo-traversal-mock" {
+  name       = "mereo-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mereo-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mereo-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
