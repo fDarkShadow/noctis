@@ -6811,6 +6811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## transform-fs-2577-mock
 - transform-foundation-server/CVE-2014-2577
 
+## traq-plugin-injection-mock
+- traq/traq-admincp-plugin-code-injection
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
