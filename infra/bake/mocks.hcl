@@ -1747,6 +1747,7 @@ group "default" {
     "phpmyrealty-49250-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
+    "phpmyrecipes-viewrecipe-mock",
     "phpmyspace-mock",
     "phpmyvisites-mock",
     "phpnagios-mock",
@@ -18281,6 +18282,15 @@ target "phpmyrecipes-mock" {
   context    = "../docker/phpmyrecipes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyrecipes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyrecipes-viewrecipe-mock" {
+  name       = "phpmyrecipes-viewrecipe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyrecipes-viewrecipe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyrecipes-viewrecipe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
