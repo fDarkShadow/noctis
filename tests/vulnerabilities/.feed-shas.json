@@ -314,6 +314,7 @@
   "brekeke-pbx/CVE-2010-2114.yaml": "210e6cc1c3ccdde2d6fdb259e7e036bec5b027436973512ac76359457f80d64a",
   "brewthology/brewthology-beerxml-sqli.yaml": "33a268a3153894ee855fcbfe0c53dd06953c81dff800c3a898825a32e0b932e7",
   "brickcom/brickcom-default-credentials.yaml": "cba7b1aa06667a525931df8d10825d7b01d2800d1c8c13491d3a0d42c3ad456b",
+  "brio/brio-odscgi-htmlfile-traversal.yaml": "1ecb82e9488583413d6350a28c4025a17e004dd39e77f0ee138e15fc9b9d8052",
   "broadlight-gateway/broadlight-gateway-getconf.yaml": "58aae96cd09008921e98c1722cf23e10f01933b536aaa0328ee9237836a850dc",
   "brother/CVE-2015-1056.yaml": "6007e52b76c646e56fb6eba03a86ee429f9c1537aa293d0e5c0fd3be9c6dd74b",
   "brother/CVE-2017-7588.yaml": "202df1eadc5c0b34e4a69b397e0593d7eeb0c4b28dadc6a224c04c2b4ab98bd4",
