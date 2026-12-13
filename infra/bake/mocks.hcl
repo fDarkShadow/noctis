@@ -1651,6 +1651,7 @@ group "default" {
     "modx-4883-mock",
     "modx-8992-mock",
     "modx-browsercheck-path-disclosure-mock",
+    "modx-findcore-xss-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -18152,6 +18153,15 @@ target "modx-browsercheck-path-disclosure-mock" {
   context    = "../docker/modx-browsercheck-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/modx-browsercheck-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-findcore-xss-mock" {
+  name       = "modx-findcore-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-findcore-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-findcore-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
