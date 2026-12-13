@@ -23,7 +23,6 @@ description: |
   the same form must not return it, which rules out services that answer everything with that file.
   Only a world-readable system file is read.
 cves: []
-cvss: 7.8
 severity: high
 category: file-read
 confidence_base: 0.30
