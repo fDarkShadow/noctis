@@ -2392,6 +2392,7 @@ group "default" {
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
+    "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
@@ -23963,6 +23964,15 @@ target "wordpress-garagesale-4532-mock" {
   context    = "../docker/wordpress-garagesale-4532-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-garagesale-4532-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-gd-star-rating-mock" {
+  name       = "wordpress-gd-star-rating-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gd-star-rating-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gd-star-rating-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

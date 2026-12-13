@@ -1,0 +1,10 @@
+---
+- name: "wordpress-gd-star-rating-ajax-votes-sqli — WordPress GD Star Rating ajax.php votes parameter SQL injection"
+  hosts: gdsr_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-gd-star-rating-ajax-votes-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-gd-star-rating-ajax-votes-sqli.yaml"
+  roles:
+    - common_docker
