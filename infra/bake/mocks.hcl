@@ -1275,6 +1275,7 @@ group "default" {
     "joomla-astra-mock",
     "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
+    "joomla-beatz-xss-mock",
     "joomla-bfquiz-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
@@ -2012,6 +2013,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
+    "ourwebftp-xss-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
@@ -14765,6 +14767,15 @@ target "joomla-barter-sites-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-beatz-xss-mock" {
+  name       = "joomla-beatz-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-beatz-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-beatz-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-bfquiz-mock" {
   name       = "joomla-bfquiz-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21361,6 +21372,15 @@ target "otrs-faq-mock" {
   context    = "../docker/otrs-faq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/otrs-faq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ourwebftp-xss-mock" {
+  name       = "ourwebftp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ourwebftp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ourwebftp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
