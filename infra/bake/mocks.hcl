@@ -1838,6 +1838,7 @@ group "default" {
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
+    "phpgedview-rfi-mock",
     "phpgenealogie-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
@@ -19295,6 +19296,15 @@ target "phpfaber-cms-mock" {
   context    = "../docker/phpfaber-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpfaber-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgedview-rfi-mock" {
+  name       = "phpgedview-rfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgedview-rfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgedview-rfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

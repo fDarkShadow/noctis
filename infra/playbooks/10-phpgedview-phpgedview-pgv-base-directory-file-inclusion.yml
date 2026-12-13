@@ -1,0 +1,10 @@
+---
+- name: "phpGedView PGV_BASE_DIRECTORY remote file inclusion"
+  hosts: phpgedview_rfi
+  gather_facts: false
+  vars:
+    cve_id: "phpgedview-pgv-base-directory-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpgedview/phpgedview-pgv-base-directory-file-inclusion.yaml"
+  roles:
+    - common_docker
