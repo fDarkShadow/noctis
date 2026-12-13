@@ -41,6 +41,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aardvark-topsites-version-mock
+- aardvark-topsites/old-version
+
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
@@ -169,6 +172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## advantech-mock
 - advantech/CVE-2013-1627
+
+## aenovo-db-mock
+- aenovo/aenovo-database-disclosure
 
 ## aflog-mock
 - aflog/CVE-2008-4784
@@ -8027,6 +8033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webid-4873-mock
 - webid/webid-active-auctions-lfi
+
+## webid-loader-1046-mock
+- webid/webid-loader-js-path-traversal
 
 ## webid-loader-mock
 - webid/webid-loader-js-file-disclosure

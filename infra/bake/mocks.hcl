@@ -14,6 +14,7 @@ group "default" {
     "a4desk-event-calendar-mock",
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
+    "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
     "aastra-telnet-mock",
     "abtp-portal-mock",
@@ -54,6 +55,7 @@ group "default" {
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
+    "aenovo-db-mock",
     "aflog-mock",
     "agora-mock",
     "aihs-mock",
@@ -2586,6 +2588,7 @@ group "default" {
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
+    "webid-loader-1046-mock",
     "webid-loader-mock",
     "webid-mock",
     "webjump-mock",
@@ -3018,6 +3021,15 @@ target "aardvark-topsites-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aardvark-topsites-version-mock" {
+  name       = "aardvark-topsites-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aardvark-topsites-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aardvark-topsites-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aastra-opencom-1000-login-mock" {
   name       = "aastra-opencom-1000-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3375,6 +3387,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aenovo-db-mock" {
+  name       = "aenovo-db-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aenovo-db-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aenovo-db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26031,6 +26052,15 @@ target "webid-4873-mock" {
   context    = "../docker/webid-4873-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webid-4873-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webid-loader-1046-mock" {
+  name       = "webid-loader-1046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-loader-1046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-loader-1046-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
