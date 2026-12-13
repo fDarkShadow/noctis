@@ -1,0 +1,10 @@
+---
+- name: "manpage-index-command-file-read — PHP Manpage index.php file read"
+  hosts: manpage_index_command_file_read
+  gather_facts: false
+  vars:
+    cve_id: "manpage-index-command-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manpage/manpage-index-command-file-read.yaml"
+  roles:
+    - common_docker
