@@ -1121,6 +1121,7 @@
   "jojo-cms/CVE-2013-3082.yaml": "883a1d73aaaec09fec26b3eee3aa3b76f75296e8fdca4d671ec3d06b7cc8ff3e",
   "joomla-jomtube/joomla-jomtube-id-sqli.yaml": "b73ebd734b738f1137cee1fd94380a459cc8a9268daa89c211ba131be5a5c73e",
   "joomla-minitek-faqbook/joomla-minitek-faqbook-sqli.yaml": "8a2810cc477507446b822e4d69dee39cd0ce74eb3d1601fa8c54ef5a249fd7c5",
+  "joomla-sanpham/joomla-sanpham-kindid-sqli.yaml": "83522450dae9db9a716a501810c480d6a7d8ec88f7dd1e337c0fad8d073fe3d5",
   "joomla-techfolio/joomla-techfolio-catid-sqli.yaml": "28fa3a2ed305eb8c30790627493a1e1b3b4ed74610e10d23b1d467d7a71bec2c",
   "joomla-xshop/joomla-xshop-idd-sqli.yaml": "5314e62f61d149bdd885120f1f0d899c6e79f50aad045101d4214e205c3396d5",
   "joomla/CVE-2008-2633.yaml": "3cb31bd1e73a223f616874e57c8bc7b8c25b0eaa4880d4120597902d133ebc7c",

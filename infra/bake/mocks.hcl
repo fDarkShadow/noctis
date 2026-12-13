@@ -1049,6 +1049,7 @@ group "default" {
     "joomla-qcontacts-48959-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
+    "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
@@ -11973,6 +11974,15 @@ target "joomla-s5clanroster-mock" {
   context    = "../docker/joomla-s5clanroster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-s5clanroster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-sanpham-mock" {
+  name       = "joomla-sanpham-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-sanpham-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-sanpham-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
