@@ -131,7 +131,7 @@ steps:
     action: script
     store_as: proof
     code: |
-      if forged.status == 200 && ctl.status > 0 && ctl.status != 200 { "forged session accepted" } else { "" }
+      if forged.status == 200 && (ctl.status == 301 || ctl.status == 302 || ctl.status == 303 || ctl.status == 307 || ctl.status == 401 || ctl.status == 403) { "forged session accepted" } else { "" }
 
   - id: report
     action: match
