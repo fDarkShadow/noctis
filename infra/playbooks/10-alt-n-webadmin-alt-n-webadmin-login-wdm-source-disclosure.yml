@@ -1,0 +1,10 @@
+---
+- name: "alt-n-webadmin-login-wdm-source-disclosure — Alt-N WebAdmin login.wdm source disclosure"
+  hosts: alt_n_webadmin_login_wdm_source_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "alt-n-webadmin-login-wdm-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alt-n-webadmin/alt-n-webadmin-login-wdm-source-disclosure.yaml"
+  roles:
+    - common_docker

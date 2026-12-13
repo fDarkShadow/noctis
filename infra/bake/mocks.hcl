@@ -88,6 +88,7 @@ group "default" {
     "allegro-rompager-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
+    "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
     "amcrest-12984-mock",
@@ -2746,6 +2747,7 @@ group "default" {
     "wisegiga-nas-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
+    "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
@@ -2918,6 +2920,7 @@ group "default" {
     "x11-mock",
     "x3cms-5255-mock",
     "xampp-2586-mock",
+    "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
@@ -2970,6 +2973,7 @@ group "default" {
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
+    "zen-cart-loader-lfi-mock",
     "zen-cart-mock",
     "zen-cart-redirect-goto-open-redirect-mock",
     "zen-load-balancer-config-mock",
@@ -3794,6 +3798,15 @@ target "alstrasoft-askme-mock" {
   context    = "../docker/alstrasoft-askme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alstrasoft-askme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alt-n-webadmin-login-wdm-mock" {
+  name       = "alt-n-webadmin-login-wdm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alt-n-webadmin-login-wdm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alt-n-webadmin-login-wdm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27582,6 +27595,15 @@ target "woltlab-info-db-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wondercms-page-lfi-mock" {
+  name       = "wondercms-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wondercms-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wondercms-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wonderdesk-1788-mock" {
   name       = "wonderdesk-1788-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29129,6 +29151,15 @@ target "xampp-2586-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "xampp-phonebook-mock" {
+  name       = "xampp-phonebook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-phonebook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-phonebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "xampp-webdav-mock" {
   name       = "xampp-webdav-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29594,6 +29625,15 @@ target "zeeways-cms-createpdf-file-read-mock" {
   context    = "../docker/zeeways-cms-createpdf-file-read-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeeways-cms-createpdf-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-loader-lfi-mock" {
+  name       = "zen-cart-loader-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-loader-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-loader-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
