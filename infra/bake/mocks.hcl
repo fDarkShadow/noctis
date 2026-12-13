@@ -659,6 +659,7 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "feng-office-5744-mock",
@@ -713,6 +714,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "fretsweb-lfi-mock",
     "freznoshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
@@ -746,6 +748,7 @@ group "default" {
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
     "gforge-mock",
+    "ghostscripter-amazon-shop-xss-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
@@ -766,6 +769,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "golabi-cms-lfi-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
     "goollery-2246-mock",
@@ -1444,6 +1448,7 @@ group "default" {
     "openssl-heartbleed-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
+    "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openwebmail-0445-mock",
@@ -8358,6 +8363,15 @@ target "f3site-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "facilcms-albums-mock" {
+  name       = "facilcms-albums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/facilcms-albums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/facilcms-albums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "family-connections-mock" {
   name       = "family-connections-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8842,6 +8856,15 @@ target "freewebshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fretsweb-lfi-mock" {
+  name       = "fretsweb-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fretsweb-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fretsweb-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freznoshop-mock" {
   name       = "freznoshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9138,6 +9161,15 @@ target "gforge-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ghostscripter-amazon-shop-xss-mock" {
+  name       = "ghostscripter-amazon-shop-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ghostscripter-amazon-shop-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gigs-6901-mock" {
   name       = "gigs-6901-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9314,6 +9346,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "golabi-cms-lfi-mock" {
+  name       = "golabi-cms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/golabi-cms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/golabi-cms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15368,6 +15409,15 @@ target "opensso-mock" {
   context    = "../docker/opensso-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opentaps-mock" {
+  name       = "opentaps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opentaps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opentaps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

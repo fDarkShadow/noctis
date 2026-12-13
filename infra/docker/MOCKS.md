@@ -2042,6 +2042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## facilcms-albums-mock
+- facilcms/facilcms-modules-albums-id-sqli
+
 ## family-connections-mock
 - family-connections/CVE-2011-5130
 
@@ -2243,6 +2246,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
 
+## fretsweb-lfi-mock
+- fretsweb/charts-lfi
+
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
@@ -2345,6 +2351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gforge-mock
 - gforge/CVE-2008-6189
 
+## ghostscripter-amazon-shop-xss-mock
+- ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss
+
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
 
@@ -2405,6 +2414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
+
+## golabi-cms-lfi-mock
+- golabi-cms/golabi-cms-index-logged-lfi
 
 ## gollem-3447-mock
 - horde/CVE-2010-3447
@@ -4503,6 +4515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opensso/CVE-2010-0894
 - opensso/CVE-2010-4444
 - opensso/sun-access-manager-opensso-apr11
+
+## opentaps-mock
+- opentaps/opentaps-default-credentials
 
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
