@@ -1,0 +1,10 @@
+---
+- name: "delta-ups-daemon-exposed — Delta UPS daemon exposed"
+  hosts: delta_ups_daemon_exposed
+  gather_facts: false
+  vars:
+    cve_id: "delta-ups-daemon-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/delta-ups/delta-ups-daemon-exposed.yaml"
+  roles:
+    - common_docker
