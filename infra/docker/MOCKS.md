@@ -7097,6 +7097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
 
+## roxen-counter-mock
+- roxen/roxen-counter-module-enabled
+
 ## rpi-cam-control-mock
 - rpi-cam-control/rpi-cam-control-preview-file-read
 

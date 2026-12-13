@@ -1,0 +1,10 @@
+---
+- name: "roxen-counter-module-enabled — Roxen Challenger counter module enabled"
+  hosts: roxen_counter
+  gather_facts: false
+  vars:
+    cve_id: "roxen-counter-module-enabled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/roxen/roxen-counter-module-enabled.yaml"
+  roles:
+    - common_docker
