@@ -218,6 +218,7 @@ group "default" {
     "breach-3587-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
+    "brickcom-camera-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -4318,6 +4319,15 @@ target "brewthology-mock" {
   context    = "../docker/brewthology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brewthology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brickcom-camera-mock" {
+  name       = "brickcom-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brickcom-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brickcom-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
