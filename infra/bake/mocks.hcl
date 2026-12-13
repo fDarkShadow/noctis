@@ -1564,6 +1564,7 @@ group "default" {
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmairie-openregistrecil-mock",
+    "openmediavault-default-credentials-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
@@ -16672,6 +16673,15 @@ target "openmairie-openregistrecil-mock" {
   context    = "../docker/openmairie-openregistrecil-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openregistrecil-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmediavault-default-credentials-mock" {
+  name       = "openmediavault-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmediavault-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmediavault-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
