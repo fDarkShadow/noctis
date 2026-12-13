@@ -3048,6 +3048,7 @@
   "viewcvs/cvsweb-detection.yaml": "8c9d18a53c8c43fe62826283d71ec28593c521ecf2454882f2b0d9f7c1b3d7f9",
   "viewvc/CVE-2010-0132.yaml": "29fd44021beb4218b9a8ca6dbae7fe716e52f69ac8a517d3bf6cf1f2c2b47ab1",
   "viewvc/CVE-2010-0736.yaml": "7166ecd8141725202afd13303f8b2815f2e23a83860cd0d9ebe961069a746463",
+  "viewvc/viewvc-before-1-0-9.yaml": "0b6d9368a7c8915c2aad81ed3e718156de9fd5c1d5d8198e77e4b815dbc9a510",
   "viewvc/viewvc-per-root-authz-bypass.yaml": "4988df58ce73f91ca35363fcfa29956e3c5f5ec5d1633516fd8bb390cfcc908f",
   "vigorconnect/CVE-2021-20123.yaml": "88b23830cd8dd712ec72d045e3b0cbc8a5c50f6d8e2046bc5a6a67657c58122a",
   "viralator/CVE-2001-0849.yaml": "94b9f92289adb9cf478d3be5bbf4a677aed30b679ada289a009590382cab982b",

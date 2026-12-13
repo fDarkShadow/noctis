@@ -8748,6 +8748,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## viewvc-mock
 - viewvc/CVE-2010-0132
+- viewvc/viewvc-before-1-0-9
 - viewvc/viewvc-per-root-authz-bypass
 
 ## vigorconnect-mock
