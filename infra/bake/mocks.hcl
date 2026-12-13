@@ -596,6 +596,7 @@ group "default" {
     "dolphin-getlist-mock",
     "dolphin-mock",
     "domoticz-mock",
+    "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -8109,6 +8110,15 @@ target "domoticz-mock" {
   context    = "../docker/domoticz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/domoticz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dorg-results-mock" {
+  name       = "dorg-results-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-results-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-results-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
