@@ -1153,6 +1153,7 @@ group "default" {
     "interspire-iem-mock",
     "interworx-2035-mock",
     "intramaps-application-xss-mock",
+    "inverseflow-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
@@ -13591,6 +13592,15 @@ target "intramaps-application-xss-mock" {
   context    = "../docker/intramaps-application-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intramaps-application-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inverseflow-mock" {
+  name       = "inverseflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inverseflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inverseflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
