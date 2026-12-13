@@ -1422,6 +1422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
 
+## core-ftp-mock
+- core-ftp/core-ftp-dir-traversal
+
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 - corehttp/corehttp-cgi-command-execution
