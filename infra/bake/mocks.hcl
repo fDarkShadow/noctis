@@ -2803,6 +2803,7 @@ group "default" {
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
@@ -28068,6 +28069,15 @@ target "wp-cp-multiview-calendar-mock" {
   context    = "../docker/wp-cp-multiview-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-css-compress-lfi-mock" {
+  name       = "wp-css-compress-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-css-compress-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-css-compress-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

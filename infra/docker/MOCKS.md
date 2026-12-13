@@ -8685,6 +8685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
+## wp-css-compress-lfi-mock
+- wordpress-wp-css/wp-css-compress-lfi
+
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
 
