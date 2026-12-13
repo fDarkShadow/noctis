@@ -2143,6 +2143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## exagrid-default-credentials-mock
+- exagrid/default-credentials
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
@@ -6037,6 +6040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
 
+## rainloop-mock
+- rainloop/rainloop-admin-default-credentials
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
@@ -6130,6 +6136,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rockmongo-default-credentials-mock
+- rockmongo/rockmongo-default-credentials
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108

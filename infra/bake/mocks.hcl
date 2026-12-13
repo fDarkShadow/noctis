@@ -692,6 +692,7 @@ group "default" {
     "etouch-samepage-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
+    "exagrid-default-credentials-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -1945,6 +1946,7 @@ group "default" {
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
+    "rainloop-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -1972,6 +1974,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -8964,6 +8967,15 @@ target "everfocus-lfi-mock" {
   context    = "../docker/everfocus-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/everfocus-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exagrid-default-credentials-mock" {
+  name       = "exagrid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exagrid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exagrid-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20172,6 +20184,15 @@ target "rails-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rainloop-mock" {
+  name       = "rainloop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rainloop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rainloop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raritan-poweriq-mock" {
   name       = "raritan-poweriq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20409,6 +20430,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockmongo-default-credentials-mock" {
+  name       = "rockmongo-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
