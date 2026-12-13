@@ -85,5 +85,5 @@ steps:
         remediation: "Upgrade Cherokee to a release later than 0.5.4."
         confidence_delta: 0.45
         qod: 75
-        evidence: "GET /%5C..//%5C..//%5C..//%5C..//%5C..//%5C..//%5C..//%5C..//%5C..//%5C../etc/passwd on port {{port}} returned the content of a local file; a nonexistent file did not"
+        evidence: "A request through the %5C.. traversal path on port {{port}} returned the content of a system file (etc/passwd, windows/win.ini or boot.ini); a nonexistent file did not"
       stop: true
