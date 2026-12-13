@@ -238,6 +238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
 
+## alienvault-ossim-fqdn-mock
+- alienvault-ossim/alienvault-ossim-fqdn-cmd-injection
+
 ## alienvault-ossim-geoloc-mock
 - alienvault-ossim/ossim-geoloc-date-from-sqli
 
@@ -2102,6 +2105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
+## emby-win-traversal-mock
+- emby/emby-swagger-ui-directory-traversal-windows
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
@@ -2787,6 +2793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
+
+## hisilicon-asic-traversal-mock
+- hisilicon-asic/hisilicon-asic-webserver-path-traversal
 
 ## hisilicon-encoder-mock
 - hisilicon-encoder/CVE-2020-24219
@@ -4561,6 +4570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-2214-mock
 - nagios/CVE-2013-2214
+
+## nagios-log-server-session-mock
+- nagios-log-server/nagios-log-server-session-forgery
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
@@ -7093,6 +7105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-26980-mock
 - teampass/CVE-2022-26980
 
+## teampass-default-admin-mock
+- teampass/teampass-default-admin-credentials
+
 ## teampass-mock
 - teampass/CVE-2014-3772
 
@@ -7325,6 +7340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
+
+## trend-micro-iwsva-mock
+- trend-micro-iwsva/default-credentials
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085

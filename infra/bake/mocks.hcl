@@ -76,6 +76,7 @@ group "default" {
     "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
+    "alienvault-ossim-fqdn-mock",
     "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
     "alienvault-ossim-tele-compress-mock",
@@ -679,6 +680,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emby-traversal-mock",
+    "emby-win-traversal-mock",
     "emc-cta-mock",
     "emo-realty-manager-mock",
     "emule-mock",
@@ -892,6 +894,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
@@ -1470,6 +1473,7 @@ group "default" {
     "n8n-mock",
     "nagios-1523-mock",
     "nagios-2214-mock",
+    "nagios-log-server-session-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
@@ -2281,6 +2285,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "teampass-26980-mock",
+    "teampass-default-admin-mock",
     "teampass-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
@@ -2358,6 +2363,7 @@ group "default" {
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
+    "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -3480,6 +3486,15 @@ target "alienvault-ossim-7955-mock" {
   context    = "../docker/alienvault-ossim-7955-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-7955-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-fqdn-mock" {
+  name       = "alienvault-ossim-fqdn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-fqdn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-fqdn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8887,6 +8902,15 @@ target "emby-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "emby-win-traversal-mock" {
+  name       = "emby-win-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emby-win-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emby-win-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "emc-cta-mock" {
   name       = "emc-cta-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10791,6 +10815,15 @@ target "hikvision-default-credentials-mock" {
   context    = "../docker/hikvision-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hisilicon-asic-traversal-mock" {
+  name       = "hisilicon-asic-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hisilicon-asic-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hisilicon-asic-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15956,6 +15989,15 @@ target "nagios-2214-mock" {
   context    = "../docker/nagios-2214-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-2214-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-log-server-session-mock" {
+  name       = "nagios-log-server-session-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-log-server-session-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-log-server-session-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23208,6 +23250,15 @@ target "teampass-26980-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teampass-default-admin-mock" {
+  name       = "teampass-default-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-default-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-default-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "teampass-mock" {
   name       = "teampass-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23895,6 +23946,15 @@ target "traq-plugin-injection-mock" {
   context    = "../docker/traq-plugin-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-iwsva-mock" {
+  name       = "trend-micro-iwsva-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-iwsva-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-iwsva-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
