@@ -1651,6 +1651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dmanager-mock
 - dmanager/CVE-2010-0612
 
+## dmxready-sdl-mock
+- dmxready/dmxready-secure-document-library-itemid-sqli
+
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
