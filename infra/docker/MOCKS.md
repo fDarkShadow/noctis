@@ -6799,6 +6799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
 
+## phpvideopro-medialist-xss-mock
+- phpvideopro/medialist-path-xss
+
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
 
