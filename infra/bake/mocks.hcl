@@ -1068,6 +1068,7 @@ group "default" {
     "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
+    "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
     "joomla-com-videogallery-mock",
@@ -12332,6 +12333,15 @@ target "joomla-bfquiz-mock" {
   context    = "../docker/joomla-bfquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-bfquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-bt-media-categories-sqli-mock" {
+  name       = "joomla-bt-media-categories-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-bt-media-categories-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-bt-media-categories-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
