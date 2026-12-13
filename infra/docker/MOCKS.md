@@ -2046,6 +2046,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## dsx-communication-mock
+- dsx/dsx-communication-device-default-credentials
+
 ## e-vision-cms-mock
 - e-vision-cms/CVE-2008-6551
 
@@ -6144,6 +6147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
+
+## planet-ip-camera-mock
+- planet/planet-ip-camera-default-credentials
 
 ## planex-mock
 - planex/CVE-2017-12574
