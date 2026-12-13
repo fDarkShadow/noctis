@@ -246,6 +246,7 @@ group "default" {
     "canon-11692-mock",
     "canon-12111-mock",
     "canon-4613-mock",
+    "canon-camera-default-credentials-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-http-user-mock",
@@ -4558,6 +4559,15 @@ target "canon-4613-mock" {
   context    = "../docker/canon-4613-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-4613-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-camera-default-credentials-mock" {
+  name       = "canon-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-camera-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
