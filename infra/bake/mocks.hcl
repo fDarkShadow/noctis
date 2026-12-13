@@ -3074,6 +3074,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -30837,6 +30838,15 @@ target "wordpress-image-export-download-traversal-mock" {
   context    = "../docker/wordpress-image-export-download-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-inline-gallery-browser-do-xss-mock" {
+  name       = "wordpress-inline-gallery-browser-do-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-inline-gallery-browser-do-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-inline-gallery-browser-do-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
