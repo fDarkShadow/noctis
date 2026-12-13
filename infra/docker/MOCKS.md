@@ -2882,6 +2882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
+## ispcp-net2ftp-mock
+- ispcp/ispcp-net2ftp-skinsdir-lfi
+
 ## ispworker-mock
 - ispworker/CVE-2007-5813
 
