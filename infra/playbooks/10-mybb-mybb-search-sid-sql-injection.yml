@@ -1,0 +1,10 @@
+---
+- name: "MyBB search.php sid parameter SQL injection"
+  hosts: mybb_sid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "mybb-search-sid-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mybb-search-sid-sql-injection.yaml"
+  roles:
+    - common_docker
