@@ -6124,6 +6124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plantvisor-mock
 - plantvisor/CVE-2011-3487
 
+## play-framework-mock
+- play-framework/play-framework-public-traversal
+
 ## playsms-mock
 - playsms/CVE-2004-2263
 

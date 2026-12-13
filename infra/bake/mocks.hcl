@@ -1977,6 +1977,7 @@ group "default" {
     "pixie-cms-mock",
     "planex-mock",
     "plantvisor-mock",
+    "play-framework-mock",
     "playsms-mock",
     "plesk-4878-mock",
     "plesk-relay-xxe-mock",
@@ -20620,6 +20621,15 @@ target "plantvisor-mock" {
   context    = "../docker/plantvisor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plantvisor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "play-framework-mock" {
+  name       = "play-framework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/play-framework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/play-framework-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
