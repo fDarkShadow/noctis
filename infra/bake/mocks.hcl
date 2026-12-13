@@ -1540,6 +1540,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mercuryboard-path-xss-mock",
     "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
@@ -17041,6 +17042,15 @@ target "mercur-imap-mock" {
   context    = "../docker/mercur-imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mercur-imap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mercuryboard-path-xss-mock" {
+  name       = "mercuryboard-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mercuryboard-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mercuryboard-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
