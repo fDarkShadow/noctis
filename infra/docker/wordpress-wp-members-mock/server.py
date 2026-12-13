@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", "0") or 0)
         q = dict(parse_qsl(self.rfile.read(n).decode("latin-1"), keep_blank_values=True))
         if MODE == "echo":
-            return self._send(200, "<html><body>%s</body></html>" % " ".join(q.values()))
+            return self._send(200, self._form(" ".join(q.values())))
         if parts.path != DIR + PAGE or "action=register" not in parts.query:
             return self._send(404, "<html><body>Not found</body></html>")
         v = q.get("first_name", "")

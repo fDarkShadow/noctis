@@ -20,7 +20,6 @@ description: |
   the registration form. A control POST to a script that does not exist must not reflect the tag. Nothing is stored
   on the target.
 cves: []
-cvss: 4.3
 severity: medium
 category: xss
 confidence_base: 0.30
