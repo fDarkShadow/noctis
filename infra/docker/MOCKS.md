@@ -1726,6 +1726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-foundation-services-service-tag-disclosure-mock
+- dell-foundation-services/dell-foundation-services-service-tag-disclosure
+
 ## dell-kvm-default-credentials-mock
 - dell-kvm/default-credentials
 
