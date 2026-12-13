@@ -1,0 +1,102 @@
+# Cart Engine index.php query string reflected cross-site scripting (no CVE)
+#
+# index.php of Cart Engine (qEngine) prints the query string inside a JavaScript context without encoding the
+# quote, so a request such as ?';alert('x')// breaks out of the string literal.
+#
+# Detection (QoD 75, read-only), under the web root, /cartengine and /cart:
+#   1. index.php answers with the "powered by qEngine ... CartEngine" footer.
+#   2. index.php?';alert('<random token>')// comes back with the script text unescaped (the quote is not encoded).
+#      The token is random per run, so a static page cannot contain it.
+#
+# Ported from OpenVAS/Greenbone NASL 2014/gb_cart_engine_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.804857); improvement: random token instead of a fixed string.
+uid: d73b0e48-9a15-4c2f-8b6e-f2a04c15d987
+name: "Cart Engine index.php reflected cross-site scripting"
+description: |
+  The index.php page of Cart Engine (qEngine) reflects the query string into a JavaScript string without encoding
+  the single quote, which allows script injection through a crafted link.
+
+  This check recognises the product from its "powered by qEngine ... CartEngine" footer under the web root,
+  /cartengine and /cart, then requests index.php with a query that closes the string and calls alert() with a random
+  token. The finding is reported when the reply holds that script text unencoded. The request only reads.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [cart-engine, qengine, xss, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=cart+engine"
+  # OpenVAS/Greenbone NASL 2014/gb_cart_engine_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cartengine", "/cart"]
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(idx.body) == "string" { idx.body } else { "" };
+      #{ ok: idx.status == 200 && ereg("powered by qEngine.*CartEngine", b) }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?';alert('{{g.tok}}')//"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: gt.ok && xss.status == 200 && stridx(b, ";alert('" + g.tok + "')//") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Cart Engine index.php reflected cross-site scripting"
+        description: "index.php of Cart Engine reflected a crafted query string into a script with the quote unencoded, so script text can be injected."
+        remediation: "Upgrade Cart Engine and encode the query string before printing it in a script context."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php with ';alert('<token>')// in the query string returned the script text unencoded"
+      stop: true

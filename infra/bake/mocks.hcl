@@ -288,6 +288,7 @@ group "default" {
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
+    "cart-engine-mock",
     "cart32-mock",
     "cassandra-mock",
     "cauposhop-mock",
@@ -5263,6 +5264,15 @@ target "carello-mock" {
   context    = "../docker/carello-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/carello-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cart-engine-mock" {
+  name       = "cart-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cart-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cart-engine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

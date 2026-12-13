@@ -314,6 +314,7 @@
   "carel-pcoweb/CVE-2019-13553.yaml": "840c1fc4ee15b3daa5d4ab218c6623fb501450f515199072861b5dada913f6b0",
   "carel-pcoweb/http-user-no-password.yaml": "ac92c18a60ce3187e59f9535129df6e97e954d21e6ab91ea61e4e0083c4f84c2",
   "carello/carello-vbexe-command-execution.yaml": "b73918919aedf7520ebe39b5dfb556b0a77e444bab6dbbc257c79479ceb0578b",
+  "cart-engine/cart-engine-index-xss.yaml": "431a6d3c4cfdbc37f392fdd07de2aec565f7f33a1ba367c43ba800086dcbca30",
   "cart32/CVE-2004-0675.yaml": "524db17826cc0a48026a73724df1eddcc47f768db45321ff5a900cec24be4ad6",
   "cauposhop/CVE-2011-4832.yaml": "a4243cffa76a41d0e9024e7b33e88e5057bc3745c27d6331b6e143b9e889957e",
   "cctiddly/CVE-2008-5949.yaml": "ca245984c2d64c64da7820291d6351f4fe0f89bb55aa90edbb17c8332326a352",
