@@ -292,6 +292,7 @@ group "default" {
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
+    "cachelogic-expired-domains-mock",
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
@@ -5486,6 +5487,15 @@ target "ca-license-mock" {
   context    = "../docker/ca-license-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ca-license-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cachelogic-expired-domains-mock" {
+  name       = "cachelogic-expired-domains-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cachelogic-expired-domains-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cachelogic-expired-domains-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
