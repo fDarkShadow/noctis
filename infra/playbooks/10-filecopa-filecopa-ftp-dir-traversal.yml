@@ -1,0 +1,13 @@
+---
+- name: "filecopa-ftp-dir-traversal — FileCOPA FTP Server directory traversal"
+  hosts: filecopa_trav
+  gather_facts: false
+  # The passive data port 30330 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "filecopa-ftp-dir-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/filecopa/filecopa-ftp-dir-traversal.yaml"
+  roles:
+    - common_docker

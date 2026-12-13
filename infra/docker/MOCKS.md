@@ -2427,6 +2427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## file-replication-pro-lfi-mock
 - file-replication-pro/file-replication-pro-logreader-traversal
 
+## filecopa-ftp-mock
+- filecopa/filecopa-ftp-dir-traversal
+
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
