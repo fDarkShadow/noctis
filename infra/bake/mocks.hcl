@@ -466,6 +466,7 @@ group "default" {
     "coldfusion-debug-mode-mock",
     "coldfusion-formatjdbcurl-mock",
     "coldfusion-mock",
+    "coldfusion-probe-xss-mock",
     "coldusergroup-mock",
     "collabnet-svn-edge-mock",
     "collabtive-mock",
@@ -7449,6 +7450,15 @@ target "coldfusion-mock" {
   context    = "../docker/coldfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-probe-xss-mock" {
+  name       = "coldfusion-probe-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-probe-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-probe-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

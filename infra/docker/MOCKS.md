@@ -1445,6 +1445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
+## coldfusion-probe-xss-mock
+- coldfusion/coldfusion-probe-user-agent-xss
+
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
 

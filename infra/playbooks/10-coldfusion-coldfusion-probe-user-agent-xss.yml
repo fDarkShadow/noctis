@@ -1,0 +1,10 @@
+---
+- name: "coldfusion-probe-user-agent-xss — ColdFusion probe.cfm User-Agent cross-site scripting"
+  hosts: coldfusion_probe_user_agent_xss
+  gather_facts: false
+  vars:
+    cve_id: "coldfusion-probe-user-agent-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/coldfusion/coldfusion-probe-user-agent-xss.yaml"
+  roles:
+    - common_docker
