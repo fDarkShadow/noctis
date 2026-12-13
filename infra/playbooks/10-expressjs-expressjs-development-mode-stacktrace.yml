@@ -1,0 +1,10 @@
+---
+- name: "expressjs-development-mode-stacktrace — Express development mode stack trace disclosure"
+  hosts: expressjs_development_mode_stacktrace
+  gather_facts: false
+  vars:
+    cve_id: "expressjs-development-mode-stacktrace"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/expressjs/expressjs-development-mode-stacktrace.yaml"
+  roles:
+    - common_docker

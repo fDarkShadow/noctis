@@ -1,0 +1,72 @@
+# Express application running with NODE_ENV=development leaks stack traces (no CVE)
+#
+# Express' default error handler prints the error stack of the request when the NODE_ENV environment variable is not
+# "production". A body that is not valid JSON, sent with a JSON content type, makes the body parser fail with a 400
+# whose page holds the SyntaxError and the paths of the application's node_modules files.
+#
+# Detection (QoD 70, one benign GET request, nothing is modified):
+#   GET / with Content-Type: application/json and a random 12-character body must answer 400 with
+#   "SyntaxError: Unexpected token ..." or a stack frame "at .../node_modules/....js".
+#
+# Ported from OpenVAS/Greenbone NASL 2024/expressjs/gb_expressjs_debug_mode_http.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.114542); the request is sent verbatim over tcp_connect so the body of the GET is kept.
+uid: 51d74a25-7793-44c3-a895-f51087e86156
+name: "Express application in development mode discloses stack traces"
+description: |
+  An Express application started with NODE_ENV set to development (the default) returns the full error stack of a
+  failed request, which reveals internal file paths and library versions to any client.
+
+  The test sends a GET request for / with a JSON content type and a short random body that is not valid JSON, and
+  reports the finding when the application answers 400 with the SyntaxError message or a stack frame inside a
+  node_modules file. The request changes nothing on the target and the stack trace is never copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [expressjs, nodejs, exposure, information-disclosure, debug]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://expressjs.com/en/advanced/best-practice-performance.html#set-node_env-to-production"
+  # OpenVAS/Greenbone NASL 2024/expressjs/gb_expressjs_debug_mode_http.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.1\r\nHost: {{target_host}}\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: 12\r\n\r\n{{g.rnd}}"
+    store_as: r
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      #{ ok: r.connected && ereg("^HTTP/1\\.[01] 400", b) && ereg(">SyntaxError\\s*:\\s*Unexpected token .+|at .*/node_modules/.+\\.js", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Express application in development mode discloses stack traces"
+        description: "A GET request with an invalid JSON body returned a 400 page that holds the SyntaxError and node_modules stack frames of the application."
+        remediation: "Set the NODE_ENV environment variable to production, or install an error handler that does not return stack traces."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / with an invalid JSON body on port {{port}} returned a 400 page holding an Express stack trace"
+      stop: true
