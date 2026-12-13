@@ -3248,6 +3248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
+## joomla-ignitegallery-sqli-mock
+- joomla/joomla-com-ignitegallery-sql-injection
+
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
