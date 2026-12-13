@@ -1,0 +1,10 @@
+---
+- name: "CMS Made Simple Printing module local file inclusion"
+  hosts: cmsms_printing_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cms-made-simple-printing-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cms-made-simple/cms-made-simple-printing-local-file-inclusion.yaml"
+  roles:
+    - common_docker

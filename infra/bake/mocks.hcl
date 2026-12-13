@@ -386,6 +386,7 @@ group "default" {
     "cmsimple-2392-mock",
     "cmsms-0334-mock",
     "cmsms-2784-mock",
+    "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -6303,6 +6304,15 @@ target "cmsms-2784-mock" {
   context    = "../docker/cmsms-2784-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsms-2784-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmsms-printing-lfi-mock" {
+  name       = "cmsms-printing-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsms-printing-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsms-printing-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
