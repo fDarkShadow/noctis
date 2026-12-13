@@ -2173,6 +2173,7 @@ group "default" {
     "wordpress-clockstone-upload-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-ghost-mock",
@@ -21762,6 +21763,15 @@ target "wordpress-dirtrav-mock" {
   context    = "../docker/wordpress-dirtrav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dirtrav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-dzs-videogallery-xss-mock" {
+  name       = "wordpress-dzs-videogallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-dzs-videogallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
