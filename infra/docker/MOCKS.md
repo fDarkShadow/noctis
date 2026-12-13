@@ -2833,6 +2833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
+## ibm-gcm-default-credentials-mock
+- ibm-gcm/default-credentials
+
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
 
