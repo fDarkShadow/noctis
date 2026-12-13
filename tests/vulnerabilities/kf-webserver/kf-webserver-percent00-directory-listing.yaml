@@ -1,0 +1,86 @@
+# KF Web Server /%00 directory listing (no CVE)
+#
+# KF Web Server answers a request for /%00 with the listing of its web root, with the File Name, Size, Date and Type
+# columns.
+#
+# Detection (QoD 75, non-intrusive: two GET requests):
+#   1. Control: a request for a random path must not answer with such a listing, so catch-all servers are not
+#      reported.
+#   2. GET /%00 must answer with a listing whose header row holds File Name, Size, Date and Type.
+# The request is sent verbatim (HTTP/1.0) because an HTTP client would not keep the %00.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/KBWebServer_percent00.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.11166); improvement: random-path control.
+uid: 7f3a5d29-c1e8-4b06-9d74-0e5b82a1f3c6
+name: "KF Web Server /%00 directory listing"
+description: |
+  KF Web Server answers a request for /%00 with the listing of its web root instead of refusing it.
+
+  The check sends GET /%00 verbatim and reports the server when the reply holds a listing header with the columns
+  File Name, Size, Date and Type. A request for a random path must not return such a listing, so servers that answer
+  every request with a listing are not reported. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [kf-webserver, directory-listing, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=kf+web+server"
+  # OpenVAS/Greenbone NASL pre2008/KBWebServer_percent00.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-lst
+    action: set_var
+    var_name: lst
+    var_value: {connected: false, banner: ""}
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /{{g.rnd}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: listing
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "ctl.connected"
+    send: "GET /%00 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: lst
+
+  - id: check
+    action: script
+    code: |
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let l = if type_of(lst.banner) == "string" { lst.banner } else { "" };
+      let pat = "File Name.*Size.*Date.*Type";
+      #{ ok: ctl.connected && lst.connected && ereg(pat, l) && !ereg(pat, c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "KF Web Server /%00 directory listing"
+        description: "GET /%00 returned a directory listing (File Name, Size, Date, Type), while a request for a random path did not."
+        remediation: "Upgrade or replace KF Web Server, and do not expose it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /%00 on port {{port}} returned a listing with the columns File Name, Size, Date and Type"
+      stop: true

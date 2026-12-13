@@ -1,0 +1,109 @@
+# Elemata CMS RC3.0 — SQL injection in the id parameter of index.php (no CVE)
+#
+# index.php?id=<value> puts id into a database query unescaped.
+#
+# Detection (QoD 75, category sqli): index.php in the web root, /elemata or /cms must show "Elemata CMS<" and
+# "Management System<". The id parameter is then sent with a quote followed by a random tag; the page must carry
+# "You have an error in your SQL syntax" with the tag, while the same request without the quote must not. No data
+# is read or changed.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_elemata_cms_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement: random tag and quote-less control request.
+uid: 636c594a-953a-4d64-af77-ac0558bc19cb
+name: "Elemata CMS id SQL injection"
+description: |
+  Elemata CMS RC3.0 does not escape the id request parameter of index.php before it is used in a database query,
+  so a remote attacker can inject SQL.
+
+  In the web root, /elemata and /cms the test checks that the page is the Elemata CMS and sends the id parameter
+  with a quote followed by a random tag. The site is reported when the page carries the database syntax error that
+  echoes the tag, while the same request without the quote returns no such error. No data is read or changed.
+cves: []
+severity: medium
+category: sqli
+confidence_base: 0.30
+tags: [elemata, cms, php, mysql, sqli, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tag: "NOCTIS-" + rand_hex(6) }
+    store_as: g
+
+  - id: init-e
+    action: set_var
+    var_name: e
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/elemata", "/cms"]
+
+  - id: init-h
+    action: set_var
+    var_name: h
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: h
+
+  - id: quoted
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?id=%27{{g.tag}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "h.status == 200 && type_of(h.body) == \"string\" && h.body.contains(\"Elemata CMS<\") && h.body.contains(\"Management System<\")"
+    store_as: e
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?id={{g.tag}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "e.status > 0"
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let eb = if type_of(e.body) == "string" { e.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let m = "You have an error in your SQL syntax";
+      #{ hit: e.status > 0 && c.status > 0 && eb.contains(m) && eb.contains(g.tag) && !cb.contains(m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Elemata CMS id SQL injection"
+        description: "The id parameter of index.php made the database return a syntax error that echoes the injected tag, while the same request without a quote returned none. The parameter is injectable."
+        remediation: "Update Elemata CMS to a release that escapes the id parameter and turn off database error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/index.php, id parameter: database syntax error returned for a quoted value"
+      stop: true

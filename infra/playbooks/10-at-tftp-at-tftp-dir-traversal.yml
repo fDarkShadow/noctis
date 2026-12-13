@@ -1,0 +1,10 @@
+---
+- name: "AT-TFTP Server directory traversal"
+  hosts: at_tftp_dir_traversal
+  gather_facts: false
+  vars:
+    cve_id: "at-tftp-dir-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/at-tftp/at-tftp-dir-traversal.yaml"
+  roles:
+    - common_docker

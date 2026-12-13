@@ -166,6 +166,7 @@ group "default" {
     "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
+    "at-tftp-mock",
     "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
@@ -707,6 +708,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -1238,6 +1240,7 @@ group "default" {
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
@@ -1544,6 +1547,7 @@ group "default" {
     "myserver-mock",
     "mysql-mock",
     "mysqldumper-mock",
+    "mysqldumper-sql-php-mock",
     "n-13-news-0642-mock",
     "n8n-mock",
     "nagios-1523-mock",
@@ -1714,6 +1718,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openengine-template-mock",
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
@@ -4444,6 +4449,14 @@ target "asustor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asustor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "at-tftp-mock" {
+  name       = "at-tftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/at-tftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/at-tftp-mock:${variant}"]
 }
 
 target "atcom-pbx-auth-bypass-mock" {
@@ -9296,6 +9309,15 @@ target "electro-industries-12921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elemata-cms-sqli-mock" {
+  name       = "elemata-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elemata-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elemata-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elfinder-26960-mock" {
   name       = "elfinder-26960-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14045,6 +14067,15 @@ target "kerio-winroute-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kf-webserver-mock" {
+  name       = "kf-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kf-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kf-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kibana-mock" {
   name       = "kibana-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16781,6 +16812,15 @@ target "mysqldumper-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mysqldumper-sql-php-mock" {
+  name       = "mysqldumper-sql-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysqldumper-sql-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysqldumper-sql-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "n-13-news-0642-mock" {
   name       = "n-13-news-0642-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18298,6 +18338,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openengine-template-mock" {
+  name       = "openengine-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openengine-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openengine-template-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

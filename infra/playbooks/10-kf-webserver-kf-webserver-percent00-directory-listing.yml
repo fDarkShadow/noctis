@@ -1,0 +1,10 @@
+---
+- name: "kf-webserver-percent00-directory-listing — KF Web Server percent00 directory listing"
+  hosts: kf_webserver_percent00
+  gather_facts: false
+  vars:
+    cve_id: "kf-webserver-percent00-directory-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kf-webserver/kf-webserver-percent00-directory-listing.yaml"
+  roles:
+    - common_docker
