@@ -2387,6 +2387,7 @@ group "default" {
     "vmturbo-mock",
     "vmware-3733-mock",
     "vmware-5331-mock",
+    "vmware-nsx-default-credentials-mock",
     "vnc-mock",
     "voipnow-mock",
     "voxlog-getphp-mock",
@@ -24083,6 +24084,15 @@ target "vmware-5331-mock" {
   context    = "../docker/vmware-5331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-5331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-nsx-default-credentials-mock" {
+  name       = "vmware-nsx-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-nsx-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-nsx-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
