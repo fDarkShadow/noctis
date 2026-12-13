@@ -112,6 +112,7 @@ group "default" {
     "apprain-mock",
     "appweb-3008-mock",
     "arbor-peakflow-4685-mock",
+    "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
@@ -3399,6 +3400,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arecont-vision-nvr-default-mock" {
+  name       = "arecont-vision-nvr-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arecont-vision-nvr-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arecont-vision-nvr-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
