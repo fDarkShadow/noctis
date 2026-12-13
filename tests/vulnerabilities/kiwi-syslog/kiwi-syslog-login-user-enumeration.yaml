@@ -1,0 +1,107 @@
+# Kiwi Syslog Server Web Access — login page user-name enumeration
+#
+# The Web Access login page of Kiwi Syslog Server answers a failed login with a different message depending on
+# whether the user name exists, so valid account names can be enumerated.
+#
+# Detection (benign, only failed logins are sent): /gateway.aspx must carry the "Kiwi Syslog Web Access" title; then
+# two failed logins with a wrong password are sent, one for the built-in Administrator account and one for a random
+# per-run user name, and the text following "Authentication Failed." is compared. Two different, non-empty messages
+# prove the enumeration. QoD 70.
+#
+# Source: Greenbone/OpenVAS NASL 2009/kiwi_syslog_server_37282.nasl (OID 1.3.6.1.4.1.25623.1.0.100391,
+# GPL-2.0-only). No CVE is assigned to this issue. Difference: the NASL second request uses "Administrato"; this feed
+# uses a random user name so a lucky account name cannot hide the result.
+uid: ba44a9f4-31cd-4722-9744-c77969bddf58
+name: "Kiwi Syslog Server Web Access login user-name enumeration"
+description: |
+  The Web Access login page of Kiwi Syslog Server (gateway.aspx) reports a failed login differently for an existing
+  and for an unknown user name. The check confirms the Web Access page, then submits a wrong password for the
+  Administrator account and for a random per-run user name, and reports the flaw when the two failure messages
+  differ. Only failed logins are sent; nothing is stored on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [kiwi-syslog, user-enumeration, unauthenticated]
+services: [http, https]
+ports: [8088]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2009/kiwi_syslog_server_37282.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_str(10)'
+    store_as: tok
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-adm
+    action: set_var
+    var_name: adm
+    var_value: {status: 0, body: ""}
+
+  - id: init-rnd
+    action: set_var
+    var_name: rnd
+    var_value: {status: 0, body: ""}
+
+  - id: web-access
+    action: http_request
+    method: GET
+    path: "/gateway.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: login-admin
+    action: http_request
+    method: GET
+    path: "/gateway.aspx?__EVENTTARGET=&__EVENTARGUMENT=&__VIEWSTATE=%2FwEPDwULLTIwNjUwMjM1NjQPZBYCAgMPZBYCAgEPPCsACgEADxYEHgtGYWlsdXJlVGV4dGUeCFVzZXJOYW1lBQ1BZG1pbmlzdHJhdG9yZGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgEFGktpd2lMb2dpbiRMb2dpbkltYWdlQnV0dG9uShEYDrwkbsaKaqfUKt%2Bm01b9E0k%3D&KiwiLogin%24UserName=Administrator&KiwiLogin%24Password=BB21158C733229347BD4E681891E213D94C685BE&KiwiLogin%24LoginButton=Log+In&__EVENTVALIDATION=%2FwEWBAL30dbnBgKygMn2DQK9xr32DgK3tbCVAqYdJ5Ze%2Fb7UR1MSh90V%2B%2Fg1SA%2Fb"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "page.status == 200 && page.body.contains(\"Kiwi Syslog Web Access\")"
+    store_as: adm
+
+  - id: login-random
+    action: http_request
+    method: GET
+    path: "/gateway.aspx?__EVENTTARGET=&__EVENTARGUMENT=&__VIEWSTATE=%2FwEPDwULLTIwNjUwMjM1NjQPZBYCAgMPZBYCAgEPPCsACgEADxYEHgtGYWlsdXJlVGV4dGUeCFVzZXJOYW1lBQ1BZG1pbmlzdHJhdG9yZGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgEFGktpd2lMb2dpbiRMb2dpbkltYWdlQnV0dG9uShEYDrwkbsaKaqfUKt%2Bm01b9E0k%3D&KiwiLogin%24UserName={{tok}}&KiwiLogin%24Password=BB21158C733229347BD4E681891E213D94C685BE&KiwiLogin%24LoginButton=Log+In&__EVENTVALIDATION=%2FwEWBAL30dbnBgKygMn2DQK9xr32DgK3tbCVAqYdJ5Ze%2Fb7UR1MSh90V%2B%2Fg1SA%2Fb"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "adm.status == 200"
+    store_as: rnd
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(adm.body) == "string" { eregmatch("showBalloonHelp.*Authentication Failed\\.  ([^.]+)", adm.body) } else { [] };
+      let r = if type_of(rnd.body) == "string" { eregmatch("showBalloonHelp.*Authentication Failed\\.  ([^.]+)", rnd.body) } else { [] };
+      if adm.status == 200 && rnd.status == 200 && a.len() > 1 && r.len() > 1 && a[1] != r[1] {
+        "enum:" + a[1] + " / " + r[1]
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^enum:"
+    on_match:
+      finding:
+        title: "Kiwi Syslog Server Web Access login user-name enumeration"
+        description: "The Web Access login page answers a failed login differently for the Administrator account and for a random unknown user name, so valid user names can be enumerated."
+        remediation: "Return one generic failure message for every failed login, and restrict access to the Web Access interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "failed-login messages (Administrator / unknown user): {{hit}}"
+      stop: true

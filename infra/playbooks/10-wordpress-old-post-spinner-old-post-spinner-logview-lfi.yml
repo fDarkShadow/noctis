@@ -1,0 +1,10 @@
+---
+- name: "old-post-spinner-logview-lfi — WordPress Old Post Spinner logview.php ops_file parameter traversal"
+  hosts: old_post_spinner_logview_lfi
+  gather_facts: false
+  vars:
+    cve_id: "old-post-spinner-logview-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml"
+  roles:
+    - common_docker

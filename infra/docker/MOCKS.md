@@ -2404,8 +2404,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
+## femitter-ftp-rootrel-mock
+- femitter-ftp/femitter-ftp-retr-root-relative-disclosure
+
 ## femitter-http-dot-mock
 - femitter-http/trailing-dot-file-disclosure
+
+## femitter-traversal-mock
+- femitter-http/femitter-http-backslash-traversal
 
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
@@ -3883,6 +3889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kimai-mock
 - kimai/CVE-2013-10033
 
+## kiwi-syslog-mock
+- kiwi-syslog/kiwi-syslog-login-user-enumeration
+
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
 
@@ -5245,6 +5254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oim-mock
 - oim/CVE-2025-61757
+
+## old-post-spinner-logview-lfi-mock
+- wordpress-old-post-spinner/old-post-spinner-logview-lfi
 
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli

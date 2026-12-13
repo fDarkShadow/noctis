@@ -1,0 +1,314 @@
+# Femitter FTP Server 0.96 / 1.03 — RETR file disclosure with a root-relative path (no CVE)
+#
+# Femitter FTP Server 0.96 and 1.03 serve a file named with a leading backslash from the root of the system drive
+# (RETR \boot.ini), whatever the FTP home directory is, so a logged-in user (the anonymous account is enabled by
+# default) can download files outside the share.
+#
+# Detection (benign, read-only): the greeting must read "Femitter FTP Server ready." and the anonymous account must
+# log in (230). Over a passive data connection RETR \boot.ini must return the content of the world-readable
+# boot.ini ([boot loader] / [operating systems]) on the data connection (QoD 75). A control follows a hit: the same
+# request through a random absent directory (\noctis-absent-<random>\boot.ini) must be refused, so a server that
+# serves boot.ini for any name is not reported. Only PASV, RETR and QUIT are sent.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/femitter_ftp_34689.nasl (GPL-2.0-only). Differences: the NVT needs a login
+# from the scan's knowledge base; this feed logs in as anonymous, requires the file content and applies the control.
+uid: cd3796f1-6622-4970-898a-630a6f0b94c2
+name: "Femitter FTP Server RETR root-relative file disclosure"
+description: |
+  Detects the file disclosure in Femitter FTP Server 0.96 and 1.03, which serves a RETR path starting with a
+  backslash from the root of the system drive. On a server whose greeting reads "Femitter FTP Server ready." the
+  test logs in as anonymous, opens a passive data connection and retrieves \boot.ini, requiring the content of that
+  world-readable file on the data connection. The same request through a random absent directory must then be
+  refused, so a server that serves the file for any request is not reported. Only the system file is read.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [femitter, ftp, file-disclosure, windows]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2009/femitter_ftp_34689.nasl
+
+steps:
+  - id: tok
+    action: script
+    code: 'rand_hex(6)'
+    store_as: tok
+
+  - id: init-ftpo
+    action: set_var
+    var_name: ftpo
+    var_value: {banner: "", connected: false}
+
+  - id: init-user
+    action: set_var
+    var_name: user
+    var_value: {response: ""}
+
+  - id: init-pass
+    action: set_var
+    var_name: pass
+    var_value: {response: ""}
+
+  - id: init-login-ok
+    action: set_var
+    var_name: login_ok
+    var_value: false
+
+  - id: open
+    action: tcp_open
+    handle: ftp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    store_as: ftpo
+
+  - id: user
+    action: tcp_send
+    condition: 'ftpo.connected == true && type_of(ftpo.banner) == "string" && stridx(ftpo.banner, "Femitter FTP Server ready.") >= 0'
+    handle: ftp
+    send: "USER anonymous\r\n"
+    timeout_secs: 5
+    store_as: user
+
+  - id: pass
+    action: tcp_send
+    condition: 'type_of(user.response) == "string" && ereg("^331", user.response)'
+    handle: ftp
+    send: "PASS anonymous@example.com\r\n"
+    timeout_secs: 5
+    store_as: pass
+
+  - id: login
+    action: script
+    code: 'type_of(pass.response) == "string" && ereg("^230", pass.response)'
+    store_as: login_ok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: pl
+      over: ["\\boot.ini"]
+
+  - id: init-pr-res
+    action: set_var
+    var_name: pr_res
+    var_value: {file: false, refused: false}
+
+  - id: init-ct-res
+    action: set_var
+    var_name: ct_res
+    var_value: {file: false, refused: false}
+
+  - id: init-pr-portn
+    action: set_var
+    var_name: pr_portn
+    var_value: 0
+
+  - id: init-ct-portn
+    action: set_var
+    var_name: ct_portn
+    var_value: 0
+
+  - id: pr-init-dopen
+    action: set_var
+    var_name: pr_dopen
+    var_value: {connected: false}
+
+  - id: pr-init-retr
+    action: set_var
+    var_name: pr_retr
+    var_value: {response: ""}
+
+  - id: pr-init-dat
+    action: set_var
+    var_name: pr_dat
+    var_value: {response: ""}
+
+  - id: pr-init-pasv
+    action: set_var
+    var_name: pr_pasv
+    var_value: {response: ""}
+
+  - id: pr-init-fin
+    action: set_var
+    var_name: pr_fin
+    var_value: {response: ""}
+
+  - id: pr-pasv
+    action: tcp_send
+    condition: 'hit == "" && ftpo.connected == true && login_ok'
+    handle: ftp
+    send: "PASV\r\n"
+    timeout_secs: 5
+    store_as: pr_pasv
+
+  - id: pr-port
+    action: script
+    condition: 'hit == "" && ftpo.connected == true && login_ok'
+    code: |
+      let t = if type_of(pr_pasv.response) == "string" { pr_pasv.response } else { "" };
+      let p = 0;
+      let m = eregmatch("(?m)^227 [^\r\n]*?\\d+,\\d+,\\d+,\\d+,(\\d+),(\\d+)", t);
+      if m.len() > 2 { p = int(m[1]) * 256 + int(m[2]); }
+      if p <= 0 || p >= 65536 { p = 0; }
+      p
+    store_as: pr_portn
+
+  - id: pr-dopen
+    action: tcp_open
+    condition: 'hit == "" && pr_portn > 0'
+    handle: data
+    port: "{{pr_portn}}"
+    timeout_secs: 8
+    store_as: pr_dopen
+
+  - id: pr-retr
+    action: tcp_send
+    condition: 'pr_dopen.connected == true'
+    handle: ftp
+    send: "RETR {{pl}}\r\n"
+    timeout_secs: 5
+    store_as: pr_retr
+
+  - id: pr-dat
+    action: tcp_send
+    condition: 'pr_dopen.connected == true'
+    handle: data
+    send: ""
+    timeout_secs: 3
+    store_as: pr_dat
+
+  - id: pr-dclose
+    action: tcp_close
+    handle: data
+
+  - id: pr-fin
+    action: tcp_send
+    condition: 'pr_dopen.connected == true && (type_of(pr_retr.response) != "string" || !ereg("(^|\\n)[2-5][0-9][0-9][ -]", pr_retr.response))'
+    handle: ftp
+    send: ""
+    timeout_secs: 2
+    store_as: pr_fin
+
+  - id: pr-res
+    action: script
+    condition: 'pr_dopen.connected == true'
+    code: |
+      let r = (if type_of(pr_retr.response) == "string" { pr_retr.response } else { "" }) + "\n" + (if type_of(pr_fin.response) == "string" { pr_fin.response } else { "" });
+      let d = if type_of(pr_dat.response) == "string" { pr_dat.response } else { "" };
+      #{ file: ereg("(?i)\\[boot loader\\]|\\[operating systems\\]", d), refused: ereg("(^|\n)(550|553|450|530)[ -]", r) }
+    store_as: pr_res
+
+  - id: ct-init-dopen
+    action: set_var
+    var_name: ct_dopen
+    var_value: {connected: false}
+
+  - id: ct-init-retr
+    action: set_var
+    var_name: ct_retr
+    var_value: {response: ""}
+
+  - id: ct-init-dat
+    action: set_var
+    var_name: ct_dat
+    var_value: {response: ""}
+
+  - id: ct-init-pasv
+    action: set_var
+    var_name: ct_pasv
+    var_value: {response: ""}
+
+  - id: ct-init-fin
+    action: set_var
+    var_name: ct_fin
+    var_value: {response: ""}
+
+  - id: ct-pasv
+    action: tcp_send
+    condition: 'pr_res.file == true && ftpo.connected == true && login_ok'
+    handle: ftp
+    send: "PASV\r\n"
+    timeout_secs: 5
+    store_as: ct_pasv
+
+  - id: ct-port
+    action: script
+    condition: 'pr_res.file == true && ftpo.connected == true && login_ok'
+    code: |
+      let t = if type_of(ct_pasv.response) == "string" { ct_pasv.response } else { "" };
+      let p = 0;
+      let m = eregmatch("(?m)^227 [^\r\n]*?\\d+,\\d+,\\d+,\\d+,(\\d+),(\\d+)", t);
+      if m.len() > 2 { p = int(m[1]) * 256 + int(m[2]); }
+      if p <= 0 || p >= 65536 { p = 0; }
+      p
+    store_as: ct_portn
+
+  - id: ct-dopen
+    action: tcp_open
+    condition: 'pr_res.file == true && ct_portn > 0'
+    handle: data
+    port: "{{ct_portn}}"
+    timeout_secs: 8
+    store_as: ct_dopen
+
+  - id: ct-retr
+    action: tcp_send
+    condition: 'ct_dopen.connected == true'
+    handle: ftp
+    send: "RETR \\noctis-absent-{{tok}}\\boot.ini\r\n"
+    timeout_secs: 5
+    store_as: ct_retr
+
+  - id: ct-dat
+    action: tcp_send
+    condition: 'ct_dopen.connected == true'
+    handle: data
+    send: ""
+    timeout_secs: 3
+    store_as: ct_dat
+
+  - id: ct-dclose
+    action: tcp_close
+    handle: data
+
+  - id: ct-fin
+    action: tcp_send
+    condition: 'ct_dopen.connected == true && (type_of(ct_retr.response) != "string" || !ereg("(^|\\n)[2-5][0-9][0-9][ -]", ct_retr.response))'
+    handle: ftp
+    send: ""
+    timeout_secs: 2
+    store_as: ct_fin
+
+  - id: ct-res
+    action: script
+    condition: 'ct_dopen.connected == true'
+    code: |
+      let r = (if type_of(ct_retr.response) == "string" { ct_retr.response } else { "" }) + "\n" + (if type_of(ct_fin.response) == "string" { ct_fin.response } else { "" });
+      let d = if type_of(ct_dat.response) == "string" { ct_dat.response } else { "" };
+      #{ file: ereg("(?i)\\[boot loader\\]|\\[operating systems\\]", d), refused: ereg("(^|\n)(550|553|450|530)[ -]", r) }
+    store_as: ct_res
+
+  - id: verdict
+    action: script
+    code: |
+      if hit == "" && pr_res.file == true && ct_res.file == false && ct_res.refused == true { "traversal" } else { hit }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^traversal$"
+    on_match:
+      finding:
+        title: "Femitter FTP Server RETR root-relative file disclosure"
+        description: "After an anonymous login, RETR \\boot.ini returned the content of that system file on the data connection, while the same request through an absent directory was refused: the server serves root-relative paths from the system drive, so files outside the FTP home can be downloaded."
+        remediation: "Replace Femitter FTP Server with a maintained FTP server, or block access to its FTP port from untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Femitter FTP Server: anonymous login, PASV + RETR {{pl}} returned boot.ini; an absent-directory request was refused"
+      stop: true

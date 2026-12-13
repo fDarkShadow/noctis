@@ -1,0 +1,13 @@
+---
+- name: "Femitter FTP Server RETR root-relative file disclosure"
+  hosts: femitter_ftp_root_relative
+  gather_facts: false
+  # The passive data port 30222 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "femitter-ftp-retr-root-relative-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/femitter-ftp/femitter-ftp-retr-root-relative-disclosure.yaml"
+  roles:
+    - common_docker

@@ -779,7 +779,9 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "femitter-ftp-mock",
+    "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
+    "femitter-traversal-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
@@ -1249,6 +1251,7 @@ group "default" {
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
+    "kiwi-syslog-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
@@ -1695,6 +1698,7 @@ group "default" {
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
+    "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
@@ -9959,12 +9963,30 @@ target "femitter-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "femitter-ftp-rootrel-mock" {
+  name       = "femitter-ftp-rootrel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-ftp-rootrel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-ftp-rootrel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "femitter-http-dot-mock" {
   name       = "femitter-http-dot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/femitter-http-dot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/femitter-http-dot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-traversal-mock" {
+  name       = "femitter-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14161,6 +14183,15 @@ target "kimai-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kiwi-syslog-mock" {
+  name       = "kiwi-syslog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwi-syslog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwi-syslog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kiwix-1032-mock" {
   name       = "kiwix-1032-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18145,6 +18176,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "old-post-spinner-logview-lfi-mock" {
+  name       = "old-post-spinner-logview-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/old-post-spinner-logview-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/old-post-spinner-logview-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
