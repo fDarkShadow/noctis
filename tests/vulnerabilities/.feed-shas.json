@@ -279,6 +279,7 @@
   "cactushop/CVE-2004-1882.yaml": "b056eefd6f923038262f3abd1feb93c3b8adaababddaa2964b727cc053f835fe",
   "calendar-express/calendar-express-search-xss.yaml": "b7df34821df59e359f604f7d585be83ab3a95ea5fd2e678437a601ac4bbd1021",
   "calendarix/CVE-2005-1865.yaml": "9d6a911e4facffc9f9e1c063989a3c3d18b79e78332afefe11e00574e42bf116",
+  "calendarix/calendarix-cal-login-xss.yaml": "ba37b94ace28189ecccb21e3ae4e8abbc671d31b2bf64976f851fb8ae9c66a99",
   "campaign-enterprise/campaign-enterprise-user-edit.yaml": "b7f54ab33bb2b9cb5aa37a70c855bbdffae9a38be1eec8365cc6ee661853689e",
   "campsite/CVE-2009-2181.yaml": "756e0a398ce2513d2977270dc18db4580cec681def3969d1a522398f6a32552f",
   "campsite/CVE-2009-2182.yaml": "fd0d4390cdb9680ed0b852688b10a91fbfdd566ff4d983db842808334bbea246",

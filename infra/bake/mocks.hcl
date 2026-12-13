@@ -257,6 +257,7 @@ group "default" {
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
+    "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
@@ -4782,6 +4783,15 @@ target "calendar-express-mock" {
   context    = "../docker/calendar-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendar-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calendarix-cal-login-xss-mock" {
+  name       = "calendarix-cal-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendarix-cal-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendarix-cal-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
