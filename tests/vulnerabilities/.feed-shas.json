@@ -2184,7 +2184,7 @@
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
   "simple-invoices/CVE-2012-4932.yaml": "ced97e8da37d1e80d5c667a8e0f6f2c782d344ac68ad81a0aae0aeabc9f19bf0",
   "simple-search/CVE-2009-4866.yaml": "9d7600944cb3c4cf4d917bbb9de9207f7ad4ddb2f183391dc54417f1e1cff623",
-  "simple-webserver/simple-webserver-dir-traversal.yaml": "49387b234f23c987225140e2fee6b7e3cbceeb2415dfbadab7a558725c74df68",
+  "simple-webserver/simple-webserver-dir-traversal.yaml": "f82ed3d65c165e2a605dd36d0701c9a42f12ec861fedba86fb41ee9df9fd95a5",
   "simplegroupware/CVE-2012-1028.yaml": "b75c50dbc12270ff3ba9ab61b0a994136839360ef6c40dbaf892fe001ec4ab3d",
   "simplehelp/CVE-2024-57727.yaml": "07eed049c52f1241cc22655776caeb55e8b562608548c18d69815b617f1b402c",
   "simplehelp/CVE-2026-48558.yaml": "4e59d3cf8c315f4e7dbc126d783877394fc55eda3ea4c1815df6650718d6ce19",

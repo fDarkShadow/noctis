@@ -69,14 +69,14 @@ steps:
     port: "{{port}}"
     send: "GET ../../../../../../../../../../../../../../../../../../noctis-absent-{{oob_token}}/{{sws_file}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
     timeout_secs: 10
-    condition: 'sws_r.connected == true && type_of(sws_r.banner) == "string" && ereg("\\[(fonts|extensions|boot loader)\\]", sws_r.banner)'
+    condition: 'sws_r.connected == true && type_of(sws_r.banner) == "string" && ereg("(?i)\\[(fonts|extensions|boot loader)\\]", sws_r.banner)'
     store_as: sws_c
 
   - id: confirm
     action: match
     source: sws_r.banner
     pattern: "(?i)\\[(fonts|extensions|boot loader)\\]"
-    condition: 'sws_c.connected == true && !ereg("\\[(fonts|extensions|boot loader)\\]", sws_c.banner)'
+    condition: 'sws_c.connected == true && !ereg("(?i)\\[(fonts|extensions|boot loader)\\]", sws_c.banner)'
     on_match:
       finding:
         title: "Simple Webserver directory traversal: Windows file read"
