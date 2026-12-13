@@ -1,0 +1,100 @@
+# POSH portal/login.php "message" reflected cross-site scripting (no CVE)
+#
+# POSH (PHP Open Source Helpdesk) before 3.1.2 writes the "message" parameter of portal/login.php into the page,
+# inside a script block, without escaping it, so a closing script tag in the parameter breaks out of it.
+#
+# Detection (QoD 75, non-intrusive: GET requests), under /posh and the web root:
+#   message ends with a closing script tag followed by an inert element with a random name ("<noctis...>", no
+#   script). The page must answer 200 and return "</script><noctis...>" unescaped. A control request for an absent
+#   page in the same directory with the same parameter must not return it, so servers that echo every request are not
+#   reported. Nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_posh_50077.nasl (OID 1.3.6.1.4.1.25623.1.0.103299, GPL-2.0-only). No CVE is
+# assigned. Differences: an inert random element replaces the script payload, status 200 and the absent-page
+# control are required; the LFI half of the advisory has no request in the source and is not tested.
+uid: c9a3327a-d940-443b-914b-1b9dacc768ca
+name: "POSH portal login.php message reflected cross-site scripting"
+description: |
+  The login page of the POSH helpdesk portal writes the message parameter into the page without escaping it, so a
+  closing script tag in the parameter lets attacker markup run in the browser of whoever opens the link.
+
+  The test requests portal/login.php under /posh and the web root with a message that closes the script block and
+  adds an inert element with a random name, and reports the finding when the page answers 200 and returns the closing
+  tag and element unescaped. The same parameter sent to an absent page in the directory must not be reflected, so
+  servers that echo every request are not reported. No script is sent and nothing is written.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [posh, helpdesk, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://sourceforge.net/projects/posh/"
+  # Greenbone/OpenVAS NASL 2011/gb_posh_50077.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/posh", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/portal/login.php?message=Test%22))%3C/script%3E%3C{{g.tok}}%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/portal/{{g.tok}}.php?message=Test%22))%3C/script%3E%3C{{g.tok}}%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "page.status == 200 && stridx(page.body, \"</script><\" + g.tok + \">\") >= 0"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let mark = "</script><" + g.tok + ">";
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: page.status == 200 && stridx(pb, mark) >= 0 && ctl.status > 0 && stridx(cb, mark) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "POSH portal login.php message reflected cross-site scripting"
+        description: "{{dir}}/portal/login.php on port {{port}} returned a closing script tag and an element sent in the message parameter unescaped, while an absent page did not reflect them."
+        remediation: "Upgrade POSH to version 3.1.2 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/portal/login.php on port {{port}} reflected a script-closing tag and an inert element of the message parameter unescaped"
+      stop: true

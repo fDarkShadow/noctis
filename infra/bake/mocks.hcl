@@ -2245,6 +2245,7 @@ group "default" {
     "portainer-mock",
     "portainer-noauth-mock",
     "portix-print-page-lfi-mock",
+    "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -2287,6 +2288,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "qianbo-search-mock",
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
@@ -2357,6 +2359,7 @@ group "default" {
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
+    "room-juice-display-xss-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "roxen-counter-mock",
@@ -2376,6 +2379,7 @@ group "default" {
     "safenet-sentinel-mock",
     "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
+    "sahana-stream-lfi-mock",
     "sahana-xml-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
@@ -2498,6 +2502,7 @@ group "default" {
     "sitescope-1726-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
+    "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skybox-view-mock",
     "smallftpd-mock",
@@ -2926,6 +2931,7 @@ group "default" {
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
+    "web-at-all-404-url-xss-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -23416,6 +23422,15 @@ target "portix-print-page-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "posh-login-xss-mock" {
+  name       = "posh-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/posh-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/posh-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "posh-mock" {
   name       = "posh-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23782,6 +23797,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qianbo-search-mock" {
+  name       = "qianbo-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qianbo-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qianbo-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24411,6 +24435,15 @@ target "rompager-rom0-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "room-juice-display-xss-mock" {
+  name       = "room-juice-display-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/room-juice-display-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/room-juice-display-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "roundcube-12641-mock" {
   name       = "roundcube-12641-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24578,6 +24611,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-stream-lfi-mock" {
+  name       = "sahana-stream-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-stream-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-stream-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25668,6 +25710,15 @@ target "sitex-mock" {
   context    = "../docker/sitex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skadate-blogs-xss-mock" {
+  name       = "skadate-blogs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skadate-blogs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skadate-blogs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29496,6 +29547,15 @@ target "wd-sharespace-config-mock" {
   context    = "../docker/wd-sharespace-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-at-all-404-url-xss-mock" {
+  name       = "web-at-all-404-url-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-at-all-404-url-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-at-all-404-url-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

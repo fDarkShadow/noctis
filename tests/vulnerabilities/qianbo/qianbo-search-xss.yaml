@@ -1,0 +1,103 @@
+# Qianbo Enterprise Web Site Management System — reflected cross-site scripting in en/Search.Asp (no CVE)
+#
+# en/Search.Asp?Range=Product&Keyword=<value> prints the Keyword parameter into the page without escaping.
+#
+# Detection (QoD 75, category xss): en/index.asp under /shop, /qianbo, /enqianbo or the web root must answer HTTP 200
+# with the Qianbo page markers (QianboEmail, QianboSubscribe) and not echo the request; en/Search.Asp with
+# Keyword=<script>alert(/<random>/)</script> must then answer HTTP 200 with that markup returned unescaped.
+# Control: the same request with Keyword set to the bare marker must reflect it without the markup, so a server
+# that mirrors the request line is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_qianbo_enterprise_web_site_management_47375.nasl and
+# 2011/gb_qianbo_enterprise_web_site_management_system_xss_vuln.nasl (GPL-2.0-only).
+# Improvement: random marker instead of a fixed string, and a control request.
+uid: 2b91f55d-4a0c-4470-b1e1-6404b9f12b54
+name: "Qianbo Search.Asp cross-site scripting"
+description: |
+  The Search.Asp page of the Qianbo Enterprise Web Site Management System writes the Keyword request parameter into
+  its result page without escaping it, so a crafted link runs script in the browser of whoever opens it.
+
+  The test checks that the Qianbo storefront page is served, requests Search.Asp with a Keyword value that is a
+  script tag carrying a random marker, and reports the server when the markup is returned unescaped. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [qianbo, asp, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/shop", "/qianbo", "/enqianbo", ""]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: landing
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/en/index.asp?x={{g.m}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/en/Search.Asp?Range=Product&Keyword=<script>alert(/{{g.m}}/)</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "l.connected == true && type_of(l.banner) == \"string\" && (l.banner.starts_with(\"HTTP/1.0 200\") || l.banner.starts_with(\"HTTP/1.1 200\")) && l.banner.contains(\"QianboEmail\") && l.banner.contains(\"QianboSubscribe\") && !l.banner.contains(g.m)"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/en/Search.Asp?Range=Product&Keyword={{g.m}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && p.banner.contains(\"<script>alert(/\" + g.m + \"/)</script>\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "<script>alert(/" + g.m + "/)</script>";
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains(inj);
+      #{ hit: hit_p && c.connected == true && !cb.contains(inj) && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Qianbo Search.Asp cross-site scripting"
+        description: "Search.Asp returned the injected script markup from the Keyword parameter unescaped, while a request with a plain keyword was reflected as text."
+        remediation: "Escape the Keyword parameter in Search.Asp, or restrict the page."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/en/Search.Asp reflected the injected script carrying the random marker unescaped"
+      stop: true

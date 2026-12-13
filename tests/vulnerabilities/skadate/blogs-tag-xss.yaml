@@ -1,0 +1,101 @@
+# SkaDate — reflected XSS through the "tag" parameter of blogs.php
+#
+# blogs.php of SkaDate writes the "tag" parameter into the page without encoding, so a script element in the value is
+# returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root and /blog:
+#   1. GET {dir}/blogs.php?tag=gamecat+<script>alert(/noctis-<random>/)</script> must answer 200, mention the product
+#      ("SkaDate") and carry the script element verbatim.
+#   2. Witness: the same query sent to a random .php page of the same directory must NOT be reflected, so servers
+#      that echo the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_skadate_49502.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token, a product gate on the reply itself, and the echo-server witness.
+uid: df93710f-d8ce-4291-ae20-8877437adcbb
+name: "SkaDate blogs.php tag parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the tag parameter of blogs.php of SkaDate.
+
+  For the web root and /blog, the test requests blogs.php with a tag value carrying a script element with a random
+  token, and reports the vulnerability when the reply is a 200 for a SkaDate page containing that element with its angle
+  brackets and quotes unescaped. A second request sends the same query to a random .php page of the same directory; a
+  server that reflects it as well is only echoing the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [skadate, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, w: "noctis" + rand_hex(8), tag: "<script>alert(/" + t + "/)</script>", q: "tag=gamecat+%3Cscript%3Ealert%28/" + t + "/%29%3C/script%3E" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/blog"]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/blogs.php?{{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.w}}.php?{{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0 && stridx(xss.body, "SkaDate") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status > 0'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(x, "SkaDate") >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SkaDate blogs.php tag parameter reflected XSS"
+        description: "{{dir}}/blogs.php wrote its tag parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random .php page was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update SkaDate to a release that encodes the tag parameter of blogs.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/blogs.php?tag=<script>alert(/noctis-token/)</script> on port {{port}} was reflected with its markup unescaped; the same query on a random .php page was not"
+      stop: true
