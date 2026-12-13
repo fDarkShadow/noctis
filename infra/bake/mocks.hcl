@@ -2389,6 +2389,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
     "smbghost-mock",
@@ -24545,6 +24546,15 @@ target "smartertrack-mock" {
   context    = "../docker/smartertrack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smartertrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartweares-home-easy-data-dat-disclosure-mock" {
+  name       = "smartweares-home-easy-data-dat-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartweares-home-easy-data-dat-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartweares-home-easy-data-dat-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
