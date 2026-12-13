@@ -1060,6 +1060,7 @@ group "default" {
     "joomla-com-car-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
+    "joomla-contactformmaker-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
@@ -12214,6 +12215,15 @@ target "joomla-com-xeslidegalfx-mock" {
   context    = "../docker/joomla-com-xeslidegalfx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-xeslidegalfx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-contactformmaker-mock" {
+  name       = "joomla-contactformmaker-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-contactformmaker-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-contactformmaker-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
