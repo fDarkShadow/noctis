@@ -802,6 +802,7 @@ group "default" {
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
+    "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
     "goahead-1603-mock",
@@ -9827,6 +9828,15 @@ target "glfusion-mock" {
   context    = "../docker/glfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-lfi-mock" {
+  name       = "glpi-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
