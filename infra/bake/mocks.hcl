@@ -2476,6 +2476,7 @@ group "default" {
     "tp-link-ip-camera-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
+    "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
     "trac-mock",
     "traffic-analyzer-3526-mock",
@@ -25104,6 +25105,15 @@ target "tp-link-wr841n-mock" {
   context    = "../docker/tp-link-wr841n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-wr841n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tplink-megapixel-web-mock" {
+  name       = "tplink-megapixel-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tplink-megapixel-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tplink-megapixel-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
