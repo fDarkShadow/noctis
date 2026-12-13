@@ -7629,6 +7629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
+## seo-link-rotator-xss-mock
+- wordpress-seo-link-rotator/seo-link-rotator-pusher-title-xss
+
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
@@ -9877,6 +9880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
+## wp-filemanager-mock
+- wp-filemanager/wordpress-wp-filemanager-file-download
+
 ## wp-flagem-cid-xss-mock
 - wordpress-flagem/flagem-flagit-cid-xss
 
@@ -10017,6 +10023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-simple-photo-gallery-mock
 - wordpress/wp-simple-photo-gallery-gallery-id-sqli
+
+## wp-simple-popup-images-xss-mock
+- wordpress-simple-popup-images/simple-popup-images-popup-xss
 
 ## wp-slider-revolution-mock
 - wordpress/wp-slider-revolution-file-download

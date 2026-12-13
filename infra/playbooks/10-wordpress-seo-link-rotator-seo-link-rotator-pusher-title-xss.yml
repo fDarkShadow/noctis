@@ -1,0 +1,10 @@
+---
+- name: "seo-link-rotator-pusher-title-xss — Seo Link Rotator pusher.php title XSS"
+  hosts: seo_link_rotator_xss
+  gather_facts: false
+  vars:
+    cve_id: "seo-link-rotator-pusher-title-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-seo-link-rotator/seo-link-rotator-pusher-title-xss.yaml"
+  roles:
+    - common_docker
