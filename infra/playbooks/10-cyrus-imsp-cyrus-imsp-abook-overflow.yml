@@ -1,0 +1,10 @@
+---
+- name: "cyrus-imsp-abook-overflow — Cyrus IMSP abook_dbname overflow"
+  hosts: cyrus_imsp_abook_overflow
+  gather_facts: false
+  vars:
+    cve_id: "cyrus-imsp-abook-overflow"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cyrus-imsp/cyrus-imsp-abook-overflow.yaml"
+  roles:
+    - common_docker
