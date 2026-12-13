@@ -164,6 +164,7 @@ group "default" {
     "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-mock",
+    "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
     "av-arcade-mock",
@@ -1091,6 +1092,7 @@ group "default" {
     "joomla-teams-mock",
     "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
+    "joomla-weblinks-mock",
     "joomla-xball-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
@@ -1639,6 +1641,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
     "owls-mock",
     "owncloud-0201-mock",
@@ -2524,6 +2527,7 @@ group "default" {
     "wp-cm-download-manager-mock",
     "wp-comment-rating-sqli-mock",
     "wp-comment-rating-xss-mock",
+    "wp-complete-gallery-upload-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
@@ -4157,6 +4161,15 @@ target "atutor-mock" {
   context    = "../docker/atutor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audemat-fmb80-telnet-mock" {
+  name       = "audemat-fmb80-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audemat-fmb80-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audemat-fmb80-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12458,6 +12471,15 @@ target "joomla-timereturns-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-weblinks-mock" {
+  name       = "joomla-weblinks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-weblinks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-weblinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-xball-mock" {
   name       = "joomla-xball-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17358,6 +17380,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ovidentia-mult-vuln-mock" {
+  name       = "ovidentia-mult-vuln-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ovidentia-mult-vuln-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ovidentia-mult-vuln-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25273,6 +25304,15 @@ target "wp-comment-rating-xss-mock" {
   context    = "../docker/wp-comment-rating-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-comment-rating-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-complete-gallery-upload-mock" {
+  name       = "wp-complete-gallery-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-complete-gallery-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-complete-gallery-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

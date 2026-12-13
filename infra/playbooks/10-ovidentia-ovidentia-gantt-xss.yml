@@ -1,0 +1,10 @@
+---
+- name: "Ovidentia Gantt chart iIdOwner cross-site scripting"
+  hosts: ovidentia_xss
+  gather_facts: false
+  vars:
+    cve_id: "ovidentia-gantt-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ovidentia/ovidentia-gantt-xss.yaml"
+  roles:
+    - common_docker

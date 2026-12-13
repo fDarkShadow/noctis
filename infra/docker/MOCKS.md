@@ -515,6 +515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
+## audemat-fmb80-telnet-mock
+- audemat/fmb80-telnet-default-credentials
+
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
@@ -3408,6 +3411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-weblinks-mock
+- joomla/joomla-weblinks-categories-id-sqli
+
 ## joomla-xball-mock
 - joomla/joomla-com-xball-sqli
 
@@ -5092,6 +5098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## ovidentia-mult-vuln-mock
+- ovidentia/ovidentia-gantt-xss
 
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
@@ -7845,6 +7854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-comment-rating-xss-mock
 - wordpress/wp-comment-rating-path-xss
+
+## wp-complete-gallery-upload-mock
+- wordpress/wp-complete-gallery-manager-upload-php-upload
 
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
