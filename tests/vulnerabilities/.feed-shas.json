@@ -1763,6 +1763,7 @@
   "owncloud/CVE-2012-5666.yaml": "6622a7026f32b64924319d44787eca5876d2a78aee6cf801c974ad9f8bbdf2fe",
   "owncloud/CVE-2013-0201.yaml": "d4d21ddcc28d2be1c3c668fb0fdc4df6e182e879d94d932b27223832b38f3014",
   "owncloud/owncloud-3-0-2-redirect-csrf-download-xss.yaml": "f86b0ab42fff758cbf4d98abcdf4595c24c3a01b42254fe6322c25ea3f2f573c",
+  "p1-wimax/p1-wimax-modem-default-credentials.yaml": "ce5bf0e3e3cdb3464006cfdea82ae70557d42253c275091570374aa706ed21ec",
   "pagekit/CVE-2014-8069.yaml": "5e15c0ca6ed11af22c7b57eadb0829aa952e613ad0bc3487c54edc0a675e9a9b",
   "pagekit/CVE-2014-8070.yaml": "29cfaf86212df11c35ad9334e2b7f4090ff03bc0ee0809dbff44c7e8a6f5579e",
   "paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli.yaml": "4e099862a5a465e209ca63113b774d9227395aeb8a2a4583a4a436b0df7abedf",

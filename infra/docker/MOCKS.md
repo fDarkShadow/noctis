@@ -4998,6 +4998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
+## p1-wimax-modem-login-mock
+- p1-wimax/p1-wimax-modem-default-credentials
+
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
 

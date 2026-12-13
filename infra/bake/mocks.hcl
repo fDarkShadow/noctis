@@ -1607,6 +1607,7 @@ group "default" {
     "owncloud-5606-mock",
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
+    "p1-wimax-modem-login-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -16982,6 +16983,15 @@ target "owncloud-graphapi-mock" {
   context    = "../docker/owncloud-graphapi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
+}
+
+target "p1-wimax-modem-login-mock" {
+  name       = "p1-wimax-modem-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/p1-wimax-modem-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/p1-wimax-modem-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "page-layout-builder-1000141-mock" {
