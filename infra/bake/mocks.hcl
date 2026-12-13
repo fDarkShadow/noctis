@@ -1038,10 +1038,12 @@ group "default" {
     "joomla-qcontacts-48959-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
+    "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
     "joomla-techfolio-mock",
+    "joomla-timereturns-sqli-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
@@ -1115,6 +1117,7 @@ group "default" {
     "limny-5343-mock",
     "limny-mock",
     "linear-emerge-7256-mock",
+    "link-station-pro-login-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
     "linkspheric-mock",
@@ -1127,6 +1130,7 @@ group "default" {
     "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
+    "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
@@ -1316,6 +1320,7 @@ group "default" {
     "multiple-dvr-webgui-mock",
     "mundi-mail-mypid-injection-mock",
     "music-daemon-mock",
+    "musicbox-xss-mock",
     "muster-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
@@ -1327,6 +1332,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-mock",
+    "mybb-mystatus-mock",
     "mybb-mytabs-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
@@ -1891,6 +1897,7 @@ group "default" {
     "serendipity-2525-mock",
     "serendipity-2762-mock",
     "serendipity-mock",
+    "serendipity-research-sqli-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -11821,6 +11828,15 @@ target "joomla-s5clanroster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-scriptegrator-mock" {
+  name       = "joomla-scriptegrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-scriptegrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-scriptegrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-session-rce-mock" {
   name       = "joomla-session-rce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11854,6 +11870,15 @@ target "joomla-techfolio-mock" {
   context    = "../docker/joomla-techfolio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-techfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-timereturns-sqli-mock" {
+  name       = "joomla-timereturns-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-timereturns-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-timereturns-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12508,6 +12533,15 @@ target "linear-emerge-7256-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "link-station-pro-login-mock" {
+  name       = "link-station-pro-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/link-station-pro-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/link-station-pro-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "linknat-vos-mock" {
   name       = "linknat-vos-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12612,6 +12646,15 @@ target "linux-rootkit-nginx-mock" {
   context    = "../docker/linux-rootkit-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "literadius-mock" {
+  name       = "literadius-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/literadius-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/literadius-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14305,6 +14348,15 @@ target "music-daemon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "musicbox-xss-mock" {
+  name       = "musicbox-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musicbox-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musicbox-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "muster-mock" {
   name       = "muster-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14401,6 +14453,15 @@ target "mybb-mock" {
   context    = "../docker/mybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-mystatus-mock" {
+  name       = "mybb-mystatus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-mystatus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-mystatus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19443,6 +19504,15 @@ target "serendipity-mock" {
   context    = "../docker/serendipity-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serendipity-research-sqli-mock" {
+  name       = "serendipity-research-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serendipity-research-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
