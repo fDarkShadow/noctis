@@ -420,6 +420,7 @@ group "default" {
     "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
     "cubecart-3152-mock",
+    "cubecart-catid-sqli-mock",
     "cubecart-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
@@ -552,6 +553,7 @@ group "default" {
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
+    "dolphin-getlist-mock",
     "dolphin-mock",
     "domoticz-mock",
     "dotclear-3781-mock",
@@ -6262,6 +6264,15 @@ target "cubecart-3152-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cubecart-catid-sqli-mock" {
+  name       = "cubecart-catid-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-catid-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-catid-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cubecart-mock" {
   name       = "cubecart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7444,6 +7455,15 @@ target "dolphin-44620-mock" {
   context    = "../docker/dolphin-44620-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-44620-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-getlist-mock" {
+  name       = "dolphin-getlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-getlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-getlist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
