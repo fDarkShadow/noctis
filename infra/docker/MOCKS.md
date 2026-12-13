@@ -722,6 +722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
 
+## beward-ip-camera-default-credentials-mock
+- beward/beward-ip-camera-default-credentials
+
 ## beward-mock
 - beward/CVE-2025-34042
 
