@@ -3302,6 +3302,7 @@
   "wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure.yaml": "761f6731b5af86e481823de662eea31b96ff77047c54c4cf40993410bcb3a1fb",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
+  "wordpress-spider-calendar/wordpress-spider-calendar-date-xss.yaml": "79466d27e616d4d56b43ae7cb1788d0a66afa7f654893ea1c5deb0c26ee3d452",
   "wordpress-tagninja/wordpress-tagninja-profile-xss.yaml": "e60e9ff6203477e63718df8a7399bf5767c5e82cead637a94d08b4b2d6269425",
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",
   "wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion.yaml": "a85d6fdc23c16b1314bf9de94c7146d38b9bb843274aff14497ea64100791797",
