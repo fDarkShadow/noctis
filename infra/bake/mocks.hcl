@@ -734,6 +734,7 @@ group "default" {
     "garrettcom-getsysteminformation-mock",
     "gate-one-mock",
     "gcards-mock",
+    "gdl-download-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
@@ -9033,6 +9034,15 @@ target "gcards-mock" {
   context    = "../docker/gcards-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gcards-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-download-mock" {
+  name       = "gdl-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
