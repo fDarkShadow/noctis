@@ -2545,6 +2545,7 @@ group "default" {
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
     "wp-browser-rejector-lfi-mock",
+    "wp-business-intelligence-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -25494,6 +25495,15 @@ target "wp-browser-rejector-lfi-mock" {
   context    = "../docker/wp-browser-rejector-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-browser-rejector-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-business-intelligence-mock" {
+  name       = "wp-business-intelligence-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-business-intelligence-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-business-intelligence-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

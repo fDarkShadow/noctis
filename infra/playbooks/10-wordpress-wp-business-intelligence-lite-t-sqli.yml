@@ -1,0 +1,11 @@
+---
+- name: "wp-business-intelligence-lite view.php t blind SQL injection"
+  hosts: wpbi_t_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wp-business-intelligence-lite-t-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-business-intelligence-lite-t-sqli.yaml"
+    scan_timeout: 120
+  roles:
+    - common_docker
