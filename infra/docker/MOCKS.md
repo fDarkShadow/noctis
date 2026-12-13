@@ -7660,6 +7660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-comment-rating-sqli-mock
 - wordpress/wp-comment-rating-id-sql-injection
 
+## wp-comment-rating-xss-mock
+- wordpress/wp-comment-rating-path-xss
+
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
