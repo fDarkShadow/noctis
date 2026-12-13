@@ -692,6 +692,7 @@ group "default" {
     "etouch-samepage-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
+    "exagrid-default-credentials-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -831,6 +832,7 @@ group "default" {
     "gitlab-password-reset-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
+    "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
@@ -1256,6 +1258,7 @@ group "default" {
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
+    "magmi-download-file-mock",
     "magmi-mock",
     "magnolia-4621-mock",
     "maian-gallery-mock",
@@ -1628,6 +1631,7 @@ group "default" {
     "openssl-heartbleed-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
+    "openstage-sip-default-credentials-mock",
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
@@ -1877,6 +1881,7 @@ group "default" {
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
+    "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
     "poprelayd-mock",
@@ -2062,6 +2067,7 @@ group "default" {
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
+    "silex-usb-telnet-mock",
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
@@ -8962,6 +8968,15 @@ target "everfocus-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exagrid-default-credentials-mock" {
+  name       = "exagrid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exagrid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exagrid-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-0420-mock" {
   name       = "exchange-0420-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10205,6 +10220,15 @@ target "glassfish-0807-mock" {
   context    = "../docker/glassfish-0807-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-0807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glassfish-default-credentials-mock" {
+  name       = "glassfish-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14004,6 +14028,15 @@ target "magicinfo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "magmi-download-file-mock" {
+  name       = "magmi-download-file-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magmi-download-file-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magmi-download-file-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "magmi-mock" {
   name       = "magmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17331,6 +17364,15 @@ target "opensso-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openstage-sip-default-credentials-mock" {
+  name       = "openstage-sip-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openstage-sip-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openstage-sip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opentaps-mock" {
   name       = "opentaps-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19566,6 +19608,15 @@ target "polycom-hdx-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polycom-soundpoint-mock" {
+  name       = "polycom-soundpoint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polycom-soundpoint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polycom-soundpoint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "polyfill-cdn-mock" {
   name       = "polyfill-cdn-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21208,6 +21259,14 @@ target "siestta-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silex-usb-telnet-mock" {
+  name       = "silex-usb-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silex-usb-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silex-usb-telnet-mock:${variant}"]
 }
 
 target "silex-usb-web-mock" {
