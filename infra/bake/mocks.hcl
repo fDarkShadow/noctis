@@ -2710,6 +2710,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turboseek-tseekdir-mock",
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
@@ -27470,6 +27471,15 @@ target "tt-web-site-manager-mock" {
   context    = "../docker/tt-web-site-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turboseek-tseekdir-mock" {
+  name       = "turboseek-tseekdir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turboseek-tseekdir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turboseek-tseekdir-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
