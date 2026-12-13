@@ -8841,6 +8841,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2010-3661
 - typo3/CVE-2010-3669
 - typo3/CVE-2011-4614
+- typo3/select-image-rtetsconfigparams-xss
 - typo3/typo3-core-sa-2011-001
 
 ## typo3-scripts-download-mock

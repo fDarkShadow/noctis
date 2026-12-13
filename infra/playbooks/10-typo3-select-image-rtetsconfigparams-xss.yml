@@ -1,0 +1,10 @@
+---
+- name: "TYPO3 select_image.php RTEtsConfigParams reflected XSS"
+  hosts: typo3_select_image_xss
+  gather_facts: false
+  vars:
+    cve_id: "typo3-select-image-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/typo3/select-image-rtetsconfigparams-xss.yaml"
+  roles:
+    - common_docker
