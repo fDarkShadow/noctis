@@ -2718,6 +2718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
+## helpdezk-logo-upload-mock
+- helpdezk/helpdezk-logo-upload-exposure
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 

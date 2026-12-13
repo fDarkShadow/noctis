@@ -869,6 +869,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "helpcenterlive-mock",
+    "helpdezk-logo-upload-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -10511,6 +10512,15 @@ target "helpcenterlive-mock" {
   context    = "../docker/helpcenterlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/helpcenterlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "helpdezk-logo-upload-mock" {
+  name       = "helpdezk-logo-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/helpdezk-logo-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/helpdezk-logo-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
