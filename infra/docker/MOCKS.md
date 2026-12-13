@@ -5234,6 +5234,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## old-post-spinner-logview-lfi-mock
+- wordpress-old-post-spinner/old-post-spinner-logview-lfi
+
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
