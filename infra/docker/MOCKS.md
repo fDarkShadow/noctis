@@ -5943,6 +5943,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pages-pro-mock
 - pages-pro/pages-pro-cd-note-traversal
 
+## pagespeed-admin-mock
+- general/pagespeed-admin-pages
+
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
@@ -7725,6 +7728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-9805-mock
 - struts/CVE-2017-9805
+
+## struts-config-browser-exposed-mock
+- struts/struts-config-browser-exposed
 
 ## struts-mock
 - struts/CVE-2024-53677
@@ -9630,6 +9636,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-4498-mock
 - zabbix/CVE-2009-4498
+
+## zabbix-guest-account-dashboard-mock
+- zabbix/zabbix-guest-account-dashboard
 
 ## zabbix-locales-mock
 - zabbix/locales-extlang-code-injection

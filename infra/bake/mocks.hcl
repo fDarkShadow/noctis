@@ -1921,6 +1921,7 @@ group "default" {
     "pagekit-8069-mock",
     "pagekit-mock",
     "pages-pro-mock",
+    "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
@@ -2496,6 +2497,7 @@ group "default" {
     "struts-6505-mock",
     "struts-9791-mock",
     "struts-9805-mock",
+    "struts-config-browser-exposed-mock",
     "struts-mock",
     "subrion-9120-mock",
     "subversion-mock",
@@ -3116,6 +3118,7 @@ group "default" {
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
+    "zabbix-guest-account-dashboard-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
@@ -20370,6 +20373,15 @@ target "pages-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pagespeed-admin-mock" {
+  name       = "pagespeed-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagespeed-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagespeed-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paid-memberships-pro-mock" {
   name       = "paid-memberships-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25505,6 +25517,15 @@ target "struts-9805-mock" {
   context    = "../docker/struts-9805-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-9805-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-config-browser-exposed-mock" {
+  name       = "struts-config-browser-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-config-browser-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-config-browser-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31067,6 +31088,15 @@ target "zabbix-4498-mock" {
   context    = "../docker/zabbix-4498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-4498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-guest-account-dashboard-mock" {
+  name       = "zabbix-guest-account-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-guest-account-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-guest-account-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

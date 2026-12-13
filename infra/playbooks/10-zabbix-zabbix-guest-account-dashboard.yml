@@ -1,0 +1,10 @@
+---
+- name: "zabbix-guest-account-dashboard — Zabbix guest account"
+  hosts: zabbix_guest_account_dashboard
+  gather_facts: false
+  vars:
+    cve_id: "zabbix-guest-account-dashboard"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zabbix/zabbix-guest-account-dashboard.yaml"
+  roles:
+    - common_docker
