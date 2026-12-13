@@ -1,0 +1,10 @@
+---
+- name: "dolphin-get-list-sqli — Boonex Dolphin get_list.php SQL injection"
+  hosts: dolphin_get_list_sqli
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-get-list-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-get-list-sqli.yaml"
+  roles:
+    - common_docker

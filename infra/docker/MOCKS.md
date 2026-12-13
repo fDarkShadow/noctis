@@ -1308,6 +1308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
 
+## cubecart-catid-sqli-mock
+- cubecart/cubecart-cat-id-sqli
+
 ## cubecart-mock
 - cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
@@ -1712,6 +1715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-getlist-mock
+- dolphin/dolphin-get-list-sqli
+
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
@@ -2048,6 +2054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
+
+## extcalendar-mock
+- extcalendar/extcalendar-admin-cookie-sqli-auth-bypass
 
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036

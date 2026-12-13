@@ -1,0 +1,90 @@
+# Boonex Dolphin xml/get_list.php iIDcat SQL injection (no CVE)
+#
+# xml/get_list.php (dataType=ApplyChanges) puts the iIDcat parameter into an SQL statement, so a lone quote prints
+# a MySQL syntax error.
+#
+# Detection (QoD 75), under the web root and /dolphin:
+#   1. Control: iIDcat=1 must answer without an SQL error (and answer at all).
+#   2. iIDcat=' must print "You have an error in your SQL syntax" (the NVT's check).
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_dolphin_50286.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103306); improvement: plain-value control (the NVT would flag a page that always
+# prints the error).
+uid: 8f8611de-47a6-401c-9600-d7c988c9d6c9
+name: "Boonex Dolphin get_list.php iIDcat SQL injection"
+description: |
+  The xml/get_list.php script of Boonex Dolphin inserts its iIDcat parameter into an SQL statement without
+  sanitising it.
+
+  This check requests get_list.php under the web root and /dolphin with a plain numeric iIDcat, then with a lone
+  quote, and reports the application when only the quote produces a MySQL syntax error. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [dolphin, boonex, php, mysql, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/50286"
+  # OpenVAS/Greenbone NASL 2011/gb_dolphin_50286.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/dolphin"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/xml/get_list.php?dataType=ApplyChanges&iNumb=1&iIDcat=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/xml/get_list.php?dataType=ApplyChanges&iNumb=1&iIDcat=%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status > 0 && ctl.status < 500'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let err = "You have an error in your SQL syntax";
+      #{ ok: ctl.status > 0 && ctl.status < 500 && inj.status > 0 && stridx(cb, err) < 0 && stridx(ib, err) >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Boonex Dolphin get_list.php iIDcat SQL injection"
+        description: "The iIDcat parameter of xml/get_list.php produced a MySQL syntax error for a lone quote, while a numeric value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Upgrade Boonex Dolphin to a fixed release or block access to xml/get_list.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/xml/get_list.php?dataType=ApplyChanges&iNumb=1&iIDcat=' returned a MySQL syntax error; iIDcat=1 did not"
+      stop: true
