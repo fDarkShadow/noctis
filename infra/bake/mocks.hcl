@@ -14,6 +14,7 @@ group "default" {
     "aardvark-topsites-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
+    "acemanager-mock",
     "acidcat-cms-mock",
     "acora-cms-4725-mock",
     "acora-cms-mock",
@@ -65,6 +66,7 @@ group "default" {
     "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
+    "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
@@ -245,6 +247,7 @@ group "default" {
     "canon-4613-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
+    "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
     "cart32-mock",
@@ -474,6 +477,7 @@ group "default" {
     "dlink-dns320-sms-test-mock",
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
+    "dlink-dsl320b-config-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -1475,6 +1479,7 @@ group "default" {
     "php-cgi-2029-mock",
     "php-cgi-mock",
     "php-charts-57448-mock",
+    "php-charts-wizard-mock",
     "php-fi-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
@@ -2315,6 +2320,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
@@ -2467,6 +2473,15 @@ target "accellion-fta-mock" {
   context    = "../docker/accellion-fta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/accellion-fta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acemanager-mock" {
+  name       = "acemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2925,6 +2940,15 @@ target "alienvault-ossim-7955-mock" {
   context    = "../docker/alienvault-ossim-7955-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-7955-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-geoloc-mock" {
+  name       = "alienvault-ossim-geoloc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-geoloc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-geoloc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4536,6 +4560,15 @@ target "canon-mf-access-bypass-mock" {
   context    = "../docker/canon-mf-access-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-mf-access-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "carel-pcoweb-http-user-mock" {
+  name       = "carel-pcoweb-http-user-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/carel-pcoweb-http-user-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/carel-pcoweb-http-user-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6589,6 +6622,15 @@ target "dlink-dsl-15656-mock" {
   context    = "../docker/dlink-dsl-15656-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl-15656-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsl320b-config-mock" {
+  name       = "dlink-dsl320b-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsl320b-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsl320b-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15536,6 +15578,15 @@ target "php-charts-57448-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-charts-wizard-mock" {
+  name       = "php-charts-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-charts-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-charts-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-fi-mock" {
   name       = "php-fi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23047,6 +23098,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-load-balancer-config-mock" {
+  name       = "zen-load-balancer-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-load-balancer-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-load-balancer-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "php-charts-wizard-code-injection — php-Charts wizard code injection"
+  hosts: php_charts_wizard
+  gather_facts: false
+  vars:
+    cve_id: "php-charts-wizard-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-charts/php-charts-wizard-code-injection.yaml"
+  roles:
+    - common_docker

@@ -42,6 +42,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - accellion-fta/CVE-2015-2856
 - accellion-fta/CVE-2015-2857
 
+## acemanager-mock
+- sierra-wireless-aleos/acemanager-default-password
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
@@ -203,6 +206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
+
+## alienvault-ossim-geoloc-mock
+- alienvault-ossim/ossim-geoloc-date-from-sqli
 
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
@@ -773,6 +779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## canon-mf-access-bypass-mock
 - canon/CVE-2018-11711
+
+## carel-pcoweb-http-user-mock
+- carel-pcoweb/http-user-no-password
 
 ## carel-pcoweb-telnet-mock
 - carel-pcoweb/CVE-2019-13553
@@ -1474,6 +1483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl-15656-mock
 - dlink-dsl/CVE-2019-15656
+
+## dlink-dsl320b-config-mock
+- dlink-dsl/dlink-dsl-320b-config-bin-disclosure
 
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
@@ -4598,6 +4610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-charts-57448-mock
 - php-charts/CVE-2013-10070
 
+## php-charts-wizard-mock
+- php-charts/php-charts-wizard-code-injection
+
 ## php-fi-mock
 - php-fi/mlog-mylog-file-read
 
@@ -7218,6 +7233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
+
+## zen-load-balancer-config-mock
+- zen-load-balancer/zen-load-balancer-config-disclosure
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053

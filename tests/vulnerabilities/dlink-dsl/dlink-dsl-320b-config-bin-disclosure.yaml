@@ -1,0 +1,95 @@
+# D-Link DSL-320B — unauthenticated configuration backup disclosure at /config.bin (no CVE)
+#
+# The router serves its configuration file without authentication; it holds the administrator
+# account name and password in <sysUserName value=...> and <sysPassword value=...> elements.
+#
+# Detection (QoD 75, category exposure): GET /config.bin must return a 200 reply holding both elements.
+# Control: GET of a random absent .bin file must not return them (an echo/honeypot server is not
+# reported). The password is never stored: the finding reports only that both elements were present
+# and the length of the value.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/dlink/gb_dsl_mult_vuln_may13.nasl (GPL-2.0-only).
+# Improvement: absent-file control request and no credential material in the finding evidence.
+uid: 9390a8f4-587a-4bb4-a656-df19022f7f26
+name: "D-Link DSL-320B configuration file disclosure (config.bin)"
+description: |
+  D-Link DSL-320B routers return their configuration file at /config.bin without asking for
+  authentication. The file contains the administrator user name and password, so anyone who can reach
+  the web interface can take over the device.
+
+  The test requests /config.bin and reports the router when the reply holds both the sysUserName and the
+  sysPassword elements, while a request for a random absent file name does not. The password value is not
+  recorded in the finding. Nothing is changed on the target.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [dlink, dsl-320b, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(5) + ".bin" }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/config.bin"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.nm}}"
+    condition: "p.status == 200 && p.body.contains(\"<sysPassword value=\") && p.body.contains(\"<sysUserName value=\")"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.body) == "string" { p.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let m = eregmatch("<sysPassword value=[\"']?([^\"'>/ ]*)", pb);
+      let plen = if m.len() > 1 { m[1].len() } else { 0 };
+      let hit = p.status == 200 && pb.contains("<sysPassword value=") && pb.contains("<sysUserName value=")
+                && c.status > 0 && !(cb.contains("<sysPassword value=") && cb.contains("<sysUserName value="));
+      #{ hit: hit, proof: if hit { "config file returned" } else { "" }, plen: plen }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.proof
+    pattern: "^config file returned$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "D-Link DSL-320B configuration file disclosure"
+        description: "GET /config.bin returned the router configuration with the administrator user name and password elements without authentication, while a request for a random absent file did not."
+        remediation: "Install the vendor firmware update, change the administrator password and do not expose the router web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "/config.bin returned the sysUserName and sysPassword elements without authentication (password value length {{res.plen}}; value not stored)"
+      stop: true
