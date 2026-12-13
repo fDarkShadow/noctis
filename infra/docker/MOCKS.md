@@ -1387,6 +1387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
 
+## cpassman-downloadfile-mock
+- cpassman/cpassman-downloadfile-path-local-file-disclosure
+
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
