@@ -30,9 +30,7 @@ tags: [clipperz, password-manager, php, rce, code-injection, pre-auth, intrusive
 services: [http, https]
 author: noctis
 version: "1.0.0"
-references:
-  - "https://www.exploit-db.com/exploits/33333"
-  # OpenVAS/Greenbone NASL: 2014/gb_clipperz_password_manager_rce_vuln.nasl
+# Greenbone/OpenVAS NASL: 2014/gb_clipperz_password_manager_rce_vuln.nasl
 
 steps:
   - id: build
