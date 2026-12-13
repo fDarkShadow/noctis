@@ -1,0 +1,10 @@
+---
+- name: "cherokee-backslash-traversal — Cherokee backslash-encoded directory traversal"
+  hosts: cherokee_backslash_traversal
+  gather_facts: false
+  vars:
+    cve_id: "cherokee-backslash-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cherokee/cherokee-backslash-traversal.yaml"
+  roles:
+    - common_docker
