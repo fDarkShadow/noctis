@@ -1,0 +1,88 @@
+# Joomla! weblinks-categories "id" SQL injection (no CVE)
+#
+# The weblinks categories view of Joomla! 3.x pastes the id request parameter into an SQL query (tag_id), so a
+# stray "/" breaks the query and the error page prints the SQL text ("report the error below ... SQL=SELECT").
+#
+# Detection (QoD 75, nothing is changed), per Joomla! location (web root, /joomla):
+#   1. Control: GET <dir>/index.php/weblinks-categories?id=1 must answer without the SQL error page.
+#   2. GET <dir>/index.php/weblinks-categories?id=/ : "report the error below" together with "SQL=SELECT" and
+#      "tag_id" in the reply, while the control had no such page, proves the injection. A server that prints
+#      the error page for every request fails the control.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_joomla_sql_injection_vuln.nasl (GPL-2.0-only);
+# improvement: a no-injection control.
+uid: 48383813-a757-4286-ad8b-a5f4fc5daca6
+name: "Joomla! weblinks-categories id parameter SQL injection"
+description: |
+  The weblinks categories view of Joomla! builds an SQL query from the id request parameter without
+  validating it. Under the web root and /joomla, this check requests the view with a plain number, then with
+  a slash as the id, and reports the site when only the second reply is the error page showing the failed
+  SELECT statement and its tag_id column. The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, php, mysql, sqli, error-based, weblinks]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/joomla"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php/weblinks-categories?id=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php/weblinks-categories?id=/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, "report the error below") < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let e_inj = stridx(b, "report the error below") >= 0 && stridx(b, "SQL=SELECT") >= 0 && stridx(b, "tag_id") >= 0;
+      let e_ctl = stridx(c, "report the error below") >= 0;
+      #{ ok: inj.status == 200 && e_inj && !e_ctl }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla! weblinks-categories id parameter SQL injection"
+        description: "A slash as the id of the weblinks categories view produced the Joomla! error page showing the failed SELECT statement and its tag_id column, while a plain numeric id did not: the value reaches an SQL query unvalidated."
+        remediation: "Update Joomla! to a release that validates the id parameter of the weblinks categories view."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php/weblinks-categories?id=/ returned the SQL error page naming SQL=SELECT and tag_id; id=1 did not"
+      stop: true
