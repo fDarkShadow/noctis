@@ -1710,6 +1710,7 @@ group "default" {
     "osticket-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
+    "otrs-default-credentials-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
@@ -18113,6 +18114,15 @@ target "otrs-3894-mock" {
   context    = "../docker/otrs-3894-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/otrs-3894-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "otrs-default-credentials-mock" {
+  name       = "otrs-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
