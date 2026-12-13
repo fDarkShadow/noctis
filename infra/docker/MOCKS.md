@@ -5515,6 +5515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
 
+## openfiler-phpinfo-mock
+- openfiler/openfiler-phpinfo-exposure
+
 ## openfire-11688-mock
 - openfire/CVE-2018-11688
 

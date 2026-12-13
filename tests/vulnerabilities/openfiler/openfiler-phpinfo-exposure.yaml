@@ -1,0 +1,82 @@
+# Openfiler 2.3 / 2.99.x — phpinfo.html page exposed on the web interface
+#
+# The Openfiler Storage Control Center serves a phpinfo() report at /phpinfo.html without authentication, which
+# discloses the PHP build, loaded modules, paths and environment of the appliance.
+#
+# Detection (benign, read-only): the front page / must carry the Openfiler Storage Control Center title and the
+# "Openfiler" heading; then GET /phpinfo.html must answer 200 with the phpinfo() report (the ">phpinfo()<" title and
+# the "System" and "PHP API" rows). The report values are not copied into the finding. QoD 70.
+#
+# Source: Greenbone/OpenVAS NASL 2012/gb_openfiler_mult_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.802967,
+# GPL-2.0-only). No CVE is assigned to this issue. Differences: the NASL does not check the status line; this feed
+# requires 200 on the phpinfo page.
+uid: cb549312-b4c9-47f4-beb6-fbe04b5e2a7d
+name: "Openfiler phpinfo.html information disclosure"
+description: |
+  The Openfiler web interface serves a phpinfo() report at /phpinfo.html without authentication. The check first
+  confirms the Openfiler Storage Control Center front page, then requests /phpinfo.html and reports the flaw when a
+  200 reply is a phpinfo() report with the System and PHP API rows. The report values are not copied into the
+  finding and nothing is changed on the appliance.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [openfiler, phpinfo, information-disclosure, unauthenticated]
+services: [https, http]
+ports: [446]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2012/gb_openfiler_mult_vuln.nasl
+
+steps:
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: front-page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: front
+
+  - id: phpinfo-page
+    action: http_request
+    method: GET
+    path: "/phpinfo.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'front.status == 200 && type_of(front.body) == "string" && front.body.contains(">Openfiler Storage Control Center<") && front.body.contains(">Openfiler<")'
+    store_as: info
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(info.body) == "string" { info.body } else { "" };
+      if info.status == 200 && b.contains(">phpinfo()<") && b.contains(">System") && b.contains(">PHP API") { "phpinfo" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^phpinfo$"
+    on_match:
+      finding:
+        title: "Openfiler phpinfo.html information disclosure"
+        description: "The Openfiler Storage Control Center serves a phpinfo() report at /phpinfo.html without authentication, which discloses the PHP build, modules, paths and environment of the appliance."
+        remediation: "Remove phpinfo.html from the web root of the Openfiler interface and restrict access to the management interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /phpinfo.html answered 200 with a phpinfo() report on an Openfiler Storage Control Center"
+      stop: true

@@ -1934,6 +1934,7 @@
   "openemr/CVE-2018-1000020.yaml": "61c6fc13bfc40e6a3e0c618e58db5652f8e5e0b0ed8d9ad9b8b42bc233796730",
   "openengine/openengine-website-id-sqli.yaml": "9561adc87fd99186aeb80dd06276285441d4451097518b530a157c317a9cf9a9",
   "openengine/openengine-website-template-lfi.yaml": "404c5fc30403416da534b5d6606999cc482b0ebbd4e2055bfa2c136a97d62982",
+  "openfiler/openfiler-phpinfo-exposure.yaml": "6b67a1ba25aa2e2f17c488c6fb8ad8b62d09e45cee51d6703099bd4c1023886c",
   "openfire/CVE-2018-11688.yaml": "ed627cd62325d5db748872141591d1ba319a18b88ab4d047a50dae2b0d18d09d",
   "openforum/CVE-2008-7066.yaml": "d83a317929e1ee3bb3f0c091051c20b0dbd34ce1a7f4dfb62772d2fedc861e9e",
   "openinferno/openinferno-oiblogs-loadscripts-lfi.yaml": "ec9628ba4f5b7e9fa9e11b3efc5f6ab79ed3a98b29822e67e1a4c1dce40683fc",
