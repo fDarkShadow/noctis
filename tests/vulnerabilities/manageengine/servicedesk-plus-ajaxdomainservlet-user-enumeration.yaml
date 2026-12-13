@@ -1,0 +1,93 @@
+# ManageEngine ServiceDesk Plus — user and domain enumeration through AJaxDomainServlet
+#
+# ServiceDesk Plus 9.0 (before build 9031) answers the domain search servlet without authentication:
+# GET /domainServlet/AJaxDomainServlet?action=searchLocalAuthDomain&search=guest returns the user lookup result
+# (USER_PRESENT, IN_SITE, ADD_REQUESTER), which lets an attacker enumerate users and domains.
+#
+# Detection (QoD 70, read-only):
+#   1. GET the URL above without credentials: HTTP 200 with "USER_PRESENT", "IN_SITE" and "ADD_REQUESTER".
+#   2. Control: the same query on a random missing servlet path must not show these markers, so a server that
+#      answers every request with the same page is discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_manage_engine_servicedesk_plus_mult_vuln_oct15.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required, all three markers required and a missing-page control.
+uid: c1213038-b37f-4684-9902-7386cf5603da
+name: "ManageEngine ServiceDesk Plus user and domain enumeration"
+description: |
+  ManageEngine ServiceDesk Plus 9.0 builds before 9031 answer the domain search servlet without authentication, which
+  lets an attacker enumerate users and authentication domains.
+
+  This check requests /domainServlet/AJaxDomainServlet?action=searchLocalAuthDomain&search=guest without
+  credentials and requires an HTTP 200 reply containing "USER_PRESENT", "IN_SITE" and "ADD_REQUESTER". A request
+  for a random missing servlet path must not show them, so a server that answers every path with the same page is
+  not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [manageengine, servicedesk-plus, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2015/gb_manage_engine_servicedesk_plus_mult_vuln_oct15.nasl (GPL-2.0-only)
+  - "https://www.manageengine.com/products/service-desk/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: domain-search
+    action: http_request
+    method: GET
+    path: "/domainServlet/AJaxDomainServlet?action=searchLocalAuthDomain&search=guest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: probe
+
+  - id: ctl-name
+    action: script
+    store_as: ctl_name
+    code: '"noctis" + rand_hex(6)'
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/domainServlet/{{ctl_name}}?action=searchLocalAuthDomain&search=guest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "probe.status > 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let shown = |r| r.status == 200 && type_of(r.body) == "string"
+        && stridx(r.body, "USER_PRESENT") >= 0 && stridx(r.body, "IN_SITE") >= 0
+        && stridx(r.body, "ADD_REQUESTER") >= 0;
+      #{ ok: probe.status > 0 && ctl.status > 0 && shown.call(probe) && !shown.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ManageEngine ServiceDesk Plus user and domain enumeration"
+        description: "The ManageEngine ServiceDesk Plus domain search servlet answers without authentication with the user lookup markers (USER_PRESENT, IN_SITE, ADD_REQUESTER), while a missing servlet path did not."
+        remediation: "Upgrade ManageEngine ServiceDesk Plus to 9.0 build 9031 or later, and do not expose its web interface to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /domainServlet/AJaxDomainServlet?action=searchLocalAuthDomain&search=guest returned the user lookup markers (USER_PRESENT, IN_SITE, ADD_REQUESTER) without credentials"
+      stop: true
