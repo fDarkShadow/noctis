@@ -7852,6 +7852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
+## todoyu-jscalendar-xss-mock
+- todoyu/jscalendar-test-xss
+
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830

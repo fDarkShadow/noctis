@@ -2533,6 +2533,7 @@ group "default" {
     "tinyweb-mock",
     "tls-crime-mock",
     "tls-sweet32-mock",
+    "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
     "tomcat-0682-mock",
@@ -25713,6 +25714,15 @@ target "tls-sweet32-mock" {
   context    = "../docker/tls-sweet32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-sweet32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "todoyu-jscalendar-xss-mock" {
+  name       = "todoyu-jscalendar-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/todoyu-jscalendar-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/todoyu-jscalendar-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

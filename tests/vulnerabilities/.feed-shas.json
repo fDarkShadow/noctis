@@ -2743,6 +2743,7 @@
   "tiny-http-server/tiny-http-server-path-traversal.yaml": "2f55df2dc5197ce87f3c87c497335ca0cd5beeb4fd61aa5689d99004d5b7ddbe",
   "tinybb/CVE-2011-0443.yaml": "3e47d176667693a64216128ba42c880d95f74fa754d496e532979c09e96d67c8",
   "tinyweb/CVE-2003-1510.yaml": "172e6b2327195288b0581b47ea1b103c611de08cf1f14db7c8bb3ae39d41e68c",
+  "todoyu/jscalendar-test-xss.yaml": "a3b1f7ba24283d72965be15fc2c48018f938945b629bf6dee86896812787ee4d",
   "tomatocart/CVE-2012-5907.yaml": "44018861a5b862d780e7b3476959d8386cd4bd7a2af8a6a35613c7d972974dd2",
   "tomatocart/CVE-2014-3830.yaml": "288e0e6cf3b5befac93b9db2c5ecf7b39742ecc78996bf973dedb498d341171e",
   "tomcat/CVE-2002-0682.yaml": "99cc13bbc49ef0d9160e981f16bedbd8477ddd6ec539ccefab16ff456065fb84",
