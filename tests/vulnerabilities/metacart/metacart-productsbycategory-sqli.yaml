@@ -1,0 +1,93 @@
+# MetaCart e-Shop productsByCategory.asp intCatalogID SQL injection (no CVE)
+#
+# productsByCategory.asp builds its catalogue query from intCatalogID without validation, so a quote makes
+# the ODBC driver return the SQL error (code 80040e14) together with the query text, which holds the
+# injected value ("cat_ID = 3'").
+#
+# Detection (QoD 75, read-only): GET <dir>/productsByCategory.asp?intCatalogID=3'&strCatalog_NAME=<token>
+# must return the "80040e14" error code and the query fragment "cat_ID = 3'". Control: the same request with
+# intCatalogID=3 must carry neither, so a page that always prints an error is not reported. Directories tried:
+# site root, /metacart, /shop. Only marker names are recorded.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/metacart_sql.nasl (GPL-2.0-only);
+# improvement: a clean-value control.
+uid: ed190cbc-cdd8-4c7c-9be3-1cf7395e0b88
+name: "MetaCart e-Shop productsByCategory.asp intCatalogID SQL injection"
+description: |
+  MetaCart e-Shop does not validate the intCatalogID parameter of productsByCategory.asp before using it in
+  an SQL query, which allows SQL injection.
+
+  This check requests the page at the site root, /metacart and /shop with a clean intCatalogID, then with a
+  trailing single quote, and reports the shop when only the quoted request returns the ODBC error code
+  80040e14 together with the query fragment holding the injected quote. Nothing is read or changed.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [metacart, eshop, asp, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ tag: "noctis" + rand_str(8) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/metacart", "/shop"]
+      var: mc_dir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: null}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{mc_dir}}/productsByCategory.asp?intCatalogID=3&strCatalog_NAME={{rnd.tag}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{mc_dir}}/productsByCategory.asp?intCatalogID=3%27&strCatalog_NAME={{rnd.tag}}"
+    condition: 'ctl.status > 0 && type_of(ctl.body) == "string" && stridx(ctl.body, "80040e14") < 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: inj.status > 0 && stridx(b, "80040e14") >= 0 && stridx(b, "cat_ID = 3'") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "MetaCart e-Shop productsByCategory.asp SQL injection"
+        description: "A single quote in intCatalogID of productsByCategory.asp produced an ODBC error (80040e14) quoting the injected value in the query, while the clean value did not: the parameter is used in SQL without validation."
+        remediation: "Validate intCatalogID as an integer, use parameterised queries, and update or replace MetaCart e-Shop."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{mc_dir}}/productsByCategory.asp?intCatalogID=3' returned the 80040e14 error with the query fragment cat_ID = 3'; intCatalogID=3 did not"
+      stop: true

@@ -4265,6 +4265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metabase-mock
 - metabase/CVE-2021-41277
 
+## metacart-mock
+- metacart/metacart-productsbycategory-sqli
+
 ## metadot-session-sqli-mock
 - metadot/metadot-session-key-sqli
 
@@ -5033,6 +5036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
 
+## odbc-tools-mock
+- odbc-tools/odbc-tools-test-cgi-exposure
+
 ## ofbiz-0432-mock
 - ofbiz/CVE-2010-0432
 
@@ -5235,6 +5241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
+
+## openwebmail-userstat-command-exec-mock
+- openwebmail/openwebmail-userstat-command-exec
 
 ## openx-mock
 - openx/CVE-2013-4211
@@ -6188,6 +6197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
+## quixplorer-download-mock
+- quixplorer/quixplorer-download-item-directory-traversal
+
 ## quixplorer-mock
 - quixplorer/CVE-2009-1911
 - quixplorer/CVE-2011-5005
@@ -6882,6 +6894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spark-mock
 - general/spark-master-exposed
 
+## sparkleblog-mock
+- sparkleblog/sparkleblog-journal-id-sqli
+
 ## specview-mock
 - specview/CVE-2012-5972
 
@@ -7415,6 +7430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## totaljs-mock
 - totaljs/CVE-2019-8903
+
+## towerblog-admin-bypass-mock
+- towerblog/admin-cookie-bypass
 
 ## tp-link-3949-mock
 - tp-link/CVE-2018-3949

@@ -1,0 +1,95 @@
+# ODBC test tools exposed on web servers (/scripts/tools/getdrvrs.exe, /scripts/tools/dsnform.exe)
+#
+# Some web servers ship sample CGI programs that give ODBC access and configuration (list the ODBC drivers,
+# create data source names). They must not be reachable from the network.
+#
+# Detection (read-only, QoD 70): GET /scripts/tools/getdrvrs.exe and /scripts/tools/dsnform.exe must each answer
+# 200, while a request for a random file name in the same folder must not answer 200 (rules out servers that
+# answer every path alike). Nothing is written to the target and the programs are not given any parameters.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/odbc_tools_check.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-file control.
+uid: 8f0a2c5e-6b3d-4e19-a7c4-d15b9e2f6a03
+name: "ODBC test tools exposed (getdrvrs.exe, dsnform.exe)"
+description: |
+  Detects the ODBC sample programs /scripts/tools/getdrvrs.exe and /scripts/tools/dsnform.exe on a web server.
+
+  The check requests both programs without parameters and reports each one that answers 200, provided that a random
+  file name in the same folder does not answer 200 (which rules out servers that answer every path alike). These
+  programs list the ODBC drivers and create data source names, so they should not be reachable. Nothing is written
+  to the target.
+cves: []
+severity: high
+cvss: 7.5
+category: exposure
+confidence_base: 0.30
+tags: [odbc, cgi, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: prog
+      over: ["getdrvrs.exe", "dsnform.exe"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/scripts/tools/{{prog}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/scripts/tools/{{q.name}}.exe"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      res.status == 200 && ctl.status > 0 && ctl.status != 200
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "ODBC test tool exposed: {{prog}}"
+        description: "The ODBC sample program /scripts/tools/{{prog}} answered 200 on port {{port}}, while a file that does not exist in the same folder did not: it gives access to the ODBC drivers and data sources of the server."
+        remediation: "Remove the sample programs from /scripts/tools and do not publish the folder."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /scripts/tools/{{prog}} answered 200 on port {{port}}; a random file name in the same folder did not"

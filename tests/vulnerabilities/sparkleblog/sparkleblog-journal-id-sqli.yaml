@@ -1,0 +1,95 @@
+# SparkleBlog journal.php id parameter SQL injection (no CVE)
+#
+# journal.php of SparkleBlog places the id parameter in a SQL query without sanitising it; a quote makes the failing
+# query "SELECT * FROM php_blog WHERE id=..." appear in the page.
+#
+# Detection (QoD 75, non-intrusive: two GET requests), under the web root and the usual blog directories:
+#   1. Control: journal.php?id=1 must answer without the query text.
+#   2. journal.php?id=' must answer with "SELECT * FROM php_blog WHERE id=".
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/sparkleblog_sql_injection.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.16177); improvement: control request, and the query text is matched literally.
+uid: 6e0a3d58-1b94-4c72-8f6d-a2c715b9e083
+name: "SparkleBlog journal.php id parameter SQL injection"
+description: |
+  journal.php of SparkleBlog places its id parameter in a SQL query without sanitising it, so a single quote makes
+  the query text appear in the error page.
+
+  The check requests journal.php under the web root and the usual blog directories, first with id=1 (the page must
+  not print the query) and then with id=' and reports the blog when the reply holds
+  "SELECT * FROM php_blog WHERE id=". Both requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [sparkleblog, sqli, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=sparkleblog"
+  # OpenVAS/Greenbone NASL pre2008/sparkleblog_sql_injection.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/sparkleblog", "/blog", "/sparkle"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/journal.php?id=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: ctl.status == 200 && stridx(b, "SELECT * FROM php_blog WHERE id=") < 0 }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/journal.php?id=%27"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: gt.ok && inj.status > 0 && stridx(b, "SELECT * FROM php_blog WHERE id=") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SparkleBlog journal.php id parameter SQL injection"
+        description: "journal.php printed the failing SQL query for a quote in the id parameter, which the request with id=1 did not."
+        remediation: "Upgrade SparkleBlog or sanitise the id parameter of journal.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/journal.php?id=' on port {{port}} printed SELECT * FROM php_blog WHERE id="
+      stop: true
