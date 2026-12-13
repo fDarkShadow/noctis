@@ -1,0 +1,10 @@
+---
+- name: "omnistar-document-manager-interface-xss — Omnistar Document Manager index.php interface reflected cross-site scripting"
+  hosts: omnistar_document_manager_interface_xss
+  gather_facts: false
+  vars:
+    cve_id: "omnistar-document-manager-interface-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/omnistar-document-manager/omnistar-document-manager-interface-xss.yaml"
+  roles:
+    - common_docker
