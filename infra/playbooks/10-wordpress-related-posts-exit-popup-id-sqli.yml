@@ -1,0 +1,10 @@
+---
+- name: "related-posts-exit-popup-id-sqli — WordPress Related Posts Exit Popup related_posts_exit_popup_window.php id SQL injection"
+  hosts: wp_related_posts_exit_popup
+  gather_facts: false
+  vars:
+    cve_id: "related-posts-exit-popup-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/related-posts-exit-popup-id-sqli.yaml"
+  roles:
+    - common_docker

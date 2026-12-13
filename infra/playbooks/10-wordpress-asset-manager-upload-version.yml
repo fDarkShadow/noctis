@@ -1,0 +1,10 @@
+---
+- name: "WordPress Asset Manager plugin 0.2 arbitrary file upload"
+  hosts: wpam_upload
+  gather_facts: false
+  vars:
+    cve_id: "asset-manager-upload-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/asset-manager-upload-version.yaml"
+  roles:
+    - common_docker

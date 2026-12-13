@@ -1,0 +1,101 @@
+# WordPress Comment Rating plugin 2.9.20 ck-processkarma.php 'path' reflected XSS (no CVE)
+#
+# wp-content/plugins/comment-rating/ck-processkarma.php?id=2&action=add&path=<value>&imgIndex= writes the
+# path value into the page without escaping it.
+#
+# Detection (QoD 75, category xss), in the web root, /wordpress and /wp: the request carries an inert HTML
+# element with a random id that closes an attribute (path="><b id="<tag>">); the finding is reported when the
+# element comes back unescaped. Control: the same kind of element with another random id sent in the imgIndex
+# parameter must NOT come back raw, so a server that reflects the whole query string is not reported. The
+# requests are plain GETs and store nothing on the server.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_comment_rating_plugin_mult_vuln.nasl (GPL-2.0-only).
+# Improvement: inert tag instead of a script payload, reflection control on a second parameter.
+uid: d7a24589-0b2c-48a5-aa06-ce8f801fcf22
+name: "WordPress Comment Rating plugin path parameter reflected XSS"
+description: |
+  The ck-processkarma.php script of the Comment Rating plugin for WordPress writes the path request parameter
+  into the page without escaping it, which allows cross-site scripting.
+
+  In the web root, /wordpress and /wp, the test requests the script with an inert HTML element with a random id
+  that closes an attribute in the path parameter, and reports a finding when the element comes back unescaped
+  while the same kind of element sent in another parameter does not. The requests are plain GETs and store
+  nothing on the server.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, comment-rating, wordpress-plugin, xss, reflected-xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: marker
+    action: script
+    code: |
+      #{ t1: "noctis" + oob_token.sub_string(0, 8) + oob_token.sub_string(9, 4), t2: "noctis" + oob_token.sub_string(14, 4) + oob_token.sub_string(19, 4) + "c" }
+    store_as: tok
+
+  - id: init-proof
+    action: set_var
+    var_name: proof
+    var_value: ""
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/wp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_r
+    var_value: {status: 0, body: ""}
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/plugins/comment-rating/ck-processkarma.php?id=2&action=add&path=%22%3E%3Cb%20id%3D%22{{tok.t1}}%22%3E&imgIndex="
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'proof == ""'
+    store_as: probe_r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/plugins/comment-rating/ck-processkarma.php?id=2&action=add&path=%2F&imgIndex=%22%3E%3Cb%20id%3D%22{{tok.t2}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'proof == "" && probe_r.status == 200 && type_of(probe_r.body) == "string" && probe_r.body.contains("\"><b id=\"" + tok.t1 + "\">")'
+    store_as: ctl_r
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe_r.body) == "string" { probe_r.body } else { "" };
+      let cb = if type_of(ctl_r.body) == "string" { ctl_r.body } else { "" };
+      let hit = proof == "" && probe_r.status == 200 && pb.contains("\"><b id=\"" + tok.t1 + "\">") && ctl_r.status != 0 && !cb.contains("\"><b id=\"" + tok.t2 + "\">");
+      if hit { "path parameter of " + dir + "/wp-content/plugins/comment-rating/ck-processkarma.php echoed unescaped" } else { proof }
+    store_as: proof
+
+  - id: report
+    action: match
+    source: proof
+    pattern: 'echoed unescaped$'
+    on_match:
+      finding:
+        title: "WordPress Comment Rating plugin path parameter reflected XSS"
+        description: "ck-processkarma.php wrote an inert HTML element sent in the path parameter back into the page without escaping it, while the same element sent in another parameter was not reflected. An attacker can run script in a victim's browser in the context of the site."
+        remediation: "Remove or update the Comment Rating plugin (comment-rating) to a release that escapes the path parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{proof}} (inert tag with a random id came back raw)"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "wordpress-foxypress-inventory-csv-exposure — WordPress FoxyPress plugin Inventory.csv exposed"
+  hosts: foxy_exposure
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-foxypress-inventory-csv-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-foxypress-inventory-csv-exposure.yaml"
+  roles:
+    - common_docker

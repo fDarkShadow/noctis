@@ -1,0 +1,10 @@
+---
+- name: "wordpress-store-locator-plus-downloadcsv-sqli — WordPress Store Locator Plus downloadcsv.php arbitrary SQL query"
+  hosts: slp_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-store-locator-plus-downloadcsv-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-store-locator-plus-downloadcsv-sqli.yaml"
+  roles:
+    - common_docker
