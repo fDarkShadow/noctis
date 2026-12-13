@@ -828,6 +828,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "gdl-download-mock",
+    "gdl-search-keyword-xss-mock",
     "gdl-sqli-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
@@ -10271,6 +10272,15 @@ target "gdl-download-mock" {
   context    = "../docker/gdl-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gdl-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-search-keyword-xss-mock" {
+  name       = "gdl-search-keyword-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-search-keyword-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-search-keyword-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

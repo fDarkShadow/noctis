@@ -2593,6 +2593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gdl-download-mock
 - gdl/gdl-download-id-sqli
 
+## gdl-search-keyword-xss-mock
+- gdl/gdl-search-keyword-xss
+
 ## gdl-sqli-mock
 - gdl/publisher-id-sqli
 
