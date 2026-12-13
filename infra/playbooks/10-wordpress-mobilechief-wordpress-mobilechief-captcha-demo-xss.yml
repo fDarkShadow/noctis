@@ -1,0 +1,10 @@
+---
+- name: "wordpress-mobilechief-captcha-demo-xss — MobileChief captcha demo path reflected XSS"
+  hosts: wp_mobilechief_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-mobilechief-captcha-demo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss.yaml"
+  roles:
+    - common_docker
