@@ -1164,6 +1164,7 @@ group "default" {
     "mobileiron-mock",
     "mobotix-webcam-mock",
     "mod-rootme-mock",
+    "modicon-m340-web-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -2320,6 +2321,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
@@ -12760,6 +12762,15 @@ target "mod-rootme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modicon-m340-web-mock" {
+  name       = "modicon-m340-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modicon-m340-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modicon-m340-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modula-9003-mock" {
   name       = "modula-9003-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23097,6 +23108,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-load-balancer-config-mock" {
+  name       = "zen-load-balancer-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-load-balancer-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-load-balancer-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
