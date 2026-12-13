@@ -1,0 +1,151 @@
+# Servlet container "/WEB-INf./" web.xml disclosure (no CVE)
+#
+# Some servlet containers on case-insensitive file systems (Windows) and their
+# front ends resolve /WEB-INf./web.xml (mixed case, trailing dot) to the protected
+# WEB-INF/web.xml deployment descriptor, bypassing the rule that hides WEB-INF.
+#
+# Detection (benign, read-only): GET /WEB-INf./web.xml must answer 200 with a body
+# holding the opening and closing elements of a web.xml (<web-app ...> and
+# </web-app>, or servlet / servlet-mapping tags). When /WEB-INF/web.xml itself is
+# served, the case is a plain exposure and is not reported here. QoD 75.
+#
+# Improvement over the reference check (2021/gb_web-inf_lowdot_info_disclosure.nasl):
+#   - a control request for an absent file in the same folder must NOT return a
+#     web.xml, so a server that answers every path alike is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/gb_web-inf_lowdot_info_disclosure.nasl (GPL-2.0-only).
+uid: de8a27f9-9dd2-4035-b0f9-6c5e601ac581
+name: "WEB-INf. web.xml information disclosure"
+description: |
+  Tests Java web servers for the disclosure of the WEB-INF/web.xml deployment descriptor
+  through a mixed-case, trailing-dot path. The feed first requests /WEB-INF/web.xml and
+  skips the folder when that plain path already returns a descriptor, then requests
+  /WEB-INf./web.xml and checks for a 200 reply holding the opening and closing web-app
+  (or servlet) elements of a web.xml. A control request for an absent file in the same
+  folder must not return those elements, so a server that answers every path alike is
+  not reported. The descriptor content is never copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [java, servlet, web-xml, web-inf, exposure, info-disclosure, misconfig, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {status: 0, body: ""}
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: ""
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: plain-path
+    action: http_request
+    method: GET
+    path: "/WEB-INF/web.xml"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: plain
+
+  - id: plain-open
+    action: match
+    source: plain.body
+    pattern: "(?m)^\\s*<(web-app( .+|>$)|servlet(-mapping)?>$)"
+    condition: "plain.status == 200"
+    store_as: plain_o
+
+  - id: plain-close
+    action: match
+    source: plain.body
+    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>$"
+    condition: "plain.status == 200"
+    store_as: plain_c
+
+  - id: lowdot
+    action: http_request
+    method: GET
+    path: "/WEB-INf./web.xml"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: lowdot-open
+    action: match
+    source: resp.body
+    pattern: "(?m)^\\s*<(web-app( .+|>$)|servlet(-mapping)?>$)"
+    condition: "resp.status == 200"
+    store_as: lo
+
+  - id: lowdot-close
+    action: match
+    source: resp.body
+    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>$"
+    condition: "resp.status == 200"
+    store_as: lc
+
+  # The plain path serving the descriptor is a different (plain) exposure: skip it.
+  - id: verdict
+    action: script
+    code: |
+      let plain_hit = plain.status == 200 && plain_o.matched && plain_c.matched;
+      if !plain_hit && resp.status == 200 && lo.matched && lc.matched { "yes" } else { "" }
+    store_as: ok
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/WEB-INf./noctis-absent-{{oob_token}}.xml"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'ok == "yes"'
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.body
+    pattern: "(?m)^\\s*</?(web-app|servlet(-mapping)?)"
+    condition: 'ok == "yes"'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^yes$"
+    condition: "ctrl.status != 0 && ctrl_hit == false"
+    on_match:
+      finding:
+        title: "WEB-INf. web.xml information disclosure"
+        description: "An unauthenticated request for /WEB-INf./web.xml returned the web.xml deployment descriptor of the application (web-app and servlet elements), which the server hides under the plain WEB-INF path, while a request for an absent file next to it did not."
+        remediation: "Update the servlet container or its front end to a release that resolves paths case-insensitively and strips trailing dots before applying the WEB-INF restriction, and deny /WEB-INf. patterns at the reverse proxy."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /WEB-INf./web.xml returned HTTP {{resp.status}} with web-app/servlet elements while /WEB-INF/web.xml did not (content not recorded); control for an absent file did not"
+      stop: true
