@@ -145,6 +145,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
     "artmedic-links-mock",
@@ -4289,6 +4290,15 @@ target "arsc-mock" {
   context    = "../docker/arsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "artica-mailattach-mock" {
+  name       = "artica-mailattach-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-mailattach-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-mailattach-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
