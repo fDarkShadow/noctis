@@ -1,0 +1,10 @@
+---
+- name: "joomla-jomsocial-ajaxuploadavatar-code-execution — Joomla JomSocial ajaxUploadAvatar code execution"
+  hosts: joomla_jomsocial_code_execution
+  gather_facts: false
+  vars:
+    cve_id: "joomla-jomsocial-ajaxuploadavatar-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-jomsocial-ajaxuploadavatar-code-execution.yaml"
+  roles:
+    - common_docker

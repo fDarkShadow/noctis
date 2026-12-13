@@ -1,0 +1,156 @@
+# MyBB 1.8 Beta 3 — search.php "keywords" SQL injection (no CVE)
+#
+# search.php?action=do_search builds its query from the keywords without escaping a quote, so keywords holding a
+# single quote make the database report a syntax error that quotes the end of the keywords back.
+#
+# Detection (QoD 75), per install location (web root, /mybb, /forum, /forums):
+#   1. GET <dir>/index.php must be a MyBB page ("MyBB").
+#   2. POST <dir>/search.php with the keywords of the NVT (they end in "constructor onload") answers with a
+#      "You have an error in your SQL syntax" message that quotes "constructor onload".
+#   3. Controls: a search for a random plain word on the same script must not produce a SQL error, and the same
+#      payload posted to a script that cannot exist must not either, so servers that always print an error are not
+#      reported. A search request may add a row to the board's search log; nothing else changes.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_mybb_mult_vuln_aug14.nasl (GPL-2.0-only).
+# Improvement over the NASL: probes the usual install folders without a prior detection and adds the two controls.
+uid: 85e15d20-e7b8-443a-9fc6-1ae5a61d0030
+name: "MyBB search.php keywords SQL injection"
+description: |
+  MyBB 1.8 Beta 3 puts the keywords of a forum search into a database query without escaping a quote, so crafted
+  keywords make the database return a syntax error that repeats part of them.
+
+  Under the usual install locations (the web root, /mybb, /forum, /forums), this check first requests the board
+  index to recognise MyBB, then posts a search whose keywords hold a quote and the words "constructor onload", and
+  reports the vulnerability when the reply carries a SQL syntax error that quotes those words. A search for a plain
+  random word, and the same payload posted to a script that does not exist, must not produce such an error, so
+  servers that always print one are not reported.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [mybb, php, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ evil: "action=do_search&keywords=%3Cfoo%3E+%3Ch1%3E+%3Cscript%3E+alert+%28bar%29+%28%29+%3B+%2F%2F+%27+%22+%3E+%3C+prompt+%5Cx41+%2542+constructor+onload&postthread=1&author=&matchusername=1&forums%5B%5D=all&findthreadst=1&numreplies=&postdate=0&pddir=1&sortby=lastpost&sortordr=desc&showresults=threads&submit=Search",
+         plain: "action=do_search&keywords=noctis" + rand_hex(6) + "&postthread=1&author=&matchusername=1&forums%5B%5D=all&findthreadst=1&numreplies=&postdate=0&pddir=1&sortby=lastpost&sortordr=desc&showresults=threads&submit=Search" }
+    store_as: q
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/mybb", "/forum", "/forums"]
+      var: adir
+
+  - id: init-post
+    action: set_var
+    var_name: post_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-plain
+    action: set_var
+    var_name: plain_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {status: 0, body: null}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, "MyBB") >= 0 }
+    store_as: fp
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/search.php"
+    condition: "fp.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{q.evil}}"
+    store_as: post_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(post_resp.body) == "string" { post_resp.body } else { "" };
+      #{ hit: fp.ok && ereg("You have an error in your SQL syntax", b) && ereg("constructor onload", b) }
+    store_as: res
+
+  - id: plain-control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/search.php"
+    condition: "res.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{q.plain}}"
+    store_as: plain_resp
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/noctis-none.php"
+    condition: "res.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{q.evil}}"
+    store_as: ctl_resp
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(plain_resp.body) == "string" { plain_resp.body } else { "" };
+      let cb = if type_of(ctl_resp.body) == "string" { ctl_resp.body } else { "" };
+      let pe = ereg("error in your SQL syntax", pb);
+      let ce = ereg("error in your SQL syntax", cb);
+      #{ ok: res.hit && plain_resp.status > 0 && ctl_resp.status > 0 && !pe && !ce }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ok
+    pattern: "^true$"
+    condition: "final.ok"
+    on_match:
+      finding:
+        title: "MyBB search.php keywords SQL injection"
+        description: "MyBB search.php answered a search whose keywords hold a quote with a SQL syntax error that repeats the keywords, while a plain search and the same post to a script that does not exist produced no such error, so the keywords reach a database query unescaped."
+        remediation: "Upgrade MyBB to a release newer than 1.8 Beta 3 that escapes the search keywords."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/search.php with a quote in the keywords returned a SQL syntax error quoting them; a plain search returned none"
+      stop: true

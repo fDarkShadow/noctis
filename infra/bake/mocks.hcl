@@ -358,6 +358,7 @@ group "default" {
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-mock",
+    "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
@@ -1068,6 +1069,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
+    "joomla-jomsocial-mock",
     "joomla-jomtube-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
@@ -1090,6 +1092,7 @@ group "default" {
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
+    "joomla-simple-photo-gallery-mock",
     "joomla-spider-video-player-mock",
     "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
@@ -1399,6 +1402,7 @@ group "default" {
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
+    "mybb-search-sqli-mock",
     "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
     "mybloggie-mock",
@@ -5907,6 +5911,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipperz-rpc-rce-mock" {
+  name       = "clipperz-rpc-rce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipperz-rpc-rce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipperz-rpc-rce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12264,6 +12277,15 @@ target "joomla-jobprofile-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-jomsocial-mock" {
+  name       = "joomla-jomsocial-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jomsocial-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jomsocial-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jomtube-mock" {
   name       = "joomla-jomtube-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12459,6 +12481,15 @@ target "joomla-session-rce-mock" {
   context    = "../docker/joomla-session-rce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-session-rce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-simple-photo-gallery-mock" {
+  name       = "joomla-simple-photo-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-simple-photo-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-simple-photo-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15222,6 +15253,15 @@ target "mybb-mytabs-mock" {
   context    = "../docker/mybb-mytabs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mytabs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-search-sqli-mock" {
+  name       = "mybb-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

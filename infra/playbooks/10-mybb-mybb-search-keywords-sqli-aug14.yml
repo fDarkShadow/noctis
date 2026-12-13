@@ -1,0 +1,10 @@
+---
+- name: "MyBB search.php keywords SQL injection"
+  hosts: mybb_search_keywords_sqli_aug14
+  gather_facts: false
+  vars:
+    cve_id: "mybb-search-keywords-sqli-aug14"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mybb-search-keywords-sqli-aug14.yaml"
+  roles:
+    - common_docker
