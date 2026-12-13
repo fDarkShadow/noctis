@@ -2755,6 +2755,7 @@
   "x3cms/CVE-2011-5255.yaml": "4a02560a2d8baf025713b097536bdc010738ad065171229f5dfea2c3db2de2be",
   "xampp/CVE-2012-10062.yaml": "4c66f877bd1687cc1dff5b533abde1c9ff48e86ca237cf3d3210c11ad005700d",
   "xampp/CVE-2013-2586.yaml": "94c385f7b7b50e40cd70610691382d2bd5055e77d9b2d4328a5355a2f89b8c25",
+  "xataface/xataface-webauction-librariandb.yaml": "32ed81b7a707da7d2c38e20d705c7b34336bba48d6751bc74a7291e5d81d5947",
   "xceedium-xsuite/CVE-2015-4666.yaml": "d79057c45ab7ef6ff0d68c21a40c33aa85e8042e8e8ec8fdcdc43079fe386cd9",
   "xclassified/CVE-2014-4741.yaml": "cd9f445dcf02a2990c4b4a7ab6b1f219c06a2ca74706d65a28db08c73d908e73",
   "xedus/CVE-2004-1645.yaml": "dab01450fcc22881b8d7d588440a5cb53c9487ea03c499d3debf36f991cbb59a",
