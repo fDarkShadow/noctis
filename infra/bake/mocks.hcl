@@ -2405,6 +2405,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xplode-search-xss-mock",
     "xrms-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
@@ -23969,6 +23970,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xplode-search-xss-mock" {
+  name       = "xplode-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xplode-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xplode-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
