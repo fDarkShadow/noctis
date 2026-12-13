@@ -1402,6 +1402,7 @@
   "joomla-com-bulkenquery/joomla-com-bulkenquery-controller-lfi.yaml": "3f0e676b59bf5af3a601f64e70eac3d712814daa2fa42632045159e9588c6cce",
   "joomla-com-img/joomla-com-img-controller-lfi.yaml": "21ffe5cf53e29e3b4f1b6b36d1de4dd80a241697231131163e3e5c1915576e1b",
   "joomla-com-resman/joomla-com-resman-city-xss.yaml": "dddd2b40c4e908c5d82b6c3a90fd5f0a03090cb32ccd94879ddfbb958d4d76df",
+  "joomla-com-smf/itemid-xss.yaml": "fb466de2fe24923fea2f394b6500de1cf1fe225359e6bb87605f77ce553c5d9c",
   "joomla-com-some/joomla-com-some-controller-lfi.yaml": "2dc5616ee4bb0730d2ecacdef7efa4841f7ca08ce5615179b452a0831b91f802",
   "joomla-contactformmaker/joomla-contactformmaker-id-sqli.yaml": "fc0862972dbf214ff1e6925574f29125ef571195af133d9597594d73907c6e09",
   "joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli.yaml": "2babde4fd03e74ab3590fd527c0bb33352cb74e8a0cc15f156d77c0d80da7d33",

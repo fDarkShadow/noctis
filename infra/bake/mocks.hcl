@@ -1297,6 +1297,7 @@ group "default" {
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
     "joomla-com-resman-xss-mock",
+    "joomla-com-smf-xss-mock",
     "joomla-com-some-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
@@ -14997,6 +14998,15 @@ target "joomla-com-resman-xss-mock" {
   context    = "../docker/joomla-com-resman-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-resman-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-smf-xss-mock" {
+  name       = "joomla-com-smf-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-smf-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-smf-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

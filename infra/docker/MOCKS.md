@@ -4028,6 +4028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-resman-xss-mock
 - joomla-com-resman/joomla-com-resman-city-xss
 
+## joomla-com-smf-xss-mock
+- joomla-com-smf/itemid-xss
+
 ## joomla-com-some-controller-lfi-mock
 - joomla-com-some/joomla-com-some-controller-lfi
 
