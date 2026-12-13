@@ -6410,6 +6410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siestta-mock
 - siestta/CVE-2010-1710
 
+## silex-usb-telnet-mock
+- silex-usb/silex-usb-telnet-default-accounts
+
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
 
