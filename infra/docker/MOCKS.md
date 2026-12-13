@@ -3339,6 +3339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
 
+## joomla-rsfiles-mock
+- joomla-rsfiles/joomla-rsfiles-cid-sqli
+
 ## joomla-rsform-mock
 - joomla/rsform-com-forme-lang-file-inclusion
 
