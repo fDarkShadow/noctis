@@ -1,0 +1,10 @@
+---
+- name: "mongodb-legacy-startup-log-exposure — MongoDB local.startup_log readable without authentication (legacy protocol)"
+  hosts: mongodb_legacy_startup_log_exposure
+  gather_facts: false
+  vars:
+    cve_id: "mongodb-legacy-startup-log-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mongodb/mongodb-legacy-startup-log-exposure.yaml"
+  roles:
+    - common_docker

@@ -366,6 +366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-nmc-telnet-mock
 - apc-nmc/apc-nmc-telnet-default-credentials
 
+## apc-web-default-credentials-mock
+- apc/apc-web-default-credentials
+
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
@@ -4015,6 +4018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageupsnet-telnet-mock
 - manageupsnet/manageupsnet-telnet-default-credentials
 
+## mango-automation-mock
+- mango-automation/mango-automation-login-username-xss
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
@@ -4265,6 +4271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongodb-rest-mock
 - mongodb/mongodb-rest-ssjs-execution
 
+## mongodb-startup-log-mock
+- mongodb/mongodb-legacy-startup-log-exposure
+
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
@@ -4279,6 +4288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
+
+## monsta-ftp-openfolder-xss-mock
+- monsta-ftp/monsta-ftp-openfolder-xss
 
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
@@ -5847,6 +5859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## pppblog-search-xss-mock
+- pppblog/pppblog-search-q-xss
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
@@ -7150,6 +7165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
+
+## tornado-cms-mock
+- tornado-cms/tornado-cms-products-category-id-sqli
 
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157

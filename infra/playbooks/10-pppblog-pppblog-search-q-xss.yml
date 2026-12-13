@@ -1,0 +1,10 @@
+---
+- name: "pppBLOG search.php q parameter reflected cross-site scripting"
+  hosts: pppblog_search_q_xss
+  gather_facts: false
+  vars:
+    cve_id: "pppblog-search-q-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pppblog/pppblog-search-q-xss.yaml"
+  roles:
+    - common_docker
