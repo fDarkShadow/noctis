@@ -13,3 +13,22 @@ __pycache__
 
 # Python wheels / sdists downloaded by accident
 *.whl
+
+# Scratch artifacts (see scripts/check_repo_layout.py)
+*.egg
+*.pyc
+*.orig
+*.rej
+*.bak
+*.swp
+*.tmp
+*.pcap
+/mocklib.py
+/*.tar
+/*.tar.gz
+/*.tgz
+/*.zip
+/*.rar
+/*.log
+/*.diff
+/*.patch
