@@ -1733,6 +1733,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
 
+## deviceexpert-traversal-mock
+- manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
