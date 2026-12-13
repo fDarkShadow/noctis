@@ -279,6 +279,7 @@ group "default" {
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
+    "bugport-attachment-mock",
     "bugs-online-sqli-mock",
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
@@ -947,6 +948,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-put-delete-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
@@ -1013,6 +1015,7 @@ group "default" {
     "intramaps-application-xss-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
+    "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
@@ -1061,6 +1064,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
+    "jenkins-default-credentials-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
     "jetspeed-mock",
@@ -1816,6 +1820,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpbb-mypage-mock",
@@ -5325,6 +5330,15 @@ target "bugbear-mock" {
   context    = "../docker/bugbear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugbear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugport-attachment-mock" {
+  name       = "bugport-attachment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugport-attachment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugport-attachment-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11313,6 +11327,15 @@ target "html5-video-player-4534-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-put-delete-mock" {
+  name       = "http-put-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-put-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "httpdx-35006-mock" {
   name       = "httpdx-35006-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11902,6 +11925,15 @@ target "invision-power-board-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "invision-top-site-list-offset-sqli-mock" {
+  name       = "invision-top-site-list-offset-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-top-site-list-offset-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-top-site-list-offset-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "invohost-mock" {
   name       = "invohost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12324,6 +12356,15 @@ target "jenkins-cli-mock" {
   context    = "../docker/jenkins-cli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-cli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-default-credentials-mock" {
+  name       = "jenkins-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19081,6 +19122,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauction-admin-mock" {
+  name       = "phpauction-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauction-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauction-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

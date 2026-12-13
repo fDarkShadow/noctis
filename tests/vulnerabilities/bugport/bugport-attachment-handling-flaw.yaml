@@ -1,0 +1,71 @@
+# BugPort 1.x unspecified attachment handling flaw — version check (no CVE)
+#
+# The index page of BugPort names its release in the title ("My Project Information - BugPort v1.12"). Releases up
+# to 1.133 carry an unspecified attachment handling flaw; nothing is exploited, the release is read from the page.
+#
+# Detection (QoD 70), over /bugport/php and the web root: index.php must have the title "My Project Information -
+# BugPort v" and a release matched by the NVT's pattern "BugPort v1\.([01][^0-9]|[01][0-3][^0-9]|[01][0-3][0-3][^0-9])".
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/bugport_attachment_handling_flaw.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.15470).
+uid: 816ce4a7-f6a6-490d-930b-c881057961cc
+name: "BugPort attachment handling flaw (version check)"
+description: |
+  BugPort releases up to 1.133 contain an unspecified attachment handling flaw.
+
+  This check reads index.php under /bugport/php and the web root, which must carry the title "My Project Information
+  - BugPort v" followed by a release, and reports the application when that release is in the affected range. The
+  request only reads the page; nothing is exploited.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [bugport, php, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/bugport_attachment_handling_flaw.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+    loop:
+      var: dir
+      over: ["/bugport/php", ""]
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, "<title>My Project Information - BugPort v") >= 0
+            && ereg("BugPort v1\\.([01][^0-9]|[01][0-3][^0-9]|[01][0-3][0-3][^0-9])", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "BugPort attachment handling flaw (version check)"
+        description: "The BugPort index page names a release up to 1.133, which contains an unspecified attachment handling flaw."
+        remediation: "Upgrade BugPort to a release newer than 1.133, or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php on port {{port}} showed a BugPort title with a release in the affected range"
+      stop: true

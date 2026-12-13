@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugport-attachment-mock
+- bugport/bugport-attachment-handling-flaw
+
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
 
@@ -2957,6 +2960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## http-put-delete-mock
+- http-methods/put-delete-enabled
+
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
 
@@ -3161,6 +3167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
 
+## invision-top-site-list-offset-sqli-mock
+- invision-power-top-site-list/invision-top-site-list-offset-sqli
+
 ## invohost-mock
 - invohost/CVE-2010-1336
 
@@ -3312,6 +3321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
+
+## jenkins-default-credentials-mock
+- jenkins/jenkins-default-credentials
 
 ## jenkins-mock
 - general/jenkins-anonymous
@@ -5628,6 +5640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
+
+## phpauction-admin-mock
+- phpauction/phpauction-admin-auth-bypass
 
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
