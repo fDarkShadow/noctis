@@ -1,0 +1,98 @@
+# vPet Engine game parameter SQL injection (no CVE)
+#
+# index.php of vPet Engine 2.1 passes the "game" parameter into a MySQL query without escaping, so a single quote
+# triggers a database error that is printed in the page.
+#
+# Detection (QoD 75, non-intrusive: a quote is added to a random value, nothing is modified):
+#   1. GET <dir>/index.php?game=<random>' must answer with the PHP/MySQL warning "supplied argument is not a valid MySQL"
+#      together with the echoed random value or the "vPet Engine" name.
+#   2. Control: GET <dir>/index.php?game=<random> (no quote) must not contain that warning.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_vpet_engine_sql_inj_n_backdoor_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.808174); improvement: random value instead of a fixed marker and a no-quote control.
+uid: fe7a93b9-9e2b-4c27-acbf-a1e1ed02612e
+name: "vPet Engine game parameter SQL injection"
+description: |
+  vPet Engine builds a MySQL query from the game parameter of index.php without escaping it, so a quote character
+  makes the database error appear in the page, which shows the parameter is injectable.
+
+  The test sends GET requests to index.php with a random game value ending in a single quote, in the web root and in
+  the usual vpet directories, and reports the finding when the reply holds the MySQL warning together with the
+  echoed value or the product name. The same request without the quote must not contain the warning. Nothing is
+  modified.
+cves: []
+severity: medium
+category: sqli
+confidence_base: 0.30
+tags: [vpet, sqli, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://sourceforge.net/projects/vpetengine/"
+  # OpenVAS/Greenbone NASL 2016/gb_vpet_engine_sql_inj_n_backdoor_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/vpet", "/vPet", "/vpetengine"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?game={{g.rnd}}'"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?game={{g.rnd}}"
+    condition: 'inj.status > 0 && ereg("supplied argument is not a valid MySQL", inj.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = ereg("supplied argument is not a valid MySQL", b) && (stridx(b, g.rnd) >= 0 || ereg("vPet Engine", b));
+      #{ ok: hit && ctl.status > 0 && !ereg("supplied argument is not a valid MySQL", c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "vPet Engine game parameter SQL injection"
+        description: "index.php returned a MySQL error for a game value ending in a quote, while the same value without the quote did not."
+        remediation: "Upgrade vPet Engine or escape the game parameter before it is used in a query."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?game=<value>' on port {{port}} returned a MySQL error"
+      stop: true
