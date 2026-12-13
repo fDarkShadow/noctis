@@ -9572,6 +9572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xtreamerpro-traversal-mock
 - xtreamer/xtreamerpro-download-directory-traversal
 
+## xuezhuli-filesharing-mock
+- xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal
+
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
 

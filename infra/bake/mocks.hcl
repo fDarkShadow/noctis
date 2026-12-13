@@ -3097,6 +3097,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
+    "xuezhuli-filesharing-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -30893,6 +30894,15 @@ target "xtreamerpro-traversal-mock" {
   context    = "../docker/xtreamerpro-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xuezhuli-filesharing-mock" {
+  name       = "xuezhuli-filesharing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xuezhuli-filesharing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xuezhuli-filesharing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
