@@ -2319,6 +2319,7 @@ group "default" {
     "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
+    "seagate-personal-cloud-users-mock",
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
@@ -23951,6 +23952,15 @@ target "seagate-personal-cloud-sqli-mock" {
   context    = "../docker/seagate-personal-cloud-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-personal-cloud-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-personal-cloud-users-mock" {
+  name       = "seagate-personal-cloud-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-personal-cloud-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-personal-cloud-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

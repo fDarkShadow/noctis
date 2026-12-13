@@ -1,0 +1,96 @@
+# Seagate Personal Cloud < 4.3.19.3 — unauthenticated user list disclosure (no CVE)
+#
+# The Media Server's SimpleSharing API answers list_users without any login and returns the registered users with
+# their e-mail addresses.
+#
+# Detection (QoD 75, category exposure): a POST of the list_users request to
+# /api/external/8.0/simple_sharing.SimpleSharing.list_users must answer HTTP 200 with a body holding
+# {"user_list": and "email":. Control: the same body posted to an absent method of the same API must NOT, so a
+# server that answers every request with a user list is not reported. The user list is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/seagate/gb_seagate_personalcloud_info_discl_vuln.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring and absent-method control request.
+uid: c9307e86-95be-45b6-b0a0-6d7552e0e9bd
+name: "Seagate Personal Cloud unauthenticated user list disclosure"
+description: |
+  The Media Server of Seagate Personal Cloud before 4.3.19.3 answers the SimpleSharing list_users API call without
+  authentication and returns the registered users and their e-mail addresses.
+
+  The test posts the list_users request to the external API and reports the device when the reply is a user list
+  carrying e-mail fields, while the same request sent to an absent API method does not return one. The user data
+  is not copied into the finding; nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [seagate, personal-cloud, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis_absent_" + rand_hex(5) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/api/external/8.0/simple_sharing.SimpleSharing.list_users"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/json"
+    body: '{"list_info":{"__type__":"ListInfo", "__version__":0, "__sub_version__":0, "__properties__":{"limit":-1, "offset":0, "search_parameters":{"__type__":"Dict", "__sub_type__":"Unicode", "__elements__":{}}}}, "with_parameters":{"__type__":"List","__sub_type__":"Unicode","__elements__":{}}}'
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/api/external/8.0/simple_sharing.SimpleSharing.{{g.ab}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/json"
+    body: '{"list_info":{"__type__":"ListInfo", "__version__":0, "__sub_version__":0, "__properties__":{"limit":-1, "offset":0, "search_parameters":{"__type__":"Dict", "__sub_type__":"Unicode", "__elements__":{}}}}, "with_parameters":{"__type__":"List","__sub_type__":"Unicode","__elements__":{}}}'
+    condition: "p.status == 200 && p.body.contains(\"{\\\"user_list\\\":\") && p.body.contains(\"\\\"email\\\":\")"
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let hit_p = p.status == 200 && p.body.contains("{\"user_list\":") && p.body.contains("\"email\":");
+      let ctl_dirty = c.body.contains("user_list") || c.body.contains("\"email\":");
+      #{ hit: hit_p && c.status != 0 && !ctl_dirty }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Seagate Personal Cloud unauthenticated user list disclosure"
+        description: "The SimpleSharing list_users API call answered an unauthenticated request with a user list carrying e-mail addresses, while the same request sent to an absent API method did not (user data not copied)."
+        remediation: "Update the Seagate Personal Cloud firmware to 4.3.19.3 or later and keep the Media Server API off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /api/external/8.0/simple_sharing.SimpleSharing.list_users returned a user list without authentication (content not copied)"
+      stop: true
