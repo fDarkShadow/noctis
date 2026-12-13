@@ -2680,6 +2680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fckeditor-connectors-mock
 - fckeditor/fckeditor-connector-exposed
 
+## fckeditor-spellchecker-xss-mock
+- fckeditor/spellchecker-textinputs-xss
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -6241,6 +6244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscss-mock
 - oscss/CVE-2011-4713
 
+## ossec-wui-searchid-mock
+- ossec-wui/ossec-wui-searchid-xss
+
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
 
@@ -7774,6 +7780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-filemanager-mock
 - simple-filemanager/simple-filemanager-login-bypass
+
+## simple-flash-video-xss-mock
+- wordpress-simple-flash-video/simple-flash-video-stats-action-xss
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
@@ -9561,6 +9570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-booking-system-eventslist-xss-mock
+- wordpress/wordpress-booking-system-eventslist-xss
 
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
