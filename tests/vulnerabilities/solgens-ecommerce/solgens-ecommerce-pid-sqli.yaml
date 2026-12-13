@@ -1,0 +1,122 @@
+# SolGens E-Commerce product_detail.php pid parameter SQL injection
+#
+# The pid parameter of product_detail.php (SolGens E-Commerce) is placed inside a quoted SQL string without escaping; a broken string makes PHP print a mysql result warning naming product_detail.php.
+#
+# Detection (benign real-exploitation proof, QoD 75): under /solgens, /SolGens, the web root, /index.php must answer 200 and carry
+# SolGens. The feed then sends three read-only requests: a normal value (control), the value with a lone
+# quote (breaks the string) and the value with a doubled quote (stays inside the string). Injection is proven when only the lone
+# quote makes the page print "supplied argument is not a valid MySQL result resource in" while the control and the doubled quote do not. Nothing is read or written.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_solgens_ecommerce_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: it flagged any SQL error on the lone quote, which a page printing an error for every odd
+# input would also show; the control and the doubled-quote request tie the error to the broken string.
+uid: a32dfce3-3554-4ab5-a6be-ac0373d6c75a
+name: "SolGens E-Commerce product_detail.php pid parameter SQL injection"
+description: |
+  Tests SolGens E-Commerce for the SQL injection in the pid parameter of product_detail.php.
+
+  Under /solgens, /SolGens, the web root, the feed checks that the home page is a SolGens E-Commerce site, then requests the page with a plain value, a value
+  with a lone quote and a value with a doubled quote. The injection is confirmed when only the lone quote makes the page print
+  a PHP MySQL result warning. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: ["solgens", "ecommerce", "php", "sqli"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2012/gb_solgens_ecommerce_sql_inj_vuln.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/search?q=SolGens+E-Commerce"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/solgens", "/SolGens", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-lone
+    action: set_var
+    var_name: lone
+    var_value: {status: 0, body: ""}
+
+  - id: init-dbl
+    action: set_var
+    var_name: dbl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/product_detail.php?pid=1"
+    port: "{{port}}"
+    condition: "home.status == 200 && (home.body.contains(\"SolGens\"))"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: lone-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/product_detail.php?pid=1%27"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: lone
+
+  - id: doubled-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/product_detail.php?pid=1%27%27"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: dbl
+
+  - id: verdict
+    action: script
+    code: |
+      let m = "supplied argument is not a valid MySQL result resource in";
+      let has = |r| { type_of(r.body) == "string" && r.body.contains(m) };
+      #{ ok: ctrl.status == 200 && lone.status != 0 && dbl.status != 0
+             && !has.call(ctrl) && has.call(lone) && !has.call(dbl) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SolGens E-Commerce product_detail.php pid parameter SQL injection"
+        description: "The pid parameter of product_detail.php was placed inside a quoted SQL string without escaping. A lone quote made the page print a PHP MySQL result warning, while the plain value and a doubled quote (which stays inside the string) did not. An attacker can read any table of the application database."
+        remediation: "Cast the pid parameter to an integer and use escaped values in every query of product_detail.php, and disable display of PHP and database errors."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/product_detail.php?pid: the plain value and the doubled quote answered normally; the lone quote printed a PHP MySQL result warning"
+      stop: true

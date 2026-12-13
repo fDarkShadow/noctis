@@ -1024,6 +1024,7 @@ group "default" {
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
+    "joomla-com-car-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
@@ -1052,6 +1053,7 @@ group "default" {
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
+    "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-qcontacts-48959-mock",
     "joomla-rsform-mock",
@@ -1168,6 +1170,7 @@ group "default" {
     "log4shell-mock",
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
+    "loganalyzer-filter-xss-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1177,6 +1180,7 @@ group "default" {
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
     "lotuscms-mock",
+    "lotuscms-post-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -1188,6 +1192,7 @@ group "default" {
     "macosx-finder-mock",
     "magento-2461-mock",
     "magento-mock",
+    "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
@@ -2018,6 +2023,7 @@ group "default" {
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-upload-mock",
+    "solgens-ecommerce-mock",
     "sollae-mock",
     "sonicwall-aventail-mock",
     "sonicwall-gms-0332-mock",
@@ -11765,6 +11771,15 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-car-mock" {
+  name       = "joomla-com-car-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-car-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-xeslidegalfx-mock" {
   name       = "joomla-com-xeslidegalfx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12012,6 +12027,15 @@ target "joomla-morfeoshow-mock" {
   context    = "../docker/joomla-morfeoshow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-morfeoshow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-multi-components-sqli-mock" {
+  name       = "joomla-multi-components-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-multi-components-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-multi-components-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13050,6 +13074,15 @@ target "loganalyzer-3790-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "loganalyzer-filter-xss-mock" {
+  name       = "loganalyzer-filter-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loganalyzer-filter-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loganalyzer-filter-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logrhythm-netmon-mock" {
   name       = "logrhythm-netmon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13128,6 +13161,15 @@ target "lotuscms-mock" {
   context    = "../docker/lotuscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotuscms-post-mock" {
+  name       = "lotuscms-post-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotuscms-post-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotuscms-post-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13227,6 +13269,15 @@ target "magento-mock" {
   context    = "../docker/magento-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magento-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magento-xmlrpc-xxe-mock" {
+  name       = "magento-xmlrpc-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-xmlrpc-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-xmlrpc-xxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20645,6 +20696,15 @@ target "solarwinds-storage-manager-upload-mock" {
   context    = "../docker/solarwinds-storage-manager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solgens-ecommerce-mock" {
+  name       = "solgens-ecommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solgens-ecommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solgens-ecommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

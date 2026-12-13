@@ -3206,6 +3206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
 
+## joomla-com-car-mock
+- joomla/joomla-com-car-markid-sqli
+
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
@@ -3289,6 +3292,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-morfeoshow-mock
 - joomla/joomla-morfeoshow-idm-sqli
+
+## joomla-multi-components-sqli-mock
+- joomla/joomla-com-advert-sql-injection
+- joomla/joomla-com-jomdirectory-sql-injection
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
@@ -3642,6 +3649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
+## loganalyzer-filter-xss-mock
+- adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
@@ -3668,6 +3678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lotuscms-mock
 - lotuscms/CVE-2011-0518
+
+## lotuscms-post-mock
+- lotuscms/lotuscms-post-page-code-injection
 
 ## lucee-mock
 - lucee/CVE-2021-21307
@@ -3702,6 +3715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102
+
+## magento-xmlrpc-xxe-mock
+- magento/xmlrpc-xxe-file-read
 
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
@@ -6284,6 +6300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
+
+## solgens-ecommerce-mock
+- solgens-ecommerce/solgens-ecommerce-pid-sqli
 
 ## sollae-mock
 - sollae/CVE-2018-12924
