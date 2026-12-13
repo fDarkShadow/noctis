@@ -1820,6 +1820,7 @@ group "default" {
     "pbboard-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
+    "pearl-ip-camera-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -19212,6 +19213,15 @@ target "pdg-shopping-cart-mock" {
   context    = "../docker/pdg-shopping-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pdg-shopping-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pearl-ip-camera-mock" {
+  name       = "pearl-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pearl-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pearl-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

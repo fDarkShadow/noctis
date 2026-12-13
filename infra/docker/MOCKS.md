@@ -5638,6 +5638,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
+## pearl-ip-camera-mock
+- pearl-ip-camera/pearl-ip-camera-default-credentials
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
