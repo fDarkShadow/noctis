@@ -6267,6 +6267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-mock
 - papercut/CVE-2023-27351
 
+## papoo-cms-index-path-xss-mock
+- papoo/papoo-cms-index-path-xss
+
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
 
