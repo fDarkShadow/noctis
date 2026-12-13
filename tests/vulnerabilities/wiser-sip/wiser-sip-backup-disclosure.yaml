@@ -1,0 +1,95 @@
+# Wiser SIP Server backup download without authentication (no CVE)
+#
+# Wiser SIP Server serves the SQL backup of its configuration from /voip/sipserver/class/baixarBackup.php without
+# asking for a login.
+#
+# Detection (QoD 75, non-intrusive: two GET requests, the download is not stored):
+#   1. /voip/sipserver/login/ must answer 200 with the "SIP Server" page title text (">SIP Server<").
+#   2. /voip/sipserver/class/baixarBackup.php must answer 200 with a "Content-Description: File Transfer" header and a
+#      body that lists both radius.sql and openser.sql.
+# Only the facts that the download happened go into the finding, never its content.
+#
+# Ported from OpenVAS/Greenbone NASL 2014/gb_wiser_sip_server_info_disc_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.804454); improvement: the backup content is not recorded.
+uid: ec45164d-f223-4e56-b429-e07fac3a687c
+name: "Wiser SIP Server unauthenticated backup download"
+description: |
+  Wiser SIP Server lets anyone download its configuration backup, which holds the SQL dumps of the SIP and RADIUS
+  databases, without authenticating.
+
+  The check recognises the product from the SIP Server login page, then requests baixarBackup.php and reports the
+  finding when the answer is a file transfer whose archive lists radius.sql and openser.sql. The downloaded content is
+  not stored in the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wiser, sip-server, backup, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=wiser+sip+server"
+  # OpenVAS/Greenbone NASL 2014/gb_wiser_sip_server_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: ""}
+
+  - id: init-bak
+    action: set_var
+    var_name: bak
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: fetch-login
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/voip/sipserver/login/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: login
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(login.body) == "string" { login.body } else { "" };
+      #{ ok: login.status == 200 && stridx(b, ">SIP Server<") >= 0 }
+    store_as: gt
+
+  - id: fetch-backup
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/voip/sipserver/class/baixarBackup.php"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 30
+    store_as: bak
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(bak.body) == "string" { bak.body } else { "" };
+      let d = if type_of(bak.headers["content-description"]) == "string" { bak.headers["content-description"] } else { "" };
+      #{ ok: gt.ok && bak.status == 200 && d == "File Transfer" && stridx(b, "radius.sql") >= 0 && stridx(b, "openser.sql") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Wiser SIP Server unauthenticated backup download"
+        description: "baixarBackup.php of the Wiser SIP Server returned a configuration backup listing radius.sql and openser.sql without authentication."
+        remediation: "Restrict access to the SIP Server administration interface and update to a release that requires a login for backup downloads."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /voip/sipserver/class/baixarBackup.php on port {{port}} returned a backup file transfer (content not recorded)"
+      stop: true

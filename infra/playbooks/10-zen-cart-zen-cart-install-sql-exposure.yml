@@ -1,0 +1,10 @@
+---
+- name: "zen-cart-install-sql-exposure — Zen Cart installation SQL script exposed"
+  hosts: zencart_sql
+  gather_facts: false
+  vars:
+    cve_id: "zen-cart-install-sql-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zen-cart/zen-cart-install-sql-exposure.yaml"
+  roles:
+    - common_docker

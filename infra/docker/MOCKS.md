@@ -399,6 +399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
+## apexis-tutk-mock
+- apexis/apexis-tutk-account-disclosure
+
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
@@ -2831,6 +2834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-geohttpserver-mock
+- geovision/geovision-geohttpserver-traversal
+
 ## geovision-login-mock
 - geovision/geovision-default-credentials
 
@@ -5241,6 +5247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
 
+## nextgen-gallery-filetree-mock
+- wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
+
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
@@ -6797,6 +6806,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## redatam-rpwebutilities-traversal-mock
+- redatam/redatam-rpwebutilities-traversal
+
 ## redaxscript-language-lfi-mock
 - redaxscript/redaxscript-language-lfi
 
@@ -7581,6 +7593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
+
+## stop-user-enumeration-mock
+- wordpress/stop-user-enumeration-post-bypass
 
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
@@ -8807,6 +8822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
 
+## wiser-sip-backup-mock
+- wiser-sip/wiser-sip-backup-disclosure
+
 ## wodwebserver-mock
 - wodwebserver/wodwebserver-dir-traversal
 
@@ -9554,6 +9572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
+
+## zencart-install-sql-mock
+- zen-cart/zen-cart-install-sql-exposure
 
 ## zend-application-ini-mock
 - zend-framework/zend-application-ini-disclosure

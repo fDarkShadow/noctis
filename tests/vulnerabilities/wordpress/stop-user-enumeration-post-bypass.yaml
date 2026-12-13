@@ -1,0 +1,114 @@
+# Stop User Enumeration (WordPress plugin) — author enumeration restriction bypassed with a POST request
+#
+# The Stop User Enumeration plugin answers GET /?author=N with a 500 "forbidden" page so that user names cannot be
+# discovered. In affected versions the same parameter sent in a POST body is not filtered, so the restriction is bypassed.
+#
+# Detection (QoD 75, non-intrusive: read-only requests). For each of the web root, /wordpress, /blog and /wp:
+#   1. Plugin present: GET {dir}/wp-content/plugins/stop-user-enumeration/stop-user-enumeration.php returns the PHP
+#      fatal error "Call to undefined function is_admin()" naming stop-user-enumeration.php.
+#   2. Restriction active: GET {dir}/index.php?author=1 answers 500 with the word "forbidden" in the body.
+#   3. Bypass: POST {dir}/index.php with the body author=1 answers 200 without "forbidden" and without a 500.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_wp_stop_user_enumeration_sec_bypass_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the three checks are evaluated on parsed status codes and bodies, and no value of the reply is recorded.
+uid: 8f0a5f76-df10-44af-a71a-b66ea03e5ac6
+name: "Stop User Enumeration plugin author restriction bypass"
+description: |
+  Detects the bypass of the user enumeration restriction of the Stop User Enumeration WordPress plugin.
+
+  For the web root and the /wordpress, /blog and /wp directories, the test checks that the plugin file answers with
+  its PHP fatal error when requested directly, that GET index.php?author=1 is refused with a 500 "forbidden" page, and
+  that a POST request to index.php with author=1 is served (200, no "forbidden"). The finding is reported when all
+  three hold. The test only reads pages and records nothing from them.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [wordpress, stop-user-enumeration, user-enumeration]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2014/gb_wp_stop_user_enumeration_sec_bypass_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-plugin
+    action: set_var
+    var_name: plugin
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-blocked
+    action: set_var
+    var_name: blocked
+    var_value: {status: 0, body: ""}
+
+  - id: init-post
+    action: set_var
+    var_name: post
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: plugin-file
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/stop-user-enumeration/stop-user-enumeration.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: plugin
+
+  - id: get-author
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?author=1"
+    condition: 'type_of(plugin.body) == "string" && ereg("(?is)Fatal error.*Call to undefined function is_admin\\(\\).*stop-user-enumeration\\.php", plugin.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: blocked
+
+  - id: post-author
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    condition: 'blocked.status == 500 && type_of(blocked.body) == "string" && stridx(blocked.body, ">forbidden<") >= 0'
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "author=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: post
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "blocked.status == 500 && post.status > 0"
+    code: |
+      let b = if type_of(post.body) == "string" { post.body } else { "" };
+      #{ ok: post.status == 200 && stridx(b, "forbidden") < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Stop User Enumeration plugin author restriction bypass"
+        description: "{{dir}}/index.php refused author=1 in the query string (500 forbidden) but served the same parameter sent in a POST body, so the Stop User Enumeration plugin does not prevent user name enumeration."
+        remediation: "Update the Stop User Enumeration plugin to a release that also filters POST requests, or block author enumeration at the web server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?author=1 on port {{port}} returned a 500 forbidden page while POST {{dir}}/index.php with author=1 returned 200 without it; the plugin file is present"
+      stop: true
