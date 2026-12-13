@@ -1368,6 +1368,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongodb-rest-mock",
+    "mongodb-startup-log-mock",
     "mongoose-4535-mock",
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
@@ -14978,6 +14979,14 @@ target "mongodb-rest-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-rest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mongodb-startup-log-mock" {
+  name       = "mongodb-startup-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-startup-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-startup-log-mock:${variant}"]
 }
 
 target "mongoose-4535-mock" {
