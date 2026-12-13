@@ -471,6 +471,7 @@ group "default" {
     "dewes-mock",
     "dhcart-mock",
     "didiwiki-mock",
+    "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
@@ -6711,6 +6712,15 @@ target "didiwiki-mock" {
   context    = "../docker/didiwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/didiwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-college-49830-mock" {
+  name       = "digital-college-49830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-college-49830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-college-49830-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
