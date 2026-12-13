@@ -515,6 +515,7 @@ group "default" {
     "couchdb-mock",
     "count-per-day-3434-mock",
     "count-per-day-download-lfi-mock",
+    "count-per-day-notes-xss-mock",
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
@@ -7975,6 +7976,15 @@ target "count-per-day-download-lfi-mock" {
   context    = "../docker/count-per-day-download-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-download-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "count-per-day-notes-xss-mock" {
+  name       = "count-per-day-notes-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/count-per-day-notes-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/count-per-day-notes-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

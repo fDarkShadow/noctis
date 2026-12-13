@@ -1,0 +1,10 @@
+---
+- name: "count-per-day-notes-stored-xss — WordPress Count per Day notes.php exposed"
+  hosts: count_per_day_notes_stored_xss
+  gather_facts: false
+  vars:
+    cve_id: "count-per-day-notes-stored-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-count-per-day/count-per-day-notes-stored-xss.yaml"
+  roles:
+    - common_docker
