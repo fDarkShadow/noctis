@@ -2369,6 +2369,7 @@ group "default" {
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
     "swdesk-signin-mock",
+    "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
@@ -24161,6 +24162,14 @@ target "swdesk-signin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/swdesk-signin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-asa-udp-ping-disclosure-mock" {
+  name       = "sybase-asa-udp-ping-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-asa-udp-ping-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-asa-udp-ping-disclosure-mock:${variant}"]
 }
 
 target "sybase-ase-blank-password-mock" {

@@ -7345,6 +7345,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
 
+## sybase-asa-udp-ping-disclosure-mock
+- sybase-asa/sybase-asa-udp-ping-disclosure
+
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
 
