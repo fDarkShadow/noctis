@@ -1245,6 +1245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
 
+## clamav-scan-mock
+- clamav/clamav-scan-command-file-disclosure
+
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
@@ -5722,6 +5725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
+## option-cloudgate-mock
+- option-cloudgate/option-cloudgate-partials-exposure
+
 ## oracle-9ias-0562-mock
 - oracle-9ias/CVE-2002-0562
 
@@ -7385,6 +7391,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartweares-home-easy-system-page-auth-bypass-mock
+- smartweares/smartweares-home-easy-system-page-auth-bypass
+
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled
@@ -9010,6 +9019,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-hb-audio-gallery-mock
+- wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal
 
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli

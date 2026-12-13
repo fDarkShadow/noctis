@@ -400,6 +400,7 @@ group "default" {
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
+    "clamav-scan-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
@@ -1848,6 +1849,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "option-cloudgate-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
     "oracle-9ias-0568-mock",
@@ -2385,6 +2387,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
     "smbghost-mock",
     "smbind-mock",
@@ -2912,6 +2915,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
+    "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
@@ -6733,6 +6737,15 @@ target "ckeditor-posteddata-mock" {
   context    = "../docker/ckeditor-posteddata-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ckeditor-posteddata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clamav-scan-mock" {
+  name       = "clamav-scan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clamav-scan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clamav-scan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19700,6 +19713,15 @@ target "opmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "option-cloudgate-mock" {
+  name       = "option-cloudgate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/option-cloudgate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/option-cloudgate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-0562-mock" {
   name       = "oracle-9ias-0562-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24504,6 +24526,15 @@ target "smartertrack-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smartweares-home-easy-system-page-auth-bypass-mock" {
+  name       = "smartweares-home-easy-system-page-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartweares-home-easy-system-page-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartweares-home-easy-system-page-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smb-mock" {
   name       = "smb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29218,6 +29249,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-hb-audio-gallery-mock" {
+  name       = "wordpress-hb-audio-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-hb-audio-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-hb-audio-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
