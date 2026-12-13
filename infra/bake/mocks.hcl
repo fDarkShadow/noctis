@@ -184,12 +184,14 @@ group "default" {
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
     "avocent-kvm-default-credentials-mock",
+    "avotus-mm-mock",
     "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
     "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
+    "awstats-rawlog-mock",
     "awstats-totals-mock",
     "axdcms-mock",
     "axigen-3459-mock",
@@ -279,6 +281,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
+    "buffalo-webaxs-password-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -293,6 +296,7 @@ group "default" {
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
+    "cachelogic-expired-domains-mock",
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
@@ -843,6 +847,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "gemitel-mock",
+    "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoclassifieds-49475-mock",
@@ -2165,6 +2170,7 @@ group "default" {
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-filemanager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -2537,6 +2543,7 @@ group "default" {
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
+    "w-cms-p-parameter-xss-mock",
     "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
@@ -2578,6 +2585,7 @@ group "default" {
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
+    "webid-loader-mock",
     "webid-mock",
     "webjump-mock",
     "weblibs-mock",
@@ -2613,6 +2621,7 @@ group "default" {
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-mock",
+    "whizzy-cms-index-traversal-mock",
     "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -4532,6 +4541,15 @@ target "avocent-kvm-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avotus-mm-mock" {
+  name       = "avotus-mm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avotus-mm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avotus-mm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avtech-avc787-login-mock" {
   name       = "avtech-avc787-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4583,6 +4601,15 @@ target "awstats-mock" {
   context    = "../docker/awstats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awstats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awstats-rawlog-mock" {
+  name       = "awstats-rawlog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awstats-rawlog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awstats-rawlog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5383,6 +5410,15 @@ target "buffalo-terastation-57634-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "buffalo-webaxs-password-mock" {
+  name       = "buffalo-webaxs-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-webaxs-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugbear-b-1080-mock" {
   name       = "bugbear-b-1080-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5506,6 +5542,15 @@ target "ca-license-mock" {
   context    = "../docker/ca-license-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ca-license-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cachelogic-expired-domains-mock" {
+  name       = "cachelogic-expired-domains-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cachelogic-expired-domains-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cachelogic-expired-domains-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10436,6 +10481,15 @@ target "gemitel-mock" {
   context    = "../docker/gemitel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gemitel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-confile-mock" {
+  name       = "geneko-confile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-confile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-confile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22256,6 +22310,15 @@ target "simple-ads-manager-mock" {
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
 }
 
+target "simple-filemanager-mock" {
+  name       = "simple-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-invoices-4932-mock" {
   name       = "simple-invoices-4932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25583,6 +25646,15 @@ target "w-agora-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "w-cms-p-parameter-xss-mock" {
+  name       = "w-cms-p-parameter-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/w-cms-p-parameter-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/w-cms-p-parameter-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "w-cms-userfunctions-mock" {
   name       = "w-cms-userfunctions-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25952,6 +26024,15 @@ target "webid-4873-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webid-loader-mock" {
+  name       = "webid-loader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-loader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-loader-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webid-mock" {
   name       = "webid-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26264,6 +26345,15 @@ target "whd-mock" {
   context    = "../docker/whd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whizzy-cms-index-traversal-mock" {
+  name       = "whizzy-cms-index-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whizzy-cms-index-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whizzy-cms-index-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

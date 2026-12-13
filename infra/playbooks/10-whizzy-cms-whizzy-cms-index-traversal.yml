@@ -1,0 +1,10 @@
+---
+- name: "whizzy-cms-index-traversal — Whizzy CMS index.php query string file disclosure"
+  hosts: whizzy_cms_index_traversal
+  gather_facts: false
+  vars:
+    cve_id: "whizzy-cms-index-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/whizzy-cms/whizzy-cms-index-traversal.yaml"
+  roles:
+    - common_docker

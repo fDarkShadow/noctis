@@ -1,0 +1,10 @@
+---
+- name: "Cachelogic Expired Domains script stats.php cross-site scripting"
+  hosts: cachelogic_expired_domains_xss
+  gather_facts: false
+  vars:
+    cve_id: "cachelogic-expired-domains-stats-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cachelogic-expired-domains/cachelogic-expired-domains-stats-xss.yaml"
+  roles:
+    - common_docker
