@@ -130,6 +130,7 @@ group "default" {
     "asus-1437-mock",
     "asus-4497-mock",
     "asus-mock",
+    "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "atcom-pbx-auth-bypass-mock",
@@ -3490,6 +3491,15 @@ target "asus-mock" {
   context    = "../docker/asus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asus-rt56u-mock" {
+  name       = "asus-rt56u-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-rt56u-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-rt56u-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
