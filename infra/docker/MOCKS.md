@@ -3240,6 +3240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 
+## linux-rootkit-nginx-mock
+- linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
+
 ## litespeed-2333-mock
 - litespeed/CVE-2010-2333
 

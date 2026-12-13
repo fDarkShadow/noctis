@@ -1,0 +1,10 @@
+---
+- name: "linux-rootkit-nginx-iframe-injection — Linux rootkit iframe injection in nginx"
+  hosts: linux_rootkit_nginx_iframe_injection
+  gather_facts: false
+  vars:
+    cve_id: "linux-rootkit-nginx-iframe-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection.yaml"
+  roles:
+    - common_docker
