@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 FROM python:3.11-slim
 COPY server.py /app/server.py
 ENV BAY_MODE=patched
 EXPOSE 23
 CMD ["python3", "/app/server.py"]
+=======
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV NORTELBAY_MODE=patched
+EXPOSE 23
+>>>>>>> origin/main

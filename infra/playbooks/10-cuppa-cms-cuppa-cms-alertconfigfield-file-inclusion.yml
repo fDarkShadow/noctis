@@ -1,0 +1,10 @@
+---
+- name: "cuppa-cms-alertconfigfield-file-inclusion — Cuppa CMS urlConfig file inclusion"
+  hosts: cuppa_cms
+  gather_facts: false
+  vars:
+    cve_id: "cuppa-cms-alertconfigfield-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion.yaml"
+  roles:
+    - common_docker

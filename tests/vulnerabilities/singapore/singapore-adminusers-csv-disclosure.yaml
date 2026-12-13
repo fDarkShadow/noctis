@@ -1,0 +1,91 @@
+# Singapore photo gallery — administrator password file /data/adminusers.csv readable over HTTP
+#
+# Singapore (PHP gallery) keeps its administrator account, with an MD5 password hash, in data/adminusers.csv under
+# the web root, which the web server serves to anyone.
+#
+# Detection (QoD 70, read-only): GET <dir>/data/adminusers.csv under / and /singapore must return a line
+# admin,<hash>,"Administrator","Default administrator account"; a request for a random non-existent .csv file in
+# the same directory must not.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/singapore_file_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NASL: non-existent-file control, so a server answering every path with the same content is discarded.
+uid: 961abfc6-4114-4c7e-a043-1573195dedf5
+name: "Singapore gallery adminusers.csv administrator password disclosure"
+description: |
+  The Singapore PHP photo gallery stores its administrator account and the MD5 hash of its password in
+  data/adminusers.csv, a file served to anyone who requests it.
+
+  This check requests data/adminusers.csv under the web root and /singapore, and reports the issue when the
+  reply contains the default administrator line, while a request for a random non-existent .csv file in the same
+  directory does not. Nothing is written to the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [singapore, gallery, information-disclosure, password-hash]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL pre2008/singapore_file_disclosure.nasl (GPL-2.0-only)
+  - "https://sourceforge.net/projects/singapore/"
+
+steps:
+  - id: ctl-name
+    action: script
+    store_as: ctl_name
+    code: '"noctis" + rand_hex(6)'
+
+  - id: init-csv
+    action: set_var
+    var_name: csv
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/singapore"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: read-csv
+    action: http_request
+    method: GET
+    path: "{{dir}}/data/adminusers.csv"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: csv
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/data/{{ctl_name}}.csv"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "csv.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && ereg("admin,.*,\"Administrator\",\"Default administrator account\"", r.body);
+      #{ ok: hit.call(csv) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Singapore gallery administrator password file disclosure"
+        description: "data/adminusers.csv of the Singapore gallery returned the default administrator account line with its MD5 password hash, while a request for a non-existent file in the same directory did not: anyone can read the administrator credentials."
+        remediation: "Deny web access to the data directory of Singapore (or move it outside the web root), change the administrator password, and upgrade to a maintained gallery."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/data/adminusers.csv returned the administrator line; a random non-existent .csv did not"
+      stop: true
