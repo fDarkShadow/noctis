@@ -1924,6 +1924,7 @@ group "default" {
     "sinecms-mock",
     "singapore-adminusers-mock",
     "sit-2235-mock",
+    "sit-kb-start-sqli-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
@@ -19725,6 +19726,15 @@ target "sit-2235-mock" {
   context    = "../docker/sit-2235-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sit-2235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-kb-start-sqli-mock" {
+  name       = "sit-kb-start-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-kb-start-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-kb-start-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

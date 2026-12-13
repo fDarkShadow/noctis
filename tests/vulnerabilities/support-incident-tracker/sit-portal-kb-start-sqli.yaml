@@ -1,0 +1,89 @@
+# Support Incident Tracker (SiT!) — SQL injection in portal/kb.php (start parameter)
+#
+# portal/kb.php of the public knowledge base uses the start parameter in a LIMIT clause without validating it.
+# A lone quote makes the database answer with its syntax error, which the page prints.
+#
+# Detection (QoD 75, read-only): under /sit, /sitracker, /support and the web root, GET
+# <dir>/portal/kb.php?start=%27 must return "You have an error in your SQL syntax", while the same request with
+# start=0 must not.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_incident_tracker_49623.nasl (GPL-2.0-only); same request. Improvement
+# over the NASL: the control request (valid start value) rules out a page that prints that text for any
+# request, and more install paths are tried. Note: a release that hides database errors is not reported even
+# if the injection exists.
+uid: e41b746a-9707-42a5-9e0a-9d0d799683eb
+name: "Support Incident Tracker portal/kb.php start SQL injection"
+description: |
+  The knowledge base page portal/kb.php of Support Incident Tracker (SiT!) uses its start parameter in an
+  SQL query without validating it, so a quote in the parameter makes the database report a syntax error in
+  the page.
+
+  This check requests portal/kb.php under the usual install paths with start set to a single quote and
+  reports the issue when the reply holds the MySQL syntax error message, while the same request with a
+  valid start value does not. Nothing is written to the target.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [sit, support-incident-tracker, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_incident_tracker_49623.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/49623"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/sit", "/sitracker", "/support", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-quote
+    action: http_request
+    method: GET
+    path: "{{dir}}/portal/kb.php?start=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/portal/kb.php?start=0"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "probe.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let err = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "You have an error in your SQL syntax") >= 0;
+      #{ ok: err.call(probe) && ctl.status == 200 && !err.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Support Incident Tracker portal/kb.php start SQL injection"
+        description: "A request to portal/kb.php with a quote in the start parameter returned a database syntax error, while a request with a valid value did not: the parameter is used in an SQL query without validation."
+        remediation: "Upgrade Support Incident Tracker to a release that validates the start parameter (3.65 or later), or disable the public knowledge base."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/portal/kb.php?start=%27 returned a SQL syntax error; start=0 did not"
+      stop: true
