@@ -106,6 +106,7 @@ group "default" {
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
+    "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
@@ -4273,6 +4274,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "andromeda-xss-mock" {
+  name       = "andromeda-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/andromeda-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/andromeda-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
