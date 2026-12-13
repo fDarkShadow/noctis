@@ -1,0 +1,10 @@
+---
+- name: "efront-crossword-submitscore-xss — eFront crossword submitScore.php reflected XSS"
+  hosts: efront_crossword_submitscore_xss
+  gather_facts: false
+  vars:
+    cve_id: "efront-crossword-submitscore-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/efront/efront-crossword-submitscore-xss.yaml"
+  roles:
+    - common_docker
