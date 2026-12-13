@@ -49,6 +49,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
 - acora-cms/CVE-2013-4724
+- acora-cms/CVE-2013-4726
 - acora-cms/CVE-2013-4727
 - acora-cms/CVE-2013-4728
 
@@ -2949,6 +2950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 
+## jung-smart-visu-traversal-mock
+- jung-smart-visu/jung-smart-visu-path-traversal
+
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
 
@@ -4401,6 +4405,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
+- owncloud/owncloud-3-0-2-redirect-csrf-download-xss
 
 ## owncloud-5606-mock
 - owncloud/CVE-2012-5606

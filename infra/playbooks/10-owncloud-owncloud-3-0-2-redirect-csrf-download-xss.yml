@@ -1,0 +1,10 @@
+---
+- name: "ownCloud < 3.0.3 open redirect, CSRF and download.php XSS"
+  hosts: owncloud_3_0_3_fingerprint
+  gather_facts: false
+  vars:
+    cve_id: "owncloud-3-0-2-redirect-csrf-download-xss"
+    expected_cves: ["CVE-2012-2270", "CVE-2012-2397", "CVE-2012-2398"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/owncloud-3-0-2-redirect-csrf-download-xss.yaml"
+  roles:
+    - common_docker

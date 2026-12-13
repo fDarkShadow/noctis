@@ -940,6 +940,7 @@ group "default" {
     "jrun-1544-mock",
     "jrun-mock",
     "jshop-2084-mock",
+    "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
@@ -10726,6 +10727,15 @@ target "jshop-2084-mock" {
   context    = "../docker/jshop-2084-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jshop-2084-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jung-smart-visu-traversal-mock" {
+  name       = "jung-smart-visu-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jung-smart-visu-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jung-smart-visu-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
