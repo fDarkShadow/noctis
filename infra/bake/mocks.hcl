@@ -2187,6 +2187,7 @@ group "default" {
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -22848,6 +22849,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pligg-search-xss-mock" {
+  name       = "pligg-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pligg-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pligg-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

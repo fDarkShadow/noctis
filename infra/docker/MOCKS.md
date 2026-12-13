@@ -6759,6 +6759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
+## pligg-search-xss-mock
+- pligg/search-xss
+
 ## plone-gpg-services-mock
 - plone/plone-formgen-gpg-services-command-injection
 
