@@ -1,14 +1,14 @@
 # SalesCart customer login SQL injection (no CVE)
 #
 # The customer login of the SalesCart order management system (/online/customer/cmenu.asp) builds its query from
-# the name and code fields; "' OR '1'='1" in both logs the visitor in and the reply sets the session cookie that
+# the name and code fields; "' OR '1=1" in both logs the visitor in and the reply sets the session cookie that
 # carries the stored login (rememberme=ON&password=...&email=...).
 #
 # Detection (QoD 75), under the web root and /salescart:
 #   1. /online/customer/customer_login.asp answers 200 and names "Customer Control Panel" or
 #      "Order Management System, Ver n".
 #   2. Control: a login with random name and code must NOT set that cookie.
-#   3. The login with name=' OR '1'='1 and code=' OR '1'='1 must set a SalesCart cookie holding
+#   3. The login with name=' OR '1=1 and code=' OR '1=1 must set a SalesCart cookie holding
 #      rememberme=ON&password=...&email=... (the NVT's check).
 #
 # Ported from OpenVAS/Greenbone NASL 2009/gb_salescart_mult_sqli_vuln.nasl (GPL-2.0-only)
@@ -117,5 +117,5 @@ steps:
         remediation: "Upgrade or replace SalesCart, or filter the login fields with parameterised queries; restrict /online/customer to trusted networks."
         confidence_delta: 0.45
         qod: 75
-        evidence: "{{adir}}/online/customer/cmenu.asp with name=' OR '1'='1 set the SalesCart login cookie; random credentials did not"
+        evidence: "{{adir}}/online/customer/cmenu.asp with name=' OR '1=1 set the SalesCart login cookie; random credentials did not"
       stop: true
