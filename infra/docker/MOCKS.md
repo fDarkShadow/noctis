@@ -5319,6 +5319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
+## raidenhttpd-mock
+- raidenhttpd/directory-traversal
+
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
 - raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
@@ -5907,6 +5910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
+
+## sp-client-document-manager-mock
+- wordpress/sp-client-document-manager-email-vendor-xss
 
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132

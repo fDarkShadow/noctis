@@ -1708,6 +1708,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
@@ -1893,6 +1894,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
     "specview-mock",
@@ -17702,6 +17704,15 @@ target "raidenftpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raidenhttpd-mock" {
+  name       = "raidenhttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenhttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenhttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raidsonic-nas-mock" {
   name       = "raidsonic-nas-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19349,6 +19360,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sp-client-document-manager-mock" {
+  name       = "sp-client-document-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sp-client-document-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sp-client-document-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
