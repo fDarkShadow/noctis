@@ -1213,6 +1213,7 @@
   "joomla/joomla-com-ignitegallery-sql-injection.yaml": "a53f03e36f0febd6aba3a0512f7a1502f39356b6dea5769e1b2dd0853b8c30e5",
   "joomla/joomla-com-jomdirectory-sql-injection.yaml": "46f5c704a4161cc4007868389fe14021de97627de597d2befd8d5b10ec316847",
   "joomla/joomla-com-maplocator-sqli.yaml": "fd5ab469578746e334cf3dea390b779f1e28079b9257cf00db5b8dbc29ec487c",
+  "joomla/joomla-com-memorix-sqli.yaml": "eafd65ec8f55c8487a91a51d7d3b51e915b384ef8f56311dcdcc7f7082e0fa37",
   "joomla/joomla-com-timereturns-sql-injection.yaml": "cdb0c7974815e898c4ed070ef12bfd163d14cf94a4601e6b3809914a18f0b994",
   "joomla/joomla-com-videogallery-itemid-sqli.yaml": "d2fb4df01053d1a1653be97184c9dc6f8588a3be32c572a535558fc7295b0aec",
   "joomla/joomla-com-xball-sqli.yaml": "456961a7ead5b3c4f500a6e29223eda3984bdc98128546ea55bcbc60182079ca",

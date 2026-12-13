@@ -1,0 +1,142 @@
+# Joomla! Memorix component (com_memorix) cp parameter SQL injection (no CVE)
+#
+# The result task of the component (index.php?option=com_memorix&task=result&searchplugin=categorie&cp=<value>)
+# puts the cp request value into a query as an expression, so SQL syntax in it reaches the database.
+#
+# Detection (benign, read-only), for the web root and /joomla:
+#   1. cp=extractvalue(1,concat(0x7e,<a>*<b>)) with random six-digit operands: the database raises
+#      "XPATH syntax error: '~<a×b>'". The product is computed by the database and is not in the request, so a page
+#      that only echoes the URL cannot produce it. QoD 97.
+#   2. Fallback, when the database has no XPath error: cp=CONCAT(1,SQL-INJECTION-TEST) must answer a page of
+#      Joomla! with "You have an error in your SQL syntax" naming SQL-INJECTION-TEST, while a control request with
+#      cp=1 shows no SQL error. QoD 75.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_joomla_com_memorix_sql_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.806031,
+# GPL-2.0-only). Improvement: a computed error-based proof and a control request.
+uid: f41c162a-9353-455d-b58a-6e539a74b6fb
+name: "Joomla! com_memorix component cp SQL injection"
+description: |
+  Tests the Memorix component for Joomla! (com_memorix) for SQL injection through the cp parameter of its result
+  task. In the web root and in /joomla, the test first sends a cp value that makes the database raise an XPath error
+  carrying the product of two random numbers; seeing that product in the page proves the database evaluated the
+  injected expression. When it does not appear, the test sends the value CONCAT(1,SQL-INJECTION-TEST) and reports
+  a page of Joomla! that shows a SQL syntax error naming it, provided a control request with a harmless cp value
+  shows no SQL error. Nothing is read or changed.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, com_memorix, php, mysql, sqli, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2015/gb_joomla_com_memorix_sql_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: '#{ a: rand_int(100000, 999999), b: rand_int(100000, 999999) }'
+    store_as: m
+
+  - id: mint-product
+    action: script
+    code: '"" + (m.a * m.b)'
+    store_as: prod
+
+  - id: init-proof
+    action: set_var
+    var_name: proof
+    var_value: ""
+    loop:
+      over: ["", "/joomla"]
+      var: dir
+
+  - id: init-xp
+    action: set_var
+    var_name: xp
+    var_value: {status: 0, body: ""}
+
+  - id: init-err
+    action: set_var
+    var_name: err
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject-xpath
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?option=com_memorix&Itemid=2&task=result&searchplugin=categorie&cp=extractvalue(1,concat(0x7e,{{m.a}}*{{m.b}}))&lang=en&rpp=15"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xp
+
+  - id: verdict-xpath
+    action: script
+    code: |
+      if type_of(xp.body) == "string" && egrep("XPATH syntax error: (?:'|&#0?39;|&#x27;|&apos;)?~" + prod + "(?:[^0-9]|$)", xp.body) != "" { "XPATH syntax error: ~" + prod } else { "" }
+    store_as: proof
+
+  - id: inject-error
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?option=com_memorix&Itemid=2&task=result&searchplugin=categorie&cp=CONCAT(1,SQL-INJECTION-TEST)&lang=en&rpp=15"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'proof == ""'
+    store_as: err
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?option=com_memorix&Itemid=2&task=result&searchplugin=categorie&cp=1&lang=en&rpp=15"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'proof == "" && err.status == 200'
+    store_as: ctl
+
+  - id: verdict-error
+    action: script
+    code: |
+      let eb = if type_of(err.body) == "string" { err.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if proof == "" && err.status == 200 && ctl.status == 200 && stridx(eb, "You have an error in your SQL syntax") >= 0 && stridx(eb, "SQL-INJECTION-TEST") >= 0
+         && stridx(eb, "Joomla") >= 0 && stridx(cb, "error in your SQL syntax") < 0 { "SQL syntax error naming SQL-INJECTION-TEST" } else { proof }
+    store_as: proof
+
+  - id: report-computed
+    action: match
+    source: proof
+    pattern: '^XPATH syntax error'
+    on_match:
+      finding:
+        title: "Joomla! com_memorix component cp SQL injection"
+        description: "The cp parameter of the Memorix component made the database evaluate an injected expression and print its computed result in an XPath error. The parameter is injectable."
+        remediation: "Remove or update the Memorix component (com_memorix) and turn off database error display."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "{{proof}} ({{dir}}/index.php?option=com_memorix, cp parameter)"
+      stop: true
+
+  - id: report-error
+    action: match
+    source: proof
+    pattern: '^SQL syntax error'
+    on_match:
+      finding:
+        title: "Joomla! com_memorix component cp SQL injection"
+        description: "The cp parameter of the Memorix component reaches a database query: an injected SQL expression made the page print a SQL syntax error that names it, while a harmless value did not."
+        remediation: "Remove or update the Memorix component (com_memorix) and turn off database error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{proof}} ({{dir}}/index.php?option=com_memorix, cp parameter)"
+      stop: true

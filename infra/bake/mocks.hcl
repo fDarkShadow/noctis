@@ -1086,6 +1086,7 @@ group "default" {
     "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
+    "joomla-memorix-sqli-mock",
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
@@ -12445,6 +12446,15 @@ target "joomla-maplocator-mock" {
   context    = "../docker/joomla-maplocator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-maplocator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-memorix-sqli-mock" {
+  name       = "joomla-memorix-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-memorix-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-memorix-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
