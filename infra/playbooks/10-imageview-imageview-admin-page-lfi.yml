@@ -1,0 +1,10 @@
+---
+- name: "imageview-admin-page-lfi — Imageview page LFI"
+  hosts: imageview_admin_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "imageview-admin-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/imageview/imageview-admin-page-lfi.yaml"
+  roles:
+    - common_docker

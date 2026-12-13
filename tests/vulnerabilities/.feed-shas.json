@@ -1168,6 +1168,7 @@
   "ileys-web-control/view-id-sqli.yaml": "11a79e6d3ba127eaee18f34a63ea69d1d837fd8b5d290e0af4e2f15c742efd57",
   "ilias/ilias-default-credentials.yaml": "27d03a9e1c0f51c832a50418a59ebf71550d681702ae4d6c9ff12bbec66237a5",
   "image-hosting-dpi/CVE-2009-4252.yaml": "bd75011d8e178383a30f4fbeb0e22598a390988ca7072a10e2355ab9fb376991",
+  "imageview/imageview-admin-page-lfi.yaml": "d9f1d2adffe3c1a23711ef505da79e803cfb6d326a8e4e851bea23e2e20f7d75",
   "impresspages/CVE-2011-4932.yaml": "99f0d78ae69ca4e13795258a57fc74cf05468e2d1883fc6ec934ebe961befc14",
   "includer/CVE-2005-0689.yaml": "9132d003b5d5e722dd1347a476faa34a447f4684ef895d8a4996555896aac526",
   "inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml": "5c24aa2255020d51be25567de32f3f0330899e6d3ee64d10df708442be60d49f",

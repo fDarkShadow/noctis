@@ -1052,6 +1052,7 @@ group "default" {
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
+    "imageview-admin-page-lfi-mock",
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
@@ -12440,6 +12441,15 @@ target "image-hosting-dpi-mock" {
   context    = "../docker/image-hosting-dpi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/image-hosting-dpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "imageview-admin-page-lfi-mock" {
+  name       = "imageview-admin-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imageview-admin-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imageview-admin-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
