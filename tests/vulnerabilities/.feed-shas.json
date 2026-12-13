@@ -1354,6 +1354,7 @@
   "joomla/CVE-2015-8562.yaml": "c4526dd8c8ad33445be50dc0bdb816c943f6a01fdbec243d9e75a938ede7bf60",
   "joomla/CVE-2017-8917.yaml": "2c6ad20daa4f7fad9bf4ae94ab6934a313fd380018a5a14116f713b05a22f5e9",
   "joomla/CVE-2023-23752.yaml": "349bcbfd565197aa060fb93080124e2f6d661825773cb363481e05d533d46a02",
+  "joomla/com-joomdoc-path-disclosure.yaml": "a776c0257df2b2bcaa7a3db9236f45cbabe8af6c95c62919efc1d92c43f88547",
   "joomla/com-redirect-view-lfi.yaml": "8d148f7e9e8bf8c07981dfa2b3f51677fe9d6050a9064403d7da97c323cf64e1",
   "joomla/foto-id-categoria-sqli.yaml": "e76834d239274c17df26ac9a488dd6c9924cea0d613c622ea3bf73f23da64fdf",
   "joomla/jek2-story-submit-lfi.yaml": "2a3c7a0027c84d91383ef265f8f220879555710886ded35e7f40e25ba0cc2a47",

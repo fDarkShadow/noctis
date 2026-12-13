@@ -3836,6 +3836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jomtube-mock
 - joomla-jomtube/joomla-jomtube-id-sqli
 
+## joomla-joomdoc-path-mock
+- joomla/com-joomdoc-path-disclosure
+
 ## joomla-joomnik-mock
 - joomla/joomnik-album-sqli
 
