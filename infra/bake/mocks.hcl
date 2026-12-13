@@ -2532,6 +2532,7 @@ group "default" {
     "tiny-http-server-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tinywebgallery-admin-mock",
     "tls-crime-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
@@ -25705,6 +25706,15 @@ target "tinyweb-mock" {
   context    = "../docker/tinyweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinywebgallery-admin-mock" {
+  name       = "tinywebgallery-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinywebgallery-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
