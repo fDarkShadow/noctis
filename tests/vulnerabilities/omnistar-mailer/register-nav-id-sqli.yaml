@@ -1,0 +1,108 @@
+# Omnistar Mailer <= 7.2 — SQL injection in users/register.php (nav_id parameter)
+#
+# users/register.php of Omnistar Mailer inserts the nav_id parameter into a MySQL query without escaping, so a
+# single quote makes the application print its "SQL error" box with the MySQL syntax error. No CVE.
+#
+# Detection (QoD 75): <dir>/admin/index.php must carry "<title>OmniStar" and ">Email Marketing Software<" (the gate),
+# then GET <dir>/users/register.php?nav_id=' must return "SQL error", "error in your SQL syntax;" and the page's
+# "return smtp_validation" form handler. A control request with nav_id=1 must NOT carry the syntax error, which rules
+# out pages that always print one; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_omnistar_mailer_mult_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-value control.
+uid: f75d2b1c-7b4a-491f-a039-395e040d4d57
+name: "Omnistar Mailer register.php nav_id parameter SQL injection"
+description: |
+  Detects the SQL injection in the nav_id parameter of users/register.php in Omnistar Mailer 7.2 and earlier.
+
+  The test checks that admin/index.php is the Omnistar email marketing console, then requests users/register.php
+  with nav_id set to a single quote and reports the finding when the reply carries the application's SQL error
+  box with the MySQL syntax error. A control request with nav_id=1 must not carry a syntax error, which rules out
+  pages that always print one. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [omnistar, mailer, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/mailer", "/mailertest"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/admin/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/users/register.php?nav_id=%27"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "<title>OmniStar") >= 0 && stridx(base.body, ">Email Marketing Software<") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/users/register.php?nav_id=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "SQL error") >= 0 && stridx(inj.body, "error in your SQL syntax;") >= 0 && stridx(inj.body, "return smtp_validation") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "error in your SQL syntax;";
+      #{ ok: stridx(inj.body, "SQL error") >= 0 && stridx(inj.body, m) >= 0 && stridx(inj.body, "return smtp_validation") >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Omnistar Mailer register.php nav_id parameter SQL injection"
+        description: "A single quote in the nav_id parameter of users/register.php made the application print its SQL error box with the MySQL syntax error, while nav_id=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Upgrade Omnistar Mailer to a release newer than 7.2 or restrict access to the application to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/users/register.php?nav_id=' on port {{port}} returned the SQL error box with a MySQL syntax error; nav_id=1 did not"
+      stop: true
