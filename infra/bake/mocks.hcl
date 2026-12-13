@@ -58,6 +58,7 @@ group "default" {
     "advantech-mesr901-mock",
     "advantech-mock",
     "aenovo-db-mock",
+    "afian-document-manager-mock",
     "aflog-mock",
     "agora-mock",
     "aihs-mock",
@@ -3777,6 +3778,15 @@ target "aenovo-db-mock" {
   context    = "../docker/aenovo-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aenovo-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "afian-document-manager-mock" {
+  name       = "afian-document-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afian-document-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afian-document-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

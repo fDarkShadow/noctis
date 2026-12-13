@@ -182,6 +182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
+## afian-document-manager-mock
+- afian-document-manager/afian-includer-file-disclosure
+
 ## aflog-mock
 - aflog/CVE-2008-4784
 
