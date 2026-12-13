@@ -3122,7 +3122,6 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "zingiri-tickets-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
@@ -31091,15 +31090,6 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
-}
-
-target "zingiri-tickets-mock" {
-  name       = "zingiri-tickets-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/zingiri-tickets-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/zingiri-tickets-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-2350-mock" {
