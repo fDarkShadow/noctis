@@ -1124,6 +1124,7 @@ group "default" {
     "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
+    "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
@@ -12578,6 +12579,15 @@ target "linux-rootkit-nginx-mock" {
   context    = "../docker/linux-rootkit-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "literadius-mock" {
+  name       = "literadius-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/literadius-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/literadius-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
