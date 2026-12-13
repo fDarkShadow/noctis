@@ -3,12 +3,12 @@
 # notes.php of the count-per-day plugin (3.2.3 and earlier) stores the "note" field it receives and writes it back
 # into the page without escaping it, and the page answers without any login.
 #
-# Detection (QoD 70, read-only fingerprint): GET <dir>/wp-content/plugins/count-per-day/notes.php under the web
-# root, /wordpress, /wp and /blog. The reply must be HTTP 200 and carry the "<title>CountPerDay" page title; a
-# control request for an absent random file in the same plugin directory must not return that title, so a server
-# that answers every request with the same page is not reported. The original check also POSTs a script note, which
-# stores data on the target; no request here writes anything, so the finding states that the vulnerable page is
-# exposed, not that the stored injection was demonstrated.
+# Detection (QoD 70, read-only): GET <dir>/wp-content/plugins/count-per-day/notes.php under the web root, /wordpress,
+# /wp and /blog. The reply must be HTTP 200 and carry the "<title>CountPerDay" page title; a control request for an
+# absent random file in the same plugin directory must not return that title, so a server that answers every request
+# with the same page is not reported. The plugin's readme.txt must then give a "Stable tag" of 3.2.3 or lower. The
+# original check also POSTs a script note, which stores data on the target; no request here writes anything, so the
+# finding is a version-based fingerprint, not a demonstration of the stored injection.
 #
 # Source: Greenbone/OpenVAS NASL 2012/gb_wordpress_count_per_day_plugin_stored_xss_vuln.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.803009, GPL-2.0-only). No CVE is assigned. Difference: the stored-note POST is not sent.
@@ -19,9 +19,10 @@ description: |
   and writes the stored note text back into the page without escaping it, which allows stored cross-site scripting.
 
   The test requests wp-content/plugins/count-per-day/notes.php under the web root, /wordpress, /wp and /blog and
-  reports the finding when the reply is HTTP 200 and carries the plugin's page title. A request for an absent file in
-  the same directory must not return that title, so servers that answer every request with the same page are not
-  reported. The test only reads: it confirms the vulnerable page is exposed, it does not store a note.
+  reports the finding when the reply is HTTP 200 and carries the plugin's page title and the plugin's readme.txt
+  gives a stable tag of 3.2.3 or lower. A request for an absent file in the same directory must not return that
+  title, so servers that answer every request with the same page are not reported. The test only reads: it does
+  not store a note.
 cves: []
 severity: medium
 category: xss
@@ -75,12 +76,38 @@ steps:
     condition: 'page.status == 200 && stridx(page.body, "<title>CountPerDay") >= 0'
     store_as: ctl
 
+  - id: init-readme
+    action: set_var
+    var_name: readme
+    var_value: {status: 0, body: ""}
+
+  - id: readme
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/count-per-day/readme.txt"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'page.status == 200 && stridx(page.body, "<title>CountPerDay") >= 0'
+    store_as: readme
+
   - id: check
     action: script
     code: |
+      let rb = if type_of(readme.body) == "string" { readme.body } else { "" };
+      let vm = eregmatch("(?i)stable tag:\\s*([0-9]+(?:\\.[0-9]+)*)", rb);
+      let ver_ok = false;
+      if readme.status == 200 && type_of(vm) == "array" && vm.len() > 1 {
+        let parts = split(vm[1], ".");
+        let n = [0, 0, 0];
+        let i = 0;
+        while i < 3 && i < parts.len() { n[i] = int(parts[i]); i += 1; }
+        ver_ok = n[0] < 3 || (n[0] == 3 && (n[1] < 2 || (n[1] == 2 && n[2] <= 3)));
+      }
       let pb = if type_of(page.body) == "string" { page.body } else { "" };
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      #{ ok: page.status == 200 && stridx(pb, "<title>CountPerDay") >= 0 && ctl.status > 0 && stridx(cb, "<title>CountPerDay") < 0 }
+      #{ ok: page.status == 200 && stridx(pb, "<title>CountPerDay") >= 0 && ctl.status > 0 && stridx(cb, "<title>CountPerDay") < 0 && ver_ok }
     store_as: res
 
   - id: report
@@ -91,9 +118,9 @@ steps:
     on_match:
       finding:
         title: "WordPress Count per Day plugin notes.php exposed (stored XSS in note field)"
-        description: "{{dir}}/wp-content/plugins/count-per-day/notes.php on port {{port}} answered 200 with the plugin's page without authentication, while an absent file in the plugin directory did not. Versions 3.2.3 and earlier write stored notes into this page without escaping. The version was not determined and no note was stored."
+        description: "{{dir}}/wp-content/plugins/count-per-day/notes.php on port {{port}} answered 200 with the plugin's page without authentication, while an absent file in the plugin directory did not, and readme.txt gives a stable tag of 3.2.3 or lower. Those versions write stored notes into this page without escaping. No note was stored."
         remediation: "Update the Count per Day plugin to a release later than 3.2.3 (or remove it) and block direct access to its PHP files."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET {{dir}}/wp-content/plugins/count-per-day/notes.php on port {{port}} returned the Count per Day page title"
+        evidence: "GET {{dir}}/wp-content/plugins/count-per-day/notes.php on port {{port}} returned the Count per Day page title; readme.txt stable tag is 3.2.3 or lower"
       stop: true
