@@ -2966,6 +2966,7 @@
   "ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials.yaml": "f9c17e3538e06fbfa72cc549d2a030a0162fcdb42cc3d616fbe9026dcdd63281",
   "uebimiau/CVE-2009-3199.yaml": "bf28e1d3af2f3713b4268eab5835574738862745864103c9170ddc023adb620e",
   "uebimiau/uebimiau-install-stage-lfi.yaml": "e049c15f9d56a65203b3bce94e4d7fe0603dba87fbccf04656328ceff5a3421f",
+  "uebimiau/uebimiau-session-directory-listing.yaml": "aab5ea2159d166dd6ae7d26316725d75a3beab02efafddd9c3ae329d0a387b46",
   "uhttp/uhttp-directory-traversal.yaml": "7e6a8f712109c5ca0f553285f7fe7d319c8748c4152b0d1a02eb595b647b421c",
   "ultra-protect/ultra-protect-login-realm-traversal.yaml": "dad989ff58fa8f19f62ab688d5fd180dd9fffdb4d0cb4acd3f9f2f51126236f6",
   "ultraseek/CVE-2004-0050.yaml": "068663b86963c1898befad0b24c7c26801d70aa7cb6de8cea0791508df0680c5",

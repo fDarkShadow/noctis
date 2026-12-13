@@ -2750,6 +2750,7 @@ group "default" {
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
+    "uebimiau-session-listing-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
@@ -27845,6 +27846,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uebimiau-session-listing-mock" {
+  name       = "uebimiau-session-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-session-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-session-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
