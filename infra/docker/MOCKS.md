@@ -3474,6 +3474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
+## joomla-com-img-controller-lfi-mock
+- joomla-com-img/joomla-com-img-controller-lfi
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
@@ -5488,6 +5491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
+## pages-pro-mock
+- pages-pro/pages-pro-cd-note-traversal
+
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
@@ -5544,6 +5550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## paypal-merchant-sdk-6099-mock
 - paypal-merchant-sdk/CVE-2017-6099
+
+## pbboard-admin-lfi-mock
+- pbboard/pbboard-admin-page-lfi
 
 ## pbboard-mock
 - pbboard/CVE-2014-9215
@@ -5974,6 +5983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpx-mock
 - phpx/CVE-2008-5000
+
+## phreebooks-language-lfi-mock
+- phreebooks/phreebooks-language-lfi
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
@@ -7002,6 +7014,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+- sql-ledger/sql-ledger-2-8-34-sql-injection
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105

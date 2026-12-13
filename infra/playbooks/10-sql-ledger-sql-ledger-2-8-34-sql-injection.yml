@@ -1,0 +1,10 @@
+---
+- name: "sql-ledger-2-8-34-sql-injection — SQL-Ledger < 2.8.34 SQL injection (version check)"
+  hosts: sql_ledger_2_8_34_sql_injection
+  gather_facts: false
+  vars:
+    cve_id: "sql-ledger-2-8-34-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sql-ledger/sql-ledger-2-8-34-sql-injection.yaml"
+  roles:
+    - common_docker
