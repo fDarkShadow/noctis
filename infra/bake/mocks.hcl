@@ -566,6 +566,7 @@ group "default" {
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
     "dlink-dsl320b-config-mock",
+    "dlink-dsr-default-credentials-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -7892,6 +7893,15 @@ target "dlink-dsl320b-config-mock" {
   context    = "../docker/dlink-dsl320b-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl320b-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsr-default-credentials-mock" {
+  name       = "dlink-dsr-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
