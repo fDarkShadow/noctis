@@ -1689,6 +1689,7 @@
   "mongodb/mongodb-legacy-startup-log-exposure.yaml": "08a0a2abfeb4dbd3d66e1e010f4fd9b016c72faebb3389ce7af8c918f670302d",
   "mongodb/mongodb-rest-api-unprotected.yaml": "fbbd6496f323a31081582ad3dbb774003bf8b976b8b20e25d4c13849c5e7c534",
   "mongodb/mongodb-rest-ssjs-execution.yaml": "766f93b1e6481fd779ab71a8f0279fead238244149de201cd7afc96b733ae6af",
+  "mongodb/mongodb-webadmin-info.yaml": "5d8a88fed2d0d4ff596557353993d392e2d9ec9624f1fa6956ba7652d706b7bd",
   "mongoose/CVE-2009-4535.yaml": "97e24287016d2fda6044a0ab6bd8484768c20886204db5023a73b6af8c954b75",
   "mongoose/mongoose-web-server-directory-traversal.yaml": "7d4ad7856558a22beb1ca388328bbd20135efe97ad29f4c0dca7d37c29c6cf51",
   "monit/monit-default-credentials.yaml": "039d14c51077a74010ded9c7944334c134aec631fb6df8cd5ee1045982fc064d",
