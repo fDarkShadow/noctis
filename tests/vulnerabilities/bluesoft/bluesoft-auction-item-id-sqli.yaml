@@ -24,7 +24,6 @@ description: |
   not. No table is read or written.
 cves: []
 severity: high
-cvss: 7.5
 category: sqli
 confidence_base: 0.30
 tags: [bluesoft, auction, php, sqli, mysql]
