@@ -1,0 +1,10 @@
+---
+- name: "trendnet-print-server-auth-bypass — TRENDnet print server configuration pages without authentication"
+  hosts: trendnet_print_server
+  gather_facts: false
+  vars:
+    cve_id: "trendnet-print-server-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trendnet/trendnet-print-server-auth-bypass.yaml"
+  roles:
+    - common_docker
