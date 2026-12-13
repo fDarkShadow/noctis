@@ -4934,6 +4934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
+## phpmygallery-conf-mock
+- phpmygallery/phpmygallery-conf-file-disclosure
+
 ## phpmyrealty-mock
 - phpmyrealty/CVE-2008-3861
 

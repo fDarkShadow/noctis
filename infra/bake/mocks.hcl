@@ -1584,6 +1584,7 @@ group "default" {
     "phpmyagenda-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
+    "phpmygallery-conf-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
@@ -16573,6 +16574,15 @@ target "phpmyfaq-mock" {
   context    = "../docker/phpmyfaq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyfaq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmygallery-conf-mock" {
+  name       = "phpmygallery-conf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmygallery-conf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmygallery-conf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
