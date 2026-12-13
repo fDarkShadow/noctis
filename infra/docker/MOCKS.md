@@ -2919,6 +2919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
 
+## herberlin-bremsserver-mock
+- herberlin-bremsserver/herberlin-bremsserver-traversal
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
@@ -5564,6 +5567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
 
+## oscommerce-unprotected-admin-mock
+- oscommerce/unprotected-admin
+
 ## oscss-mock
 - oscss/CVE-2011-4713
 
@@ -7789,6 +7795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
 
+## turnkey-ebook-store-mock
+- turnkey-ebook-store/turnkey-ebook-store-keywords-xss
+
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
 
@@ -7867,6 +7876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
+
+## ungallery-source-zip-lfi-mock
+- wordpress-ungallery/ungallery-source-zip-lfi
 
 ## unifi-mock
 - unifi/CVE-2026-34910

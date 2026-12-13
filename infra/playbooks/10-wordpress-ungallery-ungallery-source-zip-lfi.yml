@@ -1,0 +1,10 @@
+---
+- name: "ungallery-source-zip-lfi — WordPress UnGallery source.php zip parameter file disclosure"
+  hosts: ungallery_source_zip_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ungallery-source-zip-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-ungallery/ungallery-source-zip-lfi.yaml"
+  roles:
+    - common_docker

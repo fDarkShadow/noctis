@@ -1,0 +1,102 @@
+# osCommerce — administration directory not protected
+#
+# osCommerce's admin directory has no login of its own on old releases: it relies on an .htaccess password. Without
+# it the admin pages are served to anybody. A reachable admin page carries the admin menu links with the session
+# parameter osCAdminID.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests). For each of the web root, /catalog, /oscommerce, /shop and
+# /store:
+#   1. GET {dir}/admin/customers.php must answer 200 with a link of the admin menu
+#      (href=...http...gID=...&selected_box=...&osCAdminID=...).
+#   2. Control: GET {dir}/admin/<random>.php must NOT answer 200 with such a link, so a server that answers every
+#      path with the same page is discarded; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/oscommerce_unprotected_admin.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-page control and several install directories are probed (the NVT relies on a
+# previous application detection).
+uid: 5c8f1e27-4b3a-4d96-a0e5-9f6d02b7c831
+name: "osCommerce administration directory not protected"
+description: |
+  Detects an osCommerce installation whose admin directory is reachable without a password.
+
+  For the web root and the /catalog, /oscommerce, /shop and /store directories, the test requests
+  admin/customers.php and reports the finding when the reply is a 200 carrying the menu links of the administration
+  (gID, selected_box and osCAdminID parameters). A request for a random admin page name is sent as a control and must
+  not return such links. The test only reads pages.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [oscommerce, admin, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-adm
+    action: set_var
+    var_name: adm
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/catalog", "/oscommerce", "/shop", "/store"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: admin-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/customers.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: adm
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/{{q.name}}.php"
+    condition: 'adm.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'adm.status == 200 && ctl.status > 0'
+    code: |
+      let has = |r| { r.status == 200 && type_of(r.body) == "string" && ereg("href=[^>]*http[^>]*gID=[^>]*&selected_box=[^>]*&osCAdminID=", r.body) };
+      #{ ok: has.call(adm) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "osCommerce administration directory not protected"
+        description: "{{dir}}/admin/customers.php was served without any login and carries the menu links of the osCommerce administration, while a random page of the same directory did not: the admin tool is open to anybody."
+        remediation: "Protect the admin directory with a password (.htaccess or a web server rule) or restrict it to trusted addresses, and upgrade to a release with its own admin login."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/admin/customers.php on port {{port}} returned the admin menu links without authentication; a random page did not"
+      stop: true

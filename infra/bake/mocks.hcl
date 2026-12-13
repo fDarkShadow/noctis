@@ -936,6 +936,7 @@ group "default" {
     "hastymail-4542-mock",
     "helpcenterlive-mock",
     "helpdezk-logo-upload-mock",
+    "herberlin-bremsserver-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -1796,6 +1797,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-unprotected-admin-mock",
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -2512,6 +2514,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
@@ -2536,6 +2539,7 @@ group "default" {
     "ultra-protect-mock",
     "ultraseek-mock",
     "ungallery-source-pic-lfi-mock",
+    "ungallery-source-zip-lfi-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
@@ -11356,6 +11360,15 @@ target "helpdezk-logo-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "herberlin-bremsserver-mock" {
+  name       = "herberlin-bremsserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/herberlin-bremsserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/herberlin-bremsserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hesk-5287-mock" {
   name       = "hesk-5287-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19048,6 +19061,15 @@ target "oscommerce-session-fixation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-unprotected-admin-mock" {
+  name       = "oscommerce-unprotected-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-unprotected-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-unprotected-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscss-mock" {
   name       = "oscss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25449,6 +25471,15 @@ target "tt-web-site-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "turnkey-ebook-store-mock" {
+  name       = "turnkey-ebook-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turnkey-ebook-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turnkey-ebook-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "turnkeyforms-classifieds-mock" {
   name       = "turnkeyforms-classifieds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25662,6 +25693,15 @@ target "ungallery-source-pic-lfi-mock" {
   context    = "../docker/ungallery-source-pic-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ungallery-source-pic-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ungallery-source-zip-lfi-mock" {
+  name       = "ungallery-source-zip-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ungallery-source-zip-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ungallery-source-zip-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
