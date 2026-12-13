@@ -2197,6 +2197,7 @@ group "default" {
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
+    "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
@@ -22712,6 +22713,15 @@ target "rusersd-mock" {
   context    = "../docker/rusersd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rusersd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "s40-cms-xss-mock" {
+  name       = "s40-cms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s40-cms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s40-cms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
