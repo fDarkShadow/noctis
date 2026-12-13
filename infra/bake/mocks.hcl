@@ -293,6 +293,7 @@ group "default" {
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-mock",
+    "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
     "brother-1056-mock",
     "brother-48050-mock",
@@ -5811,6 +5812,15 @@ target "brickcom-camera-mock" {
   context    = "../docker/brickcom-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brickcom-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brio-odscgi-mock" {
+  name       = "brio-odscgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brio-odscgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brio-odscgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
