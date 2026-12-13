@@ -5808,6 +5808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-nuke-sid-sqli-mock
+- php-nuke/php-nuke-article-sid-sqli
+
 ## php-petition-sqli-mock
 - php-petition/login-sqli
 
@@ -6323,6 +6326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
+
+## psychoblogger-mock
+- psychoblogger/psychoblogger-shouts-sqli
 
 ## psychostats-1417-mock
 - psychostats/CVE-2004-1417

@@ -1876,6 +1876,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-nuke-sid-sqli-mock",
     "php-petition-sqli-mock",
     "php-ping-mock",
     "php-quick-arcade-mock",
@@ -2043,6 +2044,7 @@ group "default" {
     "promotic-mock",
     "proquiz-mock",
     "psnews-1665-mock",
+    "psychoblogger-mock",
     "psychostats-1417-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -19747,6 +19749,15 @@ target "php-nuke-mock" {
   tags       = ["noctis/php-nuke-mock:${variant}"]
 }
 
+target "php-nuke-sid-sqli-mock" {
+  name       = "php-nuke-sid-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-nuke-sid-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-nuke-sid-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-petition-sqli-mock" {
   name       = "php-petition-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21236,6 +21247,15 @@ target "psnews-1665-mock" {
   context    = "../docker/psnews-1665-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/psnews-1665-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "psychoblogger-mock" {
+  name       = "psychoblogger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/psychoblogger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/psychoblogger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
