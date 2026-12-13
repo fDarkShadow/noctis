@@ -1,0 +1,10 @@
+---
+- name: "joomla-spider-random-article-catid-sqli — Joomla! Spider Random Article catID SQL injection"
+  hosts: joomla_spider_random_article
+  gather_facts: false
+  vars:
+    cve_id: "joomla-spider-random-article-catid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-spider-random-article-catid-sqli.yaml"
+  roles:
+    - common_docker
