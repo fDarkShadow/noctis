@@ -1897,6 +1897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868
 
+## editwrx-download-injection-mock
+- editwrx/editwrx-wrx-cgi-download-command-injection
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
