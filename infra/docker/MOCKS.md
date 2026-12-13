@@ -1119,6 +1119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipperz-rpc-rce-mock
+- clipperz/clipperz-rpc-rce
+
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 

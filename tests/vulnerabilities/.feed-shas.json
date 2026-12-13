@@ -390,6 +390,7 @@
   "clipbucket/CVE-2014-4187.yaml": "3ccfbc0e8ebc7f7405dc0611754f382bf68d2a00f502f3bc3da4d01caa421cba",
   "clipbucket/CVE-2015-2102.yaml": "6c3b34543fcd4435a3a00868bf0781bacbb1281a2c76092486549280cf4cb214",
   "clipbucket/clipbucket-multiple-vulns.yaml": "e1259490ba80ff5a07eba2942c8675a1ffcc094d9cab18b971d3b6aeef9096b6",
+  "clipperz/clipperz-rpc-objectname-rce.yaml": "8afe9e54cb324d34e98ef778a235f24019f546a10ea54ab1931008706f0c8dcb",
   "clipshare/clipshare-ugroup-videos-sqli.yaml": "bcd1f21b93db3f3683ecd9f7e2590db43629ffe5772891adbde1f191d3cb2cf0",
   "cms-faethon/CVE-2009-5094.yaml": "3415716c5ee0b2765c349166e5c97337b60e9a19a538ec795c86bb35548b1f4b",
   "cms-made-simple/CVE-2010-2797.yaml": "36d6ae3153cf5d86f6f0ed7bbc840afc19c31c76ea056920f642bea3f2780efc",
