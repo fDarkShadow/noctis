@@ -5,7 +5,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # WAGO_MODE: vuln (default accounts accepted), patched (default accounts refused),
-# open (page served without credentials), echo (page served for any credentials)
+# open (page served without credentials), echo (page served for any credentials),
+# anon_only (page served only when no Authorization header is sent)
 MODE = os.environ.get("WAGO_MODE", "patched")
 DEFAULTS = {"admin:wago", "user:user", "guest:guest"}
 PAGE = ("<html><body><table><caption>Webserver Security</caption></table>"
@@ -39,6 +40,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if MODE in ("open", "echo"):
             return self._send(200, PAGE)
+        if MODE == "anon_only":
+            if not self.headers.get("Authorization"):
+                return self._send(200, PAGE)
+            return self._send(401, "Unauthorized")
         if MODE == "vuln" and self._cred() in DEFAULTS:
             return self._send(200, PAGE)
         self._send(401, "Unauthorized", {"WWW-Authenticate": 'Basic realm="WAGO"'})
