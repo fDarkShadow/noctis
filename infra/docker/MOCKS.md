@@ -3166,6 +3166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
+## habari-config-path-mock
+- habari/habari-config-php-path-disclosure
+
 ## habari-mock
 - habari/habari-mult-vuln-2010
 
