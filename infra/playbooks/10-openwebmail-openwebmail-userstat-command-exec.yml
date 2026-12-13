@@ -1,0 +1,10 @@
+---
+- name: "openwebmail-userstat-command-exec — Open WebMail userstat.pl command execution"
+  hosts: openwebmail_userstat_command_exec
+  gather_facts: false
+  vars:
+    cve_id: "openwebmail-userstat-command-exec"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openwebmail/openwebmail-userstat-command-exec.yaml"
+  roles:
+    - common_docker
