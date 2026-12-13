@@ -7573,6 +7573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-asset-manager-52326-mock
+- wordpress/asset-manager-upload-version
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
