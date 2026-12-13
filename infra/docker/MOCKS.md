@@ -6061,6 +6061,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
+## orangehrm-jobvacancy-xss-mock
+- orangehrm/jobvacancy-recruitcode-xss
+
 ## orangehrm-plugincontroller-lfi-mock
 - orangehrm/plugincontroller-path-lfi
 

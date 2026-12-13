@@ -2127,6 +2127,7 @@
   "oracle-web-listener/CVE-2000-0169.yaml": "abb454fc451fe1cf6c25aedc079399cc1fdb809e5feb2423a104f9bab3e33455",
   "orange-livebox/CVE-2018-20377.yaml": "3a751751f1759be91680b39fb58afaf42b499f047c10dc497bcf1b504b7d8eb6",
   "orange-livebox/orange-livebox-default-credentials.yaml": "30a3701bc0badadee20517e3d0524b08aafa779e460ffc92199dd54824106877",
+  "orangehrm/jobvacancy-recruitcode-xss.yaml": "c461fe3fd8bc6a19fa68da50dd33b02ce0983fbcc5daad4649c8ba519b3741b8",
   "orangehrm/plugincontroller-path-lfi.yaml": "5e571ecdd2ca2527903e664f5d85deb965d514bcaf72fec17b58aeca861ddb94",
   "orbis-cms/CVE-2010-2669.yaml": "f92a4e58bbdb56aa9f685e92af8e8a1ad8b47a87a6bab2e919696b4f3dd74f50",
   "orientdb/orientdb-default-credentials.yaml": "b86b2ec03b2cd334f16280b9b84b5adae266f73bec44335938ce777fff069c02",
