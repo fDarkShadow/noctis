@@ -507,6 +507,7 @@
   "devoybb/devoybb-multiple-flaws.yaml": "5d673d0fbbe133397662304ef21a6f1450e6ea0e139cf40a4465d5cbb533f7ab",
   "dhcart/CVE-2008-6297.yaml": "e3b7b8f9975d65711dae43daa1a60457ed1ae8616b16bb19f3ac5f29615b03d1",
   "didiwiki/CVE-2013-7448.yaml": "b0848ce9c6a4b087b2eb97b42b1726ac826ce54e1510514acaa30e2e4c431092",
+  "digital-college/digital-college-basepath-lfi.yaml": "013ba657330a8f1faa3d495a251a016a27b333e72d70ca76a4363e1bb55d701f",
   "digital-scribe/CVE-2005-2987.yaml": "e2be5683a5eb60ae9b2ec3cc0f53dc6a3d50458b15fff690ed32dbbac8358c2b",
   "digital-scribe/digital-scribe-stuworkdisplay-sqli.yaml": "f3946b0efc02534754958fcb2ab5f05e88f6b7aa1d62bd2f1fee3190a71ea511",
   "digital-watchdog-spectrum/spectrum-default-credentials.yaml": "5a1f3b309c436ca1d5b197d3dbe30a3738f9c2b84c34b9a23913b8acd034f348",
