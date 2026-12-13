@@ -23,9 +23,7 @@ name: "WordPress UnGallery source.php pic parameter file disclosure"
 description: |
   Tests the WordPress UnGallery plugin for the unauthenticated local file inclusion in the pic
   parameter of wp-content/plugins/ungallery/source.php. Under the usual folders (the web root, /wordpress, /blog) the feed requests
-  the script with pic set to a ../ sequence ending in etc/passwd and a
-  NUL byte (%00) that cuts off the extension the script appends (PHP before
-  5.3.4 with magic_quotes_gpc off); when no passwd content comes back,
+  the script with pic set to a ../ sequence ending in etc/passwd; when no passwd content comes back,
   windows/win.ini is tried the same way. The content of the file in the reply
   confirms the inclusion. A control request for an absent random file through
   the same vector must not return any of these files, so a server that serves
@@ -198,7 +196,7 @@ steps:
       finding:
         title: "WordPress UnGallery source.php pic parameter file disclosure"
         description: "An unauthenticated request to the WordPress UnGallery plugin with the pic parameter made of a ../ sequence ending in etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
-        remediation: "Update or remove the WordPress UnGallery plugin: make the pic parameter accept only a fixed list of names, never pass request input to include, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
+        remediation: "Update or remove the WordPress UnGallery plugin: make the pic parameter accept only a fixed list of names, never pass request input to include."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
@@ -213,7 +211,7 @@ steps:
       finding:
         title: "WordPress UnGallery source.php pic parameter file disclosure"
         description: "An unauthenticated request to the WordPress UnGallery plugin with the pic parameter made of a ../ sequence ending in windows/win.ini returned the content of win.ini, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
-        remediation: "Update or remove the WordPress UnGallery plugin: make the pic parameter accept only a fixed list of names, never pass request input to include, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
+        remediation: "Update or remove the WordPress UnGallery plugin: make the pic parameter accept only a fixed list of names, never pass request input to include."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
