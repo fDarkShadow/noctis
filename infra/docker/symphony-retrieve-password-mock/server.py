@@ -4,6 +4,7 @@
 SYMPHONY_MODE:
   vuln     the posted email is written into the form without encoding.
   patched  the posted email is HTML-encoded.
+  echo     not Symphony: the form is rendered, and every posted value (decoded) is reflected unescaped.
 SYMPHONY_DIR  install folder, default "/symphony".
 """
 import html
@@ -29,12 +30,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _page(self, email):
-        if MODE != "vuln":
+    def _page(self, email, extra=""):
+        if MODE not in ("vuln", "echo"):
             email = html.escape(email)
         return ("<html><body><h1>Retrieve password</h1><form method=\"post\">"
                 "<input name=\"email\" value=\"%s\"><input type=\"submit\" name=\"action[reset]\" value=\"Send Email\">"
-                "</form></body></html>" % email)
+                "</form>%s</body></html>" % (email, extra))
 
     def do_GET(self):
         if urlsplit(self.path).path == DIR + "/login/retrieve-password/":
@@ -46,7 +47,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not Found")
         n = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(n).decode("utf-8", "replace"), keep_blank_values=True)
-        self._send(200, self._page(form.get("email", [""])[0]))
+        extra = "".join("<pre>%s=%s</pre>" % (k, v[0]) for k, v in form.items()) if MODE == "echo" else ""
+        self._send(200, self._page(form.get("email", [""])[0], extra))
 
 
 if __name__ == "__main__":
