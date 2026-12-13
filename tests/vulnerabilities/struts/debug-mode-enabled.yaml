@@ -1,0 +1,124 @@
+# Apache Struts — debug mode enabled (?debug=xml / ?debug=command)
+#
+# Struts applications running with struts.devMode / the DebuggingInterceptor enabled dump the action mapping and value
+# stack when requested with ?debug=xml, and evaluate an OGNL expression sent with ?debug=command&expression=...
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests; the expression is a harmless multiplication). For each of a
+# list of common Struts entry points:
+#   1. Control: GET {path}?x=<random> must NOT carry the debug dump; an unanswered control skips the path.
+#   2. GET {path}?debug=xml must carry lines starting with <debug> and <struts.actionMapping>, or
+#      GET {path}?debug=command&expression=(A*B) must answer exactly the product of two random numbers.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/apache/gb_struts_debug_mode_enabled_http.nasl (GPL-2.0-only).
+# Differences from the NVT: the NVT tests URLs found by its crawler; this feed tests a fixed list of common entry
+# points. Improvement: a random-parameter control discards servers that answer everything with the dump.
+uid: ea360f0c-63b9-4dc9-b39c-19078a628651
+name: "Apache Struts debug mode enabled"
+description: |
+  Detects Apache Struts applications running with the debug mode enabled.
+
+  For a list of common Struts entry points, the test requests the page with a random parameter as a control, then with
+  debug=xml, which makes a debug-enabled application dump its action mapping, and with debug=command and the OGNL
+  expression (A*B) of two random numbers. The finding is reported when the debug=xml reply carries the <debug> and
+  <struts.actionMapping> elements, or the expression reply is exactly the product, and the control reply carries no
+  dump.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [struts, debug-mode]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2021/apache/gb_struts_debug_mode_enabled_http.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(1000, 9999);
+      let b = rand_int(1000, 9999);
+      #{ w: "noctis" + rand_hex(8), a: a, b: b, prod: (a * b).to_string(), expr: "(" + a.to_string() + "*" + b.to_string() + ")" }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: p
+      over: ["/index.action", "/login.action", "/home.action", "/welcome.action", "/index.do", "/login.do", "/statsreport/", "/struts2-showcase/index.action", "/struts/index.action"]
+
+  - id: init-xml
+    action: set_var
+    var_name: xml
+    var_value: {status: 0, body: ""}
+
+  - id: init-cmd
+    action: set_var
+    var_name: cmd
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}?x={{g.w}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe-xml
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}?debug=xml"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xml
+
+  - id: probe-cmd
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}?debug=command&expression={{g.expr}}"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cmd
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0"
+    code: |
+      let body = |r| { if type_of(r.body) == "string" { r.body } else { "" } };
+      let dump = |s| { ereg("(^|\n)\\s*<debug>", s) && ereg("(^|\n)\\s*<struts\\.actionMapping>", s) };
+      let xml_hit = dump.call(body.call(xml)) && !dump.call(body.call(ctl));
+      let cmd_hit = chomp(body.call(cmd)) == g.prod;
+      #{ ok: xml_hit || cmd_hit }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Apache Struts debug mode enabled"
+        description: "{{p}} answered the debug parameter: the debug=xml dump of the action mapping or the evaluation of a harmless OGNL expression, while the same page with a random parameter did not."
+        remediation: "Disable struts.devMode and remove the DebuggingInterceptor from production deployments."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{p}}?debug=xml (or ?debug=command&expression=(A*B)) on port {{port}} returned the Struts debug output; the control request did not"
+      stop: true

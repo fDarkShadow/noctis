@@ -393,6 +393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-perl-status-mock
+- apache-httpd/apache-perl-status-accessible
+
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -772,6 +775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
+
+## beward-cgi-view-image-unauthenticated-mock
+- beward/beward-cgi-view-image-unauthenticated
 
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
@@ -1955,6 +1961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
 
+## dlink-dsl6850u-mock
+- dlink-dsl/dlink-dsl6850u-default-credentials
+
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
 
@@ -1997,6 +2006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-6026-mock
 - dlink-routers/CVE-2013-6026
 
+## dlink-webproc-errorpage-mock
+- dlink-dsl/dlink-webproc-errorpage-file-disclosure
+
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
@@ -2017,6 +2029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dns-axfr-mock
 - general/CVE-1999-0532
+
+## dns-cache-snooping-mock
+- general/dns-cache-snooping
 
 ## dns-mock
 - general/dns-open-resolver
@@ -2470,6 +2485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
 
+## expressjs-devmode-mock
+- expressjs/expressjs-development-mode-stacktrace
+
 ## extcalendar-mock
 - extcalendar/extcalendar-admin-cookie-sqli-auth-bypass
 
@@ -2777,6 +2795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## froxlor-mock
 - froxlor/CVE-2015-5959
+
+## ftp-client-config-files-exposed-mock
+- general/ftp-client-config-files-exposed
 
 ## ftp-mock
 - general/CVE-1999-0527
@@ -7034,6 +7055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ruubikcms-image-mock
 - ruubikcms/ruubikcms-image-traversal
 
+## s3-bucket-listing-mock
+- general/s3-bucket-public-listing
+
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
@@ -7158,6 +7182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-personal-cloud-sqli-mock
 - seagate-personal-cloud/seagate-personal-cloud-folderview-sqli
+
+## seagate-personal-cloud-users-mock
+- seagate-personal-cloud/seagate-personal-cloud-list-users-disclosure
 
 ## seagull-mock
 - seagull/CVE-2010-3212
@@ -7764,6 +7791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-config-browser-exposed-mock
 - struts/struts-config-browser-exposed
+
+## struts-debug-mode-mock
+- struts/debug-mode-enabled
 
 ## struts-mock
 - struts/CVE-2024-53677
@@ -8713,6 +8743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-lowdot-webxml-disclosure-mock
 - general/web-inf-lowdot-webxml-disclosure
+
+## web-installers-mock
+- general/unprotected-web-app-installers
 
 ## web-remote-viewer-mock
 - web-remote-viewer/default-credentials

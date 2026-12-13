@@ -1,0 +1,10 @@
+---
+- name: "ftp-client-config-files-exposed — SFTP / FTP client configuration file exposed in the web root"
+  hosts: ftp_client_config_files_exposed
+  gather_facts: false
+  vars:
+    cve_id: "ftp-client-config-files-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ftp-client-config-files-exposed.yaml"
+  roles:
+    - common_docker
