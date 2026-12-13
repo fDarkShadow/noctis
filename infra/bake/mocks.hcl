@@ -936,6 +936,7 @@ group "default" {
     "hastymail-4542-mock",
     "helpcenterlive-mock",
     "helpdezk-logo-upload-mock",
+    "herberlin-bremsserver-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -11354,6 +11355,15 @@ target "helpdezk-logo-upload-mock" {
   context    = "../docker/helpdezk-logo-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/helpdezk-logo-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "herberlin-bremsserver-mock" {
+  name       = "herberlin-bremsserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/herberlin-bremsserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/herberlin-bremsserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
