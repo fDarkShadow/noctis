@@ -115,6 +115,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "apc-nmc-telnet-mock",
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -3752,6 +3753,15 @@ target "apache-tiles-mock" {
   context    = "../docker/apache-tiles-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-tiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-nmc-telnet-mock" {
+  name       = "apc-nmc-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-nmc-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
