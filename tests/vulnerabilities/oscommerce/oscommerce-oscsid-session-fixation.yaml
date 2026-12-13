@@ -2,12 +2,13 @@
 #
 # osCommerce takes the session id from the osCsid request parameter without issuing a new one, so an
 # attacker can hand a victim a link carrying an id the attacker chose and later reuse the session.
-# The page proves it by writing the chosen id into its own links and not sending its own osCsid cookie.
+# The page proves it by writing the chosen id into its own links instead of issuing a new one.
 #
 # Detection (QoD 70, read-only), per install folder (web root, /catalog, /oscommerce, /shop):
 #   1. GET <dir>/?osCsid=<random 32 hex> must answer 200, show the osCommerce footer ("Powered by" and
-#      "osCommerce") and hold a link `<script>.php?osCsid=<id>` with the chosen id, without any
-#      "Set-Cookie: osCsid=" header (the server kept the foreign id instead of issuing its own).
+#      "osCommerce") and hold a link `<script>.php?osCsid=<id>` with the chosen id (the server kept the
+#      foreign id instead of issuing its own). The cookie header is not used: PHP also sends the kept id
+#      back as a cookie, and only the last Set-Cookie header of a reply is visible to a feed.
 #   2. Witness: the same query on a script that cannot exist must not hold the id in such a link, so servers
 #      that echo any query are not reported.
 #
@@ -21,7 +22,7 @@ description: |
   with a known id and take over the session once the victim logs in.
 
   Under the web root and the common install folders, this check requests the shop with a random session id and
-  requires a 200 osCommerce page whose links carry that id while no osCsid cookie is set by the server. The same
+  requires a 200 osCommerce page whose links carry that id, which shows the shop kept the foreign id. The same
   query sent to a script that does not exist must not produce such a link, so catch-all servers are not
   reported. The requests change nothing.
 cves: []
@@ -83,9 +84,8 @@ steps:
     code: |
       let x = if type_of(fix.body) == "string" { fix.body } else { "" };
       let w = if type_of(wit.body) == "string" { wit.body } else { "" };
-      let c = if "set-cookie" in fix.headers { "" + fix.headers["set-cookie"] } else { "" };
       #{ ok: fix.status == 200 && stridx(x, "Powered by") >= 0 && stridx(x, "osCommerce") >= 0
-            && ereg("[a-zA-Z]+" + q.link, x) && !ereg("osCsid=[a-zA-Z0-9]+", c)
+            && ereg("[a-zA-Z]+" + q.link, x)
             && wit.status > 0 && !ereg("[a-zA-Z]+" + q.link, w) }
     store_as: res
 
@@ -97,9 +97,9 @@ steps:
     on_match:
       finding:
         title: "osCommerce osCsid session fixation"
-        description: "An osCommerce page requested with a session id chosen by the client wrote that id into its links and did not set its own osCsid cookie, while the same query sent to a non-existent script did not: the shop keeps a foreign session id, so an attacker can fix a victim's session."
+        description: "An osCommerce page requested with a session id chosen by the client wrote that id into its links, while the same query sent to a non-existent script did not: the shop keeps a foreign session id, so an attacker can fix a victim's session."
         remediation: "Regenerate the session id when a session starts or a customer logs in, and upgrade osCommerce to a release that does so."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET {{odir}}/?osCsid=<random id> returned the osCommerce page with links carrying that id and no osCsid cookie; the absent-script control did not"
+        evidence: "GET {{odir}}/?osCsid=<random id> returned the osCommerce page with links carrying that id; the absent-script control did not"
       stop: true
