@@ -1,0 +1,10 @@
+---
+- name: "wordpress-bonuspressx-ar-submit-xss — Bonuspressx ar_submit n parameter reflected XSS"
+  hosts: wp_bonuspressx_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-bonuspressx-ar-submit-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss.yaml"
+  roles:
+    - common_docker

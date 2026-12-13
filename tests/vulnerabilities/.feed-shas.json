@@ -3301,6 +3301,7 @@
   "wordpress-amazon-associate/amazon-associate-callback-xss.yaml": "8822fed94fe3ccba3767390d9c274209b9c931d0d07aaf3c671ed3e483be589c",
   "wordpress-amerisale-re/amerisale-re-upload-edit-xss.yaml": "29ce74fb1fa5daeb464f85ad905bbd5a3396b03ad696913aac65d44523051dbe",
   "wordpress-annonces/wordpress-annonces-uploadphoto-lfi.yaml": "8c1f04786d80a3d28f89946976f43ebfaafd2e3ef6c63277225538a70cfe85ed",
+  "wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss.yaml": "778b9b073cf24111f20da2863f48f2f322fe4a9e50259f945ccf866a237f0396",
   "wordpress-buddystream/wordpress-buddystream-sharebox-content-xss.yaml": "8f46f8974b7336e1a7741a111e1cca29c68254a0cb34acd3db3e35492fa7dd9a",
   "wordpress-count-per-day/count-per-day-download-lfi.yaml": "373af1dc4cdb978b9a7a17b65e7319e4e85bebda891ff665001ba1d807a82d18",
   "wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss.yaml": "02a2c5af6217c9c7fc93c79f3c78bbf956530fd3fba1d40f2167917be9f5f368",
