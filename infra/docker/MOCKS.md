@@ -66,6 +66,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
+## achievo-xss-mock
+- achievo/login-query-string-xss
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
