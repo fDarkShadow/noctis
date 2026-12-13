@@ -255,6 +255,7 @@ group "default" {
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-mock",
+    "broadlight-gateway-getconf-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -5008,6 +5009,15 @@ target "brickcom-camera-mock" {
   context    = "../docker/brickcom-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brickcom-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "broadlight-gateway-getconf-mock" {
+  name       = "broadlight-gateway-getconf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/broadlight-gateway-getconf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

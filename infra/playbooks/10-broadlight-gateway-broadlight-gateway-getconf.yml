@@ -1,0 +1,10 @@
+---
+- name: "broadlight-gateway-getconf — Broadlight Residential Gateway getconf.cgi disclosure"
+  hosts: broadlight_gateway_getconf
+  gather_facts: false
+  vars:
+    cve_id: "broadlight-gateway-getconf"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/broadlight-gateway/broadlight-gateway-getconf.yaml"
+  roles:
+    - common_docker

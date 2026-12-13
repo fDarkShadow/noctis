@@ -797,6 +797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
 
+## broadlight-gateway-getconf-mock
+- broadlight-gateway/broadlight-gateway-getconf
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
