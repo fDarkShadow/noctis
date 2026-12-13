@@ -3095,6 +3095,7 @@ group "default" {
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
     "wp-medialib-categories-mock",
+    "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
     "wp-nmedia-website-contact-form-upload-mock",
@@ -30965,6 +30966,15 @@ target "wp-medialib-categories-mock" {
   context    = "../docker/wp-medialib-categories-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-medialib-categories-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-mobile-detector-mock" {
+  name       = "wp-mobile-detector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-mobile-detector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-mobile-detector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

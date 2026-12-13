@@ -1,0 +1,100 @@
+# WordPress WP Mobile Detector <= 3.5 resize.php arbitrary file write (no CVE)
+#
+# The resize.php script of the WP Mobile Detector plugin fetches the file named by its src parameter, accepts a data://
+# URL and stores the result under wp-content/plugins/wp-mobile-detector/cache/, so a visitor can write an arbitrary
+# file into the web tree (arbitrary file upload).
+#
+# Detection (QoD 75, intrusive: one small text file is written in the plugin cache): for each usual WordPress folder
+# (web root, /wordpress, /blog), GET .../wp-mobile-detector/resize.php?src=data://text/plain;base64,<random marker>
+# must answer HTTP 200 with a GIF body, and the stored file requested from the cache folder under the encoded name
+# must then return the random marker. The marker is a random lowercase text string, never executable content; the
+# stored file is a harmless text file named after the request. The marker is never recorded in the finding.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_wordpress_wp_mob_det_plug_vuln.nasl (GPL-2.0-only);
+# improvements: the web root, /wordpress and /blog are all probed and no earlier plugin detection is needed.
+uid: 70d82dd4-6dbc-4701-97e5-c1c0c6de143a
+name: "WordPress WP Mobile Detector resize.php arbitrary file write"
+description: |
+  The resize.php script of the WP Mobile Detector plugin (3.5 and earlier) fetches the URL named by its src parameter,
+  including data:// URLs, and saves the content in the plugin cache folder, which lets a remote visitor write files
+  into the web tree.
+
+  This check requests resize.php under the web root, /wordpress and /blog with a data:// URL carrying a random text
+  marker, then reads the stored file back from the cache folder. The finding is reported only when the marker comes
+  back, which proves the write. The file written is a small harmless text file. The check is intrusive because it
+  creates that file.
+cves: []
+severity: medium
+cvss: 4.6
+category: rce
+confidence_base: 0.30
+tags: [wordpress, wp-mobile-detector, file-write, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      let m = "noctis" + rand_str(12);
+      let b = base64_encode(m);
+      let enc = str_replace(str_replace(str_replace(b, "+", "%2B"), "/", "%2F"), "=", "%3D");
+      #{ marker: m, src: "data%3A%2F%2Ftext%2Fplain%3Bbase64%2C" + enc, name: "plain%3Bbase64%2C" + enc }
+
+  - id: init-wr
+    action: set_var
+    var_name: wr
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: bd
+
+  - id: init-rd
+    action: set_var
+    var_name: rd
+    var_value: {status: 0, body: ""}
+
+  - id: write
+    action: http_request
+    method: GET
+    path: "{{bd}}/wp-content/plugins/wp-mobile-detector/resize.php?src={{g.src}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wr
+
+  - id: read
+    action: http_request
+    method: GET
+    path: "{{bd}}/wp-content/plugins/wp-mobile-detector/cache/{{g.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'wr.status == 200 && type_of(wr.body) == "string" && wr.body.contains("GIF89")'
+    store_as: rd
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(rd.body) == "string" { rd.body } else { "" };
+      #{ ok: wr.status == 200 && rd.status == 200 && stridx(b, g.marker) >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress WP Mobile Detector resize.php arbitrary file write"
+        description: "A request for resize.php with a data:// URL carrying a random text marker returned a GIF, and the stored file read back from the plugin cache folder contained the marker: remote visitors can write files into the web tree."
+        remediation: "Remove or update the WP Mobile Detector plugin and delete the files stored in its cache folder."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{bd}}/wp-content/plugins/wp-mobile-detector/resize.php stored the random marker, read back from the cache folder"
+      stop: true

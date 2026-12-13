@@ -1,0 +1,10 @@
+---
+- name: "wp-mobile-detector-resize-file-write — WordPress WP Mobile Detector resize.php arbitrary file write"
+  hosts: wpmd_resize
+  gather_facts: false
+  vars:
+    cve_id: "wp-mobile-detector-resize-file-write"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write.yaml"
+  roles:
+    - common_docker
