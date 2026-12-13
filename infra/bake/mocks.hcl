@@ -1403,6 +1403,7 @@ group "default" {
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "magento-2461-mock",
+    "magento-local-xml-mock",
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
@@ -15676,6 +15677,15 @@ target "magento-2461-mock" {
   context    = "../docker/magento-2461-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magento-2461-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magento-local-xml-mock" {
+  name       = "magento-local-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-local-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-local-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

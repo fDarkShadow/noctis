@@ -4351,6 +4351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
+## magento-local-xml-mock
+- magento/magento-local-xml-disclosure
+
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102
