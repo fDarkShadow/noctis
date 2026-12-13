@@ -1953,6 +1953,7 @@ group "default" {
     "phpalbum-var3-xss-mock",
     "phpauction-admin-mock",
     "phpauctions-sqli-mock",
+    "phpb2b-xss-mock",
     "phpbazar-mock",
     "phpbb-fetch-all-mock",
     "phpbb-mypage-mock",
@@ -20522,6 +20523,15 @@ target "phpauctions-sqli-mock" {
   context    = "../docker/phpauctions-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpauctions-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpb2b-xss-mock" {
+  name       = "phpb2b-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpb2b-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpb2b-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

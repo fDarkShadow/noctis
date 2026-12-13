@@ -6042,6 +6042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
 
+## phpb2b-xss-mock
+- phpb2b/phpb2b-offer-search-xss
+
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
