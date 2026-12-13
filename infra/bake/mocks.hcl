@@ -540,6 +540,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cvsweb-detect-mock",
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
@@ -841,6 +842,7 @@ group "default" {
     "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "fckeditor-connectors-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -1948,6 +1950,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-shop-file-manager-download-mock",
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
@@ -8102,6 +8105,15 @@ target "cutenews-search-path-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cvsweb-detect-mock" {
+  name       = "cvsweb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cvsweb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cvsweb-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cwmail-mock" {
   name       = "cwmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10796,6 +10808,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fckeditor-connectors-mock" {
+  name       = "fckeditor-connectors-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-connectors-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-connectors-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20701,6 +20722,15 @@ target "oscommerce-session-fixation-mock" {
   context    = "../docker/oscommerce-session-fixation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-shop-file-manager-download-mock" {
+  name       = "oscommerce-shop-file-manager-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-shop-file-manager-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-shop-file-manager-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

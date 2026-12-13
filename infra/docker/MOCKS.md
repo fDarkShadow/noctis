@@ -1671,6 +1671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cvsweb-detect-mock
+- viewcvs/cvsweb-detection
+
 ## cwmail-mock
 - cwmail/CVE-2002-0273
 
@@ -2589,6 +2592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
+
+## fckeditor-connectors-mock
+- fckeditor/fckeditor-connector-exposed
 
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
@@ -6021,6 +6027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
+
+## oscommerce-shop-file-manager-download-mock
+- oscommerce/oscommerce-shop-file-manager-download
 
 ## oscommerce-uninstall-lfi-mock
 - oscommerce/oscommerce-uninstall-module-lfi
