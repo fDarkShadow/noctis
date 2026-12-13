@@ -1,0 +1,10 @@
+---
+- name: "salescart-login-sqli — SalesCart customer login SQL injection"
+  hosts: salescart_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "salescart-login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/salescart/salescart-login-sqli.yaml"
+  roles:
+    - common_docker

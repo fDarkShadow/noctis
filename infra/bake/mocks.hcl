@@ -1775,6 +1775,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
+    "salescart-login-mock",
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
@@ -18323,6 +18324,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "salescart-login-mock" {
+  name       = "salescart-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/salescart-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/salescart-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
