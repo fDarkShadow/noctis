@@ -1495,6 +1495,7 @@ group "default" {
     "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "memphis-mdocs-traversal-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -16544,6 +16545,15 @@ target "memcached-tcp-mock" {
   context    = "../docker/memcached-tcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
+}
+
+target "memphis-mdocs-traversal-mock" {
+  name       = "memphis-mdocs-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memphis-mdocs-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memphis-mdocs-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "merak-webmail-1503-mock" {
