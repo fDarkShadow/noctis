@@ -1,0 +1,10 @@
+---
+- name: "getsimple-user-xml-disclosure — GetSimple CMS user.xml credentials disclosure"
+  hosts: getsimple_user_xml
+  gather_facts: false
+  vars:
+    cve_id: "getsimple-user-xml-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/getsimple/getsimple-user-xml-disclosure.yaml"
+  roles:
+    - common_docker

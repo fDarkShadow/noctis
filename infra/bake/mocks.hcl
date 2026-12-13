@@ -111,6 +111,7 @@ group "default" {
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
+    "apoll-lostpass-mock",
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
@@ -401,6 +402,7 @@ group "default" {
     "crushftp-mock",
     "cruxcms-2717-mock",
     "cruxpa-mock",
+    "cs-whois-lookup-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -460,6 +462,7 @@ group "default" {
     "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
+    "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -665,6 +668,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
     "fishcart-mock",
@@ -740,6 +744,7 @@ group "default" {
     "geovision-psia-4176-mock",
     "gestioip-mock",
     "getsimple-6621-mock",
+    "getsimple-user-xml-mock",
     "gforge-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -1257,6 +1262,7 @@ group "default" {
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
+    "my-dealer-cms-mock",
     "mybackup-mock",
     "mybb-1840-mock",
     "mybb-4522-mock",
@@ -1349,6 +1355,7 @@ group "default" {
     "nortel-annex-telnet-mock",
     "nortel-bay-router-telnet-mock",
     "nortel-baystack-telnet-mock",
+    "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -1559,6 +1566,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-petition-sqli-mock",
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
@@ -1719,6 +1727,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
+    "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
@@ -3438,6 +3447,15 @@ target "apisix-24112-mock" {
   context    = "../docker/apisix-24112-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apisix-24112-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apoll-lostpass-mock" {
+  name       = "apoll-lostpass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apoll-lostpass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apoll-lostpass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6036,6 +6054,15 @@ target "cruxpa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cs-whois-lookup-mock" {
+  name       = "cs-whois-lookup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cs-whois-lookup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cs-whois-lookup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cslu-mock" {
   name       = "cslu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6564,6 +6591,15 @@ target "digital-scribe-mock" {
   context    = "../docker/digital-scribe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-scribe-sqli-mock" {
+  name       = "digital-scribe-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-scribe-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-scribe-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8403,6 +8439,15 @@ target "file-read-honeypot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "filemaker-pro-auth-mock" {
+  name       = "filemaker-pro-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filemaker-pro-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filemaker-pro-auth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "finger-mock" {
   name       = "finger-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9072,6 +9117,15 @@ target "getsimple-6621-mock" {
   context    = "../docker/getsimple-6621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/getsimple-6621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getsimple-user-xml-mock" {
+  name       = "getsimple-user-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getsimple-user-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getsimple-user-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13689,6 +13743,15 @@ target "mvnforum-1183-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "my-dealer-cms-mock" {
+  name       = "my-dealer-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-dealer-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-dealer-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybackup-mock" {
   name       = "mybackup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14506,6 +14569,15 @@ target "nortel-baystack-telnet-mock" {
   context    = "../docker/nortel-baystack-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nortel-baystack-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nortel-passport-telnet-mock" {
+  name       = "nortel-passport-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-passport-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-passport-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16392,6 +16464,15 @@ target "php-nuke-mock" {
   tags       = ["noctis/php-nuke-mock:${variant}"]
 }
 
+target "php-petition-sqli-mock" {
+  name       = "php-petition-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-petition-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-petition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-ping-mock" {
   name       = "php-ping-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17817,6 +17898,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwerty-cms-mock" {
+  name       = "qwerty-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwerty-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwerty-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

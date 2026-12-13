@@ -1,0 +1,104 @@
+# GetSimple CMS 2.01/2.02 — data/other/user.xml administrative credentials disclosure
+#
+# GetSimple CMS before 2.03 keeps the administrator account (user name, password hash, e-mail) in the XML
+# file data/other/user.xml under the web root, and the web server hands it out to anyone.
+#
+# Detection (QoD 75), per install location (web root, /getsimple, /GetSimple, /gs):
+#   1. GET <dir>/data/other/user.xml answers 200 with a <PWD>...</PWD> element (the request and pattern of
+#      the source plugin).
+#   2. Control: a sibling file name that cannot exist in the same folder must NOT answer with the element,
+#      otherwise the server answers every path alike (catch-all / honeypot) and nothing is reported.
+# Read-only: one GET per path. The finding holds only the URL; the hash is never copied into it.
+#
+# CVSS: no CVE applies; 7.5 follows the source plugin (credentials disclosure over the network, no login).
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_getsimple_cms_info_disc_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.801551, GPL-2.0-only). Improvement over the NASL: no prior product detection,
+# the usual folders are walked and a control request rules out catch-all servers.
+uid: 16c24237-1277-49f1-bb77-fb0dd49ccef6
+name: "GetSimple CMS < 2.03 data/other/user.xml administrative credentials disclosure"
+description: |
+  GetSimple CMS 2.01 and 2.02 store the administrator's user name, password hash and e-mail address in
+  data/other/user.xml, which the web server delivers to anyone who requests it.
+
+  Under the web root, /getsimple, /GetSimple and /gs, this check requests data/other/user.xml and reports
+  the exposure when the answer is a 200 holding a <PWD> element. A second request for a file name that
+  cannot exist in the same folder must not return such an element; a server that answers every path alike is
+  not reported. The password hash is never copied into the finding.
+cves: []
+cvss: 7.5
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [getsimple, cms, php, info-disclosure, credentials]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://get-simple.info/"
+  # OpenVAS/Greenbone NASL 2010/gb_getsimple_cms_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(5) }
+    store_as: q
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/getsimple", "/GetSimple", "/gs"]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl_resp
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/data/other/user.xml"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe_resp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/data/other/{{q.tok}}.xml"
+    condition: 'probe_resp.status == 200 && type_of(probe_resp.body) == "string" && ereg("<PWD>[^<]+</PWD>", probe_resp.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl_resp
+
+  - id: check
+    action: script
+    code: |
+      let l = if type_of(probe_resp.body) == "string" { probe_resp.body } else { "" };
+      let c = if type_of(ctrl_resp.body) == "string" { ctrl_resp.body } else { "" };
+      #{ ok: probe_resp.status == 200 && ctrl_resp.status != 0
+            && ereg("<PWD>[^<]+</PWD>", l) && !ereg("<PWD>", c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "GetSimple CMS data/other/user.xml administrative credentials disclosure"
+        description: "The file data/other/user.xml of GetSimple CMS, which holds the administrator's user name, password hash and e-mail address, is served to anonymous requests, while a file name that does not exist in the same folder is not answered alike."
+        remediation: "Upgrade GetSimple CMS to 2.03 or later and deny web access to the data/ folder."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/data/other/user.xml answered 200 with a <PWD> element (value withheld); a made-up sibling file name did not"
+      stop: true

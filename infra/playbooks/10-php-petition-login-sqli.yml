@@ -1,0 +1,10 @@
+---
+- name: "Free PHP Petition Signing Script admin login SQL injection"
+  hosts: php_petition_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-petition/login-sqli.yaml"
+  roles:
+    - common_docker

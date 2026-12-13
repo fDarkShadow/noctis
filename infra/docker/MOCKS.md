@@ -347,6 +347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
+## apoll-lostpass-mock
+- apoll/apoll-lost-pass-sqli
+
 ## apoll-mock
 - apoll/CVE-2008-6270
 
@@ -1250,6 +1253,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
+## cs-whois-lookup-mock
+- cs-whois-lookup/cs-whois-lookup-command-execution
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
@@ -1430,6 +1436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
+
+## digital-scribe-sqli-mock
+- digital-scribe/digital-scribe-stuworkdisplay-sqli
 
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
@@ -2092,6 +2101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2007-6369
 - zimbra/CVE-2019-9621
 
+## filemaker-pro-auth-mock
+- filemaker/filemaker-pro-auth-password-disclosure
+
 ## finger-mock
 - general/CVE-1999-0197
 - general/CVE-1999-0259
@@ -2326,6 +2338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
+
+## getsimple-user-xml-mock
+- getsimple/getsimple-user-xml-disclosure
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -3917,6 +3932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mvnforum-1183-mock
 - mvnforum/CVE-2005-1183
 
+## my-dealer-cms-mock
+- my-dealer-cms/login-sqli
+
 ## mybackup-mock
 - mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
@@ -4175,6 +4193,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nforum/CVE-2009-0882
 
 ## nfs-mock
+- general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
 ## nisd-mock
@@ -4196,10 +4215,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nortel-annex/nortel-annex-default-password
 
 ## nortel-bay-router-telnet-mock
+- nortel-bay-router/nortel-bay-router-manager-no-password
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
 - nortel/nortel-baystack-telnet-default-password
+
+## nortel-passport-telnet-mock
+- nortel-passport/nortel-passport-telnet-default-passwords
 
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
@@ -4853,6 +4876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-petition-sqli-mock
+- php-petition/login-sqli
+
 ## php-ping-mock
 - php-ping/CVE-2006-0475
 
@@ -5352,6 +5378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2011-5005
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
+
+## qwerty-cms-mock
+- qwerty-cms/qwerty-cms-sqli
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283

@@ -1,0 +1,10 @@
+---
+- name: "digital-scribe-stuworkdisplay-sqli — Digital Scribe stuworkdisplay.php ID SQL injection"
+  hosts: digital_scribe_stuworkdisplay_sqli
+  gather_facts: false
+  vars:
+    cve_id: "digital-scribe-stuworkdisplay-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/digital-scribe/digital-scribe-stuworkdisplay-sqli.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "CS Whois Lookup index.php command execution"
+  hosts: cs_whois_lookup
+  gather_facts: false
+  vars:
+    cve_id: "cs-whois-lookup-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cs-whois-lookup/cs-whois-lookup-command-execution.yaml"
+  roles:
+    - common_docker
