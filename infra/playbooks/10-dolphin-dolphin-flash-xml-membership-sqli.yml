@@ -1,0 +1,10 @@
+---
+- name: "dolphin-flash-xml-membership-sqli — Boonex Dolphin flash/XML.php key parameter SQL injection"
+  hosts: dolphin_flash_xml_membership_sqli
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-flash-xml-membership-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-flash-xml-membership-sqli.yaml"
+  roles:
+    - common_docker

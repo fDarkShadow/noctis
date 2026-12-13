@@ -143,6 +143,7 @@ group "default" {
     "articlesetup-mock",
     "artmedic-links-mock",
     "asaancart-mock",
+    "asbru-cms-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
@@ -235,6 +236,7 @@ group "default" {
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
     "blogengine-mock",
@@ -594,9 +596,11 @@ group "default" {
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
+    "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
     "domoticz-mock",
+    "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -859,6 +863,7 @@ group "default" {
     "grandstream-web-mock",
     "graphite-mock",
     "gravityboardx-mock",
+    "graylog-default-credentials-mock",
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
@@ -1067,6 +1072,7 @@ group "default" {
     "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
+    "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
     "joomla-com-videogallery-mock",
@@ -1076,6 +1082,7 @@ group "default" {
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
+    "joomla-event-booking-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
     "joomla-gallery-wd-theme-id-sqli-mock",
@@ -1108,6 +1115,7 @@ group "default" {
     "joomla-morfeoshow-mock",
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-payplans-group-id-sqli-mock",
     "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
     "joomla-rsfiles-mock",
@@ -2737,6 +2745,7 @@ group "default" {
     "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
     "zebra-printserver-default-credentials-mock",
+    "zebra-printserver-telnet-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
@@ -4054,6 +4063,15 @@ target "asaancart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "asbru-cms-mock" {
+  name       = "asbru-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asbru-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asbru-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "asp-dev-xm-forum-1008-mock" {
   name       = "asp-dev-xm-forum-1008-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4874,6 +4892,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackstratus-logstorm-mock" {
+  name       = "blackstratus-logstorm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackstratus-logstorm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackstratus-logstorm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8097,6 +8124,15 @@ target "dolphin-44620-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolphin-flash-xml-mock" {
+  name       = "dolphin-flash-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-flash-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-flash-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolphin-getlist-mock" {
   name       = "dolphin-getlist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8121,6 +8157,15 @@ target "domoticz-mock" {
   context    = "../docker/domoticz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/domoticz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dorg-results-mock" {
+  name       = "dorg-results-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-results-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-results-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10471,6 +10516,15 @@ target "gravityboardx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "graylog-default-credentials-mock" {
+  name       = "graylog-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/graylog-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/graylog-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "greenbone-gos-25047-mock" {
   name       = "greenbone-gos-25047-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12326,6 +12380,15 @@ target "joomla-bfquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-bt-media-categories-sqli-mock" {
+  name       = "joomla-bt-media-categories-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-bt-media-categories-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-bt-media-categories-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-aist-mock" {
   name       = "joomla-com-aist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12402,6 +12465,15 @@ target "joomla-estateagent-mock" {
   context    = "../docker/joomla-estateagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-estateagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-event-booking-mock" {
+  name       = "joomla-event-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-event-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-event-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12690,6 +12762,15 @@ target "joomla-multicalendar-5953-mock" {
   context    = "../docker/joomla-multicalendar-5953-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-multicalendar-5953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-payplans-group-id-sqli-mock" {
+  name       = "joomla-payplans-group-id-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-payplans-group-id-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-payplans-group-id-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27269,6 +27350,15 @@ target "zebra-printserver-default-credentials-mock" {
   context    = "../docker/zebra-printserver-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zebra-printserver-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zebra-printserver-telnet-mock" {
+  name       = "zebra-printserver-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zebra-printserver-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zebra-printserver-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

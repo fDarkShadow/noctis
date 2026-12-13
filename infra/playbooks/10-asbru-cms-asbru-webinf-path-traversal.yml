@@ -1,0 +1,10 @@
+---
+- name: "asbru-webinf-path-traversal — Asbru WCM WEB-INF/web.xml path traversal"
+  hosts: asbru_traversal
+  gather_facts: false
+  vars:
+    cve_id: "asbru-webinf-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asbru-cms/asbru-webinf-path-traversal.yaml"
+  roles:
+    - common_docker
