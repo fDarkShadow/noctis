@@ -8406,6 +8406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
+## tripwire-webpages-mock
+- tripwire-webpages/tripwire-webpages-detect
+
 ## trixbox-panel-variables-disclosure-mock
 - fonality-trixbox/trixbox-panel-variables-disclosure
 
