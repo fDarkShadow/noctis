@@ -1235,6 +1235,7 @@ group "default" {
     "lotus-domino-mock",
     "lotuscms-mock",
     "lotuscms-post-mock",
+    "loxone-crlf-xss-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -13787,6 +13788,15 @@ target "lotuscms-post-mock" {
   context    = "../docker/lotuscms-post-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-post-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "loxone-crlf-xss-mock" {
+  name       = "loxone-crlf-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-crlf-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-crlf-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
