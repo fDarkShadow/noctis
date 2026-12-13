@@ -6008,6 +6008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
 
+## quagga-vty-mock
+- quagga/quagga-vty-no-password
+
 ## quantum-mock
 - quantum/quantum-scalar-lfi
 
