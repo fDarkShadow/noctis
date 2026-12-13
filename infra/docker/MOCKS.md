@@ -3515,6 +3515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icinga-2179-mock
 - icinga/CVE-2011-2179
 
+## icinga-statusmap-mock
+- icinga/statusmap-layer-xss
+
 ## icingaweb2-24368-mock
 - icingaweb2/CVE-2020-24368
 

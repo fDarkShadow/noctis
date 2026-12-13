@@ -1131,6 +1131,7 @@ group "default" {
     "icewarp-webmail-mock",
     "icewarp-xxe-mock",
     "icinga-2179-mock",
+    "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
     "idealbb-mock",
@@ -13436,6 +13437,15 @@ target "icinga-2179-mock" {
   context    = "../docker/icinga-2179-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icinga-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icinga-statusmap-mock" {
+  name       = "icinga-statusmap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icinga-statusmap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icinga-statusmap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

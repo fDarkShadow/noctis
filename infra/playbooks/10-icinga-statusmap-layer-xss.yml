@@ -1,0 +1,10 @@
+---
+- name: "statusmap-layer-xss — Icinga statusmap.cgi layer parameter XSS"
+  hosts: statusmap_layer_xss
+  gather_facts: false
+  vars:
+    cve_id: "statusmap-layer-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icinga/statusmap-layer-xss.yaml"
+  roles:
+    - common_docker
