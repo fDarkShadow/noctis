@@ -4811,6 +4811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
 
+## opencart-error-log-mock
+- opencart/opencart-error-log-exposure
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 
@@ -7549,6 +7552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
+
+## webtester-phpinfo-mock
+- webtester/webtester-phpinfo-exposure
 
 ## webtitan-mock
 - webtitan/CVE-2014-4306

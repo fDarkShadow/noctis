@@ -1,0 +1,98 @@
+# OpenCart <= 1.5.6 — world-readable PHP error log (system/logs/error.txt)
+#
+# OpenCart 1.5.6 and earlier keep the PHP error log under system/logs/ in the web root, where it can be downloaded
+# by anyone and leaks file paths and application internals ("PHP Notice: Undefined index: ...").
+#
+# Detection (read-only, QoD 70): per install folder (web root, /opencart, /store, /shop), GET system/logs/error.txt
+# must answer 200 with a PHP notice line ("PHP Notice: Undefined index:"), while a request for a log file that does
+# not exist in the same folder must not return that text (rules out catch-all servers). Log contents are not kept.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_opencart_mult_vuln_dec13.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-file control.
+uid: ce54cf85-2ade-492b-a998-3a84f4cc8541
+name: "OpenCart error log exposed in system/logs/error.txt"
+description: |
+  Detects an OpenCart store (1.5.6 and earlier) that serves its PHP error log, system/logs/error.txt, to anyone.
+
+  Under the web root and the folders /opencart, /store and /shop, the check requests system/logs/error.txt and
+  reports it when the answer is a 200 that contains a PHP notice line ("PHP Notice: Undefined index:"). A request
+  for a log file name that does not exist, in the same folder, must not return such text, which rules out servers
+  that answer every path alike. Nothing is written to the target and the log content is not stored.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [opencart, php, error-log, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/opencart", "/store", "/shop"]
+
+  - id: init-log
+    action: set_var
+    var_name: log
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: log-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/system/logs/error.txt"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: log
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/system/logs/{{q.name}}.txt"
+    condition: "log.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let pat = "PHP Notice\\s*:\\s*Undefined index:";
+      let lb = if type_of(log.body) == "string" { log.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      log.status == 200 && ctl.status > 0 && ereg(pat, lb) && !ereg(pat, cb)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "OpenCart PHP error log exposed"
+        description: "The OpenCart error log {{dir}}/system/logs/error.txt on port {{port}} can be downloaded by anyone and holds PHP notices (file paths and application internals), while a log file that does not exist answered differently."
+        remediation: "Upgrade OpenCart, deny web access to the system/logs directory and move the log outside the web root."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/system/logs/error.txt answered 200 with a PHP notice line (Undefined index) on port {{port}}; a random log name did not"
+      stop: true

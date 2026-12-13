@@ -1550,6 +1550,7 @@ group "default" {
     "open-xchange-mock",
     "openbb-mock",
     "opencart-1621-mock",
+    "opencart-error-log-mock",
     "opencart-mock",
     "opencast-login-mock",
     "opencatalogue-mock",
@@ -2427,6 +2428,7 @@ group "default" {
     "webspirs-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
+    "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
     "wedgeos-ssgimages-mock",
@@ -16554,6 +16556,15 @@ target "opencart-1621-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-error-log-mock" {
+  name       = "opencart-error-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-error-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-error-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-mock" {
   name       = "opencart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24395,6 +24406,15 @@ target "websvn-5221-mock" {
   context    = "../docker/websvn-5221-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websvn-5221-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtester-phpinfo-mock" {
+  name       = "webtester-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtester-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtester-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

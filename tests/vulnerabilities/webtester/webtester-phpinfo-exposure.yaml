@@ -1,0 +1,95 @@
+# WebTester phpinfo.php exposure (no CVE)
+#
+# WebTester ships a phpinfo.php page that prints the PHP configuration to anyone, which discloses paths, modules
+# and environment details.
+#
+# Detection (QoD 70, read-only), under the web root, /webtester, /webtester5 and /tester:
+#   1. index.php answers 200 and names the product (">WebTester").
+#   2. phpinfo.php answers 200 with the phpinfo() heading and the "Configuration File" row.
+#
+# Ported from OpenVAS/Greenbone NASL 2013/gb_web_tester_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.804027).
+uid: 8f5a3c1e-b27d-4d96-a0e4-61c7d9b2e358
+name: "WebTester phpinfo.php exposed"
+description: |
+  WebTester includes a phpinfo.php page that prints the PHP configuration without authentication, which discloses
+  file system paths, loaded modules and server details useful to an attacker.
+
+  This check requests index.php under the web root, /webtester, /webtester5 and /tester to recognise the product,
+  then requests phpinfo.php in the same folder and reports the page when it shows the phpinfo() heading and the
+  "Configuration File" row. The requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [webtester, phpinfo, exposure, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=webtester"
+  # OpenVAS/Greenbone NASL 2013/gb_web_tester_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/webtester", "/webtester5", "/tester"]
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(idx.body) == "string" { idx.body } else { "" };
+      #{ ok: idx.status == 200 && stridx(b, ">WebTester") >= 0 }
+    store_as: gt
+
+  - id: phpinfo
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/phpinfo.php"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: info
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(info.body) == "string" { info.body } else { "" };
+      #{ ok: gt.ok && info.status == 200 && stridx(b, ">phpinfo()<") >= 0 && stridx(b, ">Configuration File") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WebTester phpinfo.php exposed"
+        description: "WebTester was recognised and its phpinfo.php page printed the PHP configuration without authentication."
+        remediation: "Delete phpinfo.php and restrict access to the WebTester installation."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/phpinfo.php returned the phpinfo() page"
+      stop: true

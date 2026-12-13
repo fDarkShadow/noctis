@@ -1,0 +1,10 @@
+---
+- name: "webtester-phpinfo-exposure — WebTester phpinfo.php exposure"
+  hosts: webtester_phpinfo
+  gather_facts: false
+  vars:
+    cve_id: "webtester-phpinfo-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webtester/webtester-phpinfo-exposure.yaml"
+  roles:
+    - common_docker
