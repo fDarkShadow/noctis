@@ -602,6 +602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
+## axis-devices-default-credentials-mock
+- axis-camera/axis-devices-default-credentials
+
 ## axis2-mock
 - axis2/CVE-2010-0219
 
