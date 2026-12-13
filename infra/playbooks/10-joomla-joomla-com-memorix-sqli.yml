@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_memorix component cp SQL injection"
+  hosts: joomla_memorix_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-memorix-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-memorix-sqli.yaml"
+  roles:
+    - common_docker
