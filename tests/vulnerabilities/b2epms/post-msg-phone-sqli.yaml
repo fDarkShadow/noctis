@@ -1,0 +1,117 @@
+# b2ePMS 1.0 — SQL injection in post_msg.php (phone_number parameter)
+#
+# post_msg.php of b2ePMS (phone message form) inserts the phone_number field into a MySQL query without escaping,
+# so a single quote makes the application print the database syntax error. No CVE.
+#
+# Detection (QoD 75): index.php must carry "<title>b2ePMS" and "New Phone Message" (the gate), then POST
+# <dir>/post_msg.php with phone_number=' must return "You have an error in your SQL syntax;". A control POST with
+# phone_number=1234 must NOT carry the message, which rules out pages that always print a database error; an
+# unanswered control withholds the finding. The control leaves out the recipient and the submit button, so it does
+# not send a message; the probe's query fails before anything is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_b2epms_mult_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-value control.
+uid: 295e5635-ef7d-4b3a-9ab6-a045a4d61bc5
+name: "b2ePMS post_msg.php phone_number SQL injection"
+description: |
+  Detects the SQL injection in the phone_number field of post_msg.php in b2ePMS 1.0.
+
+  The test checks that index.php is the b2ePMS "New Phone Message" form, then posts the form to post_msg.php
+  with phone_number set to a single quote and reports the finding when the reply carries the MySQL syntax error
+  message. A control post with a plain number must not carry it, which rules out pages that always print a
+  database error. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [b2epms, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/b2epms"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/post_msg.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Referer: "http://{{target_host}}/index.php"
+    body: "phone_number=%27&phone_msg=SQL-TEST&msg_options=Please+call&msg_recipients%5B%5D=abc%40gmail.com&signed=LOC&Submit=Send"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "<title>b2ePMS") >= 0 && stridx(base.body, "New Phone Message") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/post_msg.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Referer: "http://{{target_host}}/index.php"
+    body: "phone_number=1234&phone_msg=SQL-TEST&msg_options=Please+call&signed=LOC"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "You have an error in your SQL syntax;") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "You have an error in your SQL syntax;";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "b2ePMS post_msg.php phone_number SQL injection"
+        description: "A single quote in the phone_number field of post_msg.php made b2ePMS print the MySQL syntax error, while a plain number did not: the field is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Apply the vendor fix for post_msg.php or restrict access to the application to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/post_msg.php with phone_number=' on port {{port}} returned a MySQL syntax error; phone_number=1234 did not"
+      stop: true

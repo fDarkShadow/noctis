@@ -1,0 +1,121 @@
+# Ad Manager Pro advertiser.php password reminder reflected XSS (no CVE)
+#
+# The password reminder form of advertiser.php prints the submitted e-mail address back into the page
+# without encoding it, so a value that closes the attribute and adds a script tag lands in the page as markup.
+#
+# Detection (QoD 75, nothing is stored), per install folder (/admanagerpro, /AdManagerPro, /ad, web root):
+#   1. GET <dir>/index.php: 200 and a "Powered by ... phpwebscripts.com" footer (product gate).
+#   2. Control: POST <dir>/advertiser.php (action=password_reminded) with a plain random e-mail: the reply must
+#      not contain the marker markup.
+#   3. POST the same form with email=1234@5555.com"/><script>/*<random token>*/</script> : the reply carries the
+#      script tag with the token verbatim, i.e. unencoded.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_ad_manager_pro_mult_vuln.nasl (GPL-2.0-only); improvement: the
+# script body is an inert comment holding a random token, and a no-injection control rules out servers that
+# echo the request body.
+uid: 8a35c288-abbd-47b0-ae4e-83fe5cff22dd
+name: "Ad Manager Pro advertiser.php password reminder reflected XSS"
+description: |
+  The advertiser password reminder of Ad Manager Pro prints the e-mail address of the submitted form back
+  into the page without encoding it. The check recognises the product from its index page footer under
+  /admanagerpro, /AdManagerPro, /ad and the web root, posts the reminder form with a plain random address, then
+  with an address that closes the attribute and adds a script tag containing an inert random token, and reports
+  the site when the second reply holds the tag verbatim and the first does not. Nothing is stored on the server.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ad-manager-pro, phpwebscripts, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=Ad+Manager+Pro"
+  # OpenVAS/Greenbone NASL 2012/gb_ad_manager_pro_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, mail: "m" + rand_hex(5) + "@example.com" }
+    store_as: g
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/admanagerpro", "/AdManagerPro", "/ad", ""]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: gate
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/advertiser.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "action=password_reminded&email={{g.mail}}&B1=Remind+me"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, "Powered by") >= 0 && stridx(gate.body, "phpwebscripts.com") >= 0'
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/advertiser.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "action=password_reminded&email=1234%405555.com%22%2F%3E%3Cscript%3E%2F*{{g.tok}}*%2F%3C%2Fscript%3E&B1=Remind+me"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, g.tok) < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: inj.status == 200 && stridx(b, "<script>/*" + g.tok + "*/</script>") >= 0 && stridx(c, g.tok) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ad Manager Pro advertiser.php password reminder reflected XSS"
+        description: "The e-mail field of the Ad Manager Pro password reminder was reflected into the page with its angle brackets and quotes intact: a script tag holding a random token came back verbatim, while a plain address did not echo the token."
+        remediation: "Encode the e-mail value (htmlspecialchars) wherever the reminder page prints it, or upgrade Ad Manager Pro."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/advertiser.php action=password_reminded with an e-mail ending in <script>/*{{g.tok}}*/</script> returned the tag unencoded"
+      stop: true
