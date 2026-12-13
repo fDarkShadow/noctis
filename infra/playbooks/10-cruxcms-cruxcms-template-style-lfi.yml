@@ -1,0 +1,10 @@
+---
+- name: "cruxcms-template-style-lfi — CruxCMS template.php style LFI"
+  hosts: cruxcms_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cruxcms-template-style-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cruxcms/cruxcms-template-style-lfi.yaml"
+  roles:
+    - common_docker

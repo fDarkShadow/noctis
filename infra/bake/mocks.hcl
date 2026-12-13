@@ -413,6 +413,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
+    "cruxcms-template-lfi-mock",
     "cruxpa-mock",
     "cs-whois-lookup-mock",
     "cslu-mock",
@@ -6200,6 +6201,15 @@ target "cruxcms-2717-mock" {
   context    = "../docker/cruxcms-2717-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cruxcms-2717-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cruxcms-template-lfi-mock" {
+  name       = "cruxcms-template-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxcms-template-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxcms-template-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
