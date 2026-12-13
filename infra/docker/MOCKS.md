@@ -2151,6 +2151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-auth-bypass-mock
 - dolphin/dolphin-admin-auth-bypass
 
+## dolphin-custom-rss-mock
+- dolphin/dolphin-custom-rss-xss
+
 ## dolphin-flash-xml-mock
 - dolphin/dolphin-flash-xml-membership-sqli
 
