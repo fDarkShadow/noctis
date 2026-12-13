@@ -2699,6 +2699,7 @@
   "wordpress/CVE-2024-2340.yaml": "bb2642b9c9fe017268563ece1acb6a832e6efd053e7d80b02b54a55468a6b46e",
   "wordpress/count-per-day-ajax-vulnerable-release.yaml": "1ca3a89ebe953fe4b5c71de0e629b926b778410fb9edf874674b486a664c8380",
   "wordpress/count-per-day-notes-month-sqli.yaml": "62b7a053fc4d973682f1cfaad4de98f6c16a917012558cac20b3cb1561877014",
+  "wordpress/ip-logger-map-details-sqli.yaml": "3e853b45dc0c72169a1f6a229775e1e8de857473d11fde26361ace2772c39c04",
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
   "wordpress/paypal-currency-converter-proxy-file-read.yaml": "1ccad6f9b5d02e2f851c7cc86459a3212cd3afb954cbd2dca9cf2316d95bffb2",
