@@ -1480,6 +1480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
+## digital-college-49830-mock
+- digital-college/digital-college-basepath-lfi
+
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
 
@@ -2830,6 +2833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
+## ignition-page-mock
+- ignition/ignition-page-php-file-read
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
@@ -3137,6 +3143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2010-2847
 - joomla/CVE-2010-2848
 
+## joomla-astra-mock
+- joomla/joomla-com-astra-sqli
+
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
@@ -3157,6 +3166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
+
+## joomla-foto-mock
+- joomla/foto-id-categoria-sqli
 
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730
@@ -3370,6 +3382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
+
+## lasernet-cms-sqli-mock
+- lasernet-cms/index-id-sqli
 
 ## ldap-mock
 - general/ldap-anonymous-bind

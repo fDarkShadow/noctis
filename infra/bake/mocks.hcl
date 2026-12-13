@@ -476,6 +476,7 @@ group "default" {
     "dewes-mock",
     "dhcart-mock",
     "didiwiki-mock",
+    "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
@@ -903,6 +904,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ignition-mock",
+    "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
@@ -1001,6 +1003,7 @@ group "default" {
     "joomla-5956-mock",
     "joomla-6939-mock",
     "joomla-artforms-mock",
+    "joomla-astra-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
@@ -1008,6 +1011,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
+    "joomla-foto-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-j2store-mock",
@@ -1078,6 +1082,7 @@ group "default" {
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
     "laravel-mock",
+    "lasernet-cms-sqli-mock",
     "ldap-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -6772,6 +6777,15 @@ target "didiwiki-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "digital-college-49830-mock" {
+  name       = "digital-college-49830-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-college-49830-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-college-49830-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "digital-scribe-mock" {
   name       = "digital-scribe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10596,6 +10610,15 @@ target "ignition-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ignition-page-mock" {
+  name       = "ignition-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igss-dataserver-mock" {
   name       = "igss-dataserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11466,6 +11489,15 @@ target "joomla-artforms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-astra-mock" {
+  name       = "joomla-astra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-astra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-astra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-barter-sites-mock" {
   name       = "joomla-barter-sites-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11524,6 +11556,15 @@ target "joomla-filter-order-mock" {
   context    = "../docker/joomla-filter-order-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-filter-order-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-foto-mock" {
+  name       = "joomla-foto-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-foto-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-foto-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12150,6 +12191,15 @@ target "laravel-mock" {
   context    = "../docker/laravel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/laravel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lasernet-cms-sqli-mock" {
+  name       = "lasernet-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lasernet-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
