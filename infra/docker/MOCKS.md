@@ -4434,6 +4434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netobserve-mock
 - netobserve/netobserve-unauthenticated-file-access
 
+## netoffice-dwins-mock
+- netoffice/netoffice-dwins-approveexpense-sqli
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
@@ -4683,6 +4686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
+
+## omnistar-dms-xss-mock
+- omnistar-document-manager/omnistar-document-manager-interface-xss
 
 ## omnistar-mailer-sqli-mock
 - omnistar-mailer/register-nav-id-sqli
@@ -5015,6 +5021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
+
+## p1-wimax-modem-login-mock
+- p1-wimax/p1-wimax-modem-default-credentials
 
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
@@ -6325,6 +6334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## sonexis-backup-mock
+- sonexis/sonexis-conferencemanager-backup-settings-exposure
+
 ## sonicwall-aventail-mock
 - sonicwall-aventail/CVE-2011-5262
 
@@ -6613,6 +6625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## symphony-retrieve-password-mock
+- symphony/symphony-retrieve-password-email-xss
+
 ## syndeocms-scroll-mock
 - syndeocms/syndeocms-scroll-page-xss
 
@@ -6704,6 +6719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
+
+## tecomat-foxtrot-mock
+- tecomat-foxtrot/tecomat-foxtrot-default-credentials
 
 ## teekai-2055-mock
 - teekai-tracking-online/CVE-2002-2055
@@ -7566,6 +7584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-hd-webplayer-mock
+- wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss

@@ -7,7 +7,9 @@
 # Detection (QoD 75, read-only): GET /cgi-bin/sync.cgi?gSSS=foo&gRRR=foo&gPage=information&gMode=log&gType=save
 # &gKey=/<file> for /etc/passwd and, as the NASL's traversal list does, a Windows win.ini. The finding fires when
 # the reply holds the file's content (a passwd line "root:...:0:0:" or the win.ini "[fonts]" and "[extensions]"
-# section). The request only names the file, so a page that merely echoes the query cannot match.
+# section). The request only names the file, so a page that merely echoes the query cannot match. A control
+# request for a random absent file (gKey=/noctis<random>) must not return file-like content, which discards servers
+# that answer every URL with the same passwd or win.ini content.
 #
 # Ported from OpenVAS/Greenbone NVT 2013/gb_buffalo_teraStation_57634.nasl (OID 1.3.6.1.4.1.25623.1.0.103650,
 # GPL-2.0-only). Differences: the NASL first requires the product to be detected; this feed relies on the file
@@ -21,8 +23,9 @@ description: |
 
   The check requests sync.cgi in log-save mode with gKey set to /etc/passwd and to a Windows win.ini and reports
   a finding when the reply contains the content of one of them (a root:...:0:0: passwd line or the win.ini
-  sections). The request only names the file, so a page that echoes the query cannot match. Nothing is written
-  on the device.
+  sections). The request only names the file, so a page that echoes the query cannot match, and a control request
+  for a random absent file must not return such content, which rules out servers that answer every URL with the
+  same text. Nothing is written on the device.
 cves: []
 severity: high
 category: file-read
@@ -36,6 +39,12 @@ references:
   # OpenVAS/Greenbone NASL 2013/gb_buffalo_teraStation_57634.nasl
 
 steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ absent: "/noctis" + rand_hex(8) }
+
   - id: init-body
     action: set_var
     var_name: probe
@@ -54,12 +63,29 @@ steps:
     timeout_secs: 15
     store_as: probe
 
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/sync.cgi?gSSS=foo&gRRR=foo&gPage=information&gMode=log&gType=save&gKey={{rnd.absent}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
   - id: check
     action: script
     code: |
       let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_file = eregmatch("root:[^:\r\n]*:0:0:", cb).len() > 0 || stridx(cb, "[fonts]") >= 0 || stridx(cb, "[extensions]") >= 0;
       let hit = "";
-      if probe.status == 200 {
+      if probe.status == 200 && ctl.status > 0 && !ctl_file {
         if tfile == "etc/passwd" && eregmatch("root:[^:\r\n]*:0:0:", b).len() > 0 { hit = "passwd"; }
         if tfile != "etc/passwd" && stridx(b, "[fonts]") >= 0 && stridx(b, "[extensions]") >= 0 { hit = "win.ini"; }
       }

@@ -1426,6 +1426,7 @@ group "default" {
     "netis-noauth-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
+    "netoffice-dwins-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -1508,6 +1509,7 @@ group "default" {
     "oim-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
+    "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
@@ -1613,6 +1615,7 @@ group "default" {
     "owncloud-5606-mock",
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
+    "p1-wimax-modem-login-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -2031,6 +2034,7 @@ group "default" {
     "solarwinds-storage-manager-upload-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
+    "sonexis-backup-mock",
     "sonicwall-aventail-mock",
     "sonicwall-gms-0332-mock",
     "sonicwall-gms-mock",
@@ -2124,6 +2128,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "symphony-retrieve-password-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
@@ -2152,6 +2157,7 @@ group "default" {
     "teampass-26980-mock",
     "teampass-mock",
     "techboard-syac-mock",
+    "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
     "telepark-wiki-mock",
@@ -2432,6 +2438,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
+    "wordpress-hd-webplayer-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
@@ -15372,6 +15379,15 @@ target "netobserve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netoffice-dwins-mock" {
+  name       = "netoffice-dwins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netoffice-dwins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netoffice-dwins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netpet-cms-mock" {
   name       = "netpet-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16102,6 +16118,15 @@ target "omnipro-httpd-mock" {
   context    = "../docker/omnipro-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnipro-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omnistar-dms-xss-mock" {
+  name       = "omnistar-dms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnistar-dms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnistar-dms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17047,6 +17072,15 @@ target "owncloud-graphapi-mock" {
   context    = "../docker/owncloud-graphapi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
+}
+
+target "p1-wimax-modem-login-mock" {
+  name       = "p1-wimax-modem-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/p1-wimax-modem-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/p1-wimax-modem-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "page-layout-builder-1000141-mock" {
@@ -20780,6 +20814,15 @@ target "sollae-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonexis-backup-mock" {
+  name       = "sonexis-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonexis-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonexis-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sonicwall-aventail-mock" {
   name       = "sonicwall-aventail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21611,6 +21654,15 @@ target "symantec-web-security-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "symphony-retrieve-password-mock" {
+  name       = "symphony-retrieve-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symphony-retrieve-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symphony-retrieve-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syndeocms-scroll-mock" {
   name       = "syndeocms-scroll-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21859,6 +21911,15 @@ target "techboard-syac-mock" {
   context    = "../docker/techboard-syac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
+target "tecomat-foxtrot-mock" {
+  name       = "tecomat-foxtrot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tecomat-foxtrot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tecomat-foxtrot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "teekai-2055-mock" {
@@ -24368,6 +24429,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-hd-webplayer-mock" {
+  name       = "wordpress-hd-webplayer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-hd-webplayer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-hd-webplayer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
