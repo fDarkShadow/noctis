@@ -5610,6 +5610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
 
+## nextgen-smooth-gallery-xss-mock
+- wordpress-nextgen-smooth-gallery/nextgen-smooth-gallery-galleryid-xss
+
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
