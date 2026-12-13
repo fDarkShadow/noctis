@@ -1,0 +1,10 @@
+---
+- name: "idoit-lang-lfi — i-doit lang local file inclusion"
+  hosts: idoit_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "idoit-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/idoit/idoit-lang-lfi.yaml"
+  roles:
+    - common_docker

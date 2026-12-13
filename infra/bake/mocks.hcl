@@ -1043,6 +1043,7 @@ group "default" {
     "icingaweb2-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
+    "idoit-lang-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -12360,6 +12361,15 @@ target "ident-bot-4207-mock" {
   context    = "../docker/ident-bot-4207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ident-bot-4207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "idoit-lang-mock" {
+  name       = "idoit-lang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idoit-lang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idoit-lang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
