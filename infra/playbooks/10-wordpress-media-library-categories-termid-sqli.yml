@@ -1,0 +1,10 @@
+---
+- name: "media-library-categories-termid-sqli — WordPress Media Library Categories plugin sort.php termid parameter SQL injection"
+  hosts: mlc_sqli
+  gather_facts: false
+  vars:
+    cve_id: "media-library-categories-termid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/media-library-categories-termid-sqli.yaml"
+  roles:
+    - common_docker

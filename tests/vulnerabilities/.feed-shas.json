@@ -2693,6 +2693,7 @@
   "wordpress/count-per-day-notes-month-sqli.yaml": "62b7a053fc4d973682f1cfaad4de98f6c16a917012558cac20b3cb1561877014",
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
+  "wordpress/media-library-categories-termid-sqli.yaml": "0cb95e3c4ecd91c3777d12db6214bba36885e38427f6c89ce266b355baa282ea",
   "wordpress/paypal-currency-converter-proxy-file-read.yaml": "1ccad6f9b5d02e2f851c7cc86459a3212cd3afb954cbd2dca9cf2316d95bffb2",
   "wordpress/sp-client-document-manager-email-vendor-xss.yaml": "afbc7f9ee8f5303dec702f8227c8b7c4ef7878462cb7723af5e42d7834e2dd16",
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
