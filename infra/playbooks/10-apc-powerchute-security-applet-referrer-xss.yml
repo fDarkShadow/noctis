@@ -1,0 +1,10 @@
+---
+- name: "powerchute-security-applet-referrer-xss — APC PowerChute referrer XSS"
+  hosts: apc_pcbe_xss
+  gather_facts: false
+  vars:
+    cve_id: "powerchute-security-applet-referrer-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apc/powerchute-security-applet-referrer-xss.yaml"
+  roles:
+    - common_docker

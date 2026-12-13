@@ -54,6 +54,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
+    "advanced-image-hosting-report-img-id-xss-mock",
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
@@ -99,6 +100,7 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "ampache-login-xss-mock",
     "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
@@ -134,6 +136,7 @@ group "default" {
     "apache-tiles-mock",
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
+    "apc-powerchute-xss-mock",
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -212,6 +215,7 @@ group "default" {
     "awcm-1668-mock",
     "awcm-mock",
     "awiki-index-page-lfi-mock",
+    "awstats-awredir-xss-mock",
     "awstats-mock",
     "awstats-rawlog-mock",
     "awstats-totals-mock",
@@ -463,6 +467,7 @@ group "default" {
     "coldfusion-debug-mode-mock",
     "coldfusion-formatjdbcurl-mock",
     "coldfusion-mock",
+    "coldfusion-probe-xss-mock",
     "coldusergroup-mock",
     "collabnet-svn-edge-mock",
     "collabtive-mock",
@@ -1156,6 +1161,7 @@ group "default" {
     "interspire-iem-mock",
     "interworx-2035-mock",
     "intramaps-application-xss-mock",
+    "inverseflow-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
@@ -2822,6 +2828,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
     "vicftps-mock",
@@ -3756,6 +3763,15 @@ target "advanced-guestbook-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "advanced-image-hosting-report-img-id-xss-mock" {
+  name       = "advanced-image-hosting-report-img-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advanced-image-hosting-report-img-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advanced-image-hosting-report-img-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "advantech-5152-mock" {
   name       = "advantech-5152-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4160,6 +4176,15 @@ target "amcrest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ampache-login-xss-mock" {
+  name       = "ampache-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ampache-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ampache-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "amsi-download-mock" {
   name       = "amsi-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4470,6 +4495,15 @@ target "apc-powerchute-contexthelp-mock" {
   context    = "../docker/apc-powerchute-contexthelp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-powerchute-contexthelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-powerchute-xss-mock" {
+  name       = "apc-powerchute-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-powerchute-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-powerchute-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5168,6 +5202,15 @@ target "awiki-index-page-lfi-mock" {
   context    = "../docker/awiki-index-page-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awiki-index-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awstats-awredir-xss-mock" {
+  name       = "awstats-awredir-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awstats-awredir-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awstats-awredir-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7417,6 +7460,15 @@ target "coldfusion-mock" {
   context    = "../docker/coldfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-probe-xss-mock" {
+  name       = "coldfusion-probe-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-probe-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-probe-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13623,6 +13675,15 @@ target "intramaps-application-xss-mock" {
   context    = "../docker/intramaps-application-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intramaps-application-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inverseflow-mock" {
+  name       = "inverseflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inverseflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inverseflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28524,6 +28585,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-cms-version-mock" {
+  name       = "viart-cms-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-cms-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-cms-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

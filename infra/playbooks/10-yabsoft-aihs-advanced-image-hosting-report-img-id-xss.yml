@@ -1,0 +1,10 @@
+---
+- name: "advanced-image-hosting-report-img-id-xss — AIH report XSS"
+  hosts: advanced_image_hosting_report_img_id_xss
+  gather_facts: false
+  vars:
+    cve_id: "advanced-image-hosting-report-img-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/yabsoft-aihs/advanced-image-hosting-report-img-id-xss.yaml"
+  roles:
+    - common_docker

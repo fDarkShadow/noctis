@@ -170,6 +170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
+## advanced-image-hosting-report-img-id-xss-mock
+- yabsoft-aihs/advanced-image-hosting-report-img-id-xss
+
 ## advantech-5152-mock
 - advantech/CVE-2017-5152
 
@@ -307,6 +310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## ampache-login-xss-mock
+- ampache/ampache-login-username-xss
+
 ## amsi-download-mock
 - amsi/amsi-download-file-read
 
@@ -416,6 +422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apc-powerchute-contexthelp-mock
 - apc/apc-powerchute-contexthelp-response-splitting
+
+## apc-powerchute-xss-mock
+- apc/powerchute-security-applet-referrer-xss
 
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
@@ -661,6 +670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## awiki-index-page-lfi-mock
 - awiki/awiki-index-page-lfi
+
+## awstats-awredir-xss-mock
+- awstats/awredir-xss
 
 ## awstats-mock
 - awstats/CVE-2006-3682
@@ -1435,6 +1447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
+
+## coldfusion-probe-xss-mock
+- coldfusion/coldfusion-probe-user-agent-xss
 
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
@@ -3591,6 +3606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## intramaps-application-xss-mock
 - intramaps/intramaps-application-aspx-xss
+
+## inverseflow-mock
+- inverseflow/xss-ticketview
 
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
@@ -8734,6 +8752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
+
+## viart-cms-version-mock
+- viart-shop/viart-cms-3-6-admin-articles-xss
 
 ## viart-shop-lfi-mock
 - viart-shop/viart-shop-admin-header-file-inclusion

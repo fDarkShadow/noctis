@@ -1,0 +1,104 @@
+# InverseFlow Help Desk 2.4 — ticketview.php 'email' parameter reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_InverseFlow_50344.nasl (OID 1.3.6.1.4.1.25623.1.0.103311).
+# That plugin sends a script payload; this feed proves the
+# reflection itself, read-only (a harmless random tag, never a script):
+#   0. Gate: login.php answers 200 with the InverseFlow login page (InverseFlow title/footer text) — site root and /inverseflow are tried.
+#   1. GET ticketview.php?email="><noctis-<random>> must return the tag unescaped (QoD 75).
+#      The InverseFlow gate keeps an echo server (reflecting any page) from matching.
+uid: b3f0a7c2-5d19-4e86-8a3b-2c7d9e1f4a60
+name: "InverseFlow ticketview.php email parameter reflected XSS"
+description: |
+  InverseFlow Help Desk 2.4 prints the email parameter of ticketview.php back in
+  the page without encoding it, so a crafted link runs script in the context of
+  the help desk site.
+
+  This check first confirms that login.php (at the site root and under
+  /inverseflow) is the InverseFlow login page. It then requests ticketview.php
+  with an email made of a quote, a closing bracket and a random, harmless HTML
+  tag, and confirms the page repeats that markup verbatim. Nothing is changed on
+  the server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [inverseflow, helpdesk, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/50344"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ payload: "\"><" + t + ">", enc: "%22%3E%3C" + t + "%3E" }
+    store_as: sc
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["", "/inverseflow"]
+      var: base
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/login.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: gate
+
+  - id: check-gate
+    action: script
+    code: |
+      let ok = gate.status == 200 && type_of(gate.body) == "string"
+        && stridx(gate.body, "InverseFlow Help Desk User Login") >= 0
+        && stridx(gate.body, "InverseFlow. All Rights Reserved") >= 0;
+      #{ ok: ok }
+    store_as: g
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/ticketview.php?email={{sc.enc}}&id=1"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: check-probe
+    action: script
+    code: |
+      let hit = g.ok && probe.status == 200 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.payload) >= 0;
+      #{ hit: hit, found: if hit { "REFLECTED" } else { "" } }
+    store_as: pr
+
+  - id: report
+    action: match
+    source: pr.found
+    pattern: "^REFLECTED$"
+    condition: "pr.hit"
+    on_match:
+      finding:
+        title: "InverseFlow ticketview.php email parameter reflected XSS"
+        description: "{{base}}/ticketview.php repeats the email parameter unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/ticketview.php?email={{sc.payload}} answered {{probe.status}} containing the markup verbatim"
+        remediation: "Encode the email parameter of ticketview.php before printing it, or filter its input."
+      stop: true

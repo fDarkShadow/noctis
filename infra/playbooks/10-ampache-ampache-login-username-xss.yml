@@ -1,0 +1,10 @@
+---
+- name: "ampache-login-username-xss — Ampache login.php username parameter reflected XSS"
+  hosts: ampache_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "ampache-login-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ampache/ampache-login-username-xss.yaml"
+  roles:
+    - common_docker
