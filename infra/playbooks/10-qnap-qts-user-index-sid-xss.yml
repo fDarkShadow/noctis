@@ -1,0 +1,10 @@
+---
+- name: "user-index-sid-xss — QNAP Turbo NAS user_index.cgi reflected cross-site scripting"
+  hosts: qnapx_xss
+  gather_facts: false
+  vars:
+    cve_id: "user-index-sid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qnap-qts/user-index-sid-xss.yaml"
+  roles:
+    - common_docker

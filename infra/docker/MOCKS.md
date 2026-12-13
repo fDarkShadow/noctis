@@ -950,6 +950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## breakcalendar-version-mock
+- breakcalendar/breakcalendar-xss-version
+
 ## brekeke-pbx-mock
 - brekeke-pbx/CVE-2010-2114
 
@@ -7199,6 +7202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-qts-mock
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
+
+## qnap-user-index-xss-mock
+- qnap-qts/user-index-sid-xss
 
 ## qnap-viostor-0142-mock
 - qnap-viostor/CVE-2013-0142
