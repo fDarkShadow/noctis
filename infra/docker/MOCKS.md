@@ -1109,6 +1109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 
+## conceptronic-nas-mock
+- conceptronic/conceptronic-nas-log-cgi-traversal
+
 ## concrete5-mock
 - concrete5/CVE-2014-5107
 

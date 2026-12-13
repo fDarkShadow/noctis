@@ -354,6 +354,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "conceptronic-nas-mock",
     "concrete5-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
@@ -5529,6 +5530,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "conceptronic-nas-mock" {
+  name       = "conceptronic-nas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/conceptronic-nas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/conceptronic-nas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
