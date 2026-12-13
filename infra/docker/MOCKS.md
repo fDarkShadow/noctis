@@ -7798,6 +7798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
 
+## wp-browser-rejector-lfi-mock
+- wordpress/wp-browser-rejector-wppath-local-file-inclusion
+
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
 
