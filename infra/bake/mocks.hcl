@@ -54,6 +54,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
+    "advanced-image-hosting-report-img-id-xss-mock",
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
@@ -3757,6 +3758,15 @@ target "advanced-guestbook-mock" {
   context    = "../docker/advanced-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advanced-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advanced-image-hosting-report-img-id-xss-mock" {
+  name       = "advanced-image-hosting-report-img-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advanced-image-hosting-report-img-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advanced-image-hosting-report-img-id-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
