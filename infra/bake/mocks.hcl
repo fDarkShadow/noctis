@@ -558,6 +558,7 @@ group "default" {
     "delegate-mock",
     "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
+    "dell-foundation-services-service-tag-disclosure-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
@@ -1029,6 +1030,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
     "httpcombiner-mock",
@@ -3102,6 +3104,7 @@ group "default" {
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
+    "zenworks-mobile-xss-mock",
     "zeroblog-mock",
     "zeroboard-0495-mock",
     "zeroboard-mock",
@@ -8135,6 +8138,15 @@ target "dell-equallogic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-foundation-services-service-tag-disclosure-mock" {
+  name       = "dell-foundation-services-service-tag-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-foundation-services-service-tag-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-foundation-services-service-tag-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-kvm-default-credentials-mock" {
   name       = "dell-kvm-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12352,6 +12364,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-cookie-httponly-attribute-mock" {
+  name       = "http-cookie-httponly-attribute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-cookie-httponly-attribute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-cookie-httponly-attribute-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30909,6 +30930,15 @@ target "zenworks-mobile-1082-mock" {
   context    = "../docker/zenworks-mobile-1082-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenworks-mobile-1082-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenworks-mobile-xss-mock" {
+  name       = "zenworks-mobile-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenworks-mobile-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenworks-mobile-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

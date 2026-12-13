@@ -1,0 +1,107 @@
+# Dell Foundation Services — unauthenticated service tag disclosure through the REST API
+#
+# Dell Foundation Services (listening on TCP 7779 behind Microsoft HTTPAPI) answers its capabilities REST endpoint
+# without authentication, which returns the Dell service tag (the device serial number) as a JSON string.
+#
+# Detection (QoD 75, read-only): the server must be Microsoft-HTTPAPI and answer GET / with a 404; then
+# GET /Dell%20Foundation%20Services/eDell/IeDellCapabilitiesApi/REST/ServiceTag must return 200 application/json
+# whose body is one quoted alphanumeric string, while the same prefix with a random method name must not.
+# The service tag is not copied into the finding: only that a tag was returned.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_dell_service_tag_info_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random method name, and the tag value is withheld.
+uid: d4780693-6f16-4988-953f-5fbff9f1352b
+name: "Dell Foundation Services service tag information disclosure"
+description: |
+  The REST API of Dell Foundation Services returns the Dell service tag of the device to any unauthenticated
+  client, which allows the device to be identified and its warranty and support data to be looked up.
+
+  This check confirms the Microsoft HTTPAPI server and its 404 answer to the root, then requests the ServiceTag
+  method of the capabilities API and reports the issue when the reply is a 200 JSON body made of a single quoted
+  alphanumeric string, while a request for a random method name of the same API does not. The tag itself is not
+  recorded in the finding. Nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [dell, dell-foundation-services, information-disclosure]
+services: [http, https]
+ports: [7779]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2015/gb_dell_service_tag_info_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let api = "/Dell%20Foundation%20Services/eDell/IeDellCapabilitiesApi/REST/";
+      #{ tag: api + "ServiceTag", ctl: api + "Noctis" + rand_hex(6) }
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-tag
+    action: set_var
+    var_name: tag
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: root
+
+  - id: read-tag
+    action: http_request
+    method: GET
+    path: "{{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "root.status == 404"
+    store_as: tag
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "tag.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hdr = |r, k| if type_of(r.headers) == "map" && type_of(r.headers[k]) == "string" { r.headers[k] } else { "" };
+      let hit = |r| r.status == 200 && stridx(hdr.call(r, "content-type"), "application/json") >= 0 && type_of(r.body) == "string" && ereg("^\\s*\"[A-Za-z0-9]+\"\\s*$", r.body);
+      #{ ok: root.status == 404 && stridx(hdr.call(root, "server"), "Microsoft-HTTPAPI") >= 0 && hit.call(tag) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Dell Foundation Services service tag information disclosure"
+        description: "The Dell Foundation Services REST API returned the Dell service tag of the device without authentication, while a request for a random method name of the same API did not: the device serial number is disclosed."
+        remediation: "Update or remove Dell Foundation Services, or block access to its port (TCP 7779) from untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /Dell%20Foundation%20Services/eDell/IeDellCapabilitiesApi/REST/ServiceTag returned a 200 JSON string on a Microsoft-HTTPAPI server (value withheld)"
+      stop: true

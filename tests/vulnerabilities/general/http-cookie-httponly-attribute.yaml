@@ -1,0 +1,78 @@
+# Cookies set without the HttpOnly attribute
+#
+# A cookie sent without the HttpOnly attribute can be read by script running in the page, so a cross-site scripting
+# flaw can steal the session it carries.
+#
+# Detection (QoD 70, read-only): GET / and read every Set-Cookie header of the reply (the raw response is parsed, so
+# several cookies are all seen); the issue is reported when at least one lacks the HttpOnly attribute. Only the cookie
+# names reach the finding, never their values.
+#
+# Source: Greenbone/OpenVAS NASL 2014/sw_missing_httponly_cookie_attribute.nasl (OID 1.3.6.1.4.1.25623.1.0.105925,
+# GPL-2.0-only). No CVE is assigned to this check. Difference: the attribute is matched as a whole token, so a
+# cookie whose value merely contains the text "httponly" is not counted as protected, and cookie values are never
+# copied into the finding.
+uid: f85446b5-432c-471d-bda2-bfeca6a0c058
+name: "Cookie set without the HttpOnly attribute"
+description: |
+  A cookie that a web service sets without the HttpOnly attribute can be read by script running in the page, which
+  lets a cross-site scripting flaw steal the session or preference it carries.
+
+  This check requests the root page and reads every Set-Cookie header of the reply. It reports the issue when at
+  least one cookie has no HttpOnly attribute and lists the names of those cookies, never their values. Nothing is
+  written to the target.
+cves: []
+severity: medium
+category: hardening
+confidence_base: 0.30
+tags: [http, cookie, hardening, owasp]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-community/HttpOnly"
+# Greenbone/OpenVAS NASL: 2014/sw_missing_httponly_cookie_attribute.nasl
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {connected: false, banner: ""}
+
+  - id: fetch
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if root.connected && type_of(root.banner) == "string" { root.banner } else { "" };
+      let names = [];
+      let list = "";
+      for raw in split(b, "\n") {
+        let l = ereg_replace("\r$", "", raw);
+        if l == "" { break; }
+        if ereg("^set-cookie[ \t]*:", l, true) && !ereg(";[ \t]*httponly[ \t]*(;|$)", l, true) {
+          let n = ereg_replace("^set-cookie[ \t]*:[ \t]*([^=;]*).*$", "$1", l, true);
+          names.push(n);
+          list = if list == "" { n } else { list + ", " + n };
+        }
+      }
+      #{ ok: names.len() > 0, names: names.len().to_string() + " cookie(s): " + list }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cookie set without the HttpOnly attribute"
+        description: "The web service sets at least one cookie without the HttpOnly attribute, so script running in the page can read it and a cross-site scripting flaw can steal what it carries."
+        remediation: "Add the HttpOnly attribute to every cookie that script does not need to read (and consider Secure and SameSite as well)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Set-Cookie without HttpOnly: {{v.names}}"
