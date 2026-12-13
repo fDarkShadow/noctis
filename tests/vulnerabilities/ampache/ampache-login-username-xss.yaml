@@ -1,0 +1,83 @@
+# Ampache login.php username parameter reflected cross-site scripting (no CVE)
+#
+# login.php of Ampache (up to 3.5.4) writes the username parameter into the login form without encoding it, so a value
+# that closes the attribute and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): GET /login.php (also under /Ampache and /demo) with
+# username="><script>alert(<token>)</script>", where <token> is random. The reply must be a 200 that carries that script
+# element unescaped and an Ampache page title, so echo servers that reflect every parameter into unrelated pages are
+# not reported (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_ampache_xss_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker, one request per path.
+uid: 46a1b18f-c143-4454-910f-0a3a08019f56
+name: "Ampache login.php username parameter reflected cross-site scripting"
+description: |
+  The login.php page of Ampache returns the username parameter inside the login form without encoding it, which allows
+  script injection into the page of a user who follows a crafted link.
+
+  This check requests login.php with a username value that closes the attribute and opens a script element with a
+  random marker, and reports the application when the 200 reply carries that element unescaped on an Ampache page.
+  Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ampache, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://ampache.org/"
+  # OpenVAS/Greenbone NASL 2011/gb_ampache_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /login.php
+        - path: /Ampache/login.php
+        - path: /demo/login.php
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.path}}?username=%22%3E%3Cscript%3Ealert({{g.tok}})%3C/script%3E%22"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "\"><script>alert(" + g.tok + ")</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) && ereg("(?i)<title>\\s*Ampache", b) }
+    store_as: m
+
+  - id: report
+    action: match
+    source: m.ok
+    pattern: "^true$"
+    condition: "m.ok"
+    on_match:
+      finding:
+        title: "Ampache reflected cross-site scripting: {{item.path}}"
+        description: "{{item.path}} returned the username parameter as an unescaped script element inside the login form of an Ampache page."
+        remediation: "Update Ampache to a release later than 3.5.4."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.path}} with a marker script element in username on port {{port}} returned the element unescaped"
+      stop: true
