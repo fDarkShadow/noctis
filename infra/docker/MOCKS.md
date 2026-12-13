@@ -2306,6 +2306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eclipse-help-7271-mock
 - eclipse-ide/CVE-2008-7271
 
+## ecoder-edit-mode-xss-mock
+- ecoder/ecoder-edit-mode-xss
+
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
 
