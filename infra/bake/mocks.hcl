@@ -2649,6 +2649,7 @@ group "default" {
     "webmedia-explorer-mock",
     "webmin-mock",
     "webnms-mock",
+    "weborf-mock",
     "webpagetest-gettext-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
@@ -26649,6 +26650,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weborf-mock" {
+  name       = "weborf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weborf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weborf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
