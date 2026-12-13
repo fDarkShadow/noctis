@@ -682,6 +682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brewthology-mock
 - brewthology/brewthology-beerxml-sqli
 
+## brickcom-camera-mock
+- brickcom/brickcom-default-credentials
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
