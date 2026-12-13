@@ -1,0 +1,10 @@
+---
+- name: "musicbox-index-search-xss — Musicbox index.php search term reflected cross-site scripting"
+  hosts: musicbox_index_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "musicbox-index-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/musicbox/musicbox-index-search-xss.yaml"
+  roles:
+    - common_docker

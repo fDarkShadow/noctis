@@ -1,0 +1,98 @@
+# Serendipity (research display module) — SQL injection in research_display.php (ID parameter)
+#
+# research_display.php inserts the ID parameter into a query without escaping, so a UNION ALL SELECT over its
+# 7 columns returns attacker-chosen values in the page. BID 49395, no NVD CVE assigned here.
+#
+# Detection (QoD 75): GET <dir>/research_display.php?ID=-null+UNiON+ALL+SELECT+null,null,null,0x<hex token>,
+# null,null,null must return the decoded random token (it is only sent as a hex literal, so a page that echoes
+# the URL cannot contain it as text). A control request with a plain ID=1 must NOT return it. Only a random
+# marker is selected; no stored data is read.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_serendipity_sqli_49395.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed string, the plain-ID control, and a directory
+# loop instead of relying on an earlier application fingerprint.
+uid: c83e5a07-4f19-4d62-b9a0-1d7f6e2b8c35
+name: "Serendipity research_display.php ID parameter SQL injection"
+description: |
+  Detects the SQL injection in the ID parameter of research_display.php.
+
+  The test sends a UNION ALL SELECT over the 7 columns of the page query that selects a random token, given as
+  a hex literal, as its fourth column and reports the finding when the decoded token comes back in the page. A
+  control request with ID=1 must not return it. Only the random token is selected; no stored data is read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [serendipity, php, sqli, union]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, inj: "-null+UNiON+ALL+SELECT+null,null,null,0x" + hexstr(t) + ",null,null,null" }
+    store_as: q
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/research", "/serendipity"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/research_display.php?ID={{q.inj}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/research_display.php?ID=1"
+    condition: 'inj.status == 200 && type_of(inj.body) == "string" && stridx(inj.body, q.tok) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      #{ ok: stridx(inj.body, q.tok) >= 0 && stridx(ctl.body, q.tok) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Serendipity research_display.php ID parameter SQL injection"
+        description: "A UNION ALL SELECT placed in the ID parameter of research_display.php returned the random token it selected, while ID=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read the database."
+        remediation: "Apply the vendor fix or remove the module; cast the ID parameter to an integer before it reaches the query."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/research_display.php?ID=-null UNiON ALL SELECT null,null,null,0x<token>,... returned the token on port {{port}}; ID=1 did not"
+      stop: true
