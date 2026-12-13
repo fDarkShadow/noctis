@@ -9828,6 +9828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yapig-mock
 - yapig/yapig-multiple-flaws
 
+## yapig-version-mock
+- yapig/yapig-version-password-directory-access
+
 ## yawcam-mock
 - yawcam/CVE-2005-1230
 - yawcam/CVE-2017-17662
