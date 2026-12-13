@@ -7385,6 +7385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartweares-home-easy-data-dat-disclosure-mock
+- smartweares/smartweares-home-easy-data-dat-disclosure
+
 ## smartweares-home-easy-system-page-auth-bypass-mock
 - smartweares/smartweares-home-easy-system-page-auth-bypass
 

@@ -1,0 +1,10 @@
+---
+- name: "smartweares-home-easy-data-dat-disclosure — Smartweares HOME easy data.dat session information disclosure"
+  hosts: smartweares_home_easy_data_dat_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "smartweares-home-easy-data-dat-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smartweares/smartweares-home-easy-data-dat-disclosure.yaml"
+  roles:
+    - common_docker
