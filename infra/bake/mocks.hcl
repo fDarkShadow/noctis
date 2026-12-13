@@ -2726,6 +2726,7 @@ group "default" {
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
+    "zebra-printserver-telnet-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
@@ -27160,6 +27161,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zebra-printserver-telnet-mock" {
+  name       = "zebra-printserver-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zebra-printserver-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zebra-printserver-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

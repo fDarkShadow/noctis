@@ -2980,6 +2980,7 @@
   "zabbix/locales-extlang-code-injection.yaml": "9a9706c4c631bd40d21c4be5cff58ca99c9a6e7c3511ccb681b31df4e61002fb",
   "zabbix/popup-bitem-itemid-sqli.yaml": "1563918b798dedf1a56032ebc65ce7c814edfa31b164d14f356814678fd829c2",
   "zavio/CVE-2013-2567.yaml": "454f8416edf69c921b16061858429d7cd1f1ffb3b95b5af6ba77cb678d3aaef7",
+  "zebra-printserver/zebra-printserver-telnet-default-password.yaml": "e8afe4783371f3e02897a2813fa081efb10bc10ae9ad47ca1fbbe87afa8b3270",
   "zen-cart/CVE-2009-2254.yaml": "5451dfb02de6f336cd96f8f11395e6d18d38ee3bc355769b9d5afc507fdfe8a0",
   "zen-cart/CVE-2009-4321.yaml": "ed796ed4c9292ea3cf65522b1ebe0f80d901588ac32c6b56433909d8f3c39ef0",
   "zen-load-balancer/zen-load-balancer-config-disclosure.yaml": "9058222d2952aff1ff52286aba6eccda99a5dbf6a6046ef795eb8fc65c77a0a1",
