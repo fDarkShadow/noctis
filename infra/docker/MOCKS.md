@@ -725,6 +725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
+## betsy-ress-page-lfi-mock
+- betsy/betsy-ress-page-lfi
+
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
 
@@ -4560,6 +4563,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137
 
+## minalic-encoded-traversal-mock
+- minalic/minalic-encoded-traversal
+
 ## mini-httpd-mock
 - mini-httpd/CVE-2015-1548
 
@@ -5774,6 +5780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pearl-ip-camera-mock
 - pearl-ip-camera/pearl-ip-camera-default-credentials
 
+## pecio-cms-xss-mock
+- pecio-cms/search-term-xss
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
@@ -6286,6 +6295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
+
+## plesk-help-servlet-mock
+- plesk/plesk-help-servlet-locale-file-read
 
 ## plesk-relay-xxe-mock
 - plesk/plesk-relay-saml-xxe
@@ -9015,6 +9027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xataface-dataface-lfi-mock
 - xataface/xataface-dataface-action-local-file-inclusion
+
+## xboard-view-post-lfi-mock
+- xboard/xboard-view-post-lfi
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455

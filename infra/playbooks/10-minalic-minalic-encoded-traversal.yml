@@ -1,0 +1,10 @@
+---
+- name: "minalic-encoded-traversal — minaliC encoded path traversal"
+  hosts: minalic_encoded_traversal
+  gather_facts: false
+  vars:
+    cve_id: "minalic-encoded-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/minalic/minalic-encoded-traversal.yaml"
+  roles:
+    - common_docker

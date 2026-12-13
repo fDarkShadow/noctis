@@ -231,6 +231,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "betsy-ress-page-lfi-mock",
     "beward-fileread-mock",
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
@@ -1472,6 +1473,7 @@ group "default" {
     "milesight-default-credentials-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "minalic-encoded-traversal-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
@@ -1865,6 +1867,7 @@ group "default" {
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
+    "pecio-cms-xss-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -2031,6 +2034,7 @@ group "default" {
     "play-framework-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
@@ -2913,6 +2917,7 @@ group "default" {
     "xampp-webdav-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
+    "xboard-view-post-lfi-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -5063,6 +5068,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "betsy-ress-page-lfi-mock" {
+  name       = "betsy-ress-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/betsy-ress-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/betsy-ress-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16177,6 +16191,15 @@ target "milw0rm-clone-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minalic-encoded-traversal-mock" {
+  name       = "minalic-encoded-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minalic-encoded-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minalic-encoded-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mini-httpd-mock" {
   name       = "mini-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19695,6 +19718,15 @@ target "pearl-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pecio-cms-xss-mock" {
+  name       = "pecio-cms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pecio-cms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pelco-videoxpert-mock" {
   name       = "pelco-videoxpert-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21183,6 +21215,15 @@ target "plesk-4878-mock" {
   context    = "../docker/plesk-4878-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-4878-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-help-servlet-mock" {
+  name       = "plesk-help-servlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-help-servlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-help-servlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29072,6 +29113,15 @@ target "xataface-dataface-lfi-mock" {
   context    = "../docker/xataface-dataface-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xataface-dataface-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xboard-view-post-lfi-mock" {
+  name       = "xboard-view-post-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xboard-view-post-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xboard-view-post-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

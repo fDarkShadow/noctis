@@ -1,0 +1,10 @@
+---
+- name: "xboard-view-post-lfi — xBoard view.php post parameter local file inclusion"
+  hosts: xboard_view_post_lfi
+  gather_facts: false
+  vars:
+    cve_id: "xboard-view-post-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xboard/xboard-view-post-lfi.yaml"
+  roles:
+    - common_docker
