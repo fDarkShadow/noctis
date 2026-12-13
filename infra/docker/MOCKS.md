@@ -8409,6 +8409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli
 
+## vbulletin-vb-test-mock
+- vbulletin/vbulletin-vb-test-accessible
+
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
 

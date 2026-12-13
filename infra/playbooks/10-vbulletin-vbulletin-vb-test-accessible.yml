@@ -1,0 +1,10 @@
+---
+- name: "vbulletin-vb-test-accessible — vBulletin vb_test.php accessible"
+  hosts: vbulletin_vb_test_accessible
+  gather_facts: false
+  vars:
+    cve_id: "vbulletin-vb-test-accessible"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vbulletin/vbulletin-vb-test-accessible.yaml"
+  roles:
+    - common_docker
