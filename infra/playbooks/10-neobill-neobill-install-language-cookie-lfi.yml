@@ -1,0 +1,10 @@
+---
+- name: "neobill-install-language-cookie-lfi — NeoBill install language cookie LFI"
+  hosts: neobill_install_lfi
+  gather_facts: false
+  vars:
+    cve_id: "neobill-install-language-cookie-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/neobill/neobill-install-language-cookie-lfi.yaml"
+  roles:
+    - common_docker
