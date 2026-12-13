@@ -5368,6 +5368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 
+## officewatch-traversal-mock
+- officewatch/officewatch-directory-traversal
+
 ## offiria-2689-mock
 - offiria/CVE-2014-2689
 
@@ -7882,6 +7885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
+## todoyu-jscalendar-xss-mock
+- todoyu/jscalendar-test-xss
+
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
@@ -8022,6 +8028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
+## trixbox-panel-variables-disclosure-mock
+- fonality-trixbox/trixbox-panel-variables-disclosure
+
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
 
@@ -8147,6 +8156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## uptime-firsttime-mock
+- uptime/uptime-firsttimelogin-auth-bypass
+
 ## urcs-mock
 - urcs/urcs-server-backdoor
 
@@ -8165,6 +8177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
+
+## vanilla-forum-lfi-mock
+- vanilla/vanilla-forum-p-local-file-inclusion
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
@@ -8613,6 +8628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whizzy-cms-index-traversal-mock
 - whizzy-cms/whizzy-cms-index-traversal
+
+## whmcs-cart-templatefile-traversal-mock
+- whmcs/whmcs-cart-templatefile-traversal
 
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli

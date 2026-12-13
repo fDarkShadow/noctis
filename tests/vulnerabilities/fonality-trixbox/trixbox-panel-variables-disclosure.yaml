@@ -1,0 +1,103 @@
+# trixbox — information disclosure through the Flash operator panel variables file
+#
+# The trixbox web interface serves /panel/variables.txt, a plain-text dump of the Asterisk operator panel settings
+# (manager interface host, port and credentials), to anyone who requests it.
+#
+# Detection (QoD 75, read-only): GET /user/index.php must carry the trixbox user-mode page title
+# "<TITLE>trixbox - User Mode</TITLE>"; then GET /panel/variables.txt must answer 200 with a text/plain body that
+# mentions Asterisk, while a random missing file of /panel/ must not.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_trixbox_info_disc_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random missing file rules out catch-all servers.
+uid: 9584c279-3c0e-45e2-82d8-e5d9a9158457
+name: "trixbox panel variables.txt information disclosure"
+description: |
+  The trixbox web interface exposes /panel/variables.txt, which holds the configuration of the Asterisk operator
+  panel, to unauthenticated users.
+
+  This check first confirms the target is trixbox from the title of /user/index.php, then requests
+  /panel/variables.txt and reports the issue when the reply is a 200 text/plain body that mentions Asterisk, while a
+  request for a random missing file of /panel/ does not. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [trixbox, asterisk, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_trixbox_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/panel/noctis" + rand_hex(6) + ".txt" }
+
+  - id: init-idp
+    action: set_var
+    var_name: idp
+    var_value: {status: 0, body: ""}
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: identify
+    action: http_request
+    method: GET
+    path: "/user/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: idp
+
+  - id: read-vars
+    action: http_request
+    method: GET
+    path: "/panel/variables.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "idp.status == 200 && type_of(idp.body) == \"string\" && stridx(idp.body, \"<TITLE>trixbox - User Mode</TITLE>\") >= 0"
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ct = if type_of(resp.headers) == "map" && type_of(resp.headers["content-type"]) == "string" { resp.headers["content-type"] } else { "" };
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "Asterisk") >= 0;
+      #{ ok: hit.call(resp) && stridx(ct, "text/plain") >= 0 && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "trixbox panel variables.txt information disclosure"
+        description: "The trixbox operator panel settings file /panel/variables.txt was returned to an unauthenticated request, while a request for a random missing file of the same folder was not: the Asterisk configuration it holds is disclosed."
+        remediation: "Restrict access to /panel/variables.txt (or update trixbox) so that the file is not served to unauthenticated users."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /panel/variables.txt returned a 200 text/plain body mentioning Asterisk on a trixbox host"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "whmcs-cart-templatefile-traversal — WHMCS cart templatefile traversal"
+  hosts: whmcs_cart_templatefile_traversal
+  gather_facts: false
+  vars:
+    cve_id: "whmcs-cart-templatefile-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/whmcs/whmcs-cart-templatefile-traversal.yaml"
+  roles:
+    - common_docker
