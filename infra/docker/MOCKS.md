@@ -3137,6 +3137,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4769
 - httpdx/CVE-2009-4770
 - httpdx/httpdx-1-5-2-user-format-string
+- httpdx/httpdx-1-5-space-character-file-disclosure
 
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
@@ -5631,6 +5632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
 
+## oscommerce-uninstall-lfi-mock
+- oscommerce/oscommerce-uninstall-module-lfi
+
 ## oscommerce-unprotected-admin-mock
 - oscommerce/unprotected-admin
 
@@ -7480,6 +7484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
 
+## syncrify-mock
+- syncrify/syncrify-security-bypass-version
+
 ## syndeocms-scroll-mock
 - syndeocms/syndeocms-scroll-page-xss
 
@@ -7823,6 +7830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trac-mock
 - trac/CVE-2005-3980
 
+## trac-tracd-mock
+- trac/trac-tracd-ticket-validation-bypass
+
 ## traffic-analyzer-3526-mock
 - wordpress/CVE-2013-3526
 
@@ -8023,6 +8033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-7808-mock
 - vbulletin/CVE-2015-7808
+
+## vbulletin-faq-disclosure-mock
+- vbulletin/faq-database-settings-disclosure
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
@@ -8496,6 +8509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## wondercms-page-lfi-mock
+- wondercms/wondercms-page-lfi
 
 ## wonderdesk-1788-mock
 - wonderdesk/CVE-2012-1788
@@ -9180,6 +9196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeeways-cms-createpdf-file-read-mock
 - zeeways-cms/zeeways-cms-createpdf-file-read
+
+## zen-cart-loader-lfi-mock
+- zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254

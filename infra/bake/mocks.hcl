@@ -1818,6 +1818,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
     "ossim-download-mock",
@@ -2412,6 +2413,7 @@ group "default" {
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
+    "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
@@ -2523,6 +2525,7 @@ group "default" {
     "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
     "trac-mock",
+    "trac-tracd-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
@@ -2586,6 +2589,7 @@ group "default" {
     "vbulletin-6129-mock",
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
+    "vbulletin-faq-disclosure-mock",
     "vbulletin-forumrunner-mock",
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
@@ -2741,6 +2745,7 @@ group "default" {
     "wisegiga-nas-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
+    "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
@@ -2966,6 +2971,7 @@ group "default" {
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
+    "zen-cart-loader-lfi-mock",
     "zen-cart-mock",
     "zen-cart-redirect-goto-open-redirect-mock",
     "zen-load-balancer-config-mock",
@@ -19280,6 +19286,15 @@ target "oscommerce-session-fixation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-uninstall-lfi-mock" {
+  name       = "oscommerce-uninstall-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-uninstall-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-uninstall-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-unprotected-admin-mock" {
   name       = "oscommerce-unprotected-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24585,6 +24600,15 @@ target "symphony-retrieve-password-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "syncrify-mock" {
+  name       = "syncrify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syncrify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syncrify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syndeocms-scroll-mock" {
   name       = "syndeocms-scroll-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25580,6 +25604,15 @@ target "trac-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trac-tracd-mock" {
+  name       = "trac-tracd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trac-tracd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trac-tracd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "traffic-analyzer-3526-mock" {
   name       = "traffic-analyzer-3526-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26143,6 +26176,15 @@ target "vbulletin-7808-mock" {
   context    = "../docker/vbulletin-7808-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-7808-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-faq-disclosure-mock" {
+  name       = "vbulletin-faq-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-faq-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-faq-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27530,6 +27572,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wondercms-page-lfi-mock" {
+  name       = "wondercms-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wondercms-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wondercms-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29554,6 +29605,15 @@ target "zeeways-cms-createpdf-file-read-mock" {
   context    = "../docker/zeeways-cms-createpdf-file-read-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeeways-cms-createpdf-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-loader-lfi-mock" {
+  name       = "zen-cart-loader-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-loader-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-loader-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

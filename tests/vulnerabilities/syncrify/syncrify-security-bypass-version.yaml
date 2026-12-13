@@ -1,0 +1,92 @@
+# Syncrify <= 2.1 build 415 multiple remote security bypass vulnerabilities (no CVE)
+#
+# Syncrify, the web-based incremental backup server of Synametrics, up to 2.1 build 415 has several security bypass
+# weaknesses that allow access to protected functions. The fixed release is 2.1 build 420.
+#
+# Detection (read-only, QoD 70, version only): the login page (/app, then /) must carry the Syncrify and Synametrics
+# strings and the "Version: <x.y> - build <n>" line; versions up to 2.1 build 415 are reported. No bypass is attempted:
+# the weaknesses are not benignly provable without an account.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_syncrify_43333.nasl (GPL-2.0-only).
+uid: c1d4f7a2-3b58-4e96-8a07-5f2e9b6d1c34
+name: "Syncrify <= 2.1 build 415 security bypass vulnerabilities"
+description: |
+  Detects a Syncrify backup server whose version is 2.1 build 415 or older, which is affected by several remote
+  security bypass vulnerabilities.
+
+  The check requests the login page, requires the Syncrify product strings and reads the version and build number
+  printed on it, then reports versions up to 2.1 build 415. It is a version check: no bypass is attempted.
+cves: []
+cvss: 5.0
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [syncrify, backup, security-bypass, version]
+services: [http, https]
+ports: [5800]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: ""}
+
+  - id: app
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/app"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    condition: "!(page.status == 200 && stridx(page.body, \"Syncrify\") >= 0)"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: ver
+    code: |
+      let b = "";
+      if page.status == 200 && stridx(page.body, "Syncrify") >= 0 { b = page.body; }
+      else if root.status == 200 && stridx(root.body, "Syncrify") >= 0 { b = root.body; }
+      let m = eregmatch("(?i)Version:\\s*([0-9]+)\\.([0-9]+)(?:\\.[0-9]+)?\\s*-\\s*build\\s*([0-9]+)", b);
+      let out = #{ vuln: false, text: "" };
+      if b != "" && stridx(b, "Synametrics") >= 0 && m.len() > 3 {
+        let maj = int(m[1]);
+        let min = int(m[2]);
+        let bld = int(m[3]);
+        out.text = m[1] + "." + m[2] + " build " + m[3];
+        out.vuln = maj < 2 || (maj == 2 && (min < 1 || (min == 1 && bld <= 415)));
+      }
+      out
+
+  - id: report
+    action: match
+    source: ver.vuln
+    pattern: "^true$"
+    condition: "ver.vuln"
+    on_match:
+      finding:
+        title: "Syncrify {{ver.text}} security bypass vulnerabilities"
+        description: "The Syncrify login page on port {{port}} reports version {{ver.text}}, which is 2.1 build 415 or older and is affected by several remote security bypass vulnerabilities."
+        remediation: "Update Syncrify to 2.1 build 420 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Syncrify login page reports version {{ver.text}}"
