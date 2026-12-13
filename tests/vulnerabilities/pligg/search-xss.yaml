@@ -19,7 +19,6 @@ description: |
   page repeats that markup verbatim. Nothing is changed on the server and no
   script is sent.
 cves: []
-cvss: 4.3
 severity: medium
 confidence_base: 0.30
 category: xss
