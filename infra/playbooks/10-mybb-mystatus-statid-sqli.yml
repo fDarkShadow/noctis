@@ -1,0 +1,10 @@
+---
+- name: "mystatus-statid-sqli — MyBB MyStatus statid SQL injection"
+  hosts: mybb_mystatus
+  gather_facts: false
+  vars:
+    cve_id: "mystatus-statid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mystatus-statid-sqli.yaml"
+  roles:
+    - common_docker

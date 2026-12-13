@@ -1,0 +1,10 @@
+---
+- name: "Serendipity research_display.php ID parameter SQL injection"
+  hosts: serendipity_research_display_sqli
+  gather_facts: false
+  vars:
+    cve_id: "research-display-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/serendipity-research/research-display-sqli.yaml"
+  roles:
+    - common_docker

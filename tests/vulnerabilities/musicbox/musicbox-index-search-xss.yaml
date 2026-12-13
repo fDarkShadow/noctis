@@ -1,0 +1,118 @@
+# Musicbox <= 3.7 index.php search term reflected XSS (no CVE)
+#
+# index.php?in=song&action=search prints the term parameter into the page without encoding it, so
+# term="><script>alert('<marker>')</script> puts the script into the reply.
+#
+# Detection (QoD 75): index.php must answer with a page titled "Musicbox", and the request of the NVT with a random
+# marker in the alert must return the injected script unescaped with HTTP 200. Control: the same payload on a script
+# that is not index.php must not be reflected, so servers that echo every URL are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_musicbox_sql_n_xss_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# random marker instead of document.cookie and echo-everything control. The SQL injection half of the NVT title is
+# not tested (the NVT checks only the XSS).
+uid: 9da75921-2557-4048-a09e-38d53d9416d0
+name: "Musicbox index.php search term reflected cross-site scripting"
+description: |
+  Musicbox 3.7 and earlier prints the term parameter of its song search into the page without encoding it, which lets
+  an attacker run script in the browser of a user who follows a crafted link.
+
+  This check opens index.php under /musicbox and the web root to recognise Musicbox (page title), then requests
+  index.php?in=song&action=search with a script element carrying a random marker in term. It reports the application
+  when that script comes back unescaped. The same payload on another script name must not be reflected, so servers
+  that echo every URL are not reported.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [musicbox, xss, reflected, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "\"><script>alert('" + t + "')</script>", ctl: "noctis" + rand_hex(4) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/musicbox", ""]
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "page.status == 200 && stridx(page.body, \"<title>Musicbox\") >= 0"
+    send: "GET {{dir}}/index.php?in=song&term={{g.inj}}&action=search&start=0 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cal = page.status == 200 && stridx(pb, "<title>Musicbox") >= 0;
+      #{ ok: cal && r.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, g.inj) >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET {{dir}}/{{g.ctl}}.php?in=song&term={{g.inj}}&action=search&start=0 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && stridx(b, g.inj) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Musicbox index.php search term reflected cross-site scripting"
+        description: "A script element sent in the term parameter of the Musicbox song search came back unescaped in the reply, while the same payload on another script name was not reflected."
+        remediation: "Upgrade Musicbox to a release that encodes the search term, or replace it, and restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?in=song&action=search with a script element carrying a random marker in term returned the script unescaped"
+      stop: true

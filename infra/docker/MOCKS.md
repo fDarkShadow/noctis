@@ -3239,11 +3239,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-qcontacts-48959-mock
+- joomla/joomla-qcontacts-filter-order-sqli
+
 ## joomla-rsform-mock
 - joomla/rsform-com-forme-lang-file-inclusion
 
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
+
+## joomla-scriptegrator-mock
+- joomla/joomla-scriptegrator-cssloader-lfi
 
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
@@ -3256,6 +3262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-techfolio-mock
 - joomla-techfolio/joomla-techfolio-catid-sqli
+
+## joomla-timereturns-sqli-mock
+- joomla/joomla-com-timereturns-sql-injection
 
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
@@ -3479,6 +3488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
 
+## link-station-pro-login-mock
+- link-station-pro/link-station-pro-admin-login-sqli-bypass
+
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
 
@@ -3514,6 +3526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
+
+## literadius-mock
+- literadius/literadius-locator-sqli
 
 ## litespeed-2333-mock
 - litespeed/CVE-2010-2333
@@ -4092,6 +4107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 
+## musicbox-xss-mock
+- musicbox/musicbox-index-search-xss
+
 ## muster-mock
 - muster/CVE-2011-4714
 
@@ -4125,6 +4143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-mock
 - mybb/CVE-2011-10018
+
+## mybb-mystatus-mock
+- mybb/mystatus-statid-sqli
 
 ## mybb-mytabs-mock
 - mybb/mytabs-tab-sqli
@@ -5892,6 +5913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## serendipity-mock
 - serendipity/CVE-2010-1916
+
+## serendipity-research-sqli-mock
+- serendipity-research/research-display-sqli
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
