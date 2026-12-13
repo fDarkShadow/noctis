@@ -166,6 +166,7 @@ group "default" {
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
+    "avocent-kvm-default-credentials-mock",
     "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
@@ -4121,6 +4122,15 @@ target "avirt-gateway-mock" {
   context    = "../docker/avirt-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avirt-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avocent-kvm-default-credentials-mock" {
+  name       = "avocent-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avocent-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avocent-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

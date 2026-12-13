@@ -182,6 +182,7 @@
   "aviatrix/CVE-2024-50603.yaml": "1dd96dc43d7a903af5ec949cb9576cdf03b81fe748fb2c3e1fc5acea1e2a07ec",
   "avigilon/avigilon-camera-default-credentials.yaml": "1cca43b5a63239a047008a9d5811214f61b41ae855d750de1cd55bc76248e18e",
   "avirt-gateway/CVE-2002-0134.yaml": "b69968c2cfaf623150bda02647410c85efd7a43b011cd2cb7a09e5558cec29ef",
+  "avocent-kvm/default-credentials.yaml": "0744f35b9260d8f3e49480b15d9b45ec3f5f656189a9145c360d8529ab3bc622",
   "avtech/avtech-avc787-default-credentials.yaml": "000bfb10aaa43d1b8e963f2e2149e562e6bd7d7eebd5622ebdfa8deabfedba58",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "avtech/avtech-machine-cgi-exposure.yaml": "378f9ccc3b60c1ea506d85cb457da33afc140223c17efb235cc2b61b1db58157",
