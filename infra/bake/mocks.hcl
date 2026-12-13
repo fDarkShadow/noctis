@@ -15,6 +15,7 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acidcat-cms-mock",
+    "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
@@ -500,6 +501,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dolibarr-mock",
+    "dolibarr-sall-sqli-mock",
     "dolphin-mock",
     "domoticz-mock",
     "dotclear-3781-mock",
@@ -1431,6 +1433,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "parasite-mothership-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -1693,6 +1696,7 @@ group "default" {
     "saprouter-7093-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
+    "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -1833,6 +1837,7 @@ group "default" {
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "star57-cgi-mock",
     "statd-mock",
     "status2k-mock",
     "sths-mock",
@@ -2008,6 +2013,7 @@ group "default" {
     "unrealircd-mock",
     "upb-2217-mock",
     "upb-mock",
+    "urcs-mock",
     "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -2456,6 +2462,15 @@ target "acidcat-cms-mock" {
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acora-cms-4725-mock" {
+  name       = "acora-cms-4725-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acora-cms-4725-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acora-cms-4725-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6800,6 +6815,15 @@ target "dolibarr-mock" {
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolibarr-sall-sqli-mock" {
+  name       = "dolibarr-sall-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-sall-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15122,6 +15146,15 @@ target "papercut-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "parasite-mothership-mock" {
+  name       = "parasite-mothership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parasite-mothership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parasite-mothership-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "particle-wiki-mock" {
   name       = "particle-wiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17460,6 +17493,15 @@ target "savant-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sawmill-users-cfg-mock" {
+  name       = "sawmill-users-cfg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sawmill-users-cfg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "schneider-quantum-ftp-mock" {
   name       = "schneider-quantum-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18706,6 +18748,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "star57-cgi-mock" {
+  name       = "star57-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/star57-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/star57-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "statd-mock" {
@@ -20272,6 +20323,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "urcs-mock" {
+  name       = "urcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/urcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/urcs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

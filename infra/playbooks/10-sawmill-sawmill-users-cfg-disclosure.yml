@@ -1,0 +1,10 @@
+---
+- name: "sawmill-users-cfg-disclosure — Sawmill users.cfg disclosure"
+  hosts: sawmill_users_cfg
+  gather_facts: false
+  vars:
+    cve_id: "sawmill-users-cfg-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sawmill/sawmill-users-cfg-disclosure.yaml"
+  roles:
+    - common_docker
