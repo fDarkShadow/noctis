@@ -1621,6 +1621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db4web-mock
 - db4web/CVE-2002-1483
 
+## db4web-relay-mock
+- db4web/db4web-tcp-relay-debug-page
+
 ## dbman-mock
 - dbman/CVE-2000-0381
 

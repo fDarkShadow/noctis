@@ -523,6 +523,7 @@ group "default" {
     "datum-psm-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
+    "db4web-relay-mock",
     "dbman-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
@@ -7638,6 +7639,15 @@ target "db4web-mock" {
   context    = "../docker/db4web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db4web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db4web-relay-mock" {
+  name       = "db4web-relay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db4web-relay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db4web-relay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
