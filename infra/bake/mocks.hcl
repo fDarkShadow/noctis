@@ -135,6 +135,7 @@ group "default" {
     "apache-tika-mock",
     "apache-tiles-mock",
     "apc-nmc-telnet-mock",
+    "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
@@ -4489,6 +4490,15 @@ target "apc-nmc-telnet-mock" {
   context    = "../docker/apc-nmc-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-powerchute-contexthelp-mock" {
+  name       = "apc-powerchute-contexthelp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-powerchute-contexthelp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-powerchute-contexthelp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

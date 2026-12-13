@@ -1,0 +1,10 @@
+---
+- name: "apc-powerchute-contexthelp-response-splitting — APC PowerChute contexthelp HTTP response splitting"
+  hosts: apcpc_rs
+  gather_facts: false
+  vars:
+    cve_id: "apc-powerchute-contexthelp-response-splitting"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apc/apc-powerchute-contexthelp-response-splitting.yaml"
+  roles:
+    - common_docker
