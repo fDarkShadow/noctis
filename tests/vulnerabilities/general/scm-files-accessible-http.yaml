@@ -1,0 +1,127 @@
+# Source control metadata (Git, Mercurial, CVS, Bazaar, Subversion) reachable over HTTP (no CVE)
+#
+# A web root that still holds the metadata folder of a source control system (.git, .hg, CVS, .bzr, .svn) lets anyone
+# download the repository state: file lists, configuration, branch and commit identifiers, often the whole source.
+#
+# Detection (QoD 70, read-only GET requests, one per well-known metadata file):
+#   1. GET <metadata file> must answer 200 with content in the format of that file (e.g. "ref: refs/" for .git/HEAD).
+#   2. Control: GET <same folder>/<random name> must not match the same format, so a catch-all server is not reported.
+# The evidence names the file only, never its content.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/sw_scm_files_accessible_http.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.111084); covers the file list shown in the plugin source (Git, Mercurial, CVS, Bazaar,
+# Subversion dir-prop-base; Subversion entries are covered by svn-entries-exposed); improvement: 200 status
+# requirement and nonexistent-file control.
+uid: cbcff30d-26a8-4b82-b9a0-622bc073ba50
+name: "Source control metadata files accessible over HTTP"
+description: |
+  The web server serves metadata files of a source control system (Git, Mercurial, CVS, Bazaar or Subversion) from
+  the web root. These files reveal the repository layout, configuration, branches and commit identifiers, and often
+  allow the source code to be rebuilt.
+
+  The test requests the usual metadata files of each system and reports the finding when a 200 reply has the format
+  of the file requested. A request for a random file name in the same folder must not match that format. The requests
+  only read and the file content is never copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [exposure, git, mercurial, cvs, bazaar, scm, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/04-Review_Old_Backup_and_Unreferenced_Files_for_Sensitive_Information"
+  # OpenVAS/Greenbone NASL 2016/sw_scm_files_accessible_http.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: f
+      over: ["/.git/HEAD", "/.git/FETCH_HEAD", "/.git/ORIG_HEAD", "/.git/logs/HEAD", "/.git/config", "/.git/info/refs", "/.git/description", "/.git/info/exclude", "/.git/index", "/.hg/requires", "/.hg/hgrc", "/.hg/branch", "/.hg/undo.branch", "/.hg/branch.cache", "/.hg/branchheads.cache", "/.hg/last-message.txt", "/CVS/Root", "/CVS/Entries", "/.bzr/README", "/.bzr/branch-format", "/.svn/dir-prop-base"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{f}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let pat = "";
+      if f == "/.git/HEAD" { pat = "(?m)^ref: refs/" }
+      if f == "/.git/FETCH_HEAD" { pat = "(?m)^[a-f0-9]{40}\\s+(not-for-merge\\s+)?branch " }
+      if f == "/.git/ORIG_HEAD" { pat = "(?m)^[a-f0-9]{40}$" }
+      if f == "/.git/logs/HEAD" { pat = "(?m)^[a-f0-9]{40} [a-f0-9]{40} " }
+      if f == "/.git/config" { pat = "(?m)^\\[(core|receive|(remote|branch) .+)\\]$" }
+      if f == "/.git/info/refs" { pat = "(?m)^[a-f0-9]{40}\\s+refs/" }
+      if f == "/.git/description" { pat = "(?m)^Unnamed repository" }
+      if f == "/.git/info/exclude" { pat = "(?m)^# git ls-files" }
+      if f == "/.git/index" { pat = "(?m)^DIRC" }
+      if f == "/.hg/requires" { pat = "(?m)^(revlogv1|store|fncache|shared|dotencode|parentdelta|generaldelta|sparse-revlog|revlog-compression-zstd)$" }
+      if f == "/.hg/hgrc" { pat = "(?m)^(\\[(paths|web|hooks|ui)\\]$|# example repository config)" }
+      if f == "/.hg/branch" { pat = "(?m)^(default|production|stable|release)$" }
+      if f == "/.hg/undo.branch" { pat = "(?m)^(default|production|stable|release)$" }
+      if f == "/.hg/branch.cache" { pat = "(?m)^[a-f0-9]{40} [0-9a-zA-Z.-]+$" }
+      if f == "/.hg/branchheads.cache" { pat = "(?m)^[a-f0-9]{40} [0-9a-zA-Z.-]+$" }
+      if f == "/.hg/last-message.txt" { pat = "(?m)^no message$" }
+      if f == "/CVS/Root" { pat = "(?m)^:(local|ext|fork|server|gserver|kserver|pserver):[^\\r\\n]+/" }
+      if f == "/CVS/Entries" { pat = "(?m)^(D/[^/]+/[^/]*/[^/]*/[^/]*/|/[^/]+/[^/]+/[^/]+/[^/]+/.+)" }
+      if f == "/.bzr/README" { pat = "(?m)This is a Bazaar control directory\\." }
+      if f == "/.bzr/branch-format" { pat = "(?m)Bazaar-NG meta directory" }
+      if f == "/.svn/dir-prop-base" { pat = "(?m)svn:ignore" }
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ p: pat, cp: ereg_replace("[^/]+$", "", f) + g.rnd, hit: r.status == 200 && pat != "" && ereg(pat, b) }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{pt.cp}}"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: pt.hit && c.status > 0 && !ereg(pt.p, cb) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Source control metadata file accessible over HTTP"
+        description: "A metadata file of a source control system was returned over HTTP, while a random file name in the same folder did not match that file format."
+        remediation: "Remove the source control metadata folders from the web root, or deny access to them in the web server configuration."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{f}} on port {{port}} returned a 200 reply in the format of that source control file"
+      stop: true

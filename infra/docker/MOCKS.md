@@ -7106,6 +7106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
+## scm-files-mock
+- general/scm-files-accessible-http
+
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
