@@ -1509,6 +1509,7 @@ group "default" {
     "oim-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
+    "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
@@ -16114,6 +16115,15 @@ target "omnipro-httpd-mock" {
   context    = "../docker/omnipro-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnipro-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omnistar-dms-xss-mock" {
+  name       = "omnistar-dms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnistar-dms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnistar-dms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
