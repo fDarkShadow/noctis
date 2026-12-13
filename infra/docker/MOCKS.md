@@ -6830,6 +6830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## safenet-sentinel-mock
 - safenet-sentinel/CVE-2007-6483
 
+## sahana-accesscontroller-approot-lfi-mock
+- sahana/sahana-accesscontroller-approot-lfi
+
 ## sahana-mock
 - sahana/CVE-2009-3625
 
@@ -6939,6 +6942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## search-network-query-xss-mock
+- search-network/search-network-query-xss
 
 ## searchblox-3597-mock
 - searchblox/CVE-2013-3590
@@ -8056,6 +8062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-default-admin-mock
 - typo3/typo3-default-admin-credentials
 
+## typo3-fileadmin-download-mock
+- typo3/typo3-fileadmin-download-localconf-disclosure
+
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
@@ -8284,6 +8293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
+
+## vordel-traversal-mock
+- vordel/vordel-gateway-manager-traversal
 
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read

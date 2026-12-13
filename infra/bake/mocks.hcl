@@ -2204,6 +2204,7 @@ group "default" {
     "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
+    "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
     "sahana-xml-mock",
     "salescart-login-mock",
@@ -2239,6 +2240,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
     "seagull-mock",
+    "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
@@ -2600,6 +2602,7 @@ group "default" {
     "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
+    "typo3-fileadmin-download-mock",
     "typo3-mock",
     "typo3-translations-mock",
     "uaepd-mock",
@@ -2672,6 +2675,7 @@ group "default" {
     "vmware-nsx-default-credentials-mock",
     "vnc-mock",
     "voipnow-mock",
+    "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
@@ -22784,6 +22788,15 @@ target "safenet-sentinel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sahana-accesscontroller-approot-lfi-mock" {
+  name       = "sahana-accesscontroller-approot-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-accesscontroller-approot-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-accesscontroller-approot-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sahana-mock" {
   name       = "sahana-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23093,6 +23106,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "search-network-query-xss-mock" {
+  name       = "search-network-query-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/search-network-query-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/search-network-query-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26324,6 +26346,15 @@ target "typo3-default-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-fileadmin-download-mock" {
+  name       = "typo3-fileadmin-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-fileadmin-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-fileadmin-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-mock" {
   name       = "typo3-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26964,6 +26995,15 @@ target "voipnow-mock" {
   context    = "../docker/voipnow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/voipnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vordel-traversal-mock" {
+  name       = "vordel-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vordel-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vordel-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
