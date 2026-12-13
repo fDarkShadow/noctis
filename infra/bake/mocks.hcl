@@ -68,6 +68,7 @@ group "default" {
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
+    "alienvault-ossim-tele-compress-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allwebmenus-mock",
@@ -3003,6 +3004,15 @@ target "alienvault-ossim-mock" {
   context    = "../docker/alienvault-ossim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-tele-compress-mock" {
+  name       = "alienvault-ossim-tele-compress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-tele-compress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-tele-compress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

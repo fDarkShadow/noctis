@@ -1,0 +1,10 @@
+---
+- name: "AlienVault OSSIM tele_compress.php directory traversal"
+  hosts: ossim_tele_compress
+  gather_facts: false
+  vars:
+    cve_id: "ossim-tele-compress-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alienvault-ossim/ossim-tele-compress-traversal.yaml"
+  roles:
+    - common_docker
