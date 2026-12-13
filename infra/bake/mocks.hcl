@@ -1088,6 +1088,7 @@ group "default" {
     "joomla-jomtube-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
+    "joomla-joomshopping-wfl-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
@@ -1109,6 +1110,7 @@ group "default" {
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-simple-photo-gallery-mock",
+    "joomla-simplephotogallery-mock",
     "joomla-spider-faq-mock",
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
@@ -1372,6 +1374,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongodb-rest-mock",
+    "mongodb-startup-log-mock",
     "mongoose-4535-mock",
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
@@ -2299,6 +2302,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-put-mock",
     "topic-calendar-0872-mock",
+    "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
     "totalcalendar-mock",
@@ -2562,6 +2566,7 @@ group "default" {
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
     "wp-browser-rejector-lfi-mock",
+    "wp-business-intelligence-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -12480,6 +12485,15 @@ target "joomla-joomradio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-joomshopping-wfl-mock" {
+  name       = "joomla-joomshopping-wfl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomshopping-wfl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomshopping-wfl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jooproperty-mock" {
   name       = "joomla-jooproperty-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12666,6 +12680,15 @@ target "joomla-simple-photo-gallery-mock" {
   context    = "../docker/joomla-simple-photo-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-simple-photo-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-simplephotogallery-mock" {
+  name       = "joomla-simplephotogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-simplephotogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-simplephotogallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15019,6 +15042,14 @@ target "mongodb-rest-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-rest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mongodb-startup-log-mock" {
+  name       = "mongodb-startup-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-startup-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-startup-log-mock:${variant}"]
 }
 
 target "mongoose-4535-mock" {
@@ -23308,6 +23339,15 @@ target "topic-calendar-0872-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tornado-cms-mock" {
+  name       = "tornado-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tornado-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tornado-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "torrenttrader-mock" {
   name       = "torrenttrader-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25664,6 +25704,15 @@ target "wp-browser-rejector-lfi-mock" {
   context    = "../docker/wp-browser-rejector-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-browser-rejector-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-business-intelligence-mock" {
+  name       = "wp-business-intelligence-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-business-intelligence-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-business-intelligence-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,78 @@
+# MongoDB (legacy wire protocol) — local.startup_log readable without authentication
+#
+# MongoDB servers before 3.6 (and later ones that still accept the legacy OP_QUERY opcode) answer an OP_QUERY on
+# local.startup_log without authentication when access control is disabled. The collection holds the host name,
+# build information (gitVersion, buildEnvironment) and system information of the server.
+#
+# Detection (QoD 75), on the MongoDB service (default port 27017):
+#   1. Send an OP_QUERY (opcode 2004) for local.startup_log with an empty filter and a request id of "nctx".
+#   2. The reply must be an OP_REPLY (opcode 1) answering that request id, must hold one of the startup log fields
+#      ("hostname", "gitVersion", "buildEnvironment", "sysInfo" or "mongodb.conf") and must NOT hold "$err" or
+#      "not authorized for query on local.startup_log".
+# Nothing is written; a single read-only query is sent. The OP_MSG based check for newer servers is
+# general/mongodb-unauth.yaml.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_mongodb_no_auth.nasl (GPL-2.0-only).
+# Improvement over the NVT: the reply must be an OP_REPLY to our request id (not just contain a marker string), and
+# the reply is not copied into the finding.
+uid: e45324be-8e18-4a75-8e27-57af3c0d348c
+name: "MongoDB local.startup_log readable without authentication (legacy protocol)"
+description: |
+  Detects a MongoDB server that answers an unauthenticated legacy OP_QUERY for local.startup_log, which means access
+  control is disabled and the databases are open to anyone who can reach the port.
+
+  The test sends one read-only OP_QUERY with the request id "nctx" and reports the finding when the reply is an
+  OP_REPLY to that request holding startup log fields (host name, build or system information) and no authorization
+  error. Servers that require authentication, or that no longer accept the legacy opcode, are not reported. This check
+  complements the OP_MSG based unauthenticated-access check, which only works on newer servers.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [mongodb, unauthenticated, exposure, legacy-protocol]
+services: [mongodb]
+ports: [27017]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-q
+    action: set_var
+    var_name: q
+    var_value: {connected: false, banner: "", response_hex: ""}
+
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # OP_QUERY: length 0x33, request id "nctx", responseTo 0, opcode 2004, flags 0, "local.startup_log", skip 0,
+    # return -1, empty filter document.
+    send_hex: "330000006e63747800000000d4070000000000006c6f63616c2e737461727475705f6c6f670000000000ffffffff0500000000"
+    store_as: q
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let h = if type_of(q.response_hex) == "string" { q.response_hex } else { "" };
+      let has = |s| { stridx(h, hexstr(s)) >= 0 };
+      let reply = strlen(h) >= 72 && substr(h, 16, 23) == "6e637478" && substr(h, 24, 31) == "01000000";
+      let fields = has.call("hostname") || has.call("gitVersion") || has.call("buildEnvironment") || has.call("sysInfo") || has.call("mongodb.conf");
+      let denied = has.call("$err") || has.call("not authorized for query on local.startup_log");
+      #{ ok: reply && fields && !denied }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "MongoDB local.startup_log readable without authentication"
+        description: "The MongoDB server answered an unauthenticated OP_QUERY for local.startup_log with the startup log (host name, build and system information), so access control is disabled and the databases are open to anyone who can reach the port."
+        remediation: "Enable authentication on the MongoDB server (security.authorization), bind it to trusted interfaces only and block the port from untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "An unauthenticated OP_QUERY for local.startup_log on port {{port}} returned an OP_REPLY holding startup log fields"
+      stop: true

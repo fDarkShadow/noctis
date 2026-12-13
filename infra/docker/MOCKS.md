@@ -3399,6 +3399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
 
+## joomla-joomshopping-wfl-mock
+- joomla/joomla-joomshopping-products-module-sql-injection
+
 ## joomla-jooproperty-mock
 - joomla/jooproperty-product-id-sqli
 
@@ -3462,6 +3465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
+
+## joomla-simplephotogallery-mock
+- joomla/joomla-simplephotogallery-uploadfile-exposure
 
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
@@ -4258,6 +4264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongodb-rest-mock
 - mongodb/mongodb-rest-ssjs-execution
+
+## mongodb-startup-log-mock
+- mongodb/mongodb-legacy-startup-log-exposure
 
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
@@ -7148,6 +7157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
 
+## tornado-cms-mock
+- tornado-cms/tornado-cms-products-category-id-sqli
+
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
 
@@ -7960,6 +7972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-browser-rejector-lfi-mock
 - wordpress/wp-browser-rejector-wppath-local-file-inclusion
+
+## wp-business-intelligence-mock
+- wordpress/wp-business-intelligence-lite-t-sqli
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
