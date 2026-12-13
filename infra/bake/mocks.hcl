@@ -602,6 +602,7 @@ group "default" {
     "etomite-mock",
     "etouch-samepage-mock",
     "event-horizon-mock",
+    "everfocus-lfi-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -7776,6 +7777,15 @@ target "event-horizon-mock" {
   context    = "../docker/event-horizon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "everfocus-lfi-mock" {
+  name       = "everfocus-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everfocus-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everfocus-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
