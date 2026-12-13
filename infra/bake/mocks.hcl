@@ -675,6 +675,7 @@ group "default" {
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
+    "docmgr-history-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
     "dokeos-mock",
@@ -9318,6 +9319,15 @@ target "docker-api-mock" {
   context    = "../docker/docker-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docker-api-mock:${variant}"]
+}
+
+target "docmgr-history-mock" {
+  name       = "docmgr-history-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docmgr-history-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docmgr-history-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "docusafe-mock" {
