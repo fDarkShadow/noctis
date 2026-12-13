@@ -2561,6 +2561,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
+    "wp-flexolio-thumb-xss-mock",
     "wp-forum-server-1047-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
@@ -25626,6 +25627,15 @@ target "wp-flash-album-gallery-mock" {
   context    = "../docker/wp-flash-album-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-flash-album-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flexolio-thumb-xss-mock" {
+  name       = "wp-flexolio-thumb-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flexolio-thumb-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flexolio-thumb-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

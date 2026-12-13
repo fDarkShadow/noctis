@@ -2846,6 +2846,7 @@
   "wordpress/wp-comment-rating-id-sql-injection.yaml": "c3a6ae245479706c8d50987cc916230cf4663307ea525a65d461bdea1f77433a",
   "wordpress/wp-comment-rating-path-xss.yaml": "ae69aea7ce541279c3f45eeae8304364750806295e4fbbf001bb896e1b31103a",
   "wordpress/wp-complete-gallery-manager-upload-php-upload.yaml": "858d461d37b9f7b9f666ef2443754a685a3f144e42219780b35faac32d9113da",
+  "wordpress/wp-flexolio-thumb-xss.yaml": "b41b9fb88b9973b071aee96a6cc420f4496b838bb30ad4e9b5f6fb6ea83066d0",
   "wordpress/wp-html5avmanager-custom-php-upload.yaml": "5a1eb06421506e8ce5116b6a793b2bb1e343910e037f64c7867b5fad27dc19bf",
   "wordpress/wp-light-post-abspath-local-file-inclusion.yaml": "6b895afc38e1fdd2040c298b9af9a2a460fb045c17e2e7326b78608107080d69",
   "wordpress/wp-omni-secure-files-upload-php-upload.yaml": "c9d7a000b1a6deab7421a9d36b6a7ccf0ee82d2ed6acd948ba71de06e77ae446",

@@ -1,0 +1,10 @@
+---
+- name: "wp-flexolio-thumb-xss — WordPress Flexolio thumb.php XSS"
+  hosts: wp_flexolio_thumb_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-flexolio-thumb-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-flexolio-thumb-xss.yaml"
+  roles:
+    - common_docker
