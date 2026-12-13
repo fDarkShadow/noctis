@@ -1,0 +1,10 @@
+---
+- name: "Gnutella servent exports system files"
+  hosts: gnutella_servent_export
+  gather_facts: false
+  vars:
+    cve_id: "gnutella-servent-export-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gnutella/gnutella-servent-export-exposure.yaml"
+  roles:
+    - common_docker

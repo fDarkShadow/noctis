@@ -1,0 +1,110 @@
+# Sybase SQL Anywhere / Adaptive Server Anywhere — database name and port disclosed by the UDP ping on 2638
+#
+# The database server of SQL Anywhere (ASA) answers a connectionless TDS "ping" datagram on UDP port 2638 with the
+# name of the database server and the TCP port it listens on, to anyone who asks and without authentication. This
+# tells an attacker which database server runs on the host and where to connect.
+#
+# Detection (QoD 70, category exposure, read-only): send the ping datagram (a CONNECTIONLESS_TDS packet) to the
+# matched UDP port (2638) and parse the reply the way the source does: the byte at offset 0x27 holds the length of
+# the name field, the server name follows at 0x28, and the TCP port is the big-endian 16-bit value found three bytes
+# after the name. The reply is accepted only when the name is a printable string and the port is a valid TCP port
+# number. A short random datagram is sent as control and must NOT produce such a reply, so a UDP service that
+# answers every datagram with the same bytes is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2008/sybase_asa_ping.nasl (GPL-2.0-only).
+# Improvement over the NASL: the reply is validated (printable name, valid port) and a control datagram rules out
+# services that answer any datagram.
+uid: c170f69d-5595-498f-92ee-580e8f0a6dac
+name: "Sybase SQL Anywhere database server name and port disclosed by the UDP ping"
+description: |
+  The database server of Sybase SQL Anywhere (Adaptive Server Anywhere) answers a connectionless ping datagram
+  sent to UDP port 2638 with the name of the database server and the TCP port it accepts connections on, without
+  any authentication.
+
+  This check sends that ping datagram to the UDP port and reports the issue when the reply carries a printable
+  server name and a valid TCP port number, while a short random datagram does not draw such a reply. The server
+  name and port are shown in the finding. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sybase, sql-anywhere, asa, database, udp, information-disclosure]
+services: [sybase, sybaseanywhere, sqlanywhere, asa, sybase-asa]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2008/sybase_asa_ping.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ping
+    action: set_var
+    var_name: ping
+    var_value: {responded: false}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responded: false}
+
+  - id: mint
+    action: script
+    store_as: tok
+    code: 'rand_hex(4)'
+
+  - id: ping
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 5
+    send_hex: "1b0000390000000012434f4e4e454354494f4e4c4553535f544453000000010000040002000400000102000003010104080000000000000000"
+    store_as: ping
+
+  # Control: 4 random bytes — a real server ignores them.
+  - id: control
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 3
+    send_hex: "{{tok}}"
+    condition: "ping.responded == true"
+    store_as: ctl
+
+  - id: parse
+    action: script
+    store_as: pr
+    code: |
+      let parse = |r| {
+        let out = #{ ok: false, port: 0, name_hex: "" };
+        if r.responded == true && type_of(r.response_hex) == "string" {
+          let h = tolower(r.response_hex);
+          if strlen(h) >= 2 * 0x28 {
+            let len = u8(substr(h, 2 * 0x27, 2 * 0x27 + 1));
+            let end = 0x27 + len;
+            if len >= 2 && len <= 65 && strlen(h) >= 2 * (end + 3 + 2) {
+              let name = substr(h, 2 * 0x28, 2 * end - 1);
+              if ereg("^([2-6][0-9a-f]|7[0-9a-e])+$", name) {
+                let p = u16be(substr(h, 2 * (end + 3), 2 * (end + 3) + 3));
+                if p > 0 {
+                  out = #{ ok: true, port: p, name_hex: name };
+                }
+              }
+            }
+          }
+        }
+        out
+      };
+      let a = parse.call(ping);
+      let c = parse.call(ctl);
+      #{ ok: a.ok && ping.responded == true && !c.ok, port: a.port, name_hex: a.name_hex }
+
+  - id: report
+    action: match
+    source: pr.ok
+    pattern: "^true$"
+    condition: "pr.ok"
+    on_match:
+      finding:
+        title: "Sybase SQL Anywhere database server name and port disclosed by the UDP ping"
+        description: "The UDP ping datagram sent to the SQL Anywhere port was answered with the database server name and the TCP port it listens on, while a random datagram drew no such reply: the database server announces itself to anyone."
+        remediation: "Do not expose UDP port 2638 of the database server to untrusted networks: filter it at the network edge or with a host firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP ping on port {{port}} answered with a server name (hex {{pr.name_hex}}) and TCP port {{pr.port}}"
+      stop: true

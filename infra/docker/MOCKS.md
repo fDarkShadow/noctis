@@ -2798,6 +2798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnew-mock
 - gnew/gnew-2013-1-traversal-xss
 
+## gnutella-servent-mock
+- gnutella/gnutella-servent-export-exposure
+
 ## goahead-1603-mock
 - goahead/CVE-2002-1603
 
@@ -2918,6 +2921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
+
+## herberlin-bremsserver-mock
+- herberlin-bremsserver/herberlin-bremsserver-traversal
 
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
@@ -7360,6 +7366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
 
+## sybase-asa-udp-ping-disclosure-mock
+- sybase-asa/sybase-asa-udp-ping-disclosure
+
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
 
@@ -7791,6 +7800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
+
+## turnkey-ebook-store-mock
+- turnkey-ebook-store/turnkey-ebook-store-keywords-xss
 
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
