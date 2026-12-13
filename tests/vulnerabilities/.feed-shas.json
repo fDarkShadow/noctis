@@ -1520,6 +1520,7 @@
   "ofbiz/CVE-2024-32113.yaml": "356db4fdf2f3347854e0581f8ccfc99af120388fc8f51cc83e4d6d9e397ca5d1",
   "ofbiz/CVE-2024-38856.yaml": "44b47f3a603970fd7d78230e39a46b1aa9af2a6a9ce3a4e25a7b76948ffe7600",
   "ofbiz/CVE-2024-45195.yaml": "01f6f0adebb6b184d087d0535f7febbc67fd21260c429cdce106d4ac3273af82",
+  "ofbiz/default-credentials.yaml": "38a511ebe4d964de2833cc26ca695f74b246986aa02b8de13d866ecfd62f473a",
   "offiria/CVE-2014-2689.yaml": "ae250ac4584d33ed25eeb2ff0ece8cb245e38f44df5cb9b2519ddf2eb4b6233e",
   "oim/CVE-2025-61757.yaml": "20fe6a250586c966efbdf1a5eae4f200ff3c10719718ab6985df1dc0366afcda",
   "omnipro-httpd/CVE-2001-0778.yaml": "706f457fc4cd26cb2aaedae579344197363abf7ff916ad25ecde1f4a18863697",
