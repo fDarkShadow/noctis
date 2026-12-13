@@ -1,0 +1,10 @@
+---
+- name: "mongodb-rest-api-unprotected — MongoDB unauthenticated HTTP REST interface"
+  hosts: mongodb_rest_api_unprotected
+  gather_facts: false
+  vars:
+    cve_id: "mongodb-rest-api-unprotected"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mongodb/mongodb-rest-api-unprotected.yaml"
+  roles:
+    - common_docker

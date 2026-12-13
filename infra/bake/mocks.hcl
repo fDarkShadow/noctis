@@ -1546,6 +1546,7 @@ group "default" {
     "mollify-mock",
     "mondosearch-mock",
     "mongodb-mock",
+    "mongodb-rest-api-mock",
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
     "mongoose-4535-mock",
@@ -16974,6 +16975,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongodb-rest-api-mock" {
+  name       = "mongodb-rest-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-rest-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-rest-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mongodb-rest-mock" {

@@ -1,0 +1,100 @@
+# MongoDB unprotected HTTP REST interface (no CVE)
+#
+# The HTTP REST interface of MongoDB (default port 28017, enabled by the rest option on versions before 3.6) lets anyone
+# read the collections of the server without authentication. The local.startup_log collection holds the host name and
+# build information of the server.
+#
+# Detection (QoD 75, read-only): GET /local/startup_log/ must answer a document listing, recognised by the
+# "total_rows" : <n> , counter of the REST interface. Control: GET /local/<random name>/ must not carry that counter, so
+# servers that return the same content for every path are not reported (fail-closed). It also runs on TCP port 28017.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_mongodb_rest_api_unprotected.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-collection control, runs on http services too.
+uid: b75d12ba-4d22-41ae-9c26-91d292d38594
+name: "MongoDB unauthenticated HTTP REST interface"
+description: |
+  The HTTP REST interface of MongoDB answers queries on the databases without any authentication, which exposes their
+  contents to anyone who can reach its port (28017 by default).
+
+  This check requests /local/startup_log/ and reports the server when the reply is a REST document listing (it carries
+  the "total_rows" counter). A request for a random absent collection must not return that counter. The requests only
+  read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [mongodb, rest-api, unauthenticated, exposure]
+services: [http, https]
+ports: [28017]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.mongodb.com/"
+  # OpenVAS/Greenbone NASL 2015/gb_mongodb_rest_api_unprotected.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-log
+    action: set_var
+    var_name: log
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: log
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/local/startup_log/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: log
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(log.body) == "string" { log.body } else { "" };
+      #{ ok: log.status == 200 && ereg("\"total_rows\" : [0-9]+ ,", b) }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/local/{{g.ctl}}/"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !ereg("\"total_rows\" : [0-9]+ ,", b) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MongoDB unauthenticated HTTP REST interface"
+        description: "GET /local/startup_log/ returned a REST document listing (total_rows) without authentication, while a random absent collection did not. The databases of the server can be read by anyone who reaches the port."
+        remediation: "Disable the rest option of MongoDB, enable access control, and restrict the HTTP interface port to trusted hosts."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /local/startup_log/ on port {{port}} returned a REST document listing without authentication; a random absent collection did not"
+      stop: true
