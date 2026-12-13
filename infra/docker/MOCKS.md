@@ -5112,6 +5112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
 
+## phpvidz-mock
+- phpvidz/phpvidz-init-inc-credentials-disclosure
+
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
 - phpwebgallery/CVE-2008-4702
