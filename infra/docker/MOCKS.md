@@ -298,6 +298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## amsi-download-mock
+- amsi/amsi-download-file-read
+
 ## an-guestbook-mock
 - an-guestbook/CVE-2009-2224
 
@@ -2979,6 +2982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
+
+## greenstone-users-gdb-mock
+- greenstone/greenstone-users-gdb-disclosure
 
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
@@ -8994,6 +9000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
 
+## wordpress-xili-language-lang-xss-mock
+- wordpress-xili-language/wordpress-xili-language-lang-xss
+
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
 
@@ -9178,6 +9187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-omni-secure-files-upload-mock
 - wordpress/wp-omni-secure-files-upload-php-upload
+
+## wp-optinfirex-mock
+- wordpress/wordpress-optinfirex-id-xss
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read

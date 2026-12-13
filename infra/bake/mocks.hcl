@@ -96,6 +96,7 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
     "anaconda-mock",
@@ -956,6 +957,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
+    "greenstone-users-gdb-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
@@ -2906,6 +2908,7 @@ group "default" {
     "wordpress-work-the-flow-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
+    "wordpress-xili-language-lang-xss-mock",
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -2967,6 +2970,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
+    "wp-optinfirex-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -3981,6 +3985,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amsi-download-mock" {
+  name       = "amsi-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amsi-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amsi-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11688,6 +11701,15 @@ target "greenbone-omp-mock" {
   context    = "../docker/greenbone-omp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-omp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenstone-users-gdb-mock" {
+  name       = "greenstone-users-gdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenstone-users-gdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29137,6 +29159,15 @@ target "wordpress-wptouch-4779-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-xili-language-lang-xss-mock" {
+  name       = "wordpress-xili-language-lang-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-xili-language-lang-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-zingiri-tickets-mock" {
   name       = "wordpress-zingiri-tickets-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29683,6 +29714,15 @@ target "wp-omni-secure-files-upload-mock" {
   context    = "../docker/wp-omni-secure-files-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-omni-secure-files-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-optinfirex-mock" {
+  name       = "wp-optinfirex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-optinfirex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-optinfirex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
