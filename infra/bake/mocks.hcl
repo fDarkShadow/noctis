@@ -2593,6 +2593,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-simple-ads-manager-mock",
+    "wp-slider-revolution-mock",
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
@@ -25911,6 +25912,15 @@ target "wp-simple-ads-manager-mock" {
   context    = "../docker/wp-simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-slider-revolution-mock" {
+  name       = "wp-slider-revolution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-slider-revolution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-slider-revolution-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
