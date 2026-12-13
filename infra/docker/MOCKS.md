@@ -7753,9 +7753,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
-## wordpress-omni-secure-files-mock
-- wordpress/omni-secure-files-upload-version
-
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
