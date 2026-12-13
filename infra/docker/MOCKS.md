@@ -7447,6 +7447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
 
+## silverstream-dirlisting-mock
+- silverstream/silverstream-directory-listing
+
 ## silverstream-meta-tables-mock
 - silverstream/database-structure-disclosure
 

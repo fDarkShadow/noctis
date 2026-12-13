@@ -1,0 +1,10 @@
+---
+- name: "SilverStream directory listing"
+  hosts: silverstream_dirlisting
+  gather_facts: false
+  vars:
+    cve_id: "silverstream-directory-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/silverstream/silverstream-directory-listing.yaml"
+  roles:
+    - common_docker
