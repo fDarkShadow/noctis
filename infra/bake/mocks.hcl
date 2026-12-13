@@ -920,6 +920,7 @@ group "default" {
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
+    "ispcp-omega-lfi-mock",
     "ispworker-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -10703,6 +10704,15 @@ target "iscripts-autohoster-mock" {
   context    = "../docker/iscripts-autohoster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iscripts-autohoster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ispcp-omega-lfi-mock" {
+  name       = "ispcp-omega-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ispcp-omega-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ispcp-omega-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
