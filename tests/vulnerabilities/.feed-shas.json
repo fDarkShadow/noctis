@@ -3493,6 +3493,7 @@
   "wordpress/wordpress-php-speedy-title-xss.yaml": "5f5154d2b4153b05d3f6348f21edb67145f6fe7dcbaf473e34b54be8cee962cb",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
   "wordpress/wordpress-social-discussions-path-disclosure.yaml": "07c6ce512dfa0fc98dc7b7e5533feb4365331b97511d159497490b317a5c74a8",
+  "wordpress/wordpress-ss-downloads-emailform-xss.yaml": "9e46d90f9ce80d44fe7837087879c77606777804a2016aac9d99bbd830a4690e",
   "wordpress/wordpress-store-locator-plus-downloadcsv-sqli.yaml": "ba0acb4ca11102535c815359fd658c51507bdd9b93218438be5843cc74ba1099",
   "wordpress/wordpress-universal-post-manager-number-xss.yaml": "1e6f80df0309c4b4822478ecba4a4b32931a3f0a0f9556a0af5713fdd9001d80",
   "wordpress/work-the-flow-file-upload-version.yaml": "9070124adbf7a1b76f6fb1937b9fdb8ee6afbe99e463e1ba3a6d8b938ef42452",

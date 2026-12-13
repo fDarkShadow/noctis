@@ -3142,6 +3142,7 @@ group "default" {
     "wordpress-silverorchid-xss-mock",
     "wordpress-social-discussions-mock",
     "wordpress-spider-calendar-xss-mock",
+    "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-tagninja-mock",
@@ -31519,6 +31520,15 @@ target "wordpress-spider-calendar-xss-mock" {
   context    = "../docker/wordpress-spider-calendar-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-spider-calendar-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ss-downloads-emailform-xss-mock" {
+  name       = "wordpress-ss-downloads-emailform-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ss-downloads-emailform-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ss-downloads-emailform-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
