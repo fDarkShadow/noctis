@@ -1,0 +1,108 @@
+# Zabbix — guest account enabled: the dashboard opens without logging in
+#
+# Zabbix ships a "guest" user with no password. While it stays enabled, the frontend opens the dashboard to any
+# visitor as that user.
+#
+# Detection (QoD 75, read-only): under the web root and /zabbix, GET /zabbix.php?action=dashboard.view (Zabbix 3.x)
+# must return a 200 page titled "Dashboard" holding a "Sign out" link, or GET /dashboard.php (Zabbix 2.x) must return
+# a 200 page titled Dashboard that says "Connected as 'guest'". The same request on a random script must not show
+# either page (an echo/honeypot server is not reported). No credentials are sent and nothing is changed.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_zabbix_guest_account.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random script rules out catch-all servers.
+uid: 968e025d-d576-4c9f-999c-8ecd603f6715
+name: "Zabbix guest account enabled"
+description: |
+  The Zabbix frontend lets visitors in as the passwordless guest user, so its dashboard is reachable without logging
+  in and exposes monitoring data about the infrastructure.
+
+  This check requests the dashboard of the Zabbix 3.x frontend (/zabbix.php?action=dashboard.view) and of the 2.x
+  frontend (/dashboard.php) under the web root and /zabbix without credentials, and reports the issue when a page
+  titled Dashboard is returned with its signed-in markers (a Sign out link, or the text "Connected as 'guest'"),
+  while a request for a random script does not show them. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [zabbix, guest, unauthenticated-access]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_zabbix_guest_account.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".php" }
+
+  - id: init-new
+    action: set_var
+    var_name: dash3
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/zabbix"]
+
+  - id: init-old
+    action: set_var
+    var_name: dash2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: dashboard-3x
+    action: http_request
+    method: GET
+    path: "{{base}}/zabbix.php?action=dashboard.view"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: dash3
+
+  - id: dashboard-2x
+    action: http_request
+    method: GET
+    path: "{{base}}/dashboard.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: dash2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?action=dashboard.view"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let body = |r| if type_of(r.body) == "string" { r.body } else { "" };
+      let hit3 = |r| r.status == 200 && stridx(body.call(r), "<title>Dashboard</title>") >= 0 && stridx(body.call(r), "title=\"Sign out\"") >= 0;
+      let hit2 = |r| r.status == 200 && ereg("<title>.*Dashboard</title>", body.call(r)) && stridx(body.call(r), "Connected as 'guest'") >= 0;
+      let any = |r| hit3.call(r) || hit2.call(r);
+      #{ ok: (hit3.call(dash3) || hit2.call(dash2)) && ctl.status > 0 && !any.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zabbix guest account enabled"
+        description: "The Zabbix dashboard was returned without credentials, signed in as the guest user, while a request for a random script did not show it: the passwordless guest account is enabled."
+        remediation: "Disable the guest user in Zabbix (Administration > Users) or set its frontend access to disabled."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Unauthenticated GET {{base}}/zabbix.php?action=dashboard.view (or {{base}}/dashboard.php) returned the dashboard as the guest user"
+      stop: true
