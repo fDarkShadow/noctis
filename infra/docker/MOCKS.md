@@ -9004,6 +9004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xampp-2586-mock
 - xampp/CVE-2013-2586
 
+## xampp-phonebook-mock
+- xampp/xampp-phonebook-xss
+
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
 
