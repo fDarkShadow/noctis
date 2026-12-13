@@ -9210,6 +9210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-cart-redirect-goto-open-redirect-mock
 - zen-cart/zen-cart-redirect-goto-open-redirect
 
+## zen-cart-typefilter-mock
+- zen-cart/zen-cart-typefilter-lfi
+
 ## zen-load-balancer-config-mock
 - zen-load-balancer/zen-load-balancer-config-disclosure
 
