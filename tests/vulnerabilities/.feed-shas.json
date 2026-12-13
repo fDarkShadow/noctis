@@ -3298,6 +3298,7 @@
   "wordpress-tagninja/wordpress-tagninja-profile-xss.yaml": "e60e9ff6203477e63718df8a7399bf5767c5e82cead637a94d08b4b2d6269425",
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",
   "wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion.yaml": "a85d6fdc23c16b1314bf9de94c7146d38b9bb843274aff14497ea64100791797",
+  "wordpress-thecartpress/thecartpress-tcp-post-ids-xss.yaml": "674ebf558eb135dac8a9cb4fc61b001db7cb95743ab43c58ec77b651715aa077",
   "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",
   "wordpress-ungallery/ungallery-source-pic-lfi.yaml": "8631b341dd3a90b8b53385810c62eab8843046b4b40597d2a67409b60f46a7f4",
   "wordpress-ungallery/ungallery-source-zip-lfi.yaml": "090283ac75a888d4e6322fedf5ada67a50d0682ec7a855afa35749aeafa43c61",

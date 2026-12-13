@@ -2732,6 +2732,7 @@ group "default" {
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "thecartpress-mock",
+    "thecartpress-postids-xss-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
@@ -27793,6 +27794,15 @@ target "thecartpress-mock" {
   context    = "../docker/thecartpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thecartpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thecartpress-postids-xss-mock" {
+  name       = "thecartpress-postids-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thecartpress-postids-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thecartpress-postids-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
