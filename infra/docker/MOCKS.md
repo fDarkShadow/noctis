@@ -2966,6 +2966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
 
+## huawei-vrp-telnet-mock
+- huawei-vrp/huawei-vrp-telnet-default-credentials
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
