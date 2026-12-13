@@ -1030,6 +1030,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
+    "joomla-maplocator-mock",
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
@@ -11738,6 +11739,15 @@ target "joomla-maianmedia-mock" {
   context    = "../docker/joomla-maianmedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-maianmedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-maplocator-mock" {
+  name       = "joomla-maplocator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-maplocator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-maplocator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

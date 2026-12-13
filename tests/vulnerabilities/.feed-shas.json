@@ -1154,6 +1154,7 @@
   "joomla/joomla-alameda-storeid-sqli.yaml": "d78b2da2de11e536c73e6d2adee6594cb0aedf6f68f6adcb9068768f5d485922",
   "joomla/joomla-com-aist-contact-id-sqli.yaml": "182bc7d005340d100d91586da745397b8d41256ea556d50404cf91f2c9b6f32b",
   "joomla/joomla-com-astra-sqli.yaml": "aa18653e64c60a9f6957a002b7b11e1b87e60ce762efd0965ecbdb987ab8a685",
+  "joomla/joomla-com-maplocator-sqli.yaml": "fd5ab469578746e334cf3dea390b779f1e28079b9257cf00db5b8dbc29ec487c",
   "joomla/joomla-com-yvhotels-sql-injection.yaml": "2227ab154614e91aa4a245cf21e67c756b86fa25aa863fe1b9669f6e90c4466f",
   "joomla/joomla-filter-order-sqli.yaml": "1e81c16f43a8ae82268868d3e11e8dcce1c92cb30828a584b63e464f5ef0ee77",
   "joomla/joomla-morfeoshow-idm-sqli.yaml": "3956a725e9f87eafcce309abe71f4aadef1ef30ccd33c6a9830fe8c8080465f0",
