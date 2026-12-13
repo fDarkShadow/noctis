@@ -2245,6 +2245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exponent-cms-3295-mock
 - exponent-cms/CVE-2013-3295
 
+## exponent-cms-44095-mock
+- exponent-cms/exponent-cms-rss-module-file-inclusion
+
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
 

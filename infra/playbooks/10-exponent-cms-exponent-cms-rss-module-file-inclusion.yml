@@ -1,0 +1,10 @@
+---
+- name: "exponent-cms-rss-module-file-inclusion — Exponent CMS rss.php module parameter local file inclusion"
+  hosts: exponent_cms_rss_module_lfi
+  gather_facts: false
+  vars:
+    cve_id: "exponent-cms-rss-module-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/exponent-cms/exponent-cms-rss-module-file-inclusion.yaml"
+  roles:
+    - common_docker
