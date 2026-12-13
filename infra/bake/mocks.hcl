@@ -2098,6 +2098,7 @@ group "default" {
     "ppim-mock",
     "pppblog-search-xss-mock",
     "pqi-air-pen-mock",
+    "prado-functional-tests-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -21847,6 +21848,15 @@ target "pqi-air-pen-mock" {
   context    = "../docker/pqi-air-pen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pqi-air-pen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prado-functional-tests-mock" {
+  name       = "prado-functional-tests-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prado-functional-tests-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prado-functional-tests-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

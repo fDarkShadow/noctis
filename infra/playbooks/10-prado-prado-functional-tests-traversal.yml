@@ -1,0 +1,10 @@
+---
+- name: "prado-functional-tests-traversal — PRADO functional_tests.php sr traversal"
+  hosts: prado_functional_tests_traversal
+  gather_facts: false
+  vars:
+    cve_id: "prado-functional-tests-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/prado/prado-functional-tests-traversal.yaml"
+  roles:
+    - common_docker
