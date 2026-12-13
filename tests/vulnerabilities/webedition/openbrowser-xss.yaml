@@ -1,0 +1,102 @@
+# webEdition CMS — reflected XSS in openBrowser.php (url parameter)
+#
+# openBrowser.php prints the url parameter into an HTML attribute without encoding, so a value that starts with
+# a double quote can add an onload handler to the page.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of /webEdition, /webedition and the web root:
+#   1. GET {dir}/openBrowser.php?url="onload="alert(/noctis-<random>/) must answer 200 with a <title>webEdition page
+#      that carries the handler text verbatim, quotes unescaped.
+#   2. Witness: the same value in an unrelated parameter must NOT be reflected, so servers echoing any query
+#      value are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_webedition_47047.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed string, and the echo-server witness request.
+uid: 2f9d7a61-c3b4-4e85-8d10-6a5be7c94f23
+name: "webEdition CMS openBrowser.php url parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting in the openBrowser.php page of webEdition CMS.
+
+  For the /webEdition and /webedition directories and the web root, the test requests openBrowser.php with the
+  url parameter set to a double quote followed by an onload attribute carrying a random token, and reports the
+  vulnerability when the reply is a webEdition page that contains the attribute with its quotes unescaped. A
+  second request puts the same value in an unrelated parameter; a server that reflects it as well is only echoing
+  the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [webedition, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, tag: "\"onload=\"alert(/" + t + "/)", q: "%22onload=%22alert(/" + t + "/)" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/webEdition", "/webedition", ""]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/openBrowser.php?url={{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/openBrowser.php?nourl={{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status == 200'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, "<title>webEdition") >= 0 && stridx(x, g.tag) >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "webEdition CMS openBrowser.php url parameter reflected XSS"
+        description: "{{dir}}/openBrowser.php put the url parameter into the page with its double quote unescaped (an onload attribute carrying a random token came back verbatim), while the same value in an unrelated parameter was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update webEdition CMS to a release that encodes the url parameter of openBrowser.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/openBrowser.php?url=\"onload=\"alert(/noctis-token/) on port {{port}} was reflected unescaped in a webEdition page; the same value in another parameter was not"
+      stop: true

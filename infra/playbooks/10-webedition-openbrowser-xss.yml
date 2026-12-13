@@ -1,0 +1,10 @@
+---
+- name: "openbrowser-xss — webEdition CMS openBrowser.php url parameter reflected XSS"
+  hosts: webedition_openbrowser_xss
+  gather_facts: false
+  vars:
+    cve_id: "openbrowser-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webedition/openbrowser-xss.yaml"
+  roles:
+    - common_docker
