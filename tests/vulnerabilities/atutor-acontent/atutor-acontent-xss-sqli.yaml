@@ -29,7 +29,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://www.securityfocus.com/bid/47593"
+  - "https://www.exploit-db.com/search?q=acontent"
   # OpenVAS/Greenbone NASL 2011/gb_atutor_acontent_mult_sql_inj_n_xss_vuln.nasl (GPL-2.0-only)
 
 steps:

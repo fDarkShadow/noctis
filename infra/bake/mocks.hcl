@@ -1011,6 +1011,7 @@ group "default" {
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
+    "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -1338,7 +1339,9 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynews-49818-mock",
     "myphpnuke-mock",
+    "myre-agent-sqli-mock",
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
@@ -1472,6 +1475,7 @@ group "default" {
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
+    "ollance-member-login-mock",
     "omnipro-httpd-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
@@ -1493,6 +1497,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
     "openmairie-openannuaire-mock",
@@ -1623,6 +1628,7 @@ group "default" {
     "php-cgi-mock",
     "php-charts-57448-mock",
     "php-charts-wizard-mock",
+    "php-coupon-script-mock",
     "php-fi-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
@@ -1632,6 +1638,7 @@ group "default" {
     "php-fusion-6043-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-link-directory-sbcat-sqli-mock",
     "php-microcms-3481-mock",
     "php-microcms-mock",
     "php-nuke-1481-mock",
@@ -1693,6 +1700,7 @@ group "default" {
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
+    "phpmyrealty-49250-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
@@ -1853,6 +1861,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
+    "sahana-xml-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
@@ -11587,6 +11596,15 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-xeslidegalfx-mock" {
+  name       = "joomla-com-xeslidegalfx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-xeslidegalfx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-xeslidegalfx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-contenthistory-mock" {
   name       = "joomla-contenthistory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14510,12 +14528,30 @@ target "mymsg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mynews-49818-mock" {
+  name       = "mynews-49818-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynews-49818-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynews-49818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "myphpnuke-mock" {
   name       = "myphpnuke-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/myphpnuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myphpnuke-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myre-agent-sqli-mock" {
+  name       = "myre-agent-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myre-agent-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myre-agent-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15705,6 +15741,15 @@ target "oim-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ollance-member-login-mock" {
+  name       = "ollance-member-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ollance-member-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ollance-member-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "omnipro-httpd-mock" {
   name       = "omnipro-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15891,6 +15936,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openengine-website-mock" {
+  name       = "openengine-website-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openengine-website-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openengine-website-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17060,6 +17114,15 @@ target "php-charts-wizard-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-coupon-script-mock" {
+  name       = "php-coupon-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-coupon-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-coupon-script-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-fi-mock" {
   name       = "php-fi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17138,6 +17201,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-link-directory-sbcat-sqli-mock" {
+  name       = "php-link-directory-sbcat-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-link-directory-sbcat-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-link-directory-sbcat-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17686,6 +17758,15 @@ target "phpmygallery-conf-mock" {
   context    = "../docker/phpmygallery-conf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmygallery-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyrealty-49250-mock" {
+  name       = "phpmyrealty-49250-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyrealty-49250-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyrealty-49250-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19110,6 +19191,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-xml-mock" {
+  name       = "sahana-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
