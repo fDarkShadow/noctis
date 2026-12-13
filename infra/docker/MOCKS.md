@@ -4496,6 +4496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniweb-mock
 - miniweb/CVE-2013-10047
 
+## miniwebsvr-mock
+- miniwebsvr/miniwebsvr-traversal
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 

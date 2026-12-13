@@ -1451,6 +1451,7 @@ group "default" {
     "minio-mock",
     "minishare-mock",
     "miniweb-mock",
+    "miniwebsvr-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mldonkey-mock",
@@ -15934,6 +15935,15 @@ target "miniweb-mock" {
   context    = "../docker/miniweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miniweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniwebsvr-mock" {
+  name       = "miniwebsvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniwebsvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniwebsvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
