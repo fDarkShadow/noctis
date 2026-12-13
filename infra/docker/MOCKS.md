@@ -8064,6 +8064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tutos-mock
 - tutos/CVE-2008-0149
 
+## tversity-geturl-mock
+- tversity/tversity-geturl-traversal
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
