@@ -9784,6 +9784,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
 
+## wp-dhtmlxspreadsheet-page-xss-mock
+- wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss
+
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465
 

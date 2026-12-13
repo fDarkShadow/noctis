@@ -3168,6 +3168,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
+    "wp-dhtmlxspreadsheet-page-xss-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
     "wp-duplicator-17207-mock",
@@ -31735,6 +31736,15 @@ target "wp-custom-pages-mock" {
   context    = "../docker/wp-custom-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-custom-pages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-dhtmlxspreadsheet-page-xss-mock" {
+  name       = "wp-dhtmlxspreadsheet-page-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-dhtmlxspreadsheet-page-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-dhtmlxspreadsheet-page-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
