@@ -2482,6 +2482,7 @@ group "default" {
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
+    "tele-data-traversal-mock",
     "telepark-wiki-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
@@ -25252,6 +25253,15 @@ target "telaen-mock" {
   context    = "../docker/telaen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telaen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tele-data-traversal-mock" {
+  name       = "tele-data-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tele-data-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tele-data-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

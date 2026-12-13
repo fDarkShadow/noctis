@@ -1,0 +1,10 @@
+---
+- name: "tele-data-contact-management-server-traversal — Tele Data Contact Management Server directory traversal"
+  hosts: tele_data_contact_management_server_traversal
+  gather_facts: false
+  vars:
+    cve_id: "tele-data-contact-management-server-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tele-data/tele-data-contact-management-server-traversal.yaml"
+  roles:
+    - common_docker
