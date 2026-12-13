@@ -1,0 +1,10 @@
+---
+- name: "WordPress WP-Members first_name cross-site scripting"
+  hosts: wp_wp_members
+  gather_facts: false
+  vars:
+    cve_id: "wp-members-register-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-members/wp-members-register-xss.yaml"
+  roles:
+    - common_docker
