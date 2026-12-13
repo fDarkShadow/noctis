@@ -1,0 +1,102 @@
+# DocMGR <= 1.1.2 — reflected cross-site scripting in history.php (no CVE)
+#
+# history.php?f=<value> prints the f parameter into an inline script without escaping, so a value that closes the
+# surrounding call injects script.
+#
+# Detection (QoD 75, category xss): index.php under /docmgr, /DocMGR or the web root must answer with the
+# "Welcome to DocMGR" page; history.php?f=0");}alert("<random>");{// must then answer HTTP 200 with the injected
+# text }alert("<random>"); coming back unescaped. Control: the same request with the quote characters removed
+# must reflect the marker without the injected text, so a server that mirrors the request line is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_docmgr_xss_vuln.nasl (GPL-2.0-only).
+# Improvement: random marker instead of a fixed string, and a control request.
+uid: 41c5fef4-2366-400b-b0a7-95f41e18bd12
+name: "DocMGR history.php cross-site scripting"
+description: |
+  The history.php script of DocMGR 1.1.2 and earlier writes the f request parameter into an inline script without
+  escaping it, so a crafted link runs script in the browser of whoever opens it.
+
+  The test checks that the DocMGR welcome page is served, requests history.php with an f value that closes the
+  surrounding call and injects a call carrying a random marker, and reports the server when the injected text is
+  returned unescaped. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [docmgr, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/docmgr", "/DocMGR", ""]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: landing
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/history.php?f=0\");}alert(\"{{g.m}}\");{// HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "l.connected == true && type_of(l.banner) == \"string\" && l.banner.contains(\">Welcome to DocMGR\")"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/history.php?f={{g.m}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && p.banner.contains(\"}alert(\\\"\" + g.m + \"\\\");\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "}alert(\"" + g.m + "\");";
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains(inj);
+      #{ hit: hit_p && c.connected == true && !cb.contains(inj) && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "DocMGR history.php cross-site scripting"
+        description: "history.php returned the injected script text from the f parameter unescaped, while a request without the quote characters was reflected as plain text."
+        remediation: "Update DocMGR to a release that escapes the f parameter in history.php, or remove the script."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/history.php reflected the injected script call carrying the random marker unescaped"
+      stop: true

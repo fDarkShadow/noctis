@@ -1,0 +1,10 @@
+---
+- name: "DocMGR history.php cross-site scripting"
+  hosts: docmgr_history
+  gather_facts: false
+  vars:
+    cve_id: "docmgr-history-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/docmgr/docmgr-history-xss.yaml"
+  roles:
+    - common_docker
