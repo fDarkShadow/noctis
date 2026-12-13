@@ -732,6 +732,7 @@
   "elasticsearch/CVE-2015-1427.yaml": "fe3d4ba0b134087788c13c66d6c80ecb69e1c5295377454ea9e4e35170d3ac47",
   "elasticsearch/CVE-2015-3337.yaml": "013670515f7b479fe6540fd666ea30090ae64895b6f2f29e5ed3bf751c943911",
   "elastix/CVE-2012-6608.yaml": "576ffc655eb0ed2d72ad103c0f41831c80fb919ad6b51072031f549e08895acf",
+  "elastix/elastix-vtigercrm-graph-lfi.yaml": "a981171f23f4344f36579624dcf4a3a179277a69be594e719861d1ed71862a2e",
   "elastix/elastix-vtigercrm-graph-upload-rce.yaml": "dd98ada50c42b5cb9507748a09d7beadc437580e46afa91c8f9116b53b4313b7",
   "elearning-server/CVE-2012-2923.yaml": "5fbcc31daff4206013fd476d1046f77cd807de68106a63a5b56da95e28ce5a8a",
   "electro-industries/CVE-2018-12921.yaml": "eb23fc8279fa5b8ce42eebbf1ba357f72cdd10d75a319124cec0eb36698e2840",

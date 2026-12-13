@@ -693,6 +693,7 @@ group "default" {
     "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
+    "elastix-graph-mock",
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
@@ -9107,6 +9108,15 @@ target "elastix-6608-mock" {
   context    = "../docker/elastix-6608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elastix-6608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-graph-mock" {
+  name       = "elastix-graph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-graph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-graph-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
