@@ -3120,6 +3120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-control-dologin-xss-mock
 - kerio-control/kerio-control-dologin-hash-xss
 
+## kerio-winroute-mock
+- kerio-control/kerio-winroute-php-source-disclosure
+
 ## kibana-mock
 - kibana/CVE-2019-7609
 

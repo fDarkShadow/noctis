@@ -1,0 +1,86 @@
+# Kerio WinRoute Firewall < 6.0.0 — PHP source disclosure through a NUL byte in the URL (BID 53460)
+#
+# The embedded web server of Kerio WinRoute Firewall before 6.0.0 hands PHP files to the interpreter only when
+# the URL ends in .php; a NUL byte followed by another extension (/nonauth/login.php%00.txt) makes it serve the
+# source of the script, including its require_once lines and the configNonauth / CORE_PATH constants.
+#
+# Detection (read-only): GET /nonauth/login.php%00.txt, sent verbatim over a raw socket so the %00 is not
+# normalised. The reply must come from a "Server: Kerio WinRoute Firewall" and contain PHP source (require_once
+# plus configNonauth or CORE_PATH). Control: the same request for a random absent script in the same folder must
+# not return PHP source, so a server that answers every path with such a text is not reported.
+#
+# No CVE applies, so no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_kerio_winroute_firewall_53460.nasl (GPL-2.0-only).
+uid: 79dbaca2-d12d-4303-a6a3-a37a7d238e73
+name: "Kerio WinRoute Firewall PHP source disclosure"
+description: |
+  Tests the web interface of Kerio WinRoute Firewall (before 6.0.0) for the disclosure of PHP source code. The
+  feed requests /nonauth/login.php%00.txt over a raw socket and reports the server when it identifies itself as
+  Kerio WinRoute Firewall and the reply holds PHP source (require_once together with configNonauth or
+  CORE_PATH). The same request for a random absent script of the folder is sent as a control; a server that also
+  answers it with PHP source is not reported.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [kerio, winroute, firewall, source-disclosure, null-byte]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/53460"
+  # OpenVAS/Greenbone NASL 2012/gb_kerio_winroute_firewall_53460.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    send: "GET /nonauth/login.php%00.txt HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: probe
+
+  - id: classify
+    action: script
+    store_as: hit
+    code: |
+      let b = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      ereg("(?is)\\AHTTP/1\\.[01] 200\\b.*?\\nServer:\\s*Kerio WinRoute Firewall", b) && b.contains("require_once") && (b.contains("configNonauth") || b.contains("CORE_PATH"))
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    condition: "hit == true"
+    send: "GET /nonauth/{{g.name}}.php%00.txt HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "require_once"
+    condition: 'hit == true && ctl.connected == true && !(type_of(ctl.banner) == "string" && ctl.banner.contains("require_once"))'
+    on_match:
+      finding:
+        title: "Kerio WinRoute Firewall discloses PHP source code"
+        description: "GET /nonauth/login.php%00.txt returned the PHP source of the login script from a Kerio WinRoute Firewall web server, while the same request for an absent script did not. The NUL byte makes the server send the file instead of running it, so other scripts and configuration values can be read the same way."
+        remediation: "Upgrade Kerio WinRoute Firewall to 6.0.0 or later and restrict its web interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /nonauth/login.php%00.txt returned PHP source (require_once, configNonauth/CORE_PATH) from a Kerio WinRoute Firewall server; an absent script did not"

@@ -996,6 +996,7 @@ group "default" {
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
+    "kerio-winroute-mock",
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
@@ -11313,6 +11314,15 @@ target "kerio-control-dologin-xss-mock" {
   context    = "../docker/kerio-control-dologin-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-control-dologin-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerio-winroute-mock" {
+  name       = "kerio-winroute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-winroute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-winroute-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
