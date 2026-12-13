@@ -1422,6 +1422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## copyscape-sqli-mock
 - copyscape/ancillary-id-sqli
 
+## core-ftp-mock
+- core-ftp/core-ftp-dir-traversal
+
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 - corehttp/corehttp-cgi-command-execution
@@ -4641,6 +4644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## mongoose-traversal-mock
+- mongoose/mongoose-web-server-directory-traversal
+
 ## monit-default-creds-mock
 - monit/monit-default-credentials
 
@@ -5628,6 +5634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscss-mock
 - oscss/CVE-2011-4713
 
+## ossim-download-mock
+- alienvault-ossim/ossim-repository-download-traversal
+
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
 
@@ -5767,6 +5776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pearl-ip-camera-mock
 - pearl-ip-camera/pearl-ip-camera-default-credentials
+
+## pecio-cms-xss-mock
+- pecio-cms/search-term-xss
 
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
@@ -6280,6 +6292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
+
+## plesk-help-servlet-mock
+- plesk/plesk-help-servlet-locale-file-read
 
 ## plesk-relay-xxe-mock
 - plesk/plesk-relay-saml-xxe
