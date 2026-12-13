@@ -2242,6 +2242,7 @@ group "default" {
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
+    "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
@@ -22917,6 +22918,15 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spybot-identd-mock" {
+  name       = "spybot-identd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spybot-identd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spybot-identd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

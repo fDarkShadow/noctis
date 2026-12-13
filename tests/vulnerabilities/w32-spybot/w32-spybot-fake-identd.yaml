@@ -1,0 +1,88 @@
+# W32.Spybot.FCD worm variant — fake ident (TCP 113) service answering every query
+#
+# A host infected with this Spybot variant opens a fake ident service on TCP 113 that answers any line with
+# " : USERID : UNIX : <name>", whatever the request.
+#
+# Detection (read-only, QoD 70): the line "GET" sent to port 113 must be answered with " : USERID : UNIX :", and the reply
+# must not start with "GET : USERID : UNIX :" (a service that merely echoes the query is not the worm). Control: a
+# line holding a random token must not come back as "<token> : USERID : UNIX :" either, which would show an echoing
+# fake ident service of another kind. A real ident daemon answers an invalid query with an ERROR line.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/w32_spybot_worm_variant.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-token echo control.
+uid: 3b6e9d27-5f84-4a01-8c3e-e7a24d1f9b50
+name: "Fake ident service of the W32.Spybot.FCD worm"
+description: |
+  Detects a host infected with a variant of the W32.Spybot.FCD worm through the fake ident service it opens on TCP 113.
+
+  The check sends the line "GET" to port 113 and reports the host when the reply contains " : USERID : UNIX :"
+  without echoing the request. A second query with a random token must not be echoed back in the same form, which
+  rules out services that mirror every query. Real ident daemons answer an invalid query with an ERROR line. One
+  read-only request is sent per query and nothing is changed on the target.
+cves: []
+severity: high
+cvss: 7.1
+category: exposure
+confidence_base: 0.30
+tags: [spybot, worm, malware, identd]
+services: [auth, identd]
+ports: [113]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, tok_hex: hexstr(t + "\r\n") }
+
+  - id: init-get
+    action: set_var
+    var_name: get
+    var_value: {responses: [], connected: false}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responses: [], connected: false}
+
+  - id: get-query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 6
+    send_hex: "4745540d0a"
+    store_as: get
+
+  - id: control-query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 6
+    send_hex: "{{q.tok_hex}}"
+    condition: "get.connected"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let g = if type_of(get.responses) == "array" && get.responses.len() > 0 { "" + get.responses[0] } else { "" };
+      let c = if type_of(ctl.responses) == "array" && ctl.responses.len() > 0 { "" + ctl.responses[0] } else { "" };
+      get.connected && ctl.connected && g.contains(" : USERID : UNIX :") && !g.contains("GET : USERID : UNIX :") && !c.contains(q.tok + " : USERID : UNIX :")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Fake ident service of the W32.Spybot.FCD worm"
+        description: "Port {{port}} answers any query with a fake USERID reply (' : USERID : UNIX :') instead of an ident error, the behaviour of a host infected with a W32.Spybot.FCD worm variant."
+        remediation: "Treat the host as compromised: isolate it, remove the worm with an up-to-date anti-malware tool or reinstall the system, and change the credentials used on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Port {{port}} answered the line GET with a ' : USERID : UNIX :' reply that did not echo the query"
