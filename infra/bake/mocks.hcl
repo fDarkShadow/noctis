@@ -88,6 +88,7 @@ group "default" {
     "allegro-rompager-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
+    "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
     "amcrest-12984-mock",
@@ -3796,6 +3797,15 @@ target "alstrasoft-askme-mock" {
   context    = "../docker/alstrasoft-askme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alstrasoft-askme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alt-n-webadmin-login-wdm-mock" {
+  name       = "alt-n-webadmin-login-wdm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alt-n-webadmin-login-wdm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alt-n-webadmin-login-wdm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
