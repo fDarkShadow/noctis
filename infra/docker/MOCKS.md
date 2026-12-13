@@ -9480,6 +9480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
 
+## zend-application-ini-mock
+- zend-framework/zend-application-ini-disclosure
+
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
 
