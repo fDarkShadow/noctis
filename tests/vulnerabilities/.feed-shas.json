@@ -2854,6 +2854,7 @@
   "valarsoft-webmatic/CVE-2009-4380.yaml": "14e00f7b3faf8ce82cd1e36f145c71fdc6b224ec52b7b74c25707d0047ea6dcd",
   "vanderbilt/vanderbilt-camera-chklogin-file-disclosure.yaml": "5e6f3dde45cb92e506ec56b8426c7f46c99dd9c858de7cb627b1a0796dd5f2b8",
   "vanilla/CVE-2009-1845.yaml": "48963879cf5a74f04cb7afdf6e19f194c666bec61d6083c153692b677043a624",
+  "vanilla/vanilla-forum-p-local-file-inclusion.yaml": "a5c3f87ecaa7ba3ff67acc2473e2bef98f64781b6fafcec9a11a17e3c43d606c",
   "vbseo/CVE-2012-5223.yaml": "d85a40788ec918a1bb53b56374dc4761da97197b3e746070373987a1fed17009",
   "vbulletin/CVE-2004-1824.yaml": "152a51dc222e251168fba30fde44781a8db28addb3db689dcf6fcd625b04f633",
   "vbulletin/CVE-2013-6129.yaml": "65f7d559bbc9c21b1533f98f1886cfedd0743bb7b41f9cf902f22cb80171be33",

@@ -2632,6 +2632,7 @@ group "default" {
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -26617,6 +26618,15 @@ target "vanderbilt-chklogin-mock" {
   context    = "../docker/vanderbilt-chklogin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanderbilt-chklogin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanilla-forum-lfi-mock" {
+  name       = "vanilla-forum-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanilla-forum-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanilla-forum-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
