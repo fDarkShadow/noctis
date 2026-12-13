@@ -1260,6 +1260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
 
+## cpassman-uploadify-mock
+- cpassman/cpassman-uploadify-code-execution
+
 ## craftcms-56145-mock
 - craftcms/CVE-2024-56145
 
