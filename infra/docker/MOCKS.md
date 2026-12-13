@@ -8829,6 +8829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
 
+## xataface-dataface-lfi-mock
+- xataface/xataface-dataface-action-local-file-inclusion
+
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
 
