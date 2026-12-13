@@ -2199,6 +2199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
+## dolphin-viewfriends-xss-mock
+- dolphin/dolphin-viewfriends-xss
+
 ## domoticz-mock
 - domoticz/no-password
 
@@ -10147,6 +10150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-zingiri-initinc-mock
 - wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read
+
+## wpad-mock
+- wpad/wpad-dat-exposed
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608

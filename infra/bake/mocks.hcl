@@ -714,6 +714,7 @@ group "default" {
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
+    "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
@@ -3289,6 +3290,7 @@ group "default" {
     "wp-wpml-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
+    "wpad-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
@@ -9804,6 +9806,15 @@ target "dolphin-mock" {
   context    = "../docker/dolphin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-viewfriends-xss-mock" {
+  name       = "dolphin-viewfriends-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-viewfriends-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-viewfriends-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32858,6 +32869,15 @@ target "wp-zingiri-initinc-mock" {
   context    = "../docker/wp-zingiri-initinc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-zingiri-initinc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpad-mock" {
+  name       = "wpad-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpad-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpad-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
