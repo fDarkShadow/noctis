@@ -1,0 +1,10 @@
+---
+- name: "avotus-mm-file-retrieval — Avotus CDR mm file retrieval"
+  hosts: avotus_mm_file_retrieval
+  gather_facts: false
+  vars:
+    cve_id: "avotus-mm-file-retrieval"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/avotus/avotus-mm-file-retrieval.yaml"
+  roles:
+    - common_docker

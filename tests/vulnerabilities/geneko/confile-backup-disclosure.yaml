@@ -1,0 +1,97 @@
+# Geneko routers <= 3.18.21 — configuration backup readable without login
+#
+# The web interface serves the configuration backup /configuration/confFile.bkg to anybody. The file lists the
+# administration account of the router, including its password.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. GET /configuration/confFile.bkg must answer 200 with the section "[admin_admin]" and a line
+#      "admin_admin.password=".
+#   2. Control: GET /configuration/<random>.bkg must NOT carry those markers, so a server that answers every
+#      path with the same text is discarded; an unanswered control withholds the finding.
+# The reply is never copied into the finding (it holds the admin password).
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_geneko_info_disc_vuln_exploit.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-name control.
+uid: 9d3c6b18-47e2-4a0f-b5d9-71c8e0a2f364
+name: "Geneko router configuration backup disclosure"
+description: |
+  Detects the Geneko router (3.18.21 and earlier) that serves its configuration backup without authentication.
+
+  The test requests /configuration/confFile.bkg and reports the finding when the reply is a 200 carrying the
+  [admin_admin] section and the admin_admin.password= line, which hold the administration password of the router.
+  A control request for a random .bkg name must not return those markers. The file content is never copied into the
+  finding.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [geneko, router, configuration-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: backup
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/configuration/confFile.bkg"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: cfg
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/configuration/{{q.name}}.bkg"
+    condition: 'cfg.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'cfg.status == 200 && ctl.status > 0'
+    code: |
+      let has = |r| { r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "[admin_admin]") >= 0 && stridx(r.body, "admin_admin.password=") >= 0 };
+      #{ ok: has.call(cfg) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Geneko router configuration backup disclosure"
+        description: "/configuration/confFile.bkg was served without authentication and holds the [admin_admin] section with the administration password of the router, while a random file name in the same directory did not return it: anyone who can reach the web interface can take over the router."
+        remediation: "Update the Geneko firmware, restrict the web interface to trusted networks and change the administration password."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /configuration/confFile.bkg on port {{port}} returned the [admin_admin] section with a password line (content not recorded)"
+      stop: true

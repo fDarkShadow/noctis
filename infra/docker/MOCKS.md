@@ -41,6 +41,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aardvark-topsites-version-mock
+- aardvark-topsites/old-version
+
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
@@ -169,6 +172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## advantech-mock
 - advantech/CVE-2013-1627
+
+## aenovo-db-mock
+- aenovo/aenovo-database-disclosure
 
 ## aflog-mock
 - aflog/CVE-2008-4784
@@ -577,6 +583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 
+## avotus-mm-mock
+- avotus/avotus-mm-file-retrieval
+
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
@@ -598,6 +607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - awstats/CVE-2017-1000501
 - awstats/CVE-2020-29600
 - awstats/CVE-2020-35176
+
+## awstats-rawlog-mock
+- awstats/awstats-rawlog-logfile-disclosure
 
 ## awstats-totals-mock
 - awstats-totals/CVE-2008-3922
@@ -2643,6 +2655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934
+
+## geneko-confile-mock
+- geneko/confile-backup-disclosure
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
@@ -5177,6 +5192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencart-mock
 - opencart/CVE-2010-0956
+
+## opencart-route-lfi-mock
+- opencart/opencart-route-lfi
 
 ## opencast-login-mock
 - opencast/opencast-default-credentials
@@ -7888,6 +7906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - w-agora/CVE-2005-2648
 - w-agora/CVE-2010-4868
 
+## w-cms-p-parameter-xss-mock
+- w-cms/w-cms-p-parameter-xss
+
 ## w-cms-userfunctions-mock
 - w-cms/w-cms-userfunctions-file-write
 
@@ -8013,6 +8034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webid-4873-mock
 - webid/webid-active-auctions-lfi
 
+## webid-loader-1046-mock
+- webid/webid-loader-js-path-traversal
+
 ## webid-loader-mock
 - webid/webid-loader-js-file-disclosure
 
@@ -8122,6 +8146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whd-mock
 - whd/CVE-2024-28986
+
+## whizzy-cms-index-traversal-mock
+- whizzy-cms/whizzy-cms-index-traversal
 
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
