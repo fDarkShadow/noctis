@@ -5734,6 +5734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orion-4493-mock
 - orion/CVE-2009-4493
 
+## oriondb-xss-mock
+- oriondb/web-directory-category-xss
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 

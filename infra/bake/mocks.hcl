@@ -1852,6 +1852,7 @@ group "default" {
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
+    "oriondb-xss-mock",
     "ortro-mock",
     "osclass-52336-mock",
     "osclass-mock",
@@ -19683,6 +19684,15 @@ target "orion-4493-mock" {
   context    = "../docker/orion-4493-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orion-4493-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oriondb-xss-mock" {
+  name       = "oriondb-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oriondb-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oriondb-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

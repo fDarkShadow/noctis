@@ -1,0 +1,10 @@
+---
+- name: "web-directory-category-xss — OrionDB Web Directory category parameter reflected XSS"
+  hosts: oriondb_xss
+  gather_facts: false
+  vars:
+    cve_id: "web-directory-category-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oriondb/web-directory-category-xss.yaml"
+  roles:
+    - common_docker
