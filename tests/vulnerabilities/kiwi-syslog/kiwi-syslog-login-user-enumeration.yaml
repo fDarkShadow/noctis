@@ -20,7 +20,6 @@ description: |
   differ. Only failed logins are sent; nothing is stored on the target.
 cves: []
 severity: medium
-cvss: 5.0
 category: exposure
 confidence_base: 0.30
 tags: [kiwi-syslog, user-enumeration, unauthenticated]

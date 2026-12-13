@@ -1371,7 +1371,7 @@
   "kibana/CVE-2019-7609.yaml": "5f709604d10f7ff0b3f613d8da469c69bc0f884d4522cf62a604b37c9040efd6",
   "kilerrat/kilerrat-trojan.yaml": "04030b8df74c3270f57364f871c39d9103d863db4bc9e0e520896fcb66e7feea",
   "kimai/CVE-2013-10033.yaml": "33ce71037d3c48212f0395608baeb2e63b68bd4e785b6fdf882d4112d9e0a554",
-  "kiwi-syslog/kiwi-syslog-login-user-enumeration.yaml": "088205247d606170942cb783f444b93469e29965e940eea4fdf80942c498068e",
+  "kiwi-syslog/kiwi-syslog-login-user-enumeration.yaml": "5bdc9166e84d46131ff542a5fd340cb299010ffcf092ba02d9a5e718cbfd7837",
   "kiwix/CVE-2015-1032.yaml": "aa7e60850bd128b7450d2bcb19de232a93c433374c452a31d6a70c0a60b07867",
   "kloxo/CVE-2014-125124.yaml": "32b0b6b02cb5a4ec5397ce7ce557312bdb4b8f2c289e1083615df21c964f647c",
   "knowledge-builder/knowledge-builder-index-rfi.yaml": "b66ecf1406f48391b645b8c13a7234ad9d6078890737fb0c71f5d95234d31e10",
