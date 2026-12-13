@@ -1,0 +1,10 @@
+---
+- name: "sharebar-admin-status-xss — WordPress Sharebar sharebar-admin.php status reflected XSS"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "sharebar-admin-status-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-sharebar/sharebar-admin-status-xss.yaml"
+  roles:
+    - common_docker

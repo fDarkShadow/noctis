@@ -522,6 +522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
+## avocent-kvm-default-credentials-mock
+- avocent-kvm/default-credentials
+
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
@@ -6118,6 +6121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
+## sharebar-mock
+- wordpress-sharebar/sharebar-admin-status-xss
+
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
 
@@ -7216,6 +7222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## voipnow-mock
+- voipnow/voipnow-help-screen-lfi
+
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
 
@@ -7570,6 +7579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-asset-manager-52326-mock
+- wordpress/asset-manager-upload-version
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -7612,6 +7624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
+## wordpress-nmedia-uploader-53132-mock
+- wordpress/nmedia-uploader-upload-version
+
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
@@ -7638,6 +7653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
+
+## wordpress-store-locator-plus-mock
+- wordpress/wordpress-store-locator-plus-downloadcsv-sqli
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
@@ -7768,6 +7786,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
+## wp-html5avmanager-upload-mock
+- wordpress/wp-html5avmanager-custom-php-upload
+
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
@@ -7816,6 +7837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
+## wp-related-posts-exit-popup-mock
+- wordpress/related-posts-exit-popup-id-sqli
+
 ## wp-rokbox-xss-mock
 - wordpress-rokbox/wordpress-rokbox-thumb-xss
 
@@ -7849,6 +7873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-mock
 - wordpress/CVE-2015-2196
 
+## wp-spider-calendar-sqli-mock
+- wordpress/wp-spider-calendar-sql-injection
+
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
 
@@ -7860,6 +7887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
+
+## wp-taggedalbums-mock
+- wordpress/tagged-albums-id-sqli
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
@@ -8064,6 +8094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-mock
 - zabbix/CVE-2011-4674
 - zabbix/CVE-2013-5743
+
+## zabbix-popup-bitem-sqli-mock
+- zabbix/popup-bitem-itemid-sqli
 
 ## zavio-mock
 - zavio/CVE-2013-2567

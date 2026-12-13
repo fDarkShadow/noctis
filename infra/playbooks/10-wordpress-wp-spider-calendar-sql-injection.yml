@@ -1,0 +1,10 @@
+---
+- name: "WordPress Spider Calendar plugin calendar_id SQL injection"
+  hosts: wp_spider_calendar_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wp-spider-calendar-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-spider-calendar-sql-injection.yaml"
+  roles:
+    - common_docker
