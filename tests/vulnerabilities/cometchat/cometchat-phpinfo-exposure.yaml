@@ -22,8 +22,8 @@ description: |
   The same module with an unknown action must not return that page, so servers that answer every request are not
   reported.
 cves: []
-severity: critical
-category: rce
+severity: high
+category: exposure
 confidence_base: 0.30
 tags: [cometchat, chat, php, phpinfo]
 services: [http, https]
