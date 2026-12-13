@@ -2201,6 +2201,7 @@ group "default" {
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
+    "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
     "smartermail-mock",
@@ -22592,6 +22593,15 @@ target "skybox-view-mock" {
   context    = "../docker/skybox-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skybox-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smallftpd-mock" {
+  name       = "smallftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smallftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smallftpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
