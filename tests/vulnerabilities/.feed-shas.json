@@ -1637,6 +1637,7 @@
   "maygion/maygion-ipcamera-default-credentials.yaml": "280ea66bd4e0cabe5011f9e65b6f60a328e0de441959b4b34612ff5510b5dd44",
   "mbedthis-appweb/CVE-2007-3008.yaml": "47921dd6188590ea0aa3fc8177c86d5cc08e574c17f2a15a61f2c23b5a4e6b6d",
   "mcafee-mycio/CVE-2001-1144.yaml": "18166898a43e6ac9dbe2365a46857ceb6cf38b2e0d8e10d52f7aca79001945f9",
+  "mcafee-mycio/mcafee-mycio-detect.yaml": "4414b6b75739561ce09a08c16bb09cd2d568d138e6230c2cca2e2678f1520515",
   "mcshoutbox/mcshoutbox-multiple-vulns.yaml": "ad9ca164acef9b68f53134e65e39cb7f09ec2fcacbaa46f8975e46aaffce5337",
   "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "59688fbaa4ace422b50c2f947e30c11e35d1612a08a106c37f348e3cb4fc0579",
