@@ -126,6 +126,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adcon-a840-telnet-mock
+- adcon-a840/adcon-a840-telnet-default-adv
+- adcon-a840/adcon-a840-telnet-default-root
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -586,6 +590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-xsd-traversal-mock
+- axis2/xsd-config-disclosure
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -1001,6 +1008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-asa-mock
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
+
+## cisco-asyncos-default-credentials-mock
+- cisco-esa/cisco-esa-default-credentials
 
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
@@ -7205,6 +7215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2010-3669
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
+
+## typo3-translations-mock
+- typo3/typo3-translations-php-file-disclosure
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618

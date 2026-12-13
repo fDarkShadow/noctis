@@ -40,6 +40,7 @@ group "default" {
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
+    "adcon-a840-telnet-mock",
     "admentor-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -186,6 +187,7 @@ group "default" {
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "ba-systems-mock",
@@ -320,6 +322,7 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
+    "cisco-asyncos-default-credentials-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
@@ -2316,6 +2319,7 @@ group "default" {
     "twonky-mock",
     "typo3-default-admin-mock",
     "typo3-mock",
+    "typo3-translations-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -3073,6 +3077,15 @@ target "adaptcms-mock" {
   context    = "../docker/adaptcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adcon-a840-telnet-mock" {
+  name       = "adcon-a840-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adcon-a840-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adcon-a840-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4384,6 +4397,15 @@ target "axis2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis2-xsd-traversal-mock" {
+  name       = "axis2-xsd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-xsd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-xsd-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aztek-forum-2725-mock" {
   name       = "aztek-forum-2725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5579,6 +5601,15 @@ target "cisco-asa-mock" {
   context    = "../docker/cisco-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-asyncos-default-credentials-mock" {
+  name       = "cisco-asyncos-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asyncos-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23435,6 +23466,15 @@ target "typo3-mock" {
   context    = "../docker/typo3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-translations-mock" {
+  name       = "typo3-translations-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-translations-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-translations-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
