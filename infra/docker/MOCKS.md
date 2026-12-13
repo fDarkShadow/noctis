@@ -7376,6 +7376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tdiary-mock
 - tdiary/CVE-2010-0726
 
+## teachpress-feed-root-lfi-mock
+- wordpress-teachpress/teachpress-feed-root-lfi
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 

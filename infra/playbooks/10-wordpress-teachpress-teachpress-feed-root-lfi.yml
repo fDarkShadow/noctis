@@ -1,0 +1,10 @@
+---
+- name: "teachpress-feed-root-lfi — WordPress teachPress feed.php root parameter local file inclusion"
+  hosts: teachpress_feed_root_lfi
+  gather_facts: false
+  vars:
+    cve_id: "teachpress-feed-root-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-teachpress/teachpress-feed-root-lfi.yaml"
+  roles:
+    - common_docker
