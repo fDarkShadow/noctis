@@ -946,6 +946,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-put-delete-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
@@ -11297,6 +11298,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-put-delete-mock" {
+  name       = "http-put-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-put-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-put-delete-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
