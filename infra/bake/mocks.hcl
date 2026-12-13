@@ -191,6 +191,7 @@ group "default" {
     "axigen-3459-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
+    "axis-devices-default-credentials-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
@@ -778,6 +779,7 @@ group "default" {
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
     "fortiweb-25257-mock",
+    "foscam-default-credentials-mock",
     "foscam-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
@@ -4519,6 +4521,15 @@ target "axis-camera-mock" {
   context    = "../docker/axis-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis-devices-default-credentials-mock" {
+  name       = "axis-devices-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-devices-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-devices-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9779,6 +9790,15 @@ target "fortiweb-25257-mock" {
   context    = "../docker/fortiweb-25257-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "foscam-default-credentials-mock" {
+  name       = "foscam-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foscam-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foscam-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
