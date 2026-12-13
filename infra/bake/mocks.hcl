@@ -1580,6 +1580,7 @@ group "default" {
     "nuuo-mock",
     "nuuo-nvrmini2-11523-mock",
     "nuuo-nvrmini2-5674-mock",
+    "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
     "obm-mock",
     "ocean12-membership-mock",
@@ -16916,6 +16917,15 @@ target "nuuo-nvrmini2-5674-mock" {
   context    = "../docker/nuuo-nvrmini2-5674-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-5674-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuuo-nvrmini2-css-parser-mock" {
+  name       = "nuuo-nvrmini2-css-parser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuuo-nvrmini2-css-parser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuuo-nvrmini2-css-parser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
