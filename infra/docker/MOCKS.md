@@ -8465,6 +8465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## timthumb-mock
 - wordpress/CVE-2014-4663
 
+## tine-jama-xss-mock
+- tine/tine-jama-download-xss
+
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
@@ -8838,6 +8841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-vb-test-mock
 - vbulletin/vbulletin-vb-test-accessible
+
+## vbulletin-vbtube-xss-mock
+- vbulletin/vbtube-uname-xss
 
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
@@ -9492,6 +9498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
+
+## wordpress-inline-gallery-browser-do-xss-mock
+- wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss

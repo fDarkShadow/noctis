@@ -2737,6 +2737,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
+    "tine-jama-xss-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
@@ -2857,6 +2858,7 @@ group "default" {
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-vb-test-mock",
+    "vbulletin-vbtube-xss-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -3072,6 +3074,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -27814,6 +27817,15 @@ target "timthumb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tine-jama-xss-mock" {
+  name       = "tine-jama-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tine-jama-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tine-jama-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tinx-cms-mock" {
   name       = "tinx-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28889,6 +28901,15 @@ target "vbulletin-vb-test-mock" {
   context    = "../docker/vbulletin-vb-test-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-vb-test-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-vbtube-xss-mock" {
+  name       = "vbulletin-vbtube-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-vbtube-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-vbtube-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30817,6 +30838,15 @@ target "wordpress-image-export-download-traversal-mock" {
   context    = "../docker/wordpress-image-export-download-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-inline-gallery-browser-do-xss-mock" {
+  name       = "wordpress-inline-gallery-browser-do-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-inline-gallery-browser-do-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-inline-gallery-browser-do-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
