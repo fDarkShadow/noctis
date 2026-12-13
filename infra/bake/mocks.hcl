@@ -1025,6 +1025,7 @@ group "default" {
     "horde-imp-0463-mock",
     "horde-imp-mock",
     "horde-mock",
+    "horde-test-php-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
@@ -12385,6 +12386,15 @@ target "horde-mock" {
   context    = "../docker/horde-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-test-php-mock" {
+  name       = "horde-test-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-test-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-test-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
