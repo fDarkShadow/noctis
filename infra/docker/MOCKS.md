@@ -7005,6 +7005,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+- sql-ledger/sql-ledger-2-8-34-sql-injection
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
