@@ -218,6 +218,7 @@ group "default" {
     "bigip-5902-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
+    "bigiq-default-credentials-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
     "bitdefender-mock",
@@ -4652,6 +4653,15 @@ target "bigip-mock" {
   context    = "../docker/bigip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-mock:${variant}"]
+}
+
+target "bigiq-default-credentials-mock" {
+  name       = "bigiq-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigiq-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigiq-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bigtree-4879-mock" {
