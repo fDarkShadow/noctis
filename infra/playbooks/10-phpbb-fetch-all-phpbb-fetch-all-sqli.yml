@@ -1,0 +1,10 @@
+---
+- name: "phpbb-fetch-all-sqli — phpBB Fetch All module SQL injection"
+  hosts: phpbb_fetch_all_sqli
+  gather_facts: false
+  vars:
+    cve_id: "phpbb-fetch-all-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpbb-fetch-all/phpbb-fetch-all-sqli.yaml"
+  roles:
+    - common_docker
