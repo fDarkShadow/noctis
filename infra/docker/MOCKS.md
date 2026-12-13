@@ -3924,6 +3924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multilingual-ecommerce-lfi-mock
+- multilingual-ecommerce/multilingual-ecommerce-lang-lfi
+
 ## multiple-dvr-10676-mock
 - multiple-dvr/CVE-2018-10676
 
