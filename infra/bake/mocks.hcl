@@ -1704,6 +1704,7 @@ group "default" {
     "ppim-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "preprojects-sqli-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
@@ -17714,6 +17715,15 @@ target "pragyan-cms-mock" {
   context    = "../docker/pragyan-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
+}
+
+target "preprojects-sqli-mock" {
+  name       = "preprojects-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/preprojects-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/preprojects-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "prestashop-1175-mock" {
