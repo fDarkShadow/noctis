@@ -8342,6 +8342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
 
+## zksoftware-webserver-mock
+- zksoftware/zksoftware-default-credentials
+
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
 
