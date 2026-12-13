@@ -2023,6 +2023,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -20699,6 +20700,15 @@ target "softbiz-classifieds-mock" {
   context    = "../docker/softbiz-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softperfect-bandwidth-manager-54182-mock" {
+  name       = "softperfect-bandwidth-manager-54182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softperfect-bandwidth-manager-54182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softperfect-bandwidth-manager-54182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
