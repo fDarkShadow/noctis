@@ -1857,6 +1857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## domoticz-mock
 - domoticz/no-password
 
+## dorg-results-mock
+- dorg/dorg-results-q-xss
+
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
 

@@ -633,6 +633,7 @@
   "dolphin/dolphin-get-list-sqli.yaml": "6936252853cd469ca10b4e323f1a2a19611fd0e57d0b5c4cca6b8fd963d6f192",
   "dolphin/dolphin-gzip-loader-traversal.yaml": "a44bae6f6e08a54c162d98b42e22451cf825e8a0bfe8b9fe0fe5eb77429e825b",
   "domoticz/no-password.yaml": "875fae6ebb93bce7d6febfeb46fa6777b3c6497e798532321160defb5a92d050",
+  "dorg/dorg-results-q-xss.yaml": "bc6981d095b76a69a78edc1796cbcad802031557bb317ade51f5063990a40d52",
   "dotclear/CVE-2011-1584.yaml": "694b4e850f5902e4d32d4a8503ab887dfbf353e2671ace466f6b4873057ca372",
   "dotclear/CVE-2014-3781.yaml": "732beb85a7d93d49c0af9d2f78a45bfce3a9d18161a8ad5f76c8dcc9a08e0cea",
   "dotcms/CVE-2013-3484.yaml": "8363169f3320a31f2a8b34b723a6bf8635e5175e1a34f1fe16410129c3cd15c3",
