@@ -6118,6 +6118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
+## sharebar-mock
+- wordpress-sharebar/sharebar-admin-status-xss
+
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
 
@@ -7573,6 +7576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-asset-manager-52326-mock
+- wordpress/asset-manager-upload-version
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -7864,6 +7870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
+## wp-taggedalbums-mock
+- wordpress/tagged-albums-id-sqli
+
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
 
@@ -8067,6 +8076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-mock
 - zabbix/CVE-2011-4674
 - zabbix/CVE-2013-5743
+
+## zabbix-popup-bitem-sqli-mock
+- zabbix/popup-bitem-itemid-sqli
 
 ## zavio-mock
 - zavio/CVE-2013-2567

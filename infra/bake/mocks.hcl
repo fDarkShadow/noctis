@@ -1964,6 +1964,7 @@ group "default" {
     "sgx-sp-3926-mock",
     "shade-well-known-mock",
     "shareaza-mock",
+    "sharebar-mock",
     "sharepoint-0817-mock",
     "sharp-mx-m850-mock",
     "shellshock-mock",
@@ -2434,6 +2435,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-alipay-4514-mock",
+    "wordpress-asset-manager-52326-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
@@ -2530,6 +2532,7 @@ group "default" {
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
+    "wp-taggedalbums-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -2596,6 +2599,7 @@ group "default" {
     "zabbix-4498-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
+    "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
@@ -20200,6 +20204,15 @@ target "shareaza-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sharebar-mock" {
+  name       = "sharebar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharebar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharebar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sharepoint-0817-mock" {
   name       = "sharepoint-0817-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24406,6 +24419,15 @@ target "wordpress-alipay-4514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-asset-manager-52326-mock" {
+  name       = "wordpress-asset-manager-52326-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-asset-manager-52326-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-asset-manager-52326-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-avada-2340-mock" {
   name       = "wordpress-avada-2340-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25270,6 +25292,15 @@ target "wp-symposium-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-taggedalbums-mock" {
+  name       = "wp-taggedalbums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-taggedalbums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-theme-tuner-mock" {
   name       = "wp-theme-tuner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25860,6 +25891,15 @@ target "zabbix-mock" {
   context    = "../docker/zabbix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-popup-bitem-sqli-mock" {
+  name       = "zabbix-popup-bitem-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-popup-bitem-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
