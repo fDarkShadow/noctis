@@ -3574,6 +3574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobotix-webcam-mock
 - mobotix/mobotix-webcam-default-credentials
 
+## mod-rootme-mock
+- apache-httpd/mod-rootme-backdoor
+
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 

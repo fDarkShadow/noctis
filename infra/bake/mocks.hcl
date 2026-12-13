@@ -1146,6 +1146,7 @@ group "default" {
     "mnogosearch-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
+    "mod-rootme-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -12567,6 +12568,15 @@ target "mobotix-webcam-mock" {
   context    = "../docker/mobotix-webcam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobotix-webcam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mod-rootme-mock" {
+  name       = "mod-rootme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mod-rootme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mod-rootme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
