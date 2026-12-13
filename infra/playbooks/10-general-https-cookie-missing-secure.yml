@@ -1,0 +1,10 @@
+---
+- name: "https-cookie-missing-secure — cookie without the Secure attribute over HTTPS"
+  hosts: https_cookie_missing_secure
+  gather_facts: false
+  vars:
+    cve_id: "https-cookie-missing-secure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/https-cookie-missing-secure.yaml"
+  roles:
+    - common_docker
