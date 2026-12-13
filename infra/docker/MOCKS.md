@@ -748,6 +748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugs-online-sqli-mock
+- bugs-online/sqli-help-asp
+
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
 - bugtracker-net/CVE-2010-3266-3267
@@ -1141,6 +1144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## comparison-engine-power-mock
+- comparison-engine-power/comparison-engine-power-sqli
 
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
@@ -2588,6 +2594,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-sim/CVE-2010-3286
 
 ## hp-sitescope-mock
+- hp-sitescope/sitescope-soap-getfileinternal
 - hp-sitescope/sitescope-soap-getsitescopeconfiguration
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
@@ -4098,6 +4105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 
+## netobserve-mock
+- netobserve/netobserve-unauthenticated-file-access
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
@@ -4173,8 +4183,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
+## nortel-annex-telnet-mock
+- nortel-annex/nortel-annex-default-password
+
 ## nortel-bay-router-telnet-mock
 - nortel-bay-router/nortel-bay-router-manager-no-password
+
+## nortel-baystack-telnet-mock
+- nortel/nortel-baystack-telnet-default-password
 
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
@@ -4310,6 +4326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ofbiz-45195-mock
 - ofbiz/CVE-2024-45195
+
+## ofbiz-default-credentials-mock
+- ofbiz/default-credentials
 
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
@@ -4595,6 +4614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## osticket-4744-mock
 - osticket/CVE-2014-4744
+
+## osticket-backdoor-mock
+- osticket/osticket-attachments-php-shell
 
 ## osticket-mock
 - osticket/CVE-2004-0613
@@ -6815,6 +6837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
+
+## webadmin-php-show-mock
+- webadmin-php/webadmin-php-show-file-read
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480

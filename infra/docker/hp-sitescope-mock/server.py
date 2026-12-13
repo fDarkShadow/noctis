@@ -14,6 +14,8 @@ SITESCOPE_MODE:
 
 getSiteScopeConfiguration (POST /SiteScope/services/APISiteScopeImpl): vuln modes return a
 MIME multipart reply (SOAP part pointing to cid:<ID>, zip attachment); patched returns a fault.
+getFileInternal (POST /SiteScope/services/APISiteScopeImpl, nil arguments): vuln modes answer an Axis fault
+whose detail names the host (ns3:hostname), patched answers an authentication fault without it.
 SITESCOPE_ATTACH=text makes the attachment a plain-text part (no zip signature).
 """
 import html
@@ -26,6 +28,7 @@ MODE = os.environ.get("SITESCOPE_MODE", "patched")
 ATTACH = os.environ.get("SITESCOPE_ATTACH", "zip")
 CONFIG_PATH = "/SiteScope/services/APISiteScopeImpl"
 CFG_RE = re.compile(r"<impl:getSiteScopeConfiguration\b")
+FILE_INTERNAL_RE = re.compile(r"<impl:getFileInternal\b")
 
 SERVICE_PATH = "/SiteScope/services/APIMonitorImpl"
 
@@ -115,6 +118,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8", "replace")
+        if self.path.split("?")[0] == CONFIG_PATH and FILE_INTERNAL_RE.search(body):
+            if MODE == "patched":
+                self._send(500, ENV_OPEN + "<soapenv:Fault><faultcode>soapenv:Server.userException</faultcode>"
+                           "<faultstring>Authentication failed</faultstring></soapenv:Fault>" + ENV_CLOSE)
+            else:
+                self._send(500, ENV_OPEN + "<soapenv:Fault><faultcode>soapenv:Server.userException</faultcode>"
+                           "<faultstring>java.lang.NullPointerException</faultstring><detail>"
+                           '<ns3:hostname xmlns:ns3="http://xml.apache.org/axis/">sitescope-host01</ns3:hostname>'
+                           "</detail></soapenv:Fault>" + ENV_CLOSE)
+            return
         if self.path.split("?")[0] == CONFIG_PATH and CFG_RE.search(body):
             if MODE == "patched":
                 self._send(500, fault("Authentication failed: getSiteScopeConfiguration requires a valid SiteScope login"))
