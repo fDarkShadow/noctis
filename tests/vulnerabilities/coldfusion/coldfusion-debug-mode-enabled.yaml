@@ -1,0 +1,127 @@
+# ColdFusion debug mode enabled (no CVE)
+#
+# With debugging enabled, ColdFusion appends a debug block to any .cfm page when the
+# request carries Mode=debug (the block lists the template path, CF_TEMPLATE_PATH,
+# and other server variables).
+#
+# Detection (benign, read-only): for index.cfm, index.cfml, home.cfm, home.cfml,
+# default.cfm and default.cfml, and the web root, GET <page>?Mode=debug must answer
+# with "CF_TEMPLATE_PATH". QoD 75.
+#
+# Improvements over the reference check (pre2008/cf_debug.nasl):
+#   - A control request (the same page without Mode=debug) must not carry
+#     "CF_TEMPLATE_PATH", so a page that always prints it, or a responder that
+#     serves it on every request, is not reported (fail-closed).
+#   - The page content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/cf_debug.nasl (GPL-2.0-only).
+uid: a711cfd7-2340-4a87-9126-03b51ddf582a
+name: "ColdFusion debug mode enabled"
+description: |
+  Tests ColdFusion servers for debugging output enabled for remote clients. The feed
+  requests the web root and the usual start pages (index.cfm, index.cfml, home.cfm,
+  home.cfml, default.cfm, default.cfml) with Mode=debug, and reports the server when
+  a reply carries "CF_TEMPLATE_PATH", a variable of the ColdFusion debug block. A
+  control request for the same page without Mode=debug must not carry it, so a page
+  that always prints it is not reported. The content of the page is not copied into
+  the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [coldfusion, adobe, debug, information-disclosure, exposure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  # ── Loop group: every following step runs once per start page. ─────────
+  - id: init-page
+    action: set_var
+    var_name: page_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: t
+      over:
+        - {f: "/"}
+        - {f: "/index.cfm"}
+        - {f: "/index.cfml"}
+        - {f: "/home.cfm"}
+        - {f: "/home.cfml"}
+        - {f: "/default.cfml"}
+        - {f: "/default.cfm"}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: read-debug
+    action: http_request
+    method: GET
+    path: "{{t.f}}?Mode=debug"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page_r
+
+  - id: debug-content
+    action: match
+    source: page_r.body
+    pattern: "CF_TEMPLATE_PATH"
+    condition: 'page_r.status == 200'
+    on_match:
+      set_vars:
+        hit: true
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{t.f}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit'
+    store_as: ctrl_r
+
+  - id: control-content
+    action: match
+    source: ctrl_r.body
+    pattern: "CF_TEMPLATE_PATH"
+    condition: 'hit && ctrl_r.status != 0'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: hit && ctrl_r.status != 0 && !ctrl_hit }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ColdFusion debug mode enabled"
+        description: "A request with Mode=debug returned the ColdFusion debug block (it carries CF_TEMPLATE_PATH), while the same page requested without Mode=debug did not. Debug output exposes server paths and variables to any client."
+        remediation: "Disable ColdFusion debugging output on production servers, or restrict it to administrator IP addresses in the ColdFusion Administrator (Debugging & Logging > Debug Output Settings)."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "{{t.f}}?Mode=debug returned the ColdFusion debug block; the same page without Mode=debug did not (content not copied)"
+      stop: true

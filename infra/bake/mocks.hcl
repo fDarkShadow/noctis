@@ -452,6 +452,7 @@ group "default" {
     "coldfusion-3960-mock",
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
+    "coldfusion-debug-mode-mock",
     "coldfusion-formatjdbcurl-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
@@ -7245,6 +7246,15 @@ target "coldfusion-authbypass-mock" {
   context    = "../docker/coldfusion-authbypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-authbypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-debug-mode-mock" {
+  name       = "coldfusion-debug-mode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-debug-mode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-debug-mode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
