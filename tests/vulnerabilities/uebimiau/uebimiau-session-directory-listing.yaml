@@ -1,0 +1,101 @@
+# Uebimiau webmail session directory listing exposed (no CVE)
+#
+# Uebimiau keeps its sessions and temporary files in ./database/ (inc/config.php), inside the web tree. When the web
+# server lists directories, /database/_sessions/ can be browsed and the session files read, which allows hijacking of
+# the sessions of logged-in users.
+#
+# Detection (QoD 70, read-only): GET /database/_sessions/ under the web root, /mailpop and /webmail; a path is reported
+# when the reply is a 200 directory index that carries "Parent Directory" and the "/database/_sessions" path.
+# Control: the same listing path under a random absent directory must not return such an index, so catch-all servers
+# are not reported (fail-closed). Session file names and content are not recorded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/uebimiau_session_disclosure.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: 200 status and absent-directory control.
+uid: 5084c1c0-a3c9-49af-9671-3a2c0540aeca
+name: "Uebimiau session directory listing exposed"
+description: |
+  The Uebimiau webmail keeps its sessions in /database/_sessions/ inside the web tree. When the web server lists
+  directories, the session files can be browsed and read, which allows hijacking of the sessions of logged-in users.
+
+  This check requests that directory under the web root, /mailpop and /webmail, and reports the server when a 200 reply
+  is a directory index naming the path. The same listing path under a random absent directory must not return one. The
+  requests only read, and no session data is recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [uebimiau, webmail, session-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/uebimiau_session_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "nx" + rand_hex(8)
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}/database/_sessions/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  - id: init-probe
+    action: set_var
+    var_name: path_response
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /database/_sessions/
+        - path: /mailpop/database/_sessions/
+        - path: /webmail/database/_sessions/
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: path_response
+
+  - id: check-path
+    action: script
+    store_as: hit
+    code: |
+      let body = if type_of(path_response.body) == "string" { path_response.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let seen = path_response.status == 200 && body.contains("Parent Directory") && body.contains("/database/_sessions");
+      let catch_all = control.status == 200 && cbody.contains("Parent Directory") && cbody.contains("/database/_sessions");
+      seen && control.status > 0 && !catch_all
+
+  - id: report
+    action: match
+    source: item.path
+    pattern: ".+"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "Uebimiau session directory exposed: {{item.path}}"
+        description: "{{item.path}} returned a directory index of the Uebimiau session folder, while the same listing path under a random absent directory did not. Session files can be read and the sessions hijacked."
+        remediation: "Move the database folder out of the web tree, disable directory listing, and invalidate the existing sessions."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.path}} on port {{port}} returned a directory index naming /database/_sessions; random control /{{ctl}}/database/_sessions/ returned {{control.status}} without it (no session data recorded)"
+      stop: true
