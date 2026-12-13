@@ -213,6 +213,7 @@ group "default" {
     "awcm-1668-mock",
     "awcm-mock",
     "awiki-index-page-lfi-mock",
+    "awstats-awredir-xss-mock",
     "awstats-mock",
     "awstats-rawlog-mock",
     "awstats-totals-mock",
@@ -5180,6 +5181,15 @@ target "awiki-index-page-lfi-mock" {
   context    = "../docker/awiki-index-page-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awiki-index-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awstats-awredir-xss-mock" {
+  name       = "awstats-awredir-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awstats-awredir-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awstats-awredir-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
