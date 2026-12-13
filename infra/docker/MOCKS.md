@@ -5334,6 +5334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risearch-mock
 - risearch/CVE-2004-2061
 
+## ritsblog-login-sqli-mock
+- ritsblog/ritsblog-login-sqli
+
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
