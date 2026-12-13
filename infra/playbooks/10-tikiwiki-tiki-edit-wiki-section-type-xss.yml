@@ -1,0 +1,10 @@
+---
+- name: "tiki-edit-wiki-section-type-xss — Tiki tiki-edit_wiki_section.php type XSS"
+  hosts: tiki_type_xss
+  gather_facts: false
+  vars:
+    cve_id: "tiki-edit-wiki-section-type-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tikiwiki/tiki-edit-wiki-section-type-xss.yaml"
+  roles:
+    - common_docker
