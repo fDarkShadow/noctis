@@ -1319,6 +1319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-mock
 - dahua/CVE-2021-33044
 
+## dalim-es-password-jsp-mock
+- dalim-es/dalim-es-password-jsp-file-read
+
 ## daloradius-dologin-xss-mock
 - daloradius/daloradius-dologin-reflected-xss
 
