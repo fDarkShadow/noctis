@@ -1843,6 +1843,7 @@ group "default" {
     "novonyx-default-files-mock",
     "nph-publish-mock",
     "npm-v-userlistinfo-mock",
+    "ntop-arbfile-xss-mock",
     "ntopng-default-creds-mock",
     "ntopng-mock",
     "ntp-mock",
@@ -1962,6 +1963,7 @@ group "default" {
     "oracle-ebs-mock",
     "oracle-forms-mock",
     "oracle-http-server-expect-header-xss-mock",
+    "oracle-idm-forgotpassword-mock",
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
@@ -19840,6 +19842,15 @@ target "npm-v-userlistinfo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ntop-arbfile-xss-mock" {
+  name       = "ntop-arbfile-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntop-arbfile-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntop-arbfile-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ntopng-default-creds-mock" {
   name       = "ntopng-default-creds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20906,6 +20917,15 @@ target "oracle-http-server-expect-header-xss-mock" {
   context    = "../docker/oracle-http-server-expect-header-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-http-server-expect-header-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-idm-forgotpassword-mock" {
+  name       = "oracle-idm-forgotpassword-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-idm-forgotpassword-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-idm-forgotpassword-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
