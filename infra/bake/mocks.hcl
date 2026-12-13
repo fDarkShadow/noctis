@@ -370,6 +370,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "cetil-logon-xss-mock",
     "cgi-irc-0050-mock",
     "cgiemail-mock",
     "cgimail-mock",
@@ -6690,6 +6691,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cetil-logon-xss-mock" {
+  name       = "cetil-logon-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cetil-logon-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cetil-logon-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
