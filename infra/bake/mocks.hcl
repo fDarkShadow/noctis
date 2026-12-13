@@ -1722,6 +1722,7 @@ group "default" {
     "phpvidz-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
+    "phpwebsite-49354-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpx-mock",
@@ -17954,6 +17955,15 @@ target "phpweblog-mock" {
   context    = "../docker/phpweblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpweblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-49354-mock" {
+  name       = "phpwebsite-49354-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-49354-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
