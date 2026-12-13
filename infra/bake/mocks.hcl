@@ -1732,6 +1732,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscape-perf-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
@@ -18711,6 +18712,15 @@ target "netscaler-saml-mock" {
   context    = "../docker/netscaler-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscape-perf-mock" {
+  name       = "netscape-perf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscape-perf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscape-perf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

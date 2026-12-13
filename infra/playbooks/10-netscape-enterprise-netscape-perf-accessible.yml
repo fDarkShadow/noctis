@@ -1,0 +1,10 @@
+---
+- name: "netscape-perf-accessible — Netscape/iPlanet web server /.perf accessible"
+  hosts: netscape_perf_accessible
+  gather_facts: false
+  vars:
+    cve_id: "netscape-perf-accessible"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netscape-enterprise/netscape-perf-accessible.yaml"
+  roles:
+    - common_docker

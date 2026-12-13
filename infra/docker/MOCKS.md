@@ -5355,6 +5355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netscape-perf-mock
+- netscape-enterprise/netscape-perf-accessible
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
