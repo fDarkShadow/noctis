@@ -1,0 +1,67 @@
+# McAfee myCIO HTTP server reachable (default TCP 6515)
+#
+# The myCIO server of McAfee ePolicy / antivirus update distribution serves updates to other clients of the network and
+# has had several vulnerabilities (directory traversal CVE-2001-1144 and others). It should not be reachable from
+# untrusted networks.
+#
+# Detection (read-only, QoD 70): GET / on the HTTP(S) service; a response header (Server) naming "myCIO" identifies the
+# product. Port 6515 is added to the matched services.
+#
+# Ported from OpenVAS/Greenbone NVT mycio_detect.nasl (GPL-2.0-only).
+# Improvement over the NVT: the exposed port is probed even when it is not reported as a web service, and the header
+# value is matched on the Server header only.
+uid: 91d3b5e8-2c74-4a06-8f1b-e5073a9c4d62
+name: "McAfee myCIO HTTP server exposed"
+description: |
+  Detects a McAfee myCIO HTTP server, which distributes antivirus updates to other hosts of the network (default TCP
+  port 6515) and has a history of vulnerabilities.
+
+  The check sends a GET request to the root of the service and reports it when the Server response header names
+  myCIO. Access to the port should be limited to the hosts that need updates.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [mcafee, mycio, detection, tcp-6515]
+services: [http, https]
+ports: [6515]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let s = if type_of(res.headers) == "map" && "server" in res.headers { "" + res.headers["server"] } else { "" };
+      res.status > 0 && s.contains("myCIO")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "McAfee myCIO HTTP server exposed"
+        description: "The service on port {{port}} identifies itself as a McAfee myCIO HTTP server in its Server header. This update distribution server has had several vulnerabilities and should not be reachable from untrusted networks."
+        remediation: "Block access to the myCIO port (TCP 6515) from untrusted networks, and update or remove the product."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The Server header on port {{port}} names myCIO"

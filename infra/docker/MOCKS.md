@@ -4614,6 +4614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maygion-mock
 - maygion/CVE-2013-1604
 
+## mcafee-mycio-detect-mock
+- mcafee-mycio/mcafee-mycio-detect
+
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
 
