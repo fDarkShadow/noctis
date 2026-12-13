@@ -946,6 +946,7 @@ group "default" {
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
+    "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -11287,6 +11288,15 @@ target "huawei-hg659-traversal-mock" {
   context    = "../docker/huawei-hg659-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/huawei-hg659-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-vrp-telnet-mock" {
+  name       = "huawei-vrp-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-vrp-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-vrp-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
