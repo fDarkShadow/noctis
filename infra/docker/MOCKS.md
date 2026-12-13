@@ -5473,6 +5473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
+## novell-ldap-rootdse-mock
+- novell-netware/novell-ldap-search-disclosure
+
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
 
@@ -5904,6 +5907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
+
+## oracle9ias-soapdocs-documentation-exposed-mock
+- oracle-9ias/oracle9ias-soapdocs-documentation-exposed
 
 ## oraclejsp-demos-mock
 - oracle-jsp/oraclejsp-demos-connstr-xss
@@ -6934,6 +6940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## raidenftpd-get-traversal-mock
+- raidenftpd/raidenftpd-get-traversal
+
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
@@ -7151,6 +7160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
+
+## sambar-sysadmin-mock
+- sambar/sysadmin-area-present
 
 ## sametime-1038-mock
 - ibm-lotus-sametime/CVE-2011-1038
