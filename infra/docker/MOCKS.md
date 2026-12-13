@@ -2798,6 +2798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnew-mock
 - gnew/gnew-2013-1-traversal-xss
 
+## gnutella-servent-mock
+- gnutella/gnutella-servent-export-exposure
+
 ## goahead-1603-mock
 - goahead/CVE-2002-1603
 
