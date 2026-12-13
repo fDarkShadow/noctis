@@ -3328,6 +3328,7 @@
   "wordpress-register-plus-redux/register-plus-redux-register-form-xss.yaml": "84e5e72112ab6c1cfbae59efd28cd13bea40ddd7fde0fd6b9126be9e3f872033",
   "wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure.yaml": "761f6731b5af86e481823de662eea31b96ff77047c54c4cf40993410bcb3a1fb",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
+  "wordpress-seo-link-rotator/seo-link-rotator-pusher-title-xss.yaml": "fd67483382ba42b2c4a0997a9570cf5d2e0212888c3f6e8742b3d5c3a4071b38",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
   "wordpress-silverorchid/wordpress-silverorchid-search-xss.yaml": "714fa45e887bfa5ae38c58423f10eb66897a4509909168cae55a565eaf62139f",
   "wordpress-simple-flash-video/simple-flash-video-stats-action-xss.yaml": "fce6ad23e9068ad7997e7d596a66c0a0a5a3b50a907db7660b65e4241346790a",

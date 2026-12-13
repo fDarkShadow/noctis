@@ -2467,6 +2467,7 @@ group "default" {
     "sendmail-mock",
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
+    "seo-link-rotator-xss-mock",
     "seo-panel-4331-mock",
     "seowonintech-lfi-mock",
     "seowonintech-mock",
@@ -25476,6 +25477,15 @@ target "sentinel-6534-mock" {
   context    = "../docker/sentinel-6534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sentinel-6534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seo-link-rotator-xss-mock" {
+  name       = "seo-link-rotator-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seo-link-rotator-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seo-link-rotator-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
