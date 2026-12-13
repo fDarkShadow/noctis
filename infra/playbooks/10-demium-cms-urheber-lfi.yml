@@ -1,0 +1,10 @@
+---
+- name: "urheber-lfi — Demium CMS urheber.php name parameter local file inclusion"
+  hosts: demium_urheber_lfi
+  gather_facts: false
+  vars:
+    cve_id: "urheber-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/demium-cms/urheber-lfi.yaml"
+  roles:
+    - common_docker
