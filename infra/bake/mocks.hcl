@@ -2087,6 +2087,7 @@ group "default" {
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
+    "videoiq-camera-mock",
     "viewcvs-mock",
     "viewvc-0736-mock",
     "viewvc-mock",
@@ -21035,6 +21036,15 @@ target "vicon-mock" {
   context    = "../docker/vicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "videoiq-camera-mock" {
+  name       = "videoiq-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/videoiq-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/videoiq-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
