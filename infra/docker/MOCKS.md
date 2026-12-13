@@ -4630,6 +4630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
 
+## memphis-mdocs-traversal-mock
+- wordpress/memphis-documents-library-traversal
+
 ## merak-webmail-1503-mock
 - merak-webmail/CVE-2015-1503
 
@@ -6173,6 +6176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
+## php-utility-belt-ajax-code-execution-mock
+- php-utility-belt/php-utility-belt-ajax-code-execution
+
 ## php-version-mock
 - php/CVE-2004-0594
 - php/php-mail-function-injection
@@ -7390,6 +7396,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
+
+## smartweares-home-easy-data-dat-disclosure-mock
+- smartweares/smartweares-home-easy-data-dat-disclosure
 
 ## smartweares-home-easy-system-page-auth-bypass-mock
 - smartweares/smartweares-home-easy-system-page-auth-bypass
@@ -8948,6 +8957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
 
+## wordpress-abtest-mock
+- wordpress-abtest/wordpress-abtest-lfi
+
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
@@ -9025,6 +9037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
+
+## wordpress-image-export-download-traversal-mock
+- wordpress-image-export/wordpress-image-export-download-traversal
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss

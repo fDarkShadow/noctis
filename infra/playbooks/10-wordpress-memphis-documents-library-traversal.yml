@@ -1,0 +1,10 @@
+---
+- name: "memphis-documents-library-traversal — Memphis Documents Library mdocs-img-preview directory traversal"
+  hosts: memphis_mdocs
+  gather_facts: false
+  vars:
+    cve_id: "memphis-documents-library-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/memphis-documents-library-traversal.yaml"
+  roles:
+    - common_docker

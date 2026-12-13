@@ -1495,6 +1495,7 @@ group "default" {
     "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "memphis-mdocs-traversal-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -1997,6 +1998,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
+    "php-utility-belt-ajax-code-execution-mock",
     "php-version-mock",
     "php-video-conference-mock",
     "phpaacms-mock",
@@ -2387,6 +2389,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
     "smbghost-mock",
@@ -2891,6 +2894,7 @@ group "default" {
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
+    "wordpress-abtest-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-ajax-category-dropdown-mock",
     "wordpress-alipay-4514-mock",
@@ -2917,6 +2921,7 @@ group "default" {
     "wordpress-ghost-mock",
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
+    "wordpress-image-export-download-traversal-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -16546,6 +16551,15 @@ target "memcached-tcp-mock" {
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
 }
 
+target "memphis-mdocs-traversal-mock" {
+  name       = "memphis-mdocs-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memphis-mdocs-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memphis-mdocs-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "merak-webmail-1503-mock" {
   name       = "merak-webmail-1503-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21041,6 +21055,15 @@ target "php-support-tickets-page-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-utility-belt-ajax-code-execution-mock" {
+  name       = "php-utility-belt-ajax-code-execution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-utility-belt-ajax-code-execution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-utility-belt-ajax-code-execution-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-version-mock" {
   name       = "php-version-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24524,6 +24547,15 @@ target "smartertrack-mock" {
   context    = "../docker/smartertrack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smartertrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartweares-home-easy-data-dat-disclosure-mock" {
+  name       = "smartweares-home-easy-data-dat-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartweares-home-easy-data-dat-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartweares-home-easy-data-dat-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29037,6 +29069,15 @@ target "wordpress-8801-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-abtest-mock" {
+  name       = "wordpress-abtest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-abtest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-abtest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-adsense-49713-mock" {
   name       = "wordpress-adsense-49713-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29268,6 +29309,15 @@ target "wordpress-hd-webplayer-mock" {
   context    = "../docker/wordpress-hd-webplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-hd-webplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-image-export-download-traversal-mock" {
+  name       = "wordpress-image-export-download-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-image-export-download-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
