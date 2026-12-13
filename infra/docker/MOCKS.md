@@ -6319,6 +6319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softbiz-classifieds-mock
 - softbiz-classifieds/CVE-2008-6325
 
+## softperfect-bandwidth-manager-54182-mock
+- softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
+
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
 
@@ -6627,6 +6630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
+
+## symphony-retrieve-password-mock
+- symphony/symphony-retrieve-password-email-xss
 
 ## syndeocms-scroll-mock
 - syndeocms/syndeocms-scroll-page-xss

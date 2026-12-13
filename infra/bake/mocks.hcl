@@ -2029,6 +2029,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
@@ -2129,6 +2130,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "symphony-retrieve-password-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
@@ -20768,6 +20770,15 @@ target "softbiz-classifieds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "softperfect-bandwidth-manager-54182-mock" {
+  name       = "softperfect-bandwidth-manager-54182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softperfect-bandwidth-manager-54182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softperfect-bandwidth-manager-54182-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-fsm-mock" {
   name       = "solarwinds-fsm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21659,6 +21670,15 @@ target "symantec-web-security-mock" {
   context    = "../docker/symantec-web-security-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-web-security-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symphony-retrieve-password-mock" {
+  name       = "symphony-retrieve-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symphony-retrieve-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symphony-retrieve-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
