@@ -1890,6 +1890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyphp-phpinfo-exposure-mock
+- easyphp/easyphp-phpinfo-exposure
+
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
 

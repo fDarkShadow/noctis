@@ -610,6 +610,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
@@ -8120,6 +8121,15 @@ target "easyio-bacnet-injection-mock" {
   context    = "../docker/easyio-bacnet-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easyio-bacnet-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyphp-phpinfo-exposure-mock" {
+  name       = "easyphp-phpinfo-exposure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyphp-phpinfo-exposure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyphp-phpinfo-exposure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
