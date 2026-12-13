@@ -1,0 +1,10 @@
+---
+- name: "glpi-0837-ajax-lfi — GLPI <= 0.83.7 ajax/common.tabs.php itemtype file inclusion"
+  hosts: glpi_0837_lfi
+  gather_facts: false
+  vars:
+    cve_id: "glpi-0837-ajax-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/glpi/glpi-0837-ajax-lfi.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "feed-news-dt-nid-sqli — WordPress Feed plugin news_dt.php nid SQL injection"
+  hosts: wp_feed_news_dt
+  gather_facts: false
+  vars:
+    cve_id: "feed-news-dt-nid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/feed-news-dt-nid-sqli.yaml"
+  roles:
+    - common_docker

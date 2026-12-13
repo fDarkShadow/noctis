@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aastra-opencom-1000-login-mock
+- aastra-opencom/aastra-opencom-1000-default-credentials
+
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
@@ -368,6 +371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apoll-mock
 - apoll/CVE-2008-6270
 
+## apphp-microblog-mock
+- apphp-microblog/apphp-microblog-index-php-injection
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
@@ -389,6 +395,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
+
+## arkeia-appliance-58348-mock
+- arkeia/arkeia-appliance-lang-cookie-traversal
 
 ## arkeia-arkeiad-mock
 - arkeia/CVE-2015-7709
@@ -1088,6 +1097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-mock
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
+
+## clipshare-ugroup-sqli-mock
+- clipshare/clipshare-ugroup-videos-sqli
 
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
@@ -1887,6 +1899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyphp-phpinfo-exposure-mock
+- easyphp/easyphp-phpinfo-exposure
+
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
 
@@ -2393,6 +2408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
+## fujitsu-kvm-default-credentials-mock
+- fujitsu-kvm/default-credentials
+
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
 
@@ -2517,6 +2535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glfusion-mock
 - glfusion/CVE-2009-4796
+
+## glpi-lfi-mock
+- glpi/glpi-0837-ajax-lfi
 
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
@@ -2720,6 +2741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-ip-console-switch-default-credentials-mock
+- hp-ip-console-switch/default-credentials
+
 ## hp-jetadmin-about-mock
 - hp-web-jetadmin/hp-web-jetadmin-vulnerable-release
 
@@ -2826,6 +2850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
+
+## ibm-gcm-default-credentials-mock
+- ibm-gcm/default-credentials
 
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
@@ -3248,6 +3275,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
+## joomla-ignitegallery-sqli-mock
+- joomla/joomla-com-ignitegallery-sql-injection
+
+## joomla-inneradmission-mock
+- joomla/joomla-inneradmission-id-sqli
+
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
@@ -3314,6 +3347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
+
+## joomla-rsfiles-mock
+- joomla-rsfiles/joomla-rsfiles-cid-sqli
 
 ## joomla-rsform-mock
 - joomla/rsform-com-forme-lang-file-inclusion
@@ -5425,6 +5461,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyrecipes/CVE-2014-9347
 - phpmyrecipes/CVE-2014-9440
 
+## phpmyrecipes-viewrecipe-mock
+- phpmyrecipes/phpmyrecipes-viewrecipe-rid-sqli
+
 ## phpmyspace-mock
 - phpmyspace/CVE-2010-0377
 
@@ -6021,6 +6060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-central-mock
 - seagate-central/seagate-central-passwordless-root
+
+## seagate-nas-default-credentials-mock
+- seagate-nas/default-credentials
 
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
@@ -7307,6 +7349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanscam-mock
 - wanscam/CVE-2017-11510
 
+## watson-lfi-mock
+- watson-management-console/watson-management-console-lfi
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -7645,6 +7690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
+## wordpress-omni-secure-files-mock
+- wordpress/omni-secure-files-upload-version
+
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
@@ -7674,6 +7722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
+
+## wordpress-toolspack-53366-mock
+- wordpress/toolspack-backdoor-rce
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
@@ -7771,6 +7822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
 
+## wp-feed-news-dt-mock
+- wordpress/feed-news-dt-nid-sqli
+
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
 
@@ -7813,8 +7867,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
 
+## wp-jsrestaurant-mock
+- wordpress/js-restaurant-restuarant-id-sqli
+
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
+
+## wp-levelfourstorefront-mock
+- wordpress/levelfourstorefront-id-sqli
 
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
@@ -7849,6 +7909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
 
+## wp-property-uploadify-upload-mock
+- wordpress/wp-property-uploadify-php-upload
+
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
 
@@ -7857,6 +7920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
+
+## wp-rokbox-xss-mock
+- wordpress-rokbox/wordpress-rokbox-thumb-xss
 
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740

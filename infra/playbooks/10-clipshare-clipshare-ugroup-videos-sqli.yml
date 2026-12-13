@@ -1,0 +1,10 @@
+---
+- name: "clipshare-ugroup-videos-sqli — ClipShare ugroup_videos.php urlkey SQL injection"
+  hosts: clipshare_ugroup_videos_sqli
+  gather_facts: false
+  vars:
+    cve_id: "clipshare-ugroup-videos-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clipshare/clipshare-ugroup-videos-sqli.yaml"
+  roles:
+    - common_docker
