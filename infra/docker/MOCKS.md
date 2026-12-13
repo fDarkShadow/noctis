@@ -7707,6 +7707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## svn-entries-mock
+- general/svn-entries-exposed
+
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
 
