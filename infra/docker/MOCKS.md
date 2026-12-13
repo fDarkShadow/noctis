@@ -110,6 +110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## ad-manager-pro-mock
+- ad-manager-pro/ad-manager-pro-advertiser-xss
+
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
