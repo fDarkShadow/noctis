@@ -624,6 +624,7 @@ group "default" {
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
+    "dolphin-auth-bypass-mock",
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
@@ -8510,6 +8511,15 @@ target "dolphin-44620-mock" {
   context    = "../docker/dolphin-44620-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-44620-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-auth-bypass-mock" {
+  name       = "dolphin-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-auth-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
