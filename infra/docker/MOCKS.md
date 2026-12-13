@@ -3351,6 +3351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-foto-mock
 - joomla/foto-id-categoria-sqli
 
+## joomla-gallery-wd-theme-id-sqli-mock
+- joomla/joomla-gallery-wd-theme-id-sqli
+
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730
 
@@ -3416,6 +3419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-maplocator-mock
 - joomla/joomla-com-maplocator-sqli
+
+## joomla-memorix-sqli-mock
+- joomla/joomla-com-memorix-sqli
 
 ## joomla-minitek-faqbook-mock
 - joomla-minitek-faqbook/joomla-minitek-faqbook-sqli
@@ -3845,6 +3851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
 
+## loxone-crlf-xss-mock
+- loxone/loxone-dev-cfg-version-crlf-xss
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
@@ -3890,6 +3899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
+
+## maian-gallery-mock
+- maian-gallery/maian-gallery-search-type-sqli
 
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389

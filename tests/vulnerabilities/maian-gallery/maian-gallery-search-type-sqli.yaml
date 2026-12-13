@@ -1,0 +1,96 @@
+# Maian Gallery search_type parameter SQL injection (no CVE)
+#
+# index.php?cmd=search of Maian Gallery uses the search_type parameter in an SQL statement without sanitising it, so an
+# empty value makes MySQL answer with a syntax error that the page prints.
+#
+# Detection (QoD 75, read-only), under the web root, /gallery and /maian_gallery:
+#   1. The front page index.php names the product ("Maian Gallery") and does not print an SQL error.
+#   2. index.php?cmd=search&keywords=1&search_type= (the NVT's request) prints "You have an error in your SQL syntax".
+#      The front page of step 1 is the control: a page that prints the error whatever the request is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2015/gb_maian_gallery_multiple_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.805648); improvement: error-free control request.
+uid: 83c0f2d6-4e17-4a59-9b8c-d5a1706e3f14
+name: "Maian Gallery search_type parameter SQL injection"
+description: |
+  The search page of Maian Gallery passes the search_type parameter to an SQL statement without sanitising it, so
+  an empty or malformed value makes the database return a syntax error that is printed in the page.
+
+  This check recognises Maian Gallery from its front page under the web root, /gallery and /maian_gallery, then
+  requests index.php?cmd=search with an empty search_type and reports the flaw when the reply shows "You have an
+  error in your SQL syntax" while the front page did not. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [maian-gallery, sqli, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=maian+gallery"
+  # OpenVAS/Greenbone NASL 2015/gb_maian_gallery_multiple_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/gallery", "/maian_gallery"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && stridx(b, "Maian Gallery") >= 0 && stridx(b, "You have an error in your SQL syntax") < 0 }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?cmd=search&keywords=1&search_type="
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: gt.ok && inj.status > 0 && stridx(b, "You have an error in your SQL syntax") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Maian Gallery search_type parameter SQL injection"
+        description: "The search page of Maian Gallery printed a MySQL syntax error for an empty search_type, while the front page did not."
+        remediation: "Upgrade Maian Gallery to a release that sanitises the search_type parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?cmd=search&keywords=1&search_type= printed You have an error in your SQL syntax"
+      stop: true

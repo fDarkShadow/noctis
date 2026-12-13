@@ -1072,6 +1072,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
+    "joomla-gallery-wd-theme-id-sqli-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
@@ -1094,6 +1095,7 @@ group "default" {
     "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
+    "joomla-memorix-sqli-mock",
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
@@ -1235,6 +1237,7 @@ group "default" {
     "lotus-domino-mock",
     "lotuscms-mock",
     "lotuscms-post-mock",
+    "loxone-crlf-xss-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -1250,6 +1253,7 @@ group "default" {
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
+    "maian-gallery-mock",
     "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
@@ -12332,6 +12336,15 @@ target "joomla-foto-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-gallery-wd-theme-id-sqli-mock" {
+  name       = "joomla-gallery-wd-theme-id-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-gallery-wd-theme-id-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-gallery-wd-theme-id-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-gigcal-mock" {
   name       = "joomla-gigcal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12527,6 +12540,15 @@ target "joomla-maplocator-mock" {
   context    = "../docker/joomla-maplocator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-maplocator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-memorix-sqli-mock" {
+  name       = "joomla-memorix-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-memorix-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-memorix-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13790,6 +13812,15 @@ target "lotuscms-post-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "loxone-crlf-xss-mock" {
+  name       = "loxone-crlf-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-crlf-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-crlf-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lucee-mock" {
   name       = "lucee-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13922,6 +13953,15 @@ target "magnolia-4621-mock" {
   context    = "../docker/magnolia-4621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magnolia-4621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maian-gallery-mock" {
+  name       = "maian-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maian-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maian-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
