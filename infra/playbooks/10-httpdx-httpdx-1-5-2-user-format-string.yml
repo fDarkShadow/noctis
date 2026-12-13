@@ -1,0 +1,10 @@
+---
+- name: "httpdx-1-5-2-user-format-string — httpdx 1.5.2 FTP USER format string"
+  hosts: httpdx_1_5_2_user_format_string
+  gather_facts: false
+  vars:
+    cve_id: "httpdx-1-5-2-user-format-string"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/httpdx/httpdx-1-5-2-user-format-string.yaml"
+  roles:
+    - common_docker
