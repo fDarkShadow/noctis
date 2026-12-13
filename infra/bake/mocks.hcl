@@ -1501,6 +1501,7 @@ group "default" {
     "op5-monitor-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
+    "open-realty-mock",
     "open-web-analytics-mock",
     "open-xchange-mock",
     "openbb-mock",
@@ -16018,6 +16019,15 @@ target "open-ftpd-mock" {
   context    = "../docker/open-ftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-realty-mock" {
+  name       = "open-realty-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-realty-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-realty-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
