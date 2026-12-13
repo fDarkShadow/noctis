@@ -2813,6 +2813,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-alipay-4514-mock",
+    "wordpress-annonces-mock",
     "wordpress-asset-manager-52326-mock",
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
@@ -28235,6 +28236,15 @@ target "wordpress-alipay-4514-mock" {
   context    = "../docker/wordpress-alipay-4514-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-alipay-4514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-annonces-mock" {
+  name       = "wordpress-annonces-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-annonces-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-annonces-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
