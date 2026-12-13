@@ -3003,6 +3003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
 
+## joomla-jooproperty-mock
+- joomla/jooproperty-product-id-sqli
+
 ## joomla-jresearch-mock
 - joomla/CVE-2010-1340
 
