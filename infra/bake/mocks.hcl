@@ -223,6 +223,7 @@ group "default" {
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
+    "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
     "boa-0920-mock",
@@ -399,6 +400,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
@@ -4493,6 +4495,15 @@ target "bluesoft-auction-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bluesoft-classifieds-mock" {
+  name       = "bluesoft-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bluesoft-relcms-mock" {
   name       = "bluesoft-relcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6066,6 +6077,15 @@ target "count-per-day-3434-mock" {
   context    = "../docker/count-per-day-3434-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-3434-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coursems-download-mock" {
+  name       = "coursems-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coursems-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coursems-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

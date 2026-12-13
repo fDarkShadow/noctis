@@ -700,6 +700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-auction-mock
 - bluesoft/bluesoft-auction-item-id-sqli
 
+## bluesoft-classifieds-mock
+- bluesoft-classifieds/bluesoft-classifieds-search-sqli
+
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 
@@ -1244,6 +1247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
+
+## coursems-download-mock
+- coursems/coursems-download-file-path-traversal
 
 ## cp-creator-mock
 - cp-creator/CVE-2009-3330
