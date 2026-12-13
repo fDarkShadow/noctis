@@ -1,0 +1,125 @@
+# RaidSonic IB-NAS5220 / IB-NAS4220-B user administration without authentication
+#
+# The administration CGI /cgi/user/user.cgi answers without a login on these NAS devices, so the list of
+# local accounts (admin and the others) is readable and the account forms can be driven by anyone.
+#
+# Detection (QoD 75, read-only): GET /login.cgi names the product in its title (IB-NAS...), then GET
+# /cgi/user/user.cgi without any cookie must answer 200 with the account selector holding <option>admin</option>.
+# Control: GET /cgi/user/<random>.cgi must NOT carry that selector, so a server that answers the same page for every
+# /cgi/ path is not reported; redirects are not followed (a fixed device redirects to the login page).
+#
+# Better than the source check: the NASL matches the account list on the first request only; here an absent-page
+# control discards blanket responders. The two other flaws of the same advisory (HTML injection, timeHandler.cgi
+# command injection) are covered by the timeHandler feed.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_RaidSonic_57958.nasl (GPL-2.0-only).
+uid: 37399ec7-27ec-457a-be81-cbf5f67bcfde
+name: "RaidSonic IB-NAS user.cgi authentication bypass"
+description: |
+  Detects the authentication bypass of the RaidSonic IB-NAS5220 and IB-NAS4220-B web interface, whose
+  user administration page /cgi/user/user.cgi is served without a login.
+
+  The feed requires the NAS login page (title IB-NAS) and then requests /cgi/user/user.cgi with no
+  cookie and no credentials. The device is reported when the page comes back with the account selector
+  holding the admin account. A request for an absent /cgi/ page must not return that selector, so a server
+  that answers every request with it is not reported. Nothing is written.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [nas, raidsonic, ib-nas, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/57958"
+  # OpenVAS/Greenbone NASL 2013/gb_RaidSonic_57958.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: '"noctis" + rand_hex(6)'
+    store_as: rnd
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: ""}
+
+  - id: init-users
+    action: set_var
+    var_name: users
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    path: "/login.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: login
+
+  - id: fp
+    action: script
+    code: |
+      let b = if type_of(login.body) == "string" { login.body } else { "" };
+      login.status == 200 && ereg("(?i)<title>IB-NAS", b)
+    store_as: is_nas
+
+  - id: users-page
+    action: http_request
+    method: GET
+    path: "/cgi/user/user.cgi"
+    port: "{{port}}"
+    condition: "is_nas"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: users
+
+  - id: users-check
+    action: script
+    code: |
+      let b = if type_of(users.body) == "string" { users.body } else { "" };
+      is_nas && users.status == 200 && stridx(b, "<option>admin</option>") >= 0
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/cgi/user/{{rnd}}.cgi"
+    port: "{{port}}"
+    condition: "hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      hit && ctrl.status != 0 && stridx(b, "<option>admin</option>") < 0
+    store_as: ok
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^true$"
+    condition: "ok"
+    on_match:
+      finding:
+        title: "RaidSonic IB-NAS user administration authentication bypass"
+        description: "/cgi/user/user.cgi of a RaidSonic IB-NAS web interface returned the account selector listing the admin account without any login, while an absent page of the same folder did not: the user administration is reachable without authentication."
+        remediation: "Install the vendor firmware that enforces authentication on the administration pages, and do not expose the NAS web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /cgi/user/user.cgi without credentials returned the account selector with the admin account on an IB-NAS device; an absent /cgi/user page did not"
+      stop: true

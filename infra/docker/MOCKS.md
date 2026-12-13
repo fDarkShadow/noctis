@@ -1091,6 +1091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
+## cometchat-phpinfo-mock
+- cometchat/cometchat-phpinfo-exposure
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -5168,6 +5171,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
+- raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
 
 ## rails-3224-mock
 - rails/CVE-2015-3224
@@ -5518,6 +5522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
+
+## siemens-scalance-login-mock
+- siemens-scalance/siemens-scalance-http-default-credentials
 
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709

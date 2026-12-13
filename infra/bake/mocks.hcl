@@ -348,6 +348,7 @@ group "default" {
     "coloradoftp-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
+    "cometchat-phpinfo-mock",
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
@@ -1766,6 +1767,7 @@ group "default" {
     "siemens-climatix-4174-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -5469,6 +5471,15 @@ target "comersus-0681-mock" {
   context    = "../docker/comersus-0681-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comersus-0681-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cometchat-phpinfo-mock" {
+  name       = "cometchat-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cometchat-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cometchat-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18140,6 +18151,15 @@ target "siemens-ip-camera-mock" {
   context    = "../docker/siemens-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-scalance-login-mock" {
+  name       = "siemens-scalance-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-scalance-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-scalance-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
