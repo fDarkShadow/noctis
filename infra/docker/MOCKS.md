@@ -4223,6 +4223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## labwiki-xss-mock
+- labwiki/index-from-parameter-xss
+
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 

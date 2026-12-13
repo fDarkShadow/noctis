@@ -1,0 +1,10 @@
+---
+- name: "index-from-parameter-xss — LabWiki from parameter XSS"
+  hosts: labwiki_xss
+  gather_facts: false
+  vars:
+    cve_id: "index-from-parameter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/labwiki/index-from-parameter-xss.yaml"
+  roles:
+    - common_docker
