@@ -5063,6 +5063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
 
+## php-link-directory-sbcat-sqli-mock
+- php-link-directory/php-link-directory-sbcat-id-sql-injection
+
 ## php-microcms-3481-mock
 - php-microcms/CVE-2010-3481
 
