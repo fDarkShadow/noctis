@@ -676,6 +676,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "elitecms-mock",
     "elog-mock",
+    "emby-traversal-mock",
     "emby-win-traversal-mock",
     "emc-cta-mock",
     "emo-realty-manager-mock",
@@ -1609,6 +1610,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "opac-kpwinsql-zaznam-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-realty-mock",
@@ -1747,6 +1749,7 @@ group "default" {
     "peplink-balance-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
     "phorum-4561-mock",
@@ -1914,6 +1917,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pqi-air-pen-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -1927,6 +1931,7 @@ group "default" {
     "proftpd-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
+    "projectsend-4854-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -1988,6 +1993,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -2040,6 +2046,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
+    "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
@@ -2284,6 +2291,7 @@ group "default" {
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
     "telnet-mock",
+    "telpho10-backup-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "terramaster-13329-mock",
@@ -2743,6 +2751,7 @@ group "default" {
     "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
+    "yealink-servlet-login-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
@@ -8845,6 +8854,15 @@ target "elog-mock" {
   context    = "../docker/elog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emby-traversal-mock" {
+  name       = "emby-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emby-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emby-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17188,6 +17206,15 @@ target "op5-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opac-kpwinsql-zaznam-mock" {
+  name       = "opac-kpwinsql-zaznam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opac-kpwinsql-zaznam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opac-kpwinsql-zaznam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "open-audit-list-xss-mock" {
   name       = "open-audit-list-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18423,6 +18450,15 @@ target "pfsense-default-credentials-mock" {
   context    = "../docker/pfsense-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-wizard-xml-mock" {
+  name       = "pfsense-wizard-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-wizard-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-wizard-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19923,6 +19959,15 @@ target "pppblog-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pqi-air-pen-mock" {
+  name       = "pqi-air-pen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pqi-air-pen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pqi-air-pen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pragmamx-2452-mock" {
   name       = "pragmamx-2452-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20032,6 +20077,15 @@ target "projectbutler-mock" {
   context    = "../docker/projectbutler-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/projectbutler-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "projectsend-4854-mock" {
+  name       = "projectsend-4854-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-4854-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-4854-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20579,6 +20633,15 @@ target "rezervi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "riello-netman-204-mock" {
+  name       = "riello-netman-204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rips-scanner-mock" {
   name       = "rips-scanner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21040,6 +21103,15 @@ target "searchblox-3597-mock" {
   context    = "../docker/searchblox-3597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "securitydbdata-xml-disclosure-mock" {
+  name       = "securitydbdata-xml-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/securitydbdata-xml-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/securitydbdata-xml-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23219,6 +23291,15 @@ target "telnet-mock" {
   context    = "../docker/telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telnet-mock:${variant}"]
+}
+
+target "telpho10-backup-mock" {
+  name       = "telpho10-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telpho10-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telpho10-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tematres-mock" {
@@ -27339,6 +27420,15 @@ target "yealink-mock" {
   context    = "../docker/yealink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-servlet-login-mock" {
+  name       = "yealink-servlet-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-servlet-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

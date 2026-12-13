@@ -2093,6 +2093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elog-mock
 - elog/elog-config-file-disclosure
 
+## emby-traversal-mock
+- emby/emby-dir-traversal-linux
+
 ## emby-win-traversal-mock
 - emby/emby-swagger-ui-directory-traversal-windows
 
@@ -4988,6 +4991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## opac-kpwinsql-zaznam-mock
+- opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
+
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
 
@@ -5418,6 +5424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
+
+## pfsense-wizard-xml-mock
+- pfsense/pfsense-wizard-xml-dir-traversal
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
@@ -5937,6 +5946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pqi-air-pen-mock
+- pqi-air-pen/pqi-air-pen-exportsettings-disclosure
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
@@ -5975,6 +5987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## projectbutler-mock
 - projectbutler/CVE-2009-2791
+
+## projectsend-4854-mock
+- projectsend/projectsend-actions-log-export
 
 ## projectsend-mock
 - projectsend/CVE-2024-11680
@@ -6179,6 +6194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
+## riello-netman-204-mock
+- riello-netman/netman-204-default-credentials
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -6342,6 +6360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
+
+## securitydbdata-xml-disclosure-mock
+- general/securitydbdata-xml-disclosure
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -7101,6 +7122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telnet-mock
 - general/telnet-exposed
+
+## telpho10-backup-mock
+- telpho10/backup-credentials-disclosure
 
 ## tematres-mock
 - tematres/tematres-xss-sqli
@@ -8508,6 +8532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
+
+## yealink-servlet-login-mock
+- yealink/yealink-ip-phone-servlet-default-credentials
 
 ## yii2-mock
 - yii2/CVE-2024-58136

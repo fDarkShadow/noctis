@@ -1,0 +1,98 @@
+# OPAC KpwinSQL <= 1.0.289 — SQL injection in the detail_num parameter of zaznam.php (error based)
+#
+# zaznam.php of the OPAC KpwinSQL library catalogue puts detail_num into an SQL statement without escaping; a quote
+# makes the InterBase/Firebird driver answer with "Dynamic SQL Error" and echo the offending statement.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /opac, /kpwinsql), GET zaznam.php?detail_num='noctis
+# <random> must answer with "Dynamic SQL Error", the injected marker and one of the catalogue names (KPWIN,
+# OPACSQL). The control, detail_num=noctis<random> without the quote, must not carry "Dynamic SQL Error". Only
+# error text is matched; no data is read.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_opac_kpwinsql_sql_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the quote-free control and a random marker.
+uid: 929e044d-7e3e-4d69-9b19-a7a02d01b49c
+name: "OPAC KpwinSQL zaznam.php detail_num SQL injection"
+description: |
+  Detects the SQL injection in the detail_num parameter of zaznam.php in OPAC KpwinSQL (1.0.289 and earlier).
+
+  Under the web root and the folders /opac and /kpwinsql, the check sends a single quote followed by a random marker
+  in detail_num and reports the finding when the answer contains the database error "Dynamic SQL Error", the
+  injected marker and a KpwinSQL catalogue name. The same request without the quote must not return the error.
+  Only the error text is matched; nothing is read from or written to the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [opac, kpwinsql, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: "noctis" + rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/opac", "/kpwinsql"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/zaznam.php?detail_num=%27{{q.tok}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/zaznam.php?detail_num={{q.tok}}"
+    condition: "inj.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      inj.status > 0 && ctl.status > 0 && ib.contains("Dynamic SQL Error") && ib.contains(q.tok) && (ib.contains("KPWIN") || ib.contains("OPACSQL")) && !cb.contains("Dynamic SQL Error")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "OPAC KpwinSQL zaznam.php SQL injection"
+        description: "zaznam.php of OPAC KpwinSQL under {{dir}} on port {{port}} answered a quote in the detail_num parameter with a Dynamic SQL Error that echoes the injected marker, while the same request without the quote did not: the parameter is put into an SQL statement unescaped."
+        remediation: "Parameterise the detail_num query in zaznam.php or upgrade OPAC KpwinSQL to a release newer than 1.0.289."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/zaznam.php?detail_num=' followed by a random marker returned a Dynamic SQL Error that echoes the marker on port {{port}}; the unquoted request did not"
+      stop: true
