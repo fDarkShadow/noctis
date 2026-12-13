@@ -235,6 +235,7 @@ group "default" {
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
     "blogengine-mock",
@@ -4867,6 +4868,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackstratus-logstorm-mock" {
+  name       = "blackstratus-logstorm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackstratus-logstorm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackstratus-logstorm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
