@@ -2715,6 +2715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## graylog-default-credentials-mock
 - graylog/graylog-default-credentials
 
+## green-packet-router-mock
+- green-packet/green-packet-router-ping-command-injection
+
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 
