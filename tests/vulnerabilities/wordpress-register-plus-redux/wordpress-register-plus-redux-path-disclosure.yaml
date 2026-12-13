@@ -1,0 +1,90 @@
+# WordPress Register Plus Redux plugin — full path disclosure when the plugin file is requested directly
+#
+# register-plus-redux.php can be requested directly: run outside WordPress it stops on a PHP fatal error that
+# prints the filesystem path of the plugin (errors displayed), which reveals the installation layout.
+#
+# Detection (QoD 70, read-only): under the web root and /wordpress, GET
+# /wp-content/plugins/register-plus-redux/register-plus-redux.php; the reply must hold a PHP "Fatal error" for a
+# call to an undefined function that names register-plus-redux.php, while a random missing file of the same
+# folder must not.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_register_plus_redux_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random missing file rules out catch-all servers.
+uid: 4d5d158f-d72d-449b-a548-60bbfff97485
+name: "WordPress Register Plus Redux plugin path disclosure"
+description: |
+  The Register Plus Redux WordPress plugin can be requested directly, and with PHP errors displayed the reply is a
+  fatal error message that discloses the filesystem path of the plugin.
+
+  This check requests register-plus-redux.php under the web root and /wordpress and reports the issue when the
+  reply holds a PHP fatal error for an undefined function that names the plugin file, while a request for a random
+  missing file of the plugin folder does not. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, register-plus-redux, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_wordpress_register_plus_redux_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/wp-content/plugins/register-plus-redux/noctis" + rand_hex(6) + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/wordpress"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{base}}/wp-content/plugins/register-plus-redux/register-plus-redux.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| type_of(r.body) == "string" && stridx(r.body, "Fatal error") >= 0 && stridx(r.body, "Call to undefined function") >= 0 && stridx(r.body, "register-plus-redux.php") >= 0;
+      #{ ok: hit.call(resp) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Register Plus Redux plugin path disclosure"
+        description: "Requesting register-plus-redux.php directly returned a PHP fatal error that names the plugin file path, while a request for a random missing file of the plugin folder did not: the filesystem path of the installation is disclosed."
+        remediation: "Update the Register Plus Redux plugin, disable PHP error display, or block direct requests to the plugin files."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/wp-content/plugins/register-plus-redux/register-plus-redux.php returned a PHP fatal error naming register-plus-redux.php"
+      stop: true
