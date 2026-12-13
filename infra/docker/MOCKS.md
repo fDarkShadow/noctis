@@ -7538,6 +7538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
 
+## sitescope-mgmt-mock
+- hp-sitescope/sitescope-management-server-exposed
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
