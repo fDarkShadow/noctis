@@ -1527,6 +1527,7 @@
   "mybb/CVE-2014-1840.yaml": "1ff80637e6b4e64540b037c339ec867204f79024c1766cf55abf14b0bc9297f4",
   "mybb/kingchat-username-sqli.yaml": "f7e829a30ebe553c5cca0c9c48885e11193c0efbbc2d66291b979b2b5d09146d",
   "mybb/member-uid-sqli.yaml": "5adef045660f47d4c7e9321aff09482689f906214f22f186e62d9403630a9d71",
+  "mybb/mybb-search-keywords-sqli-aug14.yaml": "af53727bb025a97fbc7866ce979f6054a12ad16066ad86aeee064a7c23448f04",
   "mybb/mystatus-statid-sqli.yaml": "05a7ebac9c46a587f2fcbda55ff5f4604b6df1388c784abab0ea3c9c566770ff",
   "mybb/mytabs-tab-sqli.yaml": "ab56c1029546216d41cd0b55051756749c1b5885a659ab049e3881aab678af1f",
   "mybloggie/CVE-2005-1500.yaml": "c594d8370e6baecebcea98ed67f9ee08e624b60fd5824f6d2c968da42dddfc15",
