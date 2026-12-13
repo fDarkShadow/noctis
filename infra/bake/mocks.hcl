@@ -2447,6 +2447,7 @@ group "default" {
     "webcalendar-viewentry-mock",
     "webcollab-2652-mock",
     "webcookbook-xss-mock",
+    "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
     "weberp-xss-mock",
@@ -24631,6 +24632,15 @@ target "webcookbook-xss-mock" {
   context    = "../docker/webcookbook-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webcookbook-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webdepo-cms-text-asp-mock" {
+  name       = "webdepo-cms-text-asp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webdepo-cms-text-asp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webdepo-cms-text-asp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

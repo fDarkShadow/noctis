@@ -7610,6 +7610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcookbook-xss-mock
 - webcookbook/webcookbook-searchrecipe-title-xss
 
+## webdepo-cms-text-asp-mock
+- webdepo-cms/webdepo-cms-text-asp-wood-sqli
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 

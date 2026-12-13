@@ -1,0 +1,10 @@
+---
+- name: "WebDepo CMS text.asp wood parameter SQL injection"
+  hosts: webdepo_cms_sqli
+  gather_facts: false
+  vars:
+    cve_id: "webdepo-cms-text-asp-wood-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webdepo-cms/webdepo-cms-text-asp-wood-sqli.yaml"
+  roles:
+    - common_docker
