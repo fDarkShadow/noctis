@@ -1,0 +1,103 @@
+# WinSATAN backdoor — FTP service on port 999 with a hardcoded login (no CVE)
+#
+# WinSATAN installs an FTP service on TCP port 999 that accepts the hardcoded account uyhw6377w with the password
+# bhw32qw, giving partial control of the system.
+#
+# Detection (QoD 70, intrusive: two FTP logins), on the FTP service on port 999:
+#   1. Control: a random user name and password must NOT be answered with 230.
+#   2. USER uyhw6377w / PASS bhw32qw must be answered with a 230 reply.
+# Only the logins are attempted; the sessions are closed with QUIT.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/winsatan.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.10316); improvement: random-credential control (the NVT would flag a server that
+# accepts every login).
+uid: 0ad6534d-deb9-42cc-a661-c77cbed5bf99
+name: "WinSATAN backdoor FTP service"
+description: |
+  The FTP service on port 999 of this host accepts the hardcoded account of the WinSATAN backdoor, which gives an
+  attacker partial control of the system.
+
+  This check logs in to the FTP service on port 999 with a random user name and password first, which must be
+  refused, then with the backdoor's hardcoded account, and reports the host when only the hardcoded account is
+  accepted with a 230 reply. Only the logins are attempted; the sessions are closed with QUIT.
+cves: []
+severity: high
+category: default-credentials
+confidence_base: 0.30
+tags: [winsatan, backdoor, malware, ftp, intrusive]
+services: [ftp]
+ports: [999]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/winsatan.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ user: "nx" + rand_hex(4), pwd: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: init-bd
+    action: set_var
+    var_name: bd
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: login-random
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "USER {{g.user}}"
+      - "PASS {{g.pwd}}"
+      - "QUIT"
+    store_as: ctl
+
+  - id: login-backdoor
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    condition: "ctl.connected == true"
+    commands:
+      - "USER uyhw6377w"
+      - "PASS bhw32qw"
+      - "QUIT"
+    store_as: bd
+
+  - id: check
+    action: script
+    code: |
+      fn pass_reply(r) {
+        if r.responses.len() > 1 && type_of(r.responses[1]) == "string" { r.responses[1] } else { "" }
+      }
+      fn greeted(r) {
+        r.connected && type_of(r.banner) == "string" && ereg("^220", r.banner)
+      }
+      #{ ok: greeted(ctl) && greeted(bd) && !ereg("^230", pass_reply(ctl)) && ereg("^230", pass_reply(bd)) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WinSATAN backdoor FTP service"
+        description: "The FTP service on port 999 accepted the hardcoded WinSATAN account with a 230 reply, while a random user name and password were refused."
+        remediation: "Remove the WinSATAN backdoor from the host and reinstall the system if it cannot be trusted."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "FTP login with the WinSATAN hardcoded account on port {{port}} was answered with 230; a random user name and password were refused"
+      stop: true

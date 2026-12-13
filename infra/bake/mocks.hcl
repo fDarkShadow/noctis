@@ -2603,6 +2603,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
@@ -26148,6 +26149,14 @@ target "wing-ftp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winsatan-ftp-mock" {
+  name       = "winsatan-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winsatan-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winsatan-ftp-mock:${variant}"]
 }
 
 target "wisegiga-nas-mock" {
