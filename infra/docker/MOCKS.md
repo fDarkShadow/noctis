@@ -5363,6 +5363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sanyo-camera-mock
 - sanyo/default-credentials
 
+## sap-configservlet-mock
+- sap-netweaver/sap-configservlet-command-execution
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure

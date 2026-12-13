@@ -1717,6 +1717,7 @@ group "default" {
     "sangoma-nsc-mock",
     "santafox-mock",
     "sanyo-camera-mock",
+    "sap-configservlet-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
@@ -17709,6 +17710,15 @@ target "sanyo-camera-mock" {
   context    = "../docker/sanyo-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sanyo-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-configservlet-mock" {
+  name       = "sap-configservlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-configservlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-configservlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
