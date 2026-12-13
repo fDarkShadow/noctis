@@ -6205,6 +6205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
+## php-apc-info-mock
+- php-apc/apc-info-page-accessible
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -7447,6 +7450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
 
+## silverstream-dirlisting-mock
+- silverstream/silverstream-directory-listing
+
 ## silverstream-meta-tables-mock
 - silverstream/database-structure-disclosure
 
@@ -7994,6 +8000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
 
+## synchrologic-email-accelerator-admin-exposed-mock
+- synchrologic/synchrologic-email-accelerator-admin-exposed
+
 ## syncrify-mock
 - syncrify/syncrify-security-bypass-version
 
@@ -8414,6 +8423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
+
+## tripwire-webpages-mock
+- tripwire-webpages/tripwire-webpages-detect
 
 ## trixbox-panel-variables-disclosure-mock
 - fonality-trixbox/trixbox-panel-variables-disclosure
@@ -8966,6 +8978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
 
+## weblogic-encoded-listing-mock
+- weblogic/encoded-path-directory-listing
+
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure
 
@@ -9103,6 +9118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## winmail-server-mock
+- winmail-server/winmail-chgpwd-error-disclosure
 
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login
@@ -9659,6 +9677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
 
+## writesrv-mock
+- general/writesrv-exposed
+
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
 
@@ -9988,6 +10009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zoom-telephonics-toolbox-mock
 - zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
+
+## zope-error-page-path-disclosure-mock
+- zope/zope-error-page-path-disclosure
 
 ## zpanel-mock
 - zpanel/CVE-2013-2097

@@ -2008,6 +2008,7 @@ group "default" {
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
+    "php-apc-info-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -2406,6 +2407,7 @@ group "default" {
     "siestta-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverstream-dirlisting-mock",
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
@@ -2583,6 +2585,7 @@ group "default" {
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
+    "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
@@ -2720,6 +2723,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
@@ -2898,6 +2902,7 @@ group "default" {
     "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
+    "weblogic-encoded-listing-mock",
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
@@ -2943,6 +2948,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -3127,6 +3133,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
+    "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wu-imapd-1782-mock",
@@ -3233,6 +3240,7 @@ group "default" {
     "zoneminder-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
+    "zope-error-page-path-disclosure-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -21215,6 +21223,15 @@ target "php-address-book-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-apc-info-mock" {
+  name       = "php-apc-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apc-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apc-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-bible-search-mock" {
   name       = "php-bible-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24772,6 +24789,15 @@ target "silex-usb-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "silverstream-dirlisting-mock" {
+  name       = "silverstream-dirlisting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstream-dirlisting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstream-dirlisting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "silverstream-meta-tables-mock" {
   name       = "silverstream-meta-tables-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26352,6 +26378,15 @@ target "symphony-retrieve-password-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synchrologic-email-accelerator-admin-exposed-mock" {
+  name       = "synchrologic-email-accelerator-admin-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synchrologic-email-accelerator-admin-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synchrologic-email-accelerator-admin-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syncrify-mock" {
   name       = "syncrify-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27577,6 +27612,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tripwire-webpages-mock" {
+  name       = "tripwire-webpages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tripwire-webpages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tripwire-webpages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29175,6 +29219,15 @@ target "weblogic-4852-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weblogic-encoded-listing-mock" {
+  name       = "weblogic-encoded-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-encoded-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-encoded-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weblogic-js70-jsp-source-disclosure-mock" {
   name       = "weblogic-js70-jsp-source-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29576,6 +29629,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winmail-server-mock" {
+  name       = "winmail-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winmail-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winmail-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31234,6 +31296,14 @@ target "wptouch-redirect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "writesrv-mock" {
+  name       = "writesrv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/writesrv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/writesrv-mock:${variant}"]
+}
+
 target "wsn-software-directory-3820-mock" {
   name       = "wsn-software-directory-3820-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32182,6 +32252,15 @@ target "zoom-telephonics-toolbox-mock" {
   context    = "../docker/zoom-telephonics-toolbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoom-telephonics-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zope-error-page-path-disclosure-mock" {
+  name       = "zope-error-page-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zope-error-page-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zope-error-page-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

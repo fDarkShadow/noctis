@@ -1,0 +1,64 @@
+# Tripwire for Web Pages running under Apache (Server header)
+#
+# Tripwire for Web Pages is an intrusion-detection add-on of the Apache HTTP Server that announces itself in the Server
+# response header ("Apache/... Intrusion/..."). The module is old and unmaintained, and its presence tells an attacker
+# the exact web server build.
+#
+# Detection (read-only, QoD 70): GET / on the HTTP(S) service; a Server header matching "Apache ... Intrusion/"
+# identifies the product.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/tripwire_webpage.nasl (GPL-2.0-only).
+uid: 2d86b1f7-4a03-4e9c-b5d1-83c0f7a6e429
+name: "Tripwire for Web Pages detected on the web server"
+description: |
+  Detects an Apache HTTP Server running the Tripwire for Web Pages module, which announces itself in the Server
+  response header.
+
+  The check sends a GET request to the root of the web service and reports it when the Server header names Apache
+  followed by an Intrusion/ token. The module is obsolete and the header gives the exact server build.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [tripwire, apache, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let s = if type_of(res.headers) == "map" && "server" in res.headers { "" + res.headers["server"] } else { "" };
+      res.status > 0 && ereg("(?i)^Apache.* Intrusion/", s)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Tripwire for Web Pages detected on the web server"
+        description: "The Server header on port {{port}} names the Tripwire for Web Pages module of Apache (an Intrusion/ token). The module is obsolete and the header discloses the exact server build."
+        remediation: "Remove the module and hide the Server header details (ServerTokens Prod)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The Server header on port {{port}} matches Apache with an Intrusion/ token"

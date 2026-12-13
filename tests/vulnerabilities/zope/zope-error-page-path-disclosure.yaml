@@ -1,0 +1,56 @@
+# Zope — physical path disclosure through the error page of an unknown object
+#
+# Old Zope releases (before 2.5.1b1 / 2.6.0b1) answer a POST to a path that does not exist with an error that includes the physical path of the Python module that raised it, in the body ("File /usr/lib/.../Publish.py") or in a Bobo-Exception-File header.
+#
+# Detection (QoD 70, read-only): POST /Foo/Bar/<random name> with an empty body (request line and headers sent
+# verbatim, so the reply headers are kept); the reply is reported when it holds "File" or "Bobo-Exception-File:"
+# followed by an absolute path ending in a .py file name.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/zope_path_disclosure.nasl (GPL-2.0-only).
+uid: 7c0ca986-23b8-4d56-92c2-0be52d0746c8
+name: "Zope error page physical path disclosure"
+description: |
+  Old releases of Zope answer a request for an object that does not exist with an error page that reveals
+  the physical path of the Python module that handled it. The path helps an attacker prepare further attacks.
+
+  This check sends a POST request for a random path under /Foo/Bar/ and reports the issue when the reply
+  holds a File or Bobo-Exception-File value that is an absolute path to a .py file. Nothing is changed on the
+  target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [zope, information-disclosure, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/zope_path_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST /Foo/Bar/{{sc.name}} HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Length: 0\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  - id: report
+    action: match
+    source: resp.banner
+    pattern: "(File|Bobo-Exception-File:) +(/[^/\\r\\n]*)*/[^/\\r\\n]+\\.py"
+    condition: "resp.connected"
+    on_match:
+      finding:
+        title: "Zope error page physical path disclosure"
+        description: "The error reply for a request to a path that does not exist holds the absolute path of a Python module of the Zope installation."
+        remediation: "Upgrade Zope to 2.5.1b1 / 2.6.0b1 or later, or hide error details from clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /Foo/Bar/<random name> returned a File / Bobo-Exception-File value with a .py path"
+      stop: true
