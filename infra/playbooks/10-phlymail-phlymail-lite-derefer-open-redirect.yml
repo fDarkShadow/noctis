@@ -1,0 +1,10 @@
+---
+- name: "phlyMail Lite derefer.php open redirect"
+  hosts: phlymail_lite_redirect
+  gather_facts: false
+  vars:
+    cve_id: "phlymail-lite-derefer-open-redirect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phlymail/phlymail-lite-derefer-open-redirect.yaml"
+  roles:
+    - common_docker

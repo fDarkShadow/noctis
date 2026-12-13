@@ -1817,6 +1817,7 @@ group "default" {
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
+    "phlymail-lite-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "php-17082-mock",
@@ -19159,6 +19160,15 @@ target "phd-help-desk-mock" {
   context    = "../docker/phd-help-desk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phd-help-desk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phlymail-lite-mock" {
+  name       = "phlymail-lite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phlymail-lite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phlymail-lite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
