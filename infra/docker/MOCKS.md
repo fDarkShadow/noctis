@@ -2520,6 +2520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
 
+## horos-web-portal-traversal-mock
+- horos/horos-web-portal-directory-traversal
+
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
 
