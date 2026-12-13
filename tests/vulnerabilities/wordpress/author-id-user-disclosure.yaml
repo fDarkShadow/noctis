@@ -1,0 +1,144 @@
+# WordPress — user names disclosed through the ?author=<id> redirect
+#
+# WordPress redirects /?author=<id> to the public archive of that user, /author/<user name>/, so anybody can map user
+# IDs to login names. The names are the first half of a password-guessing attack.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests, redirects are not followed). For each of the web root,
+# /wordpress, /blog and /wp:
+#   1. Control: GET {dir}/?author=<random large id> must NOT answer with a redirect to an /author/<name>/ page, so a
+#      server that redirects every request is discarded; an unanswered control skips the directory.
+#   2. GET {dir}/?author=1, 2 and 3: a 301/302 whose Location is /author/<name>/ discloses that user name.
+# Evidence lists the ids and the names found (a public archive page, not a secret).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_user_id_and_user_name_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NVT: the no-user control and the check that the target is a /author/<name>/ archive redirect
+# (the NVT takes the last path segment of any redirect); ids 1 to 3 are probed instead of 1 to 24.
+uid: e1a9c734-0b5d-4f28-96d3-7c48a2e5b190
+name: "WordPress user names disclosure through the author parameter"
+description: |
+  Detects a WordPress site that discloses the login names of its users.
+
+  For the web root and the /wordpress, /blog and /wp directories, the test requests /?author=<random large id> as a
+  control, which must not redirect to an author archive, then /?author=1, 2 and 3 without following redirects. A
+  301/302 redirect to /author/<user name>/ is reported with the user names it reveals. The test only reads pages.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, user-enumeration]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ big: "9" + rand_int(100000, 999999) + "9" }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-a1
+    action: set_var
+    var_name: a1
+    var_value: {status: 0, headers: {}}
+
+  - id: init-a2
+    action: set_var
+    var_name: a2
+    var_value: {status: 0, headers: {}}
+
+  - id: init-a3
+    action: set_var
+    var_name: a3
+    var_value: {status: 0, headers: {}}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false, names: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?author={{q.big}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: author-1
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?author=1"
+    condition: 'ctl.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a1
+
+  - id: author-2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?author=2"
+    condition: 'ctl.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a2
+
+  - id: author-3
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?author=3"
+    condition: 'ctl.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a3
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0'
+    code: |
+      let pat = "^https?://[^/]+/(?:[^/]+/)*author/([^/?#]+)/?";
+      let who = |r| {
+        if (r.status == 301 || r.status == 302) && type_of(r.headers) == "map" && "location" in r.headers && ereg(pat, r.headers["location"]) {
+          eregmatch(pat, r.headers["location"])[1]
+        } else { "" }
+      };
+      let names = "";
+      let i = 1;
+      for r in [a1, a2, a3] {
+        let n = who.call(r);
+        if n != "" { names += (if names != "" { ", " } else { "" }) + "id " + i + " = " + n; }
+        i += 1;
+      }
+      #{ ok: names != "" && who.call(ctl) == "", names: names }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress user names disclosure through the author parameter"
+        description: "{{dir}}/?author=<id> redirected to the author archive of a user ({{res.names}}), while an unused id did not: the login names of the site's users can be listed by walking the id parameter."
+        remediation: "Block or rewrite the ?author= redirect (web server rule or a plugin), and do not use the author archive names as login names."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/?author=<id> on port {{port}} redirected to /author/<name>/: {{res.names}}"
+      stop: true
