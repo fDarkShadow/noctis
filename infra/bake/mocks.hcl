@@ -1987,6 +1987,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
+    "simple-webserver-mock",
     "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -20414,6 +20415,15 @@ target "simple-search-mock" {
   context    = "../docker/simple-search-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-webserver-mock" {
+  name       = "simple-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

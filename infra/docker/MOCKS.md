@@ -6187,6 +6187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
+## simple-webserver-mock
+- simple-webserver/simple-webserver-dir-traversal
+
 ## simplegroupware-1028-mock
 - simplegroupware/CVE-2012-1028
 
