@@ -10,8 +10,8 @@ from mocklib import serve
 MODE = os.environ.get("SATO_MODE", "patched")
 CREDS = {"settings": "0310", "service": "6677"}
 GRANTED = b'{"level1":{"name":"admin"},"groups":["settings","service"],"auth":true}'
-DENIED = b'{"error":"wrong password","groups":[],"auth":false}'
-EMPTY = b'{"level1":{"name":"none"},"groups":[],"auth":false}'
+DENIED = b'{"error":"wrong password","level1":null,"auth":false,"groups":[ ]}'
+EMPTY = b'{"level1":{"name":"none"},"auth":false,"groups":[]}'
 
 
 class Handler(BaseHTTPRequestHandler):
