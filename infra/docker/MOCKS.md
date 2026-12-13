@@ -4019,6 +4019,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
 
+## lotuscms-system-lfi-mock
+- lotuscms/lotuscms-system-lfi
+
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
 

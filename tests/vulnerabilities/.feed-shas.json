@@ -1419,6 +1419,7 @@
   "lotus-domino/domino-domcfg-exposure.yaml": "ad99a1090c55458f2c325ff01dfc9dabe637ef98838d504efe9dcfb6fb0966b0",
   "lotuscms/CVE-2011-0518.yaml": "1c594bcef79b0decd1a401df59a13fa12cf0a37da4f571f1f46093fad46ad72e",
   "lotuscms/lotuscms-post-page-code-injection.yaml": "928ee2873a41768bbb6c5cd11863205faa5773ddc0fdfac4fbd91e6495bbb4a6",
+  "lotuscms/lotuscms-system-lfi.yaml": "0a17336b7fececdec576d07c1437f432127f31db140b87e7495c2683dce1ef77",
   "loxone/loxone-default-admin-login.yaml": "7bbf5b400ebe722d87309ad2b6007eb0acbbd03d29260a5daced51793ff3845a",
   "loxone/loxone-dev-cfg-version-crlf-xss.yaml": "c5bb40bde09148e8dd4bf1aa7ad110454b7557f5466f52e31bf06348c231c025",
   "lucee/CVE-2021-21307.yaml": "7f424376557bf08195aff0c9980afe3fed5d39c74fecdb6f384ba0fd93d6a1c8",
