@@ -589,6 +589,7 @@ group "default" {
     "dokuwiki-1960-mock",
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
+    "dokuwiki-debian-default-admin-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
@@ -8028,6 +8029,15 @@ target "dokuwiki-3727-mock" {
   context    = "../docker/dokuwiki-3727-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokuwiki-3727-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokuwiki-debian-default-admin-mock" {
+  name       = "dokuwiki-debian-default-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokuwiki-debian-default-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokuwiki-debian-default-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

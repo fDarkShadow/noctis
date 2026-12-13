@@ -1,0 +1,10 @@
+---
+- name: "DokuWiki Debian default administrator credentials"
+  hosts: dokuwiki_debian_default_admin
+  gather_facts: false
+  vars:
+    cve_id: "dokuwiki-debian-default-admin"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dokuwiki/dokuwiki-debian-default-admin.yaml"
+  roles:
+    - common_docker

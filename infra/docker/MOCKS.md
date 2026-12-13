@@ -1823,6 +1823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-3727-mock
 - dokuwiki/CVE-2011-3727
 
+## dokuwiki-debian-default-admin-mock
+- dokuwiki/dokuwiki-debian-default-admin
+
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln

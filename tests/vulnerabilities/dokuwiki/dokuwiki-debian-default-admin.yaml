@@ -1,0 +1,179 @@
+# DokuWiki on Debian — default administrator account admin / fix-your-debconf-settings
+#
+# The Debian dokuwiki package creates the account admin with the placeholder password "fix-your-debconf-settings"
+# when the package was installed without answering the debconf questions, which lets anyone log in as administrator.
+#
+# Detection (QoD 75, intrusive: real login attempts): per install folder (web root, /dokuwiki, /wiki) GET
+# <dir>/doku.php?id=start&do=login must answer 200 with a DokuWiki session cookie and a sectok; a login as admin
+# with a random password (a control) followed by a GET of the start page must NOT show the "do=logout" link of a
+# logged-in session; the login with the default password followed by the same GET must show it. The replies are
+# read from the raw socket because the login sets several cookies. The control rules out wikis that accept any
+# login; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/sw_dokuwiki_debian_default_admin.nasl (OID 1.3.6.1.4.1.25623.1.0.111044,
+# GPL-2.0-only). Improvement over the NVT: the random-password control login.
+uid: d4b92928-def1-47f9-b7e3-01164f385b6a
+name: "DokuWiki Debian default administrator credentials"
+description: |
+  Detects the default administrator account admin with the placeholder password set by the Debian dokuwiki package
+  when its debconf questions were not answered.
+
+  The check loads the DokuWiki login page, reads the session cookie and the security token, logs in as admin with a
+  random password as a control and checks that the start page then shows no logged-in session, then logs in with the
+  default password and reports the finding when the start page shows the logout link of a logged-in session. This is
+  a real login attempt, so the test is intrusive and can lock accounts.
+cves: []
+severity: high
+category: default-credentials
+confidence_base: 0.30
+tags: [dokuwiki, wiki, debian, default-credentials, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2015/sw_dokuwiki_debian_default_admin.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(8)'
+    store_as: rnd
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/dokuwiki", "/wiki"]
+
+  - id: init-g1
+    action: set_var
+    var_name: g1
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-g2
+    action: set_var
+    var_name: g2
+    var_value: {connected: false, banner: ""}
+
+  - id: init-def
+    action: set_var
+    var_name: def
+    var_value: {connected: false, banner: ""}
+
+  - id: init-g3
+    action: set_var
+    var_name: g3
+    var_value: {connected: false, banner: ""}
+
+  - id: init-b1
+    action: set_var
+    var_name: b1
+    var_value: {ok: false, cookie: "", sectok: "", len_ctl: 0, data_ctl: "", len_def: 0, data_def: ""}
+
+  - id: init-b2
+    action: set_var
+    var_name: b2
+    var_value: {ck: ""}
+
+  - id: init-b3
+    action: set_var
+    var_name: b3
+    var_value: {ck: ""}
+
+  - id: get-login
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/doku.php?id=start&do=login HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: g1
+
+  - id: build-login
+    action: script
+    store_as: b1
+    code: |
+      let b = if type_of(g1.banner) == "string" { g1.banner } else { "" };
+      let c = eregmatch("DokuWiki=([0-9a-z]+)", b);
+      let s = eregmatch("sectok=([0-9a-z]+)", b);
+      if s.len() < 2 { s = eregmatch("name=\"sectok\" value=\"([0-9a-z]+)\"", b); }
+      if ereg("^HTTP/1\\.[01] 200", b) && c.len() > 1 && s.len() > 1 {
+        let dc = "sectok=" + s[1] + "&id=start&do=login&u=admin&p=" + rnd;
+        let dd = "sectok=" + s[1] + "&id=start&do=login&u=admin&p=fix-your-debconf-settings";
+        #{ ok: true, cookie: c[1], sectok: s[1], len_ctl: strlen(dc), data_ctl: dc, len_def: strlen(dd), data_def: dd }
+      } else { #{ ok: false, cookie: "", sectok: "", len_ctl: 0, data_ctl: "", len_def: 0, data_def: "" } }
+
+  - id: login-control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST {{dir}}/doku.php?id=start&do=login&sectok={{b1.sectok}} HTTP/1.0\r\nHost: {{target_host}}\r\nCookie: DokuWiki={{b1.cookie}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: {{b1.len_ctl}}\r\n\r\n{{b1.data_ctl}}"
+    condition: "b1.ok"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: cookie-control
+    action: script
+    store_as: b2
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let m = eregmatch("(DW[0-9a-z]+=[0-9a-zA-Z%]+);", b);
+      #{ ck: if m.len() > 1 { "; " + m[1] } else { "" } }
+
+  - id: start-after-control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/doku.php?id=start HTTP/1.0\r\nHost: {{target_host}}\r\nCookie: DokuWiki={{b1.cookie}}{{b2.ck}}\r\n\r\n"
+    condition: "b1.ok && ctl.connected"
+    timeout_secs: 10
+    store_as: g2
+
+  - id: login-default
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST {{dir}}/doku.php?id=start&do=login&sectok={{b1.sectok}} HTTP/1.0\r\nHost: {{target_host}}\r\nCookie: DokuWiki={{b1.cookie}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: {{b1.len_def}}\r\n\r\n{{b1.data_def}}"
+    condition: "b1.ok && g2.connected"
+    timeout_secs: 10
+    store_as: def
+
+  - id: cookie-default
+    action: script
+    store_as: b3
+    code: |
+      let b = if type_of(def.banner) == "string" { def.banner } else { "" };
+      let m = eregmatch("(DW[0-9a-z]+=[0-9a-zA-Z%]+);", b);
+      #{ ck: if m.len() > 1 { "; " + m[1] } else { "" } }
+
+  - id: start-after-default
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/doku.php?id=start HTTP/1.0\r\nHost: {{target_host}}\r\nCookie: DokuWiki={{b1.cookie}}{{b3.ck}}\r\n\r\n"
+    condition: "b1.ok && def.connected"
+    timeout_secs: 10
+    store_as: g3
+
+  - id: check
+    action: script
+    store_as: hit
+    code: |
+      let s2 = if type_of(g2.banner) == "string" { g2.banner } else { "" };
+      let s3 = if type_of(g3.banner) == "string" { g3.banner } else { "" };
+      if b1.ok && ereg("^HTTP/1\\.[01] 200", s2) && ereg("^HTTP/1\\.[01] 200", s3)
+         && stridx(s2, "do=logout") < 0 && stridx(s3, "do=logout") >= 0 { "login" } else { "" }
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^login$"
+    on_match:
+      finding:
+        title: "DokuWiki Debian default administrator credentials"
+        description: "The DokuWiki under {{dir}}/ accepted the default account admin with the placeholder password of the Debian package and showed a logged-in session, while a random password did not: anyone who can reach the wiki can administer it."
+        remediation: "Set a real password for the admin account (reconfigure the dokuwiki package) and restrict access to the wiki administration."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Login as admin with the default Debian password on port {{port}} led to a logged-in session; a random password did not"
+      stop: true
