@@ -1,0 +1,100 @@
+# Sophos UTM blocked-request page URL reflected cross-site scripting (no CVE)
+#
+# The "Request blocked" page of the Sophos UTM web application firewall writes the requested URL into the page without
+# encoding it, so a path that holds a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): GET /<script>alert('<token>')</script>, where <token> is random. The reply must carry
+# the script element unescaped together with "<title>Request blocked</title>". Control: a request for a random plain
+# path must not return the blocked page nor the element, so servers that answer every request with such a page are not
+# reported (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_sophos_utm_url_xss_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and a plain-path control.
+uid: 8a1d4f62-b7c3-4e95-a028-6c5e9d3b1f47
+name: "Sophos UTM blocked request page URL reflected cross-site scripting"
+description: |
+  The "Request blocked" page of the Sophos UTM returns the requested URL without encoding it, which allows script
+  injection into the page of a user who follows a crafted link.
+
+  This check requests a path that holds a script element carrying a random marker, and reports the appliance when the
+  reply is the blocked-request page and returns that element unescaped. A request for a random plain path must not
+  return the blocked page. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [sophos, utm, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.sophos.com/"
+  # OpenVAS/Greenbone NASL 2016/gb_sophos_utm_url_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "<script>alert('" + g.tok + "')</script>";
+      #{ ok: b.contains(mark) && b.contains("<title>Request blocked</title>") }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.ctl}}"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !b.contains("<title>Request blocked</title>") && !b.contains(g.tok) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sophos UTM reflected cross-site scripting in the blocked request page"
+        description: "The blocked-request page returned the requested URL as an unescaped script element, while a random plain path did not return that page."
+        remediation: "Update the Sophos UTM to a release that encodes the URL on the blocked-request page."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /<script> with a marker script element on port {{port}} returned the blocked-request page with the element unescaped; a random plain path did not"
+      stop: true
