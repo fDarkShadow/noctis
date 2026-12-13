@@ -36,11 +36,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
-        if MODE == "blanket":
-            self._send(200, FILES["/etc/passwd"])
-            return
         if path == "/activate.php":
             self._send(200, ACTIVATE)
+            return
+        if MODE == "blanket":
+            self._send(200, FILES["/etc/passwd"])
             return
         if path != "/help.php":
             self._send(404, "not found")
