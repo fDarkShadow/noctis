@@ -479,6 +479,7 @@ group "default" {
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
     "community-cms-mock",
+    "community-server-tagselector-mock",
     "commvault-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
@@ -7569,6 +7570,15 @@ target "community-cms-mock" {
   context    = "../docker/community-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/community-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "community-server-tagselector-mock" {
+  name       = "community-server-tagselector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/community-server-tagselector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/community-server-tagselector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
