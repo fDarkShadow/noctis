@@ -1927,6 +1927,7 @@
   "p1-wimax/p1-wimax-modem-default-credentials.yaml": "ce5bf0e3e3cdb3464006cfdea82ae70557d42253c275091570374aa706ed21ec",
   "pagekit/CVE-2014-8069.yaml": "5e15c0ca6ed11af22c7b57eadb0829aa952e613ad0bc3487c54edc0a675e9a9b",
   "pagekit/CVE-2014-8070.yaml": "29cfaf86212df11c35ad9334e2b7f4090ff03bc0ee0809dbff44c7e8a6f5579e",
+  "pages-pro/pages-pro-cd-note-traversal.yaml": "f16b1849003e9c34551a431fda5966f9e385a8d0fdaed940fdd28a2ae98517f8",
   "paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli.yaml": "4e099862a5a465e209ca63113b774d9227395aeb8a2a4583a4a436b0df7abedf",
   "panasonic-ip-camera/panasonic-ip-camera-default-credentials.yaml": "863b37eba575ca5434ab3b90cd02a8f3fdb95b97fe36bb31fb2d91509d1671ef",
   "pandora-fms/CVE-2010-4278.yaml": "5af3a47856e578d5be27dce0e784bfd4e3c0e8bb05d41a9fe3b12c9af871e9d9",
