@@ -1,0 +1,10 @@
+---
+- name: "webpagetest-gettext-file-lfi — WebPagetest gettext.php file parameter local file disclosure"
+  hosts: webpagetest_gettext_file_lfi
+  gather_facts: false
+  vars:
+    cve_id: "webpagetest-gettext-file-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webpagetest/webpagetest-gettext-file-lfi.yaml"
+  roles:
+    - common_docker

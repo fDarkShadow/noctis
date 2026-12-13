@@ -2926,6 +2926,7 @@
   "webmin/CVE-2019-15107.yaml": "0dceef973463fac1100eb4bdc863b91ef1f4957cec2fe21c97dd9655dc73041d",
   "webnms/CVE-2016-6601.yaml": "db47ac9e1a308682441963607516ed91f363ecc428cbfdc4466ac0aa4083b5f0",
   "weborf/weborf-traversal.yaml": "34ab55126d3f6894754dd139fa035460cb3495f4df7dc09849b24c94172be594",
+  "webpagetest/webpagetest-gettext-file-lfi.yaml": "057d78aee2d6ab0066786b280e650c489568a63621037f7da37b9a08ef1e041c",
   "webpagetest/webpagetest-gettext-file-read.yaml": "5ec5191da9459037925b178ef606fb1a9ae0d7e8795142f707d1b1bb3aba4e06",
   "websense-triton/CVE-2015-2748.yaml": "72440446d24f661ab0a29271ce0b5a43e2f890b5d633136ad4f699e2ce00543f",
   "webserver-4d/CVE-2002-1521.yaml": "ad3f66e93033f542278f12780c7df880f8e0a3e998b8bf3cc9c6325ddcfd8c7b",

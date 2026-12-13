@@ -8384,6 +8384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weborf-mock
 - weborf/weborf-traversal
 
+## webpagetest-gettext-file-lfi-mock
+- webpagetest/webpagetest-gettext-file-lfi
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
