@@ -2512,6 +2512,7 @@ group "default" {
     "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
+    "simple-flash-video-xss-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -25861,6 +25862,15 @@ target "simple-filemanager-mock" {
   context    = "../docker/simple-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-flash-video-xss-mock" {
+  name       = "simple-flash-video-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-flash-video-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-flash-video-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

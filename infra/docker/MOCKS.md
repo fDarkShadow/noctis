@@ -7766,6 +7766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-filemanager-mock
 - simple-filemanager/simple-filemanager-login-bypass
 
+## simple-flash-video-xss-mock
+- wordpress-simple-flash-video/simple-flash-video-stats-action-xss
+
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
 
