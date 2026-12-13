@@ -5835,6 +5835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## pppblog-search-xss-mock
+- pppblog/pppblog-search-q-xss
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
