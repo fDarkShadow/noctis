@@ -1,0 +1,11 @@
+---
+- name: "flatpress-comment-name-xss — FlatPress comment form reflected XSS"
+  hosts: comment_name_xss
+  gather_facts: false
+  vars:
+    cve_id: "flatpress-comment-name-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/flatpress/comment-name-xss.yaml"
+    scan_timeout: 60
+  roles:
+    - common_docker
