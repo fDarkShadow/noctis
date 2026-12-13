@@ -97,7 +97,7 @@ steps:
     action: script
     code: |
       let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
-      ctrl.status > 0 && !b.contains(sc.tag)
+      ctrl.status > 0 && !b.contains(sc.payload)
     condition: "hit"
     store_as: clean
 
