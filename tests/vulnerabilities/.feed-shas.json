@@ -167,6 +167,7 @@
   "avcon6/avcon6-login-action-ognl-rce.yaml": "e662e4ca75021edeaedb1cf0b8ef8eb221c8cd5bcdf47c77953565cf8ee4f6b7",
   "avenger-news-system/CVE-2002-0307.yaml": "f6ec66d793bb9e2a593948d6d26fea5435e6d2f1ffa5901db62e0ec40d2c2c5a",
   "aviatrix/CVE-2024-50603.yaml": "1dd96dc43d7a903af5ec949cb9576cdf03b81fe748fb2c3e1fc5acea1e2a07ec",
+  "avigilon/avigilon-camera-default-credentials.yaml": "1cca43b5a63239a047008a9d5811214f61b41ae855d750de1cd55bc76248e18e",
   "avirt-gateway/CVE-2002-0134.yaml": "b69968c2cfaf623150bda02647410c85efd7a43b011cd2cb7a09e5558cec29ef",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "avtech/avtech-machine-cgi-exposure.yaml": "378f9ccc3b60c1ea506d85cb457da33afc140223c17efb235cc2b61b1db58157",

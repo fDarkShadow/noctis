@@ -477,6 +477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
+## avigilon-camera-default-mock
+- avigilon/avigilon-camera-default-credentials
+
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
