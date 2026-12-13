@@ -1,0 +1,10 @@
+---
+- name: "wp-e-commerce-cart-messages-xss — WP e-Commerce cart_messages XSS"
+  hosts: wpecom_cart_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-e-commerce-cart-messages-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss.yaml"
+  roles:
+    - common_docker
