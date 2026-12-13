@@ -17,7 +17,10 @@ ALLOWED_ROOT = {
     "assets", "automation", "cliff.toml", "docs", "infra", "schemas", "scripts", "src",
     "tests",
 }
-STRAY = re.compile(r"(\.(whl|egg|pyc|pyo|orig|rej|bak|swp|tmp|core|log|pcap|tar|tgz|tar\.gz|zip|rar)|~)$")
+# Rejected anywhere in the tree.
+STRAY = re.compile(r"(\.(whl|egg|pyc|pyo|orig|rej|bak|swp|tmp|core)|~)$")
+# Rejected only at the root (archives / logs / captures can be legitimate test fixtures deeper down).
+STRAY_ROOT = re.compile(r"^[^/]+\.(log|pcap|tar|tgz|tar\.gz|zip|rar|diff|patch)$")
 
 
 def main() -> int:
@@ -27,7 +30,7 @@ def main() -> int:
     for top in sorted({f.split("/", 1)[0] for f in files} - ALLOWED_ROOT):
         errors.append(f"unexpected root entry: {top} (move it into the right directory, or add it to ALLOWED_ROOT in scripts/check_repo_layout.py)")
     for f in files:
-        if STRAY.search(f):
+        if STRAY.search(f) or STRAY_ROOT.search(f):
             errors.append(f"stray artifact tracked: {f}")
     for e in errors:
         print(f"ERROR: {e}")
