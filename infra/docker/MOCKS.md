@@ -7231,6 +7231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
 
+## zen-load-balancer-config-mock
+- zen-load-balancer/zen-load-balancer-config-disclosure
+
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
 

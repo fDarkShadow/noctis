@@ -1,0 +1,97 @@
+# ZEN Load Balancer — global.conf disclosure without login (no CVE)
+#
+# ZEN Load Balancer 2.0 and 3.0 rc1 serve the web GUI's configuration directory to unauthenticated clients:
+# /config/global.conf returns the product's global configuration, which names the $configdir and $logdir
+# variables of the installation (the same flaw family exposes the other files of /config).
+#
+# Detection (QoD 70): GET /config/global.conf must answer 200 with "Zen" and one of "$configdir" or "$logdir".
+# Control: the same directory with a file name that cannot exist must not return those markers, so servers that
+# answer every request are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_zen_loadbalancer_55638.nasl (GPL-2.0-only). Improvement over the NVT:
+# status check and nonexistent-file control.
+uid: 3e6b9d14-52a7-4c80-b1fe-8a40d7c3e925
+name: "ZEN Load Balancer global.conf configuration disclosure"
+description: |
+  ZEN Load Balancer 2.0 and 3.0 rc1 serve their configuration directory to anyone who asks, without a login. The
+  global configuration file reveals the installation paths and settings of the appliance.
+
+  This check requests /config/global.conf and reports the device when the reply holds the product name and one of
+  the configuration path variables. The same directory with a file name that cannot exist must not return those
+  markers, so servers that answer every request are not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [zen-load-balancer, load-balancer, information-disclosure]
+services: [http, https]
+ports: [444]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".conf" }
+    store_as: g
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: config
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/config/global.conf"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: cfg
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      #{ ok: cfg.status == 200 && stridx(b, "Zen") >= 0 && (stridx(b, "$configdir") >= 0 || stridx(b, "$logdir") >= 0) }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/config/{{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "$configdir") < 0 && stridx(b, "$logdir") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ZEN Load Balancer global.conf configuration disclosure"
+        description: "The device answered /config/global.conf without a login with its global configuration (product name and configuration path variables), while a file name that does not exist in the same directory returned nothing of the kind."
+        remediation: "Upgrade ZEN Load Balancer to a release that protects the configuration directory, restrict the web GUI to trusted networks and block /config/ at a reverse proxy."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /config/global.conf returned the global configuration (Zen, $configdir/$logdir) without authentication"
+      stop: true
