@@ -1972,6 +1972,7 @@ group "default" {
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
     "php-version-mock",
+    "php-video-conference-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
@@ -20765,6 +20766,15 @@ target "php-version-mock" {
   context    = "../docker/php-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-video-conference-mock" {
+  name       = "php-video-conference-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-video-conference-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-video-conference-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
