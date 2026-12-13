@@ -1,0 +1,10 @@
+---
+- name: "vBulletin last10.php ftitle SQL injection"
+  hosts: vbulletin_last10
+  gather_facts: false
+  vars:
+    cve_id: "vbulletin-last10-ftitle-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vbulletin/vbulletin-last10-ftitle-sql-injection.yaml"
+  roles:
+    - common_docker

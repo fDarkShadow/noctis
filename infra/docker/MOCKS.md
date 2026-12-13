@@ -7593,6 +7593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
 
+## vbulletin-last10-mock
+- vbulletin/vbulletin-last10-ftitle-sql-injection
+
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli
 
