@@ -1,0 +1,111 @@
+# Web application installers left reachable (setup page of an application whose installation is not finished or not removed)
+#
+# An installer page that is still served lets any visitor configure the application, usually pointing it at a database
+# and creating the administrator account of their choice, which can lead to takeover of the application.
+#
+# Detection (read-only, QoD 70): the known installer URLs of a dozen web applications (Microweber, phpipam, VoIPmonitor,
+# WackoWiki, Piwik/Matomo, LimeSurvey, vtiger, Open Journal Systems / Open Monograph Press, Moodle, PHP-Fusion, Piwigo,
+# Monstra, Kohana, SMF, Zabbix, Orchestra Platform, ClipBucket, Centreon, Contao, FarCry) are requested one by one; a 200
+# reply whose body matches the installer title or text is reported. Control: a random absent file in the same folder
+# must not match the same pattern (rules out servers answering every path with an installer-like page). Nothing is
+# submitted and no content is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/gb_unprotected_web_app_installers.nasl (GPL-2.0-only), whose list was only
+# partly available: the entries carried over are those with a public installer URL at the web root or a fixed folder.
+# Improvement over the NVT: the absent-file control.
+uid: 4e9c27a1-d605-4b38-a7f2-0c1b83e5d946
+name: "Unprotected web application installer"
+description: |
+  Detects the installation or setup page of a web application that is still reachable without protection, for
+  example the installers of Piwik/Matomo, LimeSurvey, Moodle, Zabbix, Contao, Centreon, ClipBucket or FarCry.
+
+  The check requests the known installer URLs and reports each one whose reply carries the title or text of the
+  installer, while a random absent file in the same folder does not. Nothing is submitted to the installer.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [installer, setup, exposure, cms]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: inst
+      over:
+        - {path: "/index.php", dir: "/", re: '<title>((Microweber|phpipam|VoIPmonitor) installation|Installation|WackoWiki Installation|(Piwik|Matomo) .* &rsaquo; Installation|LimeSurvey installer)</title>', app: "Microweber / phpipam / VoIPmonitor / WackoWiki / Piwik / Matomo / LimeSurvey"}
+        - {path: "/index.php?module=Users&parent=Settings&view=SystemSetup", dir: "/", re: '<title>Install</title>', app: "vtiger CRM"}
+        - {path: "/index.php/index/install", dir: "/index.php/index/", re: '<title>O(JS|MP) Installation</title>', app: "Open Journal Systems / Open Monograph Press"}
+        - {path: "/install.php", dir: "/", re: '<title>((Moodle|PHP-Fusion) Install|Piwigo * - Installation|Monstra :: Install|Kohana Installation|SMF Installer|vtiger CRM .* - Configuration Wizard - Welcome)</title>', app: "Moodle / PHP-Fusion / Piwigo / Monstra / Kohana / SMF / vtiger"}
+        - {path: "/setup.php", dir: "/", re: '<title>Installation</title>|class="setup_wizard setup_wizard_welcome"|Check of pre-requisites', app: "Zabbix"}
+        - {path: "/admin/install", dir: "/admin/", re: '<title>Installer &mdash; Orchestra Platform</title>', app: "Orchestra Platform"}
+        - {path: "/cb_install/", dir: "/cb_install/", re: '<title>ClipBucket .* Installer</title>', app: "ClipBucket"}
+        - {path: "/centreon/install/setup.php", dir: "/centreon/install/", re: '<title>Centreon Installation</title>', app: "Centreon"}
+        - {path: "/contao/install.php", dir: "/contao/", re: '(GNU GENERAL PUBLIC LICENSE|enter a password to prevent)', app: "Contao"}
+        - {path: "/contao/install", dir: "/contao/", re: 'GNU GENERAL PUBLIC LICENSE', app: "Contao"}
+        - {path: "/farcry/core/webtop/install/index.cfm", dir: "/farcry/core/webtop/install/", re: '<title>FarCry Core Installer</title>', app: "FarCry"}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{inst.path}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{inst.dir}}{{q.name}}.php"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && ereg(inst.re, rb) && !ereg(inst.re, cb)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Unprotected web application installer ({{inst.app}})"
+        description: "{{inst.path}} on port {{port}} served the installer of a web application ({{inst.app}}), while a random absent file in the same folder did not. Anyone who reaches the installer may be able to configure the application and take it over."
+        remediation: "Finish the installation and delete or block the installer files (install folder, install.php, setup.php), or restrict access to them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{inst.path}} returned an installer page of {{inst.app}} on port {{port}}; a random absent file in the same folder did not"
