@@ -2,8 +2,9 @@
 """WordPress Inline Gallery browser.php do XSS mock.
 
 INLINEGAL_MODE:
-  vuln     /index.php/<path info> echoes the value unencoded
+  vuln     browser.php?do=<value> echoes the value unencoded
   patched  the value is HTML-encoded
+  echo     honeypot: the first query parameter, whatever its name, is echoed unencoded
 """
 import html
 import os
@@ -39,7 +40,6 @@ class Handler(BaseHTTPRequestHandler):
             if MODE != "vuln":
                 val = html.escape(val)
         return self._send(200, "<html><body>Browser: %s</body></html>" % val)
-        self._send(404, "Not found")
 
 
 if __name__ == "__main__":
