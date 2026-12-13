@@ -6915,6 +6915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## portix-print-page-lfi-mock
 - portix-cms/portix-print-page-lfi
 
+## posh-login-xss-mock
+- posh/posh-login-message-xss
+
 ## posh-mock
 - posh/CVE-2014-2211
 - posh/CVE-2014-2213

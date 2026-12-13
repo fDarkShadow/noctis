@@ -1,0 +1,10 @@
+---
+- name: "posh-login-message-xss — POSH portal login.php message reflected XSS"
+  hosts: posh_login_message_xss
+  gather_facts: false
+  vars:
+    cve_id: "posh-login-message-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/posh/posh-login-message-xss.yaml"
+  roles:
+    - common_docker

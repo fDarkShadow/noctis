@@ -2239,6 +2239,7 @@ group "default" {
     "portainer-mock",
     "portainer-noauth-mock",
     "portix-print-page-lfi-mock",
+    "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -23351,6 +23352,15 @@ target "portix-print-page-lfi-mock" {
   context    = "../docker/portix-print-page-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/portix-print-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "posh-login-xss-mock" {
+  name       = "posh-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/posh-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/posh-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
