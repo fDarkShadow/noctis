@@ -771,6 +771,7 @@
   "flexwatch/CVE-2003-1160.yaml": "17dc31a2c3a119883fc5a3e71fa90db22cf3c8e8ab39b1ded8b02b48b332bc21",
   "flir-brickstream/CVE-2018-3813.yaml": "814b47cf3adef1491f30037426f250f6382a88cf2d1e83fab6ca9529db7df6ef",
   "flir-cameras/api-xml-file-read.yaml": "bfec1d2c4b41c31910348cdaf79a14d8e952fd752149f3a5e8ce55438cf56cc7",
+  "flussonic/flussonic-media-server-path-traversal.yaml": "d684a52ac4a7e70d41c36a8a1e60ece5feeed947765415904e7b1c4ce90dde26",
   "fog-server/fog-server-updates-sqli.yaml": "4094907bc73241bbe741f9f8de5a9da4518e9a5332f0cfef6f52966ef6c2ef04",
   "fonality-trixbox/CVE-2014-5110.yaml": "84d7364688a4607effe71ce50e2e1cdb4f6be756e31136fd7eac548fc6eedcec",
   "fonality-trixbox/CVE-2014-5112.yaml": "3bc2512ab797b85cd2be9d4de6343e4c7d5455f7be4e5afa55f26735133e1e4a",
