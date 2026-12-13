@@ -7632,6 +7632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
 
+## wp-light-post-lfi-mock
+- wordpress/wp-light-post-abspath-local-file-inclusion
+
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
 
