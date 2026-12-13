@@ -1068,6 +1068,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
+    "joomla-jomsocial-mock",
     "joomla-jomtube-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
@@ -12261,6 +12262,15 @@ target "joomla-jobprofile-mock" {
   context    = "../docker/joomla-jobprofile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jobprofile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jomsocial-mock" {
+  name       = "joomla-jomsocial-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jomsocial-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jomsocial-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
