@@ -3,6 +3,7 @@
 element for every request -> the plain-term control suppresses it) | other (no DORG page). DORG_DIR: default /dorg."""
 import html
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
@@ -29,7 +30,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         q = (parse_qs(u.query).get("q") or [""])[0]
         if MODE == "echo":
-            return self._send(200, "<html><head><title>DORG Search results</title></head><body><img src=\"dorg.png\"><script>noctis%s</script>%s</body></html>" % (q[-8:], html.escape(q)))
+            m = re.search(r"noctis([0-9a-f]+)", q)
+            el = "<script>noctis%s</script>" % (m.group(1) if m else "")
+            return self._send(200, "<html><head><title>DORG Search results</title></head><body><img src=\"dorg.png\">%s</body></html>" % el)
         shown = q if MODE == "vuln" else html.escape(q)
         self._send(200, "<html><head><title>DORG Search results</title></head><body><img src=\"dorg.png\">Results for: %s</body></html>" % shown)
 
