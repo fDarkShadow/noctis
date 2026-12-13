@@ -455,6 +455,7 @@ group "default" {
     "contenido-9433-mock",
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
+    "core-ftp-mock",
     "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -7062,6 +7063,15 @@ target "copyscape-sqli-mock" {
   context    = "../docker/copyscape-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/copyscape-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "core-ftp-mock" {
+  name       = "core-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/core-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/core-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
