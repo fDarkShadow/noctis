@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(url.query, keep_blank_values=True)
         path = url.path[len("/vtigercrm"):] if url.path.startswith("/vtigercrm/") else url.path
         if MODE == "echo" and path.endswith(".php"):
-            return self._send(200, "<html><body>%s</body></html>" % "".join(v[0] for v in q.values()))
+            return self._send(200, "<html><body><b>No Service Configured for %s</b></body></html>" % "".join(v[0] for v in q.values()))
         if path == "/vtigerservice.php":
             val = q.get("service", [""])[0]
             shown = val if MODE == "vuln" else esc(val)

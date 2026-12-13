@@ -6933,6 +6933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## portix-print-page-lfi-mock
 - portix-cms/portix-print-page-lfi
 
+## posh-login-xss-mock
+- posh/posh-login-message-xss
+
 ## posh-mock
 - posh/CVE-2014-2211
 - posh/CVE-2014-2213
@@ -7057,6 +7060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## qianbo-search-mock
+- qianbo/qianbo-search-xss
 
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
@@ -7289,6 +7295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rompager-rom0-mock
 - allegro-rompager/rompager-rom-0-config-disclosure
 
+## room-juice-display-xss-mock
+- room-juice/room-juice-display-filename-xss
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
@@ -7346,6 +7355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sahana-mock
 - sahana/CVE-2009-3625
+
+## sahana-stream-lfi-mock
+- sahana/sahana-stream-mod-lfi
 
 ## sahana-xml-mock
 - sahana/sahana-xml-sel-sqli
@@ -7721,6 +7733,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sitex-mock
 - sitex/CVE-2009-1846
+
+## skadate-blogs-xss-mock
+- skadate/blogs-tag-xss
 
 ## skalinks-mock
 - skalinks/CVE-2009-0451
@@ -9049,6 +9064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-sharespace-config-mock
 - wd-sharespace/wd-sharespace-config-xml-disclosure
+
+## web-at-all-404-url-xss-mock
+- web-at-all/web-at-all-404-url-xss
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831

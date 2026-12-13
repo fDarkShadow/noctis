@@ -112,5 +112,5 @@ steps:
         confidence_delta: 0.45
         qod: 75
         evidence: "GET {{base}}/vtigerservice.php?service={{sc.tag}} answered {{probe.status}} containing the markup verbatim"
-        remediation: "Update vtiger CRM to a release that encodes the service parameter that encodes service, or filter vtigerservice.php input."
+        remediation: "Update vtiger CRM to a release that encodes the service parameter, or filter vtigerservice.php input."
       stop: true
