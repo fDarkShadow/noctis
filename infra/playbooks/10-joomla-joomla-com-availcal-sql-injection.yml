@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_availcal component id SQL injection"
+  hosts: joomla_availcal_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-availcal-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-availcal-sql-injection.yaml"
+  roles:
+    - common_docker

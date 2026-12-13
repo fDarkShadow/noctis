@@ -1826,6 +1826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-3727-mock
 - dokuwiki/CVE-2011-3727
 
+## dokuwiki-debian-default-admin-mock
+- dokuwiki/dokuwiki-debian-default-admin
+
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
@@ -1835,6 +1838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
+
+## dolphin-flash-xml-mock
+- dolphin/dolphin-flash-xml-membership-sqli
 
 ## dolphin-getlist-mock
 - dolphin/dolphin-get-list-sqli
@@ -3327,11 +3333,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-astra-mock
 - joomla/joomla-com-astra-sqli
 
+## joomla-availcal-sqli-mock
+- joomla/joomla-com-availcal-sql-injection
+
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
+
+## joomla-bt-media-categories-sqli-mock
+- joomla/joomla-bt-media-categories-sqli
 
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
