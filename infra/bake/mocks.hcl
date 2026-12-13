@@ -1080,6 +1080,7 @@ group "default" {
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
     "joomla-contenthistory-mock",
+    "joomla-easy-youtube-gallery-mock",
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -1117,6 +1118,7 @@ group "default" {
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-payplans-group-id-sqli-mock",
+    "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
     "joomla-rsfiles-mock",
     "joomla-rsform-mock",
@@ -1945,6 +1947,7 @@ group "default" {
     "qnap-qts-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
+    "quagga-vty-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
@@ -12455,6 +12458,15 @@ target "joomla-contenthistory-mock" {
   tags       = ["noctis/joomla-contenthistory-mock:${variant}"]
 }
 
+target "joomla-easy-youtube-gallery-mock" {
+  name       = "joomla-easy-youtube-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-easy-youtube-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-easy-youtube-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-easyfaq-sqli-mock" {
   name       = "joomla-easyfaq-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12784,6 +12796,15 @@ target "joomla-payplans-group-id-sqli-mock" {
   context    = "../docker/joomla-payplans-group-id-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-payplans-group-id-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-publisher-sqli-mock" {
+  name       = "joomla-publisher-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-publisher-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-publisher-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20189,6 +20210,15 @@ target "qnap-viostor-0143-mock" {
   context    = "../docker/qnap-viostor-0143-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-viostor-0143-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quagga-vty-mock" {
+  name       = "quagga-vty-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quagga-vty-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quagga-vty-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -3375,6 +3375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
+## joomla-easy-youtube-gallery-mock
+- joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli
+
 ## joomla-easyfaq-sqli-mock
 - joomla/joomla-com-easyfaq-sql-injection
 
@@ -3486,6 +3489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
+
+## joomla-publisher-sqli-mock
+- joomla/joomla-com-publisher-sql-injection
 
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
@@ -6031,6 +6037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
+
+## quagga-vty-mock
+- quagga/quagga-vty-no-password
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi

@@ -1,0 +1,10 @@
+---
+- name: "joomla-easy-youtube-gallery-mycategory-sqli — Joomla Easy Youtube Gallery mycategory parameter SQL injection"
+  hosts: joomla_eyg_mycategory_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-easy-youtube-gallery-mycategory-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli.yaml"
+  roles:
+    - common_docker
