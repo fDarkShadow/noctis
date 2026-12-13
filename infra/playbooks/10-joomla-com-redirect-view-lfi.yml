@@ -1,0 +1,10 @@
+---
+- name: "com-redirect-view-lfi — Joomla com_redirect view parameter local file inclusion"
+  hosts: joomla_com_redirect_lfi
+  gather_facts: false
+  vars:
+    cve_id: "com-redirect-view-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/com-redirect-view-lfi.yaml"
+  roles:
+    - common_docker
