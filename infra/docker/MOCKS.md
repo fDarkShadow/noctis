@@ -6599,6 +6599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
+## prowiki-id-xss-mock
+- prowiki/prowiki-id-xss
+
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
 

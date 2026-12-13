@@ -2134,6 +2134,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "prowiki-id-xss-mock",
     "psnews-1665-mock",
     "psychoblogger-mock",
     "psychostats-1417-mock",
@@ -22199,6 +22200,15 @@ target "proquiz-mock" {
   context    = "../docker/proquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/proquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prowiki-id-xss-mock" {
+  name       = "prowiki-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prowiki-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prowiki-id-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
