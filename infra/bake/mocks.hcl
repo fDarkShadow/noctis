@@ -1743,6 +1743,7 @@ group "default" {
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
+    "omni-secure-browse-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
@@ -18678,6 +18679,15 @@ target "ollance-member-login-mock" {
   context    = "../docker/ollance-member-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ollance-member-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omni-secure-browse-mock" {
+  name       = "omni-secure-browse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omni-secure-browse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omni-secure-browse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

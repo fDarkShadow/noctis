@@ -5392,6 +5392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
+## omni-secure-browse-mock
+- omni-secure/omni-secure-browsefiles-file-disclosure
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
