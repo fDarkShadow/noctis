@@ -999,6 +999,7 @@ group "default" {
     "icingaweb2-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
+    "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
     "igss-dataserver-mock",
@@ -11839,6 +11840,15 @@ target "ident-bot-4207-mock" {
   context    = "../docker/ident-bot-4207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ident-bot-4207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ignition-comment-blog-lfi-mock" {
+  name       = "ignition-comment-blog-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-comment-blog-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-comment-blog-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
