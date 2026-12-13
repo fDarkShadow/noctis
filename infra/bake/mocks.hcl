@@ -474,6 +474,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
@@ -1986,6 +1987,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
+    "simple-webserver-mock",
     "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -2517,6 +2519,7 @@ group "default" {
     "wp-medialib-categories-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-omni-secure-files-upload-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -6886,6 +6889,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-kvm-default-credentials-mock" {
+  name       = "dell-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20407,6 +20419,15 @@ target "simple-search-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simple-webserver-mock" {
+  name       = "simple-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simplegroupware-1028-mock" {
   name       = "simplegroupware-1028-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25161,6 +25182,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-omni-secure-files-upload-mock" {
+  name       = "wp-omni-secure-files-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-omni-secure-files-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-omni-secure-files-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

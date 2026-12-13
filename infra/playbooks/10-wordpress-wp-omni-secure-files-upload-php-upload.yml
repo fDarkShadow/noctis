@@ -1,0 +1,10 @@
+---
+- name: "wp-omni-secure-files-upload-php-upload — WordPress Omni Secure Files upload.php upload code execution"
+  hosts: wp_omni_secure_files_upload
+  gather_facts: false
+  vars:
+    cve_id: "wp-omni-secure-files-upload-php-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-omni-secure-files-upload-php-upload.yaml"
+  roles:
+    - common_docker
