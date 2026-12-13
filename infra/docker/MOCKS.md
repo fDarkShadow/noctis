@@ -8985,6 +8985,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-popup-bitem-sqli-mock
 - zabbix/popup-bitem-itemid-sqli
 
+## zavio-ip-camera-mock
+- zavio/zavio-ip-camera-default-credentials
+
 ## zavio-mock
 - zavio/CVE-2013-2567
 

@@ -2901,6 +2901,7 @@ group "default" {
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
+    "zavio-ip-camera-mock",
     "zavio-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
@@ -28911,6 +28912,15 @@ target "zabbix-popup-bitem-sqli-mock" {
   context    = "../docker/zabbix-popup-bitem-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zavio-ip-camera-mock" {
+  name       = "zavio-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zavio-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zavio-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
