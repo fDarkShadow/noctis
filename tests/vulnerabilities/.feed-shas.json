@@ -2327,6 +2327,7 @@
   "phpmyadmin/CVE-2016-2038.yaml": "ef2a5bc0c7209751cab934cc9a8c7738ed07dcca19867f8d2e1954d1d8638957",
   "phpmyadmin/CVE-2016-2042.yaml": "60ac5ca916e6f5ac1af6ae94fb2552f8739ca93a078d38dec6beb7187b240fe2",
   "phpmyadmin/CVE-2016-2044.yaml": "73163645da829aa236b301b42a9c4cf3fcfbec79aee82a8b5fef670dd83cbf82",
+  "phpmyadmin/index-db-xss.yaml": "82514c881b59b296f00216cedf52dc079326f9dd3295eb7aaaf17d6c5e51e772",
   "phpmyadmin/phpmyadmin-error-report-path-disclosure.yaml": "73e818e8b397596c2ca9313cba34bcf1222e41a77a6bb81e6ff56265045bdcb4",
   "phpmyagenda/CVE-2006-2009.yaml": "7040d4f8c9271cc13e5d20238f5988a37543820efa201410417bce366c150699",
   "phpmychat/phpmychat-plus-avatar-xss.yaml": "ed77a1914a1e75223531926e3a16bab289331e7af19d8df92378662f08b4ee12",

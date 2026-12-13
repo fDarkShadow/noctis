@@ -2154,6 +2154,7 @@ group "default" {
     "phpmyadmin-5159-mock",
     "phpmyadmin-8669-mock",
     "phpmyadmin-9219-mock",
+    "phpmyadmin-db-xss-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmychat-mock",
@@ -22593,6 +22594,15 @@ target "phpmyadmin-9219-mock" {
   context    = "../docker/phpmyadmin-9219-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-9219-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-db-xss-mock" {
+  name       = "phpmyadmin-db-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-db-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-db-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
