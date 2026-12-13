@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 4images-mock
 - 4images/CVE-2006-0899
 
+## 68kb-show-mock
+- 68kb/68kb-show-php-file-read
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 

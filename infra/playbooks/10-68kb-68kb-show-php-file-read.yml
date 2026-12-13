@@ -1,0 +1,10 @@
+---
+- name: "68kb-show-php-file-read — 68kb show.php file parameter local file disclosure"
+  hosts: k68_show_php_file_read
+  gather_facts: false
+  vars:
+    cve_id: "68kb-show-php-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/68kb/68kb-show-php-file-read.yaml"
+  roles:
+    - common_docker
