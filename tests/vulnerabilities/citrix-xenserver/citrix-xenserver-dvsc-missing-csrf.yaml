@@ -1,0 +1,163 @@
+# Citrix XenServer vSwitch Controller (DVSC) web UI without CSRF protection (no CVE)
+#
+# Unpatched Distributed Virtual Switch Controller releases (CTX132476) ship a management UI script
+# (/static/<build>/nox/ext/apps/vmanui/main.js) that has no CSRF token handling.
+#
+# Detection (QoD 70, release fingerprint; the hole itself is the absence of a token and cannot be exercised):
+#   1. /login identifies the DVS Controller (DVSC_MGMT_UI_SESSION cookie or a DVS Controller page title).
+#   2. /static/ is a directory listing ("Directory listing for /static") that links numbered build folders.
+#   3. For each of the first three build folders, vmanui/main.js holds dojo.provide("nox.ext.apps.vmanui.main")
+#      and neither "X-CSRF-Token" nor "oCsrfToken" (the NVT's check).
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_citrix_xenserver_vswitch_controller_52641.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103474).
+uid: 01fc2ec2-f04e-4fe6-8dd9-6102e2842199
+name: "Citrix XenServer vSwitch Controller web UI without CSRF protection"
+description: |
+  Unpatched Citrix XenServer vSwitch Controller (DVS Controller) releases serve a management UI script that has no
+  CSRF token handling, which exposes the controller to request forgery.
+
+  This check confirms the controller login page, reads the /static/ directory listing, and fetches the vmanui
+  main.js of the first three numbered build folders. The finding is reported when a script defines the vmanui module
+  and mentions neither X-CSRF-Token nor oCsrfToken. The requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [citrix, xenserver, vswitch, dvsc, csrf, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://support.citrix.com/article/CTX132476"
+  # OpenVAS/Greenbone NASL 2012/gb_citrix_xenserver_vswitch_controller_52641.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-stat
+    action: set_var
+    var_name: stat
+    var_value: {status: 0, body: ""}
+
+  - id: init-m0
+    action: set_var
+    var_name: m0
+    var_value: {status: 0, body: ""}
+
+  - id: init-m1
+    action: set_var
+    var_name: m1
+    var_value: {status: 0, body: ""}
+
+  - id: init-m2
+    action: set_var
+    var_name: m2
+    var_value: {status: 0, body: ""}
+
+  - id: login
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/login"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: login
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(login.body) == "string" { login.body } else { "" };
+      let c = if "set-cookie" in login.headers { "" + login.headers["set-cookie"] } else { "" };
+      #{ ok: login.status > 0 && login.status < 500 && (stridx(c, "DVSC_MGMT_UI_SESSION") >= 0 || stridx(b, "DVSC_MGMT_UI_SESSION") >= 0 || ereg("(?i)<title>[^<]*DVS[^<]*Controller", b)) }
+    store_as: gt
+
+  - id: static
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/static/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: stat
+
+  - id: builds
+    action: script
+    code: |
+      let ids = [];
+      let b = if type_of(stat.body) == "string" { stat.body } else { "" };
+      if stat.status == 200 && stridx(b, "Directory listing for /static") >= 0 {
+        for line in split(b, "\n") {
+          let m = eregmatch("<a href=\"([0-9]+)/\">", line);
+          if m.len() > 1 && ids.len() < 3 { ids.push(m[1]); }
+        }
+      }
+      #{ n: ids.len(), a: if ids.len() > 0 { ids[0] } else { "" }, b: if ids.len() > 1 { ids[1] } else { "" }, c: if ids.len() > 2 { ids[2] } else { "" } }
+    store_as: bd
+
+  - id: main0
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/static/{{bd.a}}/nox/ext/apps/vmanui/main.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "bd.n > 0"
+    store_as: m0
+
+  - id: main1
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/static/{{bd.b}}/nox/ext/apps/vmanui/main.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "bd.n > 1"
+    store_as: m1
+
+  - id: main2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/static/{{bd.c}}/nox/ext/apps/vmanui/main.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "bd.n > 2"
+    store_as: m2
+
+  - id: check
+    action: script
+    code: |
+      let hit = false;
+      for body in [m0.body, m1.body, m2.body] {
+        let s = if type_of(body) == "string" { body } else { "" };
+        if stridx(s, "dojo.provide(\"nox.ext.apps.vmanui.main\")") >= 0 && stridx(s, "X-CSRF-Token") < 0 && stridx(s, "oCsrfToken") < 0 {
+          hit = true;
+        }
+      }
+      #{ ok: gt.ok && bd.n > 0 && hit }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Citrix XenServer vSwitch Controller web UI without CSRF protection"
+        description: "The vmanui script of the vSwitch Controller web UI defines its module and carries no CSRF token handling, which marks a release affected by CTX132476."
+        remediation: "Apply the Citrix hotfix referenced by CTX132476 for the vSwitch Controller."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "/static/<build>/nox/ext/apps/vmanui/main.js defines nox.ext.apps.vmanui.main without X-CSRF-Token or oCsrfToken"
+      stop: true
