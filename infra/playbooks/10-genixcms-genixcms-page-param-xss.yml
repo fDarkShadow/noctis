@@ -1,0 +1,10 @@
+---
+- name: "genixcms-page-param-xss — GeniXCMS page parameter XSS"
+  hosts: genixcms_xss
+  gather_facts: false
+  vars:
+    cve_id: "genixcms-page-param-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/genixcms/genixcms-page-param-xss.yaml"
+  roles:
+    - common_docker

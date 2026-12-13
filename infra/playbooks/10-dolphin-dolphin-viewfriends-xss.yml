@@ -1,0 +1,10 @@
+---
+- name: "Dolphin viewFriends.php online_only cross-site scripting"
+  hosts: dolphin_viewfriends
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-viewfriends-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-viewfriends-xss.yaml"
+  roles:
+    - common_docker

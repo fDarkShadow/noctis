@@ -1,0 +1,10 @@
+---
+- name: "zTree id cross-site scripting"
+  hosts: ztree
+  gather_facts: false
+  vars:
+    cve_id: "ztree-getnodesforbigdata-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ztree/ztree-getnodesforbigdata-xss.yaml"
+  roles:
+    - common_docker

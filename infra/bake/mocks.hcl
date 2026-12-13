@@ -714,6 +714,7 @@ group "default" {
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
+    "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
@@ -976,6 +977,7 @@ group "default" {
     "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
+    "genixcms-xss-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
@@ -1724,6 +1726,7 @@ group "default" {
     "mybb-6936-mock",
     "mybb-kingchat-mock",
     "mybb-member-mock",
+    "mybb-member-xss-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -2236,6 +2239,7 @@ group "default" {
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
+    "phpwind-goto-url-xss-mock",
     "phpx-mock",
     "phreebooks-language-lfi-mock",
     "phux-download-manager-mock",
@@ -3011,6 +3015,7 @@ group "default" {
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
+    "webgui-search-xss-mock",
     "webid-4873-mock",
     "webid-getthumb-mock",
     "webid-include-path-mock",
@@ -3148,6 +3153,7 @@ group "default" {
     "wordpress-silverorchid-xss-mock",
     "wordpress-social-discussions-mock",
     "wordpress-spider-calendar-xss-mock",
+    "wordpress-ss-downloads-emailform-xss-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-tagninja-mock",
@@ -3406,6 +3412,7 @@ group "default" {
     "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
+    "ztree-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
     "zyxel-28770-mock",
@@ -9801,6 +9808,15 @@ target "dolphin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolphin-viewfriends-xss-mock" {
+  name       = "dolphin-viewfriends-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-viewfriends-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-viewfriends-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "domoticz-mock" {
   name       = "domoticz-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12146,6 +12162,15 @@ target "genixcms-mock" {
   context    = "../docker/genixcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/genixcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "genixcms-xss-mock" {
+  name       = "genixcms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/genixcms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/genixcms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18838,6 +18863,15 @@ target "mybb-member-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-member-xss-mock" {
+  name       = "mybb-member-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-member-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-member-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybb-mock" {
   name       = "mybb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23426,6 +23460,15 @@ target "phpwiki-pagename-xss-mock" {
   context    = "../docker/phpwiki-pagename-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-pagename-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwind-goto-url-xss-mock" {
+  name       = "phpwind-goto-url-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwind-goto-url-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwind-goto-url-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30355,6 +30398,15 @@ target "webgrind-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webgui-search-xss-mock" {
+  name       = "webgui-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgui-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgui-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webid-4873-mock" {
   name       = "webid-4873-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31583,6 +31635,15 @@ target "wordpress-spider-calendar-xss-mock" {
   context    = "../docker/wordpress-spider-calendar-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-spider-calendar-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ss-downloads-emailform-xss-mock" {
+  name       = "wordpress-ss-downloads-emailform-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ss-downloads-emailform-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ss-downloads-emailform-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33900,6 +33961,15 @@ target "zte-zxv10-mock" {
   context    = "../docker/zte-zxv10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxv10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ztree-mock" {
+  name       = "ztree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ztree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ztree-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

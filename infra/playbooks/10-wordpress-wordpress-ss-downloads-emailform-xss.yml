@@ -1,0 +1,10 @@
+---
+- name: "wordpress-ss-downloads-emailform-xss — WordPress SS Downloads plugin templates/emailform.php file reflected cross-site scripting"
+  hosts: wsd_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-ss-downloads-emailform-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-ss-downloads-emailform-xss.yaml"
+  roles:
+    - common_docker

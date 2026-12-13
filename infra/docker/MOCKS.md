@@ -2199,6 +2199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
+## dolphin-viewfriends-xss-mock
+- dolphin/dolphin-viewfriends-xss
+
 ## domoticz-mock
 - domoticz/no-password
 
@@ -3037,6 +3040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## genixcms-mock
 - genixcms/CVE-2015-3933
+
+## genixcms-xss-mock
+- genixcms/genixcms-page-param-xss
 
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
@@ -5324,6 +5330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-member-mock
 - mybb/member-uid-sqli
 
+## mybb-member-xss-mock
+- mybb/mybb-member-activate-code-xss
+
 ## mybb-mock
 - mybb/CVE-2011-10018
 
@@ -6900,6 +6909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwiki-pagename-xss-mock
 - phpwiki/phpwiki-pagename-xss
+
+## phpwind-goto-url-xss-mock
+- phpwind/phpwind-goto-url-xss
 
 ## phpx-mock
 - phpx/CVE-2008-5000
@@ -9308,6 +9320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webgrind-mock
 - webgrind/CVE-2018-12909
 
+## webgui-search-xss-mock
+- webgui/webgui-search-keywords-xss
+
 ## webid-4873-mock
 - webid/webid-active-auctions-lfi
 
@@ -9721,6 +9736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-spider-calendar-xss-mock
 - wordpress-spider-calendar/wordpress-spider-calendar-date-xss
+
+## wordpress-ss-downloads-emailform-xss-mock
+- wordpress/wordpress-ss-downloads-emailform-xss
 
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
@@ -10510,6 +10528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
+
+## ztree-mock
+- ztree/ztree-getnodesforbigdata-xss
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
