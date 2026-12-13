@@ -1,0 +1,10 @@
+---
+- name: "wordpress-image-export-download-traversal — Image Export download traversal"
+  hosts: wordpress_image_export_download_traversal
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-image-export-download-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-image-export/wordpress-image-export-download-traversal.yaml"
+  roles:
+    - common_docker
