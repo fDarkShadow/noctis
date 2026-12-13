@@ -423,6 +423,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
@@ -6207,6 +6208,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dalim-es-password-jsp-mock" {
+  name       = "dalim-es-password-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dalim-es-password-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dalim-es-password-jsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
