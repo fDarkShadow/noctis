@@ -126,6 +126,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adcon-a840-telnet-mock
+- adcon-a840/adcon-a840-telnet-default-adv
+- adcon-a840/adcon-a840-telnet-default-root
+
 ## adh-web-server-variable-cgi-mock
 - adh-web-server/adh-web-server-variable-cgi-config-disclosure
 
@@ -1019,6 +1023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-collaboration-server-mock
 - cisco-collaboration-server/CVE-2010-0642
+
+## cisco-csm-default-creds-mock
+- cisco-csm/cisco-csm-default-web-credentials
 
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
@@ -3425,6 +3432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
+
+## joomla-spider-faq-mock
+- joomla/joomla-spider-faq-theme-sqli
 
 ## joomla-spider-random-article-mock
 - joomla/joomla-spider-random-article-catid-sqli
@@ -7212,6 +7222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
+## typo3-translations-mock
+- typo3/typo3-translations-php-file-disclosure
+
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
@@ -7977,6 +7990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-flash-album-gallery-mock
 - wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read
+
+## wp-flexolio-thumb-xss-mock
+- wordpress/wp-flexolio-thumb-xss
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047

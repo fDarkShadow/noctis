@@ -1,0 +1,10 @@
+---
+- name: "joomla-spider-faq-theme-sqli — Joomla! Spider FAQ theme SQL injection"
+  hosts: joomla_spider_faq
+  gather_facts: false
+  vars:
+    cve_id: "joomla-spider-faq-theme-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-spider-faq-theme-sqli.yaml"
+  roles:
+    - common_docker
