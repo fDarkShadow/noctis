@@ -1673,6 +1673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
+## dienstplan-predictable-password-mock
+- dienstplan/dienstplan-predictable-password-generation
+
 ## digital-college-49830-mock
 - digital-college/digital-college-basepath-lfi
 
