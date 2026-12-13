@@ -1,0 +1,10 @@
+---
+- name: "asus-dsl-n55u-reflected-xss — ASUS DSL-N55U reflected cross-site scripting"
+  hosts: asus_dsl_n55u
+  gather_facts: false
+  vars:
+    cve_id: "asus-dsl-n55u-reflected-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asus/asus-dsl-n55u-reflected-xss.yaml"
+  roles:
+    - common_docker
