@@ -222,6 +222,7 @@ group "default" {
     "bluekeep-mock",
     "bluesoft-auction-mock",
     "bluesoft-relcms-mock",
+    "bluesoft-sn-cms-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -4471,6 +4472,15 @@ target "bluesoft-relcms-mock" {
   context    = "../docker/bluesoft-relcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluesoft-relcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluesoft-sn-cms-mock" {
+  name       = "bluesoft-sn-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-sn-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-sn-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

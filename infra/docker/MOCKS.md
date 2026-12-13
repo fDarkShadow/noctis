@@ -697,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 
+## bluesoft-sn-cms-mock
+- bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
