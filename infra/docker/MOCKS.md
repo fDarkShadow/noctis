@@ -2677,6 +2677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipmi-v15-mock
 - ipmi/CVE-2014-8272
 
+## ipmux-2l-telnet-mock
+- ipmux-2l/default-telnet-credentials
+
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
 
