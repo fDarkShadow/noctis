@@ -287,6 +287,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
+    "buffy-ftp-retr-traversal-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -5559,6 +5560,15 @@ target "buffalo-webaxs-password-mock" {
   context    = "../docker/buffalo-webaxs-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffy-ftp-retr-traversal-mock" {
+  name       = "buffy-ftp-retr-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffy-ftp-retr-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffy-ftp-retr-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
