@@ -1,0 +1,110 @@
+# mooSocial — reflected cross-site scripting in tags/view (path value)
+#
+# The tags/view page of mooSocial writes the value following /tags/view/ into the page without escaping it, so
+# a closing quote followed by an image tag with an onerror handler lands in the page as markup.
+#
+# Detection (QoD 70, read-only): under the web root, /moosocial and /social, the home page must name mooSocial
+# and www.moosocial.com; then GET <dir>/tags/view/"><img src="a" onerror="alert(<random marker>)" (percent-encoded)
+# must return that image tag unescaped, while the same value under a random path must not return it (a server
+# that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_moosocial_mult_vuln.nasl (GPL-2.0-only). The request is
+# reconstructed from the source quoted in the backlog issue, where the payload line is partly garbled by markup
+# escaping. Improvement over the NASL: a random marker replaces document.cookie, and a control request rules
+# out echo servers.
+uid: 22f28c61-c2aa-4fd5-826c-8b16477ab035
+name: "mooSocial tags/view reflected cross-site scripting"
+description: |
+  The tags/view page of mooSocial reflects the value that follows /tags/view/ into the page without escaping
+  it, which allows cross-site scripting.
+
+  This check looks for the mooSocial home page under the web root, /moosocial and /social, then requests
+  tags/view with a value that closes the attribute and adds an image tag whose onerror handler carries a
+  random marker. The issue is reported when the reply returns that tag unescaped and a control request under
+  a random path does not return it. Nothing is written to the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [moosocial, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2013/gb_moosocial_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      let tail = "%22%3E%3Cimg%20src=%22a%22%20onerror=%22alert(" + m + ")%22";
+      #{ tail: tail, want: "<img src=\"a\" onerror=\"alert(" + m + ")\"", ctl: "/" + m + "/" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/moosocial", "/social"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{base}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}tags/view/{{sc.tail}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "page.status == 200 && type_of(page.body) == \"string\" && stridx(page.body, \">mooSocial\") >= 0 && stridx(page.body, \"www.moosocial.com\") >= 0"
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/tags/view/{{sc.tail}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "page.status == 200 && type_of(page.body) == \"string\" && stridx(page.body, \">mooSocial\") >= 0 && stridx(page.body, \"www.moosocial.com\") >= 0"
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: ctl.status > 0 && page.status == 200 && type_of(page.body) == "string" && stridx(page.body, ">mooSocial") >= 0 && stridx(page.body, "www.moosocial.com") >= 0 && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.want) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.want) >= 0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "mooSocial tags/view reflected cross-site scripting"
+        description: "A request to tags/view with a closing quote and an image tag with an onerror handler in the path returned the markup unescaped: mooSocial reflects the value and is open to cross-site scripting."
+        remediation: "Upgrade mooSocial to a release that escapes the tags/view value, or remove it from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/tags/view/\"><img src=\"a\" onerror=\"alert(marker)\" reflected the markup unescaped"
+      stop: true
