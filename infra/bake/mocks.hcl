@@ -990,6 +990,7 @@ group "default" {
     "htdig-mock",
     "html5-video-player-4534-mock",
     "http-put-delete-mock",
+    "httpdasm-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
@@ -11838,6 +11839,15 @@ target "http-put-delete-mock" {
   context    = "../docker/http-put-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "httpdasm-mock" {
+  name       = "httpdasm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/httpdasm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/httpdasm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

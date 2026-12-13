@@ -3086,6 +3086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
+## httpdasm-mock
+- httpdasm/httpdasm-traversal
+
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
 
