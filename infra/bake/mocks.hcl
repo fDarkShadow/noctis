@@ -1007,6 +1007,7 @@ group "default" {
     "joomla-astra-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
+    "joomla-com-aist-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -11523,6 +11524,15 @@ target "joomla-bfquiz-mock" {
   context    = "../docker/joomla-bfquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-bfquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-aist-mock" {
+  name       = "joomla-com-aist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-aist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-aist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
