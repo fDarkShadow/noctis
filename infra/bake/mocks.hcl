@@ -2278,6 +2278,7 @@ group "default" {
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
+    "wp-count-per-day-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
@@ -22783,6 +22784,15 @@ target "wp-conversionninja-4017-mock" {
   context    = "../docker/wp-conversionninja-4017-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-conversionninja-4017-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-count-per-day-mock" {
+  name       = "wp-count-per-day-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-count-per-day-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-count-per-day-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
