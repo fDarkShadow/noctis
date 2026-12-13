@@ -5086,6 +5086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
+## moodle-phpcoverage-home-xss-mock
+- moodle/moodle-phpcoverage-home-xss
+
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
