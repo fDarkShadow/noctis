@@ -536,6 +536,7 @@ group "default" {
     "cups-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
+    "cutenews-search-path-xss-mock",
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
@@ -8057,6 +8058,15 @@ target "cutenews-mock" {
   context    = "../docker/cutenews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cutenews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cutenews-search-path-xss-mock" {
+  name       = "cutenews-search-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cutenews-search-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cutenews-search-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
