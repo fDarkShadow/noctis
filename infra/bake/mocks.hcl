@@ -1814,6 +1814,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
     "osticket-14396-mock",
@@ -19232,6 +19233,15 @@ target "oscommerce-session-fixation-mock" {
   context    = "../docker/oscommerce-session-fixation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-uninstall-lfi-mock" {
+  name       = "oscommerce-uninstall-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-uninstall-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-uninstall-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
