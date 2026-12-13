@@ -1230,6 +1230,7 @@ group "default" {
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
@@ -13615,6 +13616,15 @@ target "manageengine-sdp-fosagent-mock" {
   context    = "../docker/manageengine-sdp-fosagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-secmgr-store-mock" {
+  name       = "manageengine-secmgr-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-secmgr-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-secmgr-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

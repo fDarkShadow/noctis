@@ -3831,6 +3831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
 
+## manageengine-secmgr-store-mock
+- manageengine/manageengine-security-manager-plus-store-traversal
+
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
