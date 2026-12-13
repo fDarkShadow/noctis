@@ -14,6 +14,7 @@ group "default" {
     "a4desk-event-calendar-mock",
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
+    "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
     "aastra-telnet-mock",
     "abtp-portal-mock",
@@ -3016,6 +3017,15 @@ target "aardvark-topsites-mock" {
   context    = "../docker/aardvark-topsites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aardvark-topsites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aardvark-topsites-version-mock" {
+  name       = "aardvark-topsites-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aardvark-topsites-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aardvark-topsites-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -10,6 +10,7 @@
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "aardvark-topsites/CVE-2006-2149.yaml": "6e5886eb811875e852ea60040802d407d091779c8573c35a9609fb692a2fa277",
   "aardvark-topsites/CVE-2010-4097.yaml": "5223ec041d0fae892b8ef6ed780cf8fe10defbf3d337c1f97b6333d810b344bf",
+  "aardvark-topsites/old-version.yaml": "1d57390de4e29ddbc7624c0bfcc0f8f473302fb28786fd1ccb8ceb1ceffb5f42",
   "aastra-opencom/aastra-opencom-1000-default-credentials.yaml": "e6ba2e3604401c8d4900c4956f1aff6ab5b6db10b521ab045b1c671263d43817",
   "aastra/aastra-ip-telephone-telnet-hardcoded-credentials.yaml": "1aaeacf596b3862543fbd2ffb6ee56c7d604ca0188da358b2b8ca2a7f285a054",
   "abtp-portal/abtp-portal-skel-null-lfi.yaml": "bfbb33cf2a9fb8b799bc01b8407adf926dda40dbe7d4d32e4a753683719731f4",
