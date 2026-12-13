@@ -147,6 +147,7 @@ group "default" {
     "aviatrix-mock",
     "avirt-gateway-mock",
     "avtech-dvr-mock",
+    "avtech-machine-cgi-mock",
     "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
@@ -262,6 +263,7 @@ group "default" {
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chyrp-2743-mock",
+    "chyrp-2744-mock",
     "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-3398-mock",
@@ -600,6 +602,7 @@ group "default" {
     "exposed-paths-mock",
     "expressionengine-mock",
     "extent-rbs-mock",
+    "extplorer-login-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
@@ -2121,6 +2124,7 @@ group "default" {
     "wikiwebhelp-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wimax-mt711x-mock",
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
@@ -3624,6 +3628,15 @@ target "avtech-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avtech-machine-cgi-mock" {
+  name       = "avtech-machine-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-machine-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-machine-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "awcm-1668-mock" {
   name       = "awcm-1668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4648,6 +4661,15 @@ target "chyrp-2743-mock" {
   context    = "../docker/chyrp-2743-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chyrp-2743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chyrp-2744-mock" {
+  name       = "chyrp-2744-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chyrp-2744-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chyrp-2744-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7677,6 +7699,15 @@ target "extent-rbs-mock" {
   context    = "../docker/extent-rbs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/extent-rbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extplorer-login-mock" {
+  name       = "extplorer-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extplorer-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extplorer-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21266,6 +21297,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wimax-mt711x-mock" {
+  name       = "wimax-mt711x-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wimax-mt711x-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wimax-mt711x-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

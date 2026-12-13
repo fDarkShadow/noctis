@@ -1,0 +1,10 @@
+---
+- name: "wimax-mt711x-multi-wifi-cgi — WiMAX modem multi_wifi.cgi Wi-Fi configuration disclosure"
+  hosts: wimax_mt711x_multi_wifi_cgi
+  gather_facts: false
+  vars:
+    cve_id: "wimax-mt711x-multi-wifi-cgi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wimax-mt711x/wimax-mt711x-multi-wifi-cgi.yaml"
+  roles:
+    - common_docker

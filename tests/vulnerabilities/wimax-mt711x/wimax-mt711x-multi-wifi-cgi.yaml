@@ -1,0 +1,97 @@
+# WiMAX modem (Seowon CPE, MT711x) unauthenticated multi_wifi.cgi configuration page (no CVE)
+#
+# The modem serves its Wi-Fi setup page (SSID, authentication mode and the Wi-Fi network key) to
+# unauthenticated clients. Detection (QoD 70): GET /cgi-bin/multi_wifi.cgi must return the page
+# markers, while a random sibling CGI name must not return them (rejects servers that echo
+# everything).
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_wimax_modem_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.806799).
+uid: 6ec39955-c611-4b6d-a477-5b11d1b803f2
+name: "WiMAX modem multi_wifi.cgi unauthenticated Wi-Fi configuration disclosure"
+description: |
+  The Seowon-based WiMAX modem exposes its Wi-Fi configuration page /cgi-bin/multi_wifi.cgi without
+  authentication. The page lists the Wi-Fi mode, the authentication mode, the SSID and the Wi-Fi
+  network key.
+
+  This check requests /cgi-bin/multi_wifi.cgi and requires the modem's page markers (SeowonCPE,
+  wifi_mode, auth_mode, network_key, w_ssid, wifi_setup and a WiMAX heading) in the reply. A request for
+  a random CGI name in the same folder must not return them.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [wimax, seowon, modem, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=wimax+MT711x"
+  # OpenVAS/Greenbone NASL 2015/gb_wimax_modem_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ r: "noctis" + rand_hex(8) }
+    store_as: q
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/{{q.r}}.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/multi_wifi.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = ["SeowonCPE", "wifi_mode", "auth_mode", "network_key", "w_ssid", "wifi_setup", ">WiMAX"];
+      let all = page.status == 200;
+      let cn = 0;
+      for k in m {
+        if stridx(b, k) < 0 { all = false; }
+        if stridx(c, k) >= 0 { cn += 1; }
+      }
+      all && cn == 0 && ctl.status > 0
+    store_as: ok
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^true$"
+    condition: "ok == true"
+    on_match:
+      finding:
+        title: "WiMAX modem unauthenticated Wi-Fi configuration page"
+        description: "/cgi-bin/multi_wifi.cgi answered 200 without authentication and returned the modem's Wi-Fi configuration page (SeowonCPE, wifi_mode, auth_mode, network_key, w_ssid, wifi_setup), while a random CGI name did not."
+        remediation: "Restrict the modem's web interface to the local network and require authentication on its configuration CGIs; update the firmware."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/multi_wifi.cgi returned the Wi-Fi setup page markers"
+      stop: true

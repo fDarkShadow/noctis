@@ -462,6 +462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
 
+## avtech-machine-cgi-mock
+- avtech/avtech-machine-cgi-exposure
+
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
 
@@ -822,6 +825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chyrp-2743-mock
 - chyrp/CVE-2011-2743
+
+## chyrp-2744-mock
+- chyrp/CVE-2011-2744
 
 ## chyrp-mock
 - chyrp/CVE-2011-2780
@@ -1858,6 +1864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
+
+## extplorer-login-mock
+- extplorer/extplorer-login-auth-bypass
 
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
@@ -6611,6 +6620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
+
+## wimax-mt711x-mock
+- wimax-mt711x/wimax-mt711x-multi-wifi-cgi
 
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
