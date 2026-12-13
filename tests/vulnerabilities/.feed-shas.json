@@ -972,6 +972,7 @@
   "graphite/CVE-2013-5093.yaml": "be6f05c9facb0015f037e541d40573f90ec8a700f92b8ff202c7090897b5477b",
   "gravityboardx/CVE-2009-1277.yaml": "b9006e8c330a91063e0402f482dd1d414f385ef1b0636027083938728531f9d6",
   "graylog/graylog-default-credentials.yaml": "e79dbe1ceb3bc63442089341120c14cdfe24d0f034a6fa7313c5c069acac64dd",
+  "green-packet/green-packet-router-ping-command-injection.yaml": "beb9f1f370bc790555434b41ca7897248c2df261782a93519d1dd2fb0c6b8f81",
   "greenbone-gos/CVE-2019-25047.yaml": "b8d8f3f91e94140bf40c173c8c633a2234f4e096b5b90c51312803eb727a3ff2",
   "greenbone/CVE-2013-6765.yaml": "dfd666f42e432b64e45ba99b1b2d26fbc8b69f6e97e453f637e16b80dcda41aa",
   "greenbone/CVE-2013-6766.yaml": "b66310e207302897c37572ee350e953bd0fcf84d0574fffa1b975aeca002213e",
