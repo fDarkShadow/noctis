@@ -2934,6 +2934,7 @@
   "zimbra/CVE-2024-45519.yaml": "37a3af30b630106b0cb9fd5415e72386afdf2e4f02fe6ae62a615f8fee5d6a0c",
   "ziproxy/CVE-2010-1513.yaml": "bd846d615bfbd277662af5d205d88cebc174ed6840aa81d3826d91ac67986894",
   "ziproxy/CVE-2010-2350.yaml": "8c2afeb25d024efb646e452dcbe1f2b3b816ad893516c6154898f3e874b0382b",
+  "zksoftware/zksoftware-default-credentials.yaml": "e98f1b9af960a463616ba5009ca19e66c37a887cfd3942eabcd2c0e9539fed8e",
   "zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials.yaml": "ad135db015dcc72cf7e77cd0989e4164e8e974dab5accd4ee6a9f097d7fffbca",
   "zml-cgi/CVE-2001-1209.yaml": "e453de1cb0b139ee06f48042fdc68edaec40f3a48eaf446dcdbc802884722368",
   "zoneminder/CVE-2016-10140.yaml": "4efb573e174578aa393005420db259da9303b3c38657785d218971354a84cbaa",
