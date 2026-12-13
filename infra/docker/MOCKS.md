@@ -2431,6 +2431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventum-forgot-password-xss-mock
+- eventum/eventum-forgot-password-xss
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
