@@ -1,0 +1,99 @@
+# Tomcat / mod_jk status page exposure (no CVE)
+#
+# The /status page of the Tomcat JK connector is reachable without authentication and lists the workers, with a link
+# to reset the scoreboard.
+#
+# Detection (QoD 75, non-intrusive: two GET requests):
+#   1. Control: a request for a random path must not answer with the status page, so catch-all servers are not
+#      reported.
+#   2. GET /status must answer with "Status information for" and the jkstatus?scoreboard.reset link.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/tomcat_status.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.11218); improvement: random-path control.
+uid: 5b9d2e08-f4a1-4c63-87e5-1d0a6c93b724
+name: "Tomcat JK status page exposure"
+description: |
+  The status page of the Tomcat JK connector (/status) is reachable without authentication. It lists the connector
+  workers and offers a link that resets the scoreboard.
+
+  The check requests /status and reports the server when the page holds "Status information for" and the
+  jkstatus?scoreboard.reset link. A request for a random path must not return that page, so servers that answer
+  every request with it are not reported. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [tomcat, mod-jk, jkstatus, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://tomcat.apache.org/connectors-doc/"
+  # OpenVAS/Greenbone NASL pre2008/tomcat_status.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-st
+    action: set_var
+    var_name: st
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.rnd}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: ctl.status > 0 && stridx(b, "Status information for") < 0 }
+    store_as: gt
+
+  - id: status
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/status"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: st
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(st.body) == "string" { st.body } else { "" };
+      #{ ok: gt.ok && st.status == 200 && stridx(b, "Status information for") >= 0 && stridx(b, "<a href='jkstatus?scoreboard.reset'>reset</a>") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Tomcat JK status page exposure"
+        description: "/status returned the Tomcat JK connector status page, while a random path did not."
+        remediation: "Restrict /status (and /jkstatus) to trusted addresses or disable the status worker."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /status on port {{port}} returned the JK status page (Status information for ... with the scoreboard reset link)"
+      stop: true

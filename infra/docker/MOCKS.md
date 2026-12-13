@@ -722,6 +722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
 
+## beward-ip-camera-default-credentials-mock
+- beward/beward-ip-camera-default-credentials
+
 ## beward-mock
 - beward/CVE-2025-34042
 
@@ -2646,6 +2649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
+
+## galilery-index-d-traversal-mock
+- galilery/galilery-index-d-traversal
 
 ## gallarific-1326-mock
 - gallarific/CVE-2008-1326
@@ -7638,6 +7644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-jk-mock
 - tomcat/CVE-2018-11759
 
+## tomcat-jk-status-mock
+- tomcat/tomcat-jk-status-exposure
+
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
@@ -7665,6 +7674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tp-link-3949-mock
 - tp-link/CVE-2018-3949
+
+## tp-link-ip-camera-mock
+- tp-link-ip-camera/tp-link-ip-camera-default-credentials
 
 ## tp-link-mock
 - tp-link/CVE-2015-3035
@@ -8215,6 +8227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webnms-mock
 - webnms/CVE-2016-6601
 
+## weborf-mock
+- weborf/weborf-traversal
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
@@ -8387,6 +8402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
+
+## wordpress-author-enum-mock
+- wordpress/author-id-user-disclosure
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
@@ -8853,6 +8871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
 
+## xataface-dataface-lfi-mock
+- xataface/xataface-dataface-action-local-file-inclusion
+
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
 
@@ -8987,6 +9008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-popup-bitem-sqli-mock
 - zabbix/popup-bitem-itemid-sqli
+
+## zavio-ip-camera-mock
+- zavio/zavio-ip-camera-default-credentials
 
 ## zavio-mock
 - zavio/CVE-2013-2567
