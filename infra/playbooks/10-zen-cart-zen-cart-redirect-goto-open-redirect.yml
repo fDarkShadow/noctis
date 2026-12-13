@@ -1,0 +1,10 @@
+---
+- name: "zen-cart-redirect-goto-open-redirect — Zen Cart goto open redirect"
+  hosts: zen_cart_redirect_goto_open_redirect
+  gather_facts: false
+  vars:
+    cve_id: "zen-cart-redirect-goto-open-redirect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zen-cart/zen-cart-redirect-goto-open-redirect.yaml"
+  roles:
+    - common_docker
