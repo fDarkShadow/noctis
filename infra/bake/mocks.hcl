@@ -2510,6 +2510,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
+    "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -25097,6 +25098,15 @@ target "wp-keyword-strategy-4537-mock" {
   context    = "../docker/wp-keyword-strategy-4537-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-keyword-strategy-4537-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-levelfourstorefront-mock" {
+  name       = "wp-levelfourstorefront-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-levelfourstorefront-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-levelfourstorefront-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
