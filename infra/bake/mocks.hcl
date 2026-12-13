@@ -781,6 +781,7 @@ group "default" {
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
+    "femitter-traversal-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
@@ -9976,6 +9977,15 @@ target "femitter-http-dot-mock" {
   context    = "../docker/femitter-http-dot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/femitter-http-dot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-traversal-mock" {
+  name       = "femitter-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
