@@ -642,6 +642,7 @@ group "default" {
     "epmm-mock",
     "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
+    "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
@@ -8330,6 +8331,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "erp-daily-ashx-mock" {
+  name       = "erp-daily-ashx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/erp-daily-ashx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/erp-daily-ashx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "escortservice-sqli-mock" {
