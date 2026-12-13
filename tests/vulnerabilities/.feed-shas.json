@@ -800,6 +800,7 @@
   "frontaccounting/frontaccounting-login-sqli.yaml": "1e1f34be395812ebb674385735a548d0628d7b7425afe534db89b1fe0f694b97",
   "froxlor/CVE-2015-5959.yaml": "a81eafc4ee0b3d5dc07d3087e48fb9a7e69a0d91cff3c9c2671d76bccc747e91",
   "ftpxq/CVE-2006-5569.yaml": "d2efedc6141c7227507f22da2f50351d8a6f3658f7cd4573e7869a02ba6bcdf5",
+  "fujitsu-kvm/default-credentials.yaml": "3922541fddaadfca3d4c715bf8384b583bb0be64e2bf87276d62ceacca9873a0",
   "fusetalk/CVE-2004-1594.yaml": "3a77d79793d9da48536827b7fa37c3dd0dc5a0d04f311453cd98f4dccd136d29",
   "fusion-sbx/CVE-2005-1596.yaml": "dcac21e9d6defb239d1b19ff81d2deaac1bdeeb4e07522199ebd0d431cfaa5eb",
   "fuzzylime-cms/CVE-2008-5291.yaml": "7ace01c96969663f140d07a5056f05800fa9e026da004b717dd70aa7ec344db2",
