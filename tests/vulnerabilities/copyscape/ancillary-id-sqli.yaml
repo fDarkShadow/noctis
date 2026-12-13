@@ -1,0 +1,112 @@
+# Copyscape (ASP store script) — SQL injection in ancillary.asp (ID parameter)
+#
+# ancillary.asp of the Copyscape-branded ASP store inserts the ID parameter into a query of the Microsoft JET
+# database engine without escaping, so a single quote makes the engine answer with its syntax error. No CVE is
+# assigned.
+#
+# Detection (QoD 75): the landing page must carry the Copyscape banner text ('web site content infringement by
+# Copyscape"'), then GET <dir>/ancillary.asp?ID=54' must return both ">Microsoft JET Database Engine<" and
+# ">Syntax error in string in query". A control request with ID=54 must carry neither, which rules out pages
+# that always print a database error; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_copyscape_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-ID control.
+uid: d17a4c58-6b3e-4f92-8e05-a9c1f7b23d64
+name: "Copyscape store ancillary.asp ID parameter SQL injection"
+description: |
+  Detects the SQL injection in the ID parameter of ancillary.asp in the Copyscape-branded ASP store script.
+
+  The test checks that the landing page carries the Copyscape banner text, then requests ancillary.asp with ID
+  set to 54' and reports the finding when the reply carries the Microsoft JET Database Engine syntax error. A
+  control request with ID=54 must not carry it, which rules out pages that always print a database error.
+  Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [copyscape, asp, sqli, jet, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.copyscape.com/"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/Copyscape", "/store", ""]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/ancillary.asp?ID=54%27"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "web site content infringement by Copyscape\"") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/ancillary.asp?ID=54"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, ">Microsoft JET Database Engine<") >= 0 && stridx(inj.body, ">Syntax error in string in query") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let e1 = ">Microsoft JET Database Engine<";
+      let e2 = ">Syntax error in string in query";
+      #{ ok: stridx(inj.body, e1) >= 0 && stridx(inj.body, e2) >= 0 && stridx(ctl.body, e1) < 0 && stridx(ctl.body, e2) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Copyscape store ancillary.asp ID parameter SQL injection"
+        description: "A single quote in the ID parameter of ancillary.asp made the database engine answer with its Microsoft JET syntax error, while ID=54 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Remove the script or restrict access to a trusted network; cast or escape the ID parameter before it reaches the query."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/ancillary.asp?ID=54' on port {{port}} returned a Microsoft JET syntax error; ID=54 did not"
+      stop: true

@@ -223,6 +223,7 @@ group "default" {
     "bluekeep-mock",
     "bluesoft-auction-mock",
     "bluesoft-relcms-mock",
+    "bluesoft-sn-cms-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -388,6 +389,7 @@ group "default" {
     "contec-smart-home-mock",
     "contenido-9433-mock",
     "coppermine-4693-mock",
+    "copyscape-sqli-mock",
     "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -1009,6 +1011,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
+    "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
@@ -1430,6 +1433,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
     "open-xchange-mock",
@@ -1529,6 +1533,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -4481,6 +4486,15 @@ target "bluesoft-relcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bluesoft-sn-cms-mock" {
+  name       = "bluesoft-sn-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-sn-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-sn-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "boa-0920-mock" {
   name       = "boa-0920-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5957,6 +5971,15 @@ target "coppermine-4693-mock" {
   context    = "../docker/coppermine-4693-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coppermine-4693-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copyscape-sqli-mock" {
+  name       = "copyscape-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copyscape-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copyscape-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11514,6 +11537,15 @@ target "joomla-teams-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-xmap-mock" {
+  name       = "joomla-xmap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-xmap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-xmap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-xobbix-mock" {
   name       = "joomla-xobbix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15275,6 +15307,15 @@ target "op5-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "open-audit-list-xss-mock" {
+  name       = "open-audit-list-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-audit-list-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-audit-list-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "open-ftpd-mock" {
   name       = "open-ftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16162,6 +16203,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paltalk-admin-bot-mock" {
+  name       = "paltalk-admin-bot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paltalk-admin-bot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paltalk-admin-bot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
