@@ -3665,6 +3665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-br-controller-lfi-mock
 - joomla-com-br/joomla-com-br-controller-lfi
 
+## joomla-com-bulkenquery-controller-lfi-mock
+- joomla-com-bulkenquery/joomla-com-bulkenquery-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
