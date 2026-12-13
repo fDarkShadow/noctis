@@ -3895,6 +3895,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netiq-access-manager-mock
 - netiq-access-manager/CVE-2014-5216
+- netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple
 
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932

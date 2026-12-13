@@ -1,0 +1,10 @@
+---
+- name: "NetIQ Access Manager before 4.0.1 HF3 XXE, credential disclosure and CSRF"
+  hosts: netiq_access_manager_hf3
+  gather_facts: false
+  vars:
+    cve_id: "netiq-access-manager-4-0-1-hf3-multiple"
+    expected_cves: ["CVE-2014-5214", "CVE-2014-5215", "CVE-2014-5217"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple.yaml"
+  roles:
+    - common_docker
