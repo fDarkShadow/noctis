@@ -54,6 +54,7 @@ group "default" {
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
+    "aenovo-db-mock",
     "aflog-mock",
     "agora-mock",
     "aihs-mock",
@@ -3374,6 +3375,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aenovo-db-mock" {
+  name       = "aenovo-db-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aenovo-db-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aenovo-db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
