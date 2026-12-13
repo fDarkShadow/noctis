@@ -93,4 +93,3 @@ steps:
         confidence_delta: 0.40
         qod: 70
         evidence: "GET /scripts/tools/{{prog}} answered 200 on port {{port}}; a random file name in the same folder did not"
-      stop: true
