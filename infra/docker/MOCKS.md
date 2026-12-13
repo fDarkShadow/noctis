@@ -3515,6 +3515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icinga-2179-mock
 - icinga/CVE-2011-2179
 
+## icinga-statusmap-mock
+- icinga/statusmap-layer-xss
+
 ## icingaweb2-24368-mock
 - icingaweb2/CVE-2020-24368
 
@@ -4124,6 +4127,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
+
+## joomla-query-string-xss-mock
+- joomla/joomla-query-string-param-xss
 
 ## joomla-rsfiles-mock
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
@@ -6231,6 +6237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 
+## pandora-fms-search-xss-mock
+- pandora-fms/pandora-fms-estado-agente-search-xss
+
 ## pandora-mock
 - pandora-fms/CVE-2014-125115
 
@@ -6257,6 +6266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## papercut-mock
 - papercut/CVE-2023-27351
+
+## papoo-cms-index-path-xss-mock
+- papoo/papoo-cms-index-path-xss
 
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
@@ -7012,6 +7024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
+
+## prtg-login-xss-mock
+- prtg/login-errormsg-xss
 
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
