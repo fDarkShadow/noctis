@@ -6568,6 +6568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickphp-traversal-mock
+- quickphp/quickphp-directory-traversal
+
 ## quickshare-ftp-traversal-mock
 - quickshare/quickshare-ftp-retr-directory-traversal
 
