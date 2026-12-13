@@ -1167,6 +1167,7 @@
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "siestta/CVE-2010-1710.yaml": "38230eb04047b9e25ae40228497c36734f20b998128208f3f802d2aa0f06d3b2",
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
+  "simple-webserver/simple-webserver-dir-traversal.yaml": "49387b234f23c987225140e2fee6b7e3cbceeb2415dfbadab7a558725c74df68",
   "simplehelp/CVE-2024-57727.yaml": "07eed049c52f1241cc22655776caeb55e8b562608548c18d69815b617f1b402c",
   "simplehelp/CVE-2026-48558.yaml": "4e59d3cf8c315f4e7dbc126d783877394fc55eda3ea4c1815df6650718d6ce19",
   "simplehrm/CVE-2013-2498.yaml": "58b77bd471b441936ecab19d5c90d4d50518031edcb1e1f54047ef687eac42f0",

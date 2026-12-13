@@ -1034,6 +1034,7 @@ group "default" {
     "siemens-scalance-mock",
     "siestta-mock",
     "simple-ads-manager-mock",
+    "simple-webserver-mock",
     "simplehelp-mock",
     "simplehrm-mock",
     "sinecms-mock",
@@ -10555,6 +10556,15 @@ target "simple-ads-manager-mock" {
   context    = "../docker/simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
+}
+
+target "simple-webserver-mock" {
+  name       = "simple-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "simplehelp-mock" {
