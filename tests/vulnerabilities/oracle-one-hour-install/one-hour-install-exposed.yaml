@@ -1,0 +1,78 @@
+# Oracle Applications One-Hour Install — installer web server left running
+#
+# The Oracle Applications One-Hour Install (a quick-install bundle for the Oracle E-Business Suite) runs a web server
+# that announces itself in its HTTP headers. An installation server left on a network exposes the installer.
+#
+# Detection (QoD 70, non-intrusive: one GET request): GET / on the web port (default 8002) must return a header
+# that contains "Oracle Applications One-Hour Install". It is a banner check: nothing on the server is changed.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/oracle_one_hour_install.nasl (GPL-2.0-only).
+# Improvement over the NVT: the header is read from the real reply of a GET on any HTTP(S) port the scan finds,
+# in addition to the usual port 8002.
+uid: f839a56e-a426-430a-b1b1-2b38f388f975
+name: "Oracle Applications One-Hour Install server exposed"
+description: |
+  Detects an Oracle Applications One-Hour Install web server.
+
+  The test requests the root page and reports the finding when a response header contains the product string
+  Oracle Applications One-Hour Install. This is a banner check: the server is not changed and no installation
+  step is started.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [oracle, one-hour-install, exposure]
+services: [http, https]
+ports: [8002]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, headers: {}}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'probe.status > 0'
+    code: |
+      let found = false;
+      if type_of(probe.headers) == "map" {
+        for k in probe.headers.keys() {
+          let v = probe.headers[k];
+          if type_of(v) == "string" && stridx(v, "Oracle Applications One-Hour Install") >= 0 { found = true; }
+        }
+      }
+      #{ ok: found }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Oracle Applications One-Hour Install server exposed"
+        description: "The web server announced Oracle Applications One-Hour Install in its response headers: an installer server for the Oracle E-Business Suite is running and reachable."
+        remediation: "Shut down the One-Hour Install web server once the installation is finished, and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "A response header of GET / on port {{port}} contains Oracle Applications One-Hour Install"
+      stop: true

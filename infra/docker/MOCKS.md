@@ -5282,6 +5282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
 
+## oracle-one-hour-install-mock
+- oracle-one-hour-install/one-hour-install-exposed
+
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
 
