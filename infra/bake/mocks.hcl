@@ -2454,6 +2454,7 @@ group "default" {
     "wp-symposium-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
+    "wp-upm-polls-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
@@ -24500,6 +24501,15 @@ target "wp-titan-6444-mock" {
   context    = "../docker/wp-titan-6444-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-titan-6444-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-upm-polls-mock" {
+  name       = "wp-upm-polls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-upm-polls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-upm-polls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

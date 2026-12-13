@@ -7635,6 +7635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
 
+## wp-upm-polls-mock
+- wordpress/upm-polls-qid-sqli
+
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
 
