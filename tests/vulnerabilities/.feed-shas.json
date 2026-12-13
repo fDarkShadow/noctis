@@ -1596,6 +1596,7 @@
   "mysqldumper/CVE-2012-4253.yaml": "9c1c6d708ec0b9060b0c3346231d208e20bef8ee2ebf0c937d4575299c853531",
   "n-13-news/CVE-2011-0642.yaml": "32de79e4e52af64a24019131705e08074c75f0d59feeb7ffb66412d04533df55",
   "n8n/CVE-2025-68613.yaml": "eb5aa156fa7ff63a59d73641b3df119f546fef30db3aa08d198e4e4d7754f2e9",
+  "nagios-log-server/nagios-log-server-session-forgery.yaml": "9e0a863fcde225f6058fb4b7e2603be19601f61af44157b387d39d5d20e33e91",
   "nagios-xi/CVE-2013-6875.yaml": "37feb309fbc8a9e88e049f2f6b0e30c6f64685ac824eba3ced5c74c0722348ad",
   "nagios-xi/CVE-2018-10735.yaml": "09edc57de4977d5e43a9c1ac8cc898b70d031fee5ee3bce698d0a0244f1f8011",
   "nagios-xi/nagios-xi-nagiosim-service-sqli.yaml": "2c8409e2e1d5e4174072ac598a83faa53f4195d8d24ce8e2ed62696cca7df3f9",
