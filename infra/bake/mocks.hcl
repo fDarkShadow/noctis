@@ -124,6 +124,7 @@ group "default" {
     "appweb-3008-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
+    "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
@@ -1347,6 +1348,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -1565,6 +1567,7 @@ group "default" {
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmairie-openregistrecil-mock",
+    "openmediavault-default-credentials-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
@@ -2509,6 +2512,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
+    "wp-browser-rejector-lfi-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -3789,6 +3793,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "areca-raid-default-credentials-mock" {
+  name       = "areca-raid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/areca-raid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/areca-raid-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14736,6 +14749,15 @@ target "moodle-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moosocial-tags-view-xss-mock" {
+  name       = "moosocial-tags-view-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moosocial-tags-view-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moosocial-tags-view-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "motion-webcontrol-xss-mock" {
   name       = "motion-webcontrol-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16681,6 +16703,15 @@ target "openmairie-openregistrecil-mock" {
   context    = "../docker/openmairie-openregistrecil-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openregistrecil-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmediavault-default-credentials-mock" {
+  name       = "openmediavault-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmediavault-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmediavault-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25127,6 +25158,15 @@ target "wp-bradesco-5916-mock" {
   context    = "../docker/wp-bradesco-5916-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-bradesco-5916-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-browser-rejector-lfi-mock" {
+  name       = "wp-browser-rejector-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-browser-rejector-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-browser-rejector-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

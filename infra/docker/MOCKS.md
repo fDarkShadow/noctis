@@ -387,6 +387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## areca-raid-default-credentials-mock
+- areca-raid/default-credentials
+
 ## arecont-vision-nvr-default-mock
 - arecont-vision/arecont-vision-nvr-default-credentials
 
@@ -4186,6 +4189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
+## moosocial-tags-view-xss-mock
+- moosocial/moosocial-tags-view-xss
+
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
 
@@ -4861,6 +4867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmairie-openregistrecil-mock
 - openmairie-openregistrecil/CVE-2010-1946
 - openmairie-openregistrecil/CVE-2010-1947
+
+## openmediavault-default-credentials-mock
+- openmediavault/openmediavault-default-credentials
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -7800,6 +7809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
+
+## wp-browser-rejector-lfi-mock
+- wordpress/wp-browser-rejector-wppath-local-file-inclusion
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
