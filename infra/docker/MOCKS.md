@@ -4665,6 +4665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
+## omnistar-dms-xss-mock
+- omnistar-document-manager/omnistar-document-manager-interface-xss
+
 ## onecms-mock
 - onecms/CVE-2010-4877
 
