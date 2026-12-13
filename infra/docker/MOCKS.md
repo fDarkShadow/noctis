@@ -7755,6 +7755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xedus-mock
 - xedus/CVE-2004-1646
 
+## xenon-sqli-mock
+- xenon/viewstory-id-sqli
+
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
