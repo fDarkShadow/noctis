@@ -595,6 +595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-verifycode-mock
+- avtech/ip-camera-default-credentials
+
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
 
@@ -2042,6 +2045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
+
+## dsx-communication-mock
+- dsx/dsx-communication-device-default-credentials
 
 ## e-vision-cms-mock
 - e-vision-cms/CVE-2008-6551
@@ -5650,6 +5656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
+## pearl-ip-camera-mock
+- pearl-ip-camera/pearl-ip-camera-default-credentials
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
@@ -5914,6 +5923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
 
+## phpmongodb-mock
+- phpmongodb/phpmongodb-index-pathinfo-xss
+
 ## phpmyadmin-1902-mock
 - phpmyadmin/CVE-2012-1902
 
@@ -6135,6 +6147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
+
+## planet-ip-camera-mock
+- planet/planet-ip-camera-default-credentials
 
 ## planex-mock
 - planex/CVE-2017-12574

@@ -1,0 +1,10 @@
+---
+- name: "phpmongodb-index-pathinfo-xss — PHPmongoDB index.php PATH_INFO XSS"
+  hosts: phpmongodb_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpmongodb-index-pathinfo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmongodb/phpmongodb-index-pathinfo-xss.yaml"
+  roles:
+    - common_docker

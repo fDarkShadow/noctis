@@ -190,6 +190,7 @@ group "default" {
     "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
+    "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
@@ -662,6 +663,7 @@ group "default" {
     "drupal-restws-4106-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "dsx-communication-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
     "e107-2750-mock",
@@ -1824,6 +1826,7 @@ group "default" {
     "pbboard-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
+    "pearl-ip-camera-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -1909,6 +1912,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
+    "phpmongodb-mock",
     "phpmyadmin-1902-mock",
     "phpmyadmin-1941-mock",
     "phpmyadmin-2038-mock",
@@ -1981,6 +1985,7 @@ group "default" {
     "piwigo-mock",
     "piwik-backdoor-mock",
     "pixie-cms-mock",
+    "planet-ip-camera-mock",
     "planex-mock",
     "plantvisor-mock",
     "play-framework-mock",
@@ -4633,6 +4638,15 @@ target "avtech-machine-cgi-mock" {
   context    = "../docker/avtech-machine-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-machine-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-verifycode-mock" {
+  name       = "avtech-verifycode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-verifycode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-verifycode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8862,6 +8876,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsx-communication-mock" {
+  name       = "dsx-communication-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsx-communication-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsx-communication-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19262,6 +19285,15 @@ target "pdg-shopping-cart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pearl-ip-camera-mock" {
+  name       = "pearl-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pearl-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pearl-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pelco-videoxpert-mock" {
   name       = "pelco-videoxpert-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20025,6 +20057,15 @@ target "phpmoadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmongodb-mock" {
+  name       = "phpmongodb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmongodb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmongodb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-1902-mock" {
   name       = "phpmyadmin-1902-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20669,6 +20710,15 @@ target "pixie-cms-mock" {
   context    = "../docker/pixie-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pixie-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planet-ip-camera-mock" {
+  name       = "planet-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
