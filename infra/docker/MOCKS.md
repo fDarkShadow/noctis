@@ -9293,6 +9293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
 
+## wptouch-path-disclosure-mock
+- wordpress/wptouch-path-disclosure
+
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
 
