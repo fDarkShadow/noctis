@@ -151,7 +151,7 @@ steps:
       let ok1 = ereg("(^|\\n)250 ", s.call(cwd1));
       let ok2 = ereg("(^|\\n)250 ", s.call(cwd2));
       let w = if ok1 { "Windows" } else if ok2 { "WINNT" } else { "" };
-      login == "ok" && ctl.responded && !ereg("(^|\\n)250", s.call(ctl)) && w != "" && ereg("(^|\\n)257 ", s.call(pwd)) && ereg("(?i)" + w, s.call(pwd))
+      login == "ok" && ctl.responded && ereg("(^|\\n)5[0-9][0-9]", s.call(ctl)) && w != "" && ereg("(^|\\n)257 ", s.call(pwd)) && ereg("(?i)" + w, s.call(pwd))
 
   - id: report
     action: match
