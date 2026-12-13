@@ -2449,6 +2449,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stoneware-4352-mock",
+    "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "stronghold-mock",
     "struts-0094-mock",
@@ -25042,6 +25043,15 @@ target "stoneware-4352-mock" {
   context    = "../docker/stoneware-4352-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stoneware-4352-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stop-user-enumeration-mock" {
+  name       = "stop-user-enumeration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stop-user-enumeration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stop-user-enumeration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
