@@ -874,6 +874,7 @@ group "default" {
     "flashchat-topcmm-mock",
     "flashlight-mock",
     "flatchat-mock",
+    "flatpress-xss-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
@@ -11108,6 +11109,15 @@ target "flatchat-mock" {
   context    = "../docker/flatchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flatchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flatpress-xss-mock" {
+  name       = "flatpress-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flatpress-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flatpress-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

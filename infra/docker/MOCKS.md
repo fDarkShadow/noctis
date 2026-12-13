@@ -2726,6 +2726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flatchat-mock
 - flatchat/CVE-2009-1486
 
+## flatpress-xss-mock
+- flatpress/comment-name-xss
+
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 

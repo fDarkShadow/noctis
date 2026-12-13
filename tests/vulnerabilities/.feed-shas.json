@@ -907,6 +907,7 @@
   "flashlight/CVE-2009-4204.yaml": "6e224eadd024671397a47e91bc3b5dbb94ce278f668517ae41850b28485b97bc",
   "flashlight/CVE-2009-4205.yaml": "47d9bc1f4f7b45f53477e0d20eeeea421777f314d0a5040985aa8cbb11acf948",
   "flatchat/CVE-2009-1486.yaml": "1069d03faa4d5ee8c33bc5128cab8e4fb437760a0ab09bbdb2e8afb309d748ef",
+  "flatpress/comment-name-xss.yaml": "0c21df375ecfd0fb051900aaa1e17d3c65f01ebb1599babcad352bc9cedb94b7",
   "flexwatch/CVE-2003-1160.yaml": "17dc31a2c3a119883fc5a3e71fa90db22cf3c8e8ab39b1ded8b02b48b332bc21",
   "flir-brickstream/CVE-2018-3813.yaml": "814b47cf3adef1491f30037426f250f6382a88cf2d1e83fab6ca9529db7df6ef",
   "flir-cameras/api-xml-file-read.yaml": "bfec1d2c4b41c31910348cdaf79a14d8e952fd752149f3a5e8ce55438cf56cc7",
