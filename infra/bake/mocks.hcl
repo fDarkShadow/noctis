@@ -599,6 +599,7 @@ group "default" {
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
     "dlink-dir645-7389-mock",
+    "dlink-dir645-getcfg-mock",
     "dlink-dir816-15894-mock",
     "dlink-dir816-17507-mock",
     "dlink-dir816-4190-mock",
@@ -8471,6 +8472,15 @@ target "dlink-dir645-7389-mock" {
   context    = "../docker/dlink-dir645-7389-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir645-7389-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir645-getcfg-mock" {
+  name       = "dlink-dir645-getcfg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir645-getcfg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir645-getcfg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
