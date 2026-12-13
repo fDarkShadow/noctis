@@ -12,6 +12,7 @@
   "acc-tigris/CVE-1999-0383.yaml": "49524113e9d8b819a539dd142395a0e7fd34439cc5546b7f20e0cf5c03f4a9ce",
   "accellion-fta/CVE-2015-2856.yaml": "26c3171d87d813f3ff540efc15eef7ff4e2992c22b1029bf73b7cca5a4c98dde",
   "accellion-fta/CVE-2015-2857.yaml": "287e00a453b64cf51980aadd65724588ff2996d939b68bb7bfdaaf773a0cdc4e",
+  "achecker/achecker-sqli-xss.yaml": "fa4fdb87f782c9198e0e21f32c29b0cced5919d2c93a839f7b03d8f073b99707",
   "acidcat-cms/acidcat-cms-install-database-exposure.yaml": "d993af7a8aa10bc955eff25c01e96946859b1f13e31823e48ff407f6c21a7a9a",
   "acora-cms/CVE-2013-4722.yaml": "4424ca4ff18adb61dc879059d378934ade08cf5740e412f4a39621c4c9149c29",
   "acora-cms/CVE-2013-4723.yaml": "774f2412cec6f90cdb85ae45b3b1552d248e9e8606463376f94b32efabdfdcd3",
