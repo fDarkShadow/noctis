@@ -2682,6 +2682,7 @@
   "totalcalendar/CVE-2009-4974.yaml": "b632ea709080e64fc4ae128ad4dff816025162de4feab9441640f34715963224",
   "totaljs/CVE-2019-8903.yaml": "cd1caeaa21963c238d5023b2b8522f6016efeb57ae51e5e9ff96e660c203313d",
   "towerblog/admin-cookie-bypass.yaml": "0a81a8c4e08cbc3e29fa19f785e6a86ac71212da5a39ee9853ebbec58333127f",
+  "tp-link-ip-camera/tp-link-ip-camera-default-credentials.yaml": "1063dbaed37dddee90b73e614b3d02fb0a32b23b6a3d2b76442d12cbc889425d",
   "tp-link-wr841n/CVE-2012-5687.yaml": "4259de443152bf9c7d1386300fa23f50db55cb46c26a4c3011ad9740665003fa",
   "tp-link/CVE-2015-3035.yaml": "7205a66cedff2713a60b2317bf7615c99b603a960143cfb00850d4fc93d7a08a",
   "tp-link/CVE-2018-3949.yaml": "5b63fae7ec2461803b3366de89419fcd05e86b1bb200e3b1cee60acefcccfe1d",
