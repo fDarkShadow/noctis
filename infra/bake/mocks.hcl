@@ -2563,6 +2563,7 @@ group "default" {
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "webedition-openbrowser-xss-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -25803,6 +25804,15 @@ target "webedition-mock" {
   context    = "../docker/webedition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webedition-openbrowser-xss-mock" {
+  name       = "webedition-openbrowser-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-openbrowser-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
