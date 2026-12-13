@@ -1041,6 +1041,7 @@ group "default" {
     "joomla-foto-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
+    "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
@@ -11969,6 +11970,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-inneradmission-mock" {
+  name       = "joomla-inneradmission-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-inneradmission-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-inneradmission-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
