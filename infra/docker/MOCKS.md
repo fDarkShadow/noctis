@@ -617,6 +617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - awcm/CVE-2010-4810
 - awcm/CVE-2011-0903
 
+## awiki-index-page-lfi-mock
+- awiki/awiki-index-page-lfi
+
 ## awstats-mock
 - awstats/CVE-2006-3682
 - awstats/CVE-2017-1000501

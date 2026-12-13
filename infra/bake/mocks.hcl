@@ -197,6 +197,7 @@ group "default" {
     "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
+    "awiki-index-page-lfi-mock",
     "awstats-mock",
     "awstats-rawlog-mock",
     "awstats-totals-mock",
@@ -4775,6 +4776,15 @@ target "awcm-mock" {
   context    = "../docker/awcm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awcm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awiki-index-page-lfi-mock" {
+  name       = "awiki-index-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awiki-index-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awiki-index-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
