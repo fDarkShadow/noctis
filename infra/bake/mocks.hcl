@@ -524,6 +524,7 @@ group "default" {
     "datum-psm-mock",
     "db2-monitoring-console-mock",
     "db4web-mock",
+    "db4web-relay-mock",
     "dbman-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
@@ -1183,6 +1184,7 @@ group "default" {
     "joomla-morfeoshow-mock",
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-nonumber-lfi-mock",
     "joomla-payplans-group-id-sqli-mock",
     "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
@@ -1236,6 +1238,7 @@ group "default" {
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
@@ -1454,6 +1457,7 @@ group "default" {
     "minio-mock",
     "minishare-mock",
     "miniweb-mock",
+    "miniwebsvr-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mldonkey-mock",
@@ -2061,6 +2065,7 @@ group "default" {
     "qnap-viostor-0143-mock",
     "quagga-vty-mock",
     "quantum-mock",
+    "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
@@ -2521,6 +2526,7 @@ group "default" {
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
+    "ungallery-source-pic-lfi-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
@@ -7646,6 +7652,15 @@ target "db4web-mock" {
   context    = "../docker/db4web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db4web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db4web-relay-mock" {
+  name       = "db4web-relay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db4web-relay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db4web-relay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13546,6 +13561,15 @@ target "joomla-multicalendar-5953-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-nonumber-lfi-mock" {
+  name       = "joomla-nonumber-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-nonumber-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-nonumber-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-payplans-group-id-sqli-mock" {
   name       = "joomla-payplans-group-id-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14018,6 +14042,15 @@ target "kerio-winroute-mock" {
   context    = "../docker/kerio-winroute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kf-webserver-mock" {
+  name       = "kf-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kf-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kf-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15968,6 +16001,15 @@ target "miniweb-mock" {
   context    = "../docker/miniweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miniweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniwebsvr-mock" {
+  name       = "miniwebsvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniwebsvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniwebsvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21401,6 +21443,15 @@ target "quantum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quest-dr-series-default-credentials-mock" {
+  name       = "quest-dr-series-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quest-dr-series-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quest-dr-series-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quest-kace-11138-mock" {
   name       = "quest-kace-11138-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25512,6 +25563,15 @@ target "ultraseek-mock" {
   context    = "../docker/ultraseek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultraseek-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ungallery-source-pic-lfi-mock" {
+  name       = "ungallery-source-pic-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ungallery-source-pic-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ungallery-source-pic-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

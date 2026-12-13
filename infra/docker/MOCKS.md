@@ -1624,6 +1624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db4web-mock
 - db4web/CVE-2002-1483
 
+## db4web-relay-mock
+- db4web/db4web-tcp-relay-debug-page
+
 ## dbman-mock
 - dbman/CVE-2000-0381
 
@@ -3685,6 +3688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-nonumber-lfi-mock
+- joomla/nonumber-extension-manager-lfi
+
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 
@@ -3843,6 +3849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
+
+## kf-webserver-mock
+- kf-webserver/kf-webserver-percent00-directory-listing
 
 ## kibana-mock
 - kibana/CVE-2019-7609
@@ -4504,6 +4513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miniweb-mock
 - miniweb/CVE-2013-10047
+
+## miniwebsvr-mock
+- miniwebsvr/miniwebsvr-traversal
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
@@ -6380,6 +6392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quantum-mock
 - quantum/quantum-scalar-lfi
 
+## quest-dr-series-default-credentials-mock
+- quest-dr-series/quest-dr-series-default-credentials
+
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
@@ -7822,6 +7837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
+
+## ungallery-source-pic-lfi-mock
+- wordpress-ungallery/ungallery-source-pic-lfi
 
 ## unifi-mock
 - unifi/CVE-2026-34910
