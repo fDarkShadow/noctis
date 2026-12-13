@@ -1171,6 +1171,7 @@
   "hp-saniq/CVE-2012-4361.yaml": "6fc2f3c685c4e711f316a85b720fedb367e9d821bff32d61d45c2d27d46551de",
   "hp-sim/CVE-2010-3286.yaml": "42c830de03bb91213f3559c8b899196360218f6c79d275af29fa41bf890f3cc0",
   "hp-sitescope/CVE-2011-1726.yaml": "57c2e9729c64c2374f7b166578ff6924459577f8110cc962157bd0ccf696ce07",
+  "hp-sitescope/sitescope-management-server-exposed.yaml": "fc5ea019d1c6917579f9c3d6dece25736b0bad137e880d418a71ba1d49d5a76f",
   "hp-sitescope/sitescope-soap-getfileinternal.yaml": "e2cac68b7d5f663c2f63d335dcf0995359b3065b7c4c58969fd89c9b9b92fa19",
   "hp-sitescope/sitescope-soap-getsitescopeconfiguration.yaml": "e8c8d3a10a7141de79fbd526823e6f7b9cdd19abdc97bb130ff5f93021d7f828",
   "hp-sitescope/sitescope-soap-loadfilecontent-file-read.yaml": "a464fd1a37221ebf919ae4ee84fb36527c19697df00d5050ea558d202f29d872",

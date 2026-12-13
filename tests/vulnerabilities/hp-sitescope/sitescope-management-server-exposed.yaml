@@ -1,0 +1,104 @@
+# SiteScope management web server reachable (no CVE)
+#
+# The SiteScope monitoring server serves a redirect page to /SiteScope/htdocs/SiteScope.html on its web root and on
+# that path. A management console that is open to untrusted networks exposes a high-value administration surface.
+#
+# Detection (QoD 70, read-only GET requests for /SiteScope/htdocs/SiteScope.html and /):
+#   the page must answer 200 and hold either "Freshwater Software" with "URL=SiteScope.html", or "URL=/SiteScope/htdocs/
+#   SiteScope.html" with "A HREF=/SiteScope/htdocs/SiteScope.html".
+#   Control: GET /<random name> must not hold those markers, so a catch-all server is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL sitescope_management_server.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.10740); improvement: 200 status requirement and nonexistent-path control.
+uid: 2f0abe55-dae6-49d0-abe9-9340c48059d3
+name: "SiteScope management web server exposed"
+description: |
+  The web server is the SiteScope management server, whose pages give access to the monitoring administration
+  interface. Such a console should only be reachable from a trusted management network.
+
+  The test requests /SiteScope/htdocs/SiteScope.html and the web root and reports the finding when a 200 reply holds
+  the SiteScope redirect markers. A request for a random path must not hold those markers.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sitescope, hp, monitoring, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.microfocus.com/en-us/products/sitescope-application-monitoring/overview"
+  # OpenVAS/Greenbone NASL sitescope_management_server.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: f
+      over: ["/SiteScope/htdocs/SiteScope.html", "/"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{f}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let a = stridx(b, "Freshwater Software") >= 0 && stridx(b, "URL=SiteScope.html") >= 0;
+      let d = stridx(b, "URL=/SiteScope/htdocs/SiteScope.html") >= 0 && stridx(b, "A HREF=/SiteScope/htdocs/SiteScope.html") >= 0;
+      #{ hit: r.status == 200 && (a || d) }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.rnd}}"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let bad = stridx(cb, "Freshwater Software") >= 0 || stridx(cb, "URL=/SiteScope/htdocs/SiteScope.html") >= 0;
+      #{ ok: pt.hit && c.status > 0 && !bad }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SiteScope management web server exposed"
+        description: "The SiteScope redirect page was returned, while a random path did not return it."
+        remediation: "Restrict the SiteScope web interface to a trusted management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{f}} on port {{port}} returned the SiteScope redirect page"
+      stop: true

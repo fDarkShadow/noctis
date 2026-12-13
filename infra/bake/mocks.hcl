@@ -2437,6 +2437,7 @@ group "default" {
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
+    "sitescope-mgmt-mock",
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
@@ -25055,6 +25056,15 @@ target "sitescope-1726-mock" {
   context    = "../docker/sitescope-1726-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitescope-1726-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitescope-mgmt-mock" {
+  name       = "sitescope-mgmt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitescope-mgmt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitescope-mgmt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
