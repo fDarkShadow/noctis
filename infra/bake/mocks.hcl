@@ -3248,6 +3248,7 @@ group "default" {
     "wp-sicaptcha-5190-mock",
     "wp-simple-ads-manager-mock",
     "wp-simple-photo-gallery-mock",
+    "wp-simple-popup-images-xss-mock",
     "wp-slider-revolution-mock",
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
@@ -32476,6 +32477,15 @@ target "wp-simple-photo-gallery-mock" {
   context    = "../docker/wp-simple-photo-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-simple-photo-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-simple-popup-images-xss-mock" {
+  name       = "wp-simple-popup-images-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-simple-popup-images-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-simple-popup-images-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

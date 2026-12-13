@@ -1,0 +1,10 @@
+---
+- name: "simple-popup-images-popup-xss — WordPress simple-popup-images XSS"
+  hosts: spi_grp
+  gather_facts: false
+  vars:
+    cve_id: "simple-popup-images-popup-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-simple-popup-images/simple-popup-images-popup-xss.yaml"
+  roles:
+    - common_docker
