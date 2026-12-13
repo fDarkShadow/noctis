@@ -1,0 +1,10 @@
+---
+- name: "quickphp-directory-traversal — QuickPHP directory traversal"
+  hosts: quickphp_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "quickphp-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/quickphp/quickphp-directory-traversal.yaml"
+  roles:
+    - common_docker

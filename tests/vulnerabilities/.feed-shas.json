@@ -2290,6 +2290,7 @@
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
   "quest-dr-series/quest-dr-series-default-credentials.yaml": "b227f822caba57950ca94eaa4f8d56aa547ee6dfa36c481f9b68692311c2a605",
   "quick-polls/CVE-2011-1099.yaml": "ff707bc1e0f7db01ec6d77bcfa3223eb0f14c7a99521df907161e8d994d8a9da",
+  "quickphp/quickphp-directory-traversal.yaml": "fbfa120f91b7a5a0da515c780e5124327dbde179006b2a5e67c9c73e9ec92089",
   "quickshare/CVE-2010-3488.yaml": "2feef48f5496e451d2cb4d8cae65253870a0981e9db2a9211310f70f91062775",
   "quickshare/quickshare-ftp-retr-directory-traversal.yaml": "ae1924f2106fce32d738fc59783722e00d4d28b4a37c0ed9bf289f00e8f554b8",
   "quicksilver-forums/CVE-2008-7064.yaml": "95562de5b64c594b40ef374a93ec1ce64c4793c0f678d779f78a53f1b93cbe0b",
