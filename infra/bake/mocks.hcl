@@ -1077,6 +1077,7 @@ group "default" {
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
     "laravel-mock",
+    "lasernet-cms-sqli-mock",
     "ldap-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -12140,6 +12141,15 @@ target "laravel-mock" {
   context    = "../docker/laravel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/laravel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lasernet-cms-sqli-mock" {
+  name       = "lasernet-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lasernet-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
