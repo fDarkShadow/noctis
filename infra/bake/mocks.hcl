@@ -2512,6 +2512,7 @@ group "default" {
     "struts-9791-mock",
     "struts-9805-mock",
     "struts-config-browser-exposed-mock",
+    "struts-debug-mode-mock",
     "struts-mock",
     "subrion-9120-mock",
     "subversion-mock",
@@ -25669,6 +25670,15 @@ target "struts-config-browser-exposed-mock" {
   context    = "../docker/struts-config-browser-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-config-browser-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-debug-mode-mock" {
+  name       = "struts-debug-mode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-debug-mode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-debug-mode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

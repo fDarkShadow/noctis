@@ -2707,6 +2707,7 @@
   "struts/CVE-2021-31805.yaml": "10a7160a5997bb31d2ef97aa089c866a3f1de95155c458549571cf5ac362d7ec",
   "struts/CVE-2023-50164.yaml": "f943b652232ac2c44258a3c30d37b7839a47fd4074f48233b4bcb33a56882c9a",
   "struts/CVE-2024-53677.yaml": "eac0422c27682e486030db440bfbdfce13069743f7802d1aaf86735b2684ea6e",
+  "struts/debug-mode-enabled.yaml": "9b320956657d9917eb29a337d0fc7ca4be371072eb3f16592c61f06209bf18c7",
   "struts/s2-006-error-page.yaml": "631f4a00d9de809c20fef0cfd2e8924b86eac0cf1ab44706d90b27b8de61e7da",
   "struts/s2-013-s2-014-includeparams-ognl.yaml": "6329c4a6dab87e35c238e2f8d25bdb8bd8891f5380da2df05405651b62317eb6",
   "struts/struts-config-browser-exposed.yaml": "2dccbd1eb22a87b84ebd4c913c5a8555bd020f5d5402d9a00e7237daba6d918a",
