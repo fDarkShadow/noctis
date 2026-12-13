@@ -4844,6 +4844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openregistrecil/CVE-2010-1946
 - openmairie-openregistrecil/CVE-2010-1947
 
+## openmediavault-default-credentials-mock
+- openmediavault/openmediavault-default-credentials
+
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
 
