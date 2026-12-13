@@ -1323,6 +1323,7 @@ group "default" {
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
     "jupyter-mock",
+    "justaddcommerce-rtm-log-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
     "jvc-camera-mock",
@@ -15068,6 +15069,15 @@ target "jupyter-mock" {
   context    = "../docker/jupyter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jupyter-mock:${variant}"]
+}
+
+target "justaddcommerce-rtm-log-mock" {
+  name       = "justaddcommerce-rtm-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/justaddcommerce-rtm-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/justaddcommerce-rtm-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "justvisual-mock" {
