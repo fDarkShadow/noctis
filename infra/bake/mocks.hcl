@@ -1175,6 +1175,7 @@ group "default" {
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-boss-controller-lfi-mock",
+    "joomla-com-br-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -1825,6 +1826,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
     "orangehrm-plugincontroller-lfi-mock",
@@ -1951,10 +1953,12 @@ group "default" {
     "phpalbum-var3-xss-mock",
     "phpauction-admin-mock",
     "phpauctions-sqli-mock",
+    "phpb2b-xss-mock",
     "phpbazar-mock",
     "phpbb-fetch-all-mock",
     "phpbb-mypage-mock",
     "phpbugtracker-bug-sqli-mock",
+    "phpbugtracker-query-form-xss-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -2067,6 +2071,7 @@ group "default" {
     "plume-cms-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
+    "podcast-generator-xss-mock",
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
@@ -2077,6 +2082,7 @@ group "default" {
     "poptop-pptpd-mock",
     "portainer-mock",
     "portainer-noauth-mock",
+    "portix-print-page-lfi-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -2128,6 +2134,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickphp-45626-mock",
     "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
@@ -2143,6 +2150,7 @@ group "default" {
     "rails-3224-mock",
     "rails-mock",
     "rainloop-mock",
+    "raja-guestbook-lfi-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -2390,6 +2398,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stoneware-4352-mock",
+    "storecalc-traversal-mock",
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
@@ -13557,6 +13566,15 @@ target "joomla-com-boss-controller-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-br-controller-lfi-mock" {
+  name       = "joomla-com-br-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-br-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-br-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-car-mock" {
   name       = "joomla-com-car-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19375,6 +19393,15 @@ target "oracle-web-listener-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oraclejsp-demos-mock" {
+  name       = "oraclejsp-demos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oraclejsp-demos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oraclejsp-demos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "orange-livebox-default-mock" {
   name       = "orange-livebox-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20504,6 +20531,15 @@ target "phpauctions-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpb2b-xss-mock" {
+  name       = "phpb2b-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpb2b-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpb2b-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpbazar-mock" {
   name       = "phpbazar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20537,6 +20573,15 @@ target "phpbugtracker-bug-sqli-mock" {
   context    = "../docker/phpbugtracker-bug-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbugtracker-bug-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbugtracker-query-form-xss-mock" {
+  name       = "phpbugtracker-query-form-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbugtracker-query-form-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbugtracker-query-form-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21547,6 +21592,15 @@ target "pmwiki-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "podcast-generator-xss-mock" {
+  name       = "podcast-generator-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/podcast-generator-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/podcast-generator-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "poll-it-mock" {
   name       = "poll-it-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21632,6 +21686,15 @@ target "portainer-noauth-mock" {
   context    = "../docker/portainer-noauth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/portainer-noauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "portix-print-page-lfi-mock" {
+  name       = "portix-print-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portix-print-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portix-print-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22085,6 +22148,15 @@ target "quick-polls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quickphp-45626-mock" {
+  name       = "quickphp-45626-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickphp-45626-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickphp-45626-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quickphp-traversal-mock" {
   name       = "quickphp-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22217,6 +22289,15 @@ target "rainloop-mock" {
   context    = "../docker/rainloop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rainloop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raja-guestbook-lfi-mock" {
+  name       = "raja-guestbook-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raja-guestbook-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24420,6 +24501,15 @@ target "stoneware-4352-mock" {
   context    = "../docker/stoneware-4352-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stoneware-4352-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storecalc-traversal-mock" {
+  name       = "storecalc-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storecalc-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storecalc-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

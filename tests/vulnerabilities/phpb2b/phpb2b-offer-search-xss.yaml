@@ -1,0 +1,116 @@
+# PHPB2B reflected cross-site scripting in offer/list.php (q parameter) (no CVE)
+#
+# offer/list.php of PHPB2B prints the "q" search parameter back into the page without encoding it.
+#
+# Detection (read-only, QoD 75): the home page (<dir>/index.php) must name "PHPB2B e-commerce Web Site Management
+# System" and "Powered by PHPB2B"; GET <dir>/offer/list.php?do=search&q=<script>noctis<random></script> must answer 200
+# and carry the script tag back verbatim, unencoded. Control: the same payload sent to a random absent page of the
+# same folder must not come back as a script tag, which rules out echo servers. The script is inert (it holds only a
+# random token); the folders /, /phpb2b and /phpb2b/upload are tried.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpb2b_q_param_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: an inert random marker instead of alert(document.cookie), and the absent-page control.
+uid: d52b7f08-4a19-4e3c-8c61-b7e30f9a1d24
+name: "PHPB2B offer/list.php q parameter reflected cross-site scripting"
+description: |
+  Detects a PHPB2B e-commerce site whose offer/list.php prints the q search parameter back into the page without
+  encoding it, which allows cross-site scripting.
+
+  The check identifies PHPB2B from its home page in the usual install folders, then requests offer/list.php with a q
+  value that carries a script tag holding a random token. A finding is reported when the server answers 200 and the
+  tag comes back unencoded, while the same payload sent to an absent page of the folder does not come back. The
+  script is inert and nothing is written to the target.
+cves: []
+cvss: 5.0
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpb2b, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/phpb2b", "/phpb2b/upload"]
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/offer/list.php?do=search&q=%3Cscript%3E{{q.tok}}%3C/script%3E"
+    condition: 'home.status == 200 && type_of(home.body) == "string" && stridx(home.body, "PHPB2B e-commerce Web Site Management System") >= 0 && stridx(home.body, ">Powered by PHPB2B") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: prb
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/offer/{{q.tok}}.php?do=search&q=%3Cscript%3E{{q.tok}}%3C/script%3E"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let pb = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      prb.status == 200 && ctl.status > 0 && pb.contains("<script>" + q.tok + "</script>") && !cb.contains("<script>" + q.tok)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "PHPB2B offer/list.php reflected cross-site scripting"
+        description: "offer/list.php?do=search&q= on port {{port}} (folder '{{dir}}') returned the q value as a script tag unencoded, while the same payload sent to an absent page did not come back: the page reflects its q parameter without encoding."
+        remediation: "Update PHPB2B to a release that encodes the q parameter, or filter the parameter in front of the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/offer/list.php?do=search&q= with an inert script tag returned it unencoded on port {{port}}; an absent page did not reflect it"
+      stop: true

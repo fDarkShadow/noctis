@@ -3662,6 +3662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-boss-controller-lfi-mock
 - joomla-com-boss/joomla-com-boss-controller-lfi
 
+## joomla-com-br-controller-lfi-mock
+- joomla-com-br/joomla-com-br-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
@@ -5653,6 +5656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 
+## oraclejsp-demos-mock
+- oracle-jsp/oraclejsp-demos-connstr-xss
+
 ## orange-livebox-default-mock
 - orange-livebox/orange-livebox-default-credentials
 
@@ -6036,6 +6042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
 
+## phpb2b-xss-mock
+- phpb2b/phpb2b-offer-search-xss
+
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
@@ -6048,6 +6057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpbugtracker-bug-sqli-mock
 - phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
+
+## phpbugtracker-query-form-xss-mock
+- phpbugtracker/phpbugtracker-query-form-xss
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
@@ -6399,6 +6411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
 
+## podcast-generator-xss-mock
+- podcast-generator/podcast-generator-themes-xss
+
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
@@ -6428,6 +6443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## portainer-noauth-mock
 - portainer/portainer-ui-no-auth
+
+## portix-print-page-lfi-mock
+- portix-cms/portix-print-page-lfi
 
 ## posh-mock
 - posh/CVE-2014-2211
@@ -6583,6 +6601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickphp-45626-mock
+- quickphp/quickphp-trailing-dot-source-disclosure
+
 ## quickphp-traversal-mock
 - quickphp/quickphp-directory-traversal
 
@@ -6632,6 +6653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rainloop-mock
 - rainloop/rainloop-admin-default-credentials
+
+## raja-guestbook-lfi-mock
+- raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
@@ -7407,6 +7431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
+
+## storecalc-traversal-mock
+- storecalc/storecalc-simple-web-server-traversal
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868
