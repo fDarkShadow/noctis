@@ -1047,6 +1047,7 @@ group "default" {
     "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
+    "ioncube-wizard-mock",
     "ioserver-4680-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
@@ -12294,6 +12295,15 @@ target "ion-p-mock" {
   context    = "../docker/ion-p-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ion-p-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ioncube-wizard-mock" {
+  name       = "ioncube-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ioncube-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ioncube-wizard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

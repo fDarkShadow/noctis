@@ -3263,6 +3263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
+## ioncube-wizard-mock
+- ioncube/ioncube-wizard-phpinfo
+
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
