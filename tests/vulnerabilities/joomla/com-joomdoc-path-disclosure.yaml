@@ -1,0 +1,106 @@
+# Joomla JoomDOC component — path disclosure through the documents view
+#
+# A request for the documents view of com_joomdoc with a path that starts with a quote makes the component fail with a
+# 403 error page whose title repeats the path that was asked for (the path of the documents folder).
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root, /joomla and /cms:
+#   1. Control: the same request with a random path must NOT carry the 403 error title with the "Application Forms"
+#      text of the probe, so a server that answers every request with the same page is discarded; an unanswered
+#      control skips the directory.
+#   2. GET {dir}/index.php?option=com_joomdoc&view=documents&path=%27Application%20Forms&Itemid=62 must carry the
+#      error page: a <title> beginning "Error: 403 JERROR_ALERTNOAUTHOR" that mentions documents and Application Forms,
+#      and the sentence "An error has occurred while processing your request."
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joomla_com_joomdoc_path_disc_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control (the NVT matches the page alone).
+uid: af121305-73be-4d36-8353-16dd3e2f5309
+name: "Joomla JoomDOC documents view path disclosure"
+description: |
+  Detects the path disclosure of the JoomDOC component (com_joomdoc) of Joomla.
+
+  For the web root and the /joomla and /cms directories, the test requests the documents view with a random path as
+  a control, then requests it with the path of the probe (a quote followed by "Application Forms"). The finding is
+  reported when only the second reply is the 403 error page whose title repeats the requested path, which exposes the
+  folder path handled by the component. Nothing from the page is recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [joomla, joomdoc, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2016/gb_joomla_com_joomdoc_path_disc_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/joomla", "/cms"]
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?option=com_joomdoc&view=documents&path=%27{{g.w}}&Itemid=62"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?option=com_joomdoc&view=documents&path=%27Application%20Forms&Itemid=62"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("(?is)<title>Error: 403 JERROR_ALERTNOAUTHOR.*documents.*Application Forms.*</title>", b) && stridx(b, ">An error has occurred while processing your request.<") >= 0
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla JoomDOC documents view path disclosure"
+        description: "{{dir}}/index.php?option=com_joomdoc&view=documents with a quoted path returned a 403 error page whose title repeats the requested path, which discloses the folder path handled by JoomDOC, while a request with a random path did not return that page."
+        remediation: "Update the JoomDOC component, or disable error output of the application in production."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?option=com_joomdoc&view=documents&path=%27Application%20Forms&Itemid=62 on port {{port}} returned the 403 error page repeating the requested path in its title; a request with a random path did not"
+      stop: true

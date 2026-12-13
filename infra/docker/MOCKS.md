@@ -1907,6 +1907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
+## dlink-dns-info-mock
+- dlink-dns320/dlink-dns-cgi-information-disclosure
+
 ## dlink-dns-login-mock
 - dlink-dns320/dlink-dns-login-auth-bypass
 
@@ -3487,6 +3490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
+## ip-camera-chklogin-config-disclosure-mock
+- chklogin-ip-cameras/ip-camera-chklogin-config-disclosure
+
 ## ip-power-9258-iocontrol-unauth-mock
 - ip-power/ip-power-9258-iocontrol-unauth
 
@@ -3841,6 +3847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jomtube-mock
 - joomla-jomtube/joomla-jomtube-id-sqli
+
+## joomla-joomdoc-path-mock
+- joomla/com-joomdoc-path-disclosure
 
 ## joomla-joomnik-mock
 - joomla/joomnik-album-sqli
@@ -6521,6 +6530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plantvisor-mock
 - plantvisor/CVE-2011-3487
+
+## platform-cgi-mock
+- platform-cgi/platform-cgi-file-disclosure
 
 ## play-framework-mock
 - play-framework/play-framework-public-traversal
