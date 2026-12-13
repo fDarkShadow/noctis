@@ -3330,6 +3330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
+## joomla-contactformmaker-mock
+- joomla-contactformmaker/joomla-contactformmaker-id-sqli
+
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 

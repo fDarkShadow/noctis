@@ -1,0 +1,10 @@
+---
+- name: "joomla-contactformmaker-id-sqli — Joomla! Contact Form Maker component id SQL injection"
+  hosts: joomla_contactformmaker_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-contactformmaker-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-contactformmaker/joomla-contactformmaker-id-sqli.yaml"
+  roles:
+    - common_docker
