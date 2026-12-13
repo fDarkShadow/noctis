@@ -420,6 +420,7 @@ group "default" {
     "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
     "cubecart-3152-mock",
+    "cubecart-catid-sqli-mock",
     "cubecart-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
@@ -6258,6 +6259,15 @@ target "cubecart-3152-mock" {
   context    = "../docker/cubecart-3152-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-3152-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-catid-sqli-mock" {
+  name       = "cubecart-catid-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-catid-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-catid-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
