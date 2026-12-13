@@ -340,12 +340,14 @@ group "default" {
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
+    "cherokee-40831-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
     "chyrp-mock",
+    "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
@@ -670,6 +672,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dsx-communication-mock",
+    "dynpage-load-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
     "e107-2750-mock",
@@ -2587,6 +2590,7 @@ group "default" {
     "vertrigoserv-5102-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
+    "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -2804,6 +2808,7 @@ group "default" {
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
@@ -6028,6 +6033,15 @@ target "cherokee-3902-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cherokee-40831-mock" {
+  name       = "cherokee-40831-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cherokee-40831-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cherokee-40831-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chipmunk-board-mock" {
   name       = "chipmunk-board-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6079,6 +6093,15 @@ target "chyrp-mock" {
   context    = "../docker/chyrp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chyrp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cilem-haber-mock" {
+  name       = "cilem-haber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cilem-haber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cilem-haber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8984,6 +9007,15 @@ target "dsx-communication-mock" {
   context    = "../docker/dsx-communication-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsx-communication-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dynpage-load-mock" {
+  name       = "dynpage-load-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dynpage-load-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dynpage-load-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26134,6 +26166,15 @@ target "viart-shop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vicftps-mock" {
+  name       = "vicftps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicftps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicftps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicidial-4468-mock" {
   name       = "vicidial-4468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28078,6 +28119,15 @@ target "wp-cp-multiview-calendar-mock" {
   context    = "../docker/wp-cp-multiview-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-css-compress-lfi-mock" {
+  name       = "wp-css-compress-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-css-compress-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-css-compress-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
