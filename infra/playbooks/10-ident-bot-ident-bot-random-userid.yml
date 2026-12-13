@@ -1,0 +1,9 @@
+- name: "ident-bot-random-userid — ident-bot"
+  hosts: ident_bot_random_userid
+  gather_facts: false
+  vars:
+    cve_id: "ident-bot-random-userid"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ident-bot/ident-bot-random-userid.yaml"
+  roles:
+    - common_docker

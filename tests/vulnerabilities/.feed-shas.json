@@ -912,6 +912,7 @@
   "idealbb/CVE-2004-2207.yaml": "10d882ee849d15eed1cf93d86cb1abb8ec9887c1f14fda5fb17fc4ca0c852013",
   "idealbb/CVE-2004-2208.yaml": "511052974f385fa85b1ecbb72403fdbaeea5428d44ec6da916dd17aa0d3948db",
   "idealbb/CVE-2004-2209.yaml": "206d45e5bf79e53ad2c892995857f9b684eaedcea08a9097ed8b635b8608bd1e",
+  "ident-bot/ident-bot-random-userid.yaml": "c2339515d5807533232887e882fc6c6f6693b5441a3905fe64ecd3c135aba363",
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
   "ike/CVE-2002-1623.yaml": "5d189aa7e61a7872aff89fa79864386deea5634be0aa6142e0e82eed44c68c8a",
   "ilias/ilias-default-credentials.yaml": "27d03a9e1c0f51c832a50418a59ebf71550d681702ae4d6c9ff12bbec66237a5",

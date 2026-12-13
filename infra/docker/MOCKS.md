@@ -2542,6 +2542,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idealbb/CVE-2004-2208
 - idealbb/CVE-2004-2209
 
+## ident-bot-4207-mock
+- ident-bot/ident-bot-random-userid
+
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
