@@ -3552,6 +3552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jgs-portal-mock
 - jgs-portal/CVE-2005-1633
 
+## jhttpd-traversal-mock
+- jhttpd/jhttpd-directory-traversal
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 

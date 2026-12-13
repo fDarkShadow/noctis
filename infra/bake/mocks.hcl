@@ -1139,6 +1139,7 @@ group "default" {
     "jetty-test-webapp-mock",
     "jetty-webinf-mock",
     "jgs-portal-mock",
+    "jhttpd-traversal-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -13210,6 +13211,15 @@ target "jgs-portal-mock" {
   context    = "../docker/jgs-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jgs-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jhttpd-traversal-mock" {
+  name       = "jhttpd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jhttpd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jhttpd-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
