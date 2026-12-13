@@ -2013,6 +2013,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
+    "ourwebftp-xss-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
@@ -2202,6 +2203,7 @@ group "default" {
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpunity-newsmanager-mock",
+    "phpvideopro-medialist-xss-mock",
     "phpvidz-mock",
     "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
@@ -3072,6 +3074,7 @@ group "default" {
     "wordpress-asset-manager-52326-mock",
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudsafe365-mock",
@@ -3091,6 +3094,7 @@ group "default" {
     "wordpress-ghost-mock",
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
+    "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -21374,6 +21378,15 @@ target "otrs-faq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ourwebftp-xss-mock" {
+  name       = "ourwebftp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ourwebftp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ourwebftp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "outreach-project-tool-mock" {
   name       = "outreach-project-tool-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23066,6 +23079,15 @@ target "phpunity-newsmanager-mock" {
   context    = "../docker/phpunity-newsmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunity-newsmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvideopro-medialist-xss-mock" {
+  name       = "phpvideopro-medialist-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvideopro-medialist-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvideopro-medialist-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30848,6 +30870,15 @@ target "wordpress-avada-2340-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-buddystream-sharebox-content-xss-mock" {
+  name       = "wordpress-buddystream-sharebox-content-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-buddystream-sharebox-content-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-buddystream-sharebox-content-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cf7integrations-6445-mock" {
   name       = "wordpress-cf7integrations-6445-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31016,6 +31047,15 @@ target "wordpress-hd-webplayer-mock" {
   context    = "../docker/wordpress-hd-webplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-hd-webplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-iframe-admin-pages-mock" {
+  name       = "wordpress-iframe-admin-pages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-iframe-admin-pages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-iframe-admin-pages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

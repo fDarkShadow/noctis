@@ -6218,6 +6218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
 
+## ourwebftp-xss-mock
+- ourwebftp/ourwebftp-ftp-host-xss
+
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 
@@ -6795,6 +6798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
+
+## phpvideopro-medialist-xss-mock
+- phpvideopro/medialist-path-xss
 
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
@@ -9493,6 +9499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
+## wordpress-buddystream-sharebox-content-xss-mock
+- wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
+
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
 
@@ -9549,6 +9558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
+
+## wordpress-iframe-admin-pages-mock
+- wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
 
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
