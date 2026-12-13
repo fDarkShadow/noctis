@@ -6738,6 +6738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
+## pop2-mock
+- general/pop2-cleartext-login
+
 ## pop3-mock
 - general/pop3-cleartext-auth
 

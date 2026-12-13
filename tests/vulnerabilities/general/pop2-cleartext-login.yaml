@@ -1,0 +1,57 @@
+# POP2 service reachable — cleartext logins (no CVE)
+#
+# POP2 (RFC 937) has no way to protect the login: the HELO command sends the user name and password in the clear.
+# Any POP2 server therefore exposes credentials to anyone who can observe the traffic.
+#
+# Detection (QoD 70, category hardening): the greeting of the service must be a POP2 greeting ("+ POP2 ..."). A
+# POP3 server on the same port answers "+OK" and is not reported, nor is a silent or echo service.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/pop2_unencrypted_cleartext_logins.nasl (GPL-2.0-only).
+# Improvement: the greeting must name POP2 (the reference accepts any greeting containing POP, POP3 included).
+uid: a4d8a254-b6eb-45e3-8725-aad2fcac2772
+name: "POP2 service with cleartext logins"
+description: |
+  A POP2 server is listening. The POP2 protocol (RFC 937) has no encryption or secure authentication mechanism,
+  so mailbox user names and passwords travel in the clear and can be captured by anyone able to observe the
+  traffic.
+
+  The test connects to the service, reads the greeting and reports the server when the greeting is a POP2 greeting
+  ("+ POP2"). A POP3 greeting, a silent service or an echo service is not reported. No login is attempted.
+cves: []
+severity: medium
+category: hardening
+confidence_base: 0.25
+tags: [pop2, cleartext, mail, hardening]
+services: [pop2]
+ports: [109]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc937"
+
+steps:
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {connected: false, banner: ""}
+
+  - id: greeting
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: g
+
+  - id: report
+    action: match
+    source: g.banner
+    pattern: "^\\+ POP2"
+    condition: "g.connected == true && type_of(g.banner) == \"string\""
+    on_match:
+      finding:
+        title: "POP2 service with cleartext logins"
+        description: "The service answered with a POP2 greeting; the POP2 protocol sends mailbox credentials in the clear."
+        remediation: "Disable the POP2 service and use POP3 or IMAP over TLS (STLS/STARTTLS or implicit TLS) instead."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "POP2 greeting received on port {{port}}"
+      stop: true
