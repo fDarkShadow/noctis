@@ -1,0 +1,10 @@
+---
+- name: "metacart-productsbycategory-sqli — MetaCart e-Shop productsByCategory.asp SQL injection"
+  hosts: metacart_sqli
+  gather_facts: false
+  vars:
+    cve_id: "metacart-productsbycategory-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/metacart/metacart-productsbycategory-sqli.yaml"
+  roles:
+    - common_docker
