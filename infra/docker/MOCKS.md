@@ -4850,6 +4850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
 
+## mybb-tags-xss-mock
+- mybb/mybb-tags-tag-xss
+
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 

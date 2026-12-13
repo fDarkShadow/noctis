@@ -1702,6 +1702,7 @@
   "mybb/mybb-search-keywords-sqli-aug14.yaml": "af53727bb025a97fbc7866ce979f6054a12ad16066ad86aeee064a7c23448f04",
   "mybb/mybb-search-sid-sql-injection.yaml": "16d24d93c0f53f1d2769911bb7a864073791925663dcf1465f21e41f3db98bd5",
   "mybb/mybb-shutdown-functions-rce.yaml": "4ab1581eec5e26f07ea54ef048691be8bd07f570e5bf7474c7d787d1d0cbee85",
+  "mybb/mybb-tags-tag-xss.yaml": "2a3aa699ad373f8d526fb11e107291c653732dc51e0e183a127aea0de8f0e6a6",
   "mybb/mystatus-statid-sqli.yaml": "05a7ebac9c46a587f2fcbda55ff5f4604b6df1388c784abab0ea3c9c566770ff",
   "mybb/mytabs-tab-sqli.yaml": "ab56c1029546216d41cd0b55051756749c1b5885a659ab049e3881aab678af1f",
   "mybloggie/CVE-2005-1500.yaml": "c594d8370e6baecebcea98ed67f9ee08e624b60fd5824f6d2c968da42dddfc15",

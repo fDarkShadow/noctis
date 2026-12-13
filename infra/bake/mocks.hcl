@@ -1566,6 +1566,7 @@ group "default" {
     "mybb-search-sqli-mock",
     "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
+    "mybb-tags-xss-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -17036,6 +17037,15 @@ target "mybb-sid-sqli-mock" {
   context    = "../docker/mybb-sid-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-sid-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-tags-xss-mock" {
+  name       = "mybb-tags-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-tags-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-tags-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

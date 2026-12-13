@@ -1,0 +1,79 @@
+# MyBB 1.6.5 and earlier — tags.php tag parameter reflected cross-site scripting
+#
+# The tag parameter of tags.php is printed inside an HTML attribute without escaping, so a quote and a closing
+# bracket break out of the attribute and inject markup.
+#
+# Detection (benign, nothing is stored): per install folder (/mybb, /forum, web root) tags.php must answer 200 on a
+# MyBB page (the "MyBB" credit of the forum footer); then tags.php?tag=<quote><b id="noctis<token>"> must come back
+# with the inert tag unescaped on a MyBB page (an inert random token instead of a script, so nothing can run).
+# QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_mybb_tag_param_xss_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.902804,
+# GPL-2.0-only). No CVE is assigned to this issue.
+uid: e450223c-a697-4572-9d19-d674bfed796e
+name: "MyBB tags.php tag parameter cross-site scripting"
+description: |
+  The tag parameter of MyBB's tags.php is printed without escaping. Under /mybb, /forum and the web root the check
+  requests tags.php with tag set to a quote, a closing bracket and an inert, per-run HTML tag, and reports the flaw
+  when the tag comes back as markup on a page that carries the MyBB credit. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [mybb, php, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/gb_mybb_tag_param_xss_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/mybb", "/forum", ""]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/tags.php?tag=%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status == 200 && ereg("(?i)>MyBB<|mybb\\.com", b) && b.contains("\"><b id=\"noctis" + tok + "\">") {
+        "xss"
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    on_match:
+      finding:
+        title: "MyBB tags.php tag parameter cross-site scripting"
+        description: "The tag parameter of {{dir}}/tags.php is printed without escaping: an inert tag after a quote and closing bracket came back as markup on a MyBB page, so script can be injected the same way."
+        remediation: "Upgrade MyBB to a release that escapes the tag parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/tags.php?tag=\"><b id=\"noctis{{tok}}\"> reflected the tag unescaped"
+      stop: true
