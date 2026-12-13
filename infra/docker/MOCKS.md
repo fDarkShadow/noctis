@@ -7151,6 +7151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
 
+## tornado-cms-mock
+- tornado-cms/tornado-cms-products-category-id-sqli
+
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
 

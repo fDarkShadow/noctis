@@ -1,0 +1,10 @@
+---
+- name: "tornado-cms-products-category-id-sqli — Tornado CMS products.php category_id parameter SQL injection"
+  hosts: tornado_cms_sqli
+  gather_facts: false
+  vars:
+    cve_id: "tornado-cms-products-category-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tornado-cms/tornado-cms-products-category-id-sqli.yaml"
+  roles:
+    - common_docker

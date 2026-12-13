@@ -2300,6 +2300,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-put-mock",
     "topic-calendar-0872-mock",
+    "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
     "totalcalendar-mock",
@@ -23316,6 +23317,15 @@ target "topic-calendar-0872-mock" {
   context    = "../docker/topic-calendar-0872-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/topic-calendar-0872-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tornado-cms-mock" {
+  name       = "tornado-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tornado-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tornado-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
