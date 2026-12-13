@@ -5,6 +5,7 @@ WEBINF_MODE:
   vuln     /WEB-INf./web.xml returns the deployment descriptor, /WEB-INF/web.xml is hidden (404)
   patched  neither path returns the descriptor
   echo     honeypot: every path returns a web.xml
+  blanket  every path except /WEB-INF/web.xml (404) returns a web.xml, so the control request catches it
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -13,10 +14,10 @@ from mocklib import serve
 
 MODE = os.environ.get("WEBINF_MODE", "patched")
 XML = (
-    b'<?xml version="1.0" encoding="UTF-8"?>\n'
-    b'<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">\n'
-    b"  <servlet>\n    <servlet-name>app</servlet-name>\n  </servlet>\n"
-    b"</web-app>\n"
+    b'<?xml version="1.0" encoding="UTF-8"?>\r\n'
+    b'<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="3.0">\r\n'
+    b"  <servlet>\r\n    <servlet-name>app</servlet-name>\r\n  </servlet>\r\n"
+    b"</web-app>\r\n"
 )
 
 
@@ -33,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if MODE == "echo":
+        if MODE == "echo" or (MODE == "blanket" and path != "/WEB-INF/web.xml"):
             return self._send(200, XML, "text/xml")
         if MODE == "vuln" and path == "/WEB-INf./web.xml":
             return self._send(200, XML, "text/xml")

@@ -72,14 +72,14 @@ steps:
   - id: plain-open
     action: match
     source: plain.body
-    pattern: "(?m)^\\s*<(web-app( .+|>$)|servlet(-mapping)?>$)"
+    pattern: "(?m)^\\s*<(web-app( .+|>\\r?$)|servlet(-mapping)?>\\r?$)"
     condition: "plain.status == 200"
     store_as: plain_o
 
   - id: plain-close
     action: match
     source: plain.body
-    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>$"
+    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>\\r?$"
     condition: "plain.status == 200"
     store_as: plain_c
 
@@ -96,14 +96,14 @@ steps:
   - id: lowdot-open
     action: match
     source: resp.body
-    pattern: "(?m)^\\s*<(web-app( .+|>$)|servlet(-mapping)?>$)"
+    pattern: "(?m)^\\s*<(web-app( .+|>\\r?$)|servlet(-mapping)?>\\r?$)"
     condition: "resp.status == 200"
     store_as: lo
 
   - id: lowdot-close
     action: match
     source: resp.body
-    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>$"
+    pattern: "(?m)^\\s*</(web-app|servlet(-mapping)?)>\\r?$"
     condition: "resp.status == 200"
     store_as: lc
 
