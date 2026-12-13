@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aastra-opencom-1000-login-mock
+- aastra-opencom/aastra-opencom-1000-default-credentials
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
