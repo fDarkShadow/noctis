@@ -1,0 +1,87 @@
+# Joomla! com_videogallery (Video Gallery) component — index.php Itemid parameter SQL injection
+#
+# The Itemid parameter of index.php?option=com_videogallery is placed in an SQL query without escaping, so a single
+# quote makes the database error appear in the page.
+#
+# Detection (error-based proof, QoD 75): under /joomla and the web root, the feed requests
+# index.php?option=com_videogallery&Itemid=' and requires the MySQL syntax error "You have an error in your SQL
+# syntax;" in the 200 reply, while a control request with Itemid=1 must answer without it. Read-only: no table is
+# touched.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_joomla_com_video_gallery_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required and a control request with a normal Itemid.
+uid: 6eb09435-219f-449b-983c-73d7db869366
+name: "Joomla! com_videogallery component Itemid parameter SQL injection"
+description: |
+  Tests the Joomla! com_videogallery (Video Gallery) component for the SQL injection in the Itemid parameter of
+  index.php?option=com_videogallery.
+
+  Under /joomla and the web root, the feed requests index.php with a single quote as Itemid. The injection is
+  confirmed when the page shows a MySQL syntax error and a control request with a normal Itemid does not. No table
+  is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, com_videogallery, php, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/joomla", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?option=com_videogallery&Itemid=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?option=com_videogallery&Itemid=1"
+    port: "{{port}}"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let pat = "You have an error in your SQL syntax;";
+      #{ ok: probe.status == 200 && ctrl.status != 0 && pb.contains(pat) && !cb.contains(pat) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla! com_videogallery component Itemid parameter SQL injection"
+        description: "The Itemid parameter of index.php?option=com_videogallery was placed in an SQL query without escaping: a single quote made the page show a MySQL syntax error, while a request with a normal Itemid did not. An attacker can read or modify the application database."
+        remediation: "Cast or escape the Itemid parameter (use prepared statements) in the com_videogallery component, or remove the component, as no fixed release is known."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php?option=com_videogallery&Itemid=' returned a MySQL syntax error; Itemid=1 did not"
+      stop: true

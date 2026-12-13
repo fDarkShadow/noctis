@@ -1025,6 +1025,7 @@ group "default" {
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
+    "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
@@ -11780,6 +11781,15 @@ target "joomla-com-car-mock" {
   context    = "../docker/joomla-com-car-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-videogallery-mock" {
+  name       = "joomla-com-videogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-videogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-videogallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
