@@ -2504,6 +2504,7 @@ group "default" {
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
     "wp-fancybox-1494-mock",
+    "wp-feed-news-dt-mock",
     "wp-feedlist-4637-mock",
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
@@ -25056,6 +25057,15 @@ target "wp-fancybox-1494-mock" {
   context    = "../docker/wp-fancybox-1494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-fancybox-1494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-feed-news-dt-mock" {
+  name       = "wp-feed-news-dt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-feed-news-dt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-feed-news-dt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

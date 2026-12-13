@@ -7786,6 +7786,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
 
+## wp-feed-news-dt-mock
+- wordpress/feed-news-dt-nid-sqli
+
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
 
