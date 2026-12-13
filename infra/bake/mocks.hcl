@@ -279,6 +279,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
+    "buffalo-webaxs-password-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -844,6 +845,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "gemitel-mock",
+    "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoclassifieds-49475-mock",
@@ -5383,6 +5385,15 @@ target "buffalo-terastation-57634-mock" {
   context    = "../docker/buffalo-terastation-57634-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-terastation-57634-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffalo-webaxs-password-mock" {
+  name       = "buffalo-webaxs-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-webaxs-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10448,6 +10459,15 @@ target "gemitel-mock" {
   context    = "../docker/gemitel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gemitel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-confile-mock" {
+  name       = "geneko-confile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-confile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-confile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
