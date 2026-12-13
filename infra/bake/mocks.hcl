@@ -177,6 +177,7 @@ group "default" {
     "atlassian-crowd-11580-mock",
     "atlassian-crowd-2926-mock",
     "atlassian-crowd-3925-mock",
+    "atmail-dbconfig-mock",
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
@@ -1063,6 +1064,7 @@ group "default" {
     "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
+    "iis-index-allocation-mock",
     "iis-welcome-page-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
@@ -1750,6 +1752,7 @@ group "default" {
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
+    "omni-secure-browse-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
@@ -1848,6 +1851,7 @@ group "default" {
     "orientdb-default-creds-mock",
     "orion-4493-mock",
     "ortro-mock",
+    "osclass-52336-mock",
     "osclass-mock",
     "oscmax-mock",
     "oscommerce-1219-mock",
@@ -1883,6 +1887,7 @@ group "default" {
     "pagekit-8069-mock",
     "pagekit-mock",
     "pages-pro-mock",
+    "paid-memberships-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -2754,6 +2759,7 @@ group "default" {
     "webdiscount-eshop-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
+    "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -4673,6 +4679,15 @@ target "atlassian-crowd-3925-mock" {
   context    = "../docker/atlassian-crowd-3925-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atlassian-crowd-3925-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atmail-dbconfig-mock" {
+  name       = "atmail-dbconfig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atmail-dbconfig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atmail-dbconfig-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12618,6 +12633,15 @@ target "iis-global-asa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iis-index-allocation-mock" {
+  name       = "iis-index-allocation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-index-allocation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-index-allocation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iis-welcome-page-mock" {
   name       = "iis-welcome-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18756,6 +18780,15 @@ target "ollance-member-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "omni-secure-browse-mock" {
+  name       = "omni-secure-browse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omni-secure-browse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omni-secure-browse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "omnipro-httpd-mock" {
   name       = "omnipro-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19638,6 +19671,15 @@ target "ortro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "osclass-52336-mock" {
+  name       = "osclass-52336-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osclass-52336-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osclass-52336-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "osclass-mock" {
   name       = "osclass-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19949,6 +19991,15 @@ target "pages-pro-mock" {
   context    = "../docker/pages-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pages-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paid-memberships-pro-mock" {
+  name       = "paid-memberships-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paid-memberships-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paid-memberships-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27737,6 +27788,15 @@ target "webedition-openbrowser-xss-mock" {
   context    = "../docker/webedition-openbrowser-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-pathprefix-lfi-mock" {
+  name       = "weberp-pathprefix-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-pathprefix-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-pathprefix-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

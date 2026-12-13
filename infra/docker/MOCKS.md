@@ -554,6 +554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atlassian-crowd-3925-mock
 - atlassian-crowd/CVE-2013-3925
 
+## atmail-dbconfig-mock
+- atmail/atmail-dbconfig-ini-disclosure
+
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
@@ -3313,6 +3316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-global-asa-mock
 - microsoft-iis/iis-global-asa-retrieval
 
+## iis-index-allocation-mock
+- microsoft-iis/iis-index-allocation-auth-bypass
+
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
@@ -5413,6 +5419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
+## omni-secure-browse-mock
+- omni-secure/omni-secure-browsefiles-file-disclosure
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
@@ -5722,6 +5731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-52336-mock
+- osclass/combine-traversal-config-disclosure
+
 ## osclass-mock
 - osclass/CVE-2012-0973
 
@@ -5828,6 +5840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pages-pro-mock
 - pages-pro/pages-pro-cd-note-traversal
+
+## paid-memberships-pro-mock
+- wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
@@ -8533,6 +8548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
+
+## weberp-pathprefix-lfi-mock
+- weberp/weberp-pathprefix-lfi
 
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
