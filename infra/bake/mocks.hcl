@@ -658,6 +658,7 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "feng-office-5744-mock",
@@ -8345,6 +8346,15 @@ target "f3site-mock" {
   context    = "../docker/f3site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f3site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "facilcms-albums-mock" {
+  name       = "facilcms-albums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/facilcms-albums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
