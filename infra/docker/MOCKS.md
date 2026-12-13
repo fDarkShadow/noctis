@@ -4541,6 +4541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
+## panasonic-camera-mock
+- panasonic-ip-camera/panasonic-ip-camera-default-credentials
+
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 

@@ -1456,6 +1456,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-mock",
     "panos-0108-mock",
@@ -15398,6 +15399,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panasonic-camera-mock" {
+  name       = "panasonic-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panasonic-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panasonic-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
