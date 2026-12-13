@@ -2470,6 +2470,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-themes-xss-mock",
+    "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-whois-5194-mock",
     "wordpress-wpss-mock",
@@ -24746,6 +24747,15 @@ target "wordpress-themes-xss-mock" {
   context    = "../docker/wordpress-themes-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-toolspack-53366-mock" {
+  name       = "wordpress-toolspack-53366-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-toolspack-53366-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-toolspack-53366-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

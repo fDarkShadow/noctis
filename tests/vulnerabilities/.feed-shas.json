@@ -2776,6 +2776,7 @@
   "wordpress/related-posts-exit-popup-id-sqli.yaml": "e6cf8820437f3d5d5ad57c37559c4219e8e2d62dd9e480649fbbf3d9f30418d7",
   "wordpress/sp-client-document-manager-email-vendor-xss.yaml": "afbc7f9ee8f5303dec702f8227c8b7c4ef7878462cb7723af5e42d7834e2dd16",
   "wordpress/tagged-albums-id-sqli.yaml": "c501743f823df589a82a6b1afacf5fbdd06ea2febfc3a572f253daaf5e46ca9b",
+  "wordpress/toolspack-backdoor-rce.yaml": "8ab0a32a58a0402946778d6caa8dae6c5b9c30c1bba187c43819e74590498b6d",
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
   "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
   "wordpress/wordpress-crawlrate-yolink-sqli.yaml": "ce0180d7cc8a67ad523c6b1aed5dd5a068c80f8d17840bcc6f1eae0f6dbbc1d0",
