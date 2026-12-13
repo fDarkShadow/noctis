@@ -1649,6 +1649,7 @@ group "default" {
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
+    "moniwiki-login-xss-mock",
     "monkey-httpd-mock",
     "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
@@ -18095,6 +18096,15 @@ target "moniwiki-1632-mock" {
   context    = "../docker/moniwiki-1632-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moniwiki-1632-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moniwiki-login-xss-mock" {
+  name       = "moniwiki-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moniwiki-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moniwiki-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
