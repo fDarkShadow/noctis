@@ -299,6 +299,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "bookreview-mock",
+    "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
@@ -6007,6 +6008,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brainkeeper-corp-search-xss-mock" {
+  name       = "brainkeeper-corp-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brainkeeper-corp-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brainkeeper-corp-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
