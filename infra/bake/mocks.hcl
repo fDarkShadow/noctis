@@ -159,6 +159,7 @@ group "default" {
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
+    "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
     "awcm-1668-mock",
@@ -813,6 +814,7 @@ group "default" {
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-password-mock",
@@ -1339,6 +1341,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-annex-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -1383,6 +1386,7 @@ group "default" {
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
+    "ofbiz-default-credentials-mock",
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
@@ -1861,6 +1865,7 @@ group "default" {
     "smb-mock",
     "smbghost-mock",
     "smbind-mock",
+    "smc2804wbr-mock",
     "smc8024l2-mock",
     "smtp-mock",
     "smtp-starttls-mock",
@@ -3851,6 +3856,15 @@ target "avirt-gateway-mock" {
   context    = "../docker/avirt-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avirt-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-avc787-login-mock" {
+  name       = "avtech-avc787-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-avc787-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-avc787-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9712,6 +9726,15 @@ target "hp-data-protector-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-jetadmin-about-mock" {
+  name       = "hp-jetadmin-about-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-jetadmin-about-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-jetadmin-about-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-jetdirect-snmp-mock" {
   name       = "hp-jetdirect-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14403,6 +14426,15 @@ target "nordex-nc2-5408-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-annex-telnet-mock" {
+  name       = "nortel-annex-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-annex-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-annex-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nortel-webadmin-mock" {
   name       = "nortel-webadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14794,6 +14826,15 @@ target "ofbiz-45195-mock" {
   context    = "../docker/ofbiz-45195-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-45195-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ofbiz-default-credentials-mock" {
+  name       = "ofbiz-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19066,6 +19107,15 @@ target "smbind-mock" {
   context    = "../docker/smbind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smbind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smc2804wbr-mock" {
+  name       = "smc2804wbr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smc2804wbr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smc2804wbr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
