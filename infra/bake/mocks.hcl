@@ -2016,6 +2016,7 @@ group "default" {
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-upload-mock",
+    "solgens-ecommerce-mock",
     "sollae-mock",
     "sonicwall-aventail-mock",
     "sonicwall-gms-0332-mock",
@@ -20625,6 +20626,15 @@ target "solarwinds-storage-manager-upload-mock" {
   context    = "../docker/solarwinds-storage-manager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solgens-ecommerce-mock" {
+  name       = "solgens-ecommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solgens-ecommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solgens-ecommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
