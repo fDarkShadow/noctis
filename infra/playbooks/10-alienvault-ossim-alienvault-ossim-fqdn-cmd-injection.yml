@@ -1,0 +1,10 @@
+---
+- name: "alienvault-ossim-fqdn-cmd-injection — AlienVault OSSIM/USM fqdn API command execution"
+  hosts: ossim_fqdn
+  gather_facts: false
+  vars:
+    cve_id: "alienvault-ossim-fqdn-cmd-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alienvault-ossim/alienvault-ossim-fqdn-cmd-injection.yaml"
+  roles:
+    - common_docker

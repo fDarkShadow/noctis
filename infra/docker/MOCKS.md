@@ -238,6 +238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
 
+## alienvault-ossim-fqdn-mock
+- alienvault-ossim/alienvault-ossim-fqdn-cmd-injection
+
 ## alienvault-ossim-geoloc-mock
 - alienvault-ossim/ossim-geoloc-date-from-sqli
 
@@ -314,6 +317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-cve-2021-42013
 - apache-httpd/CVE-2021-42013
+
+## apache-guacamole-default-credentials-mock
+- apache-guacamole/guacamole-default-credentials
 
 ## apache-httpd-0053-mock
 - apache-httpd/CVE-2012-0053
@@ -598,6 +604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
+
+## axis-devices-default-credentials-mock
+- axis-camera/axis-devices-default-credentials
 
 ## axis2-mock
 - axis2/CVE-2010-0219
@@ -2102,6 +2111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
+## emby-win-traversal-mock
+- emby/emby-swagger-ui-directory-traversal-windows
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
@@ -2432,6 +2444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
+## foscam-default-credentials-mock
+- foscam/ip-camera-default-credentials
+
 ## foscam-mock
 - foscam/CVE-2013-2560
 
@@ -2714,6 +2729,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## graylog-default-credentials-mock
 - graylog/graylog-default-credentials
+
+## green-packet-router-mock
+- green-packet/green-packet-router-ping-command-injection
 
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
@@ -3073,6 +3091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
+
+## inim-smartlan-mock
+- inim/inim-smartlan-http-default-credentials
 
 ## inim-smartlan-telnet-mock
 - inim-smartlan/inim-smartlan-telnet-hardcoded-credentials
@@ -5301,6 +5322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
 
+## otrs-default-credentials-mock
+- otrs/otrs-default-credentials
+
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
 
@@ -6330,6 +6354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## sato-printers-default-credentials-mock
+- sato-printers/sato-printers-default-credentials
+
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
@@ -7098,6 +7125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teampass-26980-mock
 - teampass/CVE-2022-26980
+
+## teampass-default-admin-mock
+- teampass/teampass-default-admin-credentials
 
 ## teampass-mock
 - teampass/CVE-2014-3772

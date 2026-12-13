@@ -76,6 +76,7 @@ group "default" {
     "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
+    "alienvault-ossim-fqdn-mock",
     "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
     "alienvault-ossim-tele-compress-mock",
@@ -101,6 +102,7 @@ group "default" {
     "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
+    "apache-guacamole-default-credentials-mock",
     "apache-httpd-0053-mock",
     "apache-httpd-0061-mock",
     "apache-httpd-0505-mock",
@@ -190,6 +192,7 @@ group "default" {
     "axigen-3459-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
+    "axis-devices-default-credentials-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
@@ -679,6 +682,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emby-traversal-mock",
+    "emby-win-traversal-mock",
     "emc-cta-mock",
     "emo-realty-manager-mock",
     "emule-mock",
@@ -776,6 +780,7 @@ group "default" {
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
     "fortiweb-25257-mock",
+    "foscam-default-credentials-mock",
     "foscam-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
@@ -868,6 +873,7 @@ group "default" {
     "graphite-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
+    "green-packet-router-mock",
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
@@ -984,6 +990,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "inim-smartlan-mock",
     "inim-smartlan-telnet-mock",
     "innoedit-mock",
     "instantforum-9468-mock",
@@ -1708,6 +1715,7 @@ group "default" {
     "osticket-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
+    "otrs-default-credentials-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
@@ -2037,6 +2045,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
+    "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
@@ -2283,6 +2292,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "teampass-26980-mock",
+    "teampass-default-admin-mock",
     "teampass-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
@@ -3486,6 +3496,15 @@ target "alienvault-ossim-7955-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "alienvault-ossim-fqdn-mock" {
+  name       = "alienvault-ossim-fqdn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-fqdn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-fqdn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "alienvault-ossim-geoloc-mock" {
   name       = "alienvault-ossim-geoloc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3707,6 +3726,15 @@ target "apache-cve-2021-42013" {
   context    = "../docker/apache-cve-2021-42013"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-cve-2021-42013:${variant}"]
+}
+
+target "apache-guacamole-default-credentials-mock" {
+  name       = "apache-guacamole-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-guacamole-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-guacamole-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "apache-httpd-0053-mock" {
@@ -4504,6 +4532,15 @@ target "axis-camera-mock" {
   context    = "../docker/axis-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis-devices-default-credentials-mock" {
+  name       = "axis-devices-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-devices-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-devices-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8890,6 +8927,15 @@ target "emby-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "emby-win-traversal-mock" {
+  name       = "emby-win-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emby-win-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emby-win-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "emc-cta-mock" {
   name       = "emc-cta-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9758,6 +9804,15 @@ target "fortiweb-25257-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "foscam-default-credentials-mock" {
+  name       = "foscam-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foscam-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foscam-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "foscam-mock" {
   name       = "foscam-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10580,6 +10635,15 @@ target "graylog-default-credentials-mock" {
   context    = "../docker/graylog-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/graylog-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "green-packet-router-mock" {
+  name       = "green-packet-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/green-packet-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/green-packet-router-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11615,6 +11679,15 @@ target "ingress-nginx-mock" {
   context    = "../docker/ingress-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ingress-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inim-smartlan-mock" {
+  name       = "inim-smartlan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inim-smartlan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inim-smartlan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18093,6 +18166,15 @@ target "otrs-3894-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "otrs-default-credentials-mock" {
+  name       = "otrs-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "otrs-faq-mock" {
   name       = "otrs-faq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21031,6 +21113,15 @@ target "saprouter-7093-mock" {
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
+target "sato-printers-default-credentials-mock" {
+  name       = "sato-printers-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sato-printers-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sato-printers-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "saurus-cms-1562-mock" {
   name       = "saurus-cms-1562-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23225,6 +23316,15 @@ target "teampass-26980-mock" {
   context    = "../docker/teampass-26980-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-26980-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teampass-default-admin-mock" {
+  name       = "teampass-default-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-default-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-default-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
