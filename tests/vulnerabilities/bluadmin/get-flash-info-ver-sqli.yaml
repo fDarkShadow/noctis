@@ -1,0 +1,109 @@
+# Bluadmin — SQL injection in get_flash_info.php (ver parameter)
+#
+# get_flash_info.php of Bluadmin inserts the ver parameter into a MySQL query without escaping and feeds the result
+# to extract() and eval(), so a single quote makes PHP print the mysql_fetch_array() warning with the script name
+# and the "eval()" location. No CVE.
+#
+# Detection (QoD 75): GET <dir>/get_flash_info.php must answer 200 (the gate), then GET
+# <dir>/get_flash_info.php?ver=1' must return "mysql_fetch_array(): supplied argument is not a valid MySQL
+# result" together with "get_flash_info.php" and "eval()". A control request with ver=1 must NOT carry the
+# warning, which rules out pages that always print it; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_bluadmin_mult_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-value control.
+uid: df2be57f-21be-4578-aa63-f3c0cf65a88a
+name: "Bluadmin get_flash_info.php ver parameter SQL injection"
+description: |
+  Detects the SQL injection in the ver parameter of get_flash_info.php in Bluadmin.
+
+  The test checks that get_flash_info.php answers, then requests it with ver set to a single quote and reports
+  the finding when the reply carries PHP's mysql_fetch_array() warning for the script, with the eval()
+  location. A control request with ver=1 must not carry the warning, which rules out pages that always print it.
+  Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [bluadmin, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/bluadmin"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/get_flash_info.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/get_flash_info.php?ver=1%27"
+    condition: 'base.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/get_flash_info.php?ver=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "mysql_fetch_array(): supplied argument is not a valid MySQL result") >= 0 && stridx(inj.body, "get_flash_info.php") >= 0 && stridx(inj.body, "eval()") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "mysql_fetch_array(): supplied argument is not a valid MySQL result";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(inj.body, "get_flash_info.php") >= 0 && stridx(inj.body, "eval()") >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Bluadmin get_flash_info.php ver parameter SQL injection"
+        description: "A single quote in the ver parameter of get_flash_info.php made PHP print the mysql_fetch_array() warning for the script, while ver=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Apply the vendor fix for get_flash_info.php or restrict access to the application to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/get_flash_info.php?ver=1' on port {{port}} returned the mysql_fetch_array() warning for the script; ver=1 did not"
+      stop: true

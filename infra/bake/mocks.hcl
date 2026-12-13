@@ -222,6 +222,7 @@ group "default" {
     "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
+    "bluadmin-sqli-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -4559,6 +4560,15 @@ target "bloggeruniverse-mock" {
   context    = "../docker/bloggeruniverse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bloggeruniverse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluadmin-sqli-mock" {
+  name       = "bluadmin-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluadmin-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

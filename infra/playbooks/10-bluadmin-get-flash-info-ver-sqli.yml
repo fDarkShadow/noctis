@@ -1,0 +1,10 @@
+---
+- name: "Bluadmin get_flash_info.php ver parameter SQL injection"
+  hosts: bluadmin_get_flash_info_ver_sqli
+  gather_facts: false
+  vars:
+    cve_id: "get-flash-info-ver-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bluadmin/get-flash-info-ver-sqli.yaml"
+  roles:
+    - common_docker
