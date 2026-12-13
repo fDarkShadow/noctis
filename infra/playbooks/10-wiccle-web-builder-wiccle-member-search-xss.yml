@@ -1,0 +1,10 @@
+---
+- name: "wiccle-member-search-xss — Wiccle member search member_username reflected cross-site scripting"
+  hosts: wms_xss
+  gather_facts: false
+  vars:
+    cve_id: "wiccle-member-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wiccle-web-builder/wiccle-member-search-xss.yaml"
+  roles:
+    - common_docker
