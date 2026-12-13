@@ -1966,6 +1966,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -20347,6 +20348,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockmongo-default-credentials-mock" {
+  name       = "rockmongo-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

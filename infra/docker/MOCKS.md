@@ -6113,6 +6113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
+## rockmongo-default-credentials-mock
+- rockmongo/rockmongo-default-credentials
+
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
