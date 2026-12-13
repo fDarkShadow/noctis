@@ -2085,6 +2085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dynmedia-downloadfile-mock
+- dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
+
 ## dynpage-load-mock
 - dynpage/dynpage-dynpage-load-local-file-disclosure
 

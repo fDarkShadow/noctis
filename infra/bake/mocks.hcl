@@ -676,6 +676,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dsx-communication-mock",
+    "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
@@ -9062,6 +9063,15 @@ target "dsx-communication-mock" {
   context    = "../docker/dsx-communication-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsx-communication-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dynmedia-downloadfile-mock" {
+  name       = "dynmedia-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dynmedia-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dynmedia-downloadfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
