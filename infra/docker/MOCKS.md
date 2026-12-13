@@ -6194,6 +6194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
+## riello-netman-204-mock
+- riello-netman/netman-204-default-credentials
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -8529,6 +8532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
+
+## yealink-servlet-login-mock
+- yealink/yealink-ip-phone-servlet-default-credentials
 
 ## yii2-mock
 - yii2/CVE-2024-58136

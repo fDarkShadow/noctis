@@ -1993,6 +1993,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -2750,6 +2751,7 @@ group "default" {
     "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
+    "yealink-servlet-login-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
@@ -20631,6 +20633,15 @@ target "rezervi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "riello-netman-204-mock" {
+  name       = "riello-netman-204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rips-scanner-mock" {
   name       = "rips-scanner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27409,6 +27420,15 @@ target "yealink-mock" {
   context    = "../docker/yealink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-servlet-login-mock" {
+  name       = "yealink-servlet-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-servlet-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
