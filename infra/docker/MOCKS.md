@@ -10508,6 +10508,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
 
+## ztree-mock
+- ztree/ztree-getnodesforbigdata-xss
+
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
 

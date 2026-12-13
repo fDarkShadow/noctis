@@ -3405,6 +3405,7 @@ group "default" {
     "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
+    "ztree-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
     "zyxel-28770-mock",
@@ -33890,6 +33891,15 @@ target "zte-zxv10-mock" {
   context    = "../docker/zte-zxv10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxv10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ztree-mock" {
+  name       = "ztree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ztree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ztree-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
