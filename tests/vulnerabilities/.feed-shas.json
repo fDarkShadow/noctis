@@ -248,6 +248,7 @@
   "basilic/basilic-diff-php-command-injection.yaml": "5a057b4ab508b972601df359c9812cb4ec3184ddd5fe5cffcdccc6333cbd0de4",
   "basilix/CVE-2001-1045.yaml": "fdebcf9d18e74c2a6225ed0e24c3514b3a87d0b4040178cf5dc1b20d6db736e3",
   "basler-ip-camera/default-credentials.yaml": "d0e96ae42d93275e82ae588f94454cc06649f0cb5ba27fa3bc6549edc6f973d0",
+  "batavi/batavi-info-module-lfi.yaml": "7befd5c42643cf26c80671f6b27b47b7cf47da4038719d680ef56925f68ee7b8",
   "bblog/CVE-2004-1570.yaml": "7381ad91291e14f8095f1261907d0c5180f368afbf0ca2576f8c2c539eef62a5",
   "beanshell/beanshell-remote-server-rce.yaml": "3c75dec02e57c6bbec50720a7c01629672b7029e575643766143ca562fc4649f",
   "beanshell/beanshell-remote-session-http.yaml": "5bf2fd655dd083bfd34d2da3401831c9c9d8fd6b22f975ffcfa3add64e9e7116",

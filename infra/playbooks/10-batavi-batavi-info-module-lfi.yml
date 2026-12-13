@@ -1,0 +1,10 @@
+---
+- name: "batavi-info-module-lfi — Batavi info.php module local file inclusion"
+  hosts: batavi_info_lfi
+  gather_facts: false
+  vars:
+    cve_id: "batavi-info-module-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/batavi/batavi-info-module-lfi.yaml"
+  roles:
+    - common_docker
