@@ -1,0 +1,102 @@
+# Dell Foundation Services SOAP WMI API information disclosure (Windows HTTPAPI service, default port 7779)
+#
+# Dell Foundation Services 3.0.700.0 exposes ISystemInfoCapabilitiesApi without authentication; its GetWmiCollection
+# method runs any WMI query supplied by the client and returns the rows.
+#
+# Detection (read-only, QoD 75): POST a SOAP GetWmiCollection request for the harmless query
+# "SELECT Caption FROM Win32_OperatingSystem" to /Dell%20Foundation%20Services/ISystemInfoCapabilitiesApi. The reply
+# must be 200 with "<GetWmiCollectionResponse" and "Value>Microsoft Windows". Control: the same body posted to a
+# random absent service path must not return that marker (rules out servers echoing or answering every path alike).
+# The reply is never stored, only a marker.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_dell_soap_wmi_info_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NVT: no prerequisite banner test (a 404 on "/"), plus the absent-path control.
+uid: 3b7e61d4-0c85-4f29-a6d3-e91c4a27b58d
+name: "Dell Foundation Services SOAP WMI API information disclosure"
+description: |
+  Detects a Dell Foundation Services endpoint (Windows HTTPAPI, usually port 7779) whose SOAP WMI API answers
+  without authentication, which lets anyone read data held by Windows Management Instrumentation.
+
+  The check posts a GetWmiCollection request with the read-only query "SELECT Caption FROM Win32_OperatingSystem"
+  to /Dell%20Foundation%20Services/ISystemInfoCapabilitiesApi and reports the service when the reply is a
+  GetWmiCollectionResponse carrying the Windows caption, while the same request to a random absent service path
+  does not. The reply is never stored.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [dell, foundation-services, wmi, soap, exposure]
+services: [http, https]
+ports: [7779]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/Dell%20Foundation%20Services/ISystemInfoCapabilitiesApi"
+    headers:
+      Content-Type: "text/xml;"
+      SOAPAction: "\"http://tempuri.org/ISystemInfoCapabilitiesApi/GetWmiCollection\""
+    body: '<?xml version="1.0" encoding="UTF-8"?><SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="http://tempuri.org/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><SOAP-ENV:Body><ns1:GetWmiCollection><ns1:wmiQuery xsi:type="xsd:string">SELECT Caption FROM Win32_OperatingSystem</ns1:wmiQuery></ns1:GetWmiCollection></SOAP-ENV:Body></SOAP-ENV:Envelope>'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/Dell%20Foundation%20Services/{{q.name}}"
+    headers:
+      Content-Type: "text/xml;"
+      SOAPAction: "\"http://tempuri.org/ISystemInfoCapabilitiesApi/GetWmiCollection\""
+    body: '<?xml version="1.0" encoding="UTF-8"?><SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns1="http://tempuri.org/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"><SOAP-ENV:Body><ns1:GetWmiCollection><ns1:wmiQuery xsi:type="xsd:string">SELECT Caption FROM Win32_OperatingSystem</ns1:wmiQuery></ns1:GetWmiCollection></SOAP-ENV:Body></SOAP-ENV:Envelope>'
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && rb.contains("<GetWmiCollectionResponse") && rb.contains("Value>Microsoft Windows")
+        && !cb.contains("<GetWmiCollectionResponse")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Dell Foundation Services SOAP WMI API information disclosure"
+        description: "The SOAP WMI API of Dell Foundation Services on port {{port}} executed a WMI query sent without authentication and returned its result, while the same request to a random absent service path did not. Any client can read data exposed by WMI."
+        remediation: "Update Dell Foundation Services to a fixed version, or remove the service and block access to its port."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /Dell%20Foundation%20Services/ISystemInfoCapabilitiesApi GetWmiCollection returned a WMI result on port {{port}}; an absent service path did not"

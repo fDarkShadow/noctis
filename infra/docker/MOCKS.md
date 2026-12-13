@@ -1732,6 +1732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-foundation-services-service-tag-disclosure-mock
 - dell-foundation-services/dell-foundation-services-service-tag-disclosure
 
+## dell-foundation-services-wmi-mock
+- dell-foundation-services/dell-foundation-services-soap-wmi-disclosure
+
 ## dell-kvm-default-credentials-mock
 - dell-kvm/default-credentials
 

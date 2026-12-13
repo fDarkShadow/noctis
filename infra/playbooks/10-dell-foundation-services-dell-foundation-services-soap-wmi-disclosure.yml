@@ -1,0 +1,10 @@
+---
+- name: "dell-foundation-services-soap-wmi-disclosure — Dell Foundation Services SOAP WMI API information disclosure"
+  hosts: dfs_wmi
+  gather_facts: false
+  vars:
+    cve_id: "dell-foundation-services-soap-wmi-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dell-foundation-services/dell-foundation-services-soap-wmi-disclosure.yaml"
+  roles:
+    - common_docker
