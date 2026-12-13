@@ -1,0 +1,10 @@
+---
+- name: "dameware-mini-remote-control-os-disclosure — DameWare agent OS disclosure"
+  hosts: dameware_mini_remote_control_os_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "dameware-mini-remote-control-os-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dameware/dameware-mini-remote-control-os-disclosure.yaml"
+  roles:
+    - common_docker

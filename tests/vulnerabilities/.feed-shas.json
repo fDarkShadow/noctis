@@ -587,6 +587,7 @@
   "dahua/dahua-default-credentials.yaml": "6835a39081711b45213da64285ab75e59eb6a13f9d51f33bfd3e1d7749ac95ff",
   "dalim-es/dalim-es-password-jsp-file-read.yaml": "8c84b56971fda35e605fe4d4063fe617b62e60638805f68ee20602d81d579021",
   "daloradius/daloradius-dologin-reflected-xss.yaml": "d71ce60c664d0fc0075a32c9f1fa5cdc82caa018f016aaa9da41d0c058733d0e",
+  "dameware/dameware-mini-remote-control-os-disclosure.yaml": "43faf8b8ba14993f4c52183b9e0ab18aa20a5575bbe620675c078a1799c8d56f",
   "darwin-streaming-server/darwin-parse-xml-cgi.yaml": "fcb6ab90ac30e1a5e084068fd2d7079c121564feee548e77c210afe256421af2",
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",
   "dasan-gpon/auth-bypass-grant-cookie.yaml": "0a2e9f2d0a5c590347518d121ff5b090abf304d0fbba52f9ac0ac5af9ca7fe1a",
