@@ -5817,6 +5817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pages-pro-mock
 - pages-pro/pages-pro-cd-note-traversal
 
+## paid-memberships-pro-mock
+- wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
+
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
