@@ -1,0 +1,119 @@
+# LabWiki — reflected cross-site scripting in recentchanges.php (page_no parameter)
+#
+# recentchanges.php writes the page_no parameter into its pager without encoding it, so a value that closes the
+# attribute and adds a script element runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): under the web root, /wiki, /labwiki and /LabWiki, index.php must carry the
+# LabWiki markers (">My Lab</a" and ">What is Wiki</"); then GET recentchanges.php?page_no="><script>alert(<token>)</script>
+# and report when the reply is 200, holds "><script>alert(<token>)</script> unchanged and the text ">What is Wiki<".
+# A control GET of the same query on a random absent .php name must not echo it (fail-closed; suppresses servers
+# that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_labwiki_mult_xss_vuln.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token instead of document.cookie, a 200 status is
+# required, the absent-page control is added.
+uid: 0380303c-c1ef-49c5-bc2f-ea55123f38d3
+name: "LabWiki recentchanges.php page_no parameter cross-site scripting"
+description: |
+  The recent changes page of LabWiki writes the page_no parameter into its output without encoding it, which
+  allows reflected cross-site scripting.
+
+  This check first recognises the application by the markers of its home page, then requests the page with a
+  value that closes the attribute and adds a script element carrying a random token, and reports the issue when
+  the 200 reply contains the element unchanged. A control request to a page that does not exist must not echo it.
+  Nothing is stored on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [labwiki, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_labwiki_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let q = "page_no=%22%3E%3Cscript%3Ealert(" + t + ")%3C/script%3E";
+      #{ q: q, needle: "\"><script>alert(" + t + ")</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/wiki", "/labwiki", "/LabWiki"]
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/recentchanges.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "type_of(home.body) == \"string\" && stridx(home.body, \">My Lab</a\") >= 0 && stridx(home.body, \">What is Wiki</\") >= 0"
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let ok = probe.status == 200 && stridx(b, sc.needle) >= 0 && stridx(b, ">What is Wiki<") >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "LabWiki recentchanges.php page_no parameter cross-site scripting"
+        description: "A GET to recentchanges.php with a page_no value adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Encode the page_no parameter before writing it into the page, or upgrade to a release that does."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/recentchanges.php with a script element carrying a random token returned it unencoded"
+      stop: true
