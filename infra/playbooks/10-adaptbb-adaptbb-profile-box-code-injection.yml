@@ -1,0 +1,10 @@
+---
+- name: "adaptbb-profile-box-code-injection — AdaptBB profile box code injection"
+  hosts: adaptbb_box_injection
+  gather_facts: false
+  vars:
+    cve_id: "adaptbb-profile-box-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/adaptbb/adaptbb-profile-box-code-injection.yaml"
+  roles:
+    - common_docker

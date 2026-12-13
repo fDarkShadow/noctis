@@ -1,0 +1,117 @@
+# NuralStorm Webmail 0.985b — book_include.php BGCOLOR1 reflected XSS (no CVE)
+#
+# book_include.php prints the BGCOLOR1 query value into the page without encoding, so a value that closes the
+# attribute and the tag injects markup. Detection (QoD 75), per install folder (web root, /webmail, /nuralstorm):
+#   1. GET <dir>/book_include.php?USE_ADDRESS_BOOK=1&ADDRESS_BOOK_MESSAGE=1 must answer 200 and hold "selectedIndex"
+#      (the address-book script of the page).
+#   2. The same request with BGCOLOR1="><script>noctis-<token></script>< is sent verbatim over a raw socket (an HTTP
+#      client would percent-encode the angle brackets); the reply must hold "<script>noctis-<token></script>" unescaped.
+#   3. Control: the same query on a path that cannot exist must NOT hold that markup, so catch-all servers that print
+#      the request are not reported. Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_nuralstorm_webmail_41559.nasl (GPL-2.0-only), which sends an
+# alert('vt-xss-test') script. Improvement over the NVT: random inert token, nonexistent-path control.
+uid: 0f7b4d62-a8e3-4c19-9b50-d3e681a27c45
+name: "NuralStorm Webmail book_include.php BGCOLOR1 XSS"
+description: |
+  NuralStorm Webmail 0.985b prints the BGCOLOR1 parameter of book_include.php into the page without encoding it, which
+  allows cross-site scripting against users who follow a crafted link.
+
+  Under the web root and the common install folders, this check first requests the address-book page to recognise the
+  product, then requests it with a value that closes the attribute and opens a script element around a random token,
+  and reports the vulnerability when the reply contains that markup unescaped. A second request to a path that does
+  not exist must not contain it, so catch-all pages are not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [nuralstorm, webmail, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/webmail", "/nuralstorm"]
+      var: adir
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {connected: false, banner: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {connected: false, banner: null}
+
+  - id: book-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/book_include.php?USE_ADDRESS_BOOK=1&ADDRESS_BOOK_MESSAGE=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, "selectedIndex") >= 0 }
+    store_as: fp
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "fp.ok"
+    send: "GET {{adir}}/book_include.php?USE_ADDRESS_BOOK=1&ADDRESS_BOOK_MESSAGE=1&BGCOLOR1=\"><{{q.tag}}<\" HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: probe_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe_resp.banner) == "string" { probe_resp.banner } else { "" };
+      #{ hit: fp.ok && stridx(b, q.tag) >= 0 }
+    store_as: res
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "res.hit"
+    send: "GET {{adir}}/noctis-none/book_include.php?USE_ADDRESS_BOOK=1&ADDRESS_BOOK_MESSAGE=1&BGCOLOR1=\"><{{q.tag}}<\" HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl_resp
+
+  - id: verdict
+    action: script
+    code: |
+      let echoed = type_of(ctl_resp.banner) == "string" && stridx(ctl_resp.banner, q.tag) >= 0;
+      #{ ok: res.hit && !echoed && ctl_resp.connected }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ok
+    pattern: "^true$"
+    condition: "final.ok"
+    on_match:
+      finding:
+        title: "NuralStorm Webmail book_include.php BGCOLOR1 XSS"
+        description: "book_include.php printed the BGCOLOR1 value with a closing quote and script tag unescaped, while the same request to a path that does not exist did not, so the value is inserted into the page without encoding and an attacker can run script in a user's browser by luring them to a crafted link."
+        remediation: "Remove or restrict access to book_include.php, or encode the BGCOLOR1 value before printing it; NuralStorm Webmail is no longer maintained, so migrate to a maintained webmail."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/book_include.php with BGCOLOR1 holding a script tag returned the tag unescaped; the same request to a path that does not exist did not"
+      stop: true
