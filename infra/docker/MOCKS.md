@@ -577,6 +577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 
+## avotus-mm-mock
+- avotus/avotus-mm-file-retrieval
+
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
