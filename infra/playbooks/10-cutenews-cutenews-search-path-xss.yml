@@ -1,0 +1,10 @@
+---
+- name: "cutenews-search-path-xss — CuteNews search XSS"
+  hosts: cutenews_search_path_xss
+  gather_facts: false
+  vars:
+    cve_id: "cutenews-search-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cutenews/cutenews-search-path-xss.yaml"
+  roles:
+    - common_docker
