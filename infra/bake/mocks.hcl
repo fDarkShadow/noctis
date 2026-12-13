@@ -126,7 +126,6 @@ group "default" {
     "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
-    "apache-perl-status-mock",
     "apache-server-info-mock",
     "apache-solr-8796-mock",
     "apache-tika-mock",
@@ -1113,6 +1112,7 @@ group "default" {
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
+    "ilohamail-conf-mock",
     "ilohamail-lang-mock",
     "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
@@ -1889,6 +1889,7 @@ group "default" {
     "oracle-9ias-0568-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-gateway-menu-mock",
     "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
@@ -1936,6 +1937,7 @@ group "default" {
     "osticket-4744-mock",
     "osticket-backdoor-mock",
     "osticket-mock",
+    "osticket-setup-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
     "otrs-default-credentials-mock",
@@ -4345,15 +4347,6 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "apache-perl-status-mock" {
-  name       = "apache-perl-status-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/apache-perl-status-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/apache-perl-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13191,6 +13184,15 @@ target "ilias-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ilohamail-conf-mock" {
+  name       = "ilohamail-conf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-conf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ilohamail-lang-mock" {
   name       = "ilohamail-lang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20130,6 +20132,15 @@ target "oracle-9ias-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-9ias-gateway-menu-mock" {
+  name       = "oracle-9ias-gateway-menu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-gateway-menu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-gateway-menu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-owa-0560-mock" {
   name       = "oracle-9ias-owa-0560-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20550,6 +20561,15 @@ target "osticket-mock" {
   context    = "../docker/osticket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/osticket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osticket-setup-mock" {
+  name       = "osticket-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osticket-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osticket-setup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

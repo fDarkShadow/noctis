@@ -393,9 +393,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
-## apache-perl-status-mock
-- apache-httpd/apache-perl-status-accessible
-
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -3463,6 +3460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
+## ilohamail-conf-mock
+- ilohamail/ilohamail-conf-files-readable
+
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
 
@@ -5845,6 +5845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
 
+## oracle-9ias-gateway-menu-mock
+- oracle-9ias/mod-plsql-gateway-config-menu
+
 ## oracle-9ias-owa-0560-mock
 - oracle-9ias/CVE-2002-0560
 
@@ -5986,6 +5989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osticket-mock
 - osticket/CVE-2004-0613
 - osticket/CVE-2004-0614
+
+## osticket-setup-mock
+- osticket/osticket-setup-php-accessible
 
 ## otrs-2524-mock
 - otrs/CVE-2007-2524

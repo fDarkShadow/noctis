@@ -1,0 +1,10 @@
+---
+- name: "osTicket setup.php installer accessible"
+  hosts: osticket_setup
+  gather_facts: false
+  vars:
+    cve_id: "osticket-setup-php-accessible"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/osticket/osticket-setup-php-accessible.yaml"
+  roles:
+    - common_docker

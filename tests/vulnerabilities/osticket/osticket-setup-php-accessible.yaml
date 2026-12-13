@@ -1,0 +1,88 @@
+# osTicket — installer script setup.php left accessible (no CVE)
+#
+# setup.php is the web installer of osTicket 1.x; left in place after the installation it lets anyone reach the
+# installation page.
+#
+# Detection (QoD 70, category exposure): setup.php is requested in the web root and under /osticket, /support
+# and /tickets; HTTP 200 with a page titled "osTicket Install" reports it. Control: an absent script of the same
+# directory must NOT carry that title, so a server that answers every request with the same page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/osticket_setup_php_accessible.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring and absent-script control request.
+uid: 73e9d6ae-6662-4e34-9a4c-dfb625fe59db
+name: "osTicket setup.php installer accessible"
+description: |
+  The web installer setup.php of osTicket is still reachable on the server. Left in place after the installation
+  it exposes the installation page, which can be used to reconfigure the application.
+
+  The test requests setup.php in the web root and under the usual osTicket directories and reports the server when
+  the reply is a page titled "osTicket Install", while a request for an absent script of the same directory is
+  not. Only the installer page is requested; nothing is submitted or changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.25
+tags: [osticket, installer, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis-absent-" + rand_hex(5) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/osticket", "/support", "/tickets"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/setup.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{g.ab}}.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && (p.banner.starts_with(\"HTTP/1.0 200\") || p.banner.starts_with(\"HTTP/1.1 200\")) && egrep(\"title>osTicket Install\", p.banner) != \"\""
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && egrep("(?i)title>osTicket Install", pb) != "";
+      let ctl_dirty = egrep("(?i)title>osTicket Install", cb) != "";
+      #{ hit: hit_p && c.connected == true && !ctl_dirty }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "osTicket setup.php installer accessible"
+        description: "setup.php answered with the osTicket installation page, while a request for an absent script of the same directory did not."
+        remediation: "Delete setup.php (and the setup directory) after installing osTicket, or deny web access to it."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{dir}}/setup.php returned the osTicket installation page"
+      stop: true
