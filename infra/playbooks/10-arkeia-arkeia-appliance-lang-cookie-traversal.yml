@@ -1,0 +1,10 @@
+---
+- name: "Arkeia Appliance lang cookie directory traversal"
+  hosts: arkeia_lfi
+  gather_facts: false
+  vars:
+    cve_id: "arkeia-appliance-lang-cookie-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/arkeia/arkeia-appliance-lang-cookie-traversal.yaml"
+  roles:
+    - common_docker
