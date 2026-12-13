@@ -691,6 +691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## bluesoft-auction-mock
+- bluesoft/bluesoft-auction-item-id-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
