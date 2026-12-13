@@ -70,6 +70,7 @@ steps:
       if folder_m.matched && folder_m.captures.len() > 0 {
         let f = str_replace(folder_m.captures[0], "\\", "/");
         f = ereg_replace("^[A-Za-z]:", "", f);
+        f = str_replace(f, " ", "%20");
         if !f.ends_with("/") { f += "/"; }
         let up = "../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../";
         rq.ok = true;

@@ -13,7 +13,7 @@ from urllib.parse import unquote
 from mocklib import serve
 
 MODE = os.environ.get("REDATAM_MODE", "patched")
-FOLDER = "C:\\Redatam\\WebServer\\"
+FOLDER = "C:\\Program Files\\Redatam\\WebServer\\"
 INL = "PORTALTITLE=Redatam Portal\nPORTALLANG=en\n"
 
 
@@ -34,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, INL)
         if not raw.startswith("/redbin/rpwebutilities.exe/text?") or MODE != "vuln":
+            return self._send(404, "Not found")
+        if "LFN=" not in raw:
             return self._send(404, "Not found")
         lfn = unquote(raw.split("LFN=", 1)[1].split("&", 1)[0]).split("\x00", 1)[0]
         if "../" in lfn and lfn.endswith("prt/webservermain.inl"):
