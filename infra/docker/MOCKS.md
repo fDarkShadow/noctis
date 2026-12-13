@@ -1288,6 +1288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
+## dabber-4393-mock
+- dabber/dabber-worm-backdoor
+
 ## dada-mail-2595-mock
 - dada-mail/CVE-2005-2595
 
@@ -3500,6 +3503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-domain-mock
 - manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration
+
+## manageengine-sdp-filedownload-mock
+- manageengine/manageengine-sdp-filedownload-traversal
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -6396,6 +6402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
+
+## trendnet-anony-mjpg-mock
+- trendnet/trendnet-camera-anony-mjpg-auth-bypass
 
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials

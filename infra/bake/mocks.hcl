@@ -413,6 +413,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
     "dahua-13130-mock",
@@ -1121,6 +1122,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-domain-mock",
+    "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
@@ -2050,6 +2052,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
     "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
@@ -6103,6 +6106,15 @@ target "cyclope-mock" {
   context    = "../docker/cyclope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dabber-4393-mock" {
+  name       = "dabber-4393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dabber-4393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dabber-4393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12433,6 +12445,15 @@ target "manageengine-sdp-domain-mock" {
   context    = "../docker/manageengine-sdp-domain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-domain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-filedownload-mock" {
+  name       = "manageengine-sdp-filedownload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-filedownload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-filedownload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20733,6 +20754,15 @@ target "trendnet-7034-mock" {
   context    = "../docker/trendnet-7034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trendnet-7034-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-anony-mjpg-mock" {
+  name       = "trendnet-anony-mjpg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-anony-mjpg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-anony-mjpg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
