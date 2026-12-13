@@ -3815,6 +3815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mozilo-mock
 - mozilo/CVE-2009-1367
 
+## mpc-hc-webserver-mock
+- mpc-hc/mpc-hc-webserver-browser-path-xss
+
 ## mqtt-mock
 - general/mqtt-anonymous
 

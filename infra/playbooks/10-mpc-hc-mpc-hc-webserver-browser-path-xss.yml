@@ -1,0 +1,10 @@
+---
+- name: "mpc-hc-webserver-browser-path-xss — Media Player Classic web interface browser.html path reflected XSS"
+  hosts: mpchc_webserver
+  gather_facts: false
+  vars:
+    cve_id: "mpc-hc-webserver-browser-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mpc-hc/mpc-hc-webserver-browser-path-xss.yaml"
+  roles:
+    - common_docker
