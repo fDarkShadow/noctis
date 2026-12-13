@@ -1,0 +1,10 @@
+---
+- name: "unprotected-web-app-installers — Unprotected web application installer"
+  hosts: web_installers
+  gather_facts: false
+  vars:
+    cve_id: "unprotected-web-app-installers"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/unprotected-web-app-installers.yaml"
+  roles:
+    - common_docker

@@ -2009,6 +2009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-6026-mock
 - dlink-routers/CVE-2013-6026
 
+## dlink-webproc-errorpage-mock
+- dlink-dsl/dlink-webproc-errorpage-file-disclosure
+
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
@@ -2029,6 +2032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dns-axfr-mock
 - general/CVE-1999-0532
+
+## dns-cache-snooping-mock
+- general/dns-cache-snooping
 
 ## dns-mock
 - general/dns-open-resolver
@@ -2526,6 +2532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
+
+## ezsite-forum-mdb-mock
+- ezsite-forum/mdb-database-disclosure
 
 ## f-secure-gatekeeper-0453-mock
 - f-secure-gatekeeper/CVE-2011-0453
@@ -4211,6 +4220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ldap-mock
 - general/ldap-anonymous-bind
+
+## ldap-null-base-mock
+- general/ldap-null-base
 
 ## lead-capture-0932-mock
 - lead-capture-page-system/CVE-2012-0932
@@ -7180,6 +7192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-personal-cloud-sqli-mock
 - seagate-personal-cloud/seagate-personal-cloud-folderview-sqli
 
+## seagate-personal-cloud-users-mock
+- seagate-personal-cloud/seagate-personal-cloud-list-users-disclosure
+
 ## seagull-mock
 - seagull/CVE-2010-3212
 
@@ -8734,6 +8749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-installers-mock
+- general/unprotected-web-app-installers
 
 ## web-remote-viewer-mock
 - web-remote-viewer/default-credentials

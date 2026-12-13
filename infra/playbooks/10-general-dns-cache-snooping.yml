@@ -1,0 +1,10 @@
+---
+- name: "dns-cache-snooping — DNS cache snooping"
+  hosts: dns_cache_snooping
+  gather_facts: false
+  vars:
+    cve_id: "dns-cache-snooping"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dns-cache-snooping.yaml"
+  roles:
+    - common_docker

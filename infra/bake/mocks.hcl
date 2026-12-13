@@ -651,6 +651,7 @@ group "default" {
     "dlink-routers-20017-mock",
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
+    "dlink-webproc-errorpage-mock",
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
@@ -658,6 +659,7 @@ group "default" {
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
+    "dns-cache-snooping-mock",
     "dns-mock",
     "doc-browsable-mock",
     "docebo-mock",
@@ -820,6 +822,7 @@ group "default" {
     "ezcontents-mock",
     "ezcourses-admin-mock",
     "ezpublish-mock",
+    "ezsite-forum-mdb-mock",
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
@@ -1357,6 +1360,7 @@ group "default" {
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
+    "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
     "lexmark-mock",
@@ -2319,6 +2323,7 @@ group "default" {
     "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
+    "seagate-personal-cloud-users-mock",
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
@@ -2821,6 +2826,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-installers-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
     "webadmin-php-show-mock",
@@ -9030,6 +9036,15 @@ target "dlink-routers-6026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-webproc-errorpage-mock" {
+  name       = "dlink-webproc-errorpage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-webproc-errorpage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-webproc-errorpage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlxspot-mock" {
   name       = "dlxspot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9090,6 +9105,14 @@ target "dns-axfr-mock" {
   context    = "../docker/dns-axfr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-axfr-mock:${variant}"]
+}
+
+target "dns-cache-snooping-mock" {
+  name       = "dns-cache-snooping-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-cache-snooping-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-cache-snooping-mock:${variant}"]
 }
 
 target "dns-mock" {
@@ -10539,6 +10562,15 @@ target "ezpublish-mock" {
   context    = "../docker/ezpublish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezpublish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezsite-forum-mdb-mock" {
+  name       = "ezsite-forum-mdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezsite-forum-mdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezsite-forum-mdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15343,6 +15375,14 @@ target "ldap-mock" {
   context    = "../docker/ldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ldap-mock:${variant}"]
+}
+
+target "ldap-null-base-mock" {
+  name       = "ldap-null-base-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-null-base-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-null-base-mock:${variant}"]
 }
 
 target "lead-capture-0932-mock" {
@@ -23954,6 +23994,15 @@ target "seagate-personal-cloud-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seagate-personal-cloud-users-mock" {
+  name       = "seagate-personal-cloud-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-personal-cloud-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-personal-cloud-users-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "seagull-mock" {
   name       = "seagull-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28440,6 +28489,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-installers-mock" {
+  name       = "web-installers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-installers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-installers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

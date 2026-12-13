@@ -1,0 +1,104 @@
+# EZsite Forum — Access database downloadable from /Database/EZsiteForum.mdb
+#
+# EZsite Forum stores its data (including user passwords) in an Access database under /Database/ that the web server
+# hands out to anyone.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests). For each of /forum, the web root and /ezsiteforum:
+#   1. Control: GET {dir}/Database/<random>.mdb must NOT carry the "Standard Jet DB" signature, so a server that answers
+#      every path with it is discarded; an unanswered control skips the directory.
+#   2. GET {dir}/Database/EZsiteForum.mdb must carry the "Standard Jet DB" signature of an Access file. No content of
+#      the database is copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/EZsiteForum.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control (the NVT matches the file alone).
+uid: 1355672d-057b-4b4d-a902-d7da474f4174
+name: "EZsite Forum database disclosure"
+description: |
+  Detects an EZsite Forum installation whose Access database can be downloaded.
+
+  For /forum, the web root and /ezsiteforum, the test requests a random .mdb file under /Database/ as a control, then
+  requests /Database/EZsiteForum.mdb. The finding is reported when only the second reply carries the "Standard Jet DB"
+  signature of an Access database, which holds the forum data including user passwords. No database content is
+  recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [ezsite-forum, file-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/EZsiteForum.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/forum", "", "/ezsiteforum"]
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/Database/{{g.w}}.mdb"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/Database/EZsiteForum.mdb"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("Standard Jet DB", b)
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "EZsite Forum database disclosure"
+        description: "{{dir}}/Database/EZsiteForum.mdb is downloadable and carries the Access database signature (Standard Jet DB), while a random .mdb file under /Database/ did not. The database holds the forum data including user passwords."
+        remediation: "Move the database out of the web root or deny web access to the /Database/ directory, and change the forum passwords."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/Database/EZsiteForum.mdb on port {{port}} returned an Access database signature (Standard Jet DB); a random .mdb under /Database/ did not"
+      stop: true
