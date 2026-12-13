@@ -743,6 +743,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "file-replication-pro-lfi-mock",
     "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
@@ -1465,6 +1466,7 @@ group "default" {
     "nagios-1523-mock",
     "nagios-2214-mock",
     "nagios-xi-mock",
+    "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
@@ -1581,6 +1583,7 @@ group "default" {
     "nuuo-mock",
     "nuuo-nvrmini2-11523-mock",
     "nuuo-nvrmini2-5674-mock",
+    "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
     "obm-mock",
     "ocean12-membership-mock",
@@ -9441,6 +9444,15 @@ target "file-read-honeypot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "file-replication-pro-lfi-mock" {
+  name       = "file-replication-pro-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/file-replication-pro-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/file-replication-pro-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "filemaker-pro-auth-mock" {
   name       = "filemaker-pro-auth-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15895,6 +15907,15 @@ target "nagios-xi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nagios-xi-nagiosim-mock" {
+  name       = "nagios-xi-nagiosim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-nagiosim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-nagiosim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nakid-cms-mock" {
   name       = "nakid-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16926,6 +16947,15 @@ target "nuuo-nvrmini2-5674-mock" {
   context    = "../docker/nuuo-nvrmini2-5674-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-5674-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuuo-nvrmini2-css-parser-mock" {
+  name       = "nuuo-nvrmini2-css-parser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuuo-nvrmini2-css-parser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuuo-nvrmini2-css-parser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
