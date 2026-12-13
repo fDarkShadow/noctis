@@ -9874,6 +9874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
+## wp-filemanager-mock
+- wp-filemanager/wordpress-wp-filemanager-file-download
+
 ## wp-flagem-cid-xss-mock
 - wordpress-flagem/flagem-flagit-cid-xss
 
