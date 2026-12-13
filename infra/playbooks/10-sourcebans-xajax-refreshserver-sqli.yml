@@ -1,0 +1,10 @@
+---
+- name: "SourceBans xajax RefreshServer argument SQL injection"
+  hosts: sourcebans_xajax_refreshserver_sqli
+  gather_facts: false
+  vars:
+    cve_id: "xajax-refreshserver-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sourcebans/xajax-refreshserver-sqli.yaml"
+  roles:
+    - common_docker

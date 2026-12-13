@@ -6227,6 +6227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
 
+## sourcebans-xajax-mock
+- sourcebans/xajax-refreshserver-sqli
+
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 

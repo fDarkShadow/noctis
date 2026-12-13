@@ -2200,6 +2200,7 @@
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",
   "sophos-web-appliance/CVE-2013-2641.yaml": "d9f516d41fa15f92f0aa9822b2922f83299a8231bd38026d0a6198dbdfc5f7bd",
   "sophos-web-appliance/CVE-2013-4983.yaml": "aac756bbb8535a220b098ee90e890a974dfbee69dcb7a29621a2714def23c576",
+  "sourcebans/xajax-refreshserver-sqli.yaml": "e486932116ea5e363ba420d0b947bc472a05d8370480edbad6757e276c35fc2d",
   "spamass-milter/CVE-2010-1132.yaml": "8863a44a7c4863ecb40596678e590960bf049ec9c07e28d40746012e7409bf59",
   "specview/CVE-2012-5972.yaml": "5b8e355bbff6f06be15c78c595119bd09495ed18a8660f2fdfba2a8c42f8722e",
   "sphider/CVE-2008-5211.yaml": "b72de9b0a27577a9b5bb0e023443e82e9bfd5e5c6df74ab75eee44dab8e04217",
