@@ -2307,6 +2307,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
     "sitex-mock",
@@ -23692,6 +23693,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitemagic-smtpl-traversal-mock" {
+  name       = "sitemagic-smtpl-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitemagic-smtpl-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitemagic-smtpl-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

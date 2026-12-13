@@ -7151,6 +7151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteengine-mock
 - siteengine/CVE-2010-4357
 
+## sitemagic-smtpl-traversal-mock
+- sitemagic-cms/sitemagic-smtpl-traversal
+
 ## siteminder-mock
 - siteminder/CVE-2011-4054
 
