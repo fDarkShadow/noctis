@@ -1119,6 +1119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipperz-rpc-rce-mock
+- clipperz/clipperz-rpc-rce
+
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 
@@ -3338,6 +3341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jobprofile-mock
 - joomla/jobprofile-id-sqli
 
+## joomla-jomsocial-mock
+- joomla/joomla-jomsocial-ajaxuploadavatar-code-execution
+
 ## joomla-jomtube-mock
 - joomla-jomtube/joomla-jomtube-id-sqli
 
@@ -4351,6 +4357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-mytabs-mock
 - mybb/mytabs-tab-sqli
+
+## mybb-search-sqli-mock
+- mybb/mybb-search-keywords-sqli-aug14
 
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
