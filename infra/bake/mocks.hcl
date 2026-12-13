@@ -871,6 +871,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fckeditor-connectors-mock",
+    "fckeditor-spellchecker-xss-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -11193,6 +11194,15 @@ target "fckeditor-connectors-mock" {
   context    = "../docker/fckeditor-connectors-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fckeditor-connectors-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fckeditor-spellchecker-xss-mock" {
+  name       = "fckeditor-spellchecker-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-spellchecker-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-spellchecker-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
