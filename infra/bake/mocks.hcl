@@ -1174,6 +1174,7 @@ group "default" {
     "joomla-bfquiz-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
+    "joomla-com-boss-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -1548,6 +1549,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
@@ -1822,6 +1824,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
+    "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
@@ -2122,6 +2125,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -13541,6 +13545,15 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-boss-controller-lfi-mock" {
+  name       = "joomla-com-boss-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-boss-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-boss-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-car-mock" {
   name       = "joomla-com-car-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16886,6 +16899,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "multicms-lng-lfi-mock" {
+  name       = "multicms-lng-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multicms-lng-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multicms-lng-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multilingual-ecommerce-lfi-mock" {
   name       = "multilingual-ecommerce-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19338,6 +19360,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orangehrm-plugincontroller-lfi-mock" {
+  name       = "orangehrm-plugincontroller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orangehrm-plugincontroller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orangehrm-plugincontroller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22021,6 +22052,15 @@ target "quick-polls-mock" {
   context    = "../docker/quick-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quick-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quickphp-traversal-mock" {
+  name       = "quickphp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickphp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickphp-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

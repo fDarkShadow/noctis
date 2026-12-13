@@ -3659,6 +3659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
 
+## joomla-com-boss-controller-lfi-mock
+- joomla-com-boss/joomla-com-boss-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
@@ -4795,6 +4798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multicms-lng-lfi-mock
+- multicms/multicms-lng-local-file-inclusion
+
 ## multilingual-ecommerce-lfi-mock
 - multilingual-ecommerce/multilingual-ecommerce-lang-lfi
 
@@ -5643,6 +5649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
+
+## orangehrm-plugincontroller-lfi-mock
+- orangehrm/plugincontroller-path-lfi
 
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
@@ -6564,6 +6573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
+
+## quickphp-traversal-mock
+- quickphp/quickphp-directory-traversal
 
 ## quickshare-ftp-traversal-mock
 - quickshare/quickshare-ftp-retr-directory-traversal
