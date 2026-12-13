@@ -663,6 +663,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "extcalendar-mock",
     "extent-rbs-mock",
     "extplorer-login-mock",
     "extropia-webstore-mock",
@@ -8438,6 +8439,15 @@ target "expressionengine-mock" {
   context    = "../docker/expressionengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expressionengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extcalendar-mock" {
+  name       = "extcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
