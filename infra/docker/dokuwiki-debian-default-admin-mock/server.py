@@ -41,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         return ""
 
     def _dwcookie(self):
-        return "DW" + hashlib.md5(self._sid().encode()).hexdigest()[:8] in (self.headers.get("Cookie") or "")
+        return "DW" + hashlib.md5(self._sid().encode()).hexdigest() in (self.headers.get("Cookie") or "")
 
     def do_GET(self):
         u = urlsplit(self.path)
@@ -69,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
         if ok:
             AUTH.add(sid)
             return self._send(302, "", [("Location", "doku.php?id=start"),
-                                        ("Set-Cookie", "DW%s=%s; path=/" % (hashlib.md5(sid.encode()).hexdigest()[:8], rnd(20)))])
+                                        ("Set-Cookie", "DW%s=%s; path=/" % (hashlib.md5(sid.encode()).hexdigest(), rnd(20)))])
         self._send(200, "<html><body>Wrong password <a href=\"?do=login\">Log In</a></body></html>")
 
 

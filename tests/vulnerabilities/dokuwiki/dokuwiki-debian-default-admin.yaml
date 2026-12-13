@@ -120,7 +120,7 @@ steps:
     store_as: b2
     code: |
       let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
-      let m = eregmatch("(DW[0-9a-z]+=[0-9a-zA-Z%]+);", b);
+      let m = eregmatch("(DW[0-9a-f]{32}=[0-9a-zA-Z%]+);", b);
       #{ ck: if m.len() > 1 { "; " + m[1] } else { "" } }
 
   - id: start-after-control
@@ -144,7 +144,7 @@ steps:
     store_as: b3
     code: |
       let b = if type_of(def.banner) == "string" { def.banner } else { "" };
-      let m = eregmatch("(DW[0-9a-z]+=[0-9a-zA-Z%]+);", b);
+      let m = eregmatch("(DW[0-9a-f]{32}=[0-9a-zA-Z%]+);", b);
       #{ ck: if m.len() > 1 { "; " + m[1] } else { "" } }
 
   - id: start-after-default
