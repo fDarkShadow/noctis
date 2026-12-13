@@ -1,0 +1,111 @@
+# MyBB MyStatus plugin statid parameter SQL injection (error based)
+#
+# The MyStatus plugin for MyBB passes the "statid" parameter of process-mystatus.php to a query without escaping it, so a single
+# quote makes MyBB stop with its SQL error page ("MyBB has experienced an internal SQL error and cannot
+# continue." followed by the MySQL error).
+#
+# Detection (benign, read-only): for the web root, /forum and /mybb, GET process-mystatus.php?action=delete&statid=%27SQLi and look for both
+# messages, then send the same request with a harmless value (statid=1) as a control: the messages must be absent
+# there. QoD 70 (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with the two messages; the feed also requires the
+# control request to come back without them, so a page that always prints a SQL error is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_mybb_mystatus_plugin_statid_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: 02653077-bc37-4fe1-86c9-ca12fbea3d0d
+name: "MyBB MyStatus plugin statid parameter SQL injection"
+description: |
+  Tests the MyStatus plugin for MyBB for the unauthenticated SQL injection in the statid parameter of process-mystatus.php. In
+  the web root, /forum and /mybb, the feed sends statid with a single quote and looks for the MyBB SQL error page
+  ("MyBB has experienced an internal SQL error and cannot continue." and "You have an error in your SQL
+  syntax"). A control request with a harmless statid value must not show the error, so a page that prints the same
+  error on every request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [mybb, mybb-plugin, mystatus, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=mybb+mystatus"
+  # OpenVAS/Greenbone NASL 2011/gb_mybb_mystatus_plugin_statid_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/forum"}
+        - {dir: "/mybb"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/process-mystatus.php?action=delete&statid=%27SQLi"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == "" && r.status != 0'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains("MyBB has experienced an internal SQL error and cannot continue.") && b.contains("You have an error in your SQL syntax") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/process-mystatus.php?action=delete&statid=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("MyBB has experienced an internal SQL error") && !b.contains("You have an error in your SQL syntax") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "MyBB MyStatus plugin statid parameter SQL injection"
+        description: "An unauthenticated request to MyBB process-mystatus.php with a single quote in the statid parameter made MyBB stop with its internal SQL error page (the MyStatus plugin put the value in a query), while the same request with a harmless value did not: the parameter reaches the SQL query unescaped, so an attacker can read the forum database, user password hashes included."
+        remediation: "Update or remove the MyStatus plugin, or make it cast the statid parameter to an integer before building its query."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/process-mystatus.php?action=delete&statid='SQLi returned the MyBB internal SQL error page; the control with statid=1 did not"
+      stop: true
