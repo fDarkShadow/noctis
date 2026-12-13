@@ -3350,6 +3350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
 
+## lasernet-cms-sqli-mock
+- lasernet-cms/index-id-sqli
+
 ## ldap-mock
 - general/ldap-anonymous-bind
 
