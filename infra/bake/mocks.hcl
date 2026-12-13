@@ -557,6 +557,7 @@ group "default" {
     "delegate-mock",
     "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
+    "dell-foundation-services-service-tag-disclosure-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
@@ -8114,6 +8115,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-foundation-services-service-tag-disclosure-mock" {
+  name       = "dell-foundation-services-service-tag-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-foundation-services-service-tag-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-foundation-services-service-tag-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

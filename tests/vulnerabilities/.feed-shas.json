@@ -590,6 +590,7 @@
   "delegate/CVE-2005-0861.yaml": "bdc17da9c13435b6da34323547fd7680a00c84a4f33edb3c03ea91e590d63f8e",
   "dell-drac/dell-drac-default-credentials.yaml": "c7b7fba2c8672ca64a5ca3211243d3fdc9ec888d03c499303464a4137a685ba0",
   "dell-equallogic/CVE-2013-3304.yaml": "b9b51070403b9eb4bd988580e91ec085ce893fb9264c6084c5427ae15f9dd4ef",
+  "dell-foundation-services/dell-foundation-services-service-tag-disclosure.yaml": "036db55eae2d8578dbea4a80a9c337a79e037c1236d8352ee196c51ee4763d74",
   "dell-kvm/default-credentials.yaml": "dfbd4b65c51590c48d2638e8143b8e16a60529cc42b700523ec6b81878501724",
   "dell-laser-mfp/CVE-2018-15748.yaml": "8a01314a0bea539118b1f0f8801e82db1653addb133447836df67b0a83d2dcc5",
   "dell-omsa/CVE-2012-6272.yaml": "9c066e8b9cb10670df912958eecf9cc025b638ef09fe7fe78560848011f66e88",
