@@ -3241,6 +3241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
 
+## idoit-lang-mock
+- idoit/idoit-lang-lfi
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 
