@@ -70,7 +70,7 @@ steps:
     var_name: ctrl_hit
     var_value: false
 
-  - id: read-debug
+  - id: read-page
     action: http_request
     method: GET
     path: "{{t.d}}{{t.f}}"
@@ -80,7 +80,7 @@ steps:
     timeout_secs: 10
     store_as: page_r
 
-  - id: debug-content
+  - id: page-content
     action: match
     source: page_r.body
     pattern: "<title>APC(u)? INFO"
@@ -123,7 +123,7 @@ steps:
     on_match:
       finding:
         title: "APC / APCu INFO page accessible"
-        description: "An unauthenticated request for {{t.d}}{{t.f}} returned an APC / APCu INFO page (it carries the title 'APC INFO' or 'APCu INFO'), while a request for an absent file in the same directory did not. The page lists the cache contents, configuration and PHP version."
+        description: "An unauthenticated request for {{t.d}}{{t.f}} returned an APC / APCu INFO page (it carries the title 'APC INFO' or 'APCu INFO'), while a request for an absent file in the same directory did not."
         remediation: "Remove apc.php (and copies named index.php, apcu.php or apcinfo.php) from the web root, or restrict it to administrator addresses."
         confidence_delta: 0.55
         qod: 75

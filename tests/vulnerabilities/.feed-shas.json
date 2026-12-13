@@ -2170,7 +2170,7 @@
   "photopost/CVE-2005-0274.yaml": "e1deaa0dd32274f7f463c2278492aba8cfa43611f76a57168eb77e1c10d827dc",
   "php-address-book/CVE-2009-2608.yaml": "61e2e6199fb65fd8d8f55489a0095195ae68eea27f90c7527753257b5ec907d7",
   "php-address-book/CVE-2012-2903.yaml": "853fd3cb6622caa93093445658af9df262c4807fdc5c58bcc7b3bfce2532b9f8",
-  "php-apc/apc-info-page-accessible.yaml": "25e71c10aa8c6aaf77814f3067b9876aa8b9311c59b836b80fd147e6d294b9c1",
+  "php-apc/apc-info-page-accessible.yaml": "d702cfbd26808ab59ecc58c522b904d080c46766d2f8364e89ca1e0d73e54d10",
   "php-bible-search/CVE-2010-2616.yaml": "7180eea1bb2c919c1269933979d13618dd708cb79cd71d2377cc9a502bc4bd93",
   "php-bible-search/CVE-2010-2617.yaml": "fea110ff972f1224c25215c154e6a00f4b70a8279481229a6e4dc2f75e60738e",
   "php-booking-calendar/CVE-2011-5045.yaml": "0b4622a0e7274ea6c56dbedae53a23b2b14d3b56967d01a058f0686fddcab3d9",
