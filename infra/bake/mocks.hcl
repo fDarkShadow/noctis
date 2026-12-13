@@ -1527,6 +1527,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -16140,6 +16141,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paltalk-admin-bot-mock" {
+  name       = "paltalk-admin-bot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paltalk-admin-bot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paltalk-admin-bot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

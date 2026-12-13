@@ -4758,6 +4758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
+## paltalk-admin-bot-mock
+- paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
+
 ## panasonic-camera-mock
 - panasonic-ip-camera/panasonic-ip-camera-default-credentials
 

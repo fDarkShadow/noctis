@@ -1,0 +1,10 @@
+---
+- name: "paltalk-admin-bot-news-wgo-sqli — Paltalk Admin Bot news.php wgo parameter SQL injection"
+  hosts: paltalk_sqli
+  gather_facts: false
+  vars:
+    cve_id: "paltalk-admin-bot-news-wgo-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli.yaml"
+  roles:
+    - common_docker
