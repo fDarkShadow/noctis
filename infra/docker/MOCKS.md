@@ -5555,6 +5555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
 
+## oscommerce-unprotected-admin-mock
+- oscommerce/unprotected-admin
+
 ## oscss-mock
 - oscss/CVE-2011-4713
 

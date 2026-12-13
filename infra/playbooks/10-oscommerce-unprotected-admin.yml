@@ -1,0 +1,10 @@
+---
+- name: "unprotected-admin — osCommerce administration directory not protected"
+  hosts: oscommerce_unprotected_admin
+  gather_facts: false
+  vars:
+    cve_id: "unprotected-admin"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/unprotected-admin.yaml"
+  roles:
+    - common_docker

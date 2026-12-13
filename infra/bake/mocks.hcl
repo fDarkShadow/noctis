@@ -1793,6 +1793,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-unprotected-admin-mock",
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -19013,6 +19014,15 @@ target "oscommerce-session-fixation-mock" {
   context    = "../docker/oscommerce-session-fixation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-unprotected-admin-mock" {
+  name       = "oscommerce-unprotected-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-unprotected-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-unprotected-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
