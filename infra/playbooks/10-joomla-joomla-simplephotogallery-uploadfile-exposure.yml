@@ -1,0 +1,10 @@
+---
+- name: "Joomla! Simple Photo Gallery unauthenticated upload handler exposed"
+  hosts: joomla_simplephotogallery_upload
+  gather_facts: false
+  vars:
+    cve_id: "joomla-simplephotogallery-uploadfile-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-simplephotogallery-uploadfile-exposure.yaml"
+  roles:
+    - common_docker

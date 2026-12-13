@@ -130,6 +130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adh-web-server-variable-cgi-mock
+- adh-web-server/adh-web-server-variable-cgi-config-disclosure
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -359,6 +362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
+
+## apc-nmc-telnet-mock
+- apc-nmc/apc-nmc-telnet-default-credentials
 
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
@@ -797,6 +803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
 
+## broadlight-gateway-getconf-mock
+- broadlight-gateway/broadlight-gateway-getconf
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -1183,6 +1192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
+## codoforum-hybridauth-mock
+- codoforum/codoforum-hybridauth-install-xss
 
 ## codoforum-mock
 - codoforum/CVE-2014-9261
@@ -2715,6 +2727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
+## helpdezk-logo-upload-mock
+- helpdezk/helpdezk-logo-upload-exposure
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
@@ -3315,6 +3330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
+## joomla-contactformmaker-mock
+- joomla-contactformmaker/joomla-contactformmaker-id-sqli
+
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
@@ -3333,6 +3351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-foto-mock
 - joomla/foto-id-categoria-sqli
 
+## joomla-gallery-wd-theme-id-sqli-mock
+- joomla/joomla-gallery-wd-theme-id-sqli
+
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730
 
@@ -3341,6 +3362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
+
+## joomla-informations-sqli-mock
+- joomla/joomla-com-informations-sql-injection
 
 ## joomla-inneradmission-mock
 - joomla/joomla-inneradmission-id-sqli
@@ -3375,6 +3399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
 
+## joomla-joomshopping-wfl-mock
+- joomla/joomla-joomshopping-products-module-sql-injection
+
 ## joomla-jooproperty-mock
 - joomla/jooproperty-product-id-sqli
 
@@ -3395,6 +3422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-maplocator-mock
 - joomla/joomla-com-maplocator-sqli
+
+## joomla-memorix-sqli-mock
+- joomla/joomla-com-memorix-sqli
 
 ## joomla-minitek-faqbook-mock
 - joomla-minitek-faqbook/joomla-minitek-faqbook-sqli
@@ -3435,6 +3465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
+
+## joomla-simplephotogallery-mock
+- joomla/joomla-simplephotogallery-uploadfile-exposure
 
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
@@ -3824,6 +3857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
 
+## loxone-crlf-xss-mock
+- loxone/loxone-dev-cfg-version-crlf-xss
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
@@ -3869,6 +3905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
+
+## maian-gallery-mock
+- maian-gallery/maian-gallery-search-type-sqli
 
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
@@ -7417,6 +7456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vmware-5331-mock
 - vmware/CVE-2016-5331
+
+## vmware-nsx-default-credentials-mock
+- vmware-nsx/vmware-nsx-default-credentials
 
 ## vnc-mock
 - general/vnc-no-auth

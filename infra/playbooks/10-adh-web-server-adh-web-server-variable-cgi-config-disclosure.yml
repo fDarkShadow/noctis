@@ -1,0 +1,10 @@
+---
+- name: "ADH-Web server IP camera configuration disclosure through variable.cgi"
+  hosts: adh_web_variable_cgi
+  gather_facts: false
+  vars:
+    cve_id: "adh-web-server-variable-cgi-config-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/adh-web-server/adh-web-server-variable-cgi-config-disclosure.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "maian-gallery-search-type-sqli — Maian Gallery search_type SQL injection"
+  hosts: maian_gallery_sqli
+  gather_facts: false
+  vars:
+    cve_id: "maian-gallery-search-type-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/maian-gallery/maian-gallery-search-type-sqli.yaml"
+  roles:
+    - common_docker

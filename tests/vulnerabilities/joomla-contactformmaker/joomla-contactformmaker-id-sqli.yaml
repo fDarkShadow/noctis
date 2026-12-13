@@ -1,0 +1,99 @@
+# Joomla! Contact Form Maker component com_contactformmaker id parameter SQL injection (no CVE)
+#
+# The id parameter of index.php?option=com_contactformmaker&view=contactformmaker is placed in an SQL query without
+# sanitising, so a single quote breaks the query and the page prints the database error ("You have an error in your
+# SQL syntax;") together with the injected text.
+#
+# Detection (QoD 75): id=1'<random token> must answer with the MySQL syntax error and echo the token (the error text
+# quotes the injected value); the same request with id=1 (no quote, no token) must not show the error, so catch-all
+# servers that always print the error are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_joomla_contact_form_maker_sql_inj_vuln.nasl (GPL-2.0-only). Improvements
+# over the NVT: random token instead of a fixed marker, no-quote control request, and /joomla is probed too.
+uid: 94231ea5-5791-4ce5-be7d-4cde7038666a
+name: "Joomla! Contact Form Maker component id SQL injection"
+description: |
+  The Contact Form Maker component for Joomla! places the id parameter of the contactformmaker view in an SQL query
+  without sanitising it, so a single quote breaks the query.
+
+  This check requests index.php?option=com_contactformmaker&view=contactformmaker with id=1' followed by a random
+  token under the web root and /joomla, and reports the component when the reply shows the MySQL error "You have an
+  error in your SQL syntax;" and echoes the token. The same request with id=1 must not show the error, so servers that
+  always print the error are not reported.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, contactformmaker, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ t: "NOCTIS" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?option=com_contactformmaker&view=contactformmaker&id=1%27{{g.t}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      #{ ok: stridx(b, "You have an error in your SQL syntax;") >= 0 && stridx(b, g.t) >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET {{dir}}/index.php?option=com_contactformmaker&view=contactformmaker&id=1 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && strlen(b) > 0 && stridx(b, "You have an error in your SQL syntax;") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla! Contact Form Maker component id SQL injection"
+        description: "A single quote in the id parameter of the com_contactformmaker view broke the SQL query and the page printed the MySQL error 'You have an error in your SQL syntax;' with the injected token, while the same request without the quote did not."
+        remediation: "Remove or update the Contact Form Maker component, or put a filtering layer in front of the com_contactformmaker views."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/index.php?option=com_contactformmaker&view=contactformmaker&id=1' returned the MySQL error 'You have an error in your SQL syntax;' and echoed the token; id=1 did not"
+      stop: true

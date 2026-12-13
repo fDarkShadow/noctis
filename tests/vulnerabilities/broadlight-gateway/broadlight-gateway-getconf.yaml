@@ -1,0 +1,103 @@
+# Broadlight Residential Gateway — unauthenticated configuration (credentials) disclosure via getconf.cgi
+#
+# The web interface of the Broadlight Residential Gateway (DI3124) serves /cgi-bin/getconf.cgi to anyone, and
+# the XML it returns holds the gateway account name and password.
+#
+# Detection (QoD 70, read-only): GET / must show the "Broadlight Residential Gateway" page title, then
+# GET /cgi-bin/getconf.cgi must return both a <username> and a <password> element, while a control request to
+# a random script in /cgi-bin/ must not (a server that answers every URL the same way is not reported).
+# The credential values are never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_broadlight_residential_gateway_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request rules out catch-all servers.
+uid: 3f4e442e-2d07-483f-a9a4-916a5066897f
+name: "Broadlight Residential Gateway getconf.cgi credentials disclosure"
+description: |
+  The Broadlight Residential Gateway web interface returns its configuration, including the account name and
+  password, from /cgi-bin/getconf.cgi without requiring authentication.
+
+  This check requests the root page and looks for the gateway title, then requests /cgi-bin/getconf.cgi and
+  looks for username and password elements in the reply. A control request to a random script of /cgi-bin/
+  must not return them. The credential values are not stored in the finding. Nothing is written to the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [broadlight, gateway, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2015/gb_broadlight_residential_gateway_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/cgi-bin/noctis" + rand_hex(6) + ".cgi" }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-conf
+    action: set_var
+    var_name: conf
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: home
+
+  - id: getconf
+    action: http_request
+    method: GET
+    path: "/cgi-bin/getconf.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "home.status == 200 && type_of(home.body) == \"string\" && stridx(home.body, \"title>Broadlight Residential Gateway<\") >= 0"
+    store_as: conf
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "conf.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |b| type_of(b) == "string" && eregmatch("<username>.*</username>", b).len() > 0 && eregmatch("<password>.*</password>", b).len() > 0;
+      #{ ok: home.status == 200 && type_of(home.body) == "string" && stridx(home.body, "title>Broadlight Residential Gateway<") >= 0 && conf.status == 200 && hit.call(conf.body) && ctl.status > 0 && !hit.call(ctl.body) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Broadlight Residential Gateway getconf.cgi credentials disclosure"
+        description: "The Broadlight Residential Gateway returned its configuration, with account name and password elements, from /cgi-bin/getconf.cgi without authentication."
+        remediation: "Restrict access to the gateway web interface and apply the vendor fix; change the exposed credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/getconf.cgi returned username and password elements (values not recorded)"
+      stop: true

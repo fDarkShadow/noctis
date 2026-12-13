@@ -1,0 +1,10 @@
+---
+- name: "HelpDEZK Community exposed logo upload folder (unauthenticated upload)"
+  hosts: helpdezk_logo_upload_exposure
+  gather_facts: false
+  vars:
+    cve_id: "helpdezk-logo-upload-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/helpdezk/helpdezk-logo-upload-exposure.yaml"
+  roles:
+    - common_docker
