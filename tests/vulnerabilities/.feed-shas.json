@@ -994,6 +994,7 @@
   "general/ftp-client-config-files-exposed.yaml": "056075c7a0f0a96c4aa0848b005e78657a4a9b56e30854b856a9feda6c518929",
   "general/hadoop-yarn-exposed.yaml": "f5d3943d5fbde8d525e63135b3239d3efee813e42385092b64893b0d5675214c",
   "general/home-folder-ssh-files-exposed.yaml": "0986a6c2e997422ffa4c2581cbce50207bfaf1c22d4241ff7d7a6604fd0cabc5",
+  "general/http-cleartext-credentials-submit.yaml": "60bd4865ef80cde27e9946d7dcd40c795947cb7eade7d47dd6a7fb8c15f0997b",
   "general/http-cookie-httponly-attribute.yaml": "b1e051dd098d3d285f5d8c925ca5ff958b77d6f7ce4097f000bd8f3e3a2931c5",
   "general/http-cookie-secure-attribute.yaml": "cd314c3322076530d560f24973bf9fd47e8b27b52b16ebb6318d201e156ec5e4",
   "general/http-security-headers.yaml": "2565bbdbc23e27c0544b77c92910594a0898cb29b35477dbd6318b0137f9fbd4",
