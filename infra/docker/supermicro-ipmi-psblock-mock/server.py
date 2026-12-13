@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Supermicro IPMI/BMC mock. SMIPMI_MODE: vuln (/PSBlock, /PSStore, /PMConfig.dat, /wsman/simple_auth.passwd serve the
-ADMIN password), patched (the files answer 404), echo (every path answers the file -> the random-path control suppresses)."""
+"""Supermicro IPMI/BMC mock. SMIPMI_MODE: vuln (/PSBlock serves the
+ADMIN password, the other files answer 404), patched (the files answer 404), echo (every path answers the file -> the random-path control suppresses)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
