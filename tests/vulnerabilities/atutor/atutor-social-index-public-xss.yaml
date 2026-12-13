@@ -1,0 +1,101 @@
+# ATutor — reflected cross-site scripting in the friend search of mods/_standard/social/index_public.php
+#
+# The public page of the social networking module of ATutor prints the value of a search_friends_<n> form field into
+# the page without escaping it, so a quote followed by a script tag in it runs in the visitor's browser.
+#
+# Detection (QoD 70, read-only): under the web root, /ATutor and /atutor, POST
+# <dir>/mods/_standard/social/index_public.php with search_friends_<n>=1"><script>alert('noctis<random>')</script>
+# &search=Search&rand_key=<n> must answer 200 with the quote and script tag unescaped, as the source checks. The same
+# body sent to a page that does not exist in the same directory must not return the tag (a server that echoes any
+# POST body is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_atutor_mult_vuln.nasl (GPL-2.0-only), its XSS part.
+# Improvement over the NASL: the payload carries a random marker and a control request rules out echo servers.
+uid: 2a7a3fa4-dcb5-40db-98b7-4a0ab6c7a4f2
+name: "ATutor social module index_public.php reflected cross-site scripting"
+description: |
+  The public page of the ATutor social networking module (mods/_standard/social/index_public.php) reflects its
+  search_friends_<n> form field into the reply without escaping it, which allows cross-site scripting.
+
+  This check posts to that page under the web root, /ATutor and /atutor with a field value that closes an attribute
+  and adds a script tag carrying a random marker. The issue is reported when the reply is HTTP 200 and returns the
+  quote and script tag unescaped, while the same body posted to a page that does not exist does not return it.
+  Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [atutor, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_atutor_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      let n = rand_int(100000, 999999);
+      let t = "\"><script>alert('" + m + "')</script>";
+      #{ tag: t, body: "search_friends_" + n + "=1" + t + "&search=Search&rand_key=" + n, ctl: "noctis-absent-" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/ATutor", "/atutor"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: POST
+    path: "{{base}}/mods/_standard/social/index_public.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{base}}/mods/_standard/social/{{sc.ctl}}.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ATutor social module index_public.php reflected cross-site scripting"
+        description: "A POST to mods/_standard/social/index_public.php with a quote and a script tag in a search_friends field returned them unescaped, while the same body posted to a page that does not exist did not: the field is reflected and the page is open to cross-site scripting."
+        remediation: "Update ATutor to a release that escapes the friend search field, or disable the social networking module."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{base}}/mods/_standard/social/index_public.php reflected the script tag of search_friends_<n> unescaped"
+      stop: true

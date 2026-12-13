@@ -558,6 +558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
+## atutor-social-index-public-xss-mock
+- atutor/atutor-social-index-public-xss
+
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
 
