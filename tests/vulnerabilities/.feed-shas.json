@@ -2417,6 +2417,7 @@
   "sourcebans/xajax-refreshserver-sqli.yaml": "e486932116ea5e363ba420d0b947bc472a05d8370480edbad6757e276c35fc2d",
   "sourcefire-defense-center/sourcefire-report-cgi-file-lfi.yaml": "1f94e67c9c390d16a7126697dec8d326e1e6fc2ce314d6fbf30ff659fcded249",
   "spamass-milter/CVE-2010-1132.yaml": "8863a44a7c4863ecb40596678e590960bf049ec9c07e28d40746012e7409bf59",
+  "sparkleblog/sparkleblog-journal-id-sqli.yaml": "59755c7b639b259fd158f04945799f2f220b93ac50b601b77b5bea489929efa7",
   "specview/CVE-2012-5972.yaml": "5b8e355bbff6f06be15c78c595119bd09495ed18a8660f2fdfba2a8c42f8722e",
   "sphider/CVE-2008-5211.yaml": "b72de9b0a27577a9b5bb0e023443e82e9bfd5e5c6df74ab75eee44dab8e04217",
   "sphider/CVE-2014-5082.yaml": "0f00a0c595abcfaa5c61703033a653b1e65d02bed769055bd0d6915a3134e279",

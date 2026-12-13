@@ -6882,6 +6882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spark-mock
 - general/spark-master-exposed
 
+## sparkleblog-mock
+- sparkleblog/sparkleblog-journal-id-sqli
+
 ## specview-mock
 - specview/CVE-2012-5972
 
