@@ -1,0 +1,116 @@
+# PHPads 2.0 — ads.dat credential file readable without login (no CVE)
+#
+# PHPads 2.0 keeps its administrator login in ads.dat inside the web root and never denies access to it, so anyone can
+# download the file and read the user= and pass= records (the same flaw lets an attacker act as the administrator).
+#
+# Detection (QoD 75): the installation is recognised by "<title>PHPads" and ">PHPads<" on <dir>/admin.php, then
+# <dir>/ads.dat must answer 200 with both a user=<alnum> and a pass=<alnum> record. Control: a .dat file name that
+# cannot exist must not return such records, so catch-all servers are not reported. The credential values are never
+# put into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_phpads_auth_bypass_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# status checks and an unknown-file control.
+uid: 2b9f6a04-c8d1-4e73-b5a0-91e4d7c3f862
+name: "PHPads ads.dat administrator credential file disclosure"
+description: |
+  PHPads 2.0 stores the administrator login in ads.dat inside the web root without protecting it, so anyone can read
+  the user and password records and take over the administration.
+
+  This check looks for the PHPads admin page under the web root, /phpads and /ads, then requests ads.dat in that
+  directory and reports the installation when the file holds user= and pass= records. A .dat file that cannot exist
+  must not return such records, so servers that answer every request are not reported. The credential values are
+  not kept in the finding.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [phpads, php, credential-disclosure, authentication-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".dat" }
+    store_as: g
+
+  - id: init-admin
+    action: set_var
+    var_name: admin
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/phpads", "/ads"]
+
+  - id: init-ads
+    action: set_var
+    var_name: ads
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: admin-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: admin
+
+  - id: ads-file
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "type_of(admin.body) == \"string\" && stridx(admin.body, \"<title>PHPads\") >= 0 && stridx(admin.body, \">PHPads<\") >= 0"
+    path: "{{dir}}/ads.dat"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ads
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ads.body) == "string" { ads.body } else { "" };
+      #{ ok: ads.status == 200 && ereg("user=[0-9a-zA-Z]+", b) && ereg("pass=[0-9a-zA-Z]+", b) }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "{{dir}}/{{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !(ereg("user=[0-9a-zA-Z]+", b) && ereg("pass=[0-9a-zA-Z]+", b)) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PHPads ads.dat administrator credential file disclosure"
+        description: "The PHPads installation served ads.dat without a login and the file holds user= and pass= records, while a .dat file that does not exist returned no such records."
+        remediation: "Remove or replace PHPads, move the data file out of the web root or deny access to it in the web server configuration, and change the administrator credentials that were exposed."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/ads.dat on a PHPads installation returned user= and pass= records (values withheld)"
+      stop: true
