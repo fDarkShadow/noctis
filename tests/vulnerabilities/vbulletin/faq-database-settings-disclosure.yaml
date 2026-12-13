@@ -1,0 +1,120 @@
+# vBulletin faq.php — database configuration text disclosed through the FAQ search (3.8.6 and earlier)
+#
+# The FAQ search of vBulletin returns the help entries that match the search words; for the word "database" the
+# entry that documents the database connection settings (Name, Host, Port, Username, Password) is returned to an
+# unauthenticated visitor.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests). For each of the web root, /forum, /vb and /vbulletin:
+#   1. Gate: {dir}/faq.php answers 200 and mentions "vBulletin"; otherwise the directory is skipped.
+#   2. Control: {dir}/faq.php?s=&do=search&q=<random>&match=all&titlesonly=0 must NOT carry the database block, so a
+#      page that always shows it is discarded; an unanswered control withholds the finding.
+#   3. GET {dir}/faq.php?s=&do=search&q=database&match=all&titlesonly=0 must answer 200 with "Database" and the
+#      labels Name:, Host:, Port:, Username: and Password: together. Only the presence of the labels is recorded.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_vBulletin_41875.nasl (GPL-2.0-only).
+# Improvement over the NVT: the product gate and the random-search control; no value of the page is copied into the finding.
+uid: 04c71cbe-47b7-48be-9b97-c6f5418cf57e
+name: "vBulletin faq.php database settings disclosure"
+description: |
+  Detects the information disclosure in the FAQ search of vBulletin 3.8.6 and earlier.
+
+  For the web root and the /forum, /vb and /vbulletin directories, the test checks that faq.php belongs to
+  vBulletin, searches the FAQ for a random word as a control, then searches it for "database". The finding is
+  reported when only the second reply contains the database settings block (the Name, Host, Port, Username and
+  Password labels). The test only reads pages and keeps no value from the reply.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [vbulletin, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/vb", "/vbulletin"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate-faq
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/faq.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/faq.php?s=&do=search&q={{g.w}}&match=all&titlesonly=0"
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, "vBulletin") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: search
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/faq.php?s=&do=search&q=database&match=all&titlesonly=0"
+    condition: 'ctl.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status == 200 && hit.status == 200'
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        stridx(b, "Database") >= 0 && stridx(b, "Name:") >= 0 && stridx(b, "Host:") >= 0 && stridx(b, "Port:") >= 0 && stridx(b, "Username:") >= 0 && stridx(b, "Password:") >= 0
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "vBulletin faq.php database settings disclosure"
+        description: "{{dir}}/faq.php?do=search&q=database returned the database settings entry (Name, Host, Port, Username and Password labels) to an unauthenticated request, while a search for a random word did not: the FAQ search exposes the connection settings text of the forum."
+        remediation: "Upgrade vBulletin to a release later than 3.8.6, or restrict access to faq.php."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/faq.php?s=&do=search&q=database&match=all&titlesonly=0 on port {{port}} returned the database settings labels (Name, Host, Port, Username, Password); a search for a random word did not"
+      stop: true

@@ -8015,6 +8015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-7808-mock
 - vbulletin/CVE-2015-7808
 
+## vbulletin-faq-disclosure-mock
+- vbulletin/faq-database-settings-disclosure
+
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
 
