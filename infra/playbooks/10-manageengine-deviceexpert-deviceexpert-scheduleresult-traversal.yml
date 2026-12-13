@@ -1,0 +1,10 @@
+---
+- name: "deviceexpert-scheduleresult-traversal — ManageEngine DeviceExpert scheduleresult.de directory traversal"
+  hosts: deviceexpert_scheduleresult_traversal
+  gather_facts: false
+  vars:
+    cve_id: "deviceexpert-scheduleresult-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine-deviceexpert/deviceexpert-scheduleresult-traversal.yaml"
+  roles:
+    - common_docker

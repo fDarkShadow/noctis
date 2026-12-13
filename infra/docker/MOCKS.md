@@ -204,6 +204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 
+## ajaxplorer-display-doc-mock
+- ajaxplorer/ajaxplorer-display-doc-local-file-disclosure
+
 ## ajaxplorer-mock
 - ajaxplorer/CVE-2013-6226
 - ajaxplorer/CVE-2013-6227
@@ -1732,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
+
+## deviceexpert-traversal-mock
+- manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
 
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
@@ -8058,6 +8064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tutos-mock
 - tutos/CVE-2008-0149
 
+## tversity-geturl-mock
+- tversity/tversity-geturl-traversal
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
@@ -8744,6 +8753,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
+## wordpress-ajax-category-dropdown-mock
+- wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
+
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
@@ -8836,6 +8848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
+
+## wordpress-register-plus-redux-path-disclosure-mock
+- wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
 
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549

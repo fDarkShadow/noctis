@@ -1,0 +1,10 @@
+---
+- name: "wordpress-register-plus-redux-path-disclosure — Register Plus Redux path disclosure"
+  hosts: wordpress_register_plus_redux_path_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-register-plus-redux-path-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure.yaml"
+  roles:
+    - common_docker

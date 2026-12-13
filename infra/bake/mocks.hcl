@@ -65,6 +65,7 @@ group "default" {
     "airlive-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
+    "ajaxplorer-display-doc-mock",
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
@@ -560,6 +561,7 @@ group "default" {
     "desknow-mock",
     "devana-mock",
     "device42-appliance-manager-mock",
+    "deviceexpert-traversal-mock",
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
@@ -2601,6 +2603,7 @@ group "default" {
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
+    "tversity-geturl-mock",
     "tvt-dvr-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
@@ -2823,6 +2826,7 @@ group "default" {
     "wordpress-8584-mock",
     "wordpress-8801-mock",
     "wordpress-adsense-49713-mock",
+    "wordpress-ajax-category-dropdown-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-annonces-mock",
     "wordpress-asset-manager-52326-mock",
@@ -2854,6 +2858,7 @@ group "default" {
     "wordpress-pma-mod-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
+    "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
@@ -3657,6 +3662,15 @@ target "ajaxplorer-10013-mock" {
   context    = "../docker/ajaxplorer-10013-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ajaxplorer-10013-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajaxplorer-display-doc-mock" {
+  name       = "ajaxplorer-display-doc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajaxplorer-display-doc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajaxplorer-display-doc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8092,6 +8106,15 @@ target "device42-appliance-manager-mock" {
   context    = "../docker/device42-appliance-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/device42-appliance-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deviceexpert-traversal-mock" {
+  name       = "deviceexpert-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deviceexpert-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deviceexpert-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26355,6 +26378,15 @@ target "tutos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tversity-geturl-mock" {
+  name       = "tversity-geturl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tversity-geturl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tversity-geturl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tvt-dvr-mock" {
   name       = "tvt-dvr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28344,6 +28376,15 @@ target "wordpress-adsense-49713-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ajax-category-dropdown-mock" {
+  name       = "wordpress-ajax-category-dropdown-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ajax-category-dropdown-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ajax-category-dropdown-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-alipay-4514-mock" {
   name       = "wordpress-alipay-4514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28620,6 +28661,15 @@ target "wordpress-register-plus-4402-mock" {
   context    = "../docker/wordpress-register-plus-4402-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-4402-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-register-plus-redux-path-disclosure-mock" {
+  name       = "wordpress-register-plus-redux-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-register-plus-redux-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-register-plus-redux-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
