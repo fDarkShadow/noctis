@@ -1025,6 +1025,7 @@ group "default" {
     "httpdasm-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
+    "https-cookie-secure-mock",
     "huawei-hg659-traversal-mock",
     "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
@@ -12278,6 +12279,15 @@ target "httpdx-mock" {
   context    = "../docker/httpdx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "https-cookie-secure-mock" {
+  name       = "https-cookie-secure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/https-cookie-secure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/https-cookie-secure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
