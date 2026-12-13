@@ -1,0 +1,10 @@
+---
+- name: "emby-dir-traversal-linux — Emby Server swagger-ui directory traversal (Linux)"
+  hosts: emby_dir_traversal_linux
+  gather_facts: false
+  vars:
+    cve_id: "emby-dir-traversal-linux"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/emby/emby-dir-traversal-linux.yaml"
+  roles:
+    - common_docker

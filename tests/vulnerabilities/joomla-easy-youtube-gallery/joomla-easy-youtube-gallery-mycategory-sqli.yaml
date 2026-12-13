@@ -1,0 +1,93 @@
+# Joomla Easy Youtube Gallery 1.0.2 mycategory parameter SQL injection (no CVE)
+#
+# The videos view of com_easy_youtube_gallery puts the mycategory parameter into an SQL statement, so a lone quote
+# prints a MySQL syntax error that quotes the submitted value.
+#
+# Detection (QoD 75), under the web root and /joomla:
+#   1. Control: mycategory=1 must answer without an SQL error.
+#   2. mycategory=SQL-INJECTION-TEST' must print "You have an error in your SQL syntax" and echo SQL-INJECTION-TEST
+#      (the NVT's check and extra check).
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joomla_easy_youtube_gallery_sql_injection_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.808059); improvement: plain-value control (the NVT would flag a page that always
+# prints the error).
+uid: bc9fbce3-55b3-43ce-b0cd-40d7cead8dad
+name: "Joomla Easy Youtube Gallery mycategory parameter SQL injection"
+description: |
+  The Easy Youtube Gallery component of Joomla (version 1.0.2) inserts the mycategory parameter of its videos view
+  into an SQL statement without sanitising it.
+
+  This check requests the videos view under the web root and /joomla with a plain mycategory, then with a marker
+  followed by a lone quote, and reports the component when only the quote produces a MySQL syntax error that
+  quotes the marker. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, easy-youtube-gallery, php, mysql, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://extensions.joomla.org/"
+  # OpenVAS/Greenbone NASL 2016/gb_joomla_easy_youtube_gallery_sql_injection_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: adir
+      over: ["", "/joomla"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_easy_youtube_gallery&view=videos&mycategory=1&defaultvideo=9&Itemid=752"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_easy_youtube_gallery&view=videos&mycategory=SQL-INJECTION-TEST%27&defaultvideo=9&Itemid=752"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status > 0 && ctl.status < 500'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let err = "You have an error in your SQL syntax";
+      #{ ok: ctl.status > 0 && ctl.status < 500 && inj.status > 0 && stridx(cb, err) < 0 && stridx(ib, err) >= 0
+            && stridx(ib, "SQL-INJECTION-TEST") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla Easy Youtube Gallery mycategory parameter SQL injection"
+        description: "The mycategory parameter of the Easy Youtube Gallery videos view produced a MySQL syntax error quoting the submitted marker for a lone quote, while a numeric value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Remove or update the Easy Youtube Gallery component, or block access to its videos view."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/index.php?option=com_easy_youtube_gallery&view=videos&mycategory=SQL-INJECTION-TEST' returned a MySQL syntax error quoting the marker; mycategory=1 did not"
+      stop: true

@@ -2093,6 +2093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elog-mock
 - elog/elog-config-file-disclosure
 
+## emby-traversal-mock
+- emby/emby-dir-traversal-linux
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
@@ -3375,6 +3378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
+## joomla-easy-youtube-gallery-mock
+- joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli
+
 ## joomla-easyfaq-sqli-mock
 - joomla/joomla-com-easyfaq-sql-injection
 
@@ -3486,6 +3492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
+
+## joomla-publisher-sqli-mock
+- joomla/joomla-com-publisher-sql-injection
 
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
@@ -3907,6 +3916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
+
+## loxone-default-login-mock
+- loxone/loxone-default-admin-login
 
 ## lucee-mock
 - lucee/CVE-2021-21307
@@ -4979,6 +4991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## opac-kpwinsql-zaznam-mock
+- opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
+
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
 
@@ -5409,6 +5424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
+
+## pfsense-wizard-xml-mock
+- pfsense/pfsense-wizard-xml-dir-traversal
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
@@ -5928,6 +5946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pqi-air-pen-mock
+- pqi-air-pen/pqi-air-pen-exportsettings-disclosure
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
@@ -5966,6 +5987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## projectbutler-mock
 - projectbutler/CVE-2009-2791
+
+## projectsend-4854-mock
+- projectsend/projectsend-actions-log-export
 
 ## projectsend-mock
 - projectsend/CVE-2024-11680
@@ -6028,6 +6052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
+
+## quagga-vty-mock
+- quagga/quagga-vty-no-password
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi
@@ -6330,6 +6357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
+
+## securitydbdata-xml-disclosure-mock
+- general/securitydbdata-xml-disclosure
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -7089,6 +7119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telnet-mock
 - general/telnet-exposed
+
+## telpho10-backup-mock
+- telpho10/backup-credentials-disclosure
 
 ## tematres-mock
 - tematres/tematres-xss-sqli
