@@ -11,16 +11,14 @@
 uid: 2deedf5f-ba04-4457-a5a4-93b3e9baa11a
 name: "LDAP server discloses NT Directory Services information"
 description: |
-  The LDAP server answers an unauthenticated search on the empty base object with entries that carry NT Directory
-  Services (NTDS) information. This reveals how the Active Directory domain controller is organised and helps an
-  attacker plan further queries.
+  The LDAP server answers an unauthenticated search on the empty base object with a directory entry that carries NT
+  Directory Services (NTDS) information, which helps an attacker map the directory.
 
   The test sends a single base-scope search for (objectclass=*) without binding and reports the finding when the
-  reply contains the NTDS marker. A server that refuses the search, or that only echoes the request, is not reported.
+  reply holds a search result entry containing the NTDS marker. A server that only echoes the request is not reported.
 cves: []
 category: exposure
 severity: medium
-cvss: 5.0
 confidence_base: 0.30
 tags: [ldap, active-directory, ntds, exposure, misconfig]
 services: [ldap]
@@ -44,13 +42,13 @@ steps:
   - id: check-ntds
     action: match
     source: ldap.response_hex
-    # BER sequence header, then the ASCII string "NTDS" (4e544453) anywhere in the reply
-    pattern: "^30.*4e544453"
+    # BER sequence, then a searchResEntry (tag 64) followed, byte-aligned, by the ASCII string "NTDS" (4e544453)
+    pattern: "^30(..)*?64(..)*?4e544453"
     condition: "ldap.connected == true"
     on_match:
       finding:
         title: "LDAP server discloses NT Directory Services information"
-        description: "An unauthenticated LDAP search on the empty base object returned directory entries containing NTDS information."
+        description: "An unauthenticated LDAP search on the empty base object returned a search result entry containing the string NTDS."
         remediation: "Require authentication for LDAP searches and restrict what anonymous clients can read on domain controllers."
         confidence_delta: 0.40
         qod: 70
