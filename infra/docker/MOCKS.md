@@ -1852,6 +1852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir645-7389-mock
 - dlink-routers/CVE-2013-7389
 
+## dlink-dir645-getcfg-mock
+- dlink-dir645/dlink-dir645-getcfg-auth-bypass
+
 ## dlink-dir816-15894-mock
 - dlink-dir8xx/CVE-2020-15894
 
@@ -3189,6 +3192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
+## httpcombiner-mock
+- httpcombiner/httpcombiner-web-config-disclosure
+
 ## httpdasm-mock
 - httpdasm/httpdasm-traversal
 
@@ -3823,6 +3829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
+
+## joomla-mac-gallery-mock
+- joomla-mac-gallery/joomla-mac-gallery-file-download
 
 ## joomla-machine-mock
 - joomla/joomla-machine-itemid-sqli
@@ -5745,6 +5754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orion-4493-mock
 - orion/CVE-2009-4493
+
+## oriondb-xss-mock
+- oriondb/web-directory-category-xss
 
 ## ortro-mock
 - ortro/CVE-2009-4519
@@ -8740,6 +8752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikidforum-mock
 - wikidforum/CVE-2012-2099
 
+## wikiwebhelp-links-mock
+- wikiwebhelp/wikiwebhelp-links-configpath-file-inclusion
+
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
 
@@ -9579,6 +9594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
+
+## zingiri-tickets-mock
+- wordpress-zingiri-tickets/zingiri-tickets-log-disclosure
 
 ## ziproxy-2350-mock
 - ziproxy/CVE-2010-2350

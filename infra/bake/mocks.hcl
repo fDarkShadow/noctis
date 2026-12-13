@@ -599,6 +599,7 @@ group "default" {
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
     "dlink-dir645-7389-mock",
+    "dlink-dir645-getcfg-mock",
     "dlink-dir816-15894-mock",
     "dlink-dir816-17507-mock",
     "dlink-dir816-4190-mock",
@@ -1024,6 +1025,7 @@ group "default" {
     "html5-video-player-4534-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
+    "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
@@ -1229,6 +1231,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-lqm-mock",
+    "joomla-mac-gallery-mock",
     "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
@@ -1856,6 +1859,7 @@ group "default" {
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
+    "oriondb-xss-mock",
     "ortro-mock",
     "osclass-52336-mock",
     "osclass-mock",
@@ -2822,6 +2826,7 @@ group "default" {
     "wideimage-5519-mock",
     "wificam-mock",
     "wikidforum-mock",
+    "wikiwebhelp-links-mock",
     "wikiwebhelp-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
@@ -3097,6 +3102,7 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
+    "zingiri-tickets-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
@@ -8480,6 +8486,15 @@ target "dlink-dir645-7389-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir645-getcfg-mock" {
+  name       = "dlink-dir645-getcfg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir645-getcfg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir645-getcfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir816-15894-mock" {
   name       = "dlink-dir816-15894-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12286,6 +12301,15 @@ target "http-put-delete-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "httpcombiner-mock" {
+  name       = "httpcombiner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/httpcombiner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/httpcombiner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "httpdasm-mock" {
   name       = "httpdasm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14113,6 +14137,15 @@ target "joomla-lqm-mock" {
   context    = "../docker/joomla-lqm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-lqm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-mac-gallery-mock" {
+  name       = "joomla-mac-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-mac-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-mac-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19726,6 +19759,15 @@ target "orion-4493-mock" {
   context    = "../docker/orion-4493-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orion-4493-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oriondb-xss-mock" {
+  name       = "oriondb-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oriondb-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oriondb-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28371,6 +28413,15 @@ target "wikidforum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wikiwebhelp-links-mock" {
+  name       = "wikiwebhelp-links-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikiwebhelp-links-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikiwebhelp-links-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wikiwebhelp-mock" {
   name       = "wikiwebhelp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30840,6 +30891,15 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
+}
+
+target "zingiri-tickets-mock" {
+  name       = "zingiri-tickets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zingiri-tickets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zingiri-tickets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-2350-mock" {
