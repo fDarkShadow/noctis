@@ -1,0 +1,10 @@
+---
+- name: "loxone-default-admin-login — Loxone Miniserver default admin login"
+  hosts: loxone_defcred
+  gather_facts: false
+  vars:
+    cve_id: "loxone-default-admin-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/loxone/loxone-default-admin-login.yaml"
+  roles:
+    - common_docker

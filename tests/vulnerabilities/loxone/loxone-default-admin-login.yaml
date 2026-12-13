@@ -1,0 +1,121 @@
+# Loxone Smart Home Miniserver default admin login (admin / admin)
+#
+# The Miniserver authenticates its WebSocket (/ws) with a token-less challenge:
+# GET /jdev/sys/getkey returns a hex key, and the client proves knowledge of
+# "user:password" by sending HMAC-SHA1(key, "user:password") as the
+# Sec-WebSocket-Protocol of the upgrade request. A valid pair makes the server
+# answer 101 Switching Protocols, a wrong one is refused.
+#
+# Detection (QoD 97): fetch the key, send the upgrade request for admin:admin,
+# match the 101 answer. Control: the same request for admin plus a random
+# password must NOT be switched, which excludes a server that accepts any
+# handshake. The upgrade only opens a session; nothing is sent or changed.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_loxone_default_login.nasl (GPL-2.0-only);
+# improvement: random-password control.
+uid: 879a0deb-94cd-4a79-a058-dd9afda965e3
+name: "Loxone Smart Home Miniserver default admin credentials"
+description: |
+  The Loxone Smart Home Miniserver accepts the default account admin with the
+  password admin.
+
+  This check requests the authentication key of the Miniserver
+  (/jdev/sys/getkey), computes the keyed hash of admin:admin and sends it as
+  the protocol of a WebSocket upgrade request to /ws. The finding is reported
+  when the server switches protocols for the default pair while it refuses the
+  same handshake for admin and a random password. The connection is dropped
+  right after the answer; nothing is sent or changed.
+cves: []
+severity: high
+category: default-credentials
+confidence_base: 0.30
+tags: [loxone, miniserver, default-credentials, smart-home]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.loxone.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ pw: rand_str(12), ws: base64_encode(rand_str(16)) }
+
+  - id: init-key
+    action: set_var
+    var_name: key
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ws
+    action: set_var
+    var_name: ws
+    var_value: {connected: false, banner: ""}
+
+  # ── 1. Authentication key ────────────────────────────────────────────────
+  - id: get-key
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/jdev/sys/getkey"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: key
+
+  - id: parse-key
+    action: script
+    code: |
+      let body = if type_of(key.body) == "string" { key.body } else { "" };
+      let m = eregmatch("\"control\": *\"dev/sys/getkey\", *\"value\": *\"([0-9A-Fa-f]+)\"", body);
+      let ok = key.status == 200 && stridx(body, "\"LL\"") >= 0 && m.len() > 1;
+      let k = if ok { m[1] } else { "" };
+      #{ ok: ok, ctl: if ok { hmac_sha1_hex(k, hexstr("admin:" + rnd.pw)) } else { "" },
+         pw: if ok { hmac_sha1_hex(k, hexstr("admin:admin")) } else { "" } }
+    store_as: kk
+
+  # ── 2. Control: admin + random password must not be switched ─────────────
+  - id: ctl
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /ws HTTP/1.1\r\nHost: {{target_host}}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Protocol: {{kk.ctl}}\r\nSec-WebSocket-Key: {{rnd.ws}}\r\n\r\n"
+    condition: "kk.ok"
+    timeout_secs: 10
+    store_as: ctl
+
+  # ── 3. Default pair ──────────────────────────────────────────────────────
+  - id: ws
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /ws HTTP/1.1\r\nHost: {{target_host}}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Protocol: {{kk.pw}}\r\nSec-WebSocket-Key: {{rnd.ws}}\r\n\r\n"
+    condition: 'kk.ok && ctl.connected && type_of(ctl.banner) == "string" && !ereg("^HTTP/1\\.[01] 101", ctl.banner)'
+    timeout_secs: 10
+    store_as: ws
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(ws.banner) == "string" { ws.banner } else { "" };
+      #{ ok: ereg("^HTTP/1\\.[01] 101", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Loxone Miniserver default admin credentials"
+        description: "The Loxone Miniserver switched protocols on its /ws WebSocket for the keyed hash of the default account admin:admin, while it refused the same handshake for admin and a random password."
+        remediation: "Change the password of the admin account of the Miniserver and restrict access to it."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "WebSocket upgrade to /ws with the protocol hash of the default account answered 101 Switching Protocols; the random-password control was refused"
+      stop: true
