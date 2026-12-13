@@ -740,6 +740,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
     "fritzbox-mock",
@@ -9196,6 +9197,15 @@ target "freewebshop-mock" {
   context    = "../docker/freewebshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freewebshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freewebshop-xss-mock" {
+  name       = "freewebshop-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freewebshop-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freewebshop-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
