@@ -2016,6 +2016,7 @@
   "orbis-cms/CVE-2010-2669.yaml": "f92a4e58bbdb56aa9f685e92af8e8a1ad8b47a87a6bab2e919696b4f3dd74f50",
   "orientdb/orientdb-default-credentials.yaml": "b86b2ec03b2cd334f16280b9b84b5adae266f73bec44335938ce777fff069c02",
   "orion/CVE-2009-4493.yaml": "75f7bbe071d6cfcf3c2f29741905adbf028d7685cebca2c2349b6abab8b72cdd",
+  "oriondb/web-directory-category-xss.yaml": "8703a5bbbbb5da144d40a807e60022e3ad5282ddc6deaeb0666110a6871c57d4",
   "ortro/CVE-2009-4519.yaml": "4207f54e4d010958dddd755c42521176051f4439204e32bef61e8775766f18fb",
   "osclass/CVE-2012-0973.yaml": "a98dd85c34fc678b08113a79896cee7187aeed40e938316b03385b337d949c0c",
   "osclass/combine-traversal-config-disclosure.yaml": "26bf9b25d73a92ceffeacfe978971005c37f7f9c0afac212b3a88a5139116ef1",
