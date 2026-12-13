@@ -767,6 +767,7 @@ group "default" {
     "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
+    "efront-lesson-info-xss-mock",
     "efront-mock",
     "efront-pathinfo-mock",
     "efront-save-template-mock",
@@ -10160,6 +10161,15 @@ target "efront-3660-mock" {
   context    = "../docker/efront-3660-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-3660-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-lesson-info-xss-mock" {
+  name       = "efront-lesson-info-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-lesson-info-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-lesson-info-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

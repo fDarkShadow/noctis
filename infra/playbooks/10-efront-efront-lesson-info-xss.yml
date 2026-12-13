@@ -1,0 +1,10 @@
+---
+- name: "efront-lesson-info-xss — eFront lesson_info XSS"
+  hosts: efront_lesson_info_xss
+  gather_facts: false
+  vars:
+    cve_id: "efront-lesson-info-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/efront/efront-lesson-info-xss.yaml"
+  roles:
+    - common_docker

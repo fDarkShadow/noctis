@@ -2363,6 +2363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## efront-3660-mock
 - efront/CVE-2009-3660
 
+## efront-lesson-info-xss-mock
+- efront/efront-lesson-info-xss
+
 ## efront-mock
 - efront/CVE-2010-1918
 
