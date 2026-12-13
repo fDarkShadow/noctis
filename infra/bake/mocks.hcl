@@ -145,6 +145,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
     "artmedic-links-mock",
@@ -287,6 +288,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
+    "buffy-ftp-retr-traversal-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -1439,6 +1441,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
@@ -1497,6 +1500,7 @@ group "default" {
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
     "mongoose-4535-mock",
+    "mongoose-traversal-mock",
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
@@ -1713,6 +1717,7 @@ group "default" {
     "omnistar-mailer-sqli-mock",
     "oncam-ip360-web-mock",
     "onecms-mock",
+    "onehttpd-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
     "online-grades-mock",
@@ -1813,6 +1818,7 @@ group "default" {
     "oscommerce-session-fixation-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -4290,6 +4296,15 @@ target "arsc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "artica-mailattach-mock" {
+  name       = "artica-mailattach-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-mailattach-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-mailattach-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "articlefr-mock" {
   name       = "articlefr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5559,6 +5574,15 @@ target "buffalo-webaxs-password-mock" {
   context    = "../docker/buffalo-webaxs-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffy-ftp-retr-traversal-mock" {
+  name       = "buffy-ftp-retr-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffy-ftp-retr-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffy-ftp-retr-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15874,6 +15898,15 @@ target "mercur-imap-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mereo-traversal-mock" {
+  name       = "mereo-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mereo-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mereo-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metabase-mock" {
   name       = "metabase-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16390,6 +16423,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mongoose-traversal-mock" {
+  name       = "mongoose-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongoose-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongoose-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18323,6 +18365,15 @@ target "onecms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "onehttpd-mock" {
+  name       = "onehttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onehttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onehttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oneorzero-0886-mock" {
   name       = "oneorzero-0886-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19220,6 +19271,15 @@ target "oscss-mock" {
   context    = "../docker/oscss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossim-download-mock" {
+  name       = "ossim-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

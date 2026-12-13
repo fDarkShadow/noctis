@@ -453,6 +453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## artica-mailattach-mock
+- artica/artica-listener-mailattach-traversal
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363
@@ -892,6 +895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## buffalo-webaxs-password-mock
 - buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure
+
+## buffy-ftp-retr-traversal-mock
+- buffy-ftp/buffy-ftp-retr-traversal
 
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
@@ -4461,6 +4467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mercur-imap-mock
 - mercur/CVE-2006-1255
 
+## mereo-traversal-mock
+- mereo/mereo-http-path-traversal
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -4634,6 +4643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
+
+## mongoose-traversal-mock
+- mongoose/mongoose-web-server-directory-traversal
 
 ## monit-default-creds-mock
 - monit/monit-default-credentials
@@ -5301,6 +5313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## onecms-mock
 - onecms/CVE-2010-4877
 
+## onehttpd-mock
+- onehttpd/onehttpd-traversal
+
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
@@ -5615,6 +5630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscss-mock
 - oscss/CVE-2011-4713
+
+## ossim-download-mock
+- alienvault-ossim/ossim-repository-download-traversal
 
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
