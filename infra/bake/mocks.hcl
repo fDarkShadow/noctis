@@ -1927,6 +1927,7 @@ group "default" {
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
+    "thomson-twg-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -19543,6 +19544,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thomson-twg-mock" {
+  name       = "thomson-twg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thomson-twg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thomson-twg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
