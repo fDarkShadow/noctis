@@ -1,0 +1,10 @@
+---
+- name: "link-station-pro-admin-login-sqli-bypass — Link Station Pro admin login SQLi bypass"
+  hosts: link_station_login
+  gather_facts: false
+  vars:
+    cve_id: "link-station-pro-admin-login-sqli-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/link-station-pro/link-station-pro-admin-login-sqli-bypass.yaml"
+  roles:
+    - common_docker
