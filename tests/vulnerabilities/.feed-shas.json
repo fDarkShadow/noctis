@@ -3328,6 +3328,7 @@
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
   "wordpress-silverorchid/wordpress-silverorchid-search-xss.yaml": "714fa45e887bfa5ae38c58423f10eb66897a4509909168cae55a565eaf62139f",
+  "wordpress-simple-popup-images/simple-popup-images-popup-xss.yaml": "f08fdc506220b726c8d5ab8e3493d3bc5abae47bf961b9f2717ef782a56fa251",
   "wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss.yaml": "89ab8b3695ecc68a0d8c72f9546eeaab89f9f3f49ee90bbfbb5be716bb963de9",
   "wordpress-spider-calendar/wordpress-spider-calendar-date-xss.yaml": "79466d27e616d4d56b43ae7cb1788d0a66afa7f654893ea1c5deb0c26ee3d452",
   "wordpress-tagninja/wordpress-tagninja-profile-xss.yaml": "e60e9ff6203477e63718df8a7399bf5767c5e82cead637a94d08b4b2d6269425",
