@@ -1,0 +1,108 @@
+# Joomla! BT Media component (com_bt_media) — SQL injection in the categories parameter (error based)
+#
+# The BT Media component passes the categories[] values of index.php?option=com_bt_media&view=list to a query
+# without escaping them, and a stray quote in Itemid makes the database return its syntax error, which the
+# component prints with the offending text.
+#
+# Detection (QoD 70, read-only): for the web root and /joomla, GET the request below (categories[0]=
+# SQL-INJECTION-TEST, Itemid=') and look for "You have an error in your SQL syntax" together with the
+# SQL-INJECTION-TEST text, "MySQL server" and "bt_media" echoed in the error, as the source does. A control
+# request with plain values (categories[0]=1, Itemid=1) must not show the error, so a page that prints it on
+# every request is not reported. Nothing is read from a table and nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joomla_com_bt_media_sql_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request rules out pages that always print the error.
+uid: d590cb8b-7178-4892-8128-08dcd3722a17
+name: "Joomla! BT Media component categories SQL injection"
+description: |
+  Tests the BT Media component for Joomla! (com_bt_media) for the unauthenticated SQL injection in the
+  categories parameter of index.php?option=com_bt_media&view=list. In the web root and under /joomla, the
+  feed sends a request that makes the database return a syntax error and looks for the error text together
+  with the marker, the database server name and the component name that it echoes. A control request with
+  plain values must not show the error, so a page that prints the same error on every request is not
+  reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomla-component, bt-media, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_joomla_com_bt_media_sql_injection_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/joomla"}
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_bt_media&view=list&categories[0]=SQL-INJECTION-TEST&Itemid=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == "" && r.status > 0'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains("You have an error in your SQL syntax") && b.contains("SQL-INJECTION-TEST") && b.contains("MySQL server") && b.contains("bt_media") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_bt_media&view=list&categories[0]=1&Itemid=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status > 0 && !b.contains("You have an error in your SQL syntax") && !b.contains("SQL-INJECTION-TEST") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Joomla! BT Media component categories SQL injection"
+        description: "An unauthenticated request to index.php?option=com_bt_media with a marker in categories[0] and a stray quote in Itemid returned the database syntax error that echoes the marker, while the same request with plain values did not: the parameters reach the SQL query unescaped, so an attacker can read the Joomla database."
+        remediation: "Update or remove the BT Media component, or make it cast the categories and Itemid values to integers before using it in a query."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/index.php?option=com_bt_media&view=list&categories[0]=SQL-INJECTION-TEST&Itemid=' returned a SQL syntax error; the control with plain values did not"
+      stop: true
