@@ -189,6 +189,7 @@ group "default" {
     "beanshell-telnet-mock",
     "belkin-2307-mock",
     "belkin-mock",
+    "belkin-n150-webproc-mock",
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
@@ -858,6 +859,7 @@ group "default" {
     "ident-bot-4207-mock",
     "ignition-mock",
     "igss-dataserver-mock",
+    "iis-global-asa-mock",
     "ike-aggressive-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
@@ -2391,6 +2393,7 @@ group "default" {
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
+    "zeroshell-render-lfi-mock",
     "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
@@ -4100,6 +4103,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-n150-webproc-mock" {
+  name       = "belkin-n150-webproc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-n150-webproc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-n150-webproc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10093,6 +10105,15 @@ target "igss-dataserver-mock" {
   context    = "../docker/igss-dataserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igss-dataserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-global-asa-mock" {
+  name       = "iis-global-asa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-global-asa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-global-asa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23797,6 +23818,15 @@ target "zeroshell-mock" {
   context    = "../docker/zeroshell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroshell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeroshell-render-lfi-mock" {
+  name       = "zeroshell-render-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeroshell-render-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeroshell-render-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

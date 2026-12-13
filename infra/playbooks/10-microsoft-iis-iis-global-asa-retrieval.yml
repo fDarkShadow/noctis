@@ -1,0 +1,10 @@
+---
+- name: "iis-global-asa-retrieval — IIS global.asa retrieval"
+  hosts: iis_gasa
+  gather_facts: false
+  vars:
+    cve_id: "iis-global-asa-retrieval"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-global-asa-retrieval.yaml"
+  roles:
+    - common_docker

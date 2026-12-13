@@ -598,6 +598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-mock
 - belkin/CVE-2014-2962
 
+## belkin-n150-webproc-mock
+- belkin-n150/belkin-n150-webproc-xss
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
@@ -2692,6 +2695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
+
+## iis-global-asa-mock
+- microsoft-iis/iis-global-asa-retrieval
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -7450,6 +7456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zeroshell-render-lfi-mock
+- zeroshell/zeroshell-kerbynet-render-file-disclosure
 
 ## zervit-mock
 - zervit/CVE-2009-1353
