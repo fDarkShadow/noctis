@@ -601,6 +601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-mock
 - belkin/CVE-2014-2962
 
+## belkin-n150-webproc-mock
+- belkin-n150/belkin-n150-webproc-xss
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
@@ -2692,6 +2695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
+
+## iis-global-asa-mock
+- microsoft-iis/iis-global-asa-retrieval
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -6406,6 +6412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## trendnet-anony-mjpg-mock
+- trendnet/trendnet-camera-anony-mjpg-auth-bypass
+
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials
 
@@ -6601,6 +6610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vicon-mock
 - vicon/CVE-2018-14019
+
+## videoiq-camera-lfi-mock
+- videoiq-camera/local-file-inclusion
 
 ## videoiq-camera-mock
 - videoiq-camera/default-credentials
@@ -7095,6 +7107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-conversionninja-4017-mock
 - wordpress/CVE-2014-4017
 
+## wp-count-per-day-mock
+- wordpress/count-per-day-ajax-vulnerable-release
+
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
@@ -7444,6 +7459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zeroshell-render-lfi-mock
+- zeroshell/zeroshell-kerbynet-render-file-disclosure
 
 ## zervit-mock
 - zervit/CVE-2009-1353

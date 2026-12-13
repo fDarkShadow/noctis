@@ -190,6 +190,7 @@ group "default" {
     "beanshell-telnet-mock",
     "belkin-2307-mock",
     "belkin-mock",
+    "belkin-n150-webproc-mock",
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
@@ -858,6 +859,7 @@ group "default" {
     "ident-bot-4207-mock",
     "ignition-mock",
     "igss-dataserver-mock",
+    "iis-global-asa-mock",
     "ike-aggressive-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
@@ -2053,6 +2055,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
     "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
@@ -2114,6 +2117,7 @@ group "default" {
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
+    "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
     "viewcvs-mock",
     "viewvc-0736-mock",
@@ -2275,6 +2279,7 @@ group "default" {
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
+    "wp-count-per-day-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
@@ -2389,6 +2394,7 @@ group "default" {
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
+    "zeroshell-render-lfi-mock",
     "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
@@ -4107,6 +4113,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-n150-webproc-mock" {
+  name       = "belkin-n150-webproc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-n150-webproc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-n150-webproc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10091,6 +10106,15 @@ target "igss-dataserver-mock" {
   context    = "../docker/igss-dataserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igss-dataserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-global-asa-mock" {
+  name       = "iis-global-asa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-global-asa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-global-asa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20765,6 +20789,15 @@ target "trendnet-7034-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trendnet-anony-mjpg-mock" {
+  name       = "trendnet-anony-mjpg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-anony-mjpg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-anony-mjpg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trendnet-camera-default-mock" {
   name       = "trendnet-camera-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21308,6 +21341,15 @@ target "vicon-mock" {
   context    = "../docker/vicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "videoiq-camera-lfi-mock" {
+  name       = "videoiq-camera-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/videoiq-camera-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/videoiq-camera-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22755,6 +22797,15 @@ target "wp-conversionninja-4017-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-count-per-day-mock" {
+  name       = "wp-count-per-day-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-count-per-day-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-count-per-day-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-cp-multiview-calendar-mock" {
   name       = "wp-cp-multiview-calendar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23777,6 +23828,15 @@ target "zeroshell-mock" {
   context    = "../docker/zeroshell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroshell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeroshell-render-lfi-mock" {
+  name       = "zeroshell-render-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeroshell-render-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeroshell-render-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

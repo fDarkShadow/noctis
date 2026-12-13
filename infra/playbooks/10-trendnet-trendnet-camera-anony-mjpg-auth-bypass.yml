@@ -1,0 +1,10 @@
+---
+- name: "trendnet-camera-anony-mjpg-auth-bypass — TRENDnet camera unauthenticated /anony/mjpg.cgi video stream"
+  hosts: trendnet_anony_mjpg
+  gather_facts: false
+  vars:
+    cve_id: "trendnet-camera-anony-mjpg-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trendnet/trendnet-camera-anony-mjpg-auth-bypass.yaml"
+  roles:
+    - common_docker
