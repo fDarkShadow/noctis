@@ -1127,6 +1127,7 @@
   "hp-printers/CVE-2002-1048.yaml": "21d1f57935e435c0878fc4bd51f381c645d44b87f9ab525f66f4348b7925e407",
   "hp-printers/CVE-2013-4807.yaml": "e698ae3f1a6e8b539d4fc073d418cccec4b9ba1ec8758e7e6d60ecc81e6e4684",
   "hp-printers/CVE-2017-2741.yaml": "d7ec0a8076e265f202400f6fc3eff648b70127c20fd2f53257abd94c90ba1eb9",
+  "hp-printers/laserjet-info-pages-exposed.yaml": "58faa488390b77e777d874c52e70cfab0176a3a5dc58bd0ef25175ad65025a57",
   "hp-printers/laserjet-password-page-no-auth.yaml": "4bea9140525d79042253994e2e7af49b1d9cce169bfda5952e60c2a62cf73a97",
   "hp-saniq/CVE-2012-2986.yaml": "c0b0143684a38d8c01a4d1dbe2b28a730d045b606e89f6b5d37a6e8bf36d8fbc",
   "hp-saniq/CVE-2012-4361.yaml": "6fc2f3c685c4e711f316a85b720fedb367e9d821bff32d61d45c2d27d46551de",

@@ -1,0 +1,92 @@
+# HP LaserJet information pages exposed without authentication (no CVE)
+#
+# The embedded web server of several HP LaserJet printers serves its "Print Information Pages" page, which links
+# the administrator password setup page (set_config_password.html), to any anonymous visitor. Anyone who can reach the
+# printer can print its configuration pages and reach the unauthenticated setup flow.
+#
+# Detection (QoD 70, read-only): GET /info_specialPages.html?tab=Home&menu=InfoPages must return HTTP 200 with the
+# ">Print Information Pages<" heading and a link to set_config_password.html. Control: the same query on a random
+# absent page must not return both, so a server answering every URL alike is not reported. Nothing is printed or
+# changed on the device.
+#
+# Ported from OpenVAS/Greenbone NASL 2015/gb_hp_laserjet_multiple_vuln.nasl (GPL-2.0-only);
+# improvements: an absent-page control, an HTTP 200 requirement and no dependency on an earlier product detection.
+uid: 46cd0e50-e703-4c60-9c58-da3398df8a1b
+name: "HP LaserJet information pages exposed without authentication"
+description: |
+  The embedded web server of affected HP LaserJet printers serves the "Print Information Pages" page, with a link to
+  the administrator password setup page, to unauthenticated visitors.
+
+  This check requests /info_specialPages.html?tab=Home&menu=InfoPages and reports the exposure when the reply is HTTP
+  200 and carries the "Print Information Pages" heading and a link to set_config_password.html, while the same query
+  on a random absent page does not. Nothing is printed or changed on the device.
+cves: []
+severity: medium
+cvss: 5.0
+category: exposure
+confidence_base: 0.30
+tags: [hp, laserjet, printer, exposure, misconfig]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/info_specialPages.html?tab=Home&menu=InfoPages"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html?tab=Home&menu=InfoPages"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, ">Print Information Pages<") >= 0'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: resp.status == 200 && stridx(b, ">Print Information Pages<") >= 0 && stridx(b, "set_config_password.html") >= 0 && ctl.status > 0 && stridx(c, ">Print Information Pages<") < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HP LaserJet information pages exposed without authentication"
+        description: "A request for /info_specialPages.html returned the Print Information Pages page with a link to the administrator password setup page, while the same query on an absent page did not: the printer's information pages are reachable without authentication."
+        remediation: "Set an administrator password on the printer, restrict access to its web interface to a management network, and apply the vendor firmware update."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /info_specialPages.html?tab=Home&menu=InfoPages returned HTTP 200 with the Print Information Pages heading and a set_config_password.html link; the absent-page control did not"
+      stop: true
