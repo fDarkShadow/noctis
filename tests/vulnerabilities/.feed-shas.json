@@ -1333,6 +1333,7 @@
   "mambo-site-server/CVE-2003-1204.yaml": "251e8a40300db1398e1792f81e8869720c14a96abcc2428132f329c815893f55",
   "mambo-site-server/CVE-2003-1205.yaml": "06d691dc5f409d6f0075c2a36f3862d716cd3a472640537764574c41ab2be662",
   "mambo-site-server/CVE-2004-1825.yaml": "42ed9b112f86cb76d57583d518e0feb66c9b6ca6b5aef303345c121841e0ef78",
+  "manageengine-supportcenter-plus/supportcenter-plus-homepage-xss.yaml": "da14096adbf9ceac965d3152696dd2f2b0c986effae62dc9bdced28d408a7404",
   "manageengine/CVE-2011-2757.yaml": "90270504f247a133f8d1543d1d429d3c67af1f8041ace763c58872b13d7fe55d",
   "manageengine/CVE-2011-5105.yaml": "85406f506d652e07a46fd85d7cb10e145c2b2e78da4711e520a50d8c9e824979",
   "manageengine/CVE-2012-1049.yaml": "278a66f35e25bdcadd88a74106a290ebe73936aa1ab52cfde424c66a4d71c5a9",
