@@ -1,0 +1,10 @@
+---
+- name: "Bugs Online help.asp SQL injection"
+  hosts: bugs_online_sqli
+  gather_facts: false
+  vars:
+    cve_id: "sqli-help-asp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugs-online/sqli-help-asp.yaml"
+  roles:
+    - common_docker

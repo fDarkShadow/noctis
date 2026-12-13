@@ -240,6 +240,7 @@ group "default" {
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
+    "bugs-online-sqli-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
     "burden-mock",
@@ -366,6 +367,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "comparison-engine-power-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
     "confluence-26084-mock",
@@ -1343,6 +1345,7 @@ group "default" {
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "nortel-annex-telnet-mock",
+    "nortel-baystack-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -2188,6 +2191,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
+    "webadmin-php-show-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -4586,6 +4590,15 @@ target "bugbear-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bugs-online-sqli-mock" {
+  name       = "bugs-online-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugs-online-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugs-online-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugtracker-net-mock" {
   name       = "bugtracker-net-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5712,6 +5725,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comparison-engine-power-mock" {
+  name       = "comparison-engine-power-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comparison-engine-power-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comparison-engine-power-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14446,6 +14468,15 @@ target "nortel-annex-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-baystack-telnet-mock" {
+  name       = "nortel-baystack-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-baystack-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-baystack-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nortel-webadmin-mock" {
   name       = "nortel-webadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21997,6 +22028,15 @@ target "web-shopper-mock" {
   context    = "../docker/web-shopper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-shopper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webadmin-php-show-mock" {
+  name       = "webadmin-php-show-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webadmin-php-show-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webadmin-php-show-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
