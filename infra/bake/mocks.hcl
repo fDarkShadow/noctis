@@ -1232,6 +1232,7 @@ group "default" {
     "mssql-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
+    "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
     "music-daemon-mock",
     "muster-mock",
@@ -13417,6 +13418,15 @@ target "multiple-dvr-mock" {
   context    = "../docker/multiple-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multiple-dvr-thttpd-traversal-mock" {
+  name       = "multiple-dvr-thttpd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multiple-dvr-thttpd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multiple-dvr-thttpd-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

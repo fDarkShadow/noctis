@@ -3841,6 +3841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## multiple-dvr-thttpd-traversal-mock
+- multiple-dvr/multiple-dvr-thttpd-directory-traversal
+
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
 
