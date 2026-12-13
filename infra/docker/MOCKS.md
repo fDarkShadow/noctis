@@ -2043,6 +2043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
 
+## extcalendar-mock
+- extcalendar/extcalendar-admin-cookie-sqli-auth-bypass
+
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
 

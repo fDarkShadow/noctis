@@ -1,0 +1,10 @@
+---
+- name: "extcalendar-admin-cookie-sqli-auth-bypass — ExtCalendar 2 admin_events.php cookie SQL injection authentication bypass"
+  hosts: extcal_sqli
+  gather_facts: false
+  vars:
+    cve_id: "extcalendar-admin-cookie-sqli-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/extcalendar/extcalendar-admin-cookie-sqli-auth-bypass.yaml"
+  roles:
+    - common_docker
