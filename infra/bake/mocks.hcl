@@ -1082,6 +1082,7 @@ group "default" {
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
+    "joomla-spider-video-player-mock",
     "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -12366,6 +12367,15 @@ target "joomla-session-rce-mock" {
   context    = "../docker/joomla-session-rce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-session-rce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-spider-video-player-mock" {
+  name       = "joomla-spider-video-player-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-spider-video-player-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-spider-video-player-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
