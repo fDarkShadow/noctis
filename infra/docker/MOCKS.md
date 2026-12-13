@@ -2721,6 +2721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## graylog-default-credentials-mock
 - graylog/graylog-default-credentials
 
+## green-packet-router-mock
+- green-packet/green-packet-router-ping-command-injection
+
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 
@@ -6333,6 +6336,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## sato-printers-default-credentials-mock
+- sato-printers/sato-printers-default-credentials
+
 ## saurus-cms-1562-mock
 - saurus-cms/CVE-2015-1562
 
@@ -7101,6 +7107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teampass-26980-mock
 - teampass/CVE-2022-26980
+
+## teampass-default-admin-mock
+- teampass/teampass-default-admin-credentials
 
 ## teampass-mock
 - teampass/CVE-2014-3772

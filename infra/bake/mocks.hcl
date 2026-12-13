@@ -870,6 +870,7 @@ group "default" {
     "graphite-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
+    "green-packet-router-mock",
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
@@ -2038,6 +2039,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
+    "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
@@ -2284,6 +2286,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "teampass-26980-mock",
+    "teampass-default-admin-mock",
     "teampass-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
@@ -10600,6 +10603,15 @@ target "graylog-default-credentials-mock" {
   context    = "../docker/graylog-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/graylog-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "green-packet-router-mock" {
+  name       = "green-packet-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/green-packet-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/green-packet-router-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21043,6 +21055,15 @@ target "saprouter-7093-mock" {
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
+target "sato-printers-default-credentials-mock" {
+  name       = "sato-printers-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sato-printers-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sato-printers-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "saurus-cms-1562-mock" {
   name       = "saurus-cms-1562-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23237,6 +23258,15 @@ target "teampass-26980-mock" {
   context    = "../docker/teampass-26980-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-26980-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teampass-default-admin-mock" {
+  name       = "teampass-default-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-default-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-default-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "green-packet-router-ping-command-injection — Green Packet router ping command injection"
+  hosts: green_packet_ping_injection
+  gather_facts: false
+  vars:
+    cve_id: "green-packet-router-ping-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/green-packet/green-packet-router-ping-command-injection.yaml"
+  roles:
+    - common_docker
