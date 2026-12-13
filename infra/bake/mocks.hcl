@@ -1058,6 +1058,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
+    "linksys-default-admin-password-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
@@ -11891,6 +11892,15 @@ target "linksys-camera-2508-mock" {
   context    = "../docker/linksys-camera-2508-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-camera-2508-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-default-admin-password-mock" {
+  name       = "linksys-default-admin-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-default-admin-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-default-admin-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
