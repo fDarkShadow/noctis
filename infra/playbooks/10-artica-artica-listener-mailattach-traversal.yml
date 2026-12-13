@@ -1,0 +1,10 @@
+---
+- name: "Artica Proxy images.listener.php mailattach directory traversal"
+  hosts: artica_mailattach
+  gather_facts: false
+  vars:
+    cve_id: "artica-listener-mailattach-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/artica/artica-listener-mailattach-traversal.yaml"
+  roles:
+    - common_docker

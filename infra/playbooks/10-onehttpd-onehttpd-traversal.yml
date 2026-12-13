@@ -1,0 +1,10 @@
+---
+- name: "onehttpd-traversal — OneHTTPD directory traversal"
+  hosts: onehttpd_traversal
+  gather_facts: false
+  vars:
+    cve_id: "onehttpd-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/onehttpd/onehttpd-traversal.yaml"
+  roles:
+    - common_docker

@@ -145,6 +145,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
     "artmedic-links-mock",
@@ -288,6 +289,7 @@ group "default" {
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
     "buffy-ftp-mock",
+    "buffy-ftp-retr-traversal-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -322,6 +324,7 @@ group "default" {
     "carello-mock",
     "cart-engine-mock",
     "cart32-mock",
+    "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
     "cauposhop-mock",
     "cctiddly-mock",
@@ -1157,6 +1160,7 @@ group "default" {
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
+    "joomla-com-redirect-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -1437,6 +1441,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
@@ -1711,6 +1716,7 @@ group "default" {
     "omnistar-mailer-sqli-mock",
     "oncam-ip360-web-mock",
     "onecms-mock",
+    "onehttpd-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
     "online-grades-mock",
@@ -4288,6 +4294,15 @@ target "arsc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "artica-mailattach-mock" {
+  name       = "artica-mailattach-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-mailattach-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-mailattach-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "articlefr-mock" {
   name       = "articlefr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5569,6 +5584,15 @@ target "buffy-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "buffy-ftp-retr-traversal-mock" {
+  name       = "buffy-ftp-retr-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffy-ftp-retr-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffy-ftp-retr-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugbear-b-1080-mock" {
   name       = "bugbear-b-1080-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5872,6 +5896,15 @@ target "cart32-mock" {
   context    = "../docker/cart32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cart32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cartweaver-adminhelp-lfi-mock" {
+  name       = "cartweaver-adminhelp-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cartweaver-adminhelp-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cartweaver-adminhelp-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13349,6 +13382,15 @@ target "joomla-com-img-controller-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-redirect-lfi-mock" {
+  name       = "joomla-com-redirect-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-redirect-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-redirect-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-videogallery-mock" {
   name       = "joomla-com-videogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15854,6 +15896,15 @@ target "mercur-imap-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mereo-traversal-mock" {
+  name       = "mereo-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mereo-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mereo-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metabase-mock" {
   name       = "metabase-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18300,6 +18351,15 @@ target "onecms-mock" {
   context    = "../docker/onecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/onecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "onehttpd-mock" {
+  name       = "onehttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onehttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onehttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

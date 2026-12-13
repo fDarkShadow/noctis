@@ -1,0 +1,13 @@
+---
+- name: "buffy-ftp-retr-traversal — Buffy FTP server RETR directory traversal"
+  hosts: buffy_ftp_retr_traversal
+  gather_facts: false
+  # The passive data port 30340 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "buffy-ftp-retr-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/buffy-ftp/buffy-ftp-retr-traversal.yaml"
+  roles:
+    - common_docker

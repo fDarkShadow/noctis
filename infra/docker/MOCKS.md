@@ -453,6 +453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## artica-mailattach-mock
+- artica/artica-listener-mailattach-traversal
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363
@@ -896,6 +899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffy-ftp-mock
 - buffy/buffy-ftp-retr-traversal
 
+## buffy-ftp-retr-traversal-mock
+- buffy-ftp/buffy-ftp-retr-traversal
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
@@ -1005,6 +1011,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cart32-mock
 - cart32/CVE-2004-0675
+
+## cartweaver-adminhelp-lfi-mock
+- cartweaver/cartweaver-adminhelp-lfi
 
 ## cassandra-mock
 - general/cassandra-no-auth
@@ -3607,6 +3616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-img-controller-lfi-mock
 - joomla-com-img/joomla-com-img-controller-lfi
 
+## joomla-com-redirect-lfi-mock
+- joomla/com-redirect-view-lfi
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
@@ -4455,6 +4467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mercur-imap-mock
 - mercur/CVE-2006-1255
 
+## mereo-traversal-mock
+- mereo/mereo-http-path-traversal
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -5294,6 +5309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## onecms-mock
 - onecms/CVE-2010-4877
+
+## onehttpd-mock
+- onehttpd/onehttpd-traversal
 
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
