@@ -3206,6 +3206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
 
+## joomla-com-car-mock
+- joomla/joomla-com-car-markid-sqli
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
@@ -3645,6 +3648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
+## loganalyzer-filter-xss-mock
+- adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
@@ -3671,6 +3677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lotuscms-mock
 - lotuscms/CVE-2011-0518
+
+## lotuscms-post-mock
+- lotuscms/lotuscms-post-page-code-injection
 
 ## lucee-mock
 - lucee/CVE-2021-21307
@@ -3705,6 +3714,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102
+
+## magento-xmlrpc-xxe-mock
+- magento/xmlrpc-xxe-file-read
 
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
@@ -4206,6 +4218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-6936-mock
 - mybb/CVE-2013-6936
+
+## mybb-kingchat-mock
+- mybb/kingchat-username-sqli
 
 ## mybb-mock
 - mybb/CVE-2011-10018

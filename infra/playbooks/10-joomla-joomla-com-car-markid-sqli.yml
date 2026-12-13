@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-car-markid-sqli — Joomla com_car markid SQL injection"
+  hosts: joomla_com_car_markid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-car-markid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-car-markid-sqli.yaml"
+  roles:
+    - common_docker

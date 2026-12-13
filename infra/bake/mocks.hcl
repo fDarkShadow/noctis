@@ -1024,6 +1024,7 @@ group "default" {
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
+    "joomla-com-car-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
@@ -1169,6 +1170,7 @@ group "default" {
     "log4shell-mock",
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
+    "loganalyzer-filter-xss-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1178,6 +1180,7 @@ group "default" {
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
     "lotuscms-mock",
+    "lotuscms-post-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -1189,6 +1192,7 @@ group "default" {
     "macosx-finder-mock",
     "magento-2461-mock",
     "magento-mock",
+    "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
@@ -1353,6 +1357,7 @@ group "default" {
     "mybb-4569-mock",
     "mybb-5277-mock",
     "mybb-6936-mock",
+    "mybb-kingchat-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -11764,6 +11769,15 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-car-mock" {
+  name       = "joomla-com-car-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-car-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-videogallery-mock" {
   name       = "joomla-com-videogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13058,6 +13072,15 @@ target "loganalyzer-3790-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "loganalyzer-filter-xss-mock" {
+  name       = "loganalyzer-filter-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loganalyzer-filter-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loganalyzer-filter-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logrhythm-netmon-mock" {
   name       = "logrhythm-netmon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13136,6 +13159,15 @@ target "lotuscms-mock" {
   context    = "../docker/lotuscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotuscms-post-mock" {
+  name       = "lotuscms-post-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotuscms-post-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotuscms-post-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13235,6 +13267,15 @@ target "magento-mock" {
   context    = "../docker/magento-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magento-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magento-xmlrpc-xxe-mock" {
+  name       = "magento-xmlrpc-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-xmlrpc-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-xmlrpc-xxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14702,6 +14743,15 @@ target "mybb-6936-mock" {
   context    = "../docker/mybb-6936-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-6936-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-kingchat-mock" {
+  name       = "mybb-kingchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-kingchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-kingchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

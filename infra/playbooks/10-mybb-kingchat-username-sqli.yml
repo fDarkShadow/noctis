@@ -1,0 +1,10 @@
+---
+- name: "kingchat-username-sqli — MyBB KingChat username SQL injection"
+  hosts: mybb_kingchat
+  gather_facts: false
+  vars:
+    cve_id: "kingchat-username-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/kingchat-username-sqli.yaml"
+  roles:
+    - common_docker
