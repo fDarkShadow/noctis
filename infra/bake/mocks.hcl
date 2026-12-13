@@ -2063,6 +2063,7 @@ group "default" {
     "plantvisor-mock",
     "play-framework-mock",
     "playsms-mock",
+    "playsms-page-forgot-mock",
     "plesk-4878-mock",
     "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
@@ -21522,6 +21523,15 @@ target "playsms-mock" {
   context    = "../docker/playsms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/playsms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "playsms-page-forgot-mock" {
+  name       = "playsms-page-forgot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/playsms-page-forgot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/playsms-page-forgot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
