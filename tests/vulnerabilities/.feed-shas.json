@@ -2311,6 +2311,7 @@
   "sambar/sambar-default-accounts.yaml": "978832d30c9cfdc7c1eec20735752857e1959ce98748f0b486b9fa9b9088549a",
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",
+  "samsung-ipolis/default-credentials.yaml": "4da9d53923966941469e38a60662a7b23a4412d6dfde3c7086bff855c3596188",
   "samsung-printer/CVE-2012-4964.yaml": "201b8e319f3b7ea81f041208d6206a1058fefe74aea144e62220ab19df2036fd",
   "samsung-srn/CVE-2015-8279.yaml": "d7d1627113da1c15794654fbcc7f1152d7ee6781bd02ec4eee748b62a5bc886e",
   "samsung-syncthru/CVE-2018-14904.yaml": "81bf04d8a8a767e4762312649534756f0899fd20f7912b2e2333cb04cdc5a933",
