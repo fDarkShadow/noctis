@@ -1,0 +1,78 @@
+# RomPager /rom-0 configuration backup disclosure (TP-Link, ZyXEL, D-Link and other routers)
+#
+# Routers built on the RomPager embedded web server serve their compressed configuration backup, which
+# holds the admin password, at /rom-0 without authentication. The backup contains the file names
+# "dbgarea" and "spt.dat".
+#
+# Detection (read-only, QoD 75): GET /rom-0 on a server whose Server header starts with RomPager/ must
+# answer 200 with a body that contains both "dbgarea" and "spt.dat". Control: a random absent path must
+# not return those names, so a server that returns the same body for every URL is not reported. The
+# body is not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_tp_link_rom_0.nasl (OID 1.3.6.1.4.1.25623.1.0.804443,
+# GPL-2.0-only). No CVE applies, so no cvss.
+uid: 32c55e6c-4d79-42b6-b667-deb03ee8df2b
+name: "RomPager /rom-0 router configuration backup disclosure"
+description: |
+  Routers that run the RomPager embedded web server can serve their configuration backup at /rom-0
+  without authentication; the backup holds the administrator password and other settings. The feed
+  requests /rom-0 on a server whose Server header starts with RomPager/ and reports it when the reply is
+  200 and the body contains the backup's "dbgarea" and "spt.dat" entries. A control request for a random
+  path must not return them, so a server that answers every URL alike is not reported. The backup itself
+  is not stored or shown.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [rompager, router, embedded, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openvas.org/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: /rom-0
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/noctis-{{oob_token}}-rom-0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'probe.status == 200'
+    store_as: ctrl
+
+  - id: report
+    action: match
+    source: probe.body
+    pattern: "(?s)(dbgarea.*spt\\.dat|spt\\.dat.*dbgarea)"
+    condition: 'probe.status == 200 && ctrl.status != 0 && ("server" in probe.headers) && stridx(tolower(probe.headers["server"]), "rompager/") == 0 && !(stridx(ctrl.body, "dbgarea") >= 0 && stridx(ctrl.body, "spt.dat") >= 0)'
+    on_match:
+      finding:
+        title: "RomPager router configuration backup (/rom-0) disclosed"
+        description: "GET /rom-0 on a RomPager web server returned 200 with the configuration backup entries 'dbgarea' and 'spt.dat', and a request for a random path did not. The backup holds the administrator password."
+        remediation: "Update the router firmware, disable remote administration, and change the administrator password."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /rom-0 answered 200 with dbgarea and spt.dat on a RomPager server"

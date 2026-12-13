@@ -48,6 +48,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acora-cms-mock
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
+- acora-cms/CVE-2013-4724
 - acora-cms/CVE-2013-4727
 - acora-cms/CVE-2013-4728
 
@@ -898,6 +899,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+- cisco-unity-express/CVE-2013-1120
 
 ## cisco-vg248-telnet-mock
 - cisco-vg248/vg248-telnet-no-password
@@ -1391,6 +1393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir100-7051-mock
 - dlink-routers/CVE-2013-7051
+
+## dlink-dir100-7055-mock
+- dlink-routers/CVE-2013-7055
 
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
@@ -5164,6 +5169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
+
+## rompager-rom0-mock
+- allegro-rompager/rompager-rom-0-config-disclosure
 
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
