@@ -1307,6 +1307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
 
+## collabnet-svn-edge-mock
+- collabnet-svn-edge/version-4-0-11
+
 ## collabtive-mock
 - collabtive/CVE-2010-5284
 - collabtive/CVE-2010-5285
@@ -7572,6 +7575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
+
+## tplink-td-w8951nd-mock
+- tp-link/tplink-td-w8951nd-referer-xss
 
 ## trac-mock
 - trac/CVE-2005-3980

@@ -420,6 +420,7 @@ group "default" {
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
+    "collabnet-svn-edge-mock",
     "collabtive-mock",
     "coloradoftp-mock",
     "comersus-0301-mock",
@@ -2440,6 +2441,7 @@ group "default" {
     "tp-link-3949-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
+    "tplink-td-w8951nd-mock",
     "trac-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
@@ -6663,6 +6665,15 @@ target "coldusergroup-mock" {
   context    = "../docker/coldusergroup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldusergroup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "collabnet-svn-edge-mock" {
+  name       = "collabnet-svn-edge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/collabnet-svn-edge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/collabnet-svn-edge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24732,6 +24743,15 @@ target "tp-link-wr841n-mock" {
   context    = "../docker/tp-link-wr841n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-wr841n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tplink-td-w8951nd-mock" {
+  name       = "tplink-td-w8951nd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tplink-td-w8951nd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tplink-td-w8951nd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "TP-Link TD-W8951ND Referer header reflected cross-site scripting"
+  hosts: tplink_td_w8951nd_xss
+  gather_facts: false
+  vars:
+    cve_id: "tplink-td-w8951nd-referer-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tp-link/tplink-td-w8951nd-referer-xss.yaml"
+  roles:
+    - common_docker
