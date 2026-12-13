@@ -1642,6 +1642,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "moodle-phpcoverage-home-xss-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
@@ -17991,6 +17992,15 @@ target "moodle-mock" {
   context    = "../docker/moodle-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-phpcoverage-home-xss-mock" {
+  name       = "moodle-phpcoverage-home-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-phpcoverage-home-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-phpcoverage-home-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
