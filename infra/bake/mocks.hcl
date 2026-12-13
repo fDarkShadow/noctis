@@ -1843,6 +1843,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "option-cloudgate-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
     "oracle-9ias-0568-mock",
@@ -19643,6 +19644,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "option-cloudgate-mock" {
+  name       = "option-cloudgate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/option-cloudgate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/option-cloudgate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5707,6 +5707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
+## option-cloudgate-mock
+- option-cloudgate/option-cloudgate-partials-exposure
+
 ## oracle-9ias-0562-mock
 - oracle-9ias/CVE-2002-0562
 

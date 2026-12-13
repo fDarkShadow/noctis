@@ -1,0 +1,96 @@
+# Option CloudGate unauthenticated access to the firewall partial (no CVE)
+#
+# The web interface of the Option CloudGate serves its AngularJS template partials/firewall.html to anyone, without a
+# login, which discloses the structure of the administration pages (direct object reference).
+#
+# Detection (QoD 75, non-intrusive: two read-only GET requests):
+#   1. GET /partials/firewall.html must answer 200 with the template keys "navigation.firewall' | i18n",
+#      "firewall.defaultPolicies", "firewall.rebootChanges" and "firewall.staticRouting.editStaticRouting".
+#   2. Control: GET /partials/<random name>.html must not contain those keys, so a server that answers every path with
+#      that page is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_cloudgate_insecure_direct_object_ref_nd_xss_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.808246); improvement: nonexistent-template control and a 200 status requirement.
+uid: 8a2e0e77-f2d5-4a7a-b273-7199daf13f12
+name: "Option CloudGate administration template reachable without authentication"
+description: |
+  The Option CloudGate serves the template partials/firewall.html of its administration interface without
+  authentication, which reveals the administration pages and settings the interface exposes.
+
+  The test requests /partials/firewall.html and reports the finding when a 200 reply holds the firewall template keys
+  of the CloudGate interface. A request for a template name that does not exist must not return those keys. The
+  requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [option, cloudgate, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.option.com/"
+  # OpenVAS/Greenbone NASL 2016/gb_cloudgate_insecure_direct_object_ref_nd_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-fw
+    action: set_var
+    var_name: fw
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/partials/{{g.rnd}}.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: fetch-fw
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/partials/firewall.html"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: fw
+
+  - id: check
+    action: script
+    code: |
+      let f = if type_of(fw.body) == "string" { fw.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let k = "firewall.defaultPolicies";
+      let hit = fw.status == 200 && stridx(f, "navigation.firewall' | i18n") >= 0 && stridx(f, k) >= 0 && stridx(f, "firewall.rebootChanges") >= 0 && stridx(f, "firewall.staticRouting.editStaticRouting") >= 0;
+      #{ ok: hit && ctl.status > 0 && stridx(c, k) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Option CloudGate administration template reachable without authentication"
+        description: "/partials/firewall.html returned the firewall template of the CloudGate interface without authentication, while a template name that does not exist did not."
+        remediation: "Update the CloudGate firmware and restrict access to the web interface to trusted management hosts."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /partials/firewall.html on port {{port}} returned the CloudGate firewall template without authentication"
+      stop: true
