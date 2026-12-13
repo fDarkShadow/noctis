@@ -713,6 +713,7 @@ group "default" {
     "etiko-cms-mock",
     "etomite-mock",
     "etouch-samepage-mock",
+    "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
@@ -9256,6 +9257,15 @@ target "etouch-samepage-mock" {
   context    = "../docker/etouch-samepage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etouch-samepage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "evaria-ecms-poll-config-traversal-mock" {
+  name       = "evaria-ecms-poll-config-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/evaria-ecms-poll-config-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/evaria-ecms-poll-config-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

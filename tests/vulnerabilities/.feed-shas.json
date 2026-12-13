@@ -751,6 +751,7 @@
   "etiko-cms/CVE-2014-8506.yaml": "36c6558224acc6b45495187df4a47cc965151e9a4285294db44d499ebed6c421",
   "etomite/CVE-2006-6048.yaml": "c48df320538db07224b66e8d61efe8dd9add518b22eb3b4830357769e1e12191",
   "etouch-samepage/CVE-2015-2070.yaml": "5f295e8adbd0140b8af4819151a06f60e88e3eef1e3a04890fd8b3bb4a5e7859",
+  "evaria-ecms/evaria-ecms-poll-config-traversal.yaml": "9f3c7039ccf80a12361b8aaf63a61da3eba016990319c73f17a53678b63634cb",
   "event-horizon/CVE-2010-2854.yaml": "36c287d88e0415bfb2aab260c474670a624175f6eb518dbde01aea80f98a9eae",
   "event-horizon/CVE-2010-2855.yaml": "a99c920c4b534927eff20b3c47bdd907db7bb5b233b63bb82c3e23ec5161f893",
   "everfocus/directory-traversal.yaml": "0644cf7596f22bb05a4858bb0444fb1c9783b9baa55d1888450fcb2a0ba66cd1",
