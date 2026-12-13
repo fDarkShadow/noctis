@@ -6144,6 +6144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials
 
+## trendnet-print-server-mock
+- trendnet/trendnet-print-server-auth-bypass
+
 ## trendnet-tv-ip-ptcmd-mock
 - trendnet/tv-ip-ptcmd-rce
 

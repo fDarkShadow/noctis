@@ -1,0 +1,114 @@
+# TRENDnet TE100-P1U print server (firmware 4.11) — configuration pages served without authentication
+#
+# The print server's network configuration page /Network.htm is returned to any client without a
+# login, next to the public status page /StsSys.htm.
+#
+# Detection (QoD 75):
+#   1. GET /StsSys.htm: 200 with ">TRENDNET" and ">Printer" in the body.
+#   2. GET /Network.htm: 200 with ">TRENDNET", "IP Address<" and "DNS Server Address<".
+#   3. Control: a random absent .htm page must not carry the ">TRENDNET" marker, so a server that
+#      answers every path alike is not reported.
+# Read-only: three GET requests.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_trendnet_print_server_authe_bypass_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the absent-path control and the 200 status check.
+uid: d998d8b9-4226-4b3b-a475-2f19df858545
+name: "TRENDnet print server configuration pages served without authentication"
+description: |
+  The web interface of the TRENDnet TE100-P1U print server (firmware 4.11) serves its network
+  configuration page without asking for a login. This check requests /StsSys.htm and /Network.htm
+  without credentials and reports the device when the status page identifies a TRENDnet printer and
+  the network page lists the IP and DNS server addresses. A request for a random absent page must not
+  carry the same marker, so a server that answers every path alike is not reported.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [trendnet, print-server, auth-bypass, no-auth]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2013/gb_trendnet_print_server_authe_bypass_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-sts
+    action: set_var
+    var_name: sts
+    var_value: {status: 0, body: null}
+
+  - id: init-net
+    action: set_var
+    var_name: net
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: probe-status
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/StsSys.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: sts
+
+  - id: probe-network
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/Network.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'sts.status == 200 && type_of(sts.body) == "string" && stridx(sts.body, ">TRENDNET") >= 0 && stridx(sts.body, ">Printer") >= 0'
+    store_as: net
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{rnd.name}}.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'net.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b1 = if type_of(sts.body) == "string" { sts.body } else { "" };
+      let b2 = if type_of(net.body) == "string" { net.body } else { "" };
+      let bc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok1 = sts.status == 200 && stridx(b1, ">TRENDNET") >= 0 && stridx(b1, ">Printer") >= 0;
+      let ok2 = net.status == 200 && stridx(b2, ">TRENDNET") >= 0 && stridx(b2, "IP Address<") >= 0 && stridx(b2, "DNS Server Address<") >= 0;
+      let ctl_clean = ctl.status > 0 && !(ctl.status == 200 && stridx(bc, ">TRENDNET") >= 0);
+      #{ ok: ok1 && ok2 && ctl_clean }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "TRENDnet print server configuration pages served without authentication"
+        description: "The print server's network configuration page /Network.htm was returned without any credentials, while a request for a random absent page did not carry the same content."
+        remediation: "Restrict access to the print server's web interface, set an administrator password and install the latest firmware."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /StsSys.htm identified a TRENDnet printer and GET /Network.htm listed the IP and DNS server addresses without authentication; an absent page did not"
