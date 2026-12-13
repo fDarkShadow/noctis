@@ -1610,6 +1610,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "opac-kpwinsql-zaznam-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-realty-mock",
@@ -1915,6 +1916,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pqi-air-pen-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -17200,6 +17202,15 @@ target "op5-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opac-kpwinsql-zaznam-mock" {
+  name       = "opac-kpwinsql-zaznam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opac-kpwinsql-zaznam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opac-kpwinsql-zaznam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "open-audit-list-xss-mock" {
   name       = "open-audit-list-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19932,6 +19943,15 @@ target "pppblog-search-xss-mock" {
   context    = "../docker/pppblog-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pqi-air-pen-mock" {
+  name       = "pqi-air-pen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pqi-air-pen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pqi-air-pen-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
