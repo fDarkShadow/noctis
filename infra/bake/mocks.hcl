@@ -1143,6 +1143,7 @@ group "default" {
     "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
+    "icy-phoenix-xss-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
     "idoit-lang-mock",
@@ -1650,6 +1651,7 @@ group "default" {
     "modx-4883-mock",
     "modx-8992-mock",
     "modx-browsercheck-path-disclosure-mock",
+    "modx-findcore-xss-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -3176,6 +3178,7 @@ group "default" {
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
     "wp-feedlist-4637-mock",
+    "wp-fgallery-plus-album-xss-mock",
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
@@ -13613,6 +13616,15 @@ target "icingaweb2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icy-phoenix-xss-mock" {
+  name       = "icy-phoenix-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icy-phoenix-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icy-phoenix-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "idealbb-mock" {
   name       = "idealbb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18142,6 +18154,15 @@ target "modx-browsercheck-path-disclosure-mock" {
   context    = "../docker/modx-browsercheck-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/modx-browsercheck-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-findcore-xss-mock" {
+  name       = "modx-findcore-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-findcore-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-findcore-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31803,6 +31824,15 @@ target "wp-feedlist-4637-mock" {
   context    = "../docker/wp-feedlist-4637-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-feedlist-4637-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fgallery-plus-album-xss-mock" {
+  name       = "wp-fgallery-plus-album-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fgallery-plus-album-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fgallery-plus-album-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
