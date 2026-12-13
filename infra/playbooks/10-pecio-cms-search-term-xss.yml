@@ -1,0 +1,10 @@
+---
+- name: "search-term-xss — Pecio CMS search term reflected XSS"
+  hosts: pecio_search_term_xss
+  gather_facts: false
+  vars:
+    cve_id: "search-term-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pecio-cms/search-term-xss.yaml"
+  roles:
+    - common_docker

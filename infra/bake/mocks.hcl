@@ -1858,6 +1858,7 @@ group "default" {
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
+    "pecio-cms-xss-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -19621,6 +19622,15 @@ target "pearl-ip-camera-mock" {
   context    = "../docker/pearl-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pearl-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pecio-cms-xss-mock" {
+  name       = "pecio-cms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pecio-cms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
