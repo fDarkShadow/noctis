@@ -1,0 +1,141 @@
+# Digital Scribe — register.php 'title' POST field reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_digital_scribe_mult_xss_vuln.nasl. That plugin sends a
+# script payload; this feed proves the reflection itself, read-only (a harmless random tag,
+# never a script; register.php is posted with an empty password and e-mail, creating nothing):
+#   0. Gate: <base>/index.php carries <TITLE>Digital Scribe</TITLE>. Bases: site root,
+#      /DigitalScribe, /digitalscribe.
+#   1. POST <base>/register.php with title="><noctis-<random>> must answer 200 with the tag
+#      unescaped (QoD 75).
+#   2. Control: the same POST to a random non-existent .php path must NOT echo the tag, so a
+#      server that reflects every request stays clean.
+uid: 8c2d6f14-3a7b-4e19-b5d0-9e41a7c3f562
+name: "Digital Scribe register.php title field reflected XSS"
+description: |
+  Digital Scribe prints the title field submitted to register.php back in
+  the page without encoding it, so a crafted form runs script in the context of
+  the site.
+
+  This check first confirms that index.php (at the site root, under /DigitalScribe
+  and under /digitalscribe) is the Digital Scribe start page. It then posts the
+  registration form with a title made of a quote, a closing bracket and a random,
+  harmless HTML tag, and confirms the page repeats that markup verbatim. It sends
+  the same form to a random, non-existent page and requires that the markup is not
+  repeated there, which rules out servers that echo every request. No script is
+  sent and the registration is left incomplete.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [digital-scribe, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/47131"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      let p = "\"><" + t + ">";
+      #{ payload: p, ctl: "noctis-" + rand_hex(8),
+         body: "title=%22%3E%3C" + t + "%3E&last=x&passuno=&passuno2=&email=&action=4&Submit=Register" }
+    store_as: sc
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["", "/DigitalScribe", "/digitalscribe"]
+      var: base
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: gate
+
+  - id: check-gate
+    action: script
+    code: |
+      let ok = gate.status == 200 && type_of(gate.body) == "string"
+        && stridx(gate.body, "<TITLE>Digital Scribe</TITLE>") >= 0;
+      #{ ok: ok }
+    store_as: g
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{base}}/register.php"
+    condition: "g.ok"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "{{sc.body}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: check-probe
+    action: script
+    code: |
+      let hit = g.ok && probe.status == 200 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.payload) >= 0;
+      #{ hit: hit }
+    store_as: pr
+
+  - id: ctl
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{base}}/{{sc.ctl}}.php"
+    condition: "pr.hit"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "{{sc.body}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl
+
+  - id: check-ctl
+    action: script
+    code: |
+      let answered = ctl.status > 0 && type_of(ctl.body) == "string";
+      let echoed = answered && stridx(ctl.body, sc.payload) >= 0;
+      let ok = pr.hit && answered && !echoed;
+      #{ ok: ok, found: if ok { "REFLECTED" } else { "" } }
+    store_as: cc
+
+  - id: report
+    action: match
+    source: cc.found
+    pattern: "^REFLECTED$"
+    condition: "cc.ok"
+    on_match:
+      finding:
+        title: "Digital Scribe register.php title field reflected XSS"
+        description: "{{base}}/register.php repeats the title field unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{base}}/register.php with title={{sc.payload}} answered {{probe.status}} containing the markup verbatim; a non-existent page did not echo it"
+        remediation: "Encode the title field before printing it, or filter the registration form input."
+      stop: true

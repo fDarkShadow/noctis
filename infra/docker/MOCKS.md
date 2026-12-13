@@ -1053,6 +1053,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## calibre-static-traversal-mock
+- calibre/calibre-static-traversal
+
 ## cambium-nss-sensitive-files-disclosure-mock
 - cambium-nss/cambium-nss-sensitive-files-disclosure
 
@@ -2271,6 +2274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## dscribe-register-xss-mock
+- digital-scribe/register-xss
+
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
@@ -2359,6 +2365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## efront-3660-mock
 - efront/CVE-2009-3660
+
+## efront-lesson-info-xss-mock
+- efront/efront-lesson-info-xss
 
 ## efront-mock
 - efront/CVE-2010-1918
@@ -3166,6 +3175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
+## habari-config-path-mock
+- habari/habari-config-php-path-disclosure
+
 ## habari-mock
 - habari/habari-mult-vuln-2010
 
@@ -3287,6 +3299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
+
+## hotel-portal-xss-mock
+- hotel-portal/city-xss
 
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
@@ -3473,6 +3488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibproarcade-mock
 - ibproarcade/CVE-2004-1430
 
+## ibsng-show-multistr-xss-mock
+- ibsng/ibsng-show-multistr-xss
+
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
@@ -3504,6 +3522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi
+
+## igallery-xss-mock
+- i-gallery/igallery-d-parameter-xss
 
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi

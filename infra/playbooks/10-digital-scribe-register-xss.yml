@@ -1,0 +1,11 @@
+---
+- name: "digital-scribe-register-xss — Digital Scribe register.php reflected XSS"
+  hosts: dscribe_register_xss
+  gather_facts: false
+  vars:
+    cve_id: "digital-scribe-register-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/digital-scribe/register-xss.yaml"
+    scan_timeout: 60
+  roles:
+    - common_docker

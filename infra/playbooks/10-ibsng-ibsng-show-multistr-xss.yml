@@ -1,0 +1,10 @@
+---
+- name: "ibsng-show-multistr-xss — IBSng show_multistr XSS"
+  hosts: ibsng_show_multistr_xss
+  gather_facts: false
+  vars:
+    cve_id: "ibsng-show-multistr-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibsng/ibsng-show-multistr-xss.yaml"
+  roles:
+    - common_docker
