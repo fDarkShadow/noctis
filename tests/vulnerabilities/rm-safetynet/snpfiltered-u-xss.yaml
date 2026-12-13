@@ -1,0 +1,97 @@
+# RM SafetyNet Plus — reflected XSS through the u parameter of snpfiltered.pl
+#
+# snpfiltered.pl of the RM SafetyNet Plus web filtering service prints the u parameter into its page without
+# encoding, so a script element in it is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests), under the web root and the usual CGI folders:
+#   1. GET <dir>/snpfiltered.pl?t=c&u=<script>noctis<random></script> must answer 200, be an "RM SafetyNet Plus" page
+#      and contain the script element verbatim.
+#   2. Control: the same value sent to a random .pl script of the same folder must NOT be reflected, so servers that
+#      echo the query string of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/RM_safetynet_xss.nasl (GPL-2.0-only).
+# Improvements over the NVT: a random token instead of a fixed word, and the control request replaces the generic
+# reflected-XSS pre-check.
+uid: 32f0e422-e270-4319-82d4-9d1c872be083
+name: "RM SafetyNet Plus snpfiltered.pl u parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the u parameter of snpfiltered.pl in RM SafetyNet Plus.
+
+  For the web root and the usual CGI folders, the test requests snpfiltered.pl with a u value that is a script element
+  carrying a random token, and reports the vulnerability when the reply is a 200 that is an RM SafetyNet Plus page
+  and contains the element unescaped. A control request sends the same value to a random .pl script of the same folder;
+  a server that reflects it as well is only echoing the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [rm-safetynet, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>" + m + "</script>", enc: "%3Cscript%3E" + m + "%3C/script%3E", ctl: "noctis" + rand_hex(8) + ".pl" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cgi-bin", "/cgi-local", "/scripts"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/snpfiltered.pl?t=c&u={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{sc.ctl}}?t=c&u={{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(tolower(resp.body), "rm safetynet plus</title>") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RM SafetyNet Plus snpfiltered.pl u parameter reflected XSS"
+        description: "A request to {{dir}}/snpfiltered.pl with a script element in the u parameter returned the element unescaped on an RM SafetyNet Plus page (the same query sent to a random script was not reflected): the u parameter is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Update RM SafetyNet Plus to a release that encodes the u parameter in snpfiltered.pl, or remove the exposed script."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/snpfiltered.pl?t=c&u={{sc.enc}} returned the script element unescaped on an RM SafetyNet Plus page; the same query on a random .pl script did not"
+      stop: true

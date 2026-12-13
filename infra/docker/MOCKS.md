@@ -7430,6 +7430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
+## rm-safetynet-snpfiltered-xss-mock
+- rm-safetynet/snpfiltered-u-xss
+
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
 

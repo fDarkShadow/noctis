@@ -2404,6 +2404,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rm-safetynet-snpfiltered-xss-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -24933,6 +24934,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rm-safetynet-snpfiltered-xss-mock" {
+  name       = "rm-safetynet-snpfiltered-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rm-safetynet-snpfiltered-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rm-safetynet-snpfiltered-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
