@@ -1002,6 +1002,7 @@
   "ident-bot/ident-bot-random-userid.yaml": "c2339515d5807533232887e882fc6c6f6693b5441a3905fe64ecd3c135aba363",
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
   "ike/CVE-2002-1623.yaml": "5d189aa7e61a7872aff89fa79864386deea5634be0aa6142e0e82eed44c68c8a",
+  "ileys-web-control/view-id-sqli.yaml": "11a79e6d3ba127eaee18f34a63ea69d1d837fd8b5d290e0af4e2f15c742efd57",
   "ilias/ilias-default-credentials.yaml": "27d03a9e1c0f51c832a50418a59ebf71550d681702ae4d6c9ff12bbec66237a5",
   "image-hosting-dpi/CVE-2009-4252.yaml": "bd75011d8e178383a30f4fbeb0e22598a390988ca7072a10e2355ab9fb376991",
   "impresspages/CVE-2011-4932.yaml": "99f0d78ae69ca4e13795258a57fc74cf05468e2d1883fc6ec934ebe961befc14",
