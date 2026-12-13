@@ -2182,6 +2182,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "rhinos-mock",
     "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -22582,6 +22583,15 @@ target "rezervi-mock" {
   context    = "../docker/rezervi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rhinos-mock" {
+  name       = "rhinos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rhinos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rhinos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -6763,6 +6763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
+## rhinos-mock
+- rhinos/rhinos-gradient-tam-traversal
+
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
