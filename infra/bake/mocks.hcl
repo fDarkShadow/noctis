@@ -2432,6 +2432,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
     "wp-instasqueeze-9176-mock",
+    "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-mailpoet-4725-mock",
@@ -24306,6 +24307,15 @@ target "wp-instasqueeze-9176-mock" {
   context    = "../docker/wp-instasqueeze-9176-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-instasqueeze-9176-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ip-logger-mock" {
+  name       = "wp-ip-logger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ip-logger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ip-logger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
