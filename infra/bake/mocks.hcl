@@ -2600,6 +2600,7 @@ group "default" {
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
+    "tversity-geturl-mock",
     "tvt-dvr-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
@@ -26338,6 +26339,15 @@ target "tutos-mock" {
   context    = "../docker/tutos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tutos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tversity-geturl-mock" {
+  name       = "tversity-geturl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tversity-geturl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tversity-geturl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

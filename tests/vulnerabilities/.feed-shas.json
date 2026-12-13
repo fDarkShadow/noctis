@@ -2809,6 +2809,7 @@
   "turnkey-ebook-store/turnkey-ebook-store-keywords-xss.yaml": "835913b0121acfc10f034a9a3730275c547202b48ecb09a546f449747b0ad789",
   "turnkeyforms-classifieds/CVE-2008-6302.yaml": "58188826b75f53c389a25421778ed41343925a036c36b865db2d410f8cae268f",
   "tutos/CVE-2008-0149.yaml": "3394800cdf039141220c70b8d33f2d786ac9bde29540294920135c8e233f39dc",
+  "tversity/tversity-geturl-traversal.yaml": "ab22d0973e6870213080a2f298380ad69bb5a77c6fbc7e5ad173ac5fb4b113bb",
   "tvt-dvr/CVE-2013-6023.yaml": "c9c32f4ff4184385a330eb7741c4add51cde5079699d7b317da85e3ad5a70aed",
   "twiki/CVE-2010-3841.yaml": "34672003c880772edca176c8a58bce796363c0fe6a057ca628890a8db06ffe3c",
   "twiki/CVE-2011-1838.yaml": "982979b566363818e815e4f59e306e000ac082750061720b5b3bf35f1bbbe70d",
