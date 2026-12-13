@@ -1064,6 +1064,7 @@ group "default" {
     "joomla-alameda-mock",
     "joomla-artforms-mock",
     "joomla-astra-mock",
+    "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
@@ -12294,6 +12295,15 @@ target "joomla-astra-mock" {
   context    = "../docker/joomla-astra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-astra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-availcal-sqli-mock" {
+  name       = "joomla-availcal-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-availcal-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-availcal-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

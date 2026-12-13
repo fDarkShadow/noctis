@@ -3327,6 +3327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-astra-mock
 - joomla/joomla-com-astra-sqli
 
+## joomla-availcal-sqli-mock
+- joomla/joomla-com-availcal-sql-injection
+
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
