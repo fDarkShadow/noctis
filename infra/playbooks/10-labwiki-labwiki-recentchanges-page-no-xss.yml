@@ -1,0 +1,10 @@
+---
+- name: "labwiki-recentchanges-page-no-xss — LabWiki recentchanges.php XSS"
+  hosts: labwiki_recentchanges_xss
+  gather_facts: false
+  vars:
+    cve_id: "labwiki-recentchanges-page-no-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/labwiki/labwiki-recentchanges-page-no-xss.yaml"
+  roles:
+    - common_docker

@@ -1413,6 +1413,7 @@ group "default" {
     "kuang2-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
+    "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "land-down-under-mock",
     "langflow-mock",
@@ -15991,6 +15992,15 @@ target "kyocera-1026-mock" {
   context    = "../docker/kyocera-1026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "labwiki-recentchanges-xss-mock" {
+  name       = "labwiki-recentchanges-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/labwiki-recentchanges-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/labwiki-recentchanges-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
