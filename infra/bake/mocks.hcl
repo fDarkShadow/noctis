@@ -223,6 +223,7 @@ group "default" {
     "basilic-diff-mock",
     "basilix-mock",
     "basler-ip-camera-mock",
+    "batavi-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -5004,6 +5005,15 @@ target "basler-ip-camera-mock" {
   context    = "../docker/basler-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/basler-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "batavi-mock" {
+  name       = "batavi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/batavi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/batavi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
