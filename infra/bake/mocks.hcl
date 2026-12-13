@@ -2455,6 +2455,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-proplayer-mock",
     "wp-recommend-7276-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
@@ -24529,6 +24530,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-proplayer-mock" {
+  name       = "wp-proplayer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-proplayer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-proplayer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
