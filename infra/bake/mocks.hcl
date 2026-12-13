@@ -1003,6 +1003,7 @@ group "default" {
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
+    "ibm-http-server-source-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
     "ibm-symphony-mock",
@@ -11944,6 +11945,15 @@ target "ibm-http-1360-mock" {
   context    = "../docker/ibm-http-1360-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-http-1360-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-http-server-source-mock" {
+  name       = "ibm-http-server-source-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-http-server-source-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-http-server-source-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
