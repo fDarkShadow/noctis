@@ -1684,6 +1684,7 @@
   "mollify/CVE-2010-3462.yaml": "85e6fc44905756067c2a8e501a81543819c77ce2eaa72e40b8a2749486beb6b9",
   "mondosearch/CVE-2002-1528.yaml": "aded454b62a5b5c6ae216ed20e3a90b359351d1ed1e8c121b1af8d83876a648a",
   "mongodb/mongodb-legacy-startup-log-exposure.yaml": "08a0a2abfeb4dbd3d66e1e010f4fd9b016c72faebb3389ce7af8c918f670302d",
+  "mongodb/mongodb-rest-api-unprotected.yaml": "fbbd6496f323a31081582ad3dbb774003bf8b976b8b20e25d4c13849c5e7c534",
   "mongodb/mongodb-rest-ssjs-execution.yaml": "766f93b1e6481fd779ab71a8f0279fead238244149de201cd7afc96b733ae6af",
   "mongoose/CVE-2009-4535.yaml": "97e24287016d2fda6044a0ab6bd8484768c20886204db5023a73b6af8c954b75",
   "mongoose/mongoose-web-server-directory-traversal.yaml": "7d4ad7856558a22beb1ca388328bbd20135efe97ad29f4c0dca7d37c29c6cf51",

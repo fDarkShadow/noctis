@@ -4792,6 +4792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongodb-mock
 - general/mongodb-unauth
 
+## mongodb-rest-api-mock
+- mongodb/mongodb-rest-api-unprotected
+
 ## mongodb-rest-mock
 - mongodb/mongodb-rest-ssjs-execution
 
