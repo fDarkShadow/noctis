@@ -1194,6 +1194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## claroline-mock
 - claroline/CVE-2009-1907
 
+## clearbudget-mock
+- clearbudget/clearbudget-sqlite-database-exposure
+
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
@@ -2400,6 +2403,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
+
+## femitter-http-dot-mock
+- femitter-http/trailing-dot-file-disclosure
 
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
@@ -5869,6 +5875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
 
+## phpalbum-var3-xss-mock
+- phpalbum/phpalbum-main-var3-xss
+
 ## phpauction-admin-mock
 - phpauction/phpauction-admin-auth-bypass
 
@@ -7837,6 +7846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
+
+## uebimiau-install-stage-lfi-mock
+- uebimiau/uebimiau-install-stage-lfi
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
