@@ -6609,6 +6609,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wimax-mt711x-mock
+- wimax-mt711x/wimax-mt711x-multi-wifi-cgi
+
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
