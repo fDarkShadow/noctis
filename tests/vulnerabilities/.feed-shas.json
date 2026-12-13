@@ -2061,6 +2061,7 @@
   "oracle-9ias/CVE-2002-0568.yaml": "c151976c07c7f17fd9a87ad8e41ffeb70890a4be0318fb256383a58ed0a48ff3",
   "oracle-9ias/CVE-2002-1631.yaml": "2a8624037662f2583cb05478f0250346ebb398076dcc00b3cde29a9e6ad38193",
   "oracle-9ias/CVE-2003-1193.yaml": "3ebcee5566529749aedc9028c29ce0a7edb21832a024cd78617a9558d1395b0f",
+  "oracle-9ias/mod-plsql-gateway-config-menu.yaml": "4d022fae1e3f58ffa5752fc0a53e96ea249a1aacd38bdf7b2ffc785355ca2c46",
   "oracle-9ias/mod-plsql-no-dad-xss.yaml": "7407ba55e134b39bbe52f33350a06d8847ca0519dcfa5dc2e3d432dfb9d6a32c",
   "oracle-ats/oracle-ats-auth-bypass-upload.yaml": "34e07e7a00fa596721bb01a048ecda4ac7bde880b93b95332e75f01b16598716",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",

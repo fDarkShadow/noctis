@@ -1889,6 +1889,7 @@ group "default" {
     "oracle-9ias-0568-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-gateway-menu-mock",
     "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
@@ -20126,6 +20127,15 @@ target "oracle-9ias-dms-mock" {
   context    = "../docker/oracle-9ias-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-gateway-menu-mock" {
+  name       = "oracle-9ias-gateway-menu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-gateway-menu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-gateway-menu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
