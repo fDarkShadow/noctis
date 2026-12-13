@@ -866,6 +866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-terastation-57634-mock
 - buffalo-terastation/buffalo-terastation-sync-cgi-file-download
 
+## buffalo-webaxs-password-mock
+- buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
