@@ -1151,6 +1151,7 @@
   "joomla/foto-id-categoria-sqli.yaml": "e76834d239274c17df26ac9a488dd6c9924cea0d613c622ea3bf73f23da64fdf",
   "joomla/jevents-year-sqli.yaml": "dbed2215f0b6d5ab15fbd46540603aac0b5e04ccbd267721ec4fcd17d8e65d22",
   "joomla/jobprofile-id-sqli.yaml": "08d6c6a2ab63c2d9d2e781a7d7655b9ae38b4c8249da1aaffee8a726d18e1520",
+  "joomla/joomla-alameda-storeid-sqli.yaml": "d78b2da2de11e536c73e6d2adee6594cb0aedf6f68f6adcb9068768f5d485922",
   "joomla/joomla-com-aist-contact-id-sqli.yaml": "182bc7d005340d100d91586da745397b8d41256ea556d50404cf91f2c9b6f32b",
   "joomla/joomla-com-astra-sqli.yaml": "aa18653e64c60a9f6957a002b7b11e1b87e60ce762efd0965ecbdb987ab8a685",
   "joomla/joomla-com-yvhotels-sql-injection.yaml": "2227ab154614e91aa4a245cf21e67c756b86fa25aa863fe1b9669f6e90c4466f",
