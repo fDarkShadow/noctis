@@ -314,6 +314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
 
+## aphpkb-4212-mock
+- aphpkb/aphpkb-step5-code-execution
+
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 
