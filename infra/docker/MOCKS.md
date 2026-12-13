@@ -3316,6 +3316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 
+## jenkins-default-credentials-mock
+- jenkins/jenkins-default-credentials
+
 ## jenkins-mock
 - general/jenkins-anonymous
 - jenkins/CVE-2017-1000353
