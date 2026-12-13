@@ -1,0 +1,98 @@
+# Bonza Digital Cart Script — reflected cross-site scripting in searchresults.php (SearchTerm parameter)
+#
+# searchresults.php writes the SearchTerm parameter into its result page (inside a bold tag) without escaping it.
+#
+# Detection (QoD 75, read-only): under /shop and the web root, index.php must answer 200 and look like the
+# cart (cart.php, contactus.php or "View Cart" in the page); then
+# GET <dir>/searchresults.php?SearchTerm="><script>alert(/noctis<random>/)</script>&where=ItemName&ord1=ItemName&ord2=asc&search1.x=50&search1.y=14
+# must return 200 with <script>alert(/noctis<random>/)</script></b> reflected unescaped.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_bonza_digital_cart_scrip_49262.nasl (GPL-2.0-only).
+# The SQL injection also mentioned for this product is not covered: the source only sends the XSS request.
+uid: 81ce4522-8b41-41bf-86f8-21439275e5bb
+name: "Bonza Digital Cart Script searchresults.php SearchTerm reflected cross-site scripting"
+description: |
+  The searchresults.php script of the Bonza Digital Cart Script reflects its SearchTerm parameter into the
+  result page without escaping it, which allows cross-site scripting.
+
+  This check looks for the cart application under /shop and the web root (index.php answering 200 with
+  cart markers), then sends a search whose term is a script tag carrying a random marker. The issue is
+  reported when the reply is HTTP 200 and returns that script tag unescaped. Nothing is written to the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [bonza-digital-cart, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_bonza_digital_cart_scrip_49262.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/49262"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert(/" + m + "/)</script>" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/shop", ""]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: index-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: gate
+    action: script
+    store_as: g
+    code: |
+      #{ ok: page.status == 200 && type_of(page.body) == "string" && (stridx(page.body, "cart.php") >= 0 || stridx(page.body, "contactus.php") >= 0 || stridx(page.body, ">View Cart<") >= 0) }
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/searchresults.php?SearchTerm=\"%3E{{sc.tag}}&where=ItemName&ord1=ItemName&ord2=asc&search1.x=50&search1.y=14"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "g.ok"
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: g.ok && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag + "</b>") >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Bonza Digital Cart Script searchresults.php reflected cross-site scripting"
+        description: "A search request to searchresults.php with a script tag in the SearchTerm parameter returned the tag unescaped: the cart reflects the search term and is open to cross-site scripting."
+        remediation: "Escape the SearchTerm parameter in searchresults.php, or replace the application with a maintained one, and do not expose it to untrusted users."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/searchresults.php?SearchTerm=\"><script>alert(/marker/)</script> reflected the script tag unescaped"
+      stop: true

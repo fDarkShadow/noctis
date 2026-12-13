@@ -229,6 +229,7 @@ group "default" {
     "bofra-mock",
     "boltwire-2651-mock",
     "bonita-mock",
+    "bonza-digital-cart-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -4538,6 +4539,15 @@ target "bonita-mock" {
   context    = "../docker/bonita-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bonita-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bonza-digital-cart-xss-mock" {
+  name       = "bonza-digital-cart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bonza-digital-cart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bonza-digital-cart-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
