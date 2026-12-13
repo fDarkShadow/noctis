@@ -2439,6 +2439,7 @@ group "default" {
     "tp-link-3949-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
+    "tplink-td-w8951nd-mock",
     "trac-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
@@ -24722,6 +24723,15 @@ target "tp-link-wr841n-mock" {
   context    = "../docker/tp-link-wr841n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-wr841n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tplink-td-w8951nd-mock" {
+  name       = "tplink-td-w8951nd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tplink-td-w8951nd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tplink-td-w8951nd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
