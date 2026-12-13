@@ -1927,6 +1927,7 @@ group "default" {
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
     "phpx-mock",
+    "phreebooks-language-lfi-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -20124,6 +20125,15 @@ target "phpx-mock" {
   context    = "../docker/phpx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreebooks-language-lfi-mock" {
+  name       = "phreebooks-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "phreebooks-language-lfi — PhreeBooks language LFI"
+  hosts: phreebooks_language_lfi
+  gather_facts: false
+  vars:
+    cve_id: "phreebooks-language-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phreebooks/phreebooks-language-lfi.yaml"
+  roles:
+    - common_docker
