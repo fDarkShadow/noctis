@@ -1,0 +1,10 @@
+---
+- name: "phpmyrecipes-viewrecipe-rid-sqli — phpMyRecipes viewrecipe.php r_id SQL injection"
+  hosts: phpmyrecipes_viewrecipe_rid
+  gather_facts: false
+  vars:
+    cve_id: "phpmyrecipes-viewrecipe-rid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmyrecipes/phpmyrecipes-viewrecipe-rid-sqli.yaml"
+  roles:
+    - common_docker

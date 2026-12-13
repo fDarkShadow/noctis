@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aastra-opencom-1000-login-mock
+- aastra-opencom/aastra-opencom-1000-default-credentials
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -2389,6 +2392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
+
+## fujitsu-kvm-default-credentials-mock
+- fujitsu-kvm/default-credentials
 
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
@@ -5425,6 +5431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyrecipes/CVE-2014-9347
 - phpmyrecipes/CVE-2014-9440
 
+## phpmyrecipes-viewrecipe-mock
+- phpmyrecipes/phpmyrecipes-viewrecipe-rid-sqli
+
 ## phpmyspace-mock
 - phpmyspace/CVE-2010-0377
 
@@ -7621,6 +7630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
 
+## wordpress-foxypress-upload-mock
+- wordpress/wordpress-foxypress-uploadify-upload
+
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
@@ -7813,6 +7825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
 
+## wp-levelfourstorefront-mock
+- wordpress/levelfourstorefront-id-sqli
+
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
 
@@ -7854,6 +7869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
+
+## wp-rokbox-xss-mock
+- wordpress-rokbox/wordpress-rokbox-thumb-xss
 
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740

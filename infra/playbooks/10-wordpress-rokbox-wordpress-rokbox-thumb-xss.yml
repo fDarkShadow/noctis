@@ -1,0 +1,10 @@
+---
+- name: "wordpress-rokbox-thumb-xss — WordPress Rokbox plugin thumb.php src reflected cross-site scripting"
+  hosts: wordpress_rokbox_thumb_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-rokbox-thumb-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml"
+  roles:
+    - common_docker

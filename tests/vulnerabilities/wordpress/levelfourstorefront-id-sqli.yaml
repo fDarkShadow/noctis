@@ -1,0 +1,113 @@
+# WordPress Level Four Storefront plugin getsortmanufacturers.php id SQL injection (error based)
+#
+# getsortmanufacturers.php of the Level Four Storefront plugin (wp-content/plugins/levelfourstorefront) puts the id
+# parameter into a mysql_query() call without escaping it, so a single quote makes PHP print the failed-query
+# warning naming the script:
+#   levelfourstorefront/getsortmanufacturers.php?id=-1'
+#
+# Detection (benign, read-only): for the web root, /wordpress, /wp and /blog, GET the URL above and require the
+# PHP warning for mysql_query() naming getsortmanufacturers.php, then send the same request with id=1 as a control:
+# the warning must be absent there. QoD 70 (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with the warning; the feed also requires the control
+# request to come back without it, so a page that always prints the warning is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wordpress_level_four_storefront_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: 636aaaf6-98f7-440a-ac2a-010875f22169
+name: "WordPress Level Four Storefront getsortmanufacturers.php id SQL injection"
+description: |
+  Tests the WordPress Level Four Storefront plugin for the unauthenticated SQL injection in the id parameter of
+  getsortmanufacturers.php. In the web root and under /wordpress, /wp and /blog, the feed sends an id with a single
+  quote and looks for the PHP warning for mysql_query() that names getsortmanufacturers.php. A control request with
+  id=1 must not show the warning, so a page that prints the same warning on every request is not reported. Nothing
+  is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [wordpress, wordpress-plugin, level-four-storefront, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=wordpress+level+four+storefront"
+  # OpenVAS/Greenbone NASL 2013/gb_wordpress_level_four_storefront_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/wordpress"}
+        - {dir: "/wp"}
+        - {dir: "/blog"}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/wp-content/plugins/levelfourstorefront/getsortmanufacturers.php?id=-1%27"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if r.status == 200 && ereg("mysql_query\\(\\).*getsortmanufacturers\\.php", b) { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/wp-content/plugins/levelfourstorefront/getsortmanufacturers.php?id=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !ereg("mysql_query\\(\\).*getsortmanufacturers\\.php", b) { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "WordPress Level Four Storefront getsortmanufacturers.php id SQL injection"
+        description: "An unauthenticated request to getsortmanufacturers.php of the Level Four Storefront plugin with a single quote in the id parameter made PHP print the failed mysql_query() warning naming the script, while the same request with id=1 did not: the parameter reaches the SQL query unescaped, so an attacker can read the WordPress database, user password hashes included."
+        remediation: "Update or remove the Level Four Storefront plugin, or make it cast id to an integer before building its query."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/wp-content/plugins/levelfourstorefront/getsortmanufacturers.php?id=-1' returned the mysql_query() warning for getsortmanufacturers.php; the control with id=1 did not"
+      stop: true
