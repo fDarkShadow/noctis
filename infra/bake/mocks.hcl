@@ -2199,6 +2199,7 @@ group "default" {
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpunity-newsmanager-mock",
+    "phpvideopro-medialist-xss-mock",
     "phpvidz-mock",
     "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
@@ -23034,6 +23035,15 @@ target "phpunity-newsmanager-mock" {
   context    = "../docker/phpunity-newsmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunity-newsmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvideopro-medialist-xss-mock" {
+  name       = "phpvideopro-medialist-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvideopro-medialist-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvideopro-medialist-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
