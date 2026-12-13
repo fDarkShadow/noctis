@@ -8435,6 +8435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thecartpress-mock
 - wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion
 
+## thecartpress-postids-xss-mock
+- wordpress-thecartpress/thecartpress-tcp-post-ids-xss
+
 ## theserver-mock
 - theserver/CVE-2002-2389
 
