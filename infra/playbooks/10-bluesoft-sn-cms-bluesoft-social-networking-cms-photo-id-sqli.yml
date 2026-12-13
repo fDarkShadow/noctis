@@ -1,0 +1,10 @@
+---
+- name: "bluesoft-social-networking-cms-photo-id-sqli — BlueSoft Social Networking CMS user_profile.php photo_id SQL injection"
+  hosts: bluesoft_sqli
+  gather_facts: false
+  vars:
+    cve_id: "bluesoft-social-networking-cms-photo-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli.yaml"
+  roles:
+    - common_docker

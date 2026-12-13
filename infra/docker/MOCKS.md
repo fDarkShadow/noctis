@@ -697,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 
+## bluesoft-sn-cms-mock
+- bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
@@ -4456,6 +4459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## open-audit-list-xss-mock
+- open-audit/open-audit-list-view-xss
+
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
@@ -4769,6 +4775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pagekit-mock
 - pagekit/CVE-2014-8070
+
+## paltalk-admin-bot-mock
+- paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
 ## panasonic-camera-mock
 - panasonic-ip-camera/panasonic-ip-camera-default-credentials

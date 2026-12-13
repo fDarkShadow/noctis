@@ -1,0 +1,93 @@
+# Open-Audit — reflected cross-site scripting in list.php (view parameter)
+#
+# list.php of Open-Audit writes the view parameter into its page without escaping it.
+#
+# Detection (QoD 70, read-only): under /openaudit, /open-audit and the web root, GET
+# <dir>/list.php?view=<script>alert('noctis<random>')</script> must answer 200 with that script tag
+# reflected unescaped, while the same request to a random non-existent script must not reflect it (a server
+# that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_openaudit_40315.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker, so a page that happens to contain a fixed
+# script snippet cannot match.
+uid: 4ce1c5d3-8ad4-4370-bcd3-fabf8df5fd5b
+name: "Open-Audit list.php view reflected cross-site scripting"
+description: |
+  The list.php script of Open-Audit reflects its view parameter into the page without escaping it, which
+  allows cross-site scripting.
+
+  This check requests list.php under /openaudit, /open-audit and the web root with a view value that is a
+  script tag carrying a random marker. The issue is reported when the reply is HTTP 200 and returns that
+  script tag unescaped, and a control request to a random script name does not return it (which rules out
+  servers that echo any request). Nothing is written to the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [open-audit, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2010/gb_openaudit_40315.nasl (GPL-2.0-only)
+  - "https://www.open-audit.org/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/openaudit", "/open-audit", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{sc.ctl}}?view={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/list.php?view={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.tag) >= 0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Open-Audit list.php reflected cross-site scripting"
+        description: "A request to list.php with a script tag in the view parameter returned the tag unescaped: Open-Audit reflects the parameter and is open to cross-site scripting."
+        remediation: "Upgrade Open-Audit to a release that escapes the view parameter, or remove the application from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/list.php?view=<script>alert('marker')</script> reflected the script tag unescaped"
+      stop: true
