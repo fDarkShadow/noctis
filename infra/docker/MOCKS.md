@@ -8150,6 +8150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-simple-photo-gallery-mock
+- wordpress/wp-simple-photo-gallery-gallery-id-sqli
+
 ## wp-slider-revolution-mock
 - wordpress/wp-slider-revolution-file-download
 
