@@ -177,6 +177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-login-injection-mock
+- akips/akips-network-monitor-login-command-injection
+
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
 

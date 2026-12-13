@@ -1,0 +1,10 @@
+---
+- name: "akips-network-monitor-login-command-injection — AKIPS Network Monitor login command injection"
+  hosts: akips_login_injection
+  gather_facts: false
+  vars:
+    cve_id: "akips-network-monitor-login-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/akips/akips-network-monitor-login-command-injection.yaml"
+  roles:
+    - common_docker
