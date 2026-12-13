@@ -2688,6 +2688,7 @@ group "default" {
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
+    "trend-scanmail-databases-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
@@ -27261,6 +27262,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-scanmail-databases-mock" {
+  name       = "trend-scanmail-databases-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-scanmail-databases-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-scanmail-databases-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
