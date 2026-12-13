@@ -659,6 +659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## awiki-index-page-lfi-mock
 - awiki/awiki-index-page-lfi
 
+## awstats-awredir-xss-mock
+- awstats/awredir-xss
+
 ## awstats-mock
 - awstats/CVE-2006-3682
 - awstats/CVE-2017-1000501

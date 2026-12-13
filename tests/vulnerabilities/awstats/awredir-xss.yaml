@@ -1,0 +1,97 @@
+# AWStats 6.95 / 7.0 — awredir.pl 'url' parameter reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_awstats_awredir_mult_xss_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.802251).
+# The NASL sends a <script>alert()</script> payload; this feed sends a harmless random tag instead:
+#   0. Control: a non-existent .pl script in the same directory receives the same payload and
+#      must NOT repeat it (an echo server reflecting every request is not AWStats).
+#   1. GET awredir.pl?url=<random tag> must return the tag unescaped (QoD 75).
+# Directories tried: /cgi-bin, /awstats, /cgi-bin/awstats, site root.
+uid: 3f7b8d52-6c1e-4a9b-8f20-5d1c7e4a9b36
+name: "AWStats awredir.pl url parameter reflected XSS"
+description: |
+  AWStats 6.95 and 7.0 print the url parameter of awredir.pl back in the error
+  page without encoding it, so a crafted link runs script in the context of the
+  site that hosts AWStats.
+
+  This check requests awredir.pl in the usual CGI directories with a url value
+  made of a random, harmless HTML tag and confirms the page repeats that markup
+  verbatim. As a control, a script name that does not exist in the same directory
+  receives the same value and must not repeat it. Nothing is changed on the
+  server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [awstats, xss, awredir, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://awstats.sourceforge.io/docs/awstats_changelog.txt"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ tag: "<" + t + ">", enc: "%3C" + t + "%3E", miss: "noctis" + rand_hex(6) }
+    store_as: sc
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["/cgi-bin", "/awstats", "/cgi-bin/awstats", ""]
+      var: base
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/awredir.pl?url={{sc.enc}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/{{sc.miss}}.pl?url={{sc.enc}}"
+    condition: "probe.status > 0 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.tag) >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let hit = probe.status > 0 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.tag) >= 0
+        && ctl.status > 0 && type_of(ctl.body) == "string"
+        && stridx(ctl.body, sc.tag) < 0;
+      #{ hit: hit, found: if hit { "REFLECTED" } else { "" } }
+    store_as: pr
+
+  - id: report
+    action: match
+    source: pr.found
+    pattern: "^REFLECTED$"
+    condition: "pr.hit"
+    on_match:
+      finding:
+        title: "AWStats awredir.pl url parameter reflected XSS"
+        description: "{{base}}/awredir.pl repeats the url parameter unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/awredir.pl?url={{sc.tag}} answered {{probe.status}} containing the markup verbatim"
+        remediation: "Upgrade AWStats to 7.1 or later, which encodes the url parameter."
+      stop: true
