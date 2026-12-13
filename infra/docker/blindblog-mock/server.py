@@ -5,7 +5,7 @@ BLINDBLOG_MODE:
   vuln       id goes into a 4-column SELECT inside single quotes unescaped; the second column is printed as the Author link
   patched    id escaped
   reflector  non-BlindBlog page that echoes the raw query string (payload, not its result)
-BLINDBLOG_DIR  blog folder, default "" (web root).
+BLINDBLOG_DIR  blog folder, default "/blog".
 """
 import os
 import re
