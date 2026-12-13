@@ -1649,6 +1649,7 @@
   "oim/CVE-2025-61757.yaml": "20fe6a250586c966efbdf1a5eae4f200ff3c10719718ab6985df1dc0366afcda",
   "ollance/ollance-member-login-cookie-sqli.yaml": "3e07831b7a04d2c515f85b9cda93213a84898c5a8383ba2ed13e16e8e742782a",
   "omnipro-httpd/CVE-2001-0778.yaml": "706f457fc4cd26cb2aaedae579344197363abf7ff916ad25ecde1f4a18863697",
+  "omnistar-mailer/register-nav-id-sqli.yaml": "676f39b49d095fe9f70f6474a125f12e21cf9402365956abd3279246f58b4efa",
   "onecms/CVE-2010-4877.yaml": "b01e8a98f7649a35914e73d5ec8145f913b707d6aa414a70b4c5bfb069d0ebba",
   "oneorzero/CVE-2009-0886.yaml": "84ceaa4233e67449282646eaf1301d8ebe1f281e6133dbe7617ad3d38bbfdd52",
   "oneorzero/CVE-2011-4215.yaml": "d3e1392310d47b45255cb762ef0a6b863f92723b20f49992fce666f21acceeea",
