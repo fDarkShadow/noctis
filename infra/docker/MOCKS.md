@@ -9610,6 +9610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
+## wordpress-spider-calendar-xss-mock
+- wordpress-spider-calendar/wordpress-spider-calendar-date-xss
+
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 

@@ -1,0 +1,110 @@
+# WordPress Spider Calendar plugin spidercalendarbig.php date parameter reflected cross-site scripting (no CVE)
+#
+# front_end/spidercalendarbig.php of the Spider Calendar plugin writes the date parameter into the page without encoding
+# it, so a value that closes the attribute and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): for each of "" and /wordpress and each plugin directory spider-calendar and calendar,
+# GET <dir>/wp-content/plugins/<plugin>/front_end/spidercalendarbig.php?calendar_id=1&cur_page_url=&date="><script>
+# alert('<token>')</script>, where <token> is random. The reply must be a 200 that carries the script element
+# unescaped. Control: the same value sent to a random absent .php file of the same directory must not be reflected, so
+# echo servers that reflect every request are not reported (fail-closed). Only a harmless alert call is reflected;
+# nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_spider_calendar_plugin_xss_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and an absent-file reflection control.
+uid: 5a8e2c71-d094-4b36-a7f5-3e19c6d0b842
+name: "WordPress Spider Calendar plugin date parameter reflected cross-site scripting"
+description: |
+  The spidercalendarbig.php page of the Spider Calendar WordPress plugin returns the date parameter without encoding
+  it, which allows script injection into the page of a user who follows a crafted link.
+
+  This check requests the page with a date value that closes the attribute and opens a script element carrying a
+  random marker, and reports the plugin when the 200 reply returns that element unescaped. The same value sent to a
+  random absent file of the same directory must not be reflected. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, spider-calendar, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wordpress.org/plugins/"
+  # OpenVAS/Greenbone NASL 2011/gb_wordpress_spider_calendar_plugin_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: "/wp-content/plugins/spider-calendar"
+        - dir: "/wp-content/plugins/calendar"
+        - dir: "/wordpress/wp-content/plugins/spider-calendar"
+        - dir: "/wordpress/wp-content/plugins/calendar"
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/front_end/spidercalendarbig.php?calendar_id=1&cur_page_url=&date=%22%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "<script>alert('" + g.tok + "')</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/front_end/{{g.ctl}}.php?calendar_id=1&cur_page_url=&date=%22%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "<script>alert('" + g.tok + "')</script>";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Spider Calendar reflected cross-site scripting: {{item.dir}}/front_end/spidercalendarbig.php"
+        description: "{{item.dir}}/front_end/spidercalendarbig.php returned the date parameter as an unescaped script element, while the same value sent to a random absent file was not reflected."
+        remediation: "Update the Spider Calendar plugin to a release that encodes the date parameter, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/front_end/spidercalendarbig.php with a marker script element in date on port {{port}} returned the element unescaped; a random absent file did not reflect it"
+      stop: true
