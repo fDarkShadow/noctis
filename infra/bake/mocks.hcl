@@ -1609,6 +1609,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
+    "postgresql-weak-password-mock",
     "power-phlogger-mock",
     "powerportal-mock",
     "powerup-html-mock",
@@ -16743,6 +16744,14 @@ target "postgresql-trust-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgresql-trust-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "postgresql-weak-password-mock" {
+  name       = "postgresql-weak-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-weak-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-weak-password-mock:${variant}"]
 }
 
 target "power-phlogger-mock" {
