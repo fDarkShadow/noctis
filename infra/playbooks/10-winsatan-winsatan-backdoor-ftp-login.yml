@@ -1,0 +1,10 @@
+---
+- name: "winsatan-backdoor-ftp-login — WinSATAN backdoor FTP service"
+  hosts: winsatan_backdoor_ftp_login
+  gather_facts: false
+  vars:
+    cve_id: "winsatan-backdoor-ftp-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/winsatan/winsatan-backdoor-ftp-login.yaml"
+  roles:
+    - common_docker

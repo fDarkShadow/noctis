@@ -1,0 +1,10 @@
+---
+- name: "Fake ident service of the W32.Spybot.FCD worm"
+  hosts: w32_spybot_identd
+  gather_facts: false
+  vars:
+    cve_id: "w32-spybot-fake-identd"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/w32-spybot/w32-spybot-fake-identd.yaml"
+  roles:
+    - common_docker

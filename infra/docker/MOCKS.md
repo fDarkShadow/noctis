@@ -4216,6 +4216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
 
+## media-in-spot-page-lfi-mock
+- media-in-spot/media-in-spot-page-lfi
+
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
@@ -5167,6 +5170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openinferno-oiblogs-mock
+- openinferno/openinferno-oiblogs-loadscripts-lfi
 
 ## openmairie-openannuaire-mock
 - openmairie-openannuaire/CVE-2010-1920
@@ -6960,6 +6966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spring4shell-mock
 - spring4shell/CVE-2022-22965
 
+## spybot-identd-mock
+- w32-spybot/w32-spybot-fake-identd
+
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
@@ -7308,6 +7317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
+
+## testlink-sqli-mock
+- testlink/testlink-projectnodes-sqli
 
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
@@ -8080,6 +8092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## winsatan-ftp-mock
+- winsatan/winsatan-backdoor-ftp-login
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
