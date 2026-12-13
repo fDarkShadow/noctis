@@ -2762,6 +2762,7 @@
   "vxworks/CVE-2010-2965.yaml": "901f54c541b89a43fb9f985468cc9a4c4615552a26ad159188ffb5735baa6d40",
   "w-agora/CVE-2005-2648.yaml": "a84d62a48bded48be288030e0f8bd1d77fd100ad13a92979aff54559a8187928",
   "w-agora/CVE-2010-4868.yaml": "7144555dbe34676cc7eca9f167544b3457a62225521810f6b13308f07519300f",
+  "w-cms/w-cms-p-parameter-xss.yaml": "63b66e0a62c0df1ab680416cb0120e871a36f4ae56dc68bd06b212ef6c70fe95",
   "w-cms/w-cms-userfunctions-file-write.yaml": "e46e2c4db2d6cc3178e820b3a312d46b671472ff0bb5e73a1b0ec97bb1447d01",
   "w32-spybot/w32-spybot-fake-identd.yaml": "254ad875fb27142a241cc9f02a3b9ffe0fa20517d1a2a2fd9fc608e5ef83c93e",
   "wackowiki/CVE-2004-2624.yaml": "4650f5831b49c3f0da8ad7fc1fa5b288e537ec74df5b1cf915936b5b52729f78",
