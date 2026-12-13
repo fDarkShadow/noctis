@@ -4208,6 +4208,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nortel-annex/nortel-annex-default-password
 
 ## nortel-bay-router-telnet-mock
+- nortel-bay-router/nortel-bay-router-manager-no-password
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
