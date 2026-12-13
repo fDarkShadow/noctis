@@ -2412,6 +2412,7 @@
   "phpwebthings/forum-sqli.yaml": "69e00387a63c53e2990af04a548a2f0b7761c6cb2c0ff6776641fce720b3e7b1",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
   "phpwiki/phpwiki-pagename-xss.yaml": "3dc26a81aad41cb3398f59d065ed5830f9a9ce8fd6d08546628d7c3dec13b84f",
+  "phpwind/phpwind-goto-url-xss.yaml": "8fa7e22770e0cf6dc1619a4379e0a520b0cb937636f136661ff1a16fb6a7d0f2",
   "phpx/CVE-2008-5000.yaml": "2bc28e435f9d322cf7f8c2a320f6920148322ed289aae3358bf7756e3326e95b",
   "phreebooks/phreebooks-language-lfi.yaml": "57d85d5b20bfe1c32d355635e4ec30897ca377f39529b82f9c9cc49d61e3a1f7",
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",

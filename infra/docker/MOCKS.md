@@ -6904,6 +6904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwiki-pagename-xss-mock
 - phpwiki/phpwiki-pagename-xss
 
+## phpwind-goto-url-xss-mock
+- phpwind/phpwind-goto-url-xss
+
 ## phpx-mock
 - phpx/CVE-2008-5000
 

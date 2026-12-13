@@ -2237,6 +2237,7 @@ group "default" {
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
+    "phpwind-goto-url-xss-mock",
     "phpx-mock",
     "phreebooks-language-lfi-mock",
     "phux-download-manager-mock",
@@ -23439,6 +23440,15 @@ target "phpwiki-pagename-xss-mock" {
   context    = "../docker/phpwiki-pagename-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-pagename-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwind-goto-url-xss-mock" {
+  name       = "phpwind-goto-url-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwind-goto-url-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwind-goto-url-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

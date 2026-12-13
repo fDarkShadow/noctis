@@ -1,0 +1,10 @@
+---
+- name: "phpwind-goto-url-xss — phpwind goto.php url reflected cross-site scripting"
+  hosts: pwi_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpwind-goto-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpwind/phpwind-goto-url-xss.yaml"
+  roles:
+    - common_docker
