@@ -1,0 +1,88 @@
+# Telesquare SKT LTE Router SDT-CS3B1 — unauthenticated system information disclosure
+#
+# systemutil.cgi of the SDT-CS3B1 LTE router answers its SystemInfo command without any login, with an XML document
+# that holds the model, the firmware and LTE module versions, the modem state and the SIM (UICC) state.
+#
+# Detection (QoD 75, read-only): GET /cgi-bin/systemutil.cgi?Command=SystemInfo must return a 200 reply holding
+# "<Model>SDT-CS3B1<", "<FwVer>SDT-CS3B1", "<LteVer>", "<CMState>" and "<uicc_state>", while the same request with a
+# random command name must not (an echo/honeypot server is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_telesquare_skt_lte_router_SDT-CS3B1_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request with a random command name rules out catch-all servers.
+uid: ad5cebb9-9db5-4562-800d-34fb222b05de
+name: "Telesquare SDT-CS3B1 LTE router systemutil.cgi information disclosure"
+description: |
+  The systemutil.cgi script of the Telesquare SKT LTE router SDT-CS3B1 returns system information (model,
+  firmware and LTE module versions, modem and SIM state) to unauthenticated requests, which helps an attacker to
+  target the device.
+
+  This check requests /cgi-bin/systemutil.cgi?Command=SystemInfo and reports the router when the reply is a 200
+  XML document holding the SDT-CS3B1 model and the firmware, LTE, modem and SIM fields, while the same request with a
+  random command name does not. Nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [telesquare, sdt-cs3b1, router, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2017/gb_telesquare_skt_lte_router_SDT-CS3B1_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "Noctis" + rand_hex(6) }
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: read-info
+    action: http_request
+    method: GET
+    path: "/cgi-bin/systemutil.cgi?Command=SystemInfo"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: info
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/cgi-bin/systemutil.cgi?Command={{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "info.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "<Model>SDT-CS3B1<") >= 0 && stridx(r.body, "<FwVer>SDT-CS3B1") >= 0 && stridx(r.body, "<LteVer>") >= 0 && stridx(r.body, "<CMState>") >= 0 && stridx(r.body, "<uicc_state>") >= 0;
+      #{ ok: hit.call(info) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Telesquare SDT-CS3B1 LTE router systemutil.cgi information disclosure"
+        description: "systemutil.cgi returned the router system information (model, firmware, LTE module, modem and SIM state) without authentication, while a request with a random command name did not."
+        remediation: "Restrict access to the router web interface to trusted networks and update the firmware."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Unauthenticated GET /cgi-bin/systemutil.cgi?Command=SystemInfo returned the SDT-CS3B1 system information XML"
+      stop: true
