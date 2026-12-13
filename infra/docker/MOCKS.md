@@ -6313,6 +6313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
+## solarwinds-storage-manager-sqli-mock
+- solarwinds-storage-manager/loginservlet-sqli
+
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
 
@@ -6562,6 +6565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## superset-mock
 - superset/CVE-2023-27524
+
+## supportcenter-plus-homepage-xss-mock
+- manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
 
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253

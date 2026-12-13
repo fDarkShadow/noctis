@@ -2027,6 +2027,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
+    "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
@@ -2109,6 +2110,7 @@ group "default" {
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
+    "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
@@ -20742,6 +20744,15 @@ target "solarwinds-srm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-storage-manager-sqli-mock" {
+  name       = "solarwinds-storage-manager-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-storage-manager-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-storage-manager-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-storage-manager-upload-mock" {
   name       = "solarwinds-storage-manager-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21473,6 +21484,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "supportcenter-plus-homepage-xss-mock" {
+  name       = "supportcenter-plus-homepage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/supportcenter-plus-homepage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/supportcenter-plus-homepage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "surgeldap-mock" {

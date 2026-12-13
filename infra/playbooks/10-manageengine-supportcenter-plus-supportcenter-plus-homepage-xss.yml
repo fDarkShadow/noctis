@@ -1,0 +1,10 @@
+---
+- name: "supportcenter-plus-homepage-xss — SupportCenter Plus HomePage.do script injection"
+  hosts: supportcenter_plus_homepage_xss
+  gather_facts: false
+  vars:
+    cve_id: "supportcenter-plus-homepage-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine-supportcenter-plus/supportcenter-plus-homepage-xss.yaml"
+  roles:
+    - common_docker
