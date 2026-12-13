@@ -2039,6 +2039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## facilcms-albums-mock
+- facilcms/facilcms-modules-albums-id-sqli
+
 ## family-connections-mock
 - family-connections/CVE-2011-5130
 
@@ -3929,6 +3932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mvnforum-1183-mock
 - mvnforum/CVE-2005-1183
 
+## my-dealer-cms-mock
+- my-dealer-cms/login-sqli
+
 ## mybackup-mock
 - mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
@@ -4187,6 +4193,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nforum/CVE-2009-0882
 
 ## nfs-mock
+- general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
 ## nisd-mock
@@ -5371,6 +5378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2011-5005
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
+
+## qwerty-cms-mock
+- qwerty-cms/qwerty-cms-sqli
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283

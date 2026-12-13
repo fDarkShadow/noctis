@@ -1,0 +1,10 @@
+---
+- name: "nfs-user-mountable-export — NFS export restricted to named clients that the scanner can mount"
+  hosts: nfs_user_mountable
+  gather_facts: false
+  vars:
+    cve_id: "nfs-user-mountable-export"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/nfs-user-mountable-export.yaml"
+  roles:
+    - common_docker
