@@ -1211,6 +1211,7 @@
   "jobhut/CVE-2009-4797.yaml": "297587e8d30f977273403ca7bc6ecd29cde49abbe2d5fd8021af011620df9509",
   "jobscheduler/jobscheduler-xxe-5391-5393.yaml": "477c9004ab549f178fd2c5a9be52896f1910451ed1e2b7ba46787e6ee2d2d243",
   "jojo-cms/CVE-2013-3082.yaml": "883a1d73aaaec09fec26b3eee3aa3b76f75296e8fdca4d671ec3d06b7cc8ff3e",
+  "joomla-com-img/joomla-com-img-controller-lfi.yaml": "21ffe5cf53e29e3b4f1b6b36d1de4dd80a241697231131163e3e5c1915576e1b",
   "joomla-contactformmaker/joomla-contactformmaker-id-sqli.yaml": "fc0862972dbf214ff1e6925574f29125ef571195af133d9597594d73907c6e09",
   "joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli.yaml": "2babde4fd03e74ab3590fd527c0bb33352cb74e8a0cc15f156d77c0d80da7d33",
   "joomla-event-booking/joomla-event-booking-date-sqli.yaml": "2c78c34f6b82013b1cb75b1b37d08cd19b30516b7f876da1c49150018a3f3bdb",
