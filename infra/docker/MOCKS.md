@@ -6137,6 +6137,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
+## rockmongo-default-credentials-mock
+- rockmongo/rockmongo-default-credentials
+
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
@@ -8476,6 +8479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zavio-mock
 - zavio/CVE-2013-2567
+
+## zebra-printserver-default-credentials-mock
+- zebra-printserver/zebra-printserver-default-credentials
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254

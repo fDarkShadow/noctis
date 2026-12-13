@@ -1974,6 +1974,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -2732,6 +2733,7 @@ group "default" {
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
+    "zebra-printserver-default-credentials-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
@@ -20432,6 +20434,15 @@ target "ritsblog-login-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rockmongo-default-credentials-mock" {
+  name       = "rockmongo-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rockmongo-mock" {
   name       = "rockmongo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27219,6 +27230,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zebra-printserver-default-credentials-mock" {
+  name       = "zebra-printserver-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zebra-printserver-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zebra-printserver-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
