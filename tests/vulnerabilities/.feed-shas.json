@@ -1693,6 +1693,7 @@
   "nagios/CVE-2013-2214.yaml": "814f29538eca3d2fe2c72aaba8144dd762b2722a8650c888bb618a6c6bb3abe8",
   "nakid-cms/CVE-2010-2358.yaml": "cdaf88de9cc32800237809ca88ea1c46893cf8fe23314141837a00acae45a719",
   "nakivo/CVE-2024-48248.yaml": "6dea7003a815f9427761b16af9d5e066ec555a7b341e22a2aec1f4cfe74331f1",
+  "nanocms/nanocms-pagesdata-password-hash-disclosure.yaml": "55cf6eac7bd2759eb1d2a4c92a9efd17a2f13aa1735c19474f8335724a379ec1",
   "narcissus/CVE-2012-10033.yaml": "2fd4b70eeec531970b3c81901c4f1c9d69895c8cf0c93a8611aec9dd213ea6ae",
   "nas4free/nas4free-default-credentials.yaml": "c04a48e812085fc8d6dc76f429136bfefe81f8dcf06567cc20f8f80e0e14cfbe",
   "nasdeluxe/nasdeluxe-ndl2400r-rce.yaml": "cb7f0225857f4ee4396e126cfecb62bb24aedd262ee0ed3cbb5a64604c242feb",
