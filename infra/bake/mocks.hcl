@@ -531,6 +531,7 @@ group "default" {
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
+    "dotproject-gantt-lfi-mock",
     "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
@@ -7137,6 +7138,15 @@ target "dotproject-3886-mock" {
   context    = "../docker/dotproject-3886-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotproject-3886-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotproject-gantt-lfi-mock" {
+  name       = "dotproject-gantt-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotproject-gantt-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotproject-gantt-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
