@@ -1063,6 +1063,7 @@ group "default" {
     "joomla-teams-mock",
     "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
+    "joomla-xball-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-xshop-mock",
@@ -12108,6 +12109,15 @@ target "joomla-timereturns-sqli-mock" {
   context    = "../docker/joomla-timereturns-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-timereturns-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-xball-mock" {
+  name       = "joomla-xball-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-xball-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-xball-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
