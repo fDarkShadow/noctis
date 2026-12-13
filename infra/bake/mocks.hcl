@@ -2796,6 +2796,7 @@ group "default" {
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
+    "wd-sharespace-config-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -28193,6 +28194,15 @@ target "wd-mynet-5006-mock" {
   context    = "../docker/wd-mynet-5006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mynet-5006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-sharespace-config-mock" {
+  name       = "wd-sharespace-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
