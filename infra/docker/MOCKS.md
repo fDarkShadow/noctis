@@ -2138,6 +2138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elastix-6608-mock
 - elastix/CVE-2012-6608
 
+## elastix-graph-mock
+- elastix/elastix-vtigercrm-graph-lfi
+
 ## elastix-vtigercrm-upload-mock
 - elastix/elastix-vtigercrm-graph-upload-rce
 
