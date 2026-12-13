@@ -8227,6 +8227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textpattern-4737-mock
 - textpattern/CVE-2014-4737
 
+## textpattern-q-xss-mock
+- textpattern/textpattern-q-parameter-xss
+
 ## tftgallery-adminlangfile-lfi-mock
 - tftgallery/tftgallery-adminlangfile-lfi
 

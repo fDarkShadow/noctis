@@ -2872,6 +2872,7 @@
   "testlink/testlink-projectnodes-sqli.yaml": "33493ae0f0a4003e0f76538d25a8329ba01c25cd1ec48acf57438551e12891c9",
   "textor-listrec/CVE-2001-0997.yaml": "9fc941149afb984482e27332ee50d1ec9f409d9c9322c8f292a8f295902c249c",
   "textpattern/CVE-2014-4737.yaml": "9f862bff49d491560f49ee3285b9995014b8708cbc9367a8807bb7b920ca7d37",
+  "textpattern/textpattern-q-parameter-xss.yaml": "b2cfe469f92af3a333f1018a1a7b2bec773a6707f20b28d19dbd8ad0b42008bd",
   "tftgallery/CVE-2009-3912.yaml": "5a5452d3f678c7f0187b1ae9c0902e78dad992920efa475d8d4b0048e9c3605f",
   "tftgallery/tftgallery-adminlangfile-lfi.yaml": "eba3c72e8a256bfdb1f01608afef1cadb0992ddc3cd076b6803f60e47d7dfcad",
   "theserver/CVE-2002-2389.yaml": "8233bbbfbab2f989dcd23986afcac61c92b58c2072a8c7146f611277c669d89b",

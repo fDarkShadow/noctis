@@ -2658,6 +2658,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "thecartpress-mock",
@@ -27041,6 +27042,15 @@ target "textpattern-4737-mock" {
   context    = "../docker/textpattern-4737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textpattern-4737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "textpattern-q-xss-mock" {
+  name       = "textpattern-q-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/textpattern-q-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/textpattern-q-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

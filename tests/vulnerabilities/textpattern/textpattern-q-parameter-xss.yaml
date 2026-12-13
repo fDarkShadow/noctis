@@ -1,0 +1,81 @@
+# Textpattern CMS index.php "q" parameter reflected cross-site scripting (no CVE)
+#
+# Textpattern CMS (before 4.3.0) writes the q parameter of index.php into a database error warning without encoding it,
+# so a value that holds a script element is returned as markup when the query triggers the warning.
+#
+# Detection (QoD 75, read-only): GET /index.php?q=<script>alert(<token>)</script>, where <token> is random. The reply
+# must carry that script element unescaped together with the "Textpattern Warning" text, so echo servers that reflect
+# every parameter into unrelated pages are not reported (fail-closed). Only a harmless alert call is reflected;
+# nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_textpattern_43055.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker.
+uid: 2d6cd72c-374d-4117-be6a-9afd9886760b
+name: "Textpattern CMS index.php q parameter reflected cross-site scripting"
+description: |
+  The index.php page of Textpattern CMS returns the q parameter inside a database warning without encoding it, which
+  allows script injection into the page of a user who follows a crafted link.
+
+  This check requests index.php with a q value that is a script element with a random marker, and reports the
+  application when the reply carries that element unescaped together with the Textpattern warning text. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [textpattern, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://textpattern.com/"
+  # OpenVAS/Greenbone NASL 2010/gb_textpattern_43055.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /index.php
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.path}}?q=%3Cscript%3Ealert({{g.tok}})%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "<script>alert(" + g.tok + ")</script>";
+      #{ ok: b.contains(mark) && b.contains("Textpattern Warning") }
+    store_as: m
+
+  - id: report
+    action: match
+    source: m.ok
+    pattern: "^true$"
+    condition: "m.ok"
+    on_match:
+      finding:
+        title: "Textpattern CMS reflected cross-site scripting: {{item.path}}"
+        description: "{{item.path}} returned the q parameter as an unescaped script element inside the Textpattern warning."
+        remediation: "Update Textpattern CMS to 4.3.0 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.path}} with a marker script element in q on port {{port}} returned the element unescaped"
+      stop: true
