@@ -2764,6 +2764,7 @@
   "wordpress/asset-manager-upload-version.yaml": "e11203c9098ba6544eb0177f2c10b39a9024fed087014bc030b9ab7670c60cbb",
   "wordpress/count-per-day-ajax-vulnerable-release.yaml": "1ca3a89ebe953fe4b5c71de0e629b926b778410fb9edf874674b486a664c8380",
   "wordpress/count-per-day-notes-month-sqli.yaml": "62b7a053fc4d973682f1cfaad4de98f6c16a917012558cac20b3cb1561877014",
+  "wordpress/feed-news-dt-nid-sqli.yaml": "f7f26b20d79391cf8f3e6c2a3870e768a0b479b599c8cd14f0cc41aa92a17318",
   "wordpress/ip-logger-map-details-sqli.yaml": "3e853b45dc0c72169a1f6a229775e1e8de857473d11fde26361ace2772c39c04",
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
