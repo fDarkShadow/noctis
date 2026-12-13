@@ -9275,6 +9275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xrms-mock
 - xrms/CVE-2008-3664
 
+## xtreamerpro-traversal-mock
+- xtreamer/xtreamerpro-download-directory-traversal
+
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
 

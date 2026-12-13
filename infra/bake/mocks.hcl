@@ -2998,6 +2998,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
+    "xtreamerpro-traversal-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -29900,6 +29901,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtreamerpro-traversal-mock" {
+  name       = "xtreamerpro-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtreamerpro-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
