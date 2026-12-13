@@ -1,0 +1,108 @@
+# Ileys Web Control — SQL injection in view.php (id parameter)
+#
+# view.php of Ileys Web Control inserts the id parameter into a MySQL query inside double quotes without
+# escaping, so a double quote makes the database answer with its syntax error. No CVE is assigned.
+#
+# Detection (QoD 75): index.php must carry "Powered by:" and "Ileys Web Control" (the gate), then
+# GET <dir>/view.php?id=3333" must return the MySQL message "You have an error in your SQL syntax;". A control
+# request with id=3333 must NOT carry it, which rules out pages that always print a database error; an
+# unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_ileys_web_control_sql_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the control request with a well-formed id.
+uid: 71c8e2a9-4d05-4b3f-96a7-1f0b5d8c3e42
+name: "Ileys Web Control view.php id parameter SQL injection"
+description: |
+  Detects the SQL injection in the id parameter of view.php in Ileys Web Control.
+
+  The test checks that index.php is an Ileys Web Control page, then requests view.php with id set to a
+  double quote and reports the finding when the reply carries the MySQL syntax error message. A control
+  request with id=3333 must not carry the message, which rules out pages that always print a database error.
+  Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [ileys, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/ileys", "/admin"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/view.php?id=3333%22"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "Powered by:") >= 0 && stridx(base.body, "Ileys Web Control") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/view.php?id=3333"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "You have an error in your SQL syntax;") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "You have an error in your SQL syntax;";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ileys Web Control view.php id parameter SQL injection"
+        description: "A double quote in the id parameter of view.php made the database answer with its SQL syntax error, while id=3333 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Remove the application or restrict access to a trusted network; cast or escape the id parameter before it reaches the query."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/view.php?id=3333\" on port {{port}} returned a MySQL syntax error; id=3333 did not"
+      stop: true

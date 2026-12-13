@@ -900,6 +900,7 @@ group "default" {
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
+    "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
     "imap-mock",
@@ -10558,6 +10559,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ileys-sqli-mock" {
+  name       = "ileys-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ileys-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ileys-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ilias-default-credentials-mock" {
