@@ -1174,6 +1174,7 @@ group "default" {
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
     "lotuscms-mock",
+    "lotuscms-post-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -13096,6 +13097,15 @@ target "lotuscms-mock" {
   context    = "../docker/lotuscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotuscms-post-mock" {
+  name       = "lotuscms-post-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotuscms-post-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotuscms-post-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
