@@ -2271,6 +2271,7 @@
   "siestta/CVE-2010-1710.yaml": "38230eb04047b9e25ae40228497c36734f20b998128208f3f802d2aa0f06d3b2",
   "siestta/CVE-2010-1711.yaml": "4b2f13cfb9cb2197e69a067445c562def915c5768ed179a164b99542a3d3470e",
   "silex-usb/silex-usb-telnet-default-accounts.yaml": "85139aaa573bc79f80b2a529a35be8ebec3e8445226cadf8e61b79f5b3492e3d",
+  "silex-usb/silex-usb-web-default-credentials.yaml": "e7a1b26acb498bafe52bdbc0a25f13b1e2dde04254b9fd9a50fc7997b00ef850",
   "silverstripe/CVE-2015-5063.yaml": "a9c097308208a620f7f89e140126f081eae6db558b4ccf0277bd241164300121",
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
   "simple-invoices/CVE-2012-4932.yaml": "ced97e8da37d1e80d5c667a8e0f6f2c782d344ac68ad81a0aae0aeabc9f19bf0",

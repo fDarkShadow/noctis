@@ -2070,6 +2070,7 @@ group "default" {
     "siestta-1711-mock",
     "siestta-mock",
     "silex-usb-telnet-mock",
+    "silex-usb-web-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
     "simple-invoices-4932-mock",
@@ -21287,6 +21288,15 @@ target "silex-usb-telnet-mock" {
   context    = "../docker/silex-usb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silex-usb-telnet-mock:${variant}"]
+}
+
+target "silex-usb-web-mock" {
+  name       = "silex-usb-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silex-usb-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silex-usb-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "silverstripe-5062-mock" {

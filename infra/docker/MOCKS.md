@@ -6437,6 +6437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silex-usb-telnet-mock
 - silex-usb/silex-usb-telnet-default-accounts
 
+## silex-usb-web-mock
+- silex-usb/silex-usb-web-default-credentials
+
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
 
