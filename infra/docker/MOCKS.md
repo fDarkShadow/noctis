@@ -5368,6 +5368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 
+## officewatch-traversal-mock
+- officewatch/officewatch-directory-traversal
+
 ## offiria-2689-mock
 - offiria/CVE-2014-2689
 

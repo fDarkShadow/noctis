@@ -1735,6 +1735,7 @@ group "default" {
     "ofbiz-45195-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
+    "officewatch-traversal-mock",
     "offiria-2689-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
@@ -18595,6 +18596,15 @@ target "ofbiz-mock" {
   context    = "../docker/ofbiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "officewatch-traversal-mock" {
+  name       = "officewatch-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/officewatch-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/officewatch-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
