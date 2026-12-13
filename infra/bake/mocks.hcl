@@ -345,6 +345,7 @@ group "default" {
     "chyrp-2743-mock",
     "chyrp-2744-mock",
     "chyrp-mock",
+    "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
@@ -6070,6 +6071,15 @@ target "chyrp-mock" {
   context    = "../docker/chyrp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chyrp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cilem-haber-mock" {
+  name       = "cilem-haber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cilem-haber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cilem-haber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
