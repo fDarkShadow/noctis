@@ -1024,6 +1024,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
+    "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
@@ -11672,6 +11673,15 @@ target "joomla-maianmedia-mock" {
   context    = "../docker/joomla-maianmedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-maianmedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-minitek-faqbook-mock" {
+  name       = "joomla-minitek-faqbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-minitek-faqbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-minitek-faqbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
