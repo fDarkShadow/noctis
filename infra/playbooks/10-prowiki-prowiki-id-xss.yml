@@ -1,0 +1,10 @@
+---
+- name: "prowiki-id-xss — ProWiki id reflected XSS"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "prowiki-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/prowiki/prowiki-id-xss.yaml"
+  roles:
+    - common_docker

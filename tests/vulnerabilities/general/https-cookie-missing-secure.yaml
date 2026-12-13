@@ -1,0 +1,79 @@
+# HTTPS cookie set without the Secure attribute (no CVE)
+#
+# A cookie sent over HTTPS without the Secure attribute is also sent by the browser over plain HTTP, where it can be
+# read or replaced by a network attacker.
+#
+# Detection (QoD 70, non-intrusive: one GET / request on an HTTPS service):
+#   Every Set-Cookie header of the reply to GET / is read from the raw header block (one request, so repeated headers
+#   are all seen). Each cookie whose attributes lack Secure is reported by name; cookie values are never recorded.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_missing_secure_cookie_attribute.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.902661); improvement: only the cookie names go into the evidence.
+uid: be08b717-9c8c-4963-9d8c-6ba5443ae36f
+name: "Cookie without the Secure attribute over HTTPS"
+description: |
+  Reads the Set-Cookie headers of the reply to GET / on an HTTPS service and reports the cookies whose attributes do
+  not include Secure. Without it, a browser also sends the cookie over unencrypted HTTP, which exposes it to a network
+  attacker.
+
+  The test sends a single read-only request. The finding lists the names of the cookies concerned; their values are
+  never stored.
+cves: []
+severity: low
+category: hardening
+confidence_base: 0.30
+tags: [cookie, secure-attribute, https, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-community/controls/SecureCookieAttribute"
+  # OpenVAS/Greenbone NASL 2012/gb_missing_secure_cookie_attribute.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: probe
+
+  - id: cookies
+    action: script
+    store_as: ck
+    code: |
+      let names = "";
+      let n = 0;
+      if probe.connected && type_of(probe.banner) == "string" {
+        let head = probe.banner;
+        let cut = stridx(head, "\r\n\r\n");
+        if cut < 0 { cut = stridx(head, "\n\n"); }
+        if cut >= 0 { head = substr(head, 0, cut); }
+        for raw in split(head, "\n") {
+          let m = eregmatch("^set-cookie:[ \\t]*([^=;\\s]+)=([^\\r]*)", raw, true);
+          if m.len() < 3 { continue; }
+          if ereg(";[ \\t]*secure([ \\t;]|\\r|$)", m[2], true) { continue; }
+          names += (if n > 0 { ", " } else { "" }) + m[1];
+          n += 1;
+        }
+      }
+      #{ ok: n > 0, names: names }
+
+  - id: report
+    action: match
+    source: ck.ok
+    pattern: "^true$"
+    condition: "ck.ok"
+    on_match:
+      finding:
+        title: "Cookie without the Secure attribute over HTTPS"
+        description: "The reply to GET / on this HTTPS service sets at least one cookie without the Secure attribute, so browsers also send it over plain HTTP."
+        remediation: "Add the Secure attribute to every cookie set over HTTPS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Set-Cookie without Secure for: {{ck.names}}"

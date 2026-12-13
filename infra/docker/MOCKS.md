@@ -3180,6 +3180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## http-cookie-secure-attribute-mock
+- general/http-cookie-secure-attribute
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
@@ -3195,6 +3198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4770
 - httpdx/httpdx-1-5-2-user-format-string
 - httpdx/httpdx-1-5-space-character-file-disclosure
+
+## https-cookie-secure-mock
+- general/https-cookie-missing-secure
 
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
@@ -3318,6 +3324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iis-index-allocation-mock
 - microsoft-iis/iis-index-allocation-auth-bypass
+
+## iis-welcome-page-mock
+- microsoft-iis/iis-default-welcome-page
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -5731,6 +5740,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-52336-mock
+- osclass/combine-traversal-config-disclosure
+
 ## osclass-mock
 - osclass/CVE-2012-0973
 
@@ -6595,6 +6607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
+
+## prowiki-id-xss-mock
+- prowiki/prowiki-id-xss
 
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
@@ -8546,6 +8561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
 
+## weberp-pathprefix-lfi-mock
+- weberp/weberp-pathprefix-lfi
+
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
 
@@ -9467,6 +9485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
+
+## zend-application-ini-mock
+- zend-framework/zend-application-ini-disclosure
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993

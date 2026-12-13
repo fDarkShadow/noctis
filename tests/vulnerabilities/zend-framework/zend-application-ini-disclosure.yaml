@@ -1,0 +1,102 @@
+# Zend Framework application.ini configuration disclosure (no CVE)
+#
+# A Zend Framework application whose document root is the project folder (instead of its public/ sub folder) serves
+# application/configs/application.ini, which holds the database and other settings of the application.
+#
+# Detection (QoD 75, read-only), under /production and the web root: GET <dir>/application/configs/application.ini must
+# answer 200 with the "[production]" section header of the configuration. Control: a random absent .ini file in the same
+# folder must not return that header, so servers that return the same content for every path are not reported
+# (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_zend_information_disclosure_08_2012.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control.
+uid: 9bba677b-1296-4723-a2c4-e774830cef0a
+name: "Zend Framework application.ini configuration disclosure"
+description: |
+  A Zend Framework application published from its project folder returns application/configs/application.ini, which
+  discloses its configuration (database settings and other secrets).
+
+  This check requests that file under /production and the web root and reports the site when the reply is a 200 that
+  carries the "[production]" configuration section. A request for a random absent .ini file in the same folder must not
+  return that section. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [zend-framework, php, configuration-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://framework.zend.com/"
+  # OpenVAS/Greenbone NASL 2012/gb_zend_information_disclosure_08_2012.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-ini
+    action: set_var
+    var_name: ini
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/production", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: ini
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/application/configs/application.ini"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ini
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ini.body) == "string" { ini.body } else { "" };
+      #{ ok: ini.status == 200 && stridx(b, "[production]") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/application/configs/{{g.ctl}}.ini"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "[production]") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zend Framework application.ini configuration disclosure"
+        description: "application/configs/application.ini of a Zend Framework application returned its configuration (the [production] section), while a random absent .ini file did not."
+        remediation: "Publish only the public/ folder of the application as the document root, or deny access to the application folder."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/application/configs/application.ini on port {{port}} returned the [production] configuration section; a random absent .ini did not"
+      stop: true
