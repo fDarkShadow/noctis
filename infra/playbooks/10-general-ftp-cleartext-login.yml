@@ -1,0 +1,10 @@
+---
+- name: "ftp-cleartext-login — FTP service allows cleartext logins"
+  hosts: ftp_cleartext_login
+  gather_facts: false
+  vars:
+    cve_id: "ftp-cleartext-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ftp-cleartext-login.yaml"
+  roles:
+    - common_docker
