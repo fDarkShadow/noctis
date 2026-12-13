@@ -1,0 +1,10 @@
+---
+- name: "plesk-help-servlet-locale-file-read — Plesk Server Administrator help servlet locale file read"
+  hosts: plesk_help_servlet_locale_file_read
+  gather_facts: false
+  vars:
+    cve_id: "plesk-help-servlet-locale-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/plesk/plesk-help-servlet-locale-file-read.yaml"
+  roles:
+    - common_docker

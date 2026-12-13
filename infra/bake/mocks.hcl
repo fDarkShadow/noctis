@@ -2027,6 +2027,7 @@ group "default" {
     "play-framework-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
@@ -21142,6 +21143,15 @@ target "plesk-4878-mock" {
   context    = "../docker/plesk-4878-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-4878-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-help-servlet-mock" {
+  name       = "plesk-help-servlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-help-servlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-help-servlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
