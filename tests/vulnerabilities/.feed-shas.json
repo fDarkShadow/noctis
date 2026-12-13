@@ -2578,6 +2578,7 @@
   "smarterstats/CVE-2011-2153.yaml": "0ca4cca4afe0f406e62d1142897761b9287290fbb27e6a2de238e5dfd7296b56",
   "smarterstats/smarterstats-6-2-4100-multiple-vulns.yaml": "a616e6b37c7209ffc3a97f3dab92517ba7034b22a583e799d1b38c6088ea8b25",
   "smartertrack/CVE-2009-4994.yaml": "c37bc813aa360bc422ffdf82a7a28326ac107647357a1571b67f70f363900e0b",
+  "smartweares/smartweares-home-easy-system-page-auth-bypass.yaml": "c3938cf6c181e9bfb6487db8700c0b4c0f130482524a089d043b2d887623bb9d",
   "smbind/CVE-2010-3076.yaml": "64d8981cce945627c290665a4f0f90f2dd406775ebc51fb5bb8aa272decfe7f3",
   "smc-networks/CVE-2012-2974.yaml": "463e9cc19ab6fd6c8a95a89dddcdc681bd9ad114f4cc1e3d5c825af848d71f02",
   "smc/smc2804wbr-default-password.yaml": "167c4e7c6a9ed8134357f3b4548580f31de0a7c977979ff4a542334b75404a51",

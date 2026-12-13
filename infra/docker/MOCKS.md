@@ -7367,6 +7367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartweares-home-easy-system-page-auth-bypass-mock
+- smartweares/smartweares-home-easy-system-page-auth-bypass
+
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled
