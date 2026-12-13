@@ -1727,6 +1727,7 @@ group "default" {
     "phpvidz-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
+    "phpwebsite-49354-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpx-mock",
@@ -2011,6 +2012,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sourcebans-xajax-mock",
     "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
@@ -2086,6 +2088,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
@@ -2093,6 +2096,7 @@ group "default" {
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
+    "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -2459,6 +2463,7 @@ group "default" {
     "wp-symposium-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
+    "wp-upm-polls-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
@@ -18009,6 +18014,15 @@ target "phpweblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpwebsite-49354-mock" {
+  name       = "phpwebsite-49354-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-49354-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpwebthings-mock" {
   name       = "phpwebthings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20539,6 +20553,15 @@ target "sophos-web-appliance-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sourcebans-xajax-mock" {
+  name       = "sourcebans-xajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcebans-xajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sp-client-document-manager-mock" {
   name       = "sp-client-document-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21208,6 +21231,15 @@ target "symantec-web-security-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "syndeocms-scroll-mock" {
+  name       = "syndeocms-scroll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syndeocms-scroll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syndeocms-scroll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-4656-mock" {
   name       = "synology-4656-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21268,6 +21300,15 @@ target "sysaid-mock" {
   context    = "../docker/sysaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sysaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ta-cms-lang-lfi-mock" {
+  name       = "ta-cms-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ta-cms-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ta-cms-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24550,6 +24591,15 @@ target "wp-titan-6444-mock" {
   context    = "../docker/wp-titan-6444-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-titan-6444-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-upm-polls-mock" {
+  name       = "wp-upm-polls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-upm-polls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-upm-polls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

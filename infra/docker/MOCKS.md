@@ -5368,6 +5368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpweblog-mock
 - phpweblog/CVE-2005-0698
 
+## phpwebsite-49354-mock
+- phpwebsite/phpwebsite-publisher-artid-sqli
+
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
 - phpwebthings/CVE-2009-2081
@@ -6265,6 +6268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
 
+## sourcebans-xajax-mock
+- sourcebans/xajax-refreshserver-sqli
+
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 
@@ -6498,6 +6504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## syndeocms-scroll-mock
+- syndeocms/syndeocms-scroll-page-xss
+
 ## synology-4656-mock
 - synology/CVE-2015-4656
 
@@ -6522,6 +6531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - sysaid/CVE-2015-2997
+
+## ta-cms-lang-lfi-mock
+- ta-cms/ta-cms-lang-local-file-inclusion
 
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
@@ -7649,6 +7661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
+
+## wp-upm-polls-mock
+- wordpress/upm-polls-qid-sqli
 
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
