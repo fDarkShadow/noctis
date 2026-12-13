@@ -1093,6 +1093,7 @@
   "generic-http/web-inf-doubleslash-disclosure.yaml": "ca8c9b3623396b1585c427b5d67dc0fbe0a1cd9d44a4f3067f2176babe3446d2",
   "generic-http/web-inf-slashdotdot-disclosure.yaml": "7d131b0abb57225e8c220e8ddf3fdd2273541b3e3dbc14753f7b84d22fdabf6e",
   "genixcms/CVE-2015-3933.yaml": "0e41bc35aa23c90a0544a2e92af0e6151f9d90b254b47dcf9960c56a7be3fa4f",
+  "genixcms/genixcms-page-param-xss.yaml": "a3d967e6215c33a4113410d449a0084caa7e9393e68619d33e7174a1ac01fc33",
   "geoclassifieds/geoclassifieds-lite-c-xss.yaml": "631e26e70b4b76cb21eeb5f6f87f54447b1a6ce3d1b92febc24e7429b396168e",
   "geoserver/CVE-2024-36401.yaml": "421e30ccfb9523d4919b7c1c3ea9665cad6fca8e3fb06f37363e2fe49e37dcee",
   "geoserver/geoserver-wfs-filter-xxe.yaml": "e2b69306a8d469236c9dfbd756947ec77403c800b63a722e9c4768d6692948cb",

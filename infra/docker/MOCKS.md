@@ -3041,6 +3041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## genixcms-mock
 - genixcms/CVE-2015-3933
 
+## genixcms-xss-mock
+- genixcms/genixcms-page-param-xss
+
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
 
