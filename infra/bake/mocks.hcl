@@ -920,6 +920,7 @@ group "default" {
     "fortiweb-25257-mock",
     "foscam-default-credentials-mock",
     "foscam-mock",
+    "fotoweb-login-xss-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
@@ -2335,6 +2336,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
     "quagga-vty-mock",
@@ -11642,6 +11644,15 @@ target "foscam-mock" {
   context    = "../docker/foscam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/foscam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fotoweb-login-xss-mock" {
+  name       = "fotoweb-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fotoweb-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fotoweb-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24303,6 +24314,15 @@ target "qnap-qts-mock" {
   context    = "../docker/qnap-qts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-qts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-user-index-xss-mock" {
+  name       = "qnap-user-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-user-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-user-index-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
