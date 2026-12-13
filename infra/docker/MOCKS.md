@@ -6411,6 +6411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## portainer-noauth-mock
 - portainer/portainer-ui-no-auth
 
+## portix-print-page-lfi-mock
+- portix-cms/portix-print-page-lfi
+
 ## posh-mock
 - posh/CVE-2014-2211
 - posh/CVE-2014-2213
