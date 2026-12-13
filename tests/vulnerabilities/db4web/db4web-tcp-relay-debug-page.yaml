@@ -1,0 +1,68 @@
+# DB4Web — debug page usable as a TCP relay (no CVE)
+#
+# The DB4Web debug page connects to the host and port given in the request path (/DB4Web/<host>:<port>/test), so
+# anybody can use the server to scan or reach other machines. The page prints the result of the connection attempt.
+#
+# Detection (benign, nothing is stored): GET /DB4Web/<target host>:1/test names the server itself and a port that
+# is normally closed, so the relay only connects back to the machine under test. The reply must carry the
+# connection result ("connect() ok" or "connect() failed:") together with the error text "callmethodbinary_2 failed"
+# that the DB4Web debug page prints. QoD 70.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/db4web_tcp_relay.nasl (OID 1.3.6.1.4.1.25623.1.0.11180, GPL-2.0-only).
+# Difference: the NASL relays to the scanner's own host on port 23; this feed relays to the target itself on port 1
+# so that no third machine is ever contacted.
+uid: dcdab695-f877-47d0-9b2b-cdaa34d0f922
+name: "DB4Web debug page TCP relay"
+description: |
+  The debug page of DB4Web connects to whatever host and port the request path names, which turns the server into a
+  TCP relay that anybody can use to scan other machines.
+
+  The check requests /DB4Web/<target host>:1/test, which makes the server connect back to itself on a normally
+  closed port, and reports the flaw when the reply contains the connection result (connect() ok or connect()
+  failed:) together with the DB4Web error text callmethodbinary_2 failed. No other machine is contacted.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [db4web, tcp-relay, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: pre2008/db4web_tcp_relay.nasl
+
+steps:
+  - id: init-relay
+    action: set_var
+    var_name: relay
+    var_value: {status: 0, body: ""}
+
+  - id: relay
+    action: http_request
+    method: GET
+    path: "/DB4Web/{{target_host}}:1/test"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: relay
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(relay.body) == "string" { relay.body } else { "" };
+      if relay.status > 0 && (b.contains("connect() ok") || b.contains("connect() failed:")) && b.contains("callmethodbinary_2 failed") { "relay" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^relay$"
+    on_match:
+      finding:
+        title: "DB4Web debug page TCP relay"
+        description: "The DB4Web debug page on port {{port}} connected to the host and port named in the request path and printed the result: anybody can use this server to scan or reach other machines."
+        remediation: "Remove or disable the DB4Web debug page, or restrict it to trusted administration hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /DB4Web/{{target_host}}:1/test returned the connection result together with callmethodbinary_2 failed"
+      stop: true

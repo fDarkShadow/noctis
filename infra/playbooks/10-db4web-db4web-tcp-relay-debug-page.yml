@@ -1,0 +1,10 @@
+---
+- name: "DB4Web debug page TCP relay"
+  hosts: db4web_tcp_relay
+  gather_facts: false
+  vars:
+    cve_id: "db4web-tcp-relay-debug-page"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/db4web/db4web-tcp-relay-debug-page.yaml"
+  roles:
+    - common_docker
