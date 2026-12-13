@@ -343,6 +343,7 @@ group "default" {
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-vsm-root-creds-mock",
+    "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
@@ -5785,6 +5786,15 @@ target "cisco-vsm-root-creds-mock" {
   context    = "../docker/cisco-vsm-root-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-vsm-root-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-wsa-default-credentials-mock" {
+  name       = "cisco-wsa-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-wsa-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-wsa-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
