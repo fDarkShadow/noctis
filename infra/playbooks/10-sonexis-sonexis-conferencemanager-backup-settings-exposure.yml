@@ -1,0 +1,10 @@
+---
+- name: "sonexis-conferencemanager-backup-settings-exposure — Sonexis ConferenceManager backup settings exposure"
+  hosts: sonexis_backup_settings
+  gather_facts: false
+  vars:
+    cve_id: "sonexis-conferencemanager-backup-settings-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sonexis/sonexis-conferencemanager-backup-settings-exposure.yaml"
+  roles:
+    - common_docker

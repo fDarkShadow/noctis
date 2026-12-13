@@ -1,0 +1,89 @@
+# Sonexis ConferenceManager unauthenticated backup settings page (no CVE)
+#
+# /admin/backup/settings.asp of ConferenceManager 10.0.40 and earlier is served without authentication; the page
+# holds the backup download location form, with the user ID and password fields for the remote location.
+#
+# Detection (QoD 70): the page answers 200 with "External Location for Download", "User ID:", "Password:" and
+# an upload title. Control: a path that cannot exist must not return those markers (catch-all servers).
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_sonexis_51994.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103420); improvement: nonexistent-path control.
+uid: 7d3e91c2-84b5-4f0a-a6d1-3c92e5b80f47
+name: "Sonexis ConferenceManager unauthenticated backup settings page"
+description: |
+  The backup administration page of Sonexis ConferenceManager 10.0.40 and earlier can be requested without
+  logging in, which exposes the backup settings and the upload and download forms of the administration area.
+
+  This check requests /admin/backup/settings.asp and reports the product when the reply is the backup settings page
+  (external download location, user ID and password fields, upload title). A request for a path that cannot exist must
+  not return those markers. The request only reads.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [sonexis, conferencemanager, exposure, admin]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=sonexis+conferencemanager"
+  # OpenVAS/Greenbone NASL 2012/gb_sonexis_51994.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/admin/backup/settings.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: pg
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/admin/backup/{{g.ctl}}.asp"
+    condition: "pg.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(pg.body) == "string" { pg.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = pg.status == 200 && stridx(b, "External Location for Download") >= 0 && stridx(b, "User ID:") >= 0
+        && stridx(b, "Password:") >= 0 && ereg("(?i)<title>upload", b);
+      let bad = stridx(c, "External Location for Download") >= 0;
+      #{ ok: hit && ctl.status > 0 && !bad }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Sonexis ConferenceManager unauthenticated backup settings page"
+        description: "/admin/backup/settings.asp returned the backup settings page without authentication, while a path that does not exist did not."
+        remediation: "Restrict /admin to authenticated administrators or upgrade ConferenceManager."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /admin/backup/settings.asp returned the backup settings page without authentication"
+      stop: true
