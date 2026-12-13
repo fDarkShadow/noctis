@@ -5774,6 +5774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pearl-ip-camera-mock
 - pearl-ip-camera/pearl-ip-camera-default-credentials
 
+## pecio-cms-xss-mock
+- pecio-cms/search-term-xss
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
