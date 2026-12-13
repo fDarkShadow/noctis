@@ -1,0 +1,112 @@
+# Easy Hosting Control Panel (EHCP) 0.29.10 - 0.29.13 — FTP account request page reachable without login
+#
+# The ?op=applyforaccount page of the EHCP panel ("Apply for ftp account") is served to unauthenticated visitors, so
+# anyone can create an FTP account on the server.
+#
+# Detection (response analysis, QoD 75): index.php under /, /ehcp must carry one of the EHCP markers ("EHCP: An
+# OpenSource", "ehcp, opensource, free, control", "?op=applyforaccount"). The feed then requests
+# vhosts/ehcp/?op=applyforaccount and requires the "Apply for ftp account" form together with the logout link
+# (op=logout) in the 200 reply. Control: a request with a random unknown op must not carry the form, so a page that
+# prints it for every request is not reported. Read-only: no account is created.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_easy_hosting_49937.nasl (GPL-2.0-only), BID 49937.
+# Improvement over the NASL: HTTP 200 required and a control request with an unknown op.
+uid: 7cb2f377-9a50-4b64-beef-8616593fa963
+name: "Easy Hosting Control Panel FTP account request page reachable without authentication"
+description: |
+  Tests Easy Hosting Control Panel (EHCP) 0.29.10 to 0.29.13 for the security bypass that exposes the FTP account
+  request page to unauthenticated visitors.
+
+  The feed first checks that the home page identifies EHCP, then requests vhosts/ehcp/?op=applyforaccount and requires
+  an HTTP 200 reply carrying the "Apply for ftp account" form and the logout link. A control request with an unknown
+  op must not return the form. No account is created.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [ehcp, easy-hosting-control-panel, php, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_easy_hosting_49937.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/49937"
+
+steps:
+  - id: tok
+    action: script
+    code: '"noctis" + rand_hex(6)'
+    store_as: tok
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/ehcp"]
+      var: adir
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{adir}}/vhosts/ehcp/?op=applyforaccount"
+    port: "{{port}}"
+    condition: "home.status == 200 && (home.body.contains(\"EHCP: An OpenSource\") || home.body.contains(\"ehcp, opensource, free, control\") || home.body.contains(\"?op=applyforaccount\"))"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/vhosts/ehcp/?op={{tok}}"
+    port: "{{port}}"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      #{ ok: probe.status == 200 && ctrl.status != 0 && pb.contains("Apply for ftp account") && pb.contains("op=logout") && !cb.contains("Apply for ftp account") }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Easy Hosting Control Panel FTP account request page reachable without authentication"
+        description: "The vhosts/ehcp/?op=applyforaccount page was served with the FTP account request form without any login, while a request with an unknown op did not return it. An unauthenticated visitor can request or create FTP accounts on the server."
+        remediation: "Upgrade Easy Hosting Control Panel to a release later than 0.29.13 or restrict the panel to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/vhosts/ehcp/?op=applyforaccount returned the Apply for ftp account form without authentication; an unknown op did not"
+      stop: true

@@ -564,6 +564,7 @@ group "default" {
     "dotnetnuke-4514-mock",
     "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
+    "dotnetnuke-ajaxfbs-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
@@ -612,6 +613,7 @@ group "default" {
     "efront-mock",
     "eftp-mock",
     "egroupware-mock",
+    "ehcp-applyforaccount-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -663,6 +665,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "extcalendar-mock",
     "extent-rbs-mock",
     "extplorer-login-mock",
     "extropia-webstore-mock",
@@ -7557,6 +7560,15 @@ target "dotnetnuke-5117-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotnetnuke-ajaxfbs-mock" {
+  name       = "dotnetnuke-ajaxfbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-ajaxfbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-ajaxfbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotnetnuke-mock" {
   name       = "dotnetnuke-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7983,6 +7995,15 @@ target "egroupware-mock" {
   context    = "../docker/egroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehcp-applyforaccount-mock" {
+  name       = "ehcp-applyforaccount-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehcp-applyforaccount-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8439,6 +8460,15 @@ target "expressionengine-mock" {
   context    = "../docker/expressionengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expressionengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extcalendar-mock" {
+  name       = "extcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
