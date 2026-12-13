@@ -1884,6 +1884,7 @@ group "default" {
     "pagekit-8069-mock",
     "pagekit-mock",
     "pages-pro-mock",
+    "paid-memberships-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -19959,6 +19960,15 @@ target "pages-pro-mock" {
   context    = "../docker/pages-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pages-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paid-memberships-pro-mock" {
+  name       = "paid-memberships-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paid-memberships-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paid-memberships-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
