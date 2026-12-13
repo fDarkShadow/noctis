@@ -1623,6 +1623,7 @@ group "default" {
     "php-cgi-mock",
     "php-charts-57448-mock",
     "php-charts-wizard-mock",
+    "php-coupon-script-mock",
     "php-fi-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
@@ -17059,6 +17060,15 @@ target "php-charts-wizard-mock" {
   context    = "../docker/php-charts-wizard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-charts-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-coupon-script-mock" {
+  name       = "php-coupon-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-coupon-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-coupon-script-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

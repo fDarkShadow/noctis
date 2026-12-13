@@ -5048,6 +5048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-charts-wizard-mock
 - php-charts/php-charts-wizard-code-injection
 
+## php-coupon-script-mock
+- php-coupon-script/php-coupon-script-viewbus-sqli
+
 ## php-fi-mock
 - php-fi/mlog-mylog-file-read
 
