@@ -1,0 +1,10 @@
+---
+- name: "WoltLab Burning Board hilfsmittel.php katid parameter SQL injection"
+  hosts: woltlab_hilfsmittel_sqli
+  gather_facts: false
+  vars:
+    cve_id: "hilfsmittel-katid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/woltlab-burning-board/hilfsmittel-katid-sqli.yaml"
+  roles:
+    - common_docker

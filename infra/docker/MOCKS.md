@@ -7120,6 +7120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
 
+## woltlab-hilfsmittel-sqli-mock
+- woltlab-burning-board/hilfsmittel-katid-sqli
+
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
 
