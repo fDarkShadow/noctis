@@ -936,6 +936,7 @@ group "default" {
     "ivanti-vtm-mock",
     "iweb-4053-mock",
     "izon-telnet-mock",
+    "jaf-cms-forum-mock",
     "jag-mock",
     "jamon-6235-mock",
     "jamwiki-1983-mock",
@@ -10847,6 +10848,15 @@ target "izon-telnet-mock" {
   context    = "../docker/izon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/izon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jaf-cms-forum-mock" {
+  name       = "jaf-cms-forum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaf-cms-forum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaf-cms-forum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
