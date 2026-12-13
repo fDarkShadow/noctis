@@ -1,0 +1,9 @@
+- name: "huawei-hg659-lib-traversal — Huawei HG659 /lib/ path traversal"
+  hosts: huawei_hg659_lib_traversal
+  gather_facts: false
+  vars:
+    cve_id: "huawei-hg659-lib-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/huawei-hg659/huawei-hg659-lib-traversal.yaml"
+  roles:
+    - common_docker

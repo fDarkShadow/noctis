@@ -30,6 +30,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-web-default-creds-mock",
+    "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
@@ -423,6 +424,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
@@ -830,6 +832,7 @@ group "default" {
     "html5-video-player-4534-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
+    "huawei-hg659-traversal-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -1640,6 +1643,7 @@ group "default" {
     "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
     "plone-gpg-services-mock",
@@ -2687,6 +2691,15 @@ target "activemq-web-default-creds-mock" {
   context    = "../docker/activemq-web-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-web-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "actualanalyzer-4409-mock" {
+  name       = "actualanalyzer-4409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/actualanalyzer-4409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/actualanalyzer-4409-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6206,6 +6219,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dalim-es-password-jsp-mock" {
+  name       = "dalim-es-password-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dalim-es-password-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dalim-es-password-jsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9850,6 +9872,15 @@ target "httpdx-mock" {
   context    = "../docker/httpdx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-hg659-traversal-mock" {
+  name       = "huawei-hg659-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-hg659-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-hg659-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17092,6 +17123,15 @@ target "plesk-4878-mock" {
   context    = "../docker/plesk-4878-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-4878-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-relay-xxe-mock" {
+  name       = "plesk-relay-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-relay-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-relay-xxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

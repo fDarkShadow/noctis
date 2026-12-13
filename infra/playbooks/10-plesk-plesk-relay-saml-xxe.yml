@@ -1,0 +1,10 @@
+---
+- name: "plesk-relay-saml-xxe — Parallels Plesk Panel /relay SAML XML external entity file disclosure"
+  hosts: plesk_relay_xxe
+  gather_facts: false
+  vars:
+    cve_id: "plesk-relay-saml-xxe"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/plesk/plesk-relay-saml-xxe.yaml"
+  roles:
+    - common_docker
