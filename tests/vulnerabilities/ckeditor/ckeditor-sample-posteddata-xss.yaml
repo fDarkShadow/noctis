@@ -1,0 +1,107 @@
+# CKEditor < 4.0.1.1 sample_posteddata.php reflected cross-site scripting and path disclosure (no CVE)
+#
+# samples/sample_posteddata.php of the CKEditor distribution prints the names of the posted fields back into the page
+# without encoding them (cross-site scripting) and shows the error text of the server on a malformed field name.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /ckeditor, /editor), POST samples/sample_posteddata.php
+# with the body "<script>noctis<random></script>[]=PATH DISCLOSURE" must answer 200, name ckeditor.com and carry the
+# script tag back verbatim, unencoded. Control: the same body posted to a random absent page of the same folder must be
+# answered and must not come back as a script tag (rules out echo servers). The script is inert (it holds only a random
+# token); nothing is written to the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_ckeditor_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: an inert random marker instead of alert(), and the absent-page control.
+uid: f3a8d160-7b52-4c9e-8d04-1e6c95b2a738
+name: "CKEditor sample_posteddata.php reflected cross-site scripting"
+description: |
+  Detects the CKEditor sample page samples/sample_posteddata.php, which prints the names of the posted form fields
+  back into the page without encoding them, which allows cross-site scripting (fixed in CKEditor 4.0.1.1).
+
+  Under the web root, /ckeditor and /editor, the check posts a field name that carries a script tag holding a random
+  token. A finding is reported when the server answers 200, the page names ckeditor.com and the tag comes back
+  unencoded, while the same body posted to an absent page does not come back. The script is inert and nothing is
+  written to the target.
+cves: []
+cvss: 5.0
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ckeditor, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/ckeditor", "/editor"]
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/samples/sample_posteddata.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "<script>{{q.tok}}</script>[]=PATH DISCLOSURE"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: prb
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/samples/{{q.tok}}.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "<script>{{q.tok}}</script>[]=PATH DISCLOSURE"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let pb = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      prb.status == 200 && ctl.status > 0 && pb.contains("ckeditor.com") && pb.contains("<script>" + q.tok + "</script>") && !cb.contains("<script>" + q.tok)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "CKEditor sample_posteddata.php reflected cross-site scripting"
+        description: "samples/sample_posteddata.php on port {{port}} (folder '{{dir}}') returned a posted field name as a script tag unencoded, while the same body posted to an absent page did not come back: the sample page reflects posted data without encoding it."
+        remediation: "Update CKEditor to 4.0.1.1 or later, or delete the samples folder from public servers."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/samples/sample_posteddata.php with an inert script tag as field name returned it unencoded on port {{port}}; an absent page did not reflect it"
+      stop: true

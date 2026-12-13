@@ -1230,6 +1230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cjoverkill-2193-mock
 - cjoverkill/CVE-2004-2193
 
+## ckeditor-posteddata-mock
+- ckeditor/ckeditor-sample-posteddata-xss
+
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
