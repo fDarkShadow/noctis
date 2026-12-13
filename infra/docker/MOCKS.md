@@ -7849,6 +7849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-comment-rating-xss-mock
 - wordpress/wp-comment-rating-path-xss
 
+## wp-complete-gallery-upload-mock
+- wordpress/wp-complete-gallery-manager-upload-php-upload
+
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
