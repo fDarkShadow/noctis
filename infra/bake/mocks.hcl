@@ -2308,6 +2308,7 @@ group "default" {
     "twiki-mock",
     "twonky-7171-mock",
     "twonky-mock",
+    "typo3-default-admin-mock",
     "typo3-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
@@ -23353,6 +23354,15 @@ target "twonky-mock" {
   context    = "../docker/twonky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-default-admin-mock" {
+  name       = "typo3-default-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-default-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-default-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
