@@ -1588,6 +1588,7 @@ group "default" {
     "nagios-2214-mock",
     "nagios-log-server-session-mock",
     "nagios-looking-glass-mock",
+    "nagios-xi-login-xss-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
@@ -17236,6 +17237,15 @@ target "nagios-looking-glass-mock" {
   context    = "../docker/nagios-looking-glass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-looking-glass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-xi-login-xss-mock" {
+  name       = "nagios-xi-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
