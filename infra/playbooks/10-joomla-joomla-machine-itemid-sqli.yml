@@ -1,0 +1,10 @@
+---
+- name: "joomla-machine-itemid-sqli — Joomla Machine Itemid SQL injection"
+  hosts: joomla_machine_itemid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-machine-itemid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-machine-itemid-sqli.yaml"
+  roles:
+    - common_docker

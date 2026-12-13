@@ -1043,6 +1043,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-lqm-mock",
+    "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
     "joomla-minitek-faqbook-mock",
@@ -11923,6 +11924,15 @@ target "joomla-lqm-mock" {
   context    = "../docker/joomla-lqm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-lqm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-machine-mock" {
+  name       = "joomla-machine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-machine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-machine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
