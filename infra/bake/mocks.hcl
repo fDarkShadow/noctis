@@ -1031,7 +1031,6 @@ group "default" {
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
-    "hp-printer-contacts-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
@@ -12423,15 +12422,6 @@ target "hp-power-manager-mock" {
   context    = "../docker/hp-power-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-power-manager-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "hp-printer-contacts-mock" {
-  name       = "hp-printer-contacts-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/hp-printer-contacts-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/hp-printer-contacts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
