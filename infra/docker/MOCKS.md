@@ -4417,6 +4417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotus-domino-mock
 - lotus-domino/domino-default-databases
 
+## lotus-domino-openserver-mock
+- lotus-domino/openserver-database-listing
+
 ## lotuscms-mock
 - lotuscms/CVE-2011-0518
 

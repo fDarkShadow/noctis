@@ -1,0 +1,10 @@
+---
+- name: "openserver-database-listing — Lotus Domino OpenServer listing"
+  hosts: domino_openserver
+  gather_facts: false
+  vars:
+    cve_id: "openserver-database-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lotus-domino/openserver-database-listing.yaml"
+  roles:
+    - common_docker
