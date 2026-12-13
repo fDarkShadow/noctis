@@ -3317,6 +3317,7 @@
   "zen-cart/zen-cart-typefilter-lfi.yaml": "9c4fc4fb7246a5130e3ba36f85672d912bf95d31631809e90a1a32780f203017",
   "zen-load-balancer/zen-load-balancer-config-disclosure.yaml": "9058222d2952aff1ff52286aba6eccda99a5dbf6a6046ef795eb8fc65c77a0a1",
   "zen-time-tracking/CVE-2010-1053.yaml": "fb97e9817205357261193f97ee4bba93f8f7aeb2642ec3b0077e6e8cf61dc6f9",
+  "zend-framework/zend-application-ini-disclosure.yaml": "99b17a148fa95460c9f7895ad5110ca20dd33f2e6353ad4602abc47d2dd63fa7",
   "zenphoto/CVE-2012-0993.yaml": "861e5a29e345123aa7a5511247e9fc2236e21854155a65af1ad1232e1507aae3",
   "zeroblog/CVE-2005-3264.yaml": "fdf58a702c66b62c0d798c35322b93f07d6e7cae3cea4fa710ee2edf38db38bb",
   "zeroboard/CVE-2005-0495.yaml": "a27b6086b11fdc121a797478b18d5af549457336574f182adff27fa3b876e700",
