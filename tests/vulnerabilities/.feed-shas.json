@@ -1422,6 +1422,7 @@
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",
   "manageupsnet/manageupsnet-ftp-default-credentials.yaml": "4906691508a750ee07101147785a0f45435cc20ee2b4ba6800e26223d6249bf0",
   "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "f261d76d08712f1eb0c31324e3ec7a0c12920f13c4061269d3401bb0d79a2315",
+  "mango-automation/mango-automation-login-username-xss.yaml": "b645b6a3551452890273f6f652fef25c63d4b4bfb051973a7984e6887c01d31b",
   "mantisbt/CVE-2005-3335.yaml": "008bf7409f5f2956353dece7f7fa92cb7c578884fdc88828131400f681a53203",
   "mantisbt/CVE-2010-3070.yaml": "baf95ca0b009de209c8fbc35f7bd630f88f55c36b752a51343dbeb47bad6667a",
   "mantisbt/CVE-2017-12419.yaml": "75c0575cd0251bbc99cfacf38ea934e6f029a3c1b186465e18fe33639626d98e",
