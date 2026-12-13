@@ -677,6 +677,7 @@
   "dolibarr/CVE-2011-4802.yaml": "d45c56d30d2c4992e076b2d4d3bdb4937f69e3509017704e4fb824a3f79167e8",
   "dolibarr/CVE-2011-4814.yaml": "42cc271a187c757fa81d901abbb1bfa2b9c71cf5ba4ecc0104fd959b8e7c1679",
   "dolibarr/dolibarr-404-mult-vuln.yaml": "43f323780efb874241631ae0591f750ef058158c0a9decb9a9adf7034b9d911f",
+  "dolibarr/dolibarr-document-lang-xss.yaml": "e1dae765a7ccbadf4d0349f52b699939320b6409c40691069883841d77f7d313",
   "dolphin/CVE-2011-3728.yaml": "1158739ba5c108bfb608a805908c9c60e4ee5e8bd296a172f7be184019bd43e7",
   "dolphin/dolphin-admin-auth-bypass.yaml": "2b384d85196b90863a6a012f9e94dbfeeb6719f6bc0d998e4965d0f5e66960ad",
   "dolphin/dolphin-flash-xml-membership-sqli.yaml": "aa9c280fc9e2e953853c2820e9d84f531226b62216309a5eb1c00f44d5585487",
