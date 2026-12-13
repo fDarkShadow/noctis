@@ -1,0 +1,10 @@
+---
+- name: "ProjectSend action log export without authentication"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "projectsend-actions-log-export"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/projectsend/projectsend-actions-log-export.yaml"
+  roles:
+    - common_docker
