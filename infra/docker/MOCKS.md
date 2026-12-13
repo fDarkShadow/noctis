@@ -5827,6 +5827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## polycom-hdx-telnet-mock
 - polycom/polycom-hdx-telnet-default-credentials
 
+## polycom-soundpoint-mock
+- polycom-soundpoint/polycom-soundpoint-web-default-credentials
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 

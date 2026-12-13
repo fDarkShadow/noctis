@@ -1877,6 +1877,7 @@ group "default" {
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
+    "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
     "poprelayd-mock",
@@ -19562,6 +19563,15 @@ target "polycom-hdx-telnet-mock" {
   context    = "../docker/polycom-hdx-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/polycom-hdx-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "polycom-soundpoint-mock" {
+  name       = "polycom-soundpoint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polycom-soundpoint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polycom-soundpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
