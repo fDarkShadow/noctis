@@ -1,0 +1,100 @@
+# PHP TopSites admin/setup.php reachable without authentication
+#
+# The setup page of PHP TopSites is meant for the installation only; when it stays reachable, any visitor can open the
+# administration and setup interface without logging in.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /topsites, /php-topsites, /topsite), GET of
+# admin/setup.php must answer 200 with "<title>PHP TopSites" and the setup page script "function mMOver(ob)".
+# Control: a random absent file in the same admin folder must not carry the title (rules out servers answering every
+# path alike). Nothing is submitted and the content is not stored.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/php_topsites_authentication_bypass.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-file control, and the usual folders are tried without prior detection.
+uid: 6f3a9c14-b7e2-4d85-a091-5c8e2d73f1b6
+name: "PHP TopSites admin setup page accessible without authentication"
+description: |
+  Detects a PHP TopSites installation whose admin/setup.php page can be opened without authentication, which gives
+  anyone access to the setup and administration interface of the site list.
+
+  Under the web root and the usual folders, the check requests admin/setup.php and reports the folder when the reply
+  is the PHP TopSites setup page, while a random absent file in the same admin folder does not return it. Nothing is
+  submitted to the page.
+cves: []
+cvss: 5.0
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [php-topsites, auth-bypass, setup]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/topsites", "/php-topsites", "/topsite"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/setup.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/{{q.name}}.php"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && rb.contains("<title>PHP TopSites") && rb.contains("function mMOver(ob)")
+        && !cb.contains("<title>PHP TopSites")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "PHP TopSites admin setup page accessible without authentication"
+        description: "{{dir}}/admin/setup.php on port {{port}} returned the PHP TopSites setup page without any login, while a random absent file in the same folder did not: anyone can reach the setup and administration interface."
+        remediation: "Delete admin/setup.php after the installation, or protect the admin folder with authentication."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/admin/setup.php returned the PHP TopSites setup page on port {{port}}; a random absent file did not"
+      stop: true
