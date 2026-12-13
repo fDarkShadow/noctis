@@ -1163,6 +1163,7 @@
   "joomla/joomla-multiple-components-sqli.yaml": "71dc8940b36af0eaed102a0eed390b4c2a27c8b8b8806fa9a5700210477be86c",
   "joomla/joomla-qcontacts-filter-order-sqli.yaml": "94ea4c5b770e5f5296312e881313a3e1c628b9fb21c788729e08ae94a870a448",
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
+  "joomla/joomla-scriptegrator-cssloader-lfi.yaml": "98d91cd3011ae7660c7d2879e7910ba8a8d65b4e2bdaab21fa3a9e2dcd5b2d28",
   "joomla/joomnik-album-sqli.yaml": "3cfe19f2a88f9fb8a8b3b739ad1f1924cfa99cb5853b2242eea25820fb8455ab",
   "joomla/jooproperty-product-id-sqli.yaml": "d7155a061a7de18a1d0869606edbcf6fd926c6b67217f157fa2280dc173f72cf",
   "joomla/rsform-com-forme-lang-file-inclusion.yaml": "61e1c3796d9f77aea14e78dd4f3f06f4a2eb3ec090c9a4ebc3023f7041b092eb",

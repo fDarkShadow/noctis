@@ -1,0 +1,10 @@
+---
+- name: "joomla-scriptegrator-cssloader-lfi — Joomla Scriptegrator cssloader.php local file inclusion"
+  hosts: joomla_scriptegrator_cssloader_lfi
+  gather_facts: false
+  vars:
+    cve_id: "joomla-scriptegrator-cssloader-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-scriptegrator-cssloader-lfi.yaml"
+  roles:
+    - common_docker
