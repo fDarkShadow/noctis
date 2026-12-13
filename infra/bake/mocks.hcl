@@ -2744,6 +2744,7 @@ group "default" {
     "webcalendar-1495-mock",
     "webcalendar-2247-mock",
     "webcalendar-viewentry-mock",
+    "webcamxp-traversal-mock",
     "webcollab-2652-mock",
     "webcookbook-xss-mock",
     "webdepo-cms-text-asp-mock",
@@ -27643,6 +27644,15 @@ target "webcalendar-viewentry-mock" {
   context    = "../docker/webcalendar-viewentry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webcalendar-viewentry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webcamxp-traversal-mock" {
+  name       = "webcamxp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcamxp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcamxp-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
