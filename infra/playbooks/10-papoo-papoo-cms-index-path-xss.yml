@@ -1,0 +1,10 @@
+---
+- name: "papoo-cms-index-path-xss — Papoo index XSS"
+  hosts: papoo_cms_index_path_xss
+  gather_facts: false
+  vars:
+    cve_id: "papoo-cms-index-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/papoo/papoo-cms-index-path-xss.yaml"
+  roles:
+    - common_docker

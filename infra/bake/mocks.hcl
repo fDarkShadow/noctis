@@ -2022,6 +2022,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
     "parsp-phpinfo-mock",
     "particle-wiki-mock",
@@ -21401,6 +21402,15 @@ target "papercut-mock" {
   context    = "../docker/papercut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/papercut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "papoo-cms-index-path-xss-mock" {
+  name       = "papoo-cms-index-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/papoo-cms-index-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/papoo-cms-index-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

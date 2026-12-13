@@ -1,0 +1,73 @@
+# Papoo CMS Light — cross-site scripting through the path of index.php
+#
+# index.php of Papoo CMS Light 4.0 and earlier writes the path info of the request into the page without encoding it, so a script injected after the file name is run by the browser of anyone who follows the link.
+#
+# Detection (QoD 75, read-only): under /papoo and the web root, GET /index.php/"></a><script>alert(/<random token>/);</script>
+# (request line sent verbatim); the reply is reported when it answers 200 and holds the script tag unchanged on a
+# page that mentions Papoo.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_papoo_49587.nasl (GPL-2.0-only).
+# Improvement over the NASL: the alert argument is a random token, so a stale or cached page cannot match.
+uid: e79a0f6a-bc13-4f42-b317-e722626a6930
+name: "Papoo CMS index.php path cross-site scripting"
+description: |
+  index.php of Papoo CMS Light echoes the path info of the request without encoding, which allows
+  cross-site scripting.
+
+  This check requests index.php with a script tag carrying a random token after the file name and reports
+  the issue when the 200 reply, which must mention Papoo, contains the tag unchanged. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [papoo, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_papoo_49587.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/papoo", ""]
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php/\"></a><script>alert(/{{sc.tok}}/);</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: xss
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if xss.connected && type_of(xss.banner) == "string" { xss.banner } else { "" };
+      let needle = "<script>alert(/" + sc.tok + "/);</script>";
+      #{ ok: ereg("^HTTP/1\\.[01] 200", b) && stridx(b, "Papoo") >= 0 && stridx(b, needle) >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Papoo CMS index.php path cross-site scripting"
+        description: "A request to index.php with a script tag after the file name returned a Papoo page holding the tag unencoded."
+        remediation: "Update Papoo CMS to a release that encodes the request path."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php/ followed by a script tag with a random token returned the tag unchanged in a Papoo page"
+      stop: true
