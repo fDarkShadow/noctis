@@ -1777,6 +1777,7 @@ group "default" {
     "netref-mock",
     "netrisk-mock",
     "netsaro-3692-mock",
+    "netsaro-login-xss-mock",
     "netsaro-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -19212,6 +19213,15 @@ target "netsaro-3692-mock" {
   context    = "../docker/netsaro-3692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netsaro-3692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netsaro-login-xss-mock" {
+  name       = "netsaro-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsaro-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsaro-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
