@@ -1,0 +1,10 @@
+---
+- name: "wordpress-zingiri-web-shop-init-inc-file-read — WordPress Zingiri Web Shop init.inc.php wpabspath local file disclosure"
+  hosts: wordpress_zingiri_init_inc_file_read
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-zingiri-web-shop-init-inc-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml"
+  roles:
+    - common_docker

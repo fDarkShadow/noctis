@@ -7713,6 +7713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-zingiri-6506-mock
 - wordpress/CVE-2012-6506
 
+## wp-zingiri-initinc-mock
+- wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read
+
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
 
