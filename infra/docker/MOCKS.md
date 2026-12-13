@@ -8056,6 +8056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-default-admin-mock
 - typo3/typo3-default-admin-credentials
 
+## typo3-fileadmin-download-mock
+- typo3/typo3-fileadmin-download-localconf-disclosure
+
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
