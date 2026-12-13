@@ -1079,6 +1079,7 @@ group "default" {
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
+    "joomla-event-booking-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
     "joomla-gallery-wd-theme-id-sqli-mock",
@@ -12431,6 +12432,15 @@ target "joomla-estateagent-mock" {
   context    = "../docker/joomla-estateagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-estateagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-event-booking-mock" {
+  name       = "joomla-event-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-event-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-event-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

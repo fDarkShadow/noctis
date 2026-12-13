@@ -3372,6 +3372,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-estateagent-mock
 - joomla/CVE-2011-4571
 
+## joomla-event-booking-mock
+- joomla-event-booking/joomla-event-booking-date-sqli
+
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
 
