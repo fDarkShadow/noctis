@@ -1,0 +1,92 @@
+# GhostScripter Amazon Shop — reflected cross-site scripting in search.php (query parameter)
+#
+# search.php of the Amazon Shop PHP application writes the query parameter into its result page without escaping it.
+#
+# Detection (QoD 70, read-only): under /amazon and the web root, search.php must answer 200; then
+# GET <dir>/search.php?query=1<script>alert('noctis<random>')</script>&mode=all must answer 200 with that script
+# tag reflected unescaped.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/gb_ghostscripter_amazon_shop_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker, so a page that happens to contain a fixed
+# script snippet cannot match.
+uid: 1ae3a693-8e0f-4e34-9436-615a7403fc68
+name: "GhostScripter Amazon Shop search.php query reflected cross-site scripting"
+description: |
+  The search.php script of the GhostScripter Amazon Shop application reflects its query parameter into the
+  result page without escaping it, which allows cross-site scripting.
+
+  This check requests search.php under /amazon and the web root, then sends a search whose query is a script
+  tag carrying a random marker. The issue is reported when the reply is HTTP 200 and returns that script tag
+  unescaped. Nothing is written to the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [ghostscripter, amazon-shop, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2009/gb_ghostscripter_amazon_shop_mult_vuln.nasl (GPL-2.0-only)
+  - "https://www.ghostscripter.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/amazon", ""]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: search-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/search.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/search.php?query=1{{sc.tag}}&mode=all"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "page.status == 200"
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: page.status == 200 && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "GhostScripter Amazon Shop search.php reflected cross-site scripting"
+        description: "A search request to search.php with a script tag in the query parameter returned the tag unescaped: the Amazon Shop application reflects the search query and is open to cross-site scripting."
+        remediation: "Escape the query parameter in search.php, or replace the application with a maintained one, and do not expose it to untrusted users."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/search.php?query=1<script>alert('marker')</script> reflected the script tag unescaped"
+      stop: true
