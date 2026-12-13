@@ -1337,6 +1337,7 @@ group "default" {
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
+    "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -14804,6 +14805,15 @@ target "mango-automation-mock" {
   context    = "../docker/mango-automation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mango-automation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manpage-index-command-file-read-mock" {
+  name       = "manpage-index-command-file-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manpage-index-command-file-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manpage-index-command-file-read-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

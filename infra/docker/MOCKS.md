@@ -4153,6 +4153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
+## manpage-index-command-file-read-mock
+- manpage/manpage-index-command-file-read
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
