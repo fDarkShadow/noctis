@@ -3818,6 +3818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
+## joomla-mac-gallery-mock
+- joomla-mac-gallery/joomla-mac-gallery-file-download
+
 ## joomla-machine-mock
 - joomla/joomla-machine-itemid-sqli
 
