@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "Visus echo " + self.path)
         if u.path == "/login":
             if API == "post":
-                return self._send(400, json.dumps({"BadRequestException": "bad"}).replace('"BadRequestException"', '"BadRequestException"'))
+                return self._send(400, json.dumps({"BadRequestException": "bad"}))
             return self._send(200, "<html>Visus login</html>")
         if u.path == "/authorize" and API == "get":
             q = parse_qs(u.query)
