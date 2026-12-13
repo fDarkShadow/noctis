@@ -7443,6 +7443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
+## wordpress-gd-star-rating-mock
+- wordpress/wordpress-gd-star-rating-ajax-votes-sqli
+
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
