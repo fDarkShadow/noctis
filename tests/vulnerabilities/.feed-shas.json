@@ -1127,6 +1127,7 @@
   "invision-power-board/CVE-2004-1578.yaml": "e12868243b2aa6523bfd16e150157439c3b4ba4d8f8e644fd9cfbc1d6c73ffd7",
   "invision-power-board/CVE-2004-1785.yaml": "8ea55e594187ba9f7b4fdbcbd14ea17a95f907d2a463db8c6e15e32ffbe88f39",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
+  "invision-power-board/ipb-sql-debug-disclosure.yaml": "06b755a2e74b387307b284fbf7c3699aaecc36105079a2c5c8fcbc6863efd5f5",
   "invohost/CVE-2010-1336.yaml": "d7289f4b6ab5e22d7b918ee3702ddb3812efc574e921ecf32ac4689d09e3016f",
   "ion-p/CVE-2002-1559.yaml": "993a159788d98eef67a825127f96634f96c8b9cc81c46ca3585293d76477b003",
   "ioserver/CVE-2012-4680.yaml": "77e5b864ccb5ee2207fd7beb7983ffb47d91df99e5710f513f6398573f50d74a",

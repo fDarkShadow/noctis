@@ -1,0 +1,10 @@
+---
+- name: "ipb-sql-debug-disclosure — Invision Power Board SQL debugger disclosure"
+  hosts: ipb_sql_debug
+  gather_facts: false
+  vars:
+    cve_id: "ipb-sql-debug-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/invision-power-board/ipb-sql-debug-disclosure.yaml"
+  roles:
+    - common_docker
