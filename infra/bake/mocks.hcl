@@ -1856,6 +1856,7 @@ group "default" {
     "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
+    "phpbb-fetch-all-mock",
     "phpbb-mypage-mock",
     "phpbugtracker-bug-sqli-mock",
     "phpcdb-mock",
@@ -19501,6 +19502,15 @@ target "phpbazar-mock" {
   context    = "../docker/phpbazar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbazar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbb-fetch-all-mock" {
+  name       = "phpbb-fetch-all-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbb-fetch-all-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbb-fetch-all-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

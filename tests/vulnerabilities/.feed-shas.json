@@ -2018,6 +2018,7 @@
   "phpauctions/viewfaqs-cat-sqli.yaml": "e1ff25238b901862f4b0a64a539c8fa89d1a6023963f74ba7b7d9559c92723ec",
   "phpbazar/CVE-2009-4221.yaml": "e76e8375df1be2acfd20ddfbd5fb5667301a5a6361f582edba9f3ad1c61d95d4",
   "phpbazar/CVE-2009-4222.yaml": "5e1bda6a34efff82471e6d6abeeab92edfb098c2b754c1b74a7a629c817c8a21",
+  "phpbb-fetch-all/phpbb-fetch-all-sqli.yaml": "aeb3a64b903d5486f671dcd05d152c26621f01cca3a03e25c8daeab76b505384",
   "phpbb-mypage/phpbb-mypage-plugin-id-sqli.yaml": "2e38ebf88090c0441a7ee00abb9b9cb840ec0f44cef5831257d00d37056d7633",
   "phpbb-topic-calendar/CVE-2005-0872.yaml": "9f8293227ab90e449951066edde0750c12e98c6fe22bda71bfdc3e8997af23d0",
   "phpbugtracker/phpbugtracker-bug-vote-bugid-sqli.yaml": "35db07a1c8ba21c3183e579a05cbe094edbb083fde517ac9e2e8609244f3de38",
