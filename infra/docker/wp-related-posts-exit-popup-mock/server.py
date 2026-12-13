@@ -15,7 +15,7 @@ from mocklib import serve
 
 MODE = os.environ.get("RPEP_MODE", "patched")
 DIR = os.environ.get("RPEP_DIR", "").rstrip("/")
-PAGE = "<html><body><h1>Related posts</h1><div class=\"map\">no data</div>%s</body></html>"
+PAGE = "<html><body><h1>Related posts</h1><div class=\"posts\">none</div>%s</body></html>"
 ERR = ("<div id=\"error\"><p class=\"wpdberror\"><strong>WordPress database error:</strong> [You have an error in your SQL syntax; check the manual that corresponds to your "
        "MySQL server version for the right syntax to use near '\\'' at line 1]</p></div>")
 
