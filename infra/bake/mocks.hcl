@@ -1140,6 +1140,7 @@ group "default" {
     "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
+    "icy-phoenix-xss-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
     "idoit-lang-mock",
@@ -13574,6 +13575,15 @@ target "icingaweb2-mock" {
   context    = "../docker/icingaweb2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icingaweb2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icy-phoenix-xss-mock" {
+  name       = "icy-phoenix-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icy-phoenix-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icy-phoenix-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
