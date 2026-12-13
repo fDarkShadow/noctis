@@ -2065,6 +2065,7 @@ group "default" {
     "plume-cms-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
+    "podcast-generator-xss-mock",
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
@@ -21524,6 +21525,15 @@ target "pmwiki-mock" {
   context    = "../docker/pmwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pmwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "podcast-generator-xss-mock" {
+  name       = "podcast-generator-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/podcast-generator-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/podcast-generator-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

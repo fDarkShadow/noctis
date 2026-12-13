@@ -2241,6 +2241,7 @@
   "plume-cms/CVE-2006-0725.yaml": "eb05e01ca6a9cd0b0e7c47127011e9bdf61b62692a8b313a7e6fd12d81ac08d5",
   "pmwiki/CVE-2010-4748.yaml": "e3e766376ea5e98e4b925dee5b86cfe116a2ba53e6a775292e489e2310398f7c",
   "pmwiki/CVE-2011-4453.yaml": "3d1fae5525c2cb842657b3091809be81aeef2298c9ac30b1946d157e0395000b",
+  "podcast-generator/podcast-generator-themes-xss.yaml": "31bb91cd824decc637fd03dbe7ca22a31299873d7b459bbb9cf3c3f33baf5a94",
   "poll-it/CVE-2000-0590.yaml": "08f7ac06adae300c0e48450f1df72a5a3189756a23d07e13bd145536b3b70cc7",
   "polycom-soundpoint/polycom-soundpoint-web-default-credentials.yaml": "bd0d194f9d0b444d0b319d5bd8c9a19ccaa6ebc6c380773fa25b934189fb01d9",
   "polycom/polycom-a-getlog-directory-traversal.yaml": "650cd63c1e7bd6dc3c6b1511c6c0d7cbddd14308b7d510e13381207729951e3c",
