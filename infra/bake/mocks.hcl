@@ -122,6 +122,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-mod-negotiation-multiviews-disclosure-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-server-info-mock",
@@ -4269,6 +4270,15 @@ target "apache-httpd-9798-mock" {
   context    = "../docker/apache-httpd-9798-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-mod-negotiation-multiviews-disclosure-mock" {
+  name       = "apache-mod-negotiation-multiviews-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-mod-negotiation-multiviews-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-mod-negotiation-multiviews-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

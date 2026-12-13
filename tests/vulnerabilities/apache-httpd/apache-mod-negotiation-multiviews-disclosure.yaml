@@ -1,0 +1,118 @@
+# Apache HTTP Server mod_negotiation (MultiViews) alternative-file disclosure
+#
+# With Options MultiViews, Apache answers a request for an extension-less name (/index) by looking for files that start
+# with that name. When the client sends an Accept header no variant satisfies, the server returns 406 with an
+# "Alternates:" header and a list of the files it found, which reveals file names (backups, includes, old versions).
+#
+# Detection (QoD 70, read-only): for a short list of common extension-less page names, send GET <name> with
+# "Accept: application/vttest; q=1.0" and report the names whose reply is 406 with an Alternates header. A control
+# request for the same name with Accept: */* must NOT be 406, and a request for an absent random name with the odd
+# Accept must NOT be 406 with Alternates, so a server that answers every request that way is not reported.
+#
+# Source: Greenbone/OpenVAS NASL 2016/sw_apache_mod_negotiation_info_disclosure.nasl (OID 1.3.6.1.4.1.25623.1.0.111109,
+# GPL-2.0-only). No CVE is assigned. Difference: the NASL tries the URLs a prior crawl found with a php/html/txt
+# extension; this feed probes a fixed list of common names instead, and adds the two controls.
+uid: 04d47322-2ae9-4e49-87a8-3d4836da3e88
+name: "Apache mod_negotiation MultiViews discloses alternative files"
+description: |
+  When Apache HTTP Server runs with MultiViews enabled, a request for a page name without extension and with an Accept
+  header no file satisfies is answered with 406 and an Alternates header that names the matching files, which discloses
+  file names that were not meant to be listed.
+
+  The test requests a short list of common page names with an Accept header that no variant matches and reports the
+  names that answer 406 with an Alternates header. A request for the same name with a normal Accept header and one for an
+  absent random name must not behave that way, so a server that answers every request with 406 is not reported.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [apache, mod_negotiation, multiviews, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://httpd.apache.org/docs/current/content-negotiation.html"
+# Greenbone/OpenVAS NASL: 2016/sw_apache_mod_negotiation_info_disclosure.nasl
+
+steps:
+  - id: build
+    action: script
+    store_as: rnd
+    code: |
+      #{ tok: rand_hex(8) }
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+    loop:
+      var: name
+      over: ["/index", "/default", "/home", "/main", "/welcome", "/login", "/admin", "/info", "/test", "/about"]
+
+  - id: init-neg
+    action: set_var
+    var_name: neg
+    var_value: {status: 0, headers: {}}
+
+  - id: init-norm
+    action: set_var
+    var_name: norm
+    var_value: {status: 0}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}}
+
+  - id: negotiate
+    action: http_request
+    method: GET
+    path: "{{name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    headers:
+      Accept: "application/vttest; q=1.0"
+    store_as: neg
+
+  - id: normal
+    action: http_request
+    method: GET
+    path: "{{name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    condition: "neg.status == 406"
+    headers:
+      Accept: "*/*"
+    store_as: norm
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/noctis-absent-{{rnd.tok}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    condition: "neg.status == 406"
+    headers:
+      Accept: "application/vttest; q=1.0"
+    store_as: ctl
+
+  - id: report
+    action: match
+    source: neg.status
+    pattern: "406"
+    condition: "neg.status == 406 && \"alternates\" in neg.headers && norm.status != 406 && !(ctl.status == 406 && \"alternates\" in ctl.headers)"
+    on_match:
+      finding:
+        title: "Apache mod_negotiation MultiViews discloses alternative files"
+        description: "A request for {{name}} on port {{port}} with an Accept header that no variant satisfies returned 406 with an Alternates header listing the matching files, while the same request with a normal Accept header did not, so MultiViews is enabled and file names are disclosed."
+        remediation: "Disable MultiViews (Options -MultiViews) where it is not needed and remove backup or unreferenced files from the web root."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{name}} with Accept: application/vttest returned 406 with an Alternates header"
+      stop: true
