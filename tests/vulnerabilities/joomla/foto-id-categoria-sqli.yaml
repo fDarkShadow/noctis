@@ -81,7 +81,7 @@ steps:
   - id: control
     action: http_request
     method: GET
-    path: "{{v.dir}}/index.php?option=com_foto&task=categoria&id_categoria=html"
+    path: "{{v.dir}}/index.php?option=com_foto&task=categoria&id_categoria=1"
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 15
