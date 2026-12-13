@@ -7345,6 +7345,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 
+## zoom-telephonics-toolbox-mock
+- zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
+
 ## zpanel-mock
 - zpanel/CVE-2013-2097
 
