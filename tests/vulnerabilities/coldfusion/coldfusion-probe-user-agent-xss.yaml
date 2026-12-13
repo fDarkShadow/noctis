@@ -79,7 +79,7 @@ steps:
       let mark = "<" + g.tok + ">";
       let pb = if type_of(page.body) == "string" { page.body } else { "" };
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      #{ ok: page.status == 200 && stridx(pb, mark) >= 0 && stridx(cb, mark) < 0 }
+      #{ ok: page.status == 200 && stridx(pb, mark) >= 0 && ctl.status > 0 && stridx(cb, mark) < 0 }
     store_as: res
 
   - id: report
