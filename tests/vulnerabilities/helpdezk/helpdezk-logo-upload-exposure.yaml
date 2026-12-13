@@ -1,0 +1,127 @@
+# HelpDEZK Community 1.0.1 — unauthenticated logo upload endpoint with a listable upload folder (no CVE)
+#
+# HelpDEZK Community 1.0.1 accepts files at /admin/logos/upload without a login and keeps them in
+# /app/uploads/logos/, a folder whose index is listable; a PHP file sent that way can then be run from the web
+# server (arbitrary file upload).
+#
+# Detection (QoD 70, non-intrusive): nothing is uploaded. The login page /admin/login must carry the HelpDEZK
+# markers (">helpdezk-community" and ">HelpDEZK") and /app/uploads/logos/ must answer 200 with an automatic index
+# page ("Index of"). Control: a folder name that cannot exist under /app/uploads/ must not return such an index, so
+# catch-all servers are not reported. The version is not shown to the check, so the finding names the product and
+# the exposed upload folder rather than a version.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_helpdezk_multiple_vuln_mar15.nasl (GPL-2.0-only).
+# Deviation from the NVT: the NVT uploads a PHP file and runs it; this check only reads the login page and the
+# upload folder index.
+uid: 4a88e10c-8aab-4edf-a627-78928be069d1
+name: "HelpDEZK Community exposed logo upload folder (unauthenticated upload)"
+description: |
+  HelpDEZK Community 1.0.1 lets anyone upload files through /admin/logos/upload without logging in and stores them in
+  /app/uploads/logos/, a folder that the web server lists and serves, so an uploaded PHP file can be run.
+
+  This check opens /admin/login under /helpdezk, /helpdezk-community and the web root to recognise HelpDEZK, then
+  requests /app/uploads/logos/ and reports the finding when the folder returns an automatic index. A folder name that
+  cannot exist under /app/uploads/ must not return an index, so catch-all servers are not reported. Nothing is
+  uploaded and no file is written on the target.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.25
+tags: [helpdezk, php, file-upload, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: ""}
+
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/helpdezk", "/helpdezk-community", ""]
+
+  - id: login
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/login"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: login
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(login.body) == "string" { login.body } else { "" };
+      #{ ok: login.status == 200 && stridx(b, ">helpdezk-community") >= 0 && stridx(b, ">HelpDEZK") >= 0 }
+    store_as: fp
+
+  - id: index
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/app/uploads/logos/"
+    condition: "fp.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/app/uploads/{{g.ctl}}/"
+    condition: "fp.ok && idx.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let ib = if type_of(idx.body) == "string" { idx.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let listing = idx.status == 200 && (ereg("(?i)<title>Index of", ib) || ereg("(?i)title>Index", ib));
+      let clisting = ctl.status == 200 && (ereg("(?i)<title>Index of", cb) || ereg("(?i)title>Index", cb));
+      #{ ok: fp.ok && listing && ctl.status > 0 && !clisting }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HelpDEZK Community exposed logo upload folder (unauthenticated upload)"
+        description: "The HelpDEZK Community login page was found and its logo upload folder /app/uploads/logos/ returned an automatic directory index, while a folder that does not exist returned none. Releases up to 1.0.1 accept uploads at /admin/logos/upload without authentication and serve them from this folder."
+        remediation: "Upgrade HelpDEZK Community to a release newer than 1.0.1, disable directory listing and PHP execution in the uploads folder, and restrict access to the admin area."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{dir}}/admin/login is HelpDEZK Community and {{dir}}/app/uploads/logos/ returned a directory index"
+      stop: true
