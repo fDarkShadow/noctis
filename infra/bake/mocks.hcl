@@ -2622,6 +2622,7 @@ group "default" {
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
+    "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
@@ -26209,6 +26210,15 @@ target "wp-recommend-7276-mock" {
   context    = "../docker/wp-recommend-7276-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-recommend-7276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-reflex-gallery-mock" {
+  name       = "wp-reflex-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-reflex-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-reflex-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
