@@ -1,0 +1,89 @@
+# Joomla! com_car markid parameter SQL injection (no CVE)
+#
+# The product view of com_car puts the markid parameter into an SQL statement, so a lone quote prints a MySQL
+# syntax error.
+#
+# Detection (QoD 75), per Joomla! location (web root, /joomla):
+#   1. Control: markid=1 must answer without an SQL error (and answer at all).
+#   2. markid=' must print "You have an error in your SQL syntax" (the NVT's check).
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_joomla_com_car_mult_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: plain-value control (the NVT would flag a page that always prints the error).
+uid: f738b89b-dfe7-4395-93af-a1fada467a47
+name: "Joomla! com_car markid parameter SQL injection"
+description: |
+  The com_car component for Joomla! inserts the markid parameter of its product view into an SQL statement without
+  sanitising it.
+
+  This check requests the product view under the web root and /joomla with a plain numeric markid, then with a lone
+  quote, and reports the component when only the quote produces a MySQL syntax error. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, com_car, php, mysql, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=com_car"
+  # OpenVAS/Greenbone NASL 2012/gb_joomla_com_car_mult_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/joomla"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_car&view=product&task=showAll&markid=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?option=com_car&view=product&task=showAll&markid=%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status > 0 && ctl.status < 500'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let err = "You have an error in your SQL syntax";
+      #{ ok: ctl.status > 0 && ctl.status < 500 && inj.status > 0 && stridx(cb, err) < 0 && stridx(ib, err) >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla! com_car markid parameter SQL injection"
+        description: "The markid parameter of the com_car product view produced a MySQL syntax error for a lone quote, while a numeric value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Remove or update the com_car component."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/index.php?option=com_car&view=product&task=showAll&markid=' returned a MySQL syntax error; markid=1 did not"
+      stop: true
