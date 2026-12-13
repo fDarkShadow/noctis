@@ -1136,6 +1136,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherokee-40831-mock
 - cherokee/cherokee-backslash-traversal
 
+## chillycms-mock
+- chillycms/chillycms-media-upload
+
 ## chipmunk-board-mock
 - chipmunk-board/CVE-2005-3514
 
@@ -1289,6 +1292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clearsite-mock
 - clearsite/CVE-2009-3306
+
+## cleartext-login-mock
+- general/http-cleartext-credentials-submit
 
 ## cleo-55956-mock
 - cleo/CVE-2024-55956
@@ -1655,6 +1661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-mock
 - cutenews/CVE-2004-0660
 - cutenews/CVE-2005-3507
+
+## cutenews-search-path-xss-mock
+- cutenews/cutenews-search-path-xss
 
 ## cwmail-mock
 - cwmail/CVE-2002-0273

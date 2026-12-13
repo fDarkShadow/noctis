@@ -365,6 +365,7 @@ group "default" {
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
+    "chillycms-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
@@ -415,6 +416,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
     "clever-copy-mock",
@@ -535,6 +537,7 @@ group "default" {
     "cups-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
+    "cutenews-search-path-xss-mock",
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
@@ -6525,6 +6528,15 @@ target "cherokee-40831-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "chillycms-mock" {
+  name       = "chillycms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chillycms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chillycms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chipmunk-board-mock" {
   name       = "chipmunk-board-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6970,6 +6982,15 @@ target "clearsite-mock" {
   context    = "../docker/clearsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clearsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cleartext-login-mock" {
+  name       = "cleartext-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleartext-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleartext-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8047,6 +8068,15 @@ target "cutenews-mock" {
   context    = "../docker/cutenews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cutenews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cutenews-search-path-xss-mock" {
+  name       = "cutenews-search-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cutenews-search-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cutenews-search-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
