@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if MODE == "echo":
-            return self._send(200, "VideoIQ echo " + self.path)
+            return self._send(200, "VideoIQ echo " + self.path, [("Set-Cookie", "JSESSIONID=%s; Path=/" % SID)])
         if self.path == "/":
             return self._send(200, "<html>VideoIQ</html>", [("Set-Cookie", "JSESSIONID=%s; Path=/" % SID)])
         self._send(404, "Not found")
