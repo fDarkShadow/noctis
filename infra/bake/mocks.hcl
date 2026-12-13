@@ -779,6 +779,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "femitter-ftp-mock",
+    "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
@@ -9956,6 +9957,15 @@ target "femitter-ftp-mock" {
   context    = "../docker/femitter-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/femitter-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-ftp-rootrel-mock" {
+  name       = "femitter-ftp-rootrel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-ftp-rootrel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-ftp-rootrel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

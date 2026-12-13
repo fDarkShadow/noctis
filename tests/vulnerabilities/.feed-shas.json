@@ -816,6 +816,7 @@
   "facilcms/facilcms-modules-albums-id-sqli.yaml": "b308137615eb64f57e1443c0dcc1cfeefa4c8e49e0d4d4072c824bb5a9df9b96",
   "family-connections/CVE-2011-5130.yaml": "0c1d346239620cc7ed27b7042692ee6572ad27cac8dd08f0d020b57bc678d904",
   "faqmanager/CVE-2002-2033.yaml": "81d0a1d18df652e901fd59a171f0bf295a976bc8bf3907f677396889a36ea9d7",
+  "femitter-ftp/femitter-ftp-retr-root-relative-disclosure.yaml": "58046592045550e54024c4e01d664488b5a12f15bb06658649a471032cce1405",
   "femitter-ftp/femitter-ftp-retr-traversal.yaml": "78750150fe0ba544b291396279a03bcfa3287e23add20217f9260570b761b4be",
   "femitter-http/trailing-dot-file-disclosure.yaml": "fd52fa209fcbe69315b55f1a9ce7070d9ccaf2196340f541bb8e3b6aa0bea9c1",
   "feng-office/CVE-2011-3738.yaml": "0676e98ce6626ee36b54efd5f9fbd08f40fe432095f138d512f2572f88ac6d5c",
