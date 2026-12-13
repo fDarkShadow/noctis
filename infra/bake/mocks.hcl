@@ -126,7 +126,6 @@ group "default" {
     "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
-    "apache-perl-status-mock",
     "apache-server-info-mock",
     "apache-solr-8796-mock",
     "apache-tika-mock",
@@ -4346,15 +4345,6 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "apache-perl-status-mock" {
-  name       = "apache-perl-status-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/apache-perl-status-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/apache-perl-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
