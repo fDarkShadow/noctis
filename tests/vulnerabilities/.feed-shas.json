@@ -274,6 +274,7 @@
   "bugs-online/sqli-help-asp.yaml": "12bed659cc42dbd84743ba583a35a88768d7e6de2261d75be11471149422cdac",
   "bugtracker-net/CVE-2010-3188.yaml": "f37af97466ea28192a98cba4750e7c58e7fa38318c39a9d236c5ad4514319f65",
   "bugtracker-net/CVE-2010-3266-3267.yaml": "dd6ac82782d1e5061727e8bbab20413e20d0f701a84ebb63af3a04021b7fc89b",
+  "bugtracker-net/bugtracker-net-default-msg-xss.yaml": "79acdde6675b65877e868e05ad184b51ca15cd852b62da187c66309af9602558",
   "bugzilla/CVE-2010-2756.yaml": "1a1da1bda5ae5bae4befd13189af20dbabe66d2636c4e02ec5da6a0d14541119",
   "bugzilla/CVE-2012-4747.yaml": "bdd1aae38ca37ccb046f2e919afb6285c9fd4f2d183cb1f9dab16c910ffb8dd2",
   "bugzilla/CVE-2013-0785.yaml": "1aa145fff3e3d2b32ec80ab1852c64afad14858d1b5a44ba09865003a3f53ced",
