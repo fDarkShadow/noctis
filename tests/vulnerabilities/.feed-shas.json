@@ -1787,6 +1787,7 @@
   "otrs/CVE-2007-2524.yaml": "187fc87eb37b921bb4faa09792637b8eff87b5ad3fb940a76b28fef96655dc51",
   "otrs/CVE-2016-5843.yaml": "235fead86fc02adfb3cc1e1707e03d9fb8bdf81c198fec8ff0d45cbaa3e0d5cd",
   "outreach-project-tool/CVE-2009-4082.yaml": "8e32823cc5b425ba2cd26a87197902166768771d51762d0a2f1fcc2dc42c6489",
+  "ovidentia/ovidentia-gantt-xss.yaml": "3e9e6e5ad8073a01e6ee5d79aabcc8bbd8a79e99c30e2ae546da9b352310cb3f",
   "owls/CVE-2004-0302.yaml": "b4b92f817ec9a11708f21e3831c831edaf4eac0c5f64e01ecbe48ad6d64b4bf0",
   "owncloud-graphapi/CVE-2023-49103.yaml": "7bac54d80d7721dc86f2a8c59853dcd1253a59b7746f444fe9ea5d8d4ba89474",
   "owncloud/CVE-2012-2269.yaml": "bbb2882731366da619f7d8089669b83af25363472cfde6712b504f6c1e3379b6",

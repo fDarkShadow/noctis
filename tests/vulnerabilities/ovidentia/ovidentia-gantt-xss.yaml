@@ -1,0 +1,101 @@
+# Ovidentia 7.9.4 — usrTskMgr Gantt chart iIdOwner parameter reflected cross-site scripting
+#
+# The task manager of Ovidentia (index.php?tg=usrTskMgr&idx=displayGanttChart) prints the iIdOwner parameter
+# inside a script block without escaping. The same advisory lists other flaws; only the XSS is probed.
+#
+# Detection (benign, nothing is stored): per install folder (/ovidentia, /cms, web root) the front page must
+# answer 200 with ">Ovidentia" and ">Groupware Portal"; then the Gantt chart request with iIdOwner set to
+# 1_</script><b id="noctis<token>"> must come back with the inert tag unescaped, on a page showing ">Gantt view"
+# or ">My tasks" (an inert random token instead of a script, so nothing can run). QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2013/gb_ovidentia_mult_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.803876,
+# GPL-2.0-only). No CVE is assigned to this issue.
+uid: d041f7f5-bb4e-48c9-9152-0928ad51e641
+name: "Ovidentia Gantt chart iIdOwner cross-site scripting"
+description: |
+  Ovidentia 7.9.4 prints the iIdOwner parameter of the task manager Gantt chart inside a script block without
+  escaping it. Under /ovidentia, /cms and the web root the check first confirms an Ovidentia front page
+  (">Ovidentia" and ">Groupware Portal"), then requests the Gantt chart with iIdOwner set to an inert, per-run HTML
+  tag after a closing script tag, and reports the flaw when the tag comes back as markup on a page of the task
+  manager. Nothing is stored on the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [ovidentia, php, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/27240"
+  # Greenbone/OpenVAS NASL: 2013/gb_ovidentia_mult_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/ovidentia", "/cms", ""]
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: front-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: front
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?idx=displayGanttChart&iIdOwner=1_%3C/script%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E&iIdProject=-1&tg=usrTskMgr"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "front.status == 200"
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let f = if type_of(front.body) == "string" { front.body } else { "" };
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if front.status == 200 && f.contains(">Ovidentia") && f.contains(">Groupware Portal") && probe.status == 200
+         && (b.contains(">Gantt view") || b.contains(">My tasks")) && b.contains("</script><b id=\"noctis" + tok + "\">") {
+        "xss"
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    on_match:
+      finding:
+        title: "Ovidentia Gantt chart iIdOwner cross-site scripting"
+        description: "The iIdOwner parameter of the {{dir}}/index.php Gantt chart is printed without escaping: an inert tag after a closing script tag came back as markup on an Ovidentia page, so script can be injected the same way."
+        remediation: "Upgrade Ovidentia to a release that escapes the iIdOwner parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?idx=displayGanttChart&iIdOwner=1_</script><b id=\"noctis{{tok}}\"> reflected the tag unescaped"
+      stop: true
