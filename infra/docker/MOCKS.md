@@ -2102,6 +2102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
+## emby-win-traversal-mock
+- emby/emby-swagger-ui-directory-traversal-windows
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 

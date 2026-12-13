@@ -679,6 +679,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emby-traversal-mock",
+    "emby-win-traversal-mock",
     "emc-cta-mock",
     "emo-realty-manager-mock",
     "emule-mock",
@@ -8886,6 +8887,15 @@ target "emby-traversal-mock" {
   context    = "../docker/emby-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emby-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emby-win-traversal-mock" {
+  name       = "emby-win-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emby-win-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emby-win-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
