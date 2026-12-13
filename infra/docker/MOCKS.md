@@ -1903,6 +1903,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## efront-pathinfo-mock
 - efront/efront-index-pathinfo-xss
 
+## efront-save-template-mock
+- efront/efront-save-template-code-injection
+
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
@@ -2836,6 +2839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
+## ignition-page-mock
+- ignition/ignition-page-php-file-read
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
@@ -3143,6 +3149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2010-2847
 - joomla/CVE-2010-2848
 
+## joomla-astra-mock
+- joomla/joomla-com-astra-sqli
+
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
@@ -3160,6 +3169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
+
+## joomla-foto-mock
+- joomla/foto-id-categoria-sqli
 
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730

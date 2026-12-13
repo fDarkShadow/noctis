@@ -1,0 +1,10 @@
+---
+- name: "efront-save-template-code-injection — eFront save_template.php code injection"
+  hosts: efront_save_template
+  gather_facts: false
+  vars:
+    cve_id: "efront-save-template-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/efront/efront-save-template-code-injection.yaml"
+  roles:
+    - common_docker
