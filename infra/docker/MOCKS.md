@@ -522,6 +522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
+## avocent-kvm-default-credentials-mock
+- avocent-kvm/default-credentials
+
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
@@ -7780,6 +7783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
+## wp-html5avmanager-upload-mock
+- wordpress/wp-html5avmanager-custom-php-upload
+
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
@@ -7860,6 +7866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-spider-calendar-mock
 - wordpress/CVE-2015-2196
+
+## wp-spider-calendar-sqli-mock
+- wordpress/wp-spider-calendar-sql-injection
 
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090

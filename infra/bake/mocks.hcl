@@ -166,6 +166,7 @@ group "default" {
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
+    "avocent-kvm-default-credentials-mock",
     "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
@@ -2502,6 +2503,7 @@ group "default" {
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
+    "wp-html5avmanager-upload-mock",
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
@@ -2529,6 +2531,7 @@ group "default" {
     "wp-social-login-4576-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
+    "wp-spider-calendar-sqli-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
@@ -4120,6 +4123,15 @@ target "avirt-gateway-mock" {
   context    = "../docker/avirt-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avirt-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avocent-kvm-default-credentials-mock" {
+  name       = "avocent-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avocent-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avocent-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25023,6 +25035,15 @@ target "wp-html5-mp3-9177-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-html5avmanager-upload-mock" {
+  name       = "wp-html5avmanager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-html5avmanager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-html5avmanager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-instasqueeze-9176-mock" {
   name       = "wp-instasqueeze-9176-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25263,6 +25284,15 @@ target "wp-spider-calendar-mock" {
   context    = "../docker/wp-spider-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-spider-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-spider-calendar-sqli-mock" {
+  name       = "wp-spider-calendar-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-spider-calendar-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-spider-calendar-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
