@@ -103,7 +103,7 @@ steps:
       let b = if type_of(xss.body) == "string" { xss.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let needle = "\"><script>alert('" + g.tok + "')</script>";
-      #{ ok: gt.ok && xss.status == 200 && stridx(b, needle) >= 0 && stridx(c, needle) < 0 }
+      #{ ok: gt.ok && xss.status == 200 && stridx(b, needle) >= 0 && stridx(c, needle) < 0 && ctl.status > 0 }
     store_as: res
 
   - id: report
