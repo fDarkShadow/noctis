@@ -2491,6 +2491,7 @@ group "default" {
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
+    "wp-html5avmanager-upload-mock",
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
@@ -24907,6 +24908,15 @@ target "wp-html5-mp3-9177-mock" {
   context    = "../docker/wp-html5-mp3-9177-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-html5-mp3-9177-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-html5avmanager-upload-mock" {
+  name       = "wp-html5avmanager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-html5avmanager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-html5avmanager-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

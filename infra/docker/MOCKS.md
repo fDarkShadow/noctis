@@ -7747,6 +7747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
+## wp-html5avmanager-upload-mock
+- wordpress/wp-html5avmanager-custom-php-upload
+
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
