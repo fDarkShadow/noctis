@@ -796,6 +796,7 @@ group "default" {
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
     "flashcard-mock",
+    "flashchat-topcmm-mock",
     "flashlight-mock",
     "flatchat-mock",
     "flexwatch-mock",
@@ -10103,6 +10104,15 @@ target "flashcard-mock" {
   context    = "../docker/flashcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flashcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flashchat-topcmm-mock" {
+  name       = "flashchat-topcmm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flashchat-topcmm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flashchat-topcmm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

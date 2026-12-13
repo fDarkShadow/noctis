@@ -2490,6 +2490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flashcard-mock
 - flashcard/CVE-2010-1872
 
+## flashchat-topcmm-mock
+- flash-chat/flash-chat-error-page-xss
+
 ## flashlight-mock
 - flashlight/CVE-2009-4204
 - flashlight/CVE-2009-4205

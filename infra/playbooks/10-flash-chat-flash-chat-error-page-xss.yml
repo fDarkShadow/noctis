@@ -1,0 +1,10 @@
+---
+- name: "123 Flash Chat error page reflected cross-site scripting"
+  hosts: flash_chat_error_xss
+  gather_facts: false
+  vars:
+    cve_id: "flash-chat-error-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/flash-chat/flash-chat-error-page-xss.yaml"
+  roles:
+    - common_docker
