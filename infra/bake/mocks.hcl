@@ -2418,6 +2418,7 @@ group "default" {
     "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
+    "tomcat-default-files-mock",
     "tomcat-invoker-mock",
     "tomcat-jk-mock",
     "tomcat-put-mock",
@@ -24525,6 +24526,15 @@ target "tomcat-ajp-mock" {
   context    = "../docker/tomcat-ajp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-ajp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-default-files-mock" {
+  name       = "tomcat-default-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-default-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-default-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
