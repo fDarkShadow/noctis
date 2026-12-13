@@ -1550,6 +1550,7 @@ group "default" {
     "mongodb-mock",
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
+    "mongodb-webadmin-info-mock",
     "mongoose-4535-mock",
     "mongoose-traversal-mock",
     "monit-default-creds-mock",
@@ -17013,6 +17014,15 @@ target "mongodb-startup-log-mock" {
   context    = "../docker/mongodb-startup-log-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-startup-log-mock:${variant}"]
+}
+
+target "mongodb-webadmin-info-mock" {
+  name       = "mongodb-webadmin-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-webadmin-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-webadmin-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mongoose-4535-mock" {

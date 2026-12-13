@@ -1,0 +1,63 @@
+# MongoDB 2.x HTTP status interface exposed
+#
+# MongoDB 2.4.x / 2.6.x serve a web status page (default port 28017, the data port + 1000) without authentication.
+# It lists the build (db version, BOOST_LIB_VERSION) and the databases of the server.
+#
+# Detection (QoD 70, read-only): GET / and require status 200 with the page title marker ">mongod" plus the three
+# sections of the status page ("db version", "BOOST_LIB_VERSION", "databases"). Nothing is written and no page
+# content reaches the finding.
+#
+# Source: Greenbone/OpenVAS NASL 2015/gb_mongodb_info_disc_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.805730,
+# GPL-2.0-only). No CVE is assigned. Difference: status 200 is required and the version section must be present
+# together with the build and database sections.
+uid: b43a2e37-6954-4378-8225-d695bf78e886
+name: "MongoDB HTTP status interface exposes server information"
+description: |
+  The HTTP status interface of MongoDB 2.x (port 28017 by default) answers without authentication and discloses
+  the server version, build library version and the list of databases.
+
+  The test requests the root page and reports the finding when the reply is a 200 page whose title carries the
+  mongod marker and that holds the version, build and database sections of the status page. Nothing is written
+  to the server and none of the page content is copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [mongodb, http, information-disclosure, unauthenticated]
+services: [http, https]
+ports: [28017]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.mongodb.com/v2.4/core/security-interface/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: report
+    action: match
+    source: page.body
+    pattern: ">mongod"
+    condition: "page.status == 200 && ereg(\">mongod\", page.body) && ereg(\"db version\", page.body) && ereg(\"BOOST_LIB_VERSION\", page.body) && ereg(\"databases\", page.body)"
+    on_match:
+      finding:
+        title: "MongoDB HTTP status interface exposes server information"
+        description: "The MongoDB HTTP status page on port {{port}} answered without authentication and shows the server version, build information and the databases of the server."
+        remediation: "Disable the HTTP interface (nohttpinterface = true, or net.http.enabled: false), upgrade MongoDB, and block the port from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / on port {{port}} returned the mongod status page (version, build and database sections)"
+      stop: true
