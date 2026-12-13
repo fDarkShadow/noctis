@@ -1622,6 +1622,7 @@ group "default" {
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
+    "oncam-ip360-web-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
@@ -17334,6 +17335,15 @@ target "omnistar-mailer-sqli-mock" {
   context    = "../docker/omnistar-mailer-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnistar-mailer-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oncam-ip360-web-mock" {
+  name       = "oncam-ip360-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oncam-ip360-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oncam-ip360-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
