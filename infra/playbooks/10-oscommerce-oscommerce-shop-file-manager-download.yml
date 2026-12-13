@@ -1,0 +1,10 @@
+---
+- name: "oscommerce-shop-file-manager-download — osCommerce admin shop_file_manager.php arbitrary file download"
+  hosts: oscommerce_shop_file_manager_download
+  gather_facts: false
+  vars:
+    cve_id: "oscommerce-shop-file-manager-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/oscommerce-shop-file-manager-download.yaml"
+  roles:
+    - common_docker
