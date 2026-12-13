@@ -646,6 +646,7 @@ group "default" {
     "dlink-routers-20017-mock",
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
+    "dlink-webproc-errorpage-mock",
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
@@ -8970,6 +8971,15 @@ target "dlink-routers-6026-mock" {
   context    = "../docker/dlink-routers-6026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-routers-6026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-webproc-errorpage-mock" {
+  name       = "dlink-webproc-errorpage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-webproc-errorpage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-webproc-errorpage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
