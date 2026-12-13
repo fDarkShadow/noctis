@@ -1,0 +1,100 @@
+# HttpCombiner handler remote file disclosure (no CVE)
+#
+# The HttpCombiner ASP.NET handler (HttpCombiner.ashx) combines the files named by its s parameter into one response
+# without confining them to the CSS/JS folders, so s=~/web.config returns the application configuration.
+#
+# Detection (QoD 75, read-only): GET /css/HttpCombiner.ashx?s=~/web.config&t=text/xml must answer 200 with the
+# configuration markers (".NetConfiguration" and "configSections"). Control: the same request for a random absent file
+# name must not return those markers, so servers that return the same content for every path are not reported
+# (fail-closed). Better than the reference check, which also needs /robots.txt to name the handler: the handler is
+# requested directly.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_httpcombiner_remote_file_disc_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control, no robots.txt dependency.
+uid: a38dc3aa-faac-4190-9119-74f1cca41c08
+name: "HttpCombiner handler remote file disclosure"
+description: |
+  The HttpCombiner ASP.NET handler returns any file of the web application named by its s parameter, which discloses
+  the application configuration (web.config) and its secrets.
+
+  This check requests /css/HttpCombiner.ashx?s=~/web.config&t=text/xml and reports the site when the 200 reply carries
+  the configuration markers (.NetConfiguration and configSections). A request for a random absent file name must not
+  return those markers. The requests only read.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [httpcombiner, aspnet, web-config, file-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL 2014/gb_httpcombiner_remote_file_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: cfg
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/css/HttpCombiner.ashx?s=~/web.config&t=text/xml"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: cfg
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      #{ ok: cfg.status == 200 && stridx(b, ".NetConfiguration") >= 0 && stridx(b, "configSections") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/css/HttpCombiner.ashx?s=~/{{g.ctl}}.config&t=text/xml"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "configSections") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HttpCombiner handler remote file disclosure"
+        description: "/css/HttpCombiner.ashx?s=~/web.config returned the web.config of the application (.NetConfiguration, configSections), while a random absent file name did not."
+        remediation: "Update the HttpCombiner handler to a release that only serves files from the CSS/JS folders, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /css/HttpCombiner.ashx?s=~/web.config on port {{port}} returned the web.config content; a random absent file did not"
+      stop: true

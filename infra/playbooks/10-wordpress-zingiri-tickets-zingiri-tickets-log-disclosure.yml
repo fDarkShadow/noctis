@@ -1,0 +1,10 @@
+---
+- name: "WordPress Zingiri Tickets plugin log.txt disclosure"
+  hosts: zingiri_tickets_log
+  gather_facts: false
+  vars:
+    cve_id: "zingiri-tickets-log-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-zingiri-tickets/zingiri-tickets-log-disclosure.yaml"
+  roles:
+    - common_docker

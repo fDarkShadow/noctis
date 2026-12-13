@@ -1,0 +1,10 @@
+---
+- name: "httpcombiner-web-config-disclosure — HttpCombiner web.config disclosure"
+  hosts: httpcombiner_web_config_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "httpcombiner-web-config-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/httpcombiner/httpcombiner-web-config-disclosure.yaml"
+  roles:
+    - common_docker

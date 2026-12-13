@@ -1,0 +1,101 @@
+# D-Link DIR-645 getcfg.php unauthenticated configuration read (no CVE)
+#
+# On D-Link DIR-645 routers getcfg.php returns the configuration module named in SERVICES to anyone, without logging
+# in, including DEVICE.ACCOUNT (the administrator account module).
+#
+# Detection (QoD 75, non-intrusive: one read-only POST, nothing is changed on the device):
+#   1. POST /getcfg.php with SERVICES=DEVICE.ACCOUNT must answer with the DEVICE.ACCOUNT module and a device name
+#      starting with "DIR-".
+#   2. Control: the same request with a random module name must not return a DEVICE.ACCOUNT module.
+# The reply is never copied into the finding, so the account data stays on the device.
+#
+# Ported from OpenVAS/Greenbone NASL 2013/dlink/gb_dir645_auth_bypass_vuln_feb13.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.803174); improvement: unknown-module control and no reply content in the evidence.
+uid: 6f4a07be-f765-415e-88cc-01f88391aa90
+name: "D-Link DIR-645 getcfg.php unauthenticated configuration read"
+description: |
+  D-Link DIR-645 routers answer POST requests to getcfg.php without authentication and return the requested
+  configuration module, among them the DEVICE.ACCOUNT module that holds the administrator account.
+
+  The test posts SERVICES=DEVICE.ACCOUNT to /getcfg.php and reports the finding when the reply holds the
+  DEVICE.ACCOUNT module and a device name starting with DIR-. The same request for a module name that does not exist
+  must not return a DEVICE.ACCOUNT module. The reply is not stored in the finding.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [dlink, dir-645, router, auth-bypass, information-disclosure, iot]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.dlink.com/"
+  # OpenVAS/Greenbone NASL 2013/dlink/gb_dir645_auth_bypass_vuln_feb13.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "NOCTIS" + rand_hex(6) }
+    store_as: g
+
+  - id: init-acc
+    action: set_var
+    var_name: acc
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-account
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/getcfg.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "SERVICES=DEVICE.ACCOUNT"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: acc
+
+  - id: fetch-control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/getcfg.php"
+    condition: "acc.status > 0"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "SERVICES={{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(acc.body) == "string" { acc.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = stridx(a, ">DEVICE.ACCOUNT<") >= 0 && stridx(a, "name>DIR-") >= 0;
+      #{ ok: hit && ctl.status > 0 && stridx(c, ">DEVICE.ACCOUNT<") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "D-Link DIR-645 getcfg.php unauthenticated configuration read"
+        description: "getcfg.php returned the DEVICE.ACCOUNT module of a DIR- router to an unauthenticated request, while a request for an unknown module did not return one."
+        remediation: "Update the DIR-645 firmware to a release that requires authentication for getcfg.php and restrict access to the web interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /getcfg.php with SERVICES=DEVICE.ACCOUNT on port {{port}} returned the DEVICE.ACCOUNT module without authentication (content not recorded)"
+      stop: true
