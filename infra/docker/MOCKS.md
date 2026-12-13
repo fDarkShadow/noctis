@@ -4135,6 +4135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
 
+## maygion-ipcamera-mock
+- maygion/maygion-ipcamera-default-credentials
+
 ## maygion-mock
 - maygion/CVE-2013-1604
 
