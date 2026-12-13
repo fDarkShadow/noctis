@@ -223,6 +223,7 @@ group "default" {
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
+    "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
     "boa-0920-mock",
@@ -4490,6 +4491,15 @@ target "bluesoft-auction-mock" {
   context    = "../docker/bluesoft-auction-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluesoft-auction-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluesoft-classifieds-mock" {
+  name       = "bluesoft-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

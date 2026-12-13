@@ -700,6 +700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-auction-mock
 - bluesoft/bluesoft-auction-item-id-sqli
 
+## bluesoft-classifieds-mock
+- bluesoft-classifieds/bluesoft-classifieds-search-sqli
+
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 

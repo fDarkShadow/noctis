@@ -241,6 +241,7 @@
   "bloggeruniverse/CVE-2009-5090.yaml": "061777c57254fd75c5103c21786ef1a5b127c065c1e57c83e3910595ba6e696b",
   "bluedragon/CVE-2014-5370.yaml": "1668d0813edd80b7c76bdae1efda0e096a456f40c146af49a4d7742c33f613b0",
   "bluekeep/CVE-2019-0708.yaml": "a190e91f6c1bfd73c9083fb518315c2b77048890d7cd6fe8a2ac94fc64894291",
+  "bluesoft-classifieds/bluesoft-classifieds-search-sqli.yaml": "10f1f9cf73248025886317659a156c7c50a36bf51d74f721119a680d8f9c989f",
   "bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli.yaml": "b046605cb14e266e138b7e79ed34f81040363aa0759ded29ba5535f29ce83b1a",
   "bluesoft/bluesoft-auction-item-id-sqli.yaml": "e935f618baa4293239077f47652bc42ccd6f44feaafb0d5c23f85aebe32a6087",
   "bluesoft/bluesoft-relcms-search-realtor-sqli.yaml": "f2bf78fa3b28174df982c31ff59458f7e03ab2f82a27775aa4ab129252777543",
