@@ -5897,6 +5897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-mock
 - serendipity/CVE-2010-1916
 
+## serendipity-research-sqli-mock
+- serendipity-research/research-display-sqli
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 

@@ -1891,6 +1891,7 @@ group "default" {
     "serendipity-2525-mock",
     "serendipity-2762-mock",
     "serendipity-mock",
+    "serendipity-research-sqli-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -19443,6 +19444,15 @@ target "serendipity-mock" {
   context    = "../docker/serendipity-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serendipity-research-sqli-mock" {
+  name       = "serendipity-research-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serendipity-research-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
