@@ -4037,6 +4037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-event-booking-mock
 - joomla-event-booking/joomla-event-booking-date-sqli
 
+## joomla-events-booking-pro-xss-mock
+- joomla-events-booking-pro/tooltip-info-xss
+
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
 
