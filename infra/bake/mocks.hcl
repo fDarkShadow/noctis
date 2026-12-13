@@ -117,6 +117,7 @@ group "default" {
     "apache-tika-mock",
     "apache-tiles-mock",
     "apc-nmc-telnet-mock",
+    "apc-web-default-credentials-mock",
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -3792,6 +3793,15 @@ target "apc-nmc-telnet-mock" {
   context    = "../docker/apc-nmc-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-web-default-credentials-mock" {
+  name       = "apc-web-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-web-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-web-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
