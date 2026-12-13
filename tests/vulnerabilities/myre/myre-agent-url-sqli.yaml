@@ -1,0 +1,106 @@
+# MYRE Real Estate Software — SQL injection in the agent page URL
+#
+# The rewritten URL /agent/<id>.html passes the id to an SQL query without escaping it; a quote makes the
+# database answer with its syntax error, which the page prints.
+#
+# Detection (QoD 75, read-only): under /realestate and the web root, index.php must contain "MYRE Real Estate
+# Software"; then GET <dir>/agent/1'--abcd.html must return "You have an error in your SQL syntax;" while
+# GET <dir>/agent/1.html must not.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_myre_real_estate_sql_inj_vuln.nasl (GPL-2.0-only); same request.
+# Improvement over the NASL: the control request (valid id) rules out a page that prints that text for any
+# request. A release that hides database errors is not reported.
+#
+# The request goes through tcp_connect so the quote reaches the server byte for byte.
+uid: fc86fd50-e4a7-43e7-89f8-5d4836677fb9
+name: "MYRE Real Estate Software agent URL SQL injection"
+description: |
+  MYRE Real Estate Software passes the id of the rewritten agent URL (/agent/<id>.html) to an SQL query
+  without escaping it, so a quote in the id makes the database report a syntax error in the page.
+
+  This check looks for the application under /realestate and the web root, then requests an agent page whose
+  id carries a quote and reports the issue when the reply holds the MySQL syntax error message, while the
+  same request with a valid id does not. Nothing is written to the target.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [myre, real-estate, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_myre_real_estate_sql_inj_vuln.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/50565"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/realestate", ""]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: index-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: gate
+    action: script
+    store_as: g
+    code: |
+      #{ ok: page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "MYRE Real Estate Software") >= 0 }
+
+  - id: probe-quote
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/agent/1'--abcd.html HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    condition: "g.ok"
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/agent/1.html HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    condition: "g.ok"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let err = |r| r.connected && type_of(r.banner) == "string" && stridx(r.banner, "You have an error in your SQL syntax;") >= 0;
+      #{ ok: g.ok && probe.connected && ctl.connected && err.call(probe) && !err.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MYRE Real Estate Software agent URL SQL injection"
+        description: "A request for an agent page whose id carries a quote returned a database syntax error, while a request with a valid id did not: the id is used in an SQL query without escaping."
+        remediation: "Upgrade MYRE Real Estate Software to a release that escapes the agent id, or replace the application, and do not expose it to untrusted users."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/agent/1'--abcd.html returned a SQL syntax error; /agent/1.html did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "myre-agent-url-sqli — MYRE agent URL SQLi"
+  hosts: myre_agent_sqli
+  gather_facts: false
+  vars:
+    cve_id: "myre-agent-url-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/myre/myre-agent-url-sqli.yaml"
+  roles:
+    - common_docker

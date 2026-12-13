@@ -4165,6 +4165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myphpnuke-mock
 - myphpnuke/CVE-2002-1913
 
+## myre-agent-sqli-mock
+- myre/myre-agent-url-sqli
+
 ## myre-mock
 - myre/CVE-2011-3393
 
