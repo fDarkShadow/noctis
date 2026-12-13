@@ -9267,6 +9267,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zervit-mock
 - zervit/CVE-2009-1353
+- zervit/zervit-trailing-dot-source-disclosure
 
 ## zeus-mock
 - zeus/CVE-2010-0359
