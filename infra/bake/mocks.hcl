@@ -1306,6 +1306,7 @@ group "default" {
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
+    "nuralstorm-webmail-xss-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
     "nuuo-mock",
@@ -13999,6 +14000,15 @@ target "nullam-blog-mock" {
   context    = "../docker/nullam-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nullam-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuralstorm-webmail-xss-mock" {
+  name       = "nuralstorm-webmail-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuralstorm-webmail-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuralstorm-webmail-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
