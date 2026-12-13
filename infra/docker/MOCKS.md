@@ -447,6 +447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aspupload-mock
 - aspupload/CVE-2001-0938
 
+## assesi-cms-mock
+- assesi/assesi-vereadores-bg-sqli
+
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
 

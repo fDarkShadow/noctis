@@ -143,6 +143,7 @@ group "default" {
     "aspjar-guestbook-mock",
     "aspnet-trace-axd-mock",
     "aspupload-mock",
+    "assesi-cms-mock",
     "asterisk-2536-mock",
     "astium-mock",
     "astrospaces-mock",
@@ -3947,6 +3948,15 @@ target "aspupload-mock" {
   context    = "../docker/aspupload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspupload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "assesi-cms-mock" {
+  name       = "assesi-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/assesi-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/assesi-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
