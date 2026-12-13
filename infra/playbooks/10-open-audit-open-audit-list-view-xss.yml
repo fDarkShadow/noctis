@@ -1,0 +1,10 @@
+---
+- name: "open-audit-list-view-xss — Open-Audit list.php XSS"
+  hosts: open_audit_list_xss
+  gather_facts: false
+  vars:
+    cve_id: "open-audit-list-view-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/open-audit/open-audit-list-view-xss.yaml"
+  roles:
+    - common_docker

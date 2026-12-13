@@ -1,0 +1,80 @@
+# Snitz Forums 2000 3.4.07 X-Forwarded-For SQL injection — version check (no CVE)
+#
+# Snitz Forums 2000 3.4.07 builds an SQL query from the X-Forwarded-For header (BID 37637). The vendor gives no
+# fixed-version statement and there is no public request that proves the injection without writing data, so the
+# check reads the version the forum prints in its footer: "Powered By: Snitz Forums 2000 Version 3.4.07".
+#
+# Detection (QoD 70): default.asp under the web root or a usual install path answers 200, links to forum.snitz.com
+# and shows Version 3.4.07, the only release the advisory names.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/snitz_forums_2000_37637.nasl (GPL-2.0-only), which compares the version
+# detected by a separate detection plugin with 3.4.07. Improvement over the NVT: the version is read in the same
+# check, from the page footer, on several install paths.
+uid: f78f40d0-c635-4253-a9b8-d2ebde3c96b4
+name: "Snitz Forums 2000 3.4.07 X-Forwarded-For SQL injection"
+description: |
+  Snitz Forums 2000 3.4.07 uses the X-Forwarded-For request header in an SQL query without sanitising it, which
+  lets an attacker run SQL commands on the forum's database.
+
+  This check reads the forum's main page under the web root and a few usual install paths and reports the forum
+  when the page footer shows that it runs Snitz Forums 2000 version 3.4.07, the release the advisory names. The
+  injection itself is not sent.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [snitz, snitz-forums-2000, sqli, version-check, asp]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://www.securityfocus.com/bid/37637"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/forums", "/snitz", "/Forum", "/board"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/default.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let m = eregmatch("Snitz Forums 2000\\s+Version\\s+([0-9]+\\.[0-9]+\\.[0-9]+)", b);
+      if r.status == 200 && stridx(b, "forum.snitz.com") >= 0 && m.len() > 1 && m[1] == "3.4.07" { dir + "/default.asp" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "default\\.asp"
+    condition: 'hit != ""'
+    on_match:
+      finding:
+        title: "Snitz Forums 2000 3.4.07 X-Forwarded-For SQL injection"
+        description: "The forum footer shows Snitz Forums 2000 version 3.4.07, which builds an SQL query from the X-Forwarded-For header without sanitising it. The injection was not sent; the finding rests on the version."
+        remediation: "Upgrade Snitz Forums 2000 to a release newer than 3.4.07 that sanitises the X-Forwarded-For header, or restrict access to the forum."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{hit}} shows Snitz Forums 2000 Version 3.4.07"
+      stop: true
