@@ -2172,6 +2172,7 @@
   "trend-micro-officescan/CVE-2017-14085.yaml": "a0d3563778133c439f205f272c6f212d25f36c2db48964101150f331f7d51b46",
   "trendnet/CVE-2018-7034.yaml": "875cbd5c271b5b136fb8e2839979bd7fa36b9d4b126608b0f3779c9c83039c88",
   "trendnet/trendnet-camera-default-credentials.yaml": "55274c4e6fda6b16f34d052c6cf8716e206f3a476fca64aea514b4023f13f9fc",
+  "trendnet/trendnet-print-server-auth-bypass.yaml": "dff08b1d8ef7da8b13d6c8bcb258f917765dc61e854b0543a6777477f868c897",
   "trendnet/tv-ip-ptcmd-rce.yaml": "226376d4da31f0ace972ac5957ab1598ade5884d5e382b4022b8426ea8dd5ebd",
   "tribiq/CVE-2011-2727.yaml": "193636698426092a03df1c134cec435292c45b2a173aebb112aba54778bc1df6",
   "tribisur/CVE-2010-0958.yaml": "87392f5c2058dfc34c46f4da40b31a1a013a3f9a1cb7bdabb906ee15c4b0b5d6",

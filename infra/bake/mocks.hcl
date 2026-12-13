@@ -1973,6 +1973,7 @@ group "default" {
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-camera-default-mock",
+    "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
@@ -19951,6 +19952,15 @@ target "trendnet-camera-default-mock" {
   context    = "../docker/trendnet-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trendnet-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-print-server-mock" {
+  name       = "trendnet-print-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-print-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-print-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
