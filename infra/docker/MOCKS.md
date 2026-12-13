@@ -1190,6 +1190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
+## codoforum-hybridauth-mock
+- codoforum/codoforum-hybridauth-install-xss
+
 ## codoforum-mock
 - codoforum/CVE-2014-9261
 
