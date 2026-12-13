@@ -2544,6 +2544,7 @@
   "vmturbo/CVE-2014-5073.yaml": "811c3f45ffb62ce966e48c8b2dc52ff115aa59b229a75bc43c7189eb68146105",
   "vmware/CVE-2009-3733.yaml": "e4fac5b2f0f534ecb46638cf8abaefe64f8eb2b2a659a18d547ccc8e7f8a4df4",
   "vmware/CVE-2016-5331.yaml": "92dc4c54bdf5e6c645d960ad99305bdf08140f60a6416b81893cd419cfe45bf1",
+  "voipnow/voipnow-help-screen-lfi.yaml": "6c819153d8fd9b1a6842eb27f3cbb2670d33c385b902c810be5723dc4d04c9db",
   "voxtronic-voxlog/voxtronic-voxlog-get-php-file-read.yaml": "9c19eeb8bb03c9d3829b176734ca4da6dd7131fa64a3e90f847b898795282dbf",
   "vpasswd-cgi/vpasswd-cgi-exposed.yaml": "29548227fe2e22ed576c65816061801de5bf375a281f3e266246a00d3c38b2d3",
   "vsftpd/CVE-2011-2523.yaml": "33e799c9cd10043d87d56143739efd0f5b6a8debdbd8f3a794e61cca91e68c80",
