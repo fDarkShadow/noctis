@@ -1539,6 +1539,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
@@ -16793,6 +16794,15 @@ target "mssql-mock" {
   context    = "../docker/mssql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-mock:${variant}"]
+}
+
+target "multicms-lng-lfi-mock" {
+  name       = "multicms-lng-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multicms-lng-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multicms-lng-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "multilingual-ecommerce-lfi-mock" {
