@@ -771,6 +771,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "gdl-download-mock",
+    "gdl-sqli-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
@@ -9495,6 +9496,15 @@ target "gdl-download-mock" {
   context    = "../docker/gdl-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gdl-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-sqli-mock" {
+  name       = "gdl-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

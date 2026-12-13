@@ -2421,6 +2421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gdl-download-mock
 - gdl/gdl-download-id-sqli
 
+## gdl-sqli-mock
+- gdl/publisher-id-sqli
+
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
 
