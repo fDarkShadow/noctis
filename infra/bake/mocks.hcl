@@ -1470,6 +1470,7 @@ group "default" {
     "n8n-mock",
     "nagios-1523-mock",
     "nagios-2214-mock",
+    "nagios-log-server-session-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
@@ -15955,6 +15956,15 @@ target "nagios-2214-mock" {
   context    = "../docker/nagios-2214-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-2214-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-log-server-session-mock" {
+  name       = "nagios-log-server-session-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-log-server-session-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-log-server-session-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

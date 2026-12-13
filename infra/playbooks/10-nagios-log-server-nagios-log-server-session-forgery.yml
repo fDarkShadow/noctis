@@ -1,0 +1,10 @@
+---
+- name: "Nagios Log Server forged session cookie authentication bypass"
+  hosts: nagios_log_server_session
+  gather_facts: false
+  vars:
+    cve_id: "nagios-log-server-session-forgery"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nagios-log-server/nagios-log-server-session-forgery.yaml"
+  roles:
+    - common_docker

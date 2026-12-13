@@ -4562,6 +4562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nagios-2214-mock
 - nagios/CVE-2013-2214
 
+## nagios-log-server-session-mock
+- nagios-log-server/nagios-log-server-session-forgery
+
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
