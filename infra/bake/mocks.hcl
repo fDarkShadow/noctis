@@ -406,6 +406,7 @@ group "default" {
     "cubecart-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
     "cups-mock",
@@ -6067,6 +6068,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cuppa-cms-mock" {
+  name       = "cuppa-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cuppa-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cuppa-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
