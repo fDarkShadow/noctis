@@ -2334,9 +2334,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grandstream-telnet-mock
 - grandstream/CVE-2013-3542
 
-## grandstream-web-ui-mock
-- grandstream/web-ui-default-credentials
-
 ## graphite-mock
 - graphite/CVE-2013-5093
 
