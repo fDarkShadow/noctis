@@ -1,0 +1,98 @@
+# Metadot index.pl auto_login key parameter SQL injection (no CVE)
+#
+# The Session auto_login operation of Metadot puts the key parameter into an SQL statement, so a quote makes the
+# page print the failed DBAccess::sqlSelect call quoting the submitted value.
+#
+# Detection (QoD 70), under the web root and /cgi-bin:
+#   1. Control: key=1 must answer without the "DBAccess::sqlSelect(" text.
+#   2. key=' followed by a random marker must print the sqlSelect call with the marker inside the quoted session id,
+#      as in the NVT ("DBAccess::sqlSelect('DBAccess', 'uid', 'session', 'sessionid=\'\'<value>\'')").
+# Only reads.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/metadot_sql_injection.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.12024); improvement: random marker instead of [foo] and a plain-key control.
+uid: 21b3a75f-dbde-4fb1-9abc-1562dffb3e50
+name: "Metadot auto_login key parameter SQL injection"
+description: |
+  The Session auto_login operation of Metadot inserts the key parameter into an SQL statement without sanitising it.
+
+  This check requests /metadot/index.pl under the web root and /cgi-bin with a plain key, then with a quote followed
+  by a random marker, and reports the application when only the second request prints the failed sqlSelect call
+  quoting the marker. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [metadot, perl, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/metadot_sql_injection.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: adir
+      over: ["", "/cgi-bin"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/metadot/index.pl?isa=Session&op=auto_login&new_user=&key=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/metadot/index.pl?isa=Session&op=auto_login&new_user=&key=%27{{g.tok}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status > 0 && ctl.status < 500'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let want = "DBAccess::sqlSelect('DBAccess', 'uid', 'session', 'sessionid=\\'\\'" + g.tok + "\\'')";
+      #{ ok: ctl.status > 0 && ctl.status < 500 && inj.status > 0 && stridx(cb, "DBAccess::sqlSelect(") < 0
+            && stridx(ib, want) >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Metadot auto_login key parameter SQL injection"
+        description: "A quote and a random marker in the key parameter made Metadot print the failed sqlSelect call quoting the marker, while a plain key did not: the value reaches an SQL statement unsanitised."
+        remediation: "Upgrade Metadot to a release without the flaw or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/metadot/index.pl?isa=Session&op=auto_login with key=' and a marker printed the DBAccess::sqlSelect call quoting the marker; key=1 did not"
+      stop: true

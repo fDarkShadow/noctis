@@ -1023,6 +1023,7 @@
   "horde/CVE-2010-3077.yaml": "164d5af9a43d740605c2476401be18e83adb19b19d88f170776edd6035b11805",
   "horde/CVE-2010-3447.yaml": "f7653c638300dd76404ea71ed7a480ea5bb558eaeddbd4c3e1bbf73b37ac6087",
   "horde/CVE-2014-1691.yaml": "9ae056617c08db6a249ef943b1fd227cad9f5c87342baaa180730046ef47ade5",
+  "horde/horde-chora-diff-command-injection.yaml": "347f32b5f52d26ba7eeff40f56c7d0d609a3735ad3c584ac47f66985832f08cb",
   "horde/horde-source-package-backdoor.yaml": "4a06378b45df97556f51f82ab93ec1cdc611a78c9a157d539f0ebb5aa457cb0d",
   "horde/horde-webmail-go-open-redirect.yaml": "207955fb9690af677bcc78c22868cf1cbfaa2bd32c75994f78fd840a1c9a3635",
   "horizon-qcms/CVE-2013-7138.yaml": "110c56e53dd939a75eaeb85c7ddab7c4ed1b6325916056e81a8203a0e6f46e37",
@@ -1468,6 +1469,7 @@
   "manageupsnet/manageupsnet-ftp-default-credentials.yaml": "4906691508a750ee07101147785a0f45435cc20ee2b4ba6800e26223d6249bf0",
   "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "f261d76d08712f1eb0c31324e3ec7a0c12920f13c4061269d3401bb0d79a2315",
   "mango-automation/mango-automation-login-username-xss.yaml": "b645b6a3551452890273f6f652fef25c63d4b4bfb051973a7984e6887c01d31b",
+  "manpage/manpage-index-command-file-read.yaml": "a9208e7fa93a5cfd71920045a6132e8a1e5273d56a7795a5b04442a2bf9e2775",
   "mantisbt/CVE-2005-3335.yaml": "008bf7409f5f2956353dece7f7fa92cb7c578884fdc88828131400f681a53203",
   "mantisbt/CVE-2010-3070.yaml": "baf95ca0b009de209c8fbc35f7bd630f88f55c36b752a51343dbeb47bad6667a",
   "mantisbt/CVE-2017-12419.yaml": "75c0575cd0251bbc99cfacf38ea934e6f029a3c1b186465e18fe33639626d98e",
@@ -1502,7 +1504,11 @@
   "merak-webmail/CVE-2015-1503.yaml": "d0c2deffe70b0aded845592d6f30eea3c7e0cd1f7562ec1bb5b68559e7ebb6a8",
   "mercur/CVE-2006-1255.yaml": "425ecec4d1ee61a224cbdffd9395ef45d8668ab3b79300acb707898e68d1d6db",
   "metabase/CVE-2021-41277.yaml": "e55ee8aa7e3edde1ffa56f7546230cc2f0eee20bc4ce07199edeb5174a51a453",
+<<<<<<< HEAD
   "metacart/metacart-productsbycategory-sqli.yaml": "4a0c1ce849e06d9472903674b82189eac56adc805cf1356396e862715c0dc0a2",
+=======
+  "metadot/metadot-session-key-sqli.yaml": "bf1c837980b2af3f36b559e767b04a648c24b160e08a166728c6a9836c242dde",
+>>>>>>> origin/main
   "meteocontrol-weblog/CVE-2016-2296.yaml": "a3248ef5f6dbd01d4561383664e7e85db36da7471913b37f7c61cb63343b5aaa",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
@@ -2034,6 +2040,7 @@
   "phpmyadmin/CVE-2016-2044.yaml": "73163645da829aa236b301b42a9c4cf3fcfbec79aee82a8b5fef670dd83cbf82",
   "phpmyadmin/phpmyadmin-error-report-path-disclosure.yaml": "73e818e8b397596c2ca9313cba34bcf1222e41a77a6bb81e6ff56265045bdcb4",
   "phpmyagenda/CVE-2006-2009.yaml": "7040d4f8c9271cc13e5d20238f5988a37543820efa201410417bce366c150699",
+  "phpmychat/phpmychat-setup-disclosure.yaml": "25d34dfc29365cb8ae957617a6d36bc99a4407680ed5d0a492d4b989c26f9afe",
   "phpmydirectory/CVE-2012-5288.yaml": "ec23713906ee19157c7ef6f50b33dd0d84ff4a78a70e460734c609d20e15f02c",
   "phpmyfaq/CVE-2010-4558.yaml": "979ddaf7d1258714a42b5985826c0017c21af1401cec624f8cdc35902584e241",
   "phpmygallery/phpmygallery-conf-file-disclosure.yaml": "557bda215b421e78ede2d95591231026825f72948e841578e7ace6f7cc291611",
@@ -2669,6 +2676,7 @@
   "vbulletin/CVE-2019-16759.yaml": "fe90713aa2f801f3812d1197bdfdbc354aa35603609936c3a54399cfad66b982",
   "vbulletin/CVE-2020-17496.yaml": "599a0c1dc81cdc30d5ef42232588107e716c2d99564b020dedd4b92603b539a5",
   "vbulletin/search-socialgroup-sqli.yaml": "f32af5712d0ac6db91d85984a76b1afb66d7fe301bbe0784a565eb6f40ce0111",
+  "vbulletin/vbulletin-last10-ftitle-sql-injection.yaml": "c4b961464fd945fff17afbfb717cd92ed17f831fed054b547974725800429aa7",
   "vcenter-vsan/CVE-2021-21972.yaml": "ba8c9eac6c9441211851c9c83eab1d7d60b75ee4ccd700f7ab738eeb31c6e440",
   "vcenter-vsan/CVE-2021-21985.yaml": "b0cbb85acdca49ec0889c242f10c0827661d0b60610c4ce1bd9d65cccbd8fac6",
   "vcenter-vsan/CVE-2021-22005.yaml": "1db62874b029a08efd1054e6ff5ad355278e7240b427255db29912f676feb759",

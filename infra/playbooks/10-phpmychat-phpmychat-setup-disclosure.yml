@@ -1,0 +1,10 @@
+---
+- name: "phpMyChat setup.php3 configuration disclosure"
+  hosts: phpmychat_setup_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "phpmychat-setup-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmychat/phpmychat-setup-disclosure.yaml"
+  roles:
+    - common_docker

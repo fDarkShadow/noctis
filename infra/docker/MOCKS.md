@@ -2863,6 +2863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 
+## horde-chora-mock
+- horde/horde-chora-diff-command-injection
+
 ## horde-go-redirect-mock
 - horde/horde-webmail-go-open-redirect
 
@@ -4150,6 +4153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
+## manpage-index-command-file-read-mock
+- manpage/manpage-index-command-file-read
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
@@ -4255,6 +4261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metacart-mock
 - metacart/metacart-productsbycategory-sqli
+
+## metadot-session-sqli-mock
+- metadot/metadot-session-key-sqli
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
@@ -5784,6 +5793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyagenda-mock
 - phpmyagenda/CVE-2006-2009
+
+## phpmychat-mock
+- phpmychat/phpmychat-setup-disclosure
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
@@ -7589,6 +7601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
+
+## vbulletin-last10-mock
+- vbulletin/vbulletin-last10-ftitle-sql-injection
 
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli

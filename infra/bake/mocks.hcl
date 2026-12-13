@@ -917,6 +917,7 @@ group "default" {
     "horde-3077-mock",
     "horde-4182-mock",
     "horde-backdoor-0209-mock",
+    "horde-chora-mock",
     "horde-go-redirect-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
@@ -1336,6 +1337,7 @@ group "default" {
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
+    "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -1371,6 +1373,7 @@ group "default" {
     "mercur-imap-mock",
     "metabase-mock",
     "metacart-mock",
+    "metadot-session-sqli-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -1866,6 +1869,7 @@ group "default" {
     "phpmyadmin-9219-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
+    "phpmychat-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -2442,6 +2446,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
@@ -11052,6 +11057,15 @@ target "horde-backdoor-0209-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-chora-mock" {
+  name       = "horde-chora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-chora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-chora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-go-redirect-mock" {
   name       = "horde-go-redirect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14795,6 +14809,15 @@ target "mango-automation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manpage-index-command-file-read-mock" {
+  name       = "manpage-index-command-file-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manpage-index-command-file-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manpage-index-command-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mantisbt-12419-mock" {
   name       = "mantisbt-12419-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15104,6 +15127,15 @@ target "metacart-mock" {
   context    = "../docker/metacart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metacart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metadot-session-sqli-mock" {
+  name       = "metadot-session-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metadot-session-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metadot-session-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19537,6 +19569,15 @@ target "phpmyagenda-mock" {
   context    = "../docker/phpmyagenda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyagenda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmychat-mock" {
+  name       = "phpmychat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmychat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmychat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24682,6 +24723,15 @@ target "vbulletin-forumrunner-mock" {
   context    = "../docker/vbulletin-forumrunner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
+}
+
+target "vbulletin-last10-mock" {
+  name       = "vbulletin-last10-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-last10-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-last10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vbulletin-search-sqli-mock" {
