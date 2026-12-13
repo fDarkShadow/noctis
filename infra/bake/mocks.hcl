@@ -820,6 +820,7 @@ group "default" {
     "ibproarcade-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-webmail-mock",
+    "icewarp-xxe-mock",
     "icinga-2179-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
@@ -856,6 +857,7 @@ group "default" {
     "ipb-1578-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
+    "ipmux-2l-telnet-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -968,6 +970,7 @@ group "default" {
     "kimai-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
+    "knowledge-builder-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
@@ -1751,6 +1754,7 @@ group "default" {
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
+    "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
@@ -9683,6 +9687,15 @@ target "icewarp-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icewarp-xxe-mock" {
+  name       = "icewarp-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icinga-2179-mock" {
   name       = "icinga-2179-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9999,6 +10012,15 @@ target "ipmi-v15-mock" {
   context    = "../docker/ipmi-v15-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipmi-v15-mock:${variant}"]
+}
+
+target "ipmux-2l-telnet-mock" {
+  name       = "ipmux-2l-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipmux-2l-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipmux-2l-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "iq-invision-oidtable-mock" {
@@ -10995,6 +11017,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "knowledge-builder-mock" {
+  name       = "knowledge-builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/knowledge-builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/knowledge-builder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17991,6 +18022,15 @@ target "siemens-climatix-4174-mock" {
   context    = "../docker/siemens-climatix-4174-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-climatix-4174-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-gigaset-sx762-mock" {
+  name       = "siemens-gigaset-sx762-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-gigaset-sx762-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-gigaset-sx762-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

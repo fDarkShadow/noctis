@@ -2507,6 +2507,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-3711
 - httpdx/CVE-2009-4769
 - httpdx/CVE-2009-4770
+- httpdx/httpdx-1-5-2-user-format-string
 
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
@@ -2574,6 +2575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
+
+## icewarp-xxe-mock
+- icewarp/icewarp-webmail-xxe-file-disclosure
 
 ## icinga-2179-mock
 - icinga/CVE-2011-2179
@@ -2685,6 +2689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipmi-v15-mock
 - ipmi/CVE-2014-8272
+
+## ipmux-2l-telnet-mock
+- ipmux-2l/default-telnet-credentials
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
@@ -3033,6 +3040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kloxo-mock
 - kloxo/CVE-2014-125124
+
+## knowledge-builder-mock
+- knowledge-builder/knowledge-builder-index-rfi
 
 ## kodak-insite-1427-mock
 - kodak-insite/CVE-2011-1427
@@ -5470,6 +5480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-climatix-4174-mock
 - siemens-climatix/CVE-2015-4174
+
+## siemens-gigaset-sx762-mock
+- siemens-gigaset/siemens-gigaset-sx762-default-password
 
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
