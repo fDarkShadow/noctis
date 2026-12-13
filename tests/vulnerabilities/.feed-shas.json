@@ -155,6 +155,7 @@
   "apphp-microblog/apphp-microblog-index-php-injection.yaml": "0192174f7a383102d22fa59c9e5871b1e27bc05659eedbee7dce6cc464251a7b",
   "apprain/CVE-2011-5228.yaml": "7953a768995a532bbfa9a772eb8a0de0bab0f7e3fc31205db8e8aacf34cf53c4",
   "apprain/CVE-2012-1153.yaml": "3cb39a98c2fa976846db5e30ae163fc002fa5c4d1f7fa198d38b9bfc2d890fa0",
+  "appserv/appserv-appservlang-xss.yaml": "011183ed224ae29ca4a7ad1d925a754986de14ee6f137b2a6380408e13e460d4",
   "aproxengine/aproxengine-v6-vulnerable-release.yaml": "9924d4d2a70db28ee5ea7723a54c18fc2734c474fadd1e3d5ce0970656e9690e",
   "arbor-peakflow/CVE-2012-4685.yaml": "d49b1fef70e5f32f1c701b55ef15160a0caa2c03730dea9b250e1e8ed236652c",
   "areca-raid/default-credentials.yaml": "ac1f64ef4ccb2d4b116e0ac37cdf9621ad80217741ec2920c10cdf3d7e23cfd6",

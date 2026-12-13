@@ -148,6 +148,7 @@ group "default" {
     "apoll-mock",
     "apphp-microblog-mock",
     "apprain-mock",
+    "appserv-appservlang-mock",
     "appweb-3008-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
@@ -4662,6 +4663,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appserv-appservlang-mock" {
+  name       = "appserv-appservlang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appserv-appservlang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appserv-appservlang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
