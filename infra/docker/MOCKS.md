@@ -393,6 +393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-perl-status-mock
+- apache-httpd/apache-perl-status-accessible
+
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -2006,6 +2009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-6026-mock
 - dlink-routers/CVE-2013-6026
 
+## dlink-webproc-errorpage-mock
+- dlink-dsl/dlink-webproc-errorpage-file-disclosure
+
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
@@ -2478,6 +2484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
+
+## expressjs-devmode-mock
+- expressjs/expressjs-development-mode-stacktrace
 
 ## extcalendar-mock
 - extcalendar/extcalendar-admin-cookie-sqli-auth-bypass
@@ -7173,6 +7182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-personal-cloud-sqli-mock
 - seagate-personal-cloud/seagate-personal-cloud-folderview-sqli
+
+## seagate-personal-cloud-users-mock
+- seagate-personal-cloud/seagate-personal-cloud-list-users-disclosure
 
 ## seagull-mock
 - seagull/CVE-2010-3212

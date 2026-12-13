@@ -126,6 +126,7 @@ group "default" {
     "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-perl-status-mock",
     "apache-server-info-mock",
     "apache-solr-8796-mock",
     "apache-tika-mock",
@@ -650,6 +651,7 @@ group "default" {
     "dlink-routers-20017-mock",
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
+    "dlink-webproc-errorpage-mock",
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
@@ -804,6 +806,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "expressjs-devmode-mock",
     "extcalendar-mock",
     "extent-rbs-mock",
     "extplorer-login-mock",
@@ -2317,6 +2320,7 @@ group "default" {
     "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
+    "seagate-personal-cloud-users-mock",
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
@@ -4317,6 +4321,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-perl-status-mock" {
+  name       = "apache-perl-status-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-perl-status-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-perl-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9019,6 +9032,15 @@ target "dlink-routers-6026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-webproc-errorpage-mock" {
+  name       = "dlink-webproc-errorpage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-webproc-errorpage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-webproc-errorpage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlxspot-mock" {
   name       = "dlxspot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10393,6 +10415,15 @@ target "expressionengine-mock" {
   context    = "../docker/expressionengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expressionengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expressjs-devmode-mock" {
+  name       = "expressjs-devmode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expressjs-devmode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expressjs-devmode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23931,6 +23962,15 @@ target "seagate-personal-cloud-sqli-mock" {
   context    = "../docker/seagate-personal-cloud-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-personal-cloud-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-personal-cloud-users-mock" {
+  name       = "seagate-personal-cloud-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-personal-cloud-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-personal-cloud-users-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

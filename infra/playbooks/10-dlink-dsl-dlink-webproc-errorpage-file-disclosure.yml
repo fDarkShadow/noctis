@@ -1,0 +1,10 @@
+---
+- name: "dlink-webproc-errorpage-file-disclosure — D-Link webproc errorpage file disclosure"
+  hosts: dlink_webproc_errorpage
+  gather_facts: false
+  vars:
+    cve_id: "dlink-webproc-errorpage-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dsl/dlink-webproc-errorpage-file-disclosure.yaml"
+  roles:
+    - common_docker
