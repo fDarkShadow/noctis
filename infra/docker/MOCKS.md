@@ -5333,6 +5333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opensis-mock
 - opensis/CVE-2014-8366
 
+## opensite-content-db-driver-lfi-mock
+- opensite/opensite-content-db-driver-lfi
+
 ## opensmtpd-mock
 - opensmtpd/CVE-2020-7247
 
