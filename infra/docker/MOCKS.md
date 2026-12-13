@@ -5798,6 +5798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smbind-mock
 - smbind/CVE-2010-3076
 
+## smc2804wbr-mock
+- smc/smc2804wbr-default-password
+
 ## smc8024l2-mock
 - smc-networks/CVE-2012-2974
 
