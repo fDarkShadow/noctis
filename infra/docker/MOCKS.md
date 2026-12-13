@@ -4251,6 +4251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ldap-mock
 - general/ldap-anonymous-bind
 
+## ldap-ntds-info-mock
+- general/ldap-ntds-info
+
 ## ldap-null-base-mock
 - general/ldap-null-base
 

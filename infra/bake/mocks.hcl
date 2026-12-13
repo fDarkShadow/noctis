@@ -1370,6 +1370,7 @@ group "default" {
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
+    "ldap-ntds-info-mock",
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -15497,6 +15498,14 @@ target "ldap-mock" {
   context    = "../docker/ldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ldap-mock:${variant}"]
+}
+
+target "ldap-ntds-info-mock" {
+  name       = "ldap-ntds-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-ntds-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-ntds-info-mock:${variant}"]
 }
 
 target "ldap-null-base-mock" {
