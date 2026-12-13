@@ -9303,6 +9303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
+## wiccle-member-search-xss-mock
+- wiccle-web-builder/wiccle-member-search-xss
+
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
 
