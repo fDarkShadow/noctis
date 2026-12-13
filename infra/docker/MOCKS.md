@@ -4813,6 +4813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongodb-startup-log-mock
 - mongodb/mongodb-legacy-startup-log-exposure
 
+## mongodb-webadmin-info-mock
+- mongodb/mongodb-webadmin-info
+
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
@@ -7975,6 +7978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thomson-cablehome-snmp-mock
+- thomson-cablehome/thomson-cablehome-snmp-credential-disclosure
+
 ## thomson-twg-mock
 - thomson-twg/thomson-twg850-gatewaysettings
 
@@ -8126,6 +8132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tp-link-3949-mock
 - tp-link/CVE-2018-3949
+
+## tp-link-config-bin-disclosure-mock
+- tp-link/tp-link-config-bin-disclosure
 
 ## tp-link-ip-camera-mock
 - tp-link-ip-camera/tp-link-ip-camera-default-credentials
@@ -8962,6 +8971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dzs-videogallery-xss-mock
 - wordpress/wordpress-dzs-videogallery-ajax-xss
+
+## wordpress-ebook-download-mock
+- wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528

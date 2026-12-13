@@ -1,0 +1,118 @@
+# TP-Link router /fs/data/config.bin configuration backup disclosure (no CVE)
+#
+# The web server of several TP-Link routers ("Server: TP-LINK HTTPD/...")
+# serves the configuration backup /fs/data/config.bin to any client that adds
+# an X-Requested-With header, with no login. The backup holds the administration
+# password and other settings.
+#
+# Detection (benign, read-only):
+#   1. GET / must answer with a Server header starting TP-LINK HTTPD/.
+#   2. GET /fs/data/config.bin with X-Requested-With: XMLHttpRequest must answer
+#      200 with Content-Type x-bin/octet-stream. QoD 75. The body is not read
+#      into the finding.
+#
+# Improvement over the reference check (2018/tp-link/gb_tp_link_file_discl_vuln.nasl):
+#   - a control request for an absent file in the same folder must NOT return
+#     that content type, so a server that answers every path alike is not
+#     reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/tp-link/gb_tp_link_file_discl_vuln.nasl (GPL-2.0-only).
+uid: 038d159e-84df-4903-b658-ba74176994a2
+name: "TP-Link router config.bin configuration backup disclosure"
+description: |
+  Tests TP-Link routers for the unauthenticated download of the configuration
+  backup. The feed first checks that the web server identifies itself as
+  TP-LINK HTTPD, then requests /fs/data/config.bin with the X-Requested-With:
+  XMLHttpRequest header and checks for a 200 reply typed x-bin/octet-stream.
+  A control request for an absent file in the same folder must not return that
+  type, so a server that answers every path alike is not reported. The
+  backup content is never copied into the finding.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [tp-link, router, config, backup, disclosure, file-read, misconfig, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: root-page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: gate
+    action: script
+    code: |
+      let h = if type_of(root.headers) == "map" && "server" in root.headers { root.headers["server"] } else { "" };
+      #{ ok: stridx(h, "TP-LINK HTTPD/") == 0 }
+    store_as: g
+
+  - id: read-cfg
+    action: http_request
+    method: GET
+    path: "/fs/data/config.bin"
+    headers:
+      X-Requested-With: "XMLHttpRequest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "g.ok"
+    store_as: cfg
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/fs/data/noctis-absent-{{oob_token}}.bin"
+    headers:
+      X-Requested-With: "XMLHttpRequest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "g.ok && cfg.status == 200"
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let ct = if type_of(cfg.headers) == "map" && "content-type" in cfg.headers { cfg.headers["content-type"] } else { "" };
+      let cc = if type_of(ctrl.headers) == "map" && "content-type" in ctrl.headers { ctrl.headers["content-type"] } else { "" };
+      if g.ok && cfg.status == 200 && stridx(ct, "x-bin/octet-stream") >= 0 && ctrl.status != 0 && stridx(cc, "x-bin/octet-stream") < 0 { "yes" } else { "" }
+    store_as: verdict
+
+  - id: report
+    action: match
+    source: verdict
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "TP-Link router config.bin configuration backup disclosure"
+        description: "An unauthenticated request for /fs/data/config.bin on a TP-LINK HTTPD web server returned the configuration backup (Content-Type x-bin/octet-stream), while a request for an absent file next to it did not. The backup can hold the administration password."
+        remediation: "Install the firmware update that restricts the /fs/data folder to authenticated sessions, change the administration password, and do not expose the router web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /fs/data/config.bin returned HTTP {{cfg.status}} typed x-bin/octet-stream on a TP-LINK HTTPD server (content not recorded); control for an absent file did not"
+      stop: true

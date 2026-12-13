@@ -1556,6 +1556,7 @@ group "default" {
     "mongodb-rest-api-mock",
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
+    "mongodb-webadmin-info-mock",
     "mongoose-4535-mock",
     "mongoose-traversal-mock",
     "monit-default-creds-mock",
@@ -2574,6 +2575,7 @@ group "default" {
     "thecartpress-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
+    "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
@@ -2624,6 +2626,7 @@ group "default" {
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
+    "tp-link-config-bin-disclosure-mock",
     "tp-link-ip-camera-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
@@ -2896,6 +2899,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-xss-mock",
+    "wordpress-ebook-download-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-filedownload-mock",
     "wordpress-foxypress-mock",
@@ -17077,6 +17081,15 @@ target "mongodb-startup-log-mock" {
   tags       = ["noctis/mongodb-startup-log-mock:${variant}"]
 }
 
+target "mongodb-webadmin-info-mock" {
+  name       = "mongodb-webadmin-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-webadmin-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-webadmin-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mongoose-4535-mock" {
   name       = "mongoose-4535-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26181,6 +26194,14 @@ target "thinkphp-20062-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thomson-cablehome-snmp-mock" {
+  name       = "thomson-cablehome-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thomson-cablehome-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thomson-cablehome-snmp-mock:${variant}"]
+}
+
 target "thomson-twg-mock" {
   name       = "thomson-twg-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26627,6 +26648,15 @@ target "tp-link-3949-mock" {
   context    = "../docker/tp-link-3949-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-3949-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-config-bin-disclosure-mock" {
+  name       = "tp-link-config-bin-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-config-bin-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-config-bin-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29066,6 +29096,15 @@ target "wordpress-dzs-videogallery-xss-mock" {
   context    = "../docker/wordpress-dzs-videogallery-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ebook-download-mock" {
+  name       = "wordpress-ebook-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ebook-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ebook-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
