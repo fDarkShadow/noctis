@@ -1837,6 +1837,7 @@ group "default" {
     "phpwebsite-49354-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
+    "phpwiki-pagename-xss-mock",
     "phpx-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
@@ -19182,6 +19183,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwiki-pagename-xss-mock" {
+  name       = "phpwiki-pagename-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwiki-pagename-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwiki-pagename-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
