@@ -1,0 +1,10 @@
+---
+- name: "login-query-string-xss — Achievo login page query string reflected XSS"
+  hosts: achievo_xss
+  gather_facts: false
+  vars:
+    cve_id: "login-query-string-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/achievo/login-query-string-xss.yaml"
+  roles:
+    - common_docker

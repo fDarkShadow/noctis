@@ -66,6 +66,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
+## achievo-xss-mock
+- achievo/login-query-string-xss
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
@@ -5120,6 +5123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netbilling-2732-mock
 - netbilling/CVE-2004-2732
+
+## netcat-cms-redir-open-redirect-mock
+- netcat-cms/netcat-cms-redir-open-redirect
 
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
