@@ -4672,6 +4672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minalic-encoded-traversal-mock
 - minalic/minalic-encoded-traversal
 
+## mingle-forum-search-xss-mock
+- mingle-forum/mingle-forum-search-xss
+
 ## mini-httpd-mock
 - mini-httpd/CVE-2015-1548
 

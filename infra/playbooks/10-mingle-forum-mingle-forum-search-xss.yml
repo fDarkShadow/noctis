@@ -1,0 +1,10 @@
+---
+- name: "mingle-forum-search-xss — Mingle Forum search reflected XSS"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "mingle-forum-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mingle-forum/mingle-forum-search-xss.yaml"
+  roles:
+    - common_docker
