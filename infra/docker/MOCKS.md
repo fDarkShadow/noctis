@@ -5754,6 +5754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
+## solarwinds-storage-manager-upload-mock
+- solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
+
 ## sollae-mock
 - sollae/CVE-2018-12924
 
