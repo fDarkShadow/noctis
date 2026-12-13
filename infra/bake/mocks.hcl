@@ -1327,6 +1327,7 @@ group "default" {
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
+    "mantisbt-default-credentials-mock",
     "mantisbt-mock",
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
@@ -14693,6 +14694,15 @@ target "mantisbt-4350-mock" {
   context    = "../docker/mantisbt-4350-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-4350-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mantisbt-default-credentials-mock" {
+  name       = "mantisbt-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mantisbt-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mantisbt-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

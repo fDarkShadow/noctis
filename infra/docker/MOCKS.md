@@ -4123,6 +4123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-4350-mock
 - mantisbt/upgrade-unattended-db-type
 
+## mantisbt-default-credentials-mock
+- mantisbt/mantisbt-default-credentials
+
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
