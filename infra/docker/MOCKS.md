@@ -7081,6 +7081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## telpho10-backup-mock
+- telpho10/backup-credentials-disclosure
+
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
