@@ -1513,6 +1513,7 @@ group "default" {
     "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
+    "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
     "nec-aterm-mock",
@@ -16404,6 +16405,15 @@ target "natterchat-mock" {
   context    = "../docker/natterchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/natterchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "navicopa-banner-overflow-mock" {
+  name       = "navicopa-banner-overflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/navicopa-banner-overflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/navicopa-banner-overflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
