@@ -9022,6 +9022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xataface-dataface-lfi-mock
 - xataface/xataface-dataface-action-local-file-inclusion
 
+## xboard-view-post-lfi-mock
+- xboard/xboard-view-post-lfi
+
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
 
