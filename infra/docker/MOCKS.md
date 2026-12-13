@@ -7978,6 +7978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teles-voip-default-credentials-mock
 - teles/teles-voip-default-credentials
 
+## telesquare-sdt-cs3b1-systemutil-info-disclosure-mock
+- telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure
+
 ## telestar-airmusic-mock
 - telestar/CVE-2019-13474
 
