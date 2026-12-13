@@ -3036,6 +3036,7 @@
   "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "302153617df67d9decb69c6e4ad461efa309a77ff9331f0afdf192a7bd6f9483",
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure.yaml": "898a51aed2b6b05dea0af1047d327ec59cb174dc474bf4f9f53ed2b74ef3d284",
+  "wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure.yaml": "761f6731b5af86e481823de662eea31b96ff77047c54c4cf40993410bcb3a1fb",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",

@@ -8816,6 +8816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
 
+## wordpress-register-plus-redux-path-disclosure-mock
+- wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
+
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
 
