@@ -1595,6 +1595,7 @@ group "default" {
     "plesk-4878-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
@@ -16620,6 +16621,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plone-gpg-services-mock" {
+  name       = "plone-gpg-services-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plone-gpg-services-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plone-gpg-services-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

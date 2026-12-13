@@ -4975,6 +4975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
+## plone-gpg-services-mock
+- plone/plone-formgen-gpg-services-command-injection
+
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
 
