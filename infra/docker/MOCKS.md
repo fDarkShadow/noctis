@@ -1708,6 +1708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## daloradius-dologin-xss-mock
 - daloradius/daloradius-dologin-reflected-xss
 
+## dameware-mini-remote-control-os-disclosure-mock
+- dameware/dameware-mini-remote-control-os-disclosure
+
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
 
@@ -3185,6 +3188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-mock
 - horde/CVE-2014-1691
 
+## horde-test-php-mock
+- horde/test-php-disclosure
+
 ## horizon-qcms-mock
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
@@ -4631,6 +4637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mcafee-mycio-detect-mock
+- mcafee-mycio/mcafee-mycio-detect
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
@@ -8758,6 +8767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-inf-lowdot-webxml-disclosure-mock
+- general/web-inf-lowdot-webxml-disclosure
 
 ## web-installers-mock
 - general/unprotected-web-app-installers

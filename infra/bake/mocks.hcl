@@ -552,6 +552,7 @@ group "default" {
     "dahua-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
+    "dameware-mini-remote-control-os-disclosure-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
@@ -1024,6 +1025,7 @@ group "default" {
     "horde-imp-0463-mock",
     "horde-imp-mock",
     "horde-mock",
+    "horde-test-php-mock",
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
@@ -1496,6 +1498,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
     "mdpro-mock",
@@ -2829,6 +2832,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
@@ -8148,6 +8152,14 @@ target "daloradius-dologin-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dameware-mini-remote-control-os-disclosure-mock" {
+  name       = "dameware-mini-remote-control-os-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dameware-mini-remote-control-os-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dameware-mini-remote-control-os-disclosure-mock:${variant}"]
+}
+
 target "dangerous-cgis-mock" {
   name       = "dangerous-cgis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12379,6 +12391,15 @@ target "horde-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-test-php-mock" {
+  name       = "horde-test-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-test-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-test-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horizon-qcms-mock" {
   name       = "horizon-qcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16595,6 +16616,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-mycio-detect-mock" {
+  name       = "mcafee-mycio-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-mycio-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-mycio-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28519,6 +28549,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-inf-lowdot-webxml-disclosure-mock" {
+  name       = "web-inf-lowdot-webxml-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-lowdot-webxml-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-lowdot-webxml-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
