@@ -2047,6 +2047,7 @@ group "default" {
     "typo3-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
+    "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -20675,6 +20676,15 @@ target "ubiquiti-airos-mock" {
   context    = "../docker/ubiquiti-airos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ubiquiti-airos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ubiquiti-unifi-video-default-mock" {
+  name       = "ubiquiti-unifi-video-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubiquiti-unifi-video-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubiquiti-unifi-video-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
