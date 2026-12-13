@@ -7922,6 +7922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## torrentvolve-mock
 - torrentvolve/CVE-2009-2101
 
+## toshiba-estudio-topaccess-mock
+- toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
+
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
 - totalcalendar/CVE-2009-4974
