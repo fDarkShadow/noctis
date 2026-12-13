@@ -414,6 +414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-nmc-telnet-mock
 - apc-nmc/apc-nmc-telnet-default-credentials
 
+## apc-powerchute-xss-mock
+- apc/powerchute-security-applet-referrer-xss
+
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
