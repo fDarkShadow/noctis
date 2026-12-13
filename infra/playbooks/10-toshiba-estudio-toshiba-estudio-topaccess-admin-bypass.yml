@@ -1,0 +1,10 @@
+---
+- name: "Toshiba e-STUDIO TopAccess administrator page authentication bypass"
+  hosts: toshiba_topaccess
+  gather_facts: false
+  vars:
+    cve_id: "toshiba-estudio-topaccess-admin-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/toshiba-estudio/toshiba-estudio-topaccess-admin-bypass.yaml"
+  roles:
+    - common_docker

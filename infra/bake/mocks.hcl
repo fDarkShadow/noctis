@@ -2562,6 +2562,7 @@ group "default" {
     "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
+    "toshiba-estudio-topaccess-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
@@ -25985,6 +25986,15 @@ target "torrentvolve-mock" {
   context    = "../docker/torrentvolve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/torrentvolve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-estudio-topaccess-mock" {
+  name       = "toshiba-estudio-topaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-estudio-topaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
