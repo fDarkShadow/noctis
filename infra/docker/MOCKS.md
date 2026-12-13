@@ -368,6 +368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apoll-mock
 - apoll/CVE-2008-6270
 
+## apphp-microblog-mock
+- apphp-microblog/apphp-microblog-index-php-injection
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153

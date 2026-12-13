@@ -118,6 +118,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-lostpass-mock",
     "apoll-mock",
+    "apphp-microblog-mock",
     "apprain-mock",
     "appweb-3008-mock",
     "aproxengine-include-mock",
@@ -3713,6 +3714,15 @@ target "apoll-mock" {
   context    = "../docker/apoll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apoll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apphp-microblog-mock" {
+  name       = "apphp-microblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apphp-microblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apphp-microblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

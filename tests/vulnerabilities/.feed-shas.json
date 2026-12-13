@@ -124,6 +124,7 @@
   "apisix/CVE-2022-24112.yaml": "13f101929e77601b95716c9c1a0470b8135c3ec16c55f480f6586f239d072a58",
   "apoll/CVE-2008-6270.yaml": "93e7f92e4dc97684d77849f2994f40ef6d957d320d31174c976fe163ed0558c9",
   "apoll/apoll-lost-pass-sqli.yaml": "9e7a598e8f18d031e2af25d8069417fab5a62849de79e1cd5870963eca8920b3",
+  "apphp-microblog/apphp-microblog-index-php-injection.yaml": "0192174f7a383102d22fa59c9e5871b1e27bc05659eedbee7dce6cc464251a7b",
   "apprain/CVE-2011-5228.yaml": "7953a768995a532bbfa9a772eb8a0de0bab0f7e3fc31205db8e8aacf34cf53c4",
   "apprain/CVE-2012-1153.yaml": "3cb39a98c2fa976846db5e30ae163fc002fa5c4d1f7fa198d38b9bfc2d890fa0",
   "aproxengine/aproxengine-v6-vulnerable-release.yaml": "9924d4d2a70db28ee5ea7723a54c18fc2734c474fadd1e3d5ce0970656e9690e",
