@@ -1246,6 +1246,7 @@ group "default" {
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
+    "kiwi-syslog-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
@@ -14123,6 +14124,15 @@ target "kimai-mock" {
   context    = "../docker/kimai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kimai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kiwi-syslog-mock" {
+  name       = "kiwi-syslog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwi-syslog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwi-syslog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
