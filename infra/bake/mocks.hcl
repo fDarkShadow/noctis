@@ -1072,6 +1072,7 @@ group "default" {
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
+    "koha-help-lfi-mock",
     "koha-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
@@ -12111,6 +12112,15 @@ target "koha-9446-mock" {
   context    = "../docker/koha-9446-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-9446-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-help-lfi-mock" {
+  name       = "koha-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

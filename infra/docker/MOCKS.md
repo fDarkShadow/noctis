@@ -3350,6 +3350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-9446-mock
 - koha/CVE-2014-9446
 
+## koha-help-lfi-mock
+- koha/koha-help-pl-url-lfi
+
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
