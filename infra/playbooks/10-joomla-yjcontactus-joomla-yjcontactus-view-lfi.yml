@@ -1,0 +1,10 @@
+---
+- name: "joomla-yjcontactus-view-lfi — Joomla YJ Contact us view parameter local file inclusion"
+  hosts: joomla_yjcontactus_view_lfi
+  gather_facts: false
+  vars:
+    cve_id: "joomla-yjcontactus-view-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-yjcontactus/joomla-yjcontactus-view-lfi.yaml"
+  roles:
+    - common_docker
