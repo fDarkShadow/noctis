@@ -2550,6 +2550,7 @@ group "default" {
     "teamcity-token-mock",
     "teampass-26980-mock",
     "teampass-default-admin-mock",
+    "teampass-downloadfile-mock",
     "teampass-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
@@ -25976,6 +25977,15 @@ target "teampass-default-admin-mock" {
   context    = "../docker/teampass-default-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-default-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teampass-downloadfile-mock" {
+  name       = "teampass-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-downloadfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

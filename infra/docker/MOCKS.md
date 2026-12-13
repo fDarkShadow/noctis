@@ -7903,6 +7903,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-default-admin-mock
 - teampass/teampass-default-admin-credentials
 
+## teampass-downloadfile-mock
+- teampass/teampass-downloadfile-htaccess-disclosure
+
 ## teampass-mock
 - teampass/CVE-2014-3772
 
