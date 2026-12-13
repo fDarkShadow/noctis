@@ -41,6 +41,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
+## aastra-telnet-mock
+- aastra/aastra-ip-telephone-telnet-hardcoded-credentials
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -446,6 +449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aspupload-mock
 - aspupload/CVE-2001-0938
+
+## assesi-cms-mock
+- assesi/assesi-vereadores-bg-sqli
 
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
@@ -3630,6 +3636,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-default-admin-password-mock
 - linksys/linksys-default-admin-password
 
+## linksys-ea2700-applycgi-lfi-mock
+- linksys/linksys-ea2700-apply-cgi-file-read
+
 ## linksys-mock
 - linksys/CVE-2013-5122
 
@@ -4165,6 +4174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
+## motion-webcontrol-xss-mock
+- motion/motion-webcontrol-config-set-xss
+
 ## movabletype-mock
 - movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
@@ -4351,6 +4363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## narcissus-mock
 - narcissus/CVE-2012-10033
+
+## nas4free-default-credentials-mock
+- nas4free/nas4free-default-credentials
 
 ## nasdeluxe-ndl2400r-mock
 - nasdeluxe/nasdeluxe-ndl2400r-rce

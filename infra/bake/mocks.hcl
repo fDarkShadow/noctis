@@ -14,6 +14,7 @@ group "default" {
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
     "aastra-opencom-1000-login-mock",
+    "aastra-telnet-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
@@ -143,6 +144,7 @@ group "default" {
     "aspjar-guestbook-mock",
     "aspnet-trace-axd-mock",
     "aspupload-mock",
+    "assesi-cms-mock",
     "asterisk-2536-mock",
     "astium-mock",
     "astrospaces-mock",
@@ -1164,6 +1166,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-default-admin-password-mock",
+    "linksys-ea2700-applycgi-lfi-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
@@ -1340,6 +1343,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "motion-webcontrol-xss-mock",
     "movabletype-mock",
     "moveit-mock",
     "moxa-awk-8724-mock",
@@ -1400,6 +1404,7 @@ group "default" {
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
+    "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-mock",
@@ -2794,6 +2799,15 @@ target "aastra-opencom-1000-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aastra-telnet-mock" {
+  name       = "aastra-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aastra-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aastra-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "acc-tigris-telnet-mock" {
   name       = "acc-tigris-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3947,6 +3961,15 @@ target "aspupload-mock" {
   context    = "../docker/aspupload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspupload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "assesi-cms-mock" {
+  name       = "assesi-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/assesi-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/assesi-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13087,6 +13110,15 @@ target "linksys-default-admin-password-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linksys-ea2700-applycgi-lfi-mock" {
+  name       = "linksys-ea2700-applycgi-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-ea2700-applycgi-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-ea2700-applycgi-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "linksys-mock" {
   name       = "linksys-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14662,6 +14694,15 @@ target "moodle-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "motion-webcontrol-xss-mock" {
+  name       = "motion-webcontrol-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/motion-webcontrol-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/motion-webcontrol-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "movabletype-mock" {
   name       = "movabletype-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15195,6 +15236,15 @@ target "narcissus-mock" {
   context    = "../docker/narcissus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/narcissus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nas4free-default-credentials-mock" {
+  name       = "nas4free-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nas4free-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nas4free-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "assesi-vereadores-bg-sqli — Assesi vereadores.php bg SQL injection"
+  hosts: assesi_cms
+  gather_facts: false
+  vars:
+    cve_id: "assesi-vereadores-bg-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/assesi/assesi-vereadores-bg-sqli.yaml"
+  roles:
+    - common_docker

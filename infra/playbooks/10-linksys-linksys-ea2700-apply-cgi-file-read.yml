@@ -1,0 +1,10 @@
+---
+- name: "linksys-ea2700-apply-cgi-file-read — Linksys EA2700 apply.cgi file read"
+  hosts: linksys_ea2700_lfi
+  gather_facts: false
+  vars:
+    cve_id: "linksys-ea2700-apply-cgi-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-ea2700-apply-cgi-file-read.yaml"
+  roles:
+    - common_docker
