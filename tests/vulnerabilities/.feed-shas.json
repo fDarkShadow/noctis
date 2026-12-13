@@ -2049,6 +2049,7 @@
   "phpads/phpads-ads-dat-disclosure.yaml": "7e25c915b0802972f9a43e72f47d48011869c30af28ddf5666763c2bfacc2440",
   "phpadsnew/CVE-2005-0791.yaml": "7d011a8f5f5cf13361b3d696c556253ccf9cbd6c709573c772f7564b1640efce",
   "phpalbum/phpalbum-cmd-phpinfo.yaml": "fd70e48a86b64881808b0c62a3fbdf1146d2cc4874c60a4364333c88a2a2c8a0",
+  "phpalbum/phpalbum-main-var3-xss.yaml": "6d5b26feeb8e88ca80ea5174784112b5038a16e79d5432e77cbf48d22405662a",
   "phpauction/phpauction-admin-auth-bypass.yaml": "1ddd0b1df75988906c927abf546893999cf05115b1d34d0bc3c9be85ce2c9757",
   "phpauctions/viewfaqs-cat-sqli.yaml": "e1ff25238b901862f4b0a64a539c8fa89d1a6023963f74ba7b7d9559c92723ec",
   "phpbazar/CVE-2009-4221.yaml": "e76e8375df1be2acfd20ddfbd5fb5667301a5a6361f582edba9f3ad1c61d95d4",

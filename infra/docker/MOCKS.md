@@ -5845,6 +5845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
 
+## phpalbum-var3-xss-mock
+- phpalbum/phpalbum-main-var3-xss
+
 ## phpauction-admin-mock
 - phpauction/phpauction-admin-auth-bypass
 
