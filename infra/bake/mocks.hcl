@@ -247,6 +247,7 @@ group "default" {
     "canon-4613-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
+    "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
     "cart32-mock",
@@ -4556,6 +4557,15 @@ target "canon-mf-access-bypass-mock" {
   context    = "../docker/canon-mf-access-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-mf-access-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "carel-pcoweb-http-user-mock" {
+  name       = "carel-pcoweb-http-user-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/carel-pcoweb-http-user-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/carel-pcoweb-http-user-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

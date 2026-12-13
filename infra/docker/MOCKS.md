@@ -780,6 +780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-mf-access-bypass-mock
 - canon/CVE-2018-11711
 
+## carel-pcoweb-http-user-mock
+- carel-pcoweb/http-user-no-password
+
 ## carel-pcoweb-telnet-mock
 - carel-pcoweb/CVE-2019-13553
 
