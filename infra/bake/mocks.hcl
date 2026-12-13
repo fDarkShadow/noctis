@@ -2424,6 +2424,7 @@ group "default" {
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
+    "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -24527,6 +24528,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uhttp-traversal-mock" {
+  name       = "uhttp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uhttp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uhttp-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
