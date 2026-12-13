@@ -75,6 +75,17 @@ steps:
     condition: 'found == ""'
     store_as: form
 
+  # Per-iteration reset: a skipped or failed request must not leave the previous root's reply in place.
+  - id: reset-clean
+    action: set_var
+    var_name: clean
+    var_value: {status: 0, body: null}
+
+  - id: reset-bad
+    action: set_var
+    var_name: bad
+    var_value: {status: 0, body: null}
+
   - id: probe-clean
     action: http_request
     method: POST
@@ -100,12 +111,12 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
-    condition: 'found == "" && clean.status == 200'
+    condition: 'found == "" && form.status == 200 && type_of(form.body) == "string" && stridx(form.body, "username") >= 0 && clean.status == 200'
     store_as: bad
 
   - id: judge
     action: script
-    condition: 'found == "" && clean.status == 200'
+    condition: 'found == "" && form.status == 200 && type_of(form.body) == "string" && stridx(form.body, "username") >= 0 && clean.status == 200 && bad.status > 0'
     store_as: found
     code: |
       let bc = if type_of(clean.body) == "string" { clean.body } else { "" };
