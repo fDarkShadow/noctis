@@ -1,0 +1,10 @@
+---
+- name: "ecoder-edit-mode-xss — ECoder edit XSS"
+  hosts: ecoder_edit_mode_xss
+  gather_facts: false
+  vars:
+    cve_id: "ecoder-edit-mode-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ecoder/ecoder-edit-mode-xss.yaml"
+  roles:
+    - common_docker
