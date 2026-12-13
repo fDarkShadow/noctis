@@ -1502,6 +1502,7 @@
   "mojolicious/CVE-2011-1589.yaml": "561ed7dd25ed720d05f72213ad26eea2dd994aad40e066c14a6e20b75a7919e0",
   "mollify/CVE-2010-3462.yaml": "85e6fc44905756067c2a8e501a81543819c77ce2eaa72e40b8a2749486beb6b9",
   "mondosearch/CVE-2002-1528.yaml": "aded454b62a5b5c6ae216ed20e3a90b359351d1ed1e8c121b1af8d83876a648a",
+  "mongodb/mongodb-legacy-startup-log-exposure.yaml": "08a0a2abfeb4dbd3d66e1e010f4fd9b016c72faebb3389ce7af8c918f670302d",
   "mongodb/mongodb-rest-ssjs-execution.yaml": "766f93b1e6481fd779ab71a8f0279fead238244149de201cd7afc96b733ae6af",
   "mongoose/CVE-2009-4535.yaml": "97e24287016d2fda6044a0ab6bd8484768c20886204db5023a73b6af8c954b75",
   "monit/monit-default-credentials.yaml": "039d14c51077a74010ded9c7944334c134aec631fb6df8cd5ee1045982fc064d",
