@@ -1,0 +1,10 @@
+---
+- name: "ViArt CMS 3.6 admin_articles.php cross-site scripting"
+  hosts: viart_cms_version
+  gather_facts: false
+  vars:
+    cve_id: "viart-cms-3-6-admin-articles-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/viart-shop/viart-cms-3-6-admin-articles-xss.yaml"
+  roles:
+    - common_docker
