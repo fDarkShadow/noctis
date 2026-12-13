@@ -119,6 +119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-queuebrowse-xss-mock
+- activemq/queuebrowse-xss
+
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
