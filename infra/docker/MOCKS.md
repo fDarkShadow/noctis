@@ -5632,6 +5632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
 
+## oscommerce-uninstall-lfi-mock
+- oscommerce/oscommerce-uninstall-module-lfi
+
 ## oscommerce-unprotected-admin-mock
 - oscommerce/unprotected-admin
 
