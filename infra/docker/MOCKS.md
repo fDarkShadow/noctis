@@ -3490,6 +3490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 
+## joomla-publisher-sqli-mock
+- joomla/joomla-com-publisher-sql-injection
+
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
 
