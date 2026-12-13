@@ -2236,6 +2236,7 @@
   "solarwinds-storage-manager/solarwinds-storage-manager-upload-rce.yaml": "c63767d4393a4959ae0d8614e6e53c208db4eb55f38a8508a8a62ec786e4114a",
   "solgens-ecommerce/solgens-ecommerce-pid-sqli.yaml": "250efca5f6405275c11af3ecc951d2941e43ddf52485b2f0e5cbdd414a7cddb7",
   "sollae/CVE-2018-12924.yaml": "b5ddda66d15c13b35e1342025f64030a380e080b6c8b7ca6da87a9a50307822f",
+  "sonexis/sonexis-conferencemanager-backup-settings-exposure.yaml": "91ccf73484e7a8706effe1dbfef5f68d424503ebf13ad8b9c5461bd1d4cb8f86",
   "sonicwall-aventail/CVE-2011-5262.yaml": "9dbb25e37e96ddc1a3cd8a589766e2884ed0798b7f1dbc1a0970cce0419015aa",
   "sonicwall-gms/CVE-2011-5169.yaml": "1fab4f34681e6f5fee85042e824daff189002b79a17e23c468d884263036778b",
   "sonicwall-gms/CVE-2014-0332.yaml": "b0962c56d29aed29ce67c2ced90831f391ee37390313404d9c91cb7c02023d11",

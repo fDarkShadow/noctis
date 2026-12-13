@@ -6331,6 +6331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## sonexis-backup-mock
+- sonexis/sonexis-conferencemanager-backup-settings-exposure
+
 ## sonicwall-aventail-mock
 - sonicwall-aventail/CVE-2011-5262
 
