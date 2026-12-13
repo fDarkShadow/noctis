@@ -1,0 +1,10 @@
+---
+- name: "community-server-tagselector-xss — Community Server TagSelector.aspx reflected XSS"
+  hosts: community_server_tagselector_xss
+  gather_facts: false
+  vars:
+    cve_id: "community-server-tagselector-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/community-server/community-server-tagselector-xss.yaml"
+  roles:
+    - common_docker

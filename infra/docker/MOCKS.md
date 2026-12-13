@@ -1467,6 +1467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## community-cms-mock
 - community-cms/CVE-2009-4794
 
+## community-server-tagselector-mock
+- community-server/community-server-tagselector-xss
+
 ## commvault-mock
 - commvault/CVE-2025-34028
 
