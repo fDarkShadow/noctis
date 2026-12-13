@@ -8379,6 +8379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
 
+## wordpress-author-enum-mock
+- wordpress/author-id-user-disclosure
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
