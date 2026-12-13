@@ -8145,6 +8145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
 
+## vanilla-forum-lfi-mock
+- vanilla/vanilla-forum-p-local-file-inclusion
+
 ## vanilla-mock
 - vanilla/CVE-2009-1845
 
