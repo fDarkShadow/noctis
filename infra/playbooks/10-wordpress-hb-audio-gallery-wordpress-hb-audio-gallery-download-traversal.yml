@@ -1,0 +1,10 @@
+---
+- name: "wordpress-hb-audio-gallery-download-traversal — HB Audio Gallery Lite audio-download.php traversal"
+  hosts: wordpress_hb_audio_gallery_traversal
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-hb-audio-gallery-download-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "option-cloudgate-partials-exposure — Option CloudGate administration template without authentication"
+  hosts: option_cloudgate_partials_exposure
+  gather_facts: false
+  vars:
+    cve_id: "option-cloudgate-partials-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/option-cloudgate/option-cloudgate-partials-exposure.yaml"
+  roles:
+    - common_docker

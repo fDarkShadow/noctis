@@ -1,0 +1,10 @@
+---
+- name: "teampass-downloadfile-htaccess-disclosure — TeamPass downloadFile.php arbitrary file download"
+  hosts: teampass_downloadfile
+  gather_facts: false
+  vars:
+    cve_id: "teampass-downloadfile-htaccess-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/teampass/teampass-downloadfile-htaccess-disclosure.yaml"
+  roles:
+    - common_docker

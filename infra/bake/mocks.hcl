@@ -1849,6 +1849,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "option-cloudgate-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
     "oracle-9ias-0568-mock",
@@ -2549,6 +2550,7 @@ group "default" {
     "teamcity-token-mock",
     "teampass-26980-mock",
     "teampass-default-admin-mock",
+    "teampass-downloadfile-mock",
     "teampass-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
@@ -2914,6 +2916,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
+    "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
@@ -19711,6 +19714,15 @@ target "opmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "option-cloudgate-mock" {
+  name       = "option-cloudgate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/option-cloudgate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/option-cloudgate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-0562-mock" {
   name       = "oracle-9ias-0562-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25969,6 +25981,15 @@ target "teampass-default-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teampass-downloadfile-mock" {
+  name       = "teampass-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-downloadfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "teampass-mock" {
   name       = "teampass-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29238,6 +29259,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-hb-audio-gallery-mock" {
+  name       = "wordpress-hb-audio-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-hb-audio-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-hb-audio-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
