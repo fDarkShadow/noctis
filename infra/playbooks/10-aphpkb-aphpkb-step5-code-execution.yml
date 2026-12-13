@@ -1,0 +1,10 @@
+---
+- name: "Andy's PHP Knowledgebase install/step5.php PHP code execution"
+  hosts: aphpkb_step5_code_execution
+  gather_facts: false
+  vars:
+    cve_id: "aphpkb-step5-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/aphpkb/aphpkb-step5-code-execution.yaml"
+  roles:
+    - common_docker

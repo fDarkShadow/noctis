@@ -101,6 +101,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-mock",
@@ -1415,6 +1416,7 @@ group "default" {
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
     "page-layout-builder-1000141-mock",
+    "pagekit-8069-mock",
     "pagekit-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -1971,6 +1973,7 @@ group "default" {
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-camera-default-mock",
+    "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
@@ -3218,6 +3221,15 @@ target "apache-tiles-mock" {
   context    = "../docker/apache-tiles-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-tiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aphpkb-4212-mock" {
+  name       = "aphpkb-4212-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aphpkb-4212-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aphpkb-4212-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14970,6 +14982,15 @@ target "page-layout-builder-1000141-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pagekit-8069-mock" {
+  name       = "pagekit-8069-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagekit-8069-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagekit-8069-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pagekit-mock" {
   name       = "pagekit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19931,6 +19952,15 @@ target "trendnet-camera-default-mock" {
   context    = "../docker/trendnet-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trendnet-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-print-server-mock" {
+  name       = "trendnet-print-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-print-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-print-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
