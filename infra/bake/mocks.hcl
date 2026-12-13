@@ -1328,6 +1328,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -14282,6 +14283,15 @@ target "nordex-nc2-5408-mock" {
   context    = "../docker/nordex-nc2-5408-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nordex-nc2-5408-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nortel-webadmin-mock" {
+  name       = "nortel-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-webadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
