@@ -1,0 +1,10 @@
+---
+- name: "vtiger-graph-php-auth-bypass — vtiger CRM graph.php auth bypass"
+  hosts: vtiger
+  gather_facts: false
+  vars:
+    cve_id: "vtiger-graph-php-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vtiger/vtiger-graph-php-auth-bypass.yaml"
+  roles:
+    - common_docker
