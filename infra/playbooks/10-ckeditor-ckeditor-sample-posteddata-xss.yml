@@ -1,0 +1,10 @@
+---
+- name: "ckeditor-sample-posteddata-xss — CKEditor sample_posteddata.php reflected XSS"
+  hosts: ckeditor_sample
+  gather_facts: false
+  vars:
+    cve_id: "ckeditor-sample-posteddata-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ckeditor/ckeditor-sample-posteddata-xss.yaml"
+  roles:
+    - common_docker
