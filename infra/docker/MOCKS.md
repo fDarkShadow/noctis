@@ -7805,6 +7805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trac-mock
 - trac/CVE-2005-3980
 
+## trac-tracd-mock
+- trac/trac-tracd-ticket-validation-bypass
+
 ## traffic-analyzer-3526-mock
 - wordpress/CVE-2013-3526
 

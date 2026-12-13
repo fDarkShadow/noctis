@@ -2517,6 +2517,7 @@ group "default" {
     "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
     "trac-mock",
+    "trac-tracd-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
@@ -25515,6 +25516,15 @@ target "trac-mock" {
   context    = "../docker/trac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trac-tracd-mock" {
+  name       = "trac-tracd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trac-tracd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trac-tracd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

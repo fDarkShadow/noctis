@@ -1,0 +1,78 @@
+# Trac tracd before 0.11.7 ticket validation bypass (no CVE)
+#
+# Trac before 0.11.7 lets a ticket be submitted without passing the validation of its fields (ticket validation
+# security bypass). The standalone tracd server names its version in the Server header.
+#
+# Detection (QoD 70, version only: the bypass needs an authenticated ticket form, so nothing is submitted):
+#   GET / on the HTTP service; the Server header must read tracd/<version> with a version below 0.11.7.
+#
+# Ported from OpenVAS/Greenbone NASL 2010/gb_trac_39040.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.100563).
+uid: 21f72838-2848-45ab-8938-b2e26fd9fb59
+name: "Trac tracd before 0.11.7 ticket validation bypass"
+description: |
+  Trac versions before 0.11.7 do not enforce the validation of ticket fields on submission, so the checks that
+  protect a ticket can be bypassed.
+
+  The test requests the root page of the HTTP service and reads the Server header. The finding is reported when the
+  header announces tracd with a version lower than 0.11.7. The test sends one read-only request and submits no
+  ticket.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [trac, tracd, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/39040"
+  # OpenVAS/Greenbone NASL 2010/gb_trac_39040.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, headers: {}}
+
+  - id: root
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: root
+
+  - id: check
+    action: script
+    code: |
+      let s = if type_of(root.headers["server"]) == "string" { root.headers["server"] } else { "" };
+      let m = eregmatch("tracd/([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", s);
+      let bad = false;
+      let ver = "";
+      if m.len() > 2 {
+        let ma = int(m[1]);
+        let mi = int(m[2]);
+        let pa = if m.len() > 4 && m[4] != "" { int(m[4]) } else { 0 };
+        ver = m[1] + "." + m[2] + "." + pa;
+        bad = ma == 0 && (mi < 11 || (mi == 11 && pa < 7));
+      }
+      #{ ok: root.status > 0 && bad, ver: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Trac tracd before 0.11.7 ticket validation bypass"
+        description: "The Server header announces a tracd release older than 0.11.7, which does not enforce ticket field validation."
+        remediation: "Upgrade Trac to 0.11.7 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header of port {{port}} announces tracd/{{res.ver}}"
+      stop: true

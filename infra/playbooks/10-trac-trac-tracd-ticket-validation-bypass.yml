@@ -1,0 +1,10 @@
+---
+- name: "trac-tracd-ticket-validation-bypass — Trac tracd ticket validation bypass"
+  hosts: trac_tracd_ticket_validation_bypass
+  gather_facts: false
+  vars:
+    cve_id: "trac-tracd-ticket-validation-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trac/trac-tracd-ticket-validation-bypass.yaml"
+  roles:
+    - common_docker
