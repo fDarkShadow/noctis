@@ -1,0 +1,10 @@
+---
+- name: "sapid-get-tree-root-path-lfi — SAPID root_path LFI"
+  hosts: sapid_get_tree_root_path_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sapid-get-tree-root-path-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sapid/sapid-get-tree-root-path-lfi.yaml"
+  roles:
+    - common_docker

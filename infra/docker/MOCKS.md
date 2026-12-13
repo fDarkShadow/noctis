@@ -3325,6 +3325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-index-allocation-mock
 - microsoft-iis/iis-index-allocation-auth-bypass
 
+## iis-tilde-mock
+- microsoft-iis/iis-tilde-short-name-disclosure
+
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
@@ -3817,6 +3820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
+
+## joomla-mac-gallery-mock
+- joomla-mac-gallery/joomla-mac-gallery-file-download
 
 ## joomla-machine-mock
 - joomla/joomla-machine-itemid-sqli
@@ -4672,6 +4678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minalic-encoded-traversal-mock
 - minalic/minalic-encoded-traversal
 
+## mingle-forum-search-xss-mock
+- mingle-forum/mingle-forum-search-xss
+
 ## mini-httpd-mock
 - mini-httpd/CVE-2015-1548
 
@@ -5524,6 +5533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
 
+## openfiler-phpinfo-mock
+- openfiler/openfiler-phpinfo-exposure
+
 ## openfire-11688-mock
 - openfire/CVE-2018-11688
 
@@ -5733,6 +5745,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orion-4493-mock
 - orion/CVE-2009-4493
+
+## oriondb-xss-mock
+- oriondb/web-directory-category-xss
 
 ## ortro-mock
 - ortro/CVE-2009-4519
@@ -6823,6 +6838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
 
+## resin-doc-viewfile-mock
+- resin/resin-doc-viewfile-source-disclosure
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
@@ -6967,6 +6985,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
+
+## sapid-get-tree-root-path-lfi-mock
+- sapid/sapid-get-tree-root-path-lfi
 
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093

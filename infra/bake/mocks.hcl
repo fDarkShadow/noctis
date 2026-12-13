@@ -1067,6 +1067,7 @@ group "default" {
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "iis-index-allocation-mock",
+    "iis-tilde-mock",
     "iis-welcome-page-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
@@ -1227,6 +1228,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-lqm-mock",
+    "joomla-mac-gallery-mock",
     "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
@@ -1509,6 +1511,7 @@ group "default" {
     "milesight-mock",
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
+    "mingle-forum-search-xss-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
@@ -1786,6 +1789,7 @@ group "default" {
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
+    "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
     "openinferno-oiblogs-mock",
@@ -1852,6 +1856,7 @@ group "default" {
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
+    "oriondb-xss-mock",
     "ortro-mock",
     "osclass-52336-mock",
     "osclass-mock",
@@ -2202,6 +2207,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "resin-caucho-status-mock",
+    "resin-doc-viewfile-mock",
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
@@ -2249,6 +2255,7 @@ group "default" {
     "sap-configservlet-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
+    "sapid-get-tree-root-path-lfi-mock",
     "saprouter-7093-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
@@ -12668,6 +12675,15 @@ target "iis-index-allocation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iis-tilde-mock" {
+  name       = "iis-tilde-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-tilde-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-tilde-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iis-welcome-page-mock" {
   name       = "iis-welcome-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14090,6 +14106,15 @@ target "joomla-lqm-mock" {
   context    = "../docker/joomla-lqm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-lqm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-mac-gallery-mock" {
+  name       = "joomla-mac-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-mac-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-mac-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16617,6 +16642,15 @@ target "minalic-encoded-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mingle-forum-search-xss-mock" {
+  name       = "mingle-forum-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mingle-forum-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mingle-forum-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mini-httpd-mock" {
   name       = "mini-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19094,6 +19128,15 @@ target "openengine-website-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openfiler-phpinfo-mock" {
+  name       = "openfiler-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openfiler-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openfiler-phpinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openfire-11688-mock" {
   name       = "openfire-11688-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19685,6 +19728,15 @@ target "orion-4493-mock" {
   context    = "../docker/orion-4493-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orion-4493-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oriondb-xss-mock" {
+  name       = "oriondb-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oriondb-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oriondb-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22818,6 +22870,15 @@ target "resin-caucho-status-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "resin-doc-viewfile-mock" {
+  name       = "resin-doc-viewfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-doc-viewfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-doc-viewfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "reviewpost-mock" {
   name       = "reviewpost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23236,6 +23297,15 @@ target "sap-solman-6207-mock" {
   context    = "../docker/sap-solman-6207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-solman-6207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sapid-get-tree-root-path-lfi-mock" {
+  name       = "sapid-get-tree-root-path-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sapid-get-tree-root-path-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sapid-get-tree-root-path-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
