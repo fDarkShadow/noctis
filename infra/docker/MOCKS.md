@@ -6974,6 +6974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
+## sapid-get-tree-root-path-lfi-mock
+- sapid/sapid-get-tree-root-path-lfi
+
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
