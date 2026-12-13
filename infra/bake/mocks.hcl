@@ -2566,6 +2566,7 @@ group "default" {
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
+    "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-mock",
@@ -26210,6 +26211,15 @@ target "sugarcrm-mock" {
   context    = "../docker/sugarcrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sugarcrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sun-cobalt-adaptive-firewall-exposed-mock" {
+  name       = "sun-cobalt-adaptive-firewall-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-cobalt-adaptive-firewall-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-cobalt-adaptive-firewall-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

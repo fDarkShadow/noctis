@@ -1,0 +1,10 @@
+---
+- name: "sun-cobalt-adaptive-firewall-exposed — Sun Cobalt Adaptive Firewall administration interface exposed"
+  hosts: sun_cobalt_adaptive_firewall_exposed
+  gather_facts: false
+  vars:
+    cve_id: "sun-cobalt-adaptive-firewall-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sun-cobalt/sun-cobalt-adaptive-firewall-exposed.yaml"
+  roles:
+    - common_docker
