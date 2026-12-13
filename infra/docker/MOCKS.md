@@ -7384,6 +7384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-5331-mock
 - vmware/CVE-2016-5331
 
+## vmware-nsx-default-credentials-mock
+- vmware-nsx/vmware-nsx-default-credentials
+
 ## vnc-mock
 - general/vnc-no-auth
 
