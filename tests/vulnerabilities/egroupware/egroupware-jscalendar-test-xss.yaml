@@ -1,0 +1,105 @@
+# EGroupware <= 1.8.001 — reflected cross-site scripting in the bundled jscalendar test page (lang parameter)
+#
+# phpgwapi/js/jscalendar/test.php writes the lang parameter into a script tag of the calendar test page without
+# encoding it, so a value that closes the tag and adds a script element runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): under /egroupware and the web root, GET
+# phpgwapi/js/jscalendar/test.php?lang="></script><script>alert(/<token>/)</script> and report when the 200 reply
+# holds <script>alert(/<token>/)</script> unchanged and the calendar test page text ("Calendar.php " or
+# "Test for calendar.php"). A control GET of the same query on a random absent .php name must not echo it
+# (fail-closed; suppresses servers that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_egroupware_multiple_vulns_04_11.nasl (GPL-2.0-only), XSS part.
+# Differences from the NASL: random token, the absent-page control is added; the SQL injection mentioned by the
+# advisory is not tested (the source only checks the XSS). The application directory is searched among common
+# locations.
+uid: 9257940e-01f1-4ffe-bf52-e14c9df9cc87
+name: "EGroupware jscalendar test page lang parameter cross-site scripting"
+description: |
+  The calendar test page shipped in the EGroupware API (phpgwapi/js/jscalendar/test.php) writes the lang
+  parameter into its output without encoding it, which allows reflected cross-site scripting.
+
+  This check requests the page with a lang value that closes the script tag and adds a script element carrying a
+  random token, and reports the issue when the 200 reply contains the element unchanged together with the
+  calendar test page text. A control request to a page that does not exist must not echo it. Nothing is stored on
+  the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [egroupware, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_egroupware_multiple_vulns_04_11.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let q = "%22%3E%3C/script%3E%3Cscript%3Ealert(/" + t + "/)%3C/script%3E";
+      #{ q: q, needle: "<script>alert(/" + t + "/)</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["/egroupware", ""]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/phpgwapi/js/jscalendar/test.php?lang={{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/phpgwapi/js/jscalendar/{{sc.absent}}.php?lang={{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let ok = probe.status == 200 && stridx(b, sc.needle) >= 0 && (stridx(b, "Calendar.php ") >= 0 || stridx(b, "Test for calendar.php") >= 0);
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EGroupware jscalendar test page lang parameter cross-site scripting"
+        description: "A GET to the jscalendar test page with a lang value adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Upgrade EGroupware to a release that removes or fixes the jscalendar test page, or delete test.php from the installation."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/phpgwapi/js/jscalendar/test.php with a script element carrying a random token returned it unencoded"
+      stop: true
