@@ -1734,6 +1734,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscape-enterprise-mock",
     "netscape-perf-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
@@ -1909,6 +1910,7 @@ group "default" {
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
+    "oracle-tnslsnr-no-password-mock",
     "oracle-web-listener-mock",
     "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
@@ -18745,6 +18747,15 @@ target "netscaler-saml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netscape-enterprise-mock" {
+  name       = "netscape-enterprise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscape-enterprise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscape-enterprise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netscape-perf-mock" {
   name       = "netscape-perf-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20314,6 +20325,15 @@ target "oracle-sjs-3514-mock" {
   context    = "../docker/oracle-sjs-3514-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-sjs-3514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-tnslsnr-no-password-mock" {
+  name       = "oracle-tnslsnr-no-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-tnslsnr-no-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-tnslsnr-no-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

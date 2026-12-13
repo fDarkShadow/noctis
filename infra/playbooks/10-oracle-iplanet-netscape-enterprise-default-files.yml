@@ -1,0 +1,10 @@
+---
+- name: "netscape-enterprise-default-files — Netscape Enterprise Server default documentation files"
+  hosts: netscape_enterprise_default_files
+  gather_facts: false
+  vars:
+    cve_id: "netscape-enterprise-default-files"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-iplanet/netscape-enterprise-default-files.yaml"
+  roles:
+    - common_docker
