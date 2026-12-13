@@ -7681,6 +7681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
 
+## wordpress-toolspack-53366-mock
+- wordpress/toolspack-backdoor-rce
+
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
