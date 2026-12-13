@@ -5908,6 +5908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-sjs-3514-mock
 - oracle-iplanet/CVE-2010-3514
 
+## oracle-tnslsnr-no-password-mock
+- oracle-tnslsnr/oracle-tnslsnr-no-password
+
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 

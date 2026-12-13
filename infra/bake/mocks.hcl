@@ -1910,6 +1910,7 @@ group "default" {
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
+    "oracle-tnslsnr-no-password-mock",
     "oracle-web-listener-mock",
     "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
@@ -20323,6 +20324,15 @@ target "oracle-sjs-3514-mock" {
   context    = "../docker/oracle-sjs-3514-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-sjs-3514-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-tnslsnr-no-password-mock" {
+  name       = "oracle-tnslsnr-no-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-tnslsnr-no-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-tnslsnr-no-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
