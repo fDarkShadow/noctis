@@ -116,6 +116,7 @@ group "default" {
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
+    "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
@@ -1262,6 +1263,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
@@ -1390,6 +1392,7 @@ group "default" {
     "ntp-mock",
     "ntpsec-mock",
     "nubuilder-mock",
+    "nubuilder-report-lfi-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -1702,6 +1705,7 @@ group "default" {
     "ppim-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "preprojects-sqli-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
@@ -3506,6 +3510,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aproxengine-include-mock" {
+  name       = "aproxengine-include-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aproxengine-include-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aproxengine-include-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13757,6 +13770,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "multilingual-ecommerce-lfi-mock" {
+  name       = "multilingual-ecommerce-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multilingual-ecommerce-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multilingual-ecommerce-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multiple-dvr-10676-mock" {
   name       = "multiple-dvr-10676-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14896,6 +14918,15 @@ target "nubuilder-mock" {
   context    = "../docker/nubuilder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nubuilder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nubuilder-report-lfi-mock" {
+  name       = "nubuilder-report-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nubuilder-report-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nubuilder-report-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17694,6 +17725,15 @@ target "pragyan-cms-mock" {
   context    = "../docker/pragyan-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
+}
+
+target "preprojects-sqli-mock" {
+  name       = "preprojects-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/preprojects-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/preprojects-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "prestashop-1175-mock" {
