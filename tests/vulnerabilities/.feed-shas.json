@@ -1351,6 +1351,7 @@
   "jamon/CVE-2013-6235.yaml": "2de1d3a02533a5181fb482145e3b3da2fb24b1c52d21a71ed0e77bf277b26147",
   "jamwiki/CVE-2010-5054.yaml": "e0d5b628288069d232a821bea0b2e64a49148a606e58fef11b668427b6800a4c",
   "jamwiki/CVE-2012-1983.yaml": "78ec3b3ebca7626777466cbcd187293a2723361b8e98f1d825e1c606f1437d67",
+  "jaow/jaow-add-ons-xss.yaml": "5c7d59454017a952eb206ea0bc7e7c4a213d7350cf670f566ce6a85044b2f5fe",
   "java-rmi/CVE-2011-3556.yaml": "27694231d3d69a50cefa4c54c686e2e9a4e808692caf010c976752f1b0cbe97e",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
   "jaws/CVE-2005-1800.yaml": "3c303af985efb99e82b6ad84b297efb6d88c8a366c6708f2b6cb0558574e21bc",
