@@ -1,0 +1,10 @@
+---
+- name: "wordpress-annonces-uploadphoto-lfi — WordPress Annonces plugin uploadPhoto.php local file inclusion"
+  hosts: wp_annonces
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-annonces-uploadphoto-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-annonces/wordpress-annonces-uploadphoto-lfi.yaml"
+  roles:
+    - common_docker

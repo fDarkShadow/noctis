@@ -5371,6 +5371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 
+## officewatch-traversal-mock
+- officewatch/officewatch-directory-traversal
+
 ## offiria-2689-mock
 - offiria/CVE-2014-2689
 
@@ -6493,6 +6496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pqi-air-pen-mock
 - pqi-air-pen/pqi-air-pen-exportsettings-disclosure
+
+## prado-functional-tests-mock
+- prado/prado-functional-tests-traversal
 
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
@@ -7807,6 +7813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## thecartpress-mock
+- wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion
+
 ## theserver-mock
 - theserver/CVE-2002-2389
 
@@ -7881,6 +7890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
+
+## todoyu-jscalendar-xss-mock
+- todoyu/jscalendar-test-xss
 
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
@@ -8022,6 +8034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
+## trixbox-panel-variables-disclosure-mock
+- fonality-trixbox/trixbox-panel-variables-disclosure
+
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
 
@@ -8146,6 +8161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## uptime-firsttime-mock
+- uptime/uptime-firsttimelogin-auth-bypass
 
 ## urcs-mock
 - urcs/urcs-server-backdoor
@@ -8729,6 +8747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-annonces-mock
+- wordpress-annonces/wordpress-annonces-uploadphoto-lfi
+
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
 
@@ -9127,6 +9148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
+
+## wp-universal-post-manager-mock
+- wordpress/wordpress-universal-post-manager-number-xss
 
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli

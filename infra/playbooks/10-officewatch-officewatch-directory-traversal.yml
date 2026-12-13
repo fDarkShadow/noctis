@@ -1,0 +1,10 @@
+---
+- name: "officewatch-directory-traversal — OfficeWatch directory traversal"
+  hosts: officewatch_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "officewatch-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/officewatch/officewatch-directory-traversal.yaml"
+  roles:
+    - common_docker

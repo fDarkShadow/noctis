@@ -1,0 +1,10 @@
+---
+- name: "jscalendar-test-xss — Todoyu jscalendar test page lang parameter reflected XSS"
+  hosts: todoyu_jscalendar_xss
+  gather_facts: false
+  vars:
+    cve_id: "jscalendar-test-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/todoyu/jscalendar-test-xss.yaml"
+  roles:
+    - common_docker

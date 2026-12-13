@@ -1,0 +1,10 @@
+---
+- name: "thecartpress-tcp-class-path-file-inclusion — WordPress TheCartPress tcp_class_path file inclusion"
+  hosts: thecartpress_inclusion
+  gather_facts: false
+  vars:
+    cve_id: "thecartpress-tcp-class-path-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion.yaml"
+  roles:
+    - common_docker

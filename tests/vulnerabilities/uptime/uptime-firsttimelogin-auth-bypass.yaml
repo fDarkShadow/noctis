@@ -1,0 +1,90 @@
+# up.time firstTimeLogin authentication bypass (no CVE)
+#
+# The login page of up.time 5.0 and earlier accepts the firstTimeLogin parameter at any time: the request is handled
+# as the creation of the administrator account, which bypasses the login. A blank password is refused with "The
+# password cannot be blank", which is how the flaw shows without changing anything.
+#
+# Detection (QoD 75, non-intrusive: the request carries a blank password, so no account is created or changed):
+#   1. GET /index.php?userid=admin&firstTimeLogin=True&password=&confirmPassword=&adminEmail=admin@admin&monitorEmail=admin@admin
+#      must answer with "The password cannot be blank".
+#   2. Control: GET /index.php with the same parameters but without firstTimeLogin must not print that message, so a
+#      page that always prints it is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_up_time_47599.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103148); improvement: control request without firstTimeLogin.
+uid: cfbe4a15-d648-45e4-bfed-93e889565641
+name: "up.time firstTimeLogin administrator setup reachable"
+description: |
+  up.time 5.0 and earlier process the firstTimeLogin parameter of index.php even after the first setup, so the
+  administrator account setup is reachable without logging in.
+
+  The test sends the setup request with a blank password and reports the finding when the reply says "The password
+  cannot be blank", which shows that the setup code ran. The same request without firstTimeLogin must not print that
+  message. The blank password means nothing is created or changed.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [uptime, auth-bypass, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.uptimesoftware.com/"
+  # OpenVAS/Greenbone NASL 2011/gb_up_time_47599.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-setup
+    action: set_var
+    var_name: setup
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-setup
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/index.php?userid=admin&firstTimeLogin=True&password=&confirmPassword=&adminEmail=admin@admin&monitorEmail=admin@admin"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: setup
+
+  - id: fetch-ctl
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/index.php?userid=admin&password=&confirmPassword=&adminEmail=admin@admin&monitorEmail=admin@admin"
+    condition: "setup.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let s = if type_of(setup.body) == "string" { setup.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = "The password cannot be blank";
+      #{ ok: setup.status == 200 && stridx(s, m) >= 0 && ctl.status > 0 && stridx(c, m) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "up.time firstTimeLogin administrator setup reachable"
+        description: "index.php ran the first-time administrator setup (it refused the blank password) although the setup is complete, while the same request without firstTimeLogin did not."
+        remediation: "Upgrade up.time to a release after 5.0."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /index.php?firstTimeLogin=True with a blank password answered The password cannot be blank"
+      stop: true
