@@ -187,6 +187,7 @@ group "default" {
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "ba-systems-mock",
@@ -321,6 +322,7 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
+    "cisco-asyncos-default-credentials-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
@@ -2613,6 +2615,7 @@ group "default" {
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
+    "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -4392,6 +4395,15 @@ target "axis2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis2-xsd-traversal-mock" {
+  name       = "axis2-xsd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-xsd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-xsd-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aztek-forum-2725-mock" {
   name       = "aztek-forum-2725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5587,6 +5599,15 @@ target "cisco-asa-mock" {
   context    = "../docker/cisco-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-asyncos-default-credentials-mock" {
+  name       = "cisco-asyncos-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asyncos-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26099,6 +26120,15 @@ target "wp-taggedalbums-mock" {
   context    = "../docker/wp-taggedalbums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-method-mock" {
+  name       = "wp-theme-method-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-method-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-method-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

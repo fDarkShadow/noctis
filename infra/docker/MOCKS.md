@@ -589,6 +589,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-xsd-traversal-mock
+- axis2/xsd-config-disclosure
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -1004,6 +1007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-asa-mock
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
+
+## cisco-asyncos-default-credentials-mock
+- cisco-esa/cisco-esa-default-credentials
 
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
@@ -8112,6 +8118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-taggedalbums-mock
 - wordpress/tagged-albums-id-sqli
+
+## wp-theme-method-mock
+- wordpress-theme-method/wordpress-theme-method-dl-skin-file-read
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
