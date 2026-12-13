@@ -996,6 +996,7 @@ group "default" {
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
+    "intelbras-ncloud300-telnet-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
@@ -11737,6 +11738,15 @@ target "intelbras-ncloud-mock" {
   context    = "../docker/intelbras-ncloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-ncloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-ncloud300-telnet-mock" {
+  name       = "intelbras-ncloud300-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-ncloud300-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-ncloud300-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
