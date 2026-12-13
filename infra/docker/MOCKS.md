@@ -4312,6 +4312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-45195-mock
 - ofbiz/CVE-2024-45195
 
+## ofbiz-default-credentials-mock
+- ofbiz/default-credentials
+
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 

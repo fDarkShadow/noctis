@@ -1385,6 +1385,7 @@ group "default" {
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
+    "ofbiz-default-credentials-mock",
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
@@ -14815,6 +14816,15 @@ target "ofbiz-45195-mock" {
   context    = "../docker/ofbiz-45195-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-45195-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ofbiz-default-credentials-mock" {
+  name       = "ofbiz-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
