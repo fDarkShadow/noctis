@@ -1,0 +1,80 @@
+# CollabNet Subversion Edge Management Frontend 4.0.11 — release with multiple vulnerabilities
+#
+# The login page of the management frontend (/login/auth) is titled "CollabNet Subversion Edge Login" and shows the
+# installed release ("Release: 4.0.11"). Release 4.0.11 has multiple vulnerabilities and is fixed in 5.0.
+#
+# Detection (QoD 70, version check, GET requests only). For each of the web root and /csvn: GET {dir}/login/auth
+# must answer 200 with the title "CollabNet Subversion Edge Login"; the finding is reported when the release shown
+# is exactly 4.0.11. The frontend usually listens on port 3343, which is also probed whatever its service name.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_collabnet_sub_edge_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the release is taken from the page that answered with status 200 and the product title
+# (the NVT does not check the status), and the release is put in the evidence.
+uid: 7a1c9e35-b2d4-4806-8f13-c05e6d94a7b2
+name: "CollabNet Subversion Edge Management Frontend 4.0.11 multiple vulnerabilities"
+description: |
+  Detects CollabNet Subversion Edge Management Frontend release 4.0.11, which is affected by multiple
+  vulnerabilities and is fixed in release 5.0.
+
+  For the web root and the /csvn directory, the test requests /login/auth and requires a 200 reply carrying the
+  title "CollabNet Subversion Edge Login". The release number printed after "Release:" is read from the page and
+  the finding is reported when it is 4.0.11. This is a version check: no attack request is sent.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [collabnet, subversion-edge, version]
+services: [http, https]
+ports: [3343]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/csvn"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false, ver: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/login/auth"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'page.status == 200 && type_of(page.body) == "string"'
+    code: |
+      if stridx(page.body, ">CollabNet Subversion Edge Login<") < 0 { return #{ ok: false, ver: "" }; }
+      let pat = ">Release: ([0-9][0-9.]*)";
+      if !ereg(pat, page.body) { return #{ ok: false, ver: "" }; }
+      let v = eregmatch(pat, page.body)[1];
+      #{ ok: v == "4.0.11", ver: v }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "CollabNet Subversion Edge Management Frontend 4.0.11 multiple vulnerabilities"
+        description: "{{dir}}/login/auth shows CollabNet Subversion Edge release {{res.ver}}, which is affected by multiple vulnerabilities and fixed in release 5.0."
+        remediation: "Upgrade CollabNet Subversion Edge to release 5.0 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/login/auth on port {{port}} shows CollabNet Subversion Edge release {{res.ver}}"
+      stop: true
