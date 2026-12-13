@@ -4,12 +4,12 @@
 XPLODE_XSS_MODE:
   vuln     /cms/module_wrapper.asp reflects SearchString unescaped
   patched  SearchString is HTML-escaped
-  echo     honeypot: module_wrapper.asp answers a fixed page (no reflection)
+  echo     honeypot: every path answers 200 and reflects the raw + decoded request line
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from mocklib import serve
 
@@ -30,11 +30,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
+        if MODE == "echo":
+            return self._send(200, "<html><body><pre>%s\n%s</pre></body></html>" % (self.path, unquote(self.path)))
         if u.path != "/cms/module_wrapper.asp":
             return self._send(404, "Not found")
         q = parse_qs(u.query).get("SearchString", [""])[0]
-        if MODE == "echo":
-            return self._send(200, "<html><body>Search results</body></html>")
         if MODE == "vuln":
             return self._send(200, "<html><body>Results for %s</body></html>" % q)
         self._send(200, "<html><body>Results for %s</body></html>" % html.escape(q))
