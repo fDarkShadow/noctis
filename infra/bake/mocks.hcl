@@ -57,6 +57,7 @@ group "default" {
     "ajaxportal-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
+    "akips-login-mock",
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
@@ -1707,6 +1708,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
@@ -1730,6 +1732,7 @@ group "default" {
     "resin-2032-mock",
     "resin-2440-mock",
     "resin-44138-mock",
+    "resin-caucho-status-mock",
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
@@ -1890,6 +1893,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
     "specview-mock",
@@ -2933,6 +2937,15 @@ target "aker-6037-mock" {
   context    = "../docker/aker-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aker-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "akips-login-mock" {
+  name       = "akips-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17690,6 +17703,15 @@ target "raidenftpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raidenhttpd-mock" {
+  name       = "raidenhttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenhttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenhttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raidsonic-nas-mock" {
   name       = "raidsonic-nas-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17891,6 +17913,15 @@ target "resin-44138-mock" {
   context    = "../docker/resin-44138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-44138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-caucho-status-mock" {
+  name       = "resin-caucho-status-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-caucho-status-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-caucho-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19319,6 +19350,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sp-client-document-manager-mock" {
+  name       = "sp-client-document-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sp-client-document-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sp-client-document-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
