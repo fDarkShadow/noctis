@@ -1,0 +1,10 @@
+---
+- name: "count-per-day-download-lfi — WordPress Count per Day download.php f parameter file disclosure"
+  hosts: count_per_day_download_lfi
+  gather_facts: false
+  vars:
+    cve_id: "count-per-day-download-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-count-per-day/count-per-day-download-lfi.yaml"
+  roles:
+    - common_docker

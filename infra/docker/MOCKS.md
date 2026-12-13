@@ -1465,6 +1465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
 
+## count-per-day-download-lfi-mock
+- wordpress-count-per-day/count-per-day-download-lfi
+
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
 
