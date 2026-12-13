@@ -16,8 +16,8 @@ from mocklib import serve
 
 MODE = os.environ.get("MLF_MODE", "patched")
 BASE = os.environ.get("MLF_DIR", "").rstrip("/")
-PLUGIN = BASE + "/"
-PAGE = PLUGIN + "email.php"
+PREFIX = BASE + "/"
+PAGE = PREFIX + "email.php"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         msgs = parse_qs(u.query).get("forum_contact", [])
         if MODE == "patched":
             msgs = [html.escape(m) for m in msgs]
-        if u.path == PAGE or (MODE == "echo" and u.path.startswith(PLUGIN) and u.path.endswith(".php")):
+        if u.path == PAGE or (MODE == "echo" and u.path.startswith(PREFIX) and u.path.endswith(".php")):
             self._send(200, "<html><body>%s</body></html>" % "".join("<input type=\"hidden\" name=\"forum_contact\" value=\"%s\">" % m for m in msgs))
         else:
             self._send(404, "Not found")
