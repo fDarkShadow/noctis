@@ -318,6 +318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-cve-2021-42013
 - apache-httpd/CVE-2021-42013
 
+## apache-guacamole-default-credentials-mock
+- apache-guacamole/guacamole-default-credentials
+
 ## apache-httpd-0053-mock
 - apache-httpd/CVE-2012-0053
 
@@ -601,6 +604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
+
+## axis-devices-default-credentials-mock
+- axis-camera/axis-devices-default-credentials
 
 ## axis2-mock
 - axis2/CVE-2010-0219
@@ -2438,6 +2444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
+## foscam-default-credentials-mock
+- foscam/ip-camera-default-credentials
+
 ## foscam-mock
 - foscam/CVE-2013-2560
 
@@ -3082,6 +3091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
+
+## inim-smartlan-mock
+- inim/inim-smartlan-http-default-credentials
 
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
@@ -5306,6 +5318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
+
+## otrs-default-credentials-mock
+- otrs/otrs-default-credentials
 
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
