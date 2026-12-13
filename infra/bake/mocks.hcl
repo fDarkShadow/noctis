@@ -725,6 +725,7 @@ group "default" {
     "expedition-sqli-mock",
     "expinion-mms-mock",
     "exponent-cms-3295-mock",
+    "exponent-cms-44095-mock",
     "exponent-cms-5879-mock",
     "exponent-cms-6635-mock",
     "exponent-cms-8690-mock",
@@ -9352,6 +9353,15 @@ target "exponent-cms-3295-mock" {
   context    = "../docker/exponent-cms-3295-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-3295-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-44095-mock" {
+  name       = "exponent-cms-44095-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-44095-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-44095-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
