@@ -4993,6 +4993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polycom-getlog-mock
+- polycom/polycom-a-getlog-directory-traversal
+
 ## polycom-hdx-telnet-mock
 - polycom/polycom-hdx-telnet-default-credentials
 
