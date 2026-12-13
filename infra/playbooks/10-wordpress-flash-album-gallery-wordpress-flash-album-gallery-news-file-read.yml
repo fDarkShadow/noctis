@@ -1,0 +1,10 @@
+---
+- name: "wordpress-flash-album-gallery-news-file-read — WordPress GRAND Flash Album Gallery news.php local file disclosure"
+  hosts: wordpress_flash_album_gallery_news_file_read
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-flash-album-gallery-news-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml"
+  roles:
+    - common_docker

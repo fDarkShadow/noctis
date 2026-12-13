@@ -2383,6 +2383,7 @@ group "default" {
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
+    "wordpress-adsense-49713-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
@@ -2392,10 +2393,12 @@ group "default" {
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
+    "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
+    "wordpress-php-speedy-mock",
     "wordpress-pma-mod-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
@@ -2418,6 +2421,7 @@ group "default" {
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
+    "wp-comment-rating-sqli-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
@@ -2435,6 +2439,7 @@ group "default" {
     "wp-feedlist-4637-mock",
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
+    "wp-flash-album-gallery-mock",
     "wp-forum-server-1047-mock",
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
@@ -2453,6 +2458,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-proplayer-mock",
     "wp-recommend-7276-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
@@ -2497,6 +2503,7 @@ group "default" {
     "xclassified-mock",
     "xedus-1645-mock",
     "xedus-mock",
+    "xenon-sqli-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -23881,6 +23888,15 @@ target "wordpress-8801-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-adsense-49713-mock" {
+  name       = "wordpress-adsense-49713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-adsense-49713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-adsense-49713-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-alipay-4514-mock" {
   name       = "wordpress-alipay-4514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23962,6 +23978,15 @@ target "wordpress-garagesale-4532-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-gd-star-rating-mock" {
+  name       = "wordpress-gd-star-rating-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gd-star-rating-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gd-star-rating-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ghost-mock" {
   name       = "wordpress-ghost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23995,6 +24020,15 @@ target "wordpress-photocrati-100016-mock" {
   context    = "../docker/wordpress-photocrati-100016-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-photocrati-100016-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-php-speedy-mock" {
+  name       = "wordpress-php-speedy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-php-speedy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-php-speedy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24196,6 +24230,15 @@ target "wp-cm-download-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-comment-rating-sqli-mock" {
+  name       = "wp-comment-rating-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-comment-rating-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-comment-rating-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-contactme-4518-mock" {
   name       = "wp-contactme-4518-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24346,6 +24389,15 @@ target "wp-flash-album-gallery-4624-mock" {
   context    = "../docker/wp-flash-album-gallery-4624-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-flash-album-gallery-4624-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flash-album-gallery-mock" {
+  name       = "wp-flash-album-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flash-album-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flash-album-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24508,6 +24560,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-proplayer-mock" {
+  name       = "wp-proplayer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-proplayer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-proplayer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24903,6 +24964,15 @@ target "xedus-mock" {
   context    = "../docker/xedus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xedus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenon-sqli-mock" {
+  name       = "xenon-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenon-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenon-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
