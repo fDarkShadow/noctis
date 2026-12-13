@@ -26,9 +26,7 @@ tags: [ovidentia, php, xss, reflected, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
-references:
-  - "https://www.exploit-db.com/exploits/27240"
-  # Greenbone/OpenVAS NASL: 2013/gb_ovidentia_mult_vuln.nasl
+# Greenbone/OpenVAS NASL: 2013/gb_ovidentia_mult_vuln.nasl
 
 steps:
   - id: mint

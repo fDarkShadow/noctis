@@ -626,6 +626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bacula-web/CVE-2014-8295
 - bacula-web/CVE-2017-15367
 
+## balero-cms-mock
+- balero-cms/balero-cms-admin-counter-cookie-xss
+
 ## bamboo-5229-mock
 - atlassian-bamboo/CVE-2016-5229
 
@@ -1082,6 +1085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-vsm-root-creds-mock
 - cisco-vsm/cisco-vsm-default-root-credentials
+
+## cisco-wsa-default-credentials-mock
+- cisco-wsa/default-credentials
 
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
@@ -3504,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
+
+## junos-space-default-credentials-mock
+- juniper-junos/junos-space-default-credentials
 
 ## jupyter-mock
 - general/jupyter-no-auth
@@ -7209,6 +7218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-mock
 - twonky/CVE-2025-13315
+
+## typo3-default-admin-mock
+- typo3/typo3-default-admin-credentials
 
 ## typo3-mock
 - typo3/CVE-2005-4875
