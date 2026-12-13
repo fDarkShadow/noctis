@@ -1,0 +1,10 @@
+---
+- name: "WordPress Comment Rating plugin path parameter reflected XSS"
+  hosts: wp_comment_rating_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-comment-rating-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-comment-rating-path-xss.yaml"
+  roles:
+    - common_docker
