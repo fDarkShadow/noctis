@@ -182,6 +182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
+## afian-document-manager-mock
+- afian-document-manager/afian-includer-file-disclosure
+
 ## aflog-mock
 - aflog/CVE-2008-4784
 
@@ -1135,6 +1138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cherokee-40831-mock
 - cherokee/cherokee-backslash-traversal
+
+## chillycms-mock
+- chillycms/chillycms-media-upload
 
 ## chipmunk-board-mock
 - chipmunk-board/CVE-2005-3514
@@ -2392,6 +2398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
+
+## eocms-index-theme-lfi-mock
+- eocms/eocms-index-theme-lfi
 
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
@@ -4761,6 +4770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mercur-imap-mock
 - mercur/CVE-2006-1255
+
+## mercuryboard-path-xss-mock
+- mercuryboard/mercuryboard-index-path-xss
 
 ## mereo-traversal-mock
 - mereo/mereo-http-path-traversal

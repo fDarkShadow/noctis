@@ -58,6 +58,7 @@ group "default" {
     "advantech-mesr901-mock",
     "advantech-mock",
     "aenovo-db-mock",
+    "afian-document-manager-mock",
     "aflog-mock",
     "agora-mock",
     "aihs-mock",
@@ -365,6 +366,7 @@ group "default" {
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
+    "chillycms-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
@@ -776,6 +778,7 @@ group "default" {
     "emule-mock",
     "energine-mock",
     "enigma2-mock",
+    "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
     "epractize-showimg-mock",
@@ -1539,6 +1542,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mercuryboard-path-xss-mock",
     "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
@@ -3776,6 +3780,15 @@ target "aenovo-db-mock" {
   context    = "../docker/aenovo-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aenovo-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "afian-document-manager-mock" {
+  name       = "afian-document-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afian-document-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afian-document-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6524,6 +6537,15 @@ target "cherokee-40831-mock" {
   context    = "../docker/cherokee-40831-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cherokee-40831-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chillycms-mock" {
+  name       = "chillycms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chillycms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chillycms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10209,6 +10231,15 @@ target "enigma2-mock" {
   context    = "../docker/enigma2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enigma2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eocms-index-theme-lfi-mock" {
+  name       = "eocms-index-theme-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eocms-index-theme-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eocms-index-theme-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17032,6 +17063,15 @@ target "mercur-imap-mock" {
   context    = "../docker/mercur-imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mercur-imap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mercuryboard-path-xss-mock" {
+  name       = "mercuryboard-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mercuryboard-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mercuryboard-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
