@@ -1,0 +1,10 @@
+---
+- name: "wodwebserver-dir-traversal — wodWebServer.NET directory traversal"
+  hosts: wodwebserver_traversal
+  gather_facts: false
+  vars:
+    cve_id: "wodwebserver-dir-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wodwebserver/wodwebserver-dir-traversal.yaml"
+  roles:
+    - common_docker

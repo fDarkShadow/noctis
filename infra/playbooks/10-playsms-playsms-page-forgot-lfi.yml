@@ -1,0 +1,10 @@
+---
+- name: "playsms-page-forgot-lfi — PlaySMS page_forgot.php apps_path LFI"
+  hosts: playsms_lfi
+  gather_facts: false
+  vars:
+    cve_id: "playsms-page-forgot-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/playsms/playsms-page-forgot-lfi.yaml"
+  roles:
+    - common_docker

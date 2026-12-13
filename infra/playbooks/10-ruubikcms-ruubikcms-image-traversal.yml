@@ -1,0 +1,10 @@
+---
+- name: "ruubikcms-image-traversal — RuubikCMS image.php directory traversal"
+  hosts: ruubikcms_image_traversal
+  gather_facts: false
+  vars:
+    cve_id: "ruubikcms-image-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ruubikcms/ruubikcms-image-traversal.yaml"
+  roles:
+    - common_docker

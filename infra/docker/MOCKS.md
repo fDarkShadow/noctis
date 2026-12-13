@@ -3677,6 +3677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-redirect-lfi-mock
 - joomla/com-redirect-view-lfi
 
+## joomla-com-some-controller-lfi-mock
+- joomla-com-some/joomla-com-some-controller-lfi
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
@@ -6129,6 +6132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-forward-mock
+- phplist/phplist-forward-message-disclosure
+
 ## phplistpro-mock
 - phplistpro/CVE-2006-1749
 
@@ -6383,6 +6389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## playsms-mock
 - playsms/CVE-2004-2263
+
+## playsms-page-forgot-mock
+- playsms/playsms-page-forgot-lfi
 
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
@@ -6754,6 +6763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
+## rhinos-mock
+- rhinos/rhinos-gradient-tam-traversal
+
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
@@ -6809,6 +6821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
 
+## ruubikcms-image-mock
+- ruubikcms/ruubikcms-image-traversal
+
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
@@ -6817,6 +6832,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## safenet-sentinel-mock
 - safenet-sentinel/CVE-2007-6483
+
+## sahana-accesscontroller-approot-lfi-mock
+- sahana/sahana-accesscontroller-approot-lfi
 
 ## sahana-mock
 - sahana/CVE-2009-3625
@@ -6927,6 +6945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## search-network-query-xss-mock
+- search-network/search-network-query-xss
 
 ## searchblox-3597-mock
 - searchblox/CVE-2013-3590
@@ -7846,6 +7867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tinywebgallery-admin-mock
+- tinywebgallery/tinywebgallery-admin-xss-lfi
+
 ## tls-crime-mock
 - general/tls-crime
 
@@ -7918,6 +7942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## torrentvolve-mock
 - torrentvolve/CVE-2009-2101
+
+## toshiba-estudio-topaccess-mock
+- toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
@@ -8046,6 +8073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-default-admin-mock
 - typo3/typo3-default-admin-credentials
+
+## typo3-fileadmin-download-mock
+- typo3/typo3-fileadmin-download-localconf-disclosure
 
 ## typo3-mock
 - typo3/CVE-2005-4875
@@ -8275,6 +8305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
+
+## vordel-traversal-mock
+- vordel/vordel-gateway-manager-traversal
 
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
@@ -8623,6 +8656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
+
+## wodwebserver-mock
+- wodwebserver/wodwebserver-dir-traversal
 
 ## woltlab-hilfsmittel-sqli-mock
 - woltlab-burning-board/hilfsmittel-katid-sqli
