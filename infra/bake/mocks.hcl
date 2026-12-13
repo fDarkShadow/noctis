@@ -479,6 +479,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
@@ -6965,6 +6966,15 @@ target "delegate-mock" {
   context    = "../docker/delegate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/delegate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-drac-default-credentials-mock" {
+  name       = "dell-drac-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-drac-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-drac-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

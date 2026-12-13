@@ -512,6 +512,7 @@
   "dd-wrt/CVE-2009-2765.yaml": "7bf616efae702e7df7f2a0a19a0e0fe4562b24493bb06b9a7b4f98b8116c5053",
   "deepofix/CVE-2013-6796.yaml": "2a124f8ec51f93fe981bc79ff696b4e053540fab1b237150997981508a52ae62",
   "delegate/CVE-2005-0861.yaml": "bdc17da9c13435b6da34323547fd7680a00c84a4f33edb3c03ea91e590d63f8e",
+  "dell-drac/dell-drac-default-credentials.yaml": "c7b7fba2c8672ca64a5ca3211243d3fdc9ec888d03c499303464a4137a685ba0",
   "dell-equallogic/CVE-2013-3304.yaml": "b9b51070403b9eb4bd988580e91ec085ce893fb9264c6084c5427ae15f9dd4ef",
   "dell-kvm/default-credentials.yaml": "dfbd4b65c51590c48d2638e8143b8e16a60529cc42b700523ec6b81878501724",
   "dell-laser-mfp/CVE-2018-15748.yaml": "8a01314a0bea539118b1f0f8801e82db1653addb133447836df67b0a83d2dcc5",
