@@ -1,0 +1,10 @@
+---
+- name: "igallery-d-parameter-xss — i-Gallery igallery.asp d XSS"
+  hosts: igallery_xss
+  gather_facts: false
+  vars:
+    cve_id: "igallery-d-parameter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/i-gallery/igallery-d-parameter-xss.yaml"
+  roles:
+    - common_docker
