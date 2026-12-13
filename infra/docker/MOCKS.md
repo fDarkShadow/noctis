@@ -694,6 +694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-auction-mock
 - bluesoft/bluesoft-auction-item-id-sqli
 
+## bluesoft-relcms-mock
+- bluesoft/bluesoft-relcms-search-realtor-sqli
+
 ## bluesoft-sn-cms-mock
 - bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
 
@@ -1678,6 +1681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolibarr-sall-sqli-mock
 - dolibarr/CVE-2011-4802
+
+## dolphin-44620-mock
+- dolphin/dolphin-gzip-loader-traversal
 
 ## dolphin-mock
 - dolphin/CVE-2011-3728
@@ -2888,6 +2894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
+## ispcp-net2ftp-mock
+- ispcp/ispcp-net2ftp-skinsdir-lfi
+
 ## ispworker-mock
 - ispworker/CVE-2007-5813
 
@@ -2936,6 +2945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fingertec/fingertec-telnet-default-credentials
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
+
+## jaf-cms-forum-mock
+- jaf-cms/jaf-cms-forum-main-file-read
 
 ## jag-mock
 - jag/CVE-2010-0665
@@ -3133,6 +3145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
+
+## joomla-rsform-mock
+- joomla/rsform-com-forme-lang-file-inclusion
 
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
@@ -3810,6 +3825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
+## mitel-awc-vcs-mock
+- mitel-awc/mitel-awc-vcs-command-execution
+
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
 
@@ -3956,6 +3974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
+
+## mundi-mail-mypid-injection-mock
+- mundi-mail/mundi-mail-status-mypid-command-injection
 
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
@@ -7116,6 +7137,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
+
+## woltlab-hilfsmittel-sqli-mock
+- woltlab-burning-board/hilfsmittel-katid-sqli
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli

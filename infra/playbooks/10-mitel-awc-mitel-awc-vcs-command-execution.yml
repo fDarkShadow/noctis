@@ -1,0 +1,10 @@
+---
+- name: "Mitel AWC vcs CGI command execution"
+  hosts: mitel_awc_vcs
+  gather_facts: false
+  vars:
+    cve_id: "mitel-awc-vcs-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mitel-awc/mitel-awc-vcs-command-execution.yaml"
+  roles:
+    - common_docker

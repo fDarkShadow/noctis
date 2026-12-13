@@ -1,0 +1,124 @@
+# BlueSoft RELCMS (Real Estate Listings CMS) search.php realtor parameter SQL injection
+#
+# The realtor parameter of search.php is placed inside a quoted SQL string without escaping, and MySQL errors are
+# printed in the page.
+#
+# Detection (benign real-exploitation proof, QoD 75): under /cms, /relcms and the web root, index.php must carry
+# "Powered by" and ">BlueSoft RELCMS v2". The feed then sends three read-only requests to search.php: realtor=2
+# (control), realtor=2'a (a lone quote breaks the string) and realtor=2''a (a doubled quote stays inside the string).
+# Injection is proven when only the lone quote makes the page print "error in your SQL syntax;" while the control
+# and the doubled quote do not. Nothing is read or written.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_bluesoft_relcms_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: it flagged any SQL error on the lone quote, which a page printing an error for every
+# odd input would also show; the control and the doubled-quote request tie the error to the broken string.
+uid: 60d0f91e-0e8e-497a-b288-c39df8ae9588
+name: "BlueSoft RELCMS search.php realtor parameter SQL injection"
+description: |
+  Tests BlueSoft RELCMS (Real Estate Listings CMS) for the SQL injection in the realtor parameter of search.php.
+
+  Under /cms, /relcms and the web root, the feed checks that the home page is BlueSoft RELCMS, then requests
+  search.php with a plain realtor value, a value with a lone quote and a value with a doubled quote. The injection is
+  confirmed when only the lone quote makes the page print a MySQL syntax error. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [bluesoft, relcms, php, sqli, mysql]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_bluesoft_relcms_sql_inj_vuln.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/search?q=BlueSoft+RELCMS"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/cms", "/relcms", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-lone
+    action: set_var
+    var_name: lone
+    var_value: {status: 0, body: ""}
+
+  - id: init-dbl
+    action: set_var
+    var_name: dbl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/search.php?realtor=2"
+    port: "{{port}}"
+    condition: "home.status == 200 && home.body.contains(\"Powered by\") && home.body.contains(\">BlueSoft RELCMS v2\")"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: lone-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/search.php?realtor=2%27a"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: lone
+
+  - id: doubled-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/search.php?realtor=2%27%27a"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: dbl
+
+  - id: verdict
+    action: script
+    code: |
+      let m = "error in your SQL syntax;";
+      let has = |r| { type_of(r.body) == "string" && r.body.contains(m) };
+      #{ ok: ctrl.status == 200 && lone.status == 200 && dbl.status == 200
+             && !has.call(ctrl) && has.call(lone) && !has.call(dbl) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "BlueSoft RELCMS search.php realtor parameter SQL injection"
+        description: "The realtor parameter of search.php was placed inside a quoted SQL string without escaping: a lone quote made the page print a MySQL syntax error, while the plain value and a doubled quote (which stays inside the string) did not. An attacker can read any table of the application database."
+        remediation: "Use prepared statements or escape the realtor parameter in search.php, disable display of database errors, or replace the script, as the vendor ships no fix."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/search.php: realtor=2 and realtor=2''a answered normally; realtor=2'a printed a MySQL syntax error"
+      stop: true

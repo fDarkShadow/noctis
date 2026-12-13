@@ -1,0 +1,10 @@
+---
+- name: "Dolphin gzip_loader.php directory traversal"
+  hosts: dolphin_gzip_loader
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-gzip-loader-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-gzip-loader-traversal.yaml"
+  roles:
+    - common_docker
