@@ -1,0 +1,116 @@
+# WordPress FoxyPress plugin — uploadify.php arbitrary file upload (no CVE)
+#
+# The FoxyPress plugin ships uploadify/uploadify.php, which stores any file posted to it under the plugin folder,
+# so a PHP file can be uploaded and run. Detection (QoD 70, nothing is uploaded), per WordPress folder (web root,
+# /wordpress, /wp):
+#   1. GET <dir>/wp-content/plugins/foxypress/readme.txt must answer 200 and name the plugin (=== FoxyPress ===).
+#   2. GET <dir>/wp-content/plugins/foxypress/uploadify/uploadify.php must answer 200 (the script exists and runs).
+#   3. Control: a script name that cannot exist in the same folder must answer 404, so catch-all servers are not
+#      reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_foxypress_file_upload_vuln.nasl (GPL-2.0-only), which posts a
+# phpinfo() file and fetches it. Per the project rule for upload/RCE checks that cannot prove execution safely, this
+# version only fingerprints the plugin and the exposed script.
+uid: a9d3c7e1-5b48-4c26-8f0a-7e12d6b94c53
+name: "WordPress FoxyPress plugin upload script exposed"
+description: |
+  The FoxyPress plugin for WordPress includes a script, uploadify/uploadify.php, that accepts file uploads from
+  anyone and stores them in the plugin folder, which allows uploading and running PHP code.
+
+  Under the web root and the common WordPress folders, this check confirms that the FoxyPress plugin is installed
+  from its readme, then requests the upload script and reports it when it answers 200. A script name that cannot
+  exist in the same folder must answer 404, so servers that answer 200 to everything are not reported. Nothing is
+  uploaded.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [wordpress, foxypress, upload, rce]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".php" }
+    store_as: g
+
+  - id: init-rd
+    action: set_var
+    var_name: rd
+    var_value: {status: 0, body: ""}
+
+  - id: init-up
+    action: set_var
+    var_name: up
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/wp"]
+      var: adir
+
+  - id: plugin
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/foxypress/readme.txt"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: rd
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(rd.body) == "string" { rd.body } else { "" };
+      #{ ok: rd.status == 200 && ereg("(?i)=== *FoxyPress", b) }
+    store_as: fp
+
+  - id: upload
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "fp.ok"
+    path: "{{adir}}/wp-content/plugins/foxypress/uploadify/uploadify.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: up
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "fp.ok && up.status == 200"
+    path: "{{adir}}/wp-content/plugins/foxypress/uploadify/{{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: fp.ok && up.status == 200 && ctl.status == 404 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress FoxyPress plugin upload script exposed"
+        description: "The FoxyPress plugin is installed and its upload script uploadify/uploadify.php answers 200 while a script name that cannot exist answers 404, so the upload endpoint that lets anyone store and run PHP files is reachable. Nothing was uploaded."
+        remediation: "Update the FoxyPress plugin or delete uploadify/uploadify.php, then check the plugin folder for files that were uploaded."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{adir}}/wp-content/plugins/foxypress/uploadify/uploadify.php answered 200; a script name that cannot exist answered 404"
+      stop: true

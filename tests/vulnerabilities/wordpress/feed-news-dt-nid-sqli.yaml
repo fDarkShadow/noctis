@@ -1,0 +1,94 @@
+# WordPress Feed plugin news_dt.php "nid" SQL injection (no CVE)
+#
+# news_dt.php of the feed plugin pastes the nid parameter into an SQL query, so a quote breaks the
+# query and the page prints a mysql_fetch_array warning.
+#
+# Detection (QoD 75, nothing is changed), per WordPress location (web root, /wordpress, /blog):
+#   1. Control: GET <dir>/wp-content/plugins/feed/news_dt.php?nid=<random number> must answer
+#      without that warning.
+#   2. GET the same page with nid=-1' : a "mysql_fetch_array" PHP warning in
+#      the reply while the control had none proves the injection. A server that prints the error for every
+#      request fails the control.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wordpress_feed_plugin_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: a no-injection control.
+uid: 24e7a21f-f36c-470b-a4b5-4773466c9e1c
+name: "WordPress Feed plugin news_dt.php nid parameter SQL injection"
+description: |
+  The Feed plugin for WordPress builds an SQL query from the nid parameter of news_dt.php without
+  escaping it. Under the web root, /wordpress and /blog, this check requests the page with a plain number,
+  then with a single quote, and reports the site when only the second reply carries a mysql_fetch_array PHP warning. The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [wordpress, php, mysql, sqli, error-based, feed]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ n: "" + rand_int(100000, 999999) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/feed/news_dt.php?nid={{g.n}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/feed/news_dt.php?nid=-1%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, "mysql_fetch_array") < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let e_inj = stridx(b, "mysql_fetch_array") >= 0 && stridx(b, ">Warning") >= 0;
+      let e_ctl = stridx(c, "mysql_fetch_array") >= 0;
+      #{ ok: inj.status == 200 && e_inj && !e_ctl }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress Feed plugin news_dt.php SQL injection"
+        description: "A single quote in the nid parameter of the Feed plugin's news_dt.php produced a mysql_fetch_array warning, while a request with a plain number did not: the value reaches an SQL query unescaped."
+        remediation: "Update the Feed plugin to a fixed release or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/wp-content/plugins/feed/news_dt.php?nid=-1' returned a mysql_fetch_array warning; nid={{g.n}} did not"
+      stop: true

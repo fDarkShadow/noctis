@@ -1,0 +1,10 @@
+---
+- name: "wp-property-uploadify-php-upload — WordPress WP-Property uploadify.php upload code execution"
+  hosts: wp_property_uploadify_upload
+  gather_facts: false
+  vars:
+    cve_id: "wp-property-uploadify-php-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-property-uploadify-php-upload.yaml"
+  roles:
+    - common_docker
