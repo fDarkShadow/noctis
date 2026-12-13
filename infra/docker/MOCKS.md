@@ -453,6 +453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## artica-mailattach-mock
+- artica/artica-listener-mailattach-traversal
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363
@@ -895,6 +898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## buffalo-webaxs-password-mock
 - buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure
+
+## buffy-ftp-retr-traversal-mock
+- buffy-ftp/buffy-ftp-retr-traversal
 
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
@@ -4460,6 +4466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mercur-imap-mock
 - mercur/CVE-2006-1255
+
+## mereo-traversal-mock
+- mereo/mereo-http-path-traversal
 
 ## metabase-mock
 - metabase/CVE-2021-41277

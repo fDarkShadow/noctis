@@ -145,6 +145,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
     "artmedic-links-mock",
@@ -288,6 +289,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
+    "buffy-ftp-retr-traversal-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -1439,6 +1441,7 @@ group "default" {
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
     "mercur-imap-mock",
+    "mereo-traversal-mock",
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
@@ -4291,6 +4294,15 @@ target "arsc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "artica-mailattach-mock" {
+  name       = "artica-mailattach-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artica-mailattach-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artica-mailattach-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "articlefr-mock" {
   name       = "articlefr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5569,6 +5581,15 @@ target "buffalo-webaxs-password-mock" {
   context    = "../docker/buffalo-webaxs-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffy-ftp-retr-traversal-mock" {
+  name       = "buffy-ftp-retr-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffy-ftp-retr-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffy-ftp-retr-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15872,6 +15893,15 @@ target "mercur-imap-mock" {
   context    = "../docker/mercur-imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mercur-imap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mereo-traversal-mock" {
+  name       = "mereo-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mereo-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mereo-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
