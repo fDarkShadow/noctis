@@ -919,6 +919,7 @@
   "file-replication-pro/file-replication-pro-logreader-traversal.yaml": "c41e85b0afbe551c404d41c5170927555ba185ee511b3688d133e31c42e22c88",
   "filecopa/filecopa-ftp-dir-traversal.yaml": "4571ff9d87eacece361aa4f3f1b65bc8410e4b0ff07deec85bd30cad2c7f3dd1",
   "filemaker/filemaker-pro-auth-password-disclosure.yaml": "6da16c45d09cfcc5c0be140bf1f9f15d840e807673441c13cf485107db0e460b",
+  "finderview/finderview-api-callback-xss.yaml": "49902107b53757119a354c7d08c2caa1a4cd3a01aa922b14e6212ad47eb0068b",
   "fingertec/fingertec-telnet-default-credentials.yaml": "d578b478db0c7d7fe18c227ce331fabb0bd5602f5d4eb5632dcb53287eabb00a",
   "firebird/firebird-default-credentials.yaml": "70298fc0b6b1cdc4028ac5259d78db689bf70aa6b31ea78b866a26f65d2b05e0",
   "firestats/window-add-excluded-ip-edit-xss.yaml": "4e936303f0df0e5b6541314d31b4063e33efb7ee9849ec2c6590b0fa40f4d70d",

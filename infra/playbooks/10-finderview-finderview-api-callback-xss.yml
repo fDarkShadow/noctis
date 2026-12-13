@@ -1,0 +1,10 @@
+---
+- name: "finderview-api-callback-xss — FinderView api.php callback reflected cross-site scripting"
+  hosts: fvw_xss
+  gather_facts: false
+  vars:
+    cve_id: "finderview-api-callback-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/finderview/finderview-api-callback-xss.yaml"
+  roles:
+    - common_docker

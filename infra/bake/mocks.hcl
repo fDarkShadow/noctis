@@ -887,6 +887,7 @@ group "default" {
     "file-replication-pro-lfi-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
+    "finderview-api-callback-xss-mock",
     "finger-mock",
     "firebird-4330-mock",
     "firestats-xss-mock",
@@ -11354,6 +11355,15 @@ target "filemaker-pro-auth-mock" {
   context    = "../docker/filemaker-pro-auth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filemaker-pro-auth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finderview-api-callback-xss-mock" {
+  name       = "finderview-api-callback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finderview-api-callback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finderview-api-callback-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
