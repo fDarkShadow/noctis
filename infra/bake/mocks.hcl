@@ -320,6 +320,7 @@ group "default" {
     "bugtracker-net-mock",
     "bugzilla-mock",
     "burden-mock",
+    "burning-board-dereferrer-mock",
     "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
@@ -6127,6 +6128,15 @@ target "burden-mock" {
   context    = "../docker/burden-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burden-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "burning-board-dereferrer-mock" {
+  name       = "burning-board-dereferrer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/burning-board-dereferrer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/burning-board-dereferrer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
