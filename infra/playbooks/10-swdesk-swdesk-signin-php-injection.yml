@@ -1,5 +1,5 @@
 ---
-- name: "swdesk-signin-php-injection — swDesk signin.php PHP code injection SQL injection"
+- name: "swdesk-signin-php-injection — swDesk signin.php PHP code injection"
   hosts: swdesk
   gather_facts: false
   vars:
