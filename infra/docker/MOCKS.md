@@ -3257,6 +3257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-teams-mock
 - joomla/CVE-2010-4941
 
+## joomla-techfolio-mock
+- joomla-techfolio/joomla-techfolio-catid-sqli
+
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
 
@@ -3361,6 +3364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koha-9446-mock
 - koha/CVE-2014-9446
+
+## koha-help-lfi-mock
+- koha/koha-help-pl-url-lfi
 
 ## koha-mock
 - koha/CVE-2011-4715
@@ -4119,6 +4125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-mock
 - mybb/CVE-2011-10018
+
+## mybb-mytabs-mock
+- mybb/mytabs-tab-sqli
 
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
@@ -5087,6 +5096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
+
+## phpauctions-sqli-mock
+- phpauctions/viewfaqs-cat-sqli
 
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
