@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         if MODE in ("vuln", "other"):
             self.send_header("Set-Cookie", "ASPSESSIONIDQQQ=ABCDEF; path=/")
-            self.send_header("Set-Cookie", "cm3lang=en; path=/")
+            self.send_header("Set-Cookie", "SecureLang=en; path=/")
         elif MODE == "mixed":
             self.send_header("Set-Cookie", "ASPSESSIONIDQQQ=ABCDEF; path=/; Secure; HttpOnly")
             self.send_header("Set-Cookie", "cm3lang=en; path=/")
