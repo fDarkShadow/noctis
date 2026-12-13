@@ -1593,6 +1593,7 @@
   "n8n/CVE-2025-68613.yaml": "eb5aa156fa7ff63a59d73641b3df119f546fef30db3aa08d198e4e4d7754f2e9",
   "nagios-xi/CVE-2013-6875.yaml": "37feb309fbc8a9e88e049f2f6b0e30c6f64685ac824eba3ced5c74c0722348ad",
   "nagios-xi/CVE-2018-10735.yaml": "09edc57de4977d5e43a9c1ac8cc898b70d031fee5ee3bce698d0a0244f1f8011",
+  "nagios-xi/nagios-xi-nagiosim-service-sqli.yaml": "2c8409e2e1d5e4174072ac598a83faa53f4195d8d24ce8e2ed62696cca7df3f9",
   "nagios/CVE-2011-1523.yaml": "587fb9ea2d365c69a237307bc9ccf3a55b9f05f67181fb0056df9515c3ff4ed5",
   "nagios/CVE-2013-2214.yaml": "814f29538eca3d2fe2c72aaba8144dd762b2722a8650c888bb618a6c6bb3abe8",
   "nakid-cms/CVE-2010-2358.yaml": "cdaf88de9cc32800237809ca88ea1c46893cf8fe23314141837a00acae45a719",
