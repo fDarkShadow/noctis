@@ -3325,6 +3325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-index-allocation-mock
 - microsoft-iis/iis-index-allocation-auth-bypass
 
+## iis-tilde-mock
+- microsoft-iis/iis-tilde-short-name-disclosure
+
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
