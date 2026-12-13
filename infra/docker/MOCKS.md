@@ -4165,6 +4165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mymsg-mock
 - mymsg/CVE-2009-3528
 
+## mynews-49818-mock
+- mynews/mynews-filemanager-basepath-lfi
+
 ## myphpnuke-mock
 - myphpnuke/CVE-2002-1913
 
@@ -4579,6 +4582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## ollance-member-login-mock
+- ollance/ollance-member-login-cookie-sqli
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
@@ -4644,6 +4650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
+
+## openengine-website-mock
+- openengine/openengine-website-id-sqli
 
 ## openfire-11688-mock
 - openfire/CVE-2018-11688
@@ -5785,6 +5794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sahana-mock
 - sahana/CVE-2009-3625
+
+## sahana-xml-mock
+- sahana/sahana-xml-sel-sqli
 
 ## salescart-login-mock
 - salescart/salescart-login-sqli
