@@ -1713,6 +1713,7 @@ group "default" {
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
+    "ritsblog-login-sqli-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -17710,6 +17711,15 @@ target "risearch-mock" {
   context    = "../docker/risearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ritsblog-login-sqli-mock" {
+  name       = "ritsblog-login-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ritsblog-login-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
