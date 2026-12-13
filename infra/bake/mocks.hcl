@@ -1116,6 +1116,7 @@ group "default" {
     "limny-5343-mock",
     "limny-mock",
     "linear-emerge-7256-mock",
+    "link-station-pro-login-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
     "linkspheric-mock",
@@ -12517,6 +12518,15 @@ target "linear-emerge-7256-mock" {
   context    = "../docker/linear-emerge-7256-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linear-emerge-7256-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "link-station-pro-login-mock" {
+  name       = "link-station-pro-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/link-station-pro-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/link-station-pro-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

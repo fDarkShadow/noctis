@@ -3485,6 +3485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
 
+## link-station-pro-login-mock
+- link-station-pro/link-station-pro-admin-login-sqli-bypass
+
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
 
