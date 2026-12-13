@@ -1794,6 +1794,7 @@
   "monit/monit-default-credentials.yaml": "039d14c51077a74010ded9c7944334c134aec631fb6df8cd5ee1045982fc064d",
   "monitorix/monitorix-httpd-path-command-execution.yaml": "cc695cc918802d8dcffd4ec34b006f48011477a6d0cc1b55306a8816caf92ca1",
   "moniwiki/CVE-2004-1632.yaml": "86e989ad45269cf028262bf771f3b3bed58183182c41fda854d14ec144783fa3",
+  "moniwiki/moniwiki-login-id-xss.yaml": "c71f24753d3ad9e56f6d6e6f0d013440fdac0b2714863fa1f3b90b1e53fc4999",
   "monkey-httpd/CVE-2003-0218.yaml": "f5be7241b4dabc7ffb4f161703c421bc2f6f12b0275eabcf06876bc82b1fc063",
   "monsta-ftp/monsta-ftp-openfolder-xss.yaml": "c278971168689dc790fc865ca45d8c81987ceaf339c65636a74683c019bfe10a",
   "monster-top-list/CVE-2006-1781.yaml": "d64cc860505dc1a761bb577b5ac4c3c90b2dca8ff141cc3d79c040561345246e",

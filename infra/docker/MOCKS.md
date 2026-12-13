@@ -5110,6 +5110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moniwiki-1632-mock
 - moniwiki/CVE-2004-1632
 
+## moniwiki-login-xss-mock
+- moniwiki/moniwiki-login-id-xss
+
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 

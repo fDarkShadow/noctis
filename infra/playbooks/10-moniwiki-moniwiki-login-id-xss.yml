@@ -1,0 +1,10 @@
+---
+- name: "MoniWiki login_id cross-site scripting"
+  hosts: moniwiki_login
+  gather_facts: false
+  vars:
+    cve_id: "moniwiki-login-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moniwiki/moniwiki-login-id-xss.yaml"
+  roles:
+    - common_docker
