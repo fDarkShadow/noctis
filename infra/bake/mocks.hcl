@@ -3143,6 +3143,7 @@ group "default" {
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
+    "wordpress-videowall-xss-mock",
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
     "wordpress-wp-js-external-link-info-mock",
@@ -31521,6 +31522,15 @@ target "wordpress-twitter-feed-4825-mock" {
   context    = "../docker/wordpress-twitter-feed-4825-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-videowall-xss-mock" {
+  name       = "wordpress-videowall-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-videowall-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-videowall-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

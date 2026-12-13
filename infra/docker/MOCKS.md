@@ -9706,6 +9706,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
+## wordpress-videowall-xss-mock
+- wordpress-videowall/wordpress-videowall-page-id-xss
+
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
 

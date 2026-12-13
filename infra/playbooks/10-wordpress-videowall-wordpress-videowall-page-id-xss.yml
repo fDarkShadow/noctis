@@ -1,0 +1,10 @@
+---
+- name: "wordpress-videowall-page-id-xss — Videowall page_id parameter reflected XSS"
+  hosts: wp_videowall_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-videowall-page-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-videowall/wordpress-videowall-page-id-xss.yaml"
+  roles:
+    - common_docker
