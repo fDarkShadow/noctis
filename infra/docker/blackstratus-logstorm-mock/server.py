@@ -49,7 +49,8 @@ class Handler(BaseHTTPRequestHandler):
         u = (f.get("j_username") or [""])[0]
         pw = (f.get("j_password") or [""])[0]
         if MODE == "acceptall" or (MODE == "vuln" and u == "webserviceuser" and pw == "donotChangeOnInstall"):
-            SESSIONS.add(self._sid())
+            if self._sid():
+                SESSIONS.add(self._sid())
             return self._send(303, extra=[("Location", "/tvs/SysMgmt.do")])
         self._send(200, b"<html><body>Login failed</body></html>")
 
