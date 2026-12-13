@@ -715,6 +715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
 
+## buffalo-terastation-57634-mock
+- buffalo-terastation/buffalo-terastation-sync-cgi-file-download
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
@@ -1651,6 +1654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotproject-3886-mock
 - dotproject/CVE-2008-3886
 
+## dotproject-gantt-lfi-mock
+- dotproject/dotproject-gantt-local-file-include
+
 ## douran-portal-mock
 - douran-portal/CVE-2011-1569
 
@@ -1751,6 +1757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eclipse-help-7271-mock
 - eclipse-ide/CVE-2008-7271
+
+## edgecore-es3526xa-mock
+- edgecore/edgecore-es3526xa-default-credentials
 
 ## edimax-function-script-mock
 - edimax/edimax-function-script-exposure
@@ -2993,6 +3002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
+
+## joomla-jooproperty-mock
+- joomla/jooproperty-product-id-sqli
 
 ## joomla-jresearch-mock
 - joomla/CVE-2010-1340

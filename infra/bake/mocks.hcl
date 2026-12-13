@@ -228,6 +228,7 @@ group "default" {
     "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
+    "buffalo-terastation-57634-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -532,6 +533,7 @@ group "default" {
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
+    "dotproject-gantt-lfi-mock",
     "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
@@ -564,6 +566,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
@@ -954,6 +957,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
+    "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
@@ -4432,6 +4436,15 @@ target "buffalo-linkstation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "buffalo-terastation-57634-mock" {
+  name       = "buffalo-terastation-57634-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-terastation-57634-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-terastation-57634-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugbear-b-1080-mock" {
   name       = "bugbear-b-1080-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7157,6 +7170,15 @@ target "dotproject-3886-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotproject-gantt-lfi-mock" {
+  name       = "dotproject-gantt-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotproject-gantt-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotproject-gantt-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "douran-portal-mock" {
   name       = "douran-portal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7439,6 +7461,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edgecore-es3526xa-mock" {
+  name       = "edgecore-es3526xa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edgecore-es3526xa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edgecore-es3526xa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10922,6 +10953,15 @@ target "joomla-joomradio-mock" {
   context    = "../docker/joomla-joomradio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-joomradio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jooproperty-mock" {
+  name       = "joomla-jooproperty-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jooproperty-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jooproperty-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
