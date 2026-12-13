@@ -1,0 +1,89 @@
+# WordPress BuddyStream plugin — reflected cross-site scripting in the content parameter of ShareBox.php
+#
+# extensions/default/templates/ShareBox.php of the BuddyStream plugin writes the content parameter into the page without encoding it, so a script injected through it is run by the browser of anyone who follows the link.
+#
+# Detection (QoD 75, read-only): under the web root and /wordpress, GET
+# /wp-content/plugins/buddystream/extensions/default/templates/ShareBox.php?content="><script>alert(<random token>)</script>
+# (request line sent verbatim); the reply is reported when it answers 200, holds the script tag unchanged and
+# mentions ShareBox (the NASL's extra check), while the same value sent in another parameter (noctis=) is not
+# returned, so a server that echoes any query is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_buddystream_plugin_mult_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: the alert argument is a random token and a control request rules out echo servers.
+uid: 43498ce6-95b0-4d5f-9e5a-812eb8e118e7
+name: "WordPress BuddyStream plugin ShareBox.php content parameter cross-site scripting"
+description: |
+  ShareBox.php of the BuddyStream plugin for WordPress echoes its content parameter without encoding, which
+  allows cross-site scripting.
+
+  This check requests the template under the web root and /wordpress with a content value that closes an
+  attribute and adds a script tag with a random token, and reports the issue when the 200 ShareBox page
+  contains the tag unchanged while the same value sent in another parameter is not returned. Nothing is stored
+  on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, buddystream, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_wordpress_buddystream_plugin_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/wp-content/plugins/buddystream/extensions/default/templates/ShareBox.php?content=\"><script>alert({{sc.tok}})</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: xss
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/wp-content/plugins/buddystream/extensions/default/templates/ShareBox.php?noctis=\"><script>alert({{sc.tok}})</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let txt = |r| if r.connected && type_of(r.banner) == "string" { r.banner } else { "" };
+      let needle = "<script>alert(" + sc.tok + ")</script>";
+      let b = txt.call(xss);
+      #{ ok: ereg("^HTTP/1\\.[01] 200", b) && stridx(b, needle) >= 0 && stridx(b, ">ShareBox") >= 0 && ctl.connected && stridx(txt.call(ctl), needle) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress BuddyStream plugin ShareBox.php content parameter cross-site scripting"
+        description: "ShareBox.php of the BuddyStream plugin returned the script tag given in its content parameter unencoded, while the same value in another parameter was not returned."
+        remediation: "Update the BuddyStream plugin to a release that encodes the content parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/buddystream/extensions/default/templates/ShareBox.php?content= with a quote and a script tag carrying a random token returned the tag unchanged; the same value in another parameter did not"
+      stop: true

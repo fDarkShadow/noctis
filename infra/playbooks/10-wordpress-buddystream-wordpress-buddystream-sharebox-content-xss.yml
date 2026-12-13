@@ -1,0 +1,10 @@
+---
+- name: "wordpress-buddystream-sharebox-content-xss — BuddyStream XSS"
+  hosts: wordpress_buddystream_sharebox_content_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-buddystream-sharebox-content-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-buddystream/wordpress-buddystream-sharebox-content-xss.yaml"
+  roles:
+    - common_docker

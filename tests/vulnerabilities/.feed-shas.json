@@ -3276,6 +3276,7 @@
   "wordpress-ajax-store-locator/ajax-store-locator-download-lfi.yaml": "086de61a45191c4691eb5e033bafc99b300c93a02533d5c4a23b68018af99eff",
   "wordpress-amazon-associate/amazon-associate-callback-xss.yaml": "8822fed94fe3ccba3767390d9c274209b9c931d0d07aaf3c671ed3e483be589c",
   "wordpress-annonces/wordpress-annonces-uploadphoto-lfi.yaml": "8c1f04786d80a3d28f89946976f43ebfaafd2e3ef6c63277225538a70cfe85ed",
+  "wordpress-buddystream/wordpress-buddystream-sharebox-content-xss.yaml": "8f46f8974b7336e1a7741a111e1cca29c68254a0cb34acd3db3e35492fa7dd9a",
   "wordpress-count-per-day/count-per-day-download-lfi.yaml": "373af1dc4cdb978b9a7a17b65e7319e4e85bebda891ff665001ba1d807a82d18",
   "wordpress-duplicator/installer-files-exposed.yaml": "a88ae38fadb998751435d4364b1fcd46be12631d50ddf7dc75838cca1c51a3fd",
   "wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal.yaml": "edf417394f391dcc02c50652c89800b888e416165bce6d245f72dd942327b58d",
