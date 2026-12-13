@@ -1904,6 +1904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsl-15656-mock
 - dlink-dsl/CVE-2019-15656
 
+## dlink-dsl-password-cgi-auth-bypass-mock
+- dlink-dsl/dlink-dsl-password-cgi-auth-bypass
+
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
 

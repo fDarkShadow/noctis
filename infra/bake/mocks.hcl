@@ -616,6 +616,7 @@ group "default" {
     "dlink-dns320-sms-test-mock",
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
+    "dlink-dsl-password-cgi-auth-bypass-mock",
     "dlink-dsl320b-config-mock",
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-mock",
@@ -8635,6 +8636,15 @@ target "dlink-dsl-15656-mock" {
   context    = "../docker/dlink-dsl-15656-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl-15656-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsl-password-cgi-auth-bypass-mock" {
+  name       = "dlink-dsl-password-cgi-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsl-password-cgi-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsl-password-cgi-auth-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
