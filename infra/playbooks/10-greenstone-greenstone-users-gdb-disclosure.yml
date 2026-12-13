@@ -1,0 +1,10 @@
+---
+- name: "Greenstone etc/users.gdb user database disclosure"
+  hosts: greenstone_users_gdb
+  gather_facts: false
+  vars:
+    cve_id: "greenstone-users-gdb-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/greenstone/greenstone-users-gdb-disclosure.yaml"
+  roles:
+    - common_docker

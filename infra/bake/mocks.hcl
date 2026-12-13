@@ -957,6 +957,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
+    "greenstone-users-gdb-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
@@ -11698,6 +11699,15 @@ target "greenbone-omp-mock" {
   context    = "../docker/greenbone-omp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-omp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenstone-users-gdb-mock" {
+  name       = "greenstone-users-gdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenstone-users-gdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
