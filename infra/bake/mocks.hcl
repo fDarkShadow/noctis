@@ -131,6 +131,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
+    "articlesetup-mock",
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-dev-xm-forum-1008-mock",
@@ -427,6 +428,7 @@ group "default" {
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
+    "cubecart-referer-xss-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
@@ -2511,6 +2513,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-webdav-mock",
+    "xataface-48552-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -3755,6 +3758,15 @@ target "articlefr-mock" {
   context    = "../docker/articlefr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/articlefr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "articlesetup-mock" {
+  name       = "articlesetup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/articlesetup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/articlesetup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6406,6 +6418,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-referer-xss-mock" {
+  name       = "cubecart-referer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-referer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-referer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25049,6 +25070,15 @@ target "xampp-webdav-mock" {
   context    = "../docker/xampp-webdav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xataface-48552-mock" {
+  name       = "xataface-48552-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xataface-48552-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xataface-48552-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

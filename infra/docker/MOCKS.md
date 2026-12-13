@@ -411,6 +411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363
 
+## articlesetup-mock
+- articlesetup/articlesetup-search-xss-sqli
+
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
 
@@ -1329,6 +1332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cubecart-mock
 - cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
+
+## cubecart-referer-xss-mock
+- cubecart/cubecart-cart-referer-xss
 
 ## cubecart-salecat-xss-mock
 - cubecart/cubecart-sale-cat-xss
@@ -7805,6 +7811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
+
+## xataface-48552-mock
+- xataface/xataface-webauction-librariandb
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
