@@ -1,0 +1,106 @@
+# BLOG:CMS <= 4.2.1.f — photo/templates/admin_default/confirm.tpl.php 'nsextt' reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_blog_cms_48132.nasl.
+# That plugin sends a script payload; this feed proves the reflection itself, read-only
+# (a harmless random tag, never a script):
+#   1. Probe: GET <base>/photo/templates/admin_default/confirm.tpl.php?nsextt="><noctis-<random>>
+#      must answer 200 with the tag unescaped (QoD 75). Bases tried: site root, /blog, /cms.
+#   2. Control: the same query on a random sibling template path must NOT reflect the tag — a
+#      server that echoes every query string (honeypot / proxy) stays clean.
+uid: 4e8a1c53-9f27-4b6d-a0c4-71d3b5e9f208
+name: "BLOG:CMS confirm.tpl.php nsextt parameter reflected XSS"
+description: |
+  BLOG:CMS up to 4.2.1.f prints the nsextt parameter of the photo gallery's
+  admin_default/confirm.tpl.php template back in the page without encoding it, so
+  a crafted link runs script in the context of the site.
+
+  This check requests that template (at the site root, under /blog and under
+  /cms) with a value made of a quote, a closing bracket and a random, harmless
+  HTML tag, and confirms the page repeats that markup verbatim. It then sends the
+  same query to a random, non-existent template path and requires that the
+  markup is not repeated there, which rules out servers that echo every request.
+  Nothing is changed on the server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [blogcms, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/48132"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ payload: "\"><" + t + ">", enc: "%22%3E%3C" + t + "%3E", ctl: "noctis-" + rand_hex(8) }
+    store_as: sc
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["", "/blog", "/cms"]
+      var: base
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/photo/templates/admin_default/confirm.tpl.php?nsextt={{sc.enc}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: check-probe
+    action: script
+    code: |
+      let hit = probe.status == 200 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.payload) >= 0;
+      #{ hit: hit }
+    store_as: pr
+
+  - id: ctl
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/photo/templates/admin_default/{{sc.ctl}}.tpl.php?nsextt={{sc.enc}}"
+    condition: "pr.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl
+
+  - id: check-ctl
+    action: script
+    code: |
+      let answered = ctl.status > 0 && type_of(ctl.body) == "string";
+      let echoed = answered && stridx(ctl.body, sc.payload) >= 0;
+      let ok = pr.hit && answered && !echoed;
+      #{ ok: ok, found: if ok { "REFLECTED" } else { "" } }
+    store_as: cc
+
+  - id: report
+    action: match
+    source: cc.found
+    pattern: "^REFLECTED$"
+    condition: "cc.ok"
+    on_match:
+      finding:
+        title: "BLOG:CMS confirm.tpl.php nsextt parameter reflected XSS"
+        description: "{{base}}/photo/templates/admin_default/confirm.tpl.php repeats the nsextt parameter unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/photo/templates/admin_default/confirm.tpl.php?nsextt={{sc.payload}} answered {{probe.status}} containing the markup verbatim; a non-existent template path did not echo it"
+        remediation: "Encode the nsextt parameter before printing it, or update BLOG:CMS to a release that fixes confirm.tpl.php."
+      stop: true
