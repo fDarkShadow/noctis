@@ -3245,6 +3245,7 @@ group "default" {
     "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
+    "zeuscart-post-body-xss-mock",
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
@@ -32318,6 +32319,15 @@ target "zeuscart-mock" {
   context    = "../docker/zeuscart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeuscart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeuscart-post-body-xss-mock" {
+  name       = "zeuscart-post-body-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeuscart-post-body-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeuscart-post-body-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -3505,6 +3505,7 @@
   "zeus/CVE-2010-0359.yaml": "a6e379be99e9320281b4ffcd15c62933eaaca48a5160671fe0ecb7bf756ba05c",
   "zeuscart/CVE-2009-4940.yaml": "f368de62506803b3458edc77d195fc3acd6d66c082dddcd9e67eaa08d2d8d3cf",
   "zeuscart/CVE-2015-2184.yaml": "c27ab26d67a7af2ab7b596e4d769cb0c1e50a831abbdb1ffd84d34fbb4847346",
+  "zeuscart/zeuscart-post-body-xss.yaml": "31fe5a11a47ee4fb7c7edd162ab059a279baaaab2d39cd7a00ccc61fac06f4b1",
   "zeuscms/CVE-2010-0680.yaml": "afd79c9b4929338a644235a3bbe94e4e695d598bcc9cb19ea168891fa39f41eb",
   "zeuscms/CVE-2010-0681.yaml": "6306b6ee94008918161c61abd44480dfc629aebcf3f1bf80bd7ee5951ad18885",
   "zikula/CVE-2013-6168.yaml": "e163f73949bf5ef4d9fa638013cf9b2773a5b8fead6ebcbfac64a903bb5fe69f",
