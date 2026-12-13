@@ -1175,6 +1175,7 @@ group "default" {
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-boss-controller-lfi-mock",
+    "joomla-com-br-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -13554,6 +13555,15 @@ target "joomla-com-boss-controller-lfi-mock" {
   context    = "../docker/joomla-com-boss-controller-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-boss-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-br-controller-lfi-mock" {
+  name       = "joomla-com-br-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-br-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-br-controller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
