@@ -4,7 +4,7 @@
 TP26980_MODE:
   vuln     GET <dir>/ prints the decoded query string unencoded inside the page
   patched  the query string is HTML-escaped
-  echo     honeypot: every path prints the decoded query string unencoded (no TeamPass text)
+  echo     honeypot: every path echoes the request line and the decoded query (no <title>)
 TP26980_DIR: install folder, default "" (web root); other paths answer 404 (echo answers everywhere).
 """
 import html
@@ -34,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         query = unquote(parts.query)
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % query)
+            # request echo: the raw request line (which may hold "teampass" in the path) and the decoded query
+            self._send(200, "<html><body><pre>%s</pre>\n%s</body></html>" % (self.requestline, query))
             return
         if parts.path in (DIR + "/", DIR + "/index.php"):
             if MODE != "vuln":
