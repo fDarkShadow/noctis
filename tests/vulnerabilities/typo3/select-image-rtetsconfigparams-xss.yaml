@@ -1,0 +1,189 @@
+# TYPO3 rtehtmlarea select_image.php reflected XSS — TYPO3 <= 6.1.7
+#
+# The backend script typo3/sysext/rtehtmlarea/mod4/select_image.php prints the
+# RTEtsConfigParams parameter without HTML escaping, so markup in it runs in the
+# browser of a logged-in backend user.
+#
+# Detection (benign, QoD 75): log in to the backend with the supplied account
+# (password in `userident`, same-host Referer), then request
+#   GET <dir>/typo3/sysext/rtehtmlarea/mod4/select_image.php?RTEtsConfigParams=<script>alert('<token>')</script>
+# with the session cookie, and require a 200 reply that contains the script
+# element verbatim. Controls: the same request without the session must not
+# reflect it (an echo-everything server is not reported), a sibling script that
+# does not exist must not reflect it either, and the backend login form must be
+# present (fail-closed on any missing reply).
+#
+# Same request as the source NASL (login cookie, RTEtsConfigParams script
+# payload, 200 + reflected element). Improvements: a random token instead of
+# document.cookie, the install dirs "/" and "/cms" are probed without a prior
+# detection step, and the two controls above remove echo-server false positives.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_typo3_select_image_xss_vuln.nasl
+# (GPL-2.0-only).
+uid: 1a37f181-8b60-4bd1-87c0-ce9161e82f11
+name: "TYPO3 select_image.php RTEtsConfigParams reflected cross-site scripting"
+description: |
+  Tests the TYPO3 backend script typo3/sysext/rtehtmlarea/mod4/select_image.php
+  (also under /cms) for reflected cross-site scripting in TYPO3 6.1.7 and
+  older. On a page that shows the TYPO3 backend login form, the feed logs in
+  with the supplied backend account and requests select_image.php with a script
+  element carrying a random token in the RTEtsConfigParams parameter. The host
+  is reported when the 200 reply contains that element unescaped. The same
+  request without the session, and the same request to a script that does not
+  exist, must not reflect it, so servers that echo every request are not
+  reported. The feed only runs when the scan carries credentials, and it never
+  changes any data.
+cves: []
+category: xss
+severity: medium
+confidence_base: 0.30
+tags: [typo3, cms, php, backend, xss, authenticated]
+services: [http, https]
+requires_credentials: true
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2014/gb_typo3_select_image_xss_vuln.nasl (GPL-2.0-only)
+  - "https://typo3.org/security/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = rand_hex(8);
+      #{ tag: "<script>alert('noctis" + t + "')</script>", enc: "%3Cscript%3Ealert('noctis" + t + "')%3C/script%3E", sib: "noctis" + rand_hex(6) + ".php" }
+    store_as: g
+
+  # Loop group: every following step runs once per install dir.
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cms"]
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, headers: {}}
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-sib
+    action: set_var
+    var_name: sib
+    var_value: {status: 0, body: ""}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/typo3/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: page
+
+  - id: typo3-gate
+    action: script
+    code: |
+      page.status == 200 && type_of(page.body) == "string"
+        && page.body.contains("name=\"login_status\"")
+        && page.body.contains("TYPO3")
+    store_as: is_t3
+
+  - id: login-step
+    action: http_request
+    method: POST
+    path: "{{dir}}/typo3/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Referer: "{{scheme}}://{{target_host}}:{{port}}{{dir}}/typo3/index.php"
+    body: "login_status=login&username={{cred_username}}&userident={{cred_password}}&redirect_url=backend.php&loginRefresh=&interface=backend"
+    condition: "is_t3 && cred_enabled"
+    store_as: login
+
+  # Session cookie of the login response (empty on a failed login).
+  - id: extract-session
+    action: script
+    code: |
+      let sc = "";
+      if "set-cookie" in login.headers { sc = login.headers["set-cookie"]; }
+      let m = eregmatch("be_typo_user=[0-9a-zA-Z]+", sc);
+      if login.status == 302 && m.len() > 0 { m[0] } else { "" }
+    store_as: session
+
+  - id: inject-step
+    action: http_request
+    method: GET
+    path: "{{dir}}/typo3/sysext/rtehtmlarea/mod4/select_image.php?RTEtsConfigParams={{g.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Cookie: "{{session}}"
+    condition: "is_t3 && session != \"\""
+    store_as: inj
+
+  # Control 1: the same request without a session.
+  - id: control-step
+    action: http_request
+    method: GET
+    path: "{{dir}}/typo3/sysext/rtehtmlarea/mod4/select_image.php?RTEtsConfigParams={{g.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "is_t3 && session != \"\""
+    store_as: ctl
+
+  # Control 2: a sibling script that does not exist, with the session.
+  - id: sibling-step
+    action: http_request
+    method: GET
+    path: "{{dir}}/typo3/sysext/rtehtmlarea/mod4/{{g.sib}}?RTEtsConfigParams={{g.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Cookie: "{{session}}"
+    condition: "is_t3 && session != \"\""
+    store_as: sib
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: is_t3 && session != "" && inj.status == 200 && type_of(inj.body) == "string"
+        && stridx(inj.body, g.tag) >= 0
+        && ctl.status > 0 && type_of(ctl.body) == "string" && stridx(ctl.body, g.tag) < 0
+        && sib.status > 0 && type_of(sib.body) == "string" && stridx(sib.body, g.tag) < 0 }
+    store_as: v
+
+  - id: confirm-xss
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TYPO3 select_image.php reflected cross-site scripting"
+        description: "The TYPO3 backend script {{dir}}/typo3/sysext/rtehtmlarea/mod4/select_image.php prints the RTEtsConfigParams parameter without escaping, so a script element supplied in it is returned verbatim and runs in the browser of a logged-in backend user."
+        remediation: "Update TYPO3 to a release newer than 6.1.7, or apply the vendor security bulletin for the rtehtmlarea extension."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/typo3/sysext/rtehtmlarea/mod4/select_image.php?RTEtsConfigParams={{g.enc}} (logged in) returned the script element unescaped; the same request without a session, and to a non-existent sibling script, did not"
+      stop: true
