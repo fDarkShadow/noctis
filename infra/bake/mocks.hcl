@@ -324,6 +324,7 @@ group "default" {
     "calendar-express-mock",
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
+    "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
     "candid-mock",
@@ -6075,6 +6076,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cambium-nss-sensitive-files-disclosure-mock" {
+  name       = "cambium-nss-sensitive-files-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cambium-nss-sensitive-files-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cambium-nss-sensitive-files-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
