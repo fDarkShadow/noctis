@@ -3240,6 +3240,7 @@
   "zeroshell/CVE-2019-12725.yaml": "306a3ec0b57a7b3389e94e08e0d85cf80753abe7ada587db356dbd68420914ad",
   "zeroshell/zeroshell-kerbynet-render-file-disclosure.yaml": "4923bf891f73ac83ebaae5c39c4dfb2ab067930791d89bd9d230d0a79fd8520b",
   "zervit/CVE-2009-1353.yaml": "2148dae6dab099587d742c19e0e1925a6334b474ea4efa8442322e95818d15ca",
+  "zervit/zervit-trailing-dot-source-disclosure.yaml": "1786436925ffdfe179e01c884817a0b4c32188e020a5667ca0f36cad5d3cc636",
   "zeus/CVE-2010-0359.yaml": "a6e379be99e9320281b4ffcd15c62933eaaca48a5160671fe0ecb7bf756ba05c",
   "zeuscart/CVE-2009-4940.yaml": "f368de62506803b3458edc77d195fc3acd6d66c082dddcd9e67eaa08d2d8d3cf",
   "zeuscart/CVE-2015-2184.yaml": "c27ab26d67a7af2ab7b596e4d769cb0c1e50a831abbdb1ffd84d34fbb4847346",

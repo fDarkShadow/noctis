@@ -1,0 +1,146 @@
+# Zervit 0.4 source code disclosure through a trailing dot or space in the file name (no CVE, BID 40132)
+#
+# Zervit 0.4 resolves file names the Windows way: a request for "/index.html." or "/index.html%20" opens the file
+# although the name does not exist as written. The same trick returns the unprocessed source of files the server
+# should protect.
+#
+# Detection (read-only, QoD 75): the reply to GET / must name Zervit in its Server header; GET /index.html must answer
+# 200, and GET /index.html. must answer 200 with the very same body, while a request for a random absent file name
+# ending in a dot must not answer 200 (a server that answers 200 to every path is not reported). When the document
+# is not served at all, the version found in the Server header is used instead: Zervit 0.4 is reported at QoD 70.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_zervit_40132.nasl (GPL-2.0-only), which only compared the Server header
+# version with 0.4. Improvement over the NVT: the trailing-dot request is sent and compared.
+uid: 3e8a6b14-2f9c-4d71-b5a0-9c17d4e2f860
+name: "Zervit Web Server 0.4 source code disclosure (trailing dot in file name)"
+description: |
+  Detects the source code disclosure of Zervit Web Server 0.4, which opens files requested with a trailing dot or
+  space in their name.
+
+  The check reads the Server header of the home page, requires Zervit, fetches /index.html, then requests
+  /index.html. (with a trailing dot) and reports the server when both answer 200 with the same body while a random
+  absent file name with a trailing dot does not answer 200. When /index.html is not served, a Server header naming
+  Zervit 0.4 is reported on its own as a version match.
+cves: []
+cvss: 5.0
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [zervit, web-server, source-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://www.securityfocus.com/bid/40132"
+
+steps:
+  - id: tok
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {connected: false, banner: ""}
+
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {connected: false, banner: ""}
+
+  - id: init-dot
+    action: set_var
+    var_name: dot
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: home
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: home
+
+  - id: gate
+    action: script
+    store_as: srv
+    code: |
+      let b = if type_of(home.banner) == "string" { home.banner } else { "" };
+      let m = eregmatch("(?i)\\r?\\nServer:[ \\t]*Zervit[ /]*v?([0-9.]+)", b);
+      #{ zervit: m.len() > 1, version: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: index
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /index.html HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "srv.zervit"
+    timeout_secs: 10
+    store_as: idx
+
+  - id: dotted
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /index.html. HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "srv.zervit"
+    timeout_secs: 10
+    store_as: dot
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /{{q.name}}.html. HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "srv.zervit"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let part = |r| {
+        let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+        let st = eregmatch("^HTTP/1\\.[01] ([0-9]{3})", b);
+        let cut = stridx(b, "\r\n\r\n");
+        #{ status: if st.len() > 1 { int(st[1]) } else { 0 }, body: if cut >= 0 { substr(b, cut + 4, strlen(b)) } else { "" } }
+      };
+      let i = part.call(idx);
+      let d = part.call(dot);
+      let c = part.call(ctl);
+      let proof = srv.zervit && i.status == 200 && i.body != "" && d.status == 200 && d.body == i.body
+        && c.status > 0 && c.status != 200;
+      let ver = srv.zervit && i.status != 200 && srv.version == "0.4";
+      #{ proof: proof, ver: ver }
+
+  - id: report-proof
+    action: match
+    source: v.proof
+    pattern: "^true$"
+    condition: "v.proof"
+    on_match:
+      finding:
+        title: "Zervit source code disclosure via trailing dot"
+        description: "GET /index.html. answered 200 with the same body as /index.html on port {{port}}, while a random absent file name with a trailing dot did not answer 200: the server opens files requested with a trailing dot or space, which discloses the source of protected files."
+        remediation: "Zervit has no fixed release: remove it, or put a reverse proxy in front that rejects file names ending in a dot or a space."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /index.html. returned the same page as /index.html on port {{port}}; an absent name with a trailing dot did not answer 200"
+
+  - id: report-version
+    action: match
+    source: v.ver
+    pattern: "^true$"
+    condition: "v.ver"
+    on_match:
+      finding:
+        title: "Zervit 0.4 source code disclosure (version match)"
+        description: "The Server header on port {{port}} names Zervit 0.4, which discloses the source of files requested with a trailing dot or space in their name."
+        remediation: "Zervit has no fixed release: remove it, or put a reverse proxy in front that rejects file names ending in a dot or a space."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header names Zervit {{srv.version}} on port {{port}}"
