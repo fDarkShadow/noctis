@@ -8844,6 +8844,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2010-3661
 - typo3/CVE-2010-3669
 - typo3/CVE-2011-4614
+- typo3/select-image-rtetsconfigparams-xss
 - typo3/typo3-core-sa-2011-001
 
 ## typo3-scripts-download-mock
@@ -9574,6 +9575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
+## wordpress-bonuspressx-xss-mock
+- wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss
+
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
 
@@ -9738,6 +9742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-js-external-link-info-mock
 - wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss
+
+## wordpress-wp-members-mock
+- wordpress-wp-members/wp-members-register-xss
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
