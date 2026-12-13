@@ -2918,6 +2918,7 @@ group "default" {
     "x11-mock",
     "x3cms-5255-mock",
     "xampp-2586-mock",
+    "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
@@ -29127,6 +29128,15 @@ target "xampp-2586-mock" {
   context    = "../docker/xampp-2586-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-2586-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-phonebook-mock" {
+  name       = "xampp-phonebook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-phonebook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-phonebook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

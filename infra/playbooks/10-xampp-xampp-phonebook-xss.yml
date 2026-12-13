@@ -1,0 +1,10 @@
+---
+- name: "xampp-phonebook-xss — XAMPP phonebook.php reflected cross-site scripting"
+  hosts: xampp_phonebook_xss
+  gather_facts: false
+  vars:
+    cve_id: "xampp-phonebook-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xampp/xampp-phonebook-xss.yaml"
+  roles:
+    - common_docker
