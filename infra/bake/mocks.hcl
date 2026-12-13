@@ -1023,6 +1023,7 @@ group "default" {
     "html5-video-player-4534-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
+    "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
@@ -12272,6 +12273,15 @@ target "http-put-delete-mock" {
   context    = "../docker/http-put-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "httpcombiner-mock" {
+  name       = "httpcombiner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/httpcombiner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/httpcombiner-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
