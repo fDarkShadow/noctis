@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "1024cms-mock",
     "11in1-mock",
     "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
@@ -447,6 +448,7 @@ group "default" {
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
+    "cpassman-downloadfile-mock",
     "cpassman-uploadify-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
@@ -519,6 +521,7 @@ group "default" {
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
+    "demium-cms-lfi-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
     "devana-mock",
@@ -726,6 +729,7 @@ group "default" {
     "expedition-sqli-mock",
     "expinion-mms-mock",
     "exponent-cms-3295-mock",
+    "exponent-cms-44095-mock",
     "exponent-cms-5879-mock",
     "exponent-cms-6635-mock",
     "exponent-cms-8690-mock",
@@ -1513,6 +1517,7 @@ group "default" {
     "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
+    "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
     "nec-aterm-mock",
@@ -2640,6 +2645,7 @@ group "default" {
     "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
+    "wordpress-filedownload-mock",
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
     "wordpress-garagesale-4532-mock",
@@ -2887,6 +2893,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "1024cms-mock" {
+  name       = "1024cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/1024cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/1024cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "11in1-mock" {
@@ -6867,6 +6882,15 @@ target "cpanel-whm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cpassman-downloadfile-mock" {
+  name       = "cpassman-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpassman-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpassman-downloadfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cpassman-uploadify-mock" {
   name       = "cpassman-uploadify-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7512,6 +7536,15 @@ target "deluxebb-mock" {
   context    = "../docker/deluxebb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deluxebb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "demium-cms-lfi-mock" {
+  name       = "demium-cms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/demium-cms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/demium-cms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9366,6 +9399,15 @@ target "exponent-cms-3295-mock" {
   context    = "../docker/exponent-cms-3295-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-3295-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-44095-mock" {
+  name       = "exponent-cms-44095-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-44095-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-44095-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16404,6 +16446,15 @@ target "natterchat-mock" {
   context    = "../docker/natterchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/natterchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "navicopa-banner-overflow-mock" {
+  name       = "navicopa-banner-overflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/navicopa-banner-overflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/navicopa-banner-overflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26485,6 +26536,15 @@ target "wordpress-fbpromotions-4528-mock" {
   context    = "../docker/wordpress-fbpromotions-4528-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-fbpromotions-4528-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-filedownload-mock" {
+  name       = "wordpress-filedownload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-filedownload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-filedownload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## 1024cms-mock
+- 1024cms/1024cms-force-download-lfi
+
 ## 11in1-mock
 - 11in1/CVE-2012-0996
 
@@ -1390,6 +1393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
 
+## cpassman-downloadfile-mock
+- cpassman/cpassman-downloadfile-path-local-file-disclosure
+
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
@@ -1609,6 +1615,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
+
+## demium-cms-lfi-mock
+- demium-cms/urheber-lfi
 
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
@@ -2244,6 +2253,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exponent-cms-3295-mock
 - exponent-cms/CVE-2013-3295
+
+## exponent-cms-44095-mock
+- exponent-cms/exponent-cms-rss-module-file-inclusion
 
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
@@ -4692,6 +4704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## natterchat-mock
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
+
+## navicopa-banner-overflow-mock
+- navicopa/navicopa-banner-overflow
 
 ## navicopa-mock
 - navicopa/CVE-2009-4529
@@ -8191,6 +8206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
+
+## wordpress-filedownload-mock
+- wordpress/wordpress-filedownload-path-traversal
 
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure

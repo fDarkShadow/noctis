@@ -1,0 +1,10 @@
+---
+- name: "navicopa-banner-overflow — NaviCOPA banner buffer overflow"
+  hosts: navicopa_banner_overflow
+  gather_facts: false
+  vars:
+    cve_id: "navicopa-banner-overflow"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/navicopa/navicopa-banner-overflow.yaml"
+  roles:
+    - common_docker
