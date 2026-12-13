@@ -1,0 +1,102 @@
+# Disc Organization System (DORG) 1.1.0 — reflected cross-site scripting in the q parameter of results.php
+#
+# results.php of DORG prints the search term q into the results page without encoding it, so a request can inject
+# a script element.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /dorg), GET results.php?q=<quote, double quote,
+# </script><script>noctis<random></script>>&search=Search&type=3 must answer a DORG results page ("DORG Search
+# results</title" and "dorg.png") that reflects the script element unencoded. The control, the same request with
+# the plain random token as q, must not contain a script element. The injected script is inert (no alert, no
+# cookie access).
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_dorg_mult_vuln.nasl (GPL-2.0-only).
+# Deviation: the NVT injects alert(document.cookie); this feed injects an inert random marker. Improvement: the
+# plain-token control.
+uid: 518d3312-b2f8-4ce5-bbc1-9c4b8e07d14f
+name: "DORG results.php q parameter reflected cross-site scripting"
+description: |
+  Detects the reflected cross-site scripting flaw in the q parameter of results.php in Disc Organization System
+  (DORG) 1.1.0.
+
+  Under the web root and the folder /dorg, the check sends a search whose term closes the current script element and
+  adds a script element holding a random marker, and reports the finding when the DORG results page returns that
+  element unencoded. The same search with the plain marker must not return a script element. The injected script
+  is inert and runs no code in the visitor's browser.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [dorg, disc-organization-system, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/dorg"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/results.php?q=%27%22%3C%2fscript%3E%3Cscript%3Enoctis{{q.tok}}%3C%2fscript%3E&search=Search&type=3"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/results.php?q=noctis{{q.tok}}&search=Search&type=3"
+    condition: "inj.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let el = "<script>noctis" + q.tok + "</script>";
+      inj.status == 200 && ctl.status == 200 && ib.contains("DORG Search results</title") && ib.contains("dorg.png") && ib.contains(el) && !cb.contains(el) && cb.contains("DORG Search results</title")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "DORG results.php reflected cross-site scripting"
+        description: "results.php of the Disc Organization System under {{dir}} on port {{port}} returned an injected script element from the q parameter unencoded, while the plain search term did not: the page is open to reflected cross-site scripting."
+        remediation: "Encode the q parameter before printing it in results.php, or replace the application with a maintained one."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/results.php?q=...<script>noctis<random></script> reflected the script element unencoded on port {{port}}; the plain term did not"
+      stop: true

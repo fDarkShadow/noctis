@@ -600,6 +600,7 @@ group "default" {
     "dolphin-getlist-mock",
     "dolphin-mock",
     "domoticz-mock",
+    "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -1114,6 +1115,7 @@ group "default" {
     "joomla-morfeoshow-mock",
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-payplans-group-id-sqli-mock",
     "joomla-qcontacts-48959-mock",
     "joomla-rsfiles-mock",
     "joomla-rsform-mock",
@@ -8158,6 +8160,15 @@ target "domoticz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dorg-results-mock" {
+  name       = "dorg-results-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-results-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-results-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotclear-3781-mock" {
   name       = "dotclear-3781-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12751,6 +12762,15 @@ target "joomla-multicalendar-5953-mock" {
   context    = "../docker/joomla-multicalendar-5953-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-multicalendar-5953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-payplans-group-id-sqli-mock" {
+  name       = "joomla-payplans-group-id-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-payplans-group-id-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-payplans-group-id-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
