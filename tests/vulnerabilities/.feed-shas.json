@@ -1217,6 +1217,7 @@
   "joomla/joomla-com-advert-sql-injection.yaml": "ca38d371f299a0b309a0d2b6eb734442b4a9d36b4dbcab8d8421c1e2ab0b9f65",
   "joomla/joomla-com-aist-contact-id-sqli.yaml": "182bc7d005340d100d91586da745397b8d41256ea556d50404cf91f2c9b6f32b",
   "joomla/joomla-com-astra-sqli.yaml": "aa18653e64c60a9f6957a002b7b11e1b87e60ce762efd0965ecbdb987ab8a685",
+  "joomla/joomla-com-availcal-sql-injection.yaml": "c040581e49c821e882bf9b1e9a77c0309b1499c253dcbb31fd56c2618589441d",
   "joomla/joomla-com-car-markid-sqli.yaml": "f85317580911236b12c4790fafd543d31f8c6b9977be3a34d3140dd3e189fd48",
   "joomla/joomla-com-easyfaq-sql-injection.yaml": "01f6c19143d6562980e2f8ef0762a2f9ec254b2d8a88029569521c4426cf351b",
   "joomla/joomla-com-ignitegallery-sql-injection.yaml": "a53f03e36f0febd6aba3a0512f7a1502f39356b6dea5769e1b2dd0853b8c30e5",
