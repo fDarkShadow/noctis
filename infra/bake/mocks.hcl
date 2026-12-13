@@ -1431,6 +1431,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
     "open-xchange-mock",
@@ -15282,6 +15283,15 @@ target "op5-monitor-mock" {
   context    = "../docker/op5-monitor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/op5-monitor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-audit-list-xss-mock" {
+  name       = "open-audit-list-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-audit-list-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-audit-list-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

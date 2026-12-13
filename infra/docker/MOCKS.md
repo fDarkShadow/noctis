@@ -4453,6 +4453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## open-audit-list-xss-mock
+- open-audit/open-audit-list-view-xss
+
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
