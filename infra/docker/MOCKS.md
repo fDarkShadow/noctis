@@ -2563,6 +2563,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
+## eventum-login-xss-mock
+- eventum/eventum-login-email-xss
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 

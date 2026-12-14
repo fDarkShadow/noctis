@@ -1,0 +1,10 @@
+---
+- name: "eventum-login-email-xss — Eventum login email XSS"
+  hosts: eventum_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "eventum-login-email-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/eventum/eventum-login-email-xss.yaml"
+  roles:
+    - common_docker
