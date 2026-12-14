@@ -2689,6 +2689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## fastcgi-echo-xss-mock
+- fastcgi-samples/fastcgi-echo-xss
+
 ## fckeditor-connectors-mock
 - fckeditor/fckeditor-connector-exposed
 

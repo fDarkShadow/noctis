@@ -905,6 +905,7 @@
   "facilcms/facilcms-modules-albums-id-sqli.yaml": "b308137615eb64f57e1443c0dcc1cfeefa4c8e49e0d4d4072c824bb5a9df9b96",
   "family-connections/CVE-2011-5130.yaml": "0c1d346239620cc7ed27b7042692ee6572ad27cac8dd08f0d020b57bc678d904",
   "faqmanager/CVE-2002-2033.yaml": "81d0a1d18df652e901fd59a171f0bf295a976bc8bf3907f677396889a36ea9d7",
+  "fastcgi-samples/fastcgi-echo-xss.yaml": "e7bd9c8f627819e7ca11ecdce90a48dd3a3027e20cacbec4232b87ab38020ead",
   "fckeditor/fckeditor-connector-exposed.yaml": "53f9a153b321c101ac33a3a388ca94816fa651697b0c942d79a27f3e87261ccc",
   "fckeditor/spellchecker-textinputs-xss.yaml": "33b913aa4d2d2d6bf0580759b70ac52d9e23334f501c846c10cc97fa09aa4d63",
   "femitter-ftp/femitter-ftp-retr-root-relative-disclosure.yaml": "58046592045550e54024c4e01d664488b5a12f15bb06658649a471032cce1405",
