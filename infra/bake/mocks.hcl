@@ -295,6 +295,7 @@ group "default" {
     "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
+    "bmforum-topic-xss-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -2409,6 +2410,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rm-safetynet-snpfiltered-xss-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -6059,6 +6061,15 @@ target "bluesoft-sn-cms-mock" {
   context    = "../docker/bluesoft-sn-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluesoft-sn-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bmforum-topic-xss-mock" {
+  name       = "bmforum-topic-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bmforum-topic-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bmforum-topic-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24984,6 +24995,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rm-safetynet-snpfiltered-xss-mock" {
+  name       = "rm-safetynet-snpfiltered-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rm-safetynet-snpfiltered-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rm-safetynet-snpfiltered-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
