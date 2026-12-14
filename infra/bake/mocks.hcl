@@ -247,6 +247,7 @@ group "default" {
     "barracuda-mock",
     "basilic-diff-mock",
     "basilix-mock",
+    "basit-cms-submit-title-xss-mock",
     "basler-ip-camera-mock",
     "batavi-mock",
     "bblog-mock",
@@ -5627,6 +5628,15 @@ target "basilix-mock" {
   context    = "../docker/basilix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/basilix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basit-cms-submit-title-xss-mock" {
+  name       = "basit-cms-submit-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basit-cms-submit-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basit-cms-submit-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
