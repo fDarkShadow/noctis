@@ -773,6 +773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basilix-mock
 - basilix/CVE-2001-1045
 
+## basit-cms-submit-title-xss-mock
+- basit-cms/basit-cms-submit-title-xss
+
 ## basler-ip-camera-mock
 - basler-ip-camera/default-credentials
 

@@ -1,0 +1,10 @@
+---
+- name: "basit-cms-submit-title-xss — Basit CMS Submit module title reflected cross-site scripting"
+  hosts: bcm_xss
+  gather_facts: false
+  vars:
+    cve_id: "basit-cms-submit-title-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/basit-cms/basit-cms-submit-title-xss.yaml"
+  roles:
+    - common_docker
