@@ -2196,6 +2196,7 @@
   "oscommerce/CVE-2011-4543.yaml": "072208f8cb6e1172b04248ab1486e2d1b6224925555ee388b859fbaa6537bf57",
   "oscommerce/osc-injected-malware.yaml": "c5b2a73168248ff4f053535f519d199a47bd3a470bacaa4a4a9ad898a033b1cc",
   "oscommerce/oscommerce-categories-login-bypass.yaml": "13ee2d34a91c8c880439be8f8452d618d00b1743c3bdad9bc03f86c4ead2eabb",
+  "oscommerce/oscommerce-default-error-message-xss.yaml": "350e309e3161e21bea3e4837e08262a041eac32b379b5e0262eca1d5586a8b17",
   "oscommerce/oscommerce-oscsid-session-fixation.yaml": "c08b285d191883bd78bb668a17c0d0c193804a6ae374f31a9e5294c6696c0320",
   "oscommerce/oscommerce-photo-gallery-sqli.yaml": "26f2c61c569d2353feafe10a90dfee005f2078a0a30c3fbeed23995f563e05d6",
   "oscommerce/oscommerce-shop-file-manager-download.yaml": "7ee54ac4affa784e4e9e1c206c3866b310440399dce2ad3e4b726de88d4a7020",
