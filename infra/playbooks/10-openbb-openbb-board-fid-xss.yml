@@ -1,0 +1,10 @@
+---
+- name: "openbb-board-fid-xss — OpenBB board.php FID reflected cross-site scripting"
+  hosts: obb_xss
+  gather_facts: false
+  vars:
+    cve_id: "openbb-board-fid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openbb/openbb-board-fid-xss.yaml"
+  roles:
+    - common_docker
