@@ -1160,6 +1160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
+## cgiemail-cgicso-xss-mock
+- cgiemail/cgiemail-cgicso-query-xss
+
 ## cgiemail-mock
 - cgiemail/CVE-2002-1652
 

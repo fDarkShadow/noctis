@@ -373,6 +373,7 @@ group "default" {
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
     "cgi-irc-0050-mock",
+    "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
     "cgimail-mock",
     "cgit-2117-mock",
@@ -6758,6 +6759,15 @@ target "cgi-irc-0050-mock" {
   context    = "../docker/cgi-irc-0050-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgi-irc-0050-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgiemail-cgicso-xss-mock" {
+  name       = "cgiemail-cgicso-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgiemail-cgicso-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgiemail-cgicso-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

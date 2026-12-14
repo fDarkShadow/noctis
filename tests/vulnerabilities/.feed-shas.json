@@ -399,6 +399,7 @@
   "cetil/logon-senha-uid-xss.yaml": "ce284f585998e7b83505625fdb2f1da2b9df37478d80a23b57335c94a8f82cda",
   "cgi-irc/CVE-2011-0050.yaml": "8f7dd755207344588c742783a1b42b7641add0f9fabf2976d6aee3c4ca6076bc",
   "cgiemail/CVE-2002-1652.yaml": "eadee64bd77120d93d585a6952a9f348c6b828f3732e5cb36d14042ac93c0e3b",
+  "cgiemail/cgiemail-cgicso-query-xss.yaml": "d89e1310a09a86697e8f679e777ff41bd80205bf8ff7d2fcb6611a5cdb33209a",
   "cgimail/CVE-2000-0726.yaml": "0b8db30fc940ee21950b5ab6672bdde26219e34280f8c039ed2b824c5fda0c09",
   "cgit/CVE-2013-2117.yaml": "8073ce74f3675bc402ac474598930d2d009e6beca5b8f7ef1e485d3eea75988c",
   "cgiwebupdate/CVE-2001-1150.yaml": "2fd6fbb130cf838a0bfb231c9a8a9bb55ff3ee717bf4a2bbb312776673547d91",
