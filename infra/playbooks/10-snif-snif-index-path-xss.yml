@@ -1,0 +1,10 @@
+---
+- name: "snif-index-path-xss — Snif index.php path XSS"
+  hosts: snif_path_xss
+  gather_facts: false
+  vars:
+    cve_id: "snif-index-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/snif/snif-index-path-xss.yaml"
+  roles:
+    - common_docker

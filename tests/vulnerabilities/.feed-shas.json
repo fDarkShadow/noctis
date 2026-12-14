@@ -2779,6 +2779,7 @@
   "smc/smc2804wbr-default-password.yaml": "167c4e7c6a9ed8134357f3b4548580f31de0a7c977979ff4a542334b75404a51",
   "smtp-starttls/smtp-starttls-plaintext-injection.yaml": "43a4e031ba617608c59248c1b6a6e4f67d0e02f0afe358440b37cb16b8e05687",
   "snapstream-pvs/CVE-2001-1108.yaml": "bc9778fcedf618edafe0368e2f1fce95102cb451bff7a525f0231e5f0e0a4710",
+  "snif/snif-index-path-xss.yaml": "0e9db0a1cb6a09ad9ef4a959a78aabe607d4185ac2755999de9fb44901d0898b",
   "snif/snif-index-version-file-disclosure.yaml": "3a17d156c19697e61feb4c129090a4bb591be7b47c763add1776738d6dd28f15",
   "snipe-gallery/CVE-2010-2126.yaml": "3c84cc2bf1ab55c3a1a2b373e9bd78e62542a74072c97070122d44f6ae76c2c3",
   "snipsnap/search-query-xss.yaml": "29956fea29340e3caf0a153dbc445abaab65d2c032dffe021d573347c241dc78",
