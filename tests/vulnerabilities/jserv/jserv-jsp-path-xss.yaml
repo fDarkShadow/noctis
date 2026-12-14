@@ -1,0 +1,101 @@
+# Apache JServ .jsp path reflected cross-site scripting (no CVE)
+#
+# Apache JServ answers a request for a .jsp page with an extra path that holds a script element by writing that path
+# into its error page without encoding it.
+#
+# Detection (QoD 75, read-only): GET /a.jsp/<SCRIPT>alert('<token>')</SCRIPT>, where <token> is random, against a server
+# whose Server header names Apache. The reply must be a 200 that carries the script element unescaped. Control: the
+# same path info under a random absent path that is not a .jsp page must not be reflected, so servers that reflect every
+# request (generic XSS) are not reported (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/Jserv_css.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and a non-jsp reflection control.
+uid: 3e7a5c19-d2b4-4860-9f1a-8c0d6b4e2a73
+name: "Apache JServ .jsp path reflected cross-site scripting"
+description: |
+  Apache JServ returns the extra path of a request for a .jsp page in its error page without encoding it, which allows
+  script injection into the page of a user who follows a crafted link.
+
+  This check requests a .jsp page followed by a path that holds a script element carrying a random marker, and reports
+  the server when it names Apache and the 200 reply returns that element unescaped. The same path info under a random
+  path that is not a .jsp page must not be reflected. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [jserv, apache, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://httpd.apache.org/"
+  # OpenVAS/Greenbone NASL pre2008/Jserv_css.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/a.jsp/%3CSCRIPT%3Ealert(%27{{g.tok}}%27)%3C/SCRIPT%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "<SCRIPT>alert('" + g.tok + "')</SCRIPT>";
+      let srv = if type_of(probe.headers) == "map" && "server" in probe.headers { probe.headers["server"] } else { "" };
+      #{ ok: probe.status == 200 && b.contains(mark) && srv.contains("Apache") }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.ctl}}/%3CSCRIPT%3Ealert(%27{{g.tok}}%27)%3C/SCRIPT%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(g.tok) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache JServ reflected cross-site scripting in a .jsp path"
+        description: "The server returned the extra path after a .jsp page as an unescaped script element, while the same path info under a random non-jsp path was not reflected."
+        remediation: "Remove Apache JServ or update to a servlet engine that encodes the request path in its error pages."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /a.jsp/<SCRIPT> with a marker element on port {{port}} returned the element unescaped; the same path info under a random non-jsp path did not"
+      stop: true

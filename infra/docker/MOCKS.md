@@ -920,6 +920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-sn-cms-mock
 - bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
 
+## bmforum-topic-xss-mock
+- bmforum/bmforum-topic-filename-xss
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
@@ -4311,6 +4314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## jserv-jsp-xss-mock
+- jserv/jserv-jsp-path-xss
+
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 
@@ -6477,6 +6483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
 
+## pfsense-squidclamav-xss-mock
+- pfsense/pfsense-squidclamav-virus-xss
+
 ## pfsense-wizard-xml-mock
 - pfsense/pfsense-wizard-xml-dir-traversal
 
@@ -7441,6 +7450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rm-safetynet-snpfiltered-xss-mock
+- rm-safetynet/snpfiltered-u-xss
 
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
@@ -10174,6 +10186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpn-xm-xss-mock
+- wpn-xm/wpn-xm-webinterface-page-xss
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608

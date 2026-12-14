@@ -1,0 +1,10 @@
+---
+- name: "bmforum-topic-filename-xss — BMForum XSS"
+  hosts: bmf_grp
+  gather_facts: false
+  vars:
+    cve_id: "bmforum-topic-filename-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bmforum/bmforum-topic-filename-xss.yaml"
+  roles:
+    - common_docker

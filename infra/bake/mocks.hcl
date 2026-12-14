@@ -296,6 +296,7 @@ group "default" {
     "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
+    "bmforum-topic-xss-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -1391,6 +1392,7 @@ group "default" {
     "jrun-1510-mock",
     "jrun-1544-mock",
     "jrun-mock",
+    "jserv-jsp-xss-mock",
     "jshop-2084-mock",
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
@@ -2099,6 +2101,7 @@ group "default" {
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
@@ -2408,6 +2411,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rm-safetynet-snpfiltered-xss-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -3298,6 +3302,7 @@ group "default" {
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
+    "wpn-xm-xss-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
@@ -6066,6 +6071,15 @@ target "bluesoft-sn-cms-mock" {
   context    = "../docker/bluesoft-sn-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluesoft-sn-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bmforum-topic-xss-mock" {
+  name       = "bmforum-topic-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bmforum-topic-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bmforum-topic-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15877,6 +15891,15 @@ target "jrun-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jserv-jsp-xss-mock" {
+  name       = "jserv-jsp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jserv-jsp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jserv-jsp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jshop-2084-mock" {
   name       = "jshop-2084-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22213,6 +22236,15 @@ target "pfsense-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pfsense-squidclamav-xss-mock" {
+  name       = "pfsense-squidclamav-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-squidclamav-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-squidclamav-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pfsense-wizard-xml-mock" {
   name       = "pfsense-wizard-xml-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24973,6 +25005,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rm-safetynet-snpfiltered-xss-mock" {
+  name       = "rm-safetynet-snpfiltered-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rm-safetynet-snpfiltered-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rm-safetynet-snpfiltered-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32948,6 +32989,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpn-xm-xss-mock" {
+  name       = "wpn-xm-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpn-xm-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpn-xm-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

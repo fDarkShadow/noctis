@@ -1,0 +1,10 @@
+---
+- name: "snpfiltered-u-xss — RM SafetyNet Plus snpfiltered.pl reflected cross-site scripting"
+  hosts: rmsn_xss
+  gather_facts: false
+  vars:
+    cve_id: "snpfiltered-u-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rm-safetynet/snpfiltered-u-xss.yaml"
+  roles:
+    - common_docker
