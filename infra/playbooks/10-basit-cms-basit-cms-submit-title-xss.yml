@@ -5,6 +5,6 @@
   vars:
     cve_id: "basit-cms-submit-title-xss"
     expected_cves: []
-    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/basit/basit-cms-submit-title-xss.yaml"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/basit-cms/basit-cms-submit-title-xss.yaml"
   roles:
     - common_docker
