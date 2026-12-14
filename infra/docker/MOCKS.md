@@ -3634,6 +3634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
+## iis5-sample-form-mock
+- microsoft-iis/iis5-sample-form-jscript-asp
+
 ## iis5-sample-servervariables-mock
 - microsoft-iis/iis5-sample-servervariables-path-disclosure
 

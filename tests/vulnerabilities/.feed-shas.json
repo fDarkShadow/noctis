@@ -1780,6 +1780,7 @@
   "microsoft-iis/iis-service-pack-404-fingerprint.yaml": "867ce273ee1bdbdaa3edc54ef53cec5e7179406ea29b83b8eede9e15818e3f7a",
   "microsoft-iis/iis-tilde-short-name-disclosure.yaml": "5db8f93855af9b296259f9a7cf3882ec4e53f531f3746fae33861b8c55dc7d1e",
   "microsoft-iis/iis2bleed-multi-range-memory-disclosure.yaml": "b528be1dba380df445223a61d90ebee944a1009b22d6fb3702f2eb77c86233b3",
+  "microsoft-iis/iis5-sample-form-jscript-asp.yaml": "f5d8cfdd62bc487689056b69c7cf792559be513f6b4d9172e37e3ed9355283cd",
   "microsoft-iis/iis5-sample-servervariables-path-disclosure.yaml": "785438ce2f11879f8eef6332a2654f5eca6358d5e8619738fa6590ccc1e25c32",
   "microsoft-iis/w3who-dll-xss-overflow.yaml": "c0c4620480214e3fe621637b0fda5bb81901a389722183ac53bab4bae79b5939",
   "microsoft-omi/CVE-2021-38647.yaml": "5cbf9902d2edff38381d11a87ed8fef1c38cf09ff4e59f4df8b131bb327e8a5b",
