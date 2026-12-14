@@ -1,0 +1,110 @@
+# PunBB <= 1.1.1 — reflected XSS through install.php (no CVE), version check
+#
+# install.php of PunBB 1.1.1 and earlier prints request data into its page without encoding. The script is removed
+# or protected on a configured board, so the flaw cannot be triggered safely: the exploitation path (a crafted link to
+# install.php of a board that still has it) is not probed. The test reads the version the forum prints in its footer.
+#
+# Detection (QoD 70, banner/version check; the footer of PunBB 1.x prints "Powered by PunBB <version>" when
+# o_show_version is on): GET the forum index under the web root, /punbb, /punBB and /forum, extract the version
+# from the footer and compare it as a number tuple with 1.1.1 (0.x, 1.0.x, 1.1 and 1.1.1 are affected). A random
+# sibling page must NOT carry the same footer, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/punBB_install_xss.nasl (GPL-2.0-only).
+# Improvement over the NVT: the version is compared numerically instead of by prefix patterns, and the catch-all
+# control is added.
+uid: fe53a06e-182a-4fc9-a24d-76628e2f3e6a
+name: "PunBB install.php cross-site scripting (version 1.1.1 and earlier)"
+description: |
+  Detects PunBB installations whose footer reports a version up to 1.1.1, which are affected by cross-site scripting
+  through install.php.
+
+  The test requests the forum index under the web root, /punbb, /punBB and /forum, reads the version printed in the
+  "Powered by PunBB" footer and compares it numerically with 1.1.1. A random sibling page must not carry the same
+  footer, so servers that return one page for every URL are not reported. The test does not send any attack payload;
+  boards that hide their version are not reported.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [punbb, forum, xss, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ sib: "/noctis" + rand_hex(8) + ".php" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/punbb", "/punBB", "/forum"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {ok: false, vuln: false, version: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{g.sib}}"
+    port: "{{port}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "PunBB") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let r = #{ ok: false, vuln: false, version: "" };
+      if page.status == 200 && type_of(page.body) == "string" && ctl.status > 0
+          && !(type_of(ctl.body) == "string" && stridx(ctl.body, "PunBB") >= 0) {
+        let m = eregmatch("Powered by\\s*(<[^>]+>\\s*)?PunBB(</a>)?(</strong>)?\\s*,?\\s*v?([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", page.body);
+        if m.len() > 0 {
+          let a = int(m[4]);
+          let b = int(m[5]);
+          let c = if m[7] == "" { 0 } else { int(m[7]) };
+          r.ok = true;
+          r.version = m[4] + "." + m[5] + (if m[7] == "" { "" } else { "." + m[7] });
+          r.vuln = a == 0 || (a == 1 && (b == 0 || (b == 1 && c <= 1)));
+        }
+      }
+      r
+
+  - id: report
+    action: match
+    source: ver.version
+    pattern: "^[0-9]"
+    condition: "ver.ok && ver.vuln"
+    on_match:
+      finding:
+        title: "PunBB install.php cross-site scripting (version 1.1.1 and earlier)"
+        description: "The forum at {{dir}}/ reports PunBB version {{ver.version}} in its footer, which is 1.1.1 or earlier: install.php of these releases is open to cross-site scripting. Only the version is checked, no payload is sent."
+        remediation: "Upgrade PunBB to the latest release and remove install.php from the web root."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/index.php footer reports PunBB {{ver.version}}; a random sibling page does not carry the PunBB footer"
+      stop: true

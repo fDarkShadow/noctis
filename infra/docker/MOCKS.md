@@ -7211,6 +7211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
+## punbb-install-xss-mock
+- punbb/install-xss-version
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
