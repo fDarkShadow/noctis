@@ -6181,6 +6181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
+## oracle-isqlplus-xss-mock
+- oracle-isqlplus/oracle9ias-isqlplus-username-xss
+
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
