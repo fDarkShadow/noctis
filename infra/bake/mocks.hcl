@@ -247,6 +247,7 @@ group "default" {
     "barracuda-mock",
     "basilic-diff-mock",
     "basilix-mock",
+    "basit-cms-submit-title-xss-mock",
     "basler-ip-camera-mock",
     "batavi-mock",
     "bblog-mock",
@@ -2101,6 +2102,7 @@ group "default" {
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
@@ -5632,6 +5634,15 @@ target "basilix-mock" {
   context    = "../docker/basilix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/basilix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basit-cms-submit-title-xss-mock" {
+  name       = "basit-cms-submit-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basit-cms-submit-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basit-cms-submit-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22232,6 +22243,15 @@ target "pfsense-default-credentials-mock" {
   context    = "../docker/pfsense-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-squidclamav-xss-mock" {
+  name       = "pfsense-squidclamav-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-squidclamav-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-squidclamav-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
