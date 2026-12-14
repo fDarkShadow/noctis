@@ -1,0 +1,10 @@
+---
+- name: "cgiemail-cgicso-query-xss — CGIEmail cgicso query parameter reflected XSS"
+  hosts: cgiemail_cgicso_xss
+  gather_facts: false
+  vars:
+    cve_id: "cgiemail-cgicso-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cgiemail/cgiemail-cgicso-query-xss.yaml"
+  roles:
+    - common_docker
