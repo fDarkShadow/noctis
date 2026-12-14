@@ -3620,7 +3620,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - microsoft-iis/iis-global-asa-retrieval
 
 ## iis-idc-xss-mock
-- microsoft-iis/iis-idc-overlong-xss
+- microsoft-iis/iis-idc-overlong-url-xss
 
 ## iis-index-allocation-mock
 - microsoft-iis/iis-index-allocation-auth-bypass
