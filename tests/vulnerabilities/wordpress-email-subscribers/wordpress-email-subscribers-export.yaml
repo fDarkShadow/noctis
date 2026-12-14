@@ -1,0 +1,98 @@
+# WordPress Email Subscribers & Newsletters plugin 3.4.7 — unauthenticated subscriber list export (no CVE)
+#
+# A POST of option=view_all_subscribers to /?es=export makes the plugin stream its whole subscriber list as a CSV
+# download to any visitor.
+#
+# Detection (QoD 75, category exposure): the POST under /wordpress, /blog or the web root must answer HTTP 200 with a
+# Content-Disposition naming email-subscribers*.csv and a body that starts with the Email, Name, Status, Created,
+# EmailGroup columns. Control: the same POST with another option value must not return the export. Only a boolean
+# is kept: the subscriber rows never reach the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/wordpress/gb_wordpress_email_subs_n_news_info_disc_vuln.nasl (GPL-2.0-only).
+# Improvement: control request, and the subscriber data is not copied into the evidence.
+uid: 37103c29-f9d6-4616-a9dc-382722a6c36b
+name: "WordPress Email Subscribers anonymous subscriber export"
+description: |
+  The Email Subscribers & Newsletters plugin for WordPress (3.4.7) exposes its export handler to anonymous visitors:
+  a form post to /?es=export with option=view_all_subscribers returns the full subscriber list, with names and email
+  addresses, as a CSV download.
+
+  The test posts that request under the usual WordPress locations and reports the site when the reply is a 200 CSV
+  attachment named email-subscribers whose header row lists the Email, Name, Status, Created and EmailGroup columns.
+  The same post with a different option value must not return the export. The subscriber rows are never copied into
+  the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, email-subscribers, newsletters, exposure, plugin]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["/wordpress", "/blog", ""]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "{{dir}}/?es=export"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "option=view_all_subscribers"
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{dir}}/?es=export"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "option=noctis_none"
+    condition: 'p.status == 200'
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let is_csv = |r| r.status == 200
+        && type_of(r.headers["content-disposition"]) == "string"
+        && egrep("email-subscribers.*csv", r.headers["content-disposition"]) != ""
+        && type_of(r.body) == "string"
+        && egrep("Email.{1,3}Name.{1,3}Status.{1,3}Created.{1,3}EmailGroup", r.body) != "";
+      #{ hit: is_csv.call(p) && c.status != 0 && !is_csv.call(c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "WordPress Email Subscribers anonymous subscriber export"
+        description: "The export handler returned the subscriber list as a CSV attachment to an anonymous request, while a request with another option value did not."
+        remediation: "Update the Email Subscribers & Newsletters plugin to a release that requires authentication for the export, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/?es=export with option=view_all_subscribers returned an email-subscribers CSV export"
+      stop: true

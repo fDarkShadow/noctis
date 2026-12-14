@@ -1,0 +1,10 @@
+---
+- name: "WordPress Email Subscribers anonymous subscriber export"
+  hosts: wp_email_subscribers
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-email-subscribers-export"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-email-subscribers/wordpress-email-subscribers-export.yaml"
+  roles:
+    - common_docker
