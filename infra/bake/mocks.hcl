@@ -1390,6 +1390,7 @@ group "default" {
     "jrun-1510-mock",
     "jrun-1544-mock",
     "jrun-mock",
+    "jserv-jsp-xss-mock",
     "jshop-2084-mock",
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
@@ -15864,6 +15865,15 @@ target "jrun-mock" {
   context    = "../docker/jrun-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jrun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jserv-jsp-xss-mock" {
+  name       = "jserv-jsp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jserv-jsp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jserv-jsp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

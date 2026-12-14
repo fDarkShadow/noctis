@@ -4308,6 +4308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## jserv-jsp-xss-mock
+- jserv/jserv-jsp-path-xss
+
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 

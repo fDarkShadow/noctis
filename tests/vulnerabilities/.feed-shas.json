@@ -1520,6 +1520,7 @@
   "jrun/CVE-2001-1510.yaml": "301f91c10e495f555fe5c1f6f192b6f72e0f499c5f51369f43a00d85ae1afd18",
   "jrun/CVE-2001-1544.yaml": "d6f9180c2ae354f615176a689fc922cf138b7557b83a9cd8df1262f4b0c653ae",
   "jrun/jrun-sample-files.yaml": "b8c2ad28dbc7843db710f1c94e6d884c5ea58d7dac6f9820ebc42b096f34362e",
+  "jserv/jserv-jsp-path-xss.yaml": "2afac3ee6e705684f939ae31efcda046b3df48f7ca82b8ba01724e07f18df4d9",
   "jshop/CVE-2004-2084.yaml": "227e71c19f924843cb8a043011ca17544048a207694327a3b22f141662bf74d8",
   "jung-smart-visu/jung-smart-visu-path-traversal.yaml": "322ad4e0076b17ed8b221a5459d5975691aff66a911ba282cc4f531eb4b5da9b",
   "juniper-junos/CVE-2023-36845.yaml": "6ae27f35c7b3bf4db7c0d88436d3f22b7023471a5bf114a6024305e1766b0803",
