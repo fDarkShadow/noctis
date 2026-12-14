@@ -5960,6 +5960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss
 
+## openbb-board-fid-xss-mock
+- openbb/openbb-board-fid-xss
+
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
 
