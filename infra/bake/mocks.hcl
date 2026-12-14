@@ -2006,6 +2006,7 @@ group "default" {
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
     "oracle-iplanet-mock",
+    "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
@@ -21390,6 +21391,15 @@ target "oracle-iplanet-mock" {
   context    = "../docker/oracle-iplanet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-iplanet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-isqlplus-xss-mock" {
+  name       = "oracle-isqlplus-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-isqlplus-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-isqlplus-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
