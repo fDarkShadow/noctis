@@ -876,6 +876,7 @@ group "default" {
     "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "fastcgi-echo-xss-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
     "femitter-ftp-mock",
@@ -11274,6 +11275,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fastcgi-echo-xss-mock" {
+  name       = "fastcgi-echo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastcgi-echo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastcgi-echo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "fastcgi-echo-xss — FastCGI echo sample XSS"
+  hosts: fce_grp
+  gather_facts: false
+  vars:
+    cve_id: "fastcgi-echo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fastcgi-samples/fastcgi-echo-xss.yaml"
+  roles:
+    - common_docker
