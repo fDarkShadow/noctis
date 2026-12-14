@@ -2632,6 +2632,7 @@
   "sambar/CVE-2001-1010.yaml": "97b612f6e8386ec89b8c9d74c2f18938c0c634a15e9c621ff407145ab68593dd",
   "sambar/CVE-2003-1284.yaml": "89e7e744bbc3e48416b5bdf17fb9c9e6cc77301e24e5006aafb53d0275540c6b",
   "sambar/sambar-default-accounts.yaml": "978832d30c9cfdc7c1eec20735752857e1959ce98748f0b486b9fa9b9088549a",
+  "sambar/sambar-search-results-xss.yaml": "c23a47687d8aaac2829cb2a501a86f7825b592269b16fa186308dd0b5bf82d19",
   "sambar/sysadmin-area-present.yaml": "6eb2aa38302fe09dde6caf597256e97e90e83c7df575a7ee2cb185ca77ae2d48",
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",

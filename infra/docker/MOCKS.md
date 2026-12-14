@@ -7546,6 +7546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
+## sambar-search-xss-mock
+- sambar/sambar-search-results-xss
+
 ## sambar-sysadmin-mock
 - sambar/sysadmin-area-present
 
