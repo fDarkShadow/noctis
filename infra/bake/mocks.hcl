@@ -2594,6 +2594,7 @@ group "default" {
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
+    "snif-path-xss-mock",
     "snif-version-mock",
     "snipegallery-mock",
     "snipsnap-xss-mock",
@@ -26649,6 +26650,15 @@ target "snapstream-pvs-mock" {
   context    = "../docker/snapstream-pvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snapstream-pvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snif-path-xss-mock" {
+  name       = "snif-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snif-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snif-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
