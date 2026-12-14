@@ -10175,6 +10175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpad-mock
 - wpad/wpad-dat-exposed
 
+## wpn-xm-xss-mock
+- wpn-xm/wpn-xm-webinterface-page-xss
+
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
 

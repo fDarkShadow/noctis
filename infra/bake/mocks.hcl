@@ -3298,6 +3298,7 @@ group "default" {
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
+    "wpn-xm-xss-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
@@ -32948,6 +32949,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpn-xm-xss-mock" {
+  name       = "wpn-xm-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpn-xm-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpn-xm-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

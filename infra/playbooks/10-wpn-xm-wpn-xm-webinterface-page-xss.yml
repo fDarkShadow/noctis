@@ -1,0 +1,10 @@
+---
+- name: "wpn-xm-webinterface-page-xss — WPN-XM web interface page XSS"
+  hosts: wpn_xm_xss
+  gather_facts: false
+  vars:
+    cve_id: "wpn-xm-webinterface-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wpn-xm/wpn-xm-webinterface-page-xss.yaml"
+  roles:
+    - common_docker
