@@ -9932,6 +9932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
+## wp-email-subscribers-mock
+- wordpress-email-subscribers/wordpress-email-subscribers-export
+
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
 
