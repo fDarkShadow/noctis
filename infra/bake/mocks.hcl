@@ -876,6 +876,7 @@ group "default" {
     "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "fastcgi-echo-xss-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
     "femitter-ftp-mock",
@@ -1170,6 +1171,7 @@ group "default" {
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
+    "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
@@ -1413,6 +1415,7 @@ group "default" {
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
+    "keene-kspx-xss-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
@@ -3218,6 +3221,7 @@ group "default" {
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
     "wp-ecommerce-cart-messages-xss-mock",
+    "wp-email-subscribers-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -11275,6 +11279,15 @@ target "faqmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fastcgi-echo-xss-mock" {
+  name       = "fastcgi-echo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastcgi-echo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastcgi-echo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fckeditor-connectors-mock" {
   name       = "fckeditor-connectors-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13910,6 +13923,15 @@ target "iis-welcome-page-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iis5-sample-form-mock" {
+  name       = "iis5-sample-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis5-sample-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis5-sample-form-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iis5-sample-servervariables-mock" {
   name       = "iis5-sample-servervariables-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16077,6 +16099,15 @@ target "kbpublisher-52252-mock" {
   context    = "../docker/kbpublisher-52252-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kbpublisher-52252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "keene-kspx-xss-mock" {
+  name       = "keene-kspx-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keene-kspx-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keene-kspx-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32235,6 +32266,15 @@ target "wp-ecommerce-cart-messages-xss-mock" {
   context    = "../docker/wp-ecommerce-cart-messages-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-ecommerce-cart-messages-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-email-subscribers-mock" {
+  name       = "wp-email-subscribers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-email-subscribers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-email-subscribers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

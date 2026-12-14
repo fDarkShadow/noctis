@@ -1,0 +1,118 @@
+# Keene Digital Media Server — reflected XSS through several kspx scripts
+#
+# The Keene Digital Media Server web interface writes request parameters of slideshow.kspx (source), dlasx.kspx (shidx),
+# the /igen/ front controller (shidx) and mediashowplay.kspx (pic, idx) into its pages without encoding, so a script
+# element in them is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the five URLs of the advisory:
+#   1. GET the URL with <script>noctis<random></script> as the parameter value must answer 200 and contain the element
+#      verbatim.
+#   2. Control: the same query sent to a random .kspx script of the same folder must NOT be reflected, so servers that
+#      echo the query string of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/keene_xss.nasl (GPL-2.0-only).
+# Improvements over the NVT: a random token instead of a fixed word, and the control request replaces the generic
+# reflected-XSS pre-check.
+uid: 11b21a23-6dcc-47a2-b3da-8905ddd01980
+name: "Keene Digital Media Server kspx scripts reflected XSS"
+description: |
+  Detects reflected cross-site scripting in the Keene Digital Media Server web interface.
+
+  The test requests slideshow.kspx, dlasx.kspx, the /igen/ front controller and mediashowplay.kspx with a script
+  element carrying a random token in the vulnerable parameter, and reports the vulnerability when a reply is a 200
+  that contains the element unescaped. A control request sends the same query to a random .kspx script of the same
+  folder; a server that reflects it as well is only echoing the query and is not reported. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [keene, media-server, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>" + m + "</script>", enc: "%3Cscript%3E" + m + "%3C/script%3E", ctl: "noctis" + rand_hex(8) + ".kspx" }
+
+  # Loop group: every following step runs once per URL (folder|script|query, @@ = injected value).
+  - id: init-req
+    action: set_var
+    var_name: req
+    var_value: {inj: "", ctl: ""}
+    loop:
+      var: u
+      over:
+        - "/dms/|slideshow.kspx|source=@@"
+        - "/dms/|dlasx.kspx|shidx=@@"
+        - "/igen/||pg=dlasx.kspx&shidx=@@"
+        - "/dms/|mediashowplay.kspx|pic=@@&idx=0"
+        - "/dms/|mediashowplay.kspx|pic=0&idx=@@"
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: build
+    action: script
+    store_as: req
+    code: |
+      let p = split(u, "|");
+      let q = str_replace(p[2], "@@", sc.enc);
+      #{ inj: p[0] + p[1] + "?" + q, ctl: p[0] + sc.ctl + "?" + q }
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{req.inj}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{req.ctl}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Keene Digital Media Server kspx scripts reflected XSS"
+        description: "A request to {{req.inj}} with a script element as the parameter value returned the element unescaped (the same query sent to a random .kspx script was not reflected): the parameter is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Update the Keene Digital Media Server to a release that encodes these request parameters, or restrict access to the web interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{req.inj}} returned the script element unescaped; the same query on a random .kspx script did not"
+      stop: true
