@@ -3610,6 +3610,7 @@
   "xoops/CVE-2011-3822.yaml": "8701d99d3cf3b879279a2514b082686e8b00cd2609d7011a3469340217e3b591",
   "xoops/CVE-2011-4565.yaml": "54a43d91a8d894690ff157688434f43573ed45d8f3fc5914c87165a17a6cb7ca",
   "xoops/CVE-2014-3935.yaml": "68d89da0cb71a1d868c2e5fd3f9c0e5a8354fbe5e515d2abf8bc0b3679d17bb3",
+  "xoops/xoops-mylinks-myheader-url-xss.yaml": "8e55afde3edbaf1647976f779b7cafce4610836f2532cbd5826501d82b831f99",
   "xplode/xplode-module-wrapper-search-xss.yaml": "9ef30c9acf665a2a013dea00d367294cd153f6bb8f88c1b2c09aa10f02c0023e",
   "xrms/CVE-2008-3664.yaml": "e61c9ac19d07ce6abb94e1b9297c9e8d73345409cd714b49403b6e6615cbf686",
   "xtreamer/xtreamerpro-download-directory-traversal.yaml": "c98aa46984d8faec4857a699fd6b9809119561155a6b9a0b3a24ed8f2c8dcc37",

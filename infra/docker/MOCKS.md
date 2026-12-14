@@ -10349,6 +10349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
 
+## xoops-myheader-xss-mock
+- xoops/xoops-mylinks-myheader-url-xss
+
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss
 

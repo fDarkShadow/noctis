@@ -1,0 +1,10 @@
+---
+- name: "xoops-mylinks-myheader-url-xss — XOOPS mylinks myheader url parameter reflected XSS"
+  hosts: xoops_myheader_xss
+  gather_facts: false
+  vars:
+    cve_id: "xoops-mylinks-myheader-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xoops/xoops-mylinks-myheader-url-xss.yaml"
+  roles:
+    - common_docker
