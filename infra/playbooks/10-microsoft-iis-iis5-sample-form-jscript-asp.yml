@@ -1,0 +1,10 @@
+---
+- name: "iis5-sample-form-jscript-asp — IIS 5.0 sample Form_JScript.asp"
+  hosts: iis5_sample
+  gather_facts: false
+  vars:
+    cve_id: "iis5-sample-form-jscript-asp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis5-sample-form-jscript-asp.yaml"
+  roles:
+    - common_docker

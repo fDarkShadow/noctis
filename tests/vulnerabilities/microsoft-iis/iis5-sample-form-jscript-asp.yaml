@@ -1,0 +1,89 @@
+# IIS 5.0 sample application Form_JScript.asp left installed (cross-site scripting sample)
+#
+# The IIS 5.0 sample page /iissamples/sdk/asp/interaction/Form_JScript.asp (and Form_VBScript.asp) re-displays a
+# submitted form field without any input validation, so text such as <SCRIPT>alert(document.domain)</SCRIPT> runs in the
+# visitor's browser. The page ships with the IIS samples and should never be installed on a production server.
+#
+# Detection (QoD 70, read-only): GET /iissamples/sdk/asp/interaction/Form_JScript.asp and report when the reply is
+# 200 with a non-empty body, while a control GET of a random absent .asp name in the same directory does not answer
+# 200 (fail-closed; suppresses servers that answer 200 for every path). Like the NASL it only checks that the page is
+# installed, nothing is submitted.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/iis5_sample_cross_site.nasl (GPL-2.0-only).
+# Differences from the NASL: the absent-page control is added.
+uid: 0c7b4e92-8d15-4a63-b2f9-3e6a1d8c5b70
+name: "IIS 5.0 sample Form_JScript.asp installed (cross-site scripting)"
+description: |
+  The IIS 5.0 sample page Form_JScript.asp re-displays the text typed into its form field without validating
+  it, which allows cross-site scripting. The sample ships with IIS and should not be present on a live server.
+
+  This check requests /iissamples/sdk/asp/interaction/Form_JScript.asp and reports it when the reply is a 200 with
+  content, while a request for a page that does not exist in the same directory does not answer 200. Nothing is
+  submitted to the form.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [iis, asp, sample, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/iis5_sample_cross_site.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ absent: "noctis" + rand_hex(6) }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/iissamples/sdk/asp/interaction/Form_JScript.asp"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/iissamples/sdk/asp/interaction/{{sc.absent}}.asp"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "page.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && strlen(b) > 0 && ctl.status > 0 && ctl.status != 200 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IIS 5.0 sample Form_JScript.asp installed (cross-site scripting)"
+        description: "/iissamples/sdk/asp/interaction/Form_JScript.asp answered 200 while a non-existent page in the same directory did not. The sample re-displays form input unvalidated; nothing was submitted."
+        remediation: "Remove the IIS samples (/iissamples) from the server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /iissamples/sdk/asp/interaction/Form_JScript.asp returned 200"
