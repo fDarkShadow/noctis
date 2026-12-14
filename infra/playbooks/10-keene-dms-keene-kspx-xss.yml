@@ -1,0 +1,10 @@
+---
+- name: "keene-kspx-xss — Keene Digital Media Server kspx reflected cross-site scripting"
+  hosts: keene_xss
+  gather_facts: false
+  vars:
+    cve_id: "keene-kspx-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/keene-dms/keene-kspx-xss.yaml"
+  roles:
+    - common_docker

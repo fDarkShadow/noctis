@@ -4377,6 +4377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
 
+## keene-kspx-xss-mock
+- keene-dms/keene-kspx-xss
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 
@@ -9931,6 +9934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-ecommerce-cart-messages-xss-mock
 - wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
+
+## wp-email-subscribers-mock
+- wordpress-email-subscribers/wordpress-email-subscribers-export
 
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
