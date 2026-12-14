@@ -247,6 +247,7 @@ group "default" {
     "barracuda-mock",
     "basilic-diff-mock",
     "basilix-mock",
+    "basit-cms-submit-title-xss-mock",
     "basler-ip-camera-mock",
     "batavi-mock",
     "bblog-mock",
@@ -374,6 +375,7 @@ group "default" {
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
     "cgi-irc-0050-mock",
+    "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
     "cgimail-mock",
     "cgit-2117-mock",
@@ -5636,6 +5638,15 @@ target "basilix-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "basit-cms-submit-title-xss-mock" {
+  name       = "basit-cms-submit-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basit-cms-submit-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basit-cms-submit-title-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "basler-ip-camera-mock" {
   name       = "basler-ip-camera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6772,6 +6783,15 @@ target "cgi-irc-0050-mock" {
   context    = "../docker/cgi-irc-0050-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgi-irc-0050-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgiemail-cgicso-xss-mock" {
+  name       = "cgiemail-cgicso-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgiemail-cgicso-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgiemail-cgicso-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
