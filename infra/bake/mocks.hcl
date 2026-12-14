@@ -1165,6 +1165,7 @@ group "default" {
     "iguard-path-xss-mock",
     "iis-404-fingerprint-mock",
     "iis-global-asa-mock",
+    "iis-idc-xss-mock",
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
@@ -13859,6 +13860,15 @@ target "iis-global-asa-mock" {
   context    = "../docker/iis-global-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-global-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-idc-xss-mock" {
+  name       = "iis-idc-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-idc-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-idc-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
