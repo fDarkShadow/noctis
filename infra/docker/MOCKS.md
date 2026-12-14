@@ -4368,6 +4368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
 
+## keene-kspx-xss-mock
+- keene-dms/keene-kspx-xss
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 

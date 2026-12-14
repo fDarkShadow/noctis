@@ -1410,6 +1410,7 @@ group "default" {
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
+    "keene-kspx-xss-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
@@ -16045,6 +16046,15 @@ target "kbpublisher-52252-mock" {
   context    = "../docker/kbpublisher-52252-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kbpublisher-52252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "keene-kspx-xss-mock" {
+  name       = "keene-kspx-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keene-kspx-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keene-kspx-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
