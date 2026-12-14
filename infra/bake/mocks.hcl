@@ -2449,6 +2449,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-search-xss-mock",
     "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
@@ -25355,6 +25356,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-search-xss-mock" {
+  name       = "sambar-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

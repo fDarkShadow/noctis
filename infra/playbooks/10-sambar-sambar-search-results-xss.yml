@@ -1,0 +1,10 @@
+---
+- name: "Sambar Server search results cross-site scripting"
+  hosts: sambar_search
+  gather_facts: false
+  vars:
+    cve_id: "sambar-search-results-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sambar/sambar-search-results-xss.yaml"
+  roles:
+    - common_docker
