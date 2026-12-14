@@ -3,8 +3,7 @@
 
 PUNBBX_VERSION (default 1.1.1): version printed in the footer of /punbb/index.php; "" hides it.
 PUNBBX_MODE:
-  vuln / patched  /punbb/index.php shows the footer "Powered by PunBB <version>" (the image sets the default version:
-                  1.1.1 for vuln, 1.2.17 for patched; PUNBBX_VERSION overrides it)
+  vuln / patched  /punbb/index.php shows the footer "Powered by PunBB <version>" (default version: 1.1.1 for vuln, 1.2.17 for patched)
   echo            catch-all: every path returns the same page with the footer
 """
 import os

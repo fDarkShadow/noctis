@@ -82,14 +82,14 @@ steps:
       let r = #{ ok: false, vuln: false, version: "" };
       if page.status == 200 && type_of(page.body) == "string" && ctl.status > 0
           && !(type_of(ctl.body) == "string" && stridx(ctl.body, "PunBB") >= 0) {
-        let m = eregmatch("Powered by\\s*(<[^>]+>\\s*)?PunBB(</a>)?(</strong>)?\\s*,?\\s*v?([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", page.body);
+        let m = eregmatch("Powered by\\s*(?:<[^>]+>\\s*){0,3}PunBB(?:</[a-z]+>){0,3}\\s*,?\\s*v?([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", page.body);
         if m.len() > 0 {
-          let a = int(m[4]);
-          let b = int(m[5]);
-          let c = if m[7] == "" { 0 } else { int(m[7]) };
-          r.ok = true;
-          r.version = m[4] + "." + m[5] + (if m[7] == "" { "" } else { "." + m[7] });
-          r.vuln = a == 0 || (a == 1 && (b == 0 || (b == 1 && c <= 1)));
+          let a = int(m[1]);
+          let b = int(m[2]);
+          let c = if m[4] == "" { 0 } else { int(m[4]) };
+          r.ok = strlen(m[1]) < 6 && strlen(m[2]) < 6 && strlen(m[4]) < 6;
+          r.version = m[1] + "." + m[2] + (if m[4] == "" { "" } else { "." + m[4] });
+          r.vuln = r.ok && (a == 0 || (a == 1 && (b == 0 || (b == 1 && c <= 1))));
         }
       }
       r
