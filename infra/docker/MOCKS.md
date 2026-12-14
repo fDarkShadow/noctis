@@ -2563,6 +2563,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
+## eventum-login-xss-mock
+- eventum/eventum-login-email-xss
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
@@ -3627,6 +3630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iis-global-asa-mock
 - microsoft-iis/iis-global-asa-retrieval
+
+## iis-idc-xss-mock
+- microsoft-iis/iis-idc-overlong-url-xss
 
 ## iis-index-allocation-mock
 - microsoft-iis/iis-index-allocation-auth-bypass
@@ -5959,6 +5965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss
+
+## openbb-board-fid-xss-mock
+- openbb/openbb-board-fid-xss
 
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss

@@ -832,6 +832,7 @@ group "default" {
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
     "eventum-forgot-password-xss-mock",
+    "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
     "exchange-0420-mock",
@@ -1168,6 +1169,7 @@ group "default" {
     "iguard-path-xss-mock",
     "iis-404-fingerprint-mock",
     "iis-global-asa-mock",
+    "iis-idc-xss-mock",
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
@@ -1932,6 +1934,7 @@ group "default" {
     "open-realty-mock",
     "open-web-analytics-mock",
     "open-xchange-mock",
+    "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
@@ -10884,6 +10887,15 @@ target "eventum-forgot-password-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "eventum-login-xss-mock" {
+  name       = "eventum-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eventum-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eventum-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "everfocus-lfi-mock" {
   name       = "everfocus-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13893,6 +13905,15 @@ target "iis-global-asa-mock" {
   context    = "../docker/iis-global-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-global-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-idc-xss-mock" {
+  name       = "iis-idc-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-idc-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-idc-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20722,6 +20743,15 @@ target "open-xchange-mock" {
   context    = "../docker/open-xchange-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openbb-board-fid-xss-mock" {
+  name       = "openbb-board-fid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openbb-board-fid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openbb-board-fid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
