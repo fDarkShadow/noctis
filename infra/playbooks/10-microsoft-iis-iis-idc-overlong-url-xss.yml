@@ -1,0 +1,10 @@
+---
+- name: "iis-idc-overlong-url-xss — IIS overlong .idc request reflected XSS"
+  hosts: iis_idc_overlong_url_xss
+  gather_facts: false
+  vars:
+    cve_id: "iis-idc-overlong-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-idc-overlong-url-xss.yaml"
+  roles:
+    - common_docker

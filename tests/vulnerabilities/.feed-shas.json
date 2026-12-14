@@ -1778,6 +1778,7 @@
   "microsoft-iis/iis-default-welcome-page.yaml": "042d65916e660b1b0a46d2568b7ed4fedf75b25a0cb4e94a40c5d9b845860d47",
   "microsoft-iis/iis-global-asa-retrieval.yaml": "cf6cfe91f24dbb102b8055c8f54b13c01cf07ce28c5401df4fda3f46d5d31130",
   "microsoft-iis/iis-htr-source-fragment-disclosure.yaml": "11fb694988e155ae3ff25f9e58b062332adbc61db43b1ed57b762fd20420ba05",
+  "microsoft-iis/iis-idc-overlong-url-xss.yaml": "271e04242b2d42d20b8d7ac78e67d08d916eb587863917914fcf603ad4d833e4",
   "microsoft-iis/iis-index-allocation-auth-bypass.yaml": "21b28d8f320d077a0cdf2e69e65e32fac56097f411586544f25e012c268bb795",
   "microsoft-iis/iis-service-pack-404-fingerprint.yaml": "867ce273ee1bdbdaa3edc54ef53cec5e7179406ea29b83b8eede9e15818e3f7a",
   "microsoft-iis/iis-tilde-short-name-disclosure.yaml": "5db8f93855af9b296259f9a7cf3882ec4e53f531f3746fae33861b8c55dc7d1e",
