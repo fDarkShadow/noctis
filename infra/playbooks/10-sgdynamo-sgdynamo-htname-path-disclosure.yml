@@ -1,0 +1,10 @@
+---
+- name: "sgdynamo-htname-path-disclosure — Sgdynamo sgdynamo.exe path disclosure"
+  hosts: sgd_pd
+  gather_facts: false
+  vars:
+    cve_id: "sgdynamo-htname-path-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sgdynamo/sgdynamo-htname-path-disclosure.yaml"
+  roles:
+    - common_docker
