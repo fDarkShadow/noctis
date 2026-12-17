@@ -15,7 +15,7 @@ ALLOWED_ROOT = {
     "CHANGELOG.md", "CITATION.cff", "CLAUDE.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",
     "Cargo.lock", "Cargo.toml", "Dockerfile", "LICENSE", "README.md", "SECURITY.md",
     "assets", "automation", "cliff.toml", "docs", "infra", "schemas", "scripts", "src",
-    "tests",
+    "tests", ".gitattributes
 }
 # Rejected anywhere in the tree.
 STRAY = re.compile(r"(\.(whl|egg|pyc|pyo|orig|rej|bak|swp|tmp|core)|~)$")
