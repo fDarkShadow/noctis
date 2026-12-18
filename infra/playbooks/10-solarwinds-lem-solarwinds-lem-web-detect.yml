@@ -1,0 +1,10 @@
+---
+- name: "solarwinds-lem-web-detect — SolarWinds Log & Event Manager web interface detection"
+  hosts: lemweb_detect
+  gather_facts: false
+  vars:
+    cve_id: "solarwinds-lem-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solarwinds-lem/solarwinds-lem-web-detect.yaml"
+  roles:
+    - common_docker

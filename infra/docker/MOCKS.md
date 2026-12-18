@@ -8890,6 +8890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 
+## sap-management-console-detect-mock
+- sap-netweaver/sap-management-console-detect
+
 ## sap-maxdb-detect-mock
 - sap-maxdb/sap-maxdb-detect
 
@@ -9145,6 +9148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
+## siemens-simatic-cp-detect-mock
+- siemens-simatic/simatic-cp-detect
+
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 
@@ -9399,6 +9405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
+
+## solarwinds-lem-web-detect-mock
+- solarwinds-lem/solarwinds-lem-web-detect
 
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
