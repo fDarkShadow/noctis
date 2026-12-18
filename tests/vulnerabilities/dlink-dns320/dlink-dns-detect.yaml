@@ -66,7 +66,7 @@ steps:
     store_as: v
     code: |
       let b = if type_of(r.body) == "string" { r.body } else { "" };
-      let sv = if type_of(r.headers["server"]) == "string" { tolower(r.headers["server"]) } else { "" };
+      let sv = if type_of(r.headers) == "map" && r.headers.contains("server") { tolower(`${r.headers["server"]}`) } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       #{ ok: r.status == 200 && sv.starts_with("lighttpd/") && b.contains("Please Select Your Account") && b.contains("ShareCenter") && ctl.status > 0 && !(c.contains("Please Select Your Account")) }
 
