@@ -1996,6 +1996,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## distcc-mock
 - distcc/CVE-2004-2687
+- distcc/distcc-detect
 
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
