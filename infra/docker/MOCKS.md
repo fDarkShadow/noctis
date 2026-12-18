@@ -1540,6 +1540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-prime-dcnm-detect-mock
 - cisco-prime-dcnm/cisco-prime-dcnm-detect
 
+## cisco-prime-home-detect-mock
+- cisco-prime-home/cisco-prime-home-detect
+
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
 
@@ -1567,6 +1570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ucs-central-detection-mock
 - cisco-ucs/cisco-ucs-central-detection
+
+## cisco-ucs-director-detect-mock
+- cisco-ucs-director/cisco-ucs-director-detect
 
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
