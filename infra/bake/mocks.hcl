@@ -880,6 +880,7 @@ group "default" {
     "fastcgi-echo-xss-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
+    "fckeditor-uploadtest-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -2579,6 +2580,7 @@ group "default" {
     "sitex-mock",
     "skadate-blogs-xss-mock",
     "skalinks-mock",
+    "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
     "smallftpd-mock",
@@ -11324,6 +11326,15 @@ target "fckeditor-spellchecker-xss-mock" {
   context    = "../docker/fckeditor-spellchecker-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fckeditor-spellchecker-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fckeditor-uploadtest-mock" {
+  name       = "fckeditor-uploadtest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-uploadtest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-uploadtest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26526,6 +26537,15 @@ target "skalinks-mock" {
   context    = "../docker/skalinks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skalinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skull-splitter-guestbook-mock" {
+  name       = "skull-splitter-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skull-splitter-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skull-splitter-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
