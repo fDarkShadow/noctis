@@ -1060,6 +1060,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
@@ -13150,6 +13151,15 @@ target "file-read-honeypot-mock" {
   context    = "../docker/file-read-honeypot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/file-read-honeypot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "file-replication-pro-detect-mock" {
+  name       = "file-replication-pro-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/file-replication-pro-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/file-replication-pro-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
