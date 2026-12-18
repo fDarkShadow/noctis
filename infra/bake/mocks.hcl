@@ -350,6 +350,7 @@ group "default" {
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
+    "brocade-fabricos-detect-mock",
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
@@ -6678,6 +6679,15 @@ target "broadlight-gateway-getconf-mock" {
   context    = "../docker/broadlight-gateway-getconf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brocade-fabricos-detect-mock" {
+  name       = "brocade-fabricos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brocade-fabricos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brocade-fabricos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

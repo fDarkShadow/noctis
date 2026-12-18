@@ -1082,6 +1082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## broadlight-gateway-getconf-mock
 - broadlight-gateway/broadlight-gateway-getconf
 
+## brocade-fabricos-detect-mock
+- brocade-fabricos/brocade-fabricos-detect
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
