@@ -7,7 +7,7 @@ WEDET_MODE
   vuln     the page carries the markers
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
-  dir      page only under /webedition/index.php
+  dir      page only under /webedition/ or /webEdition/
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if MODE == "echo":
             return self._send(200, PAGE)
-        if MODE == "dir" and path == "/webedition/index.php":
+        if MODE == "dir" and path in ("/webedition/index.php", "/webEdition/index.php"):
             return self._send(200, PAGE)
         if path == "/index.php":
             if MODE == "vuln":

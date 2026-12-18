@@ -40,7 +40,7 @@ steps:
   - id: control
     action: http_request
     method: GET
-    path: "/{{rnd.name}}.html"
+    path: "/{{rnd.name}}.php"
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
