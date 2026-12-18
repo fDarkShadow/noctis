@@ -2724,6 +2724,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## echelon-ilon-detect-mock
 - echelon-ilon/echelon-ilon-detect
 
+## echelon-smartserver-detect-mock
+- echelon-ilon/echelon-smartserver-detect
+
 ## echo-service-tcp-mock
 - general/echo-service-tcp
 
