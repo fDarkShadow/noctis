@@ -1,0 +1,10 @@
+---
+- name: "famd-service — famd running"
+  hosts: famd_service
+  gather_facts: false
+  vars:
+    cve_id: "famd-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/famd-service.yaml"
+  roles:
+    - common_docker

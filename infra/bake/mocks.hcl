@@ -912,6 +912,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "facilcms-albums-mock",
+    "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
@@ -11682,6 +11683,14 @@ target "facilcms-albums-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "famd-mock" {
+  name       = "famd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/famd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/famd-mock:${variant}"]
 }
 
 target "family-connections-mock" {

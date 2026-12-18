@@ -2805,6 +2805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## famd-mock
+- general/famd-service
+
 ## family-connections-mock
 - family-connections/CVE-2011-5130
 
