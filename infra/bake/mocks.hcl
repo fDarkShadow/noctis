@@ -465,6 +465,7 @@ group "default" {
     "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
+    "cisco-esa-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
@@ -2973,6 +2974,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-jk-status-mock",
     "tomcat-put-mock",
+    "tomcat-release-notes-detect-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
     "torrenttrader-mock",
@@ -7730,6 +7732,15 @@ target "cisco-dpc2420-config-disclosure-mock" {
   context    = "../docker/cisco-dpc2420-config-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-dpc2420-config-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-esa-detect-mock" {
+  name       = "cisco-esa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-esa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-esa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30165,6 +30176,15 @@ target "tomcat-put-mock" {
   context    = "../docker/tomcat-put-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-put-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-release-notes-detect-mock" {
+  name       = "tomcat-release-notes-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-release-notes-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-release-notes-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
