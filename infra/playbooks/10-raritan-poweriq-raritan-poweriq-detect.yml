@@ -1,0 +1,10 @@
+---
+- name: "raritan-poweriq-detect — Raritan Power IQ detection"
+  hosts: rpiqd_detect
+  gather_facts: false
+  vars:
+    cve_id: "raritan-poweriq-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/raritan-poweriq/raritan-poweriq-detect.yaml"
+  roles:
+    - common_docker
