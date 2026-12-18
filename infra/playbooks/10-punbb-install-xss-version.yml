@@ -1,0 +1,10 @@
+---
+- name: "install-xss-version — PunBB install.php XSS (version 1.1.1 and earlier)"
+  hosts: punbbx_xss
+  gather_facts: false
+  vars:
+    cve_id: "install-xss-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/punbb/install-xss-version.yaml"
+  roles:
+    - common_docker

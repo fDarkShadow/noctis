@@ -983,6 +983,7 @@ group "default" {
     "gemitel-mock",
     "geneko-confile-mock",
     "generic-http-dir-trav-mock",
+    "generic-http-xss-mock",
     "genixcms-mock",
     "genixcms-xss-mock",
     "geoclassifieds-49475-mock",
@@ -2006,6 +2007,7 @@ group "default" {
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
     "oracle-iplanet-mock",
+    "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
@@ -2343,6 +2345,7 @@ group "default" {
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
+    "punbb-install-xss-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -2448,6 +2451,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-search-xss-mock",
     "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
@@ -2512,6 +2516,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sgdynamo-htname-mock",
     "sgdynamo-mock",
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
@@ -2593,6 +2598,7 @@ group "default" {
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
+    "snif-path-xss-mock",
     "snif-version-mock",
     "snipegallery-mock",
     "snipsnap-xss-mock",
@@ -3355,6 +3361,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
@@ -12238,6 +12245,15 @@ target "generic-http-dir-trav-mock" {
   context    = "../docker/generic-http-dir-trav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/generic-http-dir-trav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "generic-http-xss-mock" {
+  name       = "generic-http-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/generic-http-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/generic-http-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21394,6 +21410,15 @@ target "oracle-iplanet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-isqlplus-xss-mock" {
+  name       = "oracle-isqlplus-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-isqlplus-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-isqlplus-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-jsp-mock" {
   name       = "oracle-jsp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24409,6 +24434,15 @@ target "pulse-secure-mock" {
   tags       = ["noctis/pulse-secure-mock:${variant}"]
 }
 
+target "punbb-install-xss-mock" {
+  name       = "punbb-install-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/punbb-install-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/punbb-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pwsphp-mock" {
   name       = "pwsphp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25349,6 +25383,15 @@ target "sambar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sambar-search-xss-mock" {
+  name       = "sambar-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sambar-sysadmin-mock" {
   name       = "sambar-sysadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25917,6 +25960,15 @@ target "sgallery-mock" {
   context    = "../docker/sgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sgdynamo-htname-mock" {
+  name       = "sgdynamo-htname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgdynamo-htname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgdynamo-htname-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26639,6 +26691,15 @@ target "snapstream-pvs-mock" {
   context    = "../docker/snapstream-pvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snapstream-pvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snif-path-xss-mock" {
+  name       = "snif-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snif-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snif-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33473,6 +33534,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-myheader-xss-mock" {
+  name       = "xoops-myheader-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-myheader-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

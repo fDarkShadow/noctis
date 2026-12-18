@@ -3059,6 +3059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
+## generic-http-xss-mock
+- generic-http/generic-xss-unknown-page
+
 ## genixcms-mock
 - genixcms/CVE-2015-3933
 
@@ -6196,6 +6199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
+## oracle-isqlplus-xss-mock
+- oracle-isqlplus/oracle9ias-isqlplus-username-xss
+
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
@@ -7226,6 +7232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
+## punbb-install-xss-mock
+- punbb/install-xss-version
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
@@ -7564,6 +7573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
+## sambar-search-xss-mock
+- sambar/sambar-search-results-xss
+
 ## sambar-sysadmin-mock
 - sambar/sysadmin-area-present
 
@@ -7765,6 +7777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgallery-mock
 - sgallery/CVE-2005-0377
+
+## sgdynamo-htname-mock
+- sgdynamo/sgdynamo-htname-path-disclosure
 
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
@@ -8010,6 +8025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## snif-path-xss-mock
+- snif/snif-index-path-xss
 
 ## snif-version-mock
 - snif/snif-index-version-file-disclosure
@@ -10348,6 +10366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
+
+## xoops-myheader-xss-mock
+- xoops/xoops-mylinks-myheader-url-xss
 
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss
