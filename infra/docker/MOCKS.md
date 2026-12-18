@@ -10367,6 +10367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xampp-cds-mock
 - xampp/xampp-cds-xss
 
+## xampp-perlinfo-xss-mock
+- xampp/xampp-perlinfo-path-xss
+
 ## xampp-phonebook-mock
 - xampp/xampp-phonebook-xss
 
