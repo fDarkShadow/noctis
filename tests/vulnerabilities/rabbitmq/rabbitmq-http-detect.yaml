@@ -11,7 +11,7 @@
 uid: 39713ca7-bdaf-41b5-b17e-21198ec1c619
 name: "RabbitMQ management web interface detected"
 description: |
-  The RabbitMQ management web console is reachable from the scanner, which reveals the message broker and its administration login on this network.
+  The RabbitMQ management web console is reachable from the scanner, which reveals the presence of the RabbitMQ message broker and its web console.
 
   This check requests / and reports the product when the reply is HTTP 200 and carries "<title>RabbitMQ Management</title>", while a request
   for a random absent path does not. Nothing is written or changed on the target.
@@ -21,6 +21,7 @@ category: exposure
 confidence_base: 0.30
 tags: ["rabbitmq", "amqp", "message-broker", "exposure", "detection"]
 services: [http, https]
+ports: [15672]
 author: noctis
 version: "1.0.0"
 
@@ -78,7 +79,7 @@ steps:
       finding:
         title: "RabbitMQ management web interface detected"
         description: "/ returned the RabbitMQ Management page, while a random absent path did not: the product is reachable."
-        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        remediation: "Restrict access to the management web interface to the networks that need it, and keep RabbitMQ up to date."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET / returned HTTP 200 with the RabbitMQ Management markers; a random absent path did not"
