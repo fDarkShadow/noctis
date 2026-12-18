@@ -1124,6 +1124,7 @@ group "default" {
     "hp-smh-4111-mock",
     "hp-smh-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-2010-mock",
@@ -2041,6 +2042,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-tnslsnr-no-password-mock",
+    "oracle-web-admin-mock",
     "oracle-web-listener-mock",
     "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
@@ -13554,6 +13556,15 @@ target "hp-web-jetadmin-1857-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hpkp-hsts-on-http-mock" {
+  name       = "hpkp-hsts-on-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-hsts-on-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-hsts-on-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hpux-ftpd-mock" {
   name       = "hpux-ftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21757,6 +21768,15 @@ target "oracle-tnslsnr-no-password-mock" {
   context    = "../docker/oracle-tnslsnr-no-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-tnslsnr-no-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-web-admin-mock" {
+  name       = "oracle-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
