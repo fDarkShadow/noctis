@@ -1726,6 +1726,7 @@ group "default" {
     "lexmark-mock",
     "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
+    "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
     "libupnp-detect-mock",
@@ -1751,6 +1752,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-default-admin-password-mock",
+    "linksys-detect-mock",
     "linksys-ea2700-applycgi-lfi-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
@@ -1779,6 +1781,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
+    "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
@@ -1801,6 +1804,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "luxcal-sqli-mock",
@@ -1842,6 +1846,7 @@ group "default" {
     "manageengine-5377-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
+    "manageengine-admanager-plus-detect-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
     "manageengine-eventlog-5103-mock",
@@ -19181,6 +19186,15 @@ target "lexmark-mve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lexmark-printer-detect-mock" {
+  name       = "lexmark-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lexmark-snf-13771-mock" {
   name       = "lexmark-snf-13771-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19403,6 +19417,15 @@ target "linksys-default-admin-password-mock" {
   context    = "../docker/linksys-default-admin-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-default-admin-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-detect-mock" {
+  name       = "linksys-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19654,6 +19677,14 @@ target "loganalyzer-filter-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logitech-media-server-cli-detect-mock" {
+  name       = "logitech-media-server-cli-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-media-server-cli-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-media-server-cli-detect-mock:${variant}"]
+}
+
 target "logitech-media-server-detect-mock" {
   name       = "logitech-media-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19849,6 +19880,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lutron-detect-mock" {
+  name       = "lutron-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lutron-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lutron-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20218,6 +20258,15 @@ target "manageengine-8249-mock" {
   context    = "../docker/manageengine-8249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-8249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-admanager-plus-detect-mock" {
+  name       = "manageengine-admanager-plus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-admanager-plus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-admanager-plus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
