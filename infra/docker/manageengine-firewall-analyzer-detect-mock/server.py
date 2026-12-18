@@ -16,8 +16,8 @@ from mocklib import serve
 
 MODE = os.environ.get("MEFA_MODE", "patched")
 HOME = '<html><head><script src="/cachestart/12300/cacheend/app.js"></script></head><body><h1>>Firewall Analyzer<</h1></body></html>'
-LOGIN = ('<html><head><title>Firewall Analyzer</title></head><body>Firewall Log Analytics Software from ManageEngine'
-         ' <div>Copyright &copy; 2022, ZOHO Corp.</div></body></html>')
+LOGIN = ('<html><head><title>Firewall Analyzer</title></head>\n<body>\n<p>Firewall Log Analytics Software from ManageEngine</p>\n'
+         '<div>Copyright &copy; 2022, ZOHO Corp.</div>\n</body></html>')
 PARTIAL = "<html><head><title>Firewall Analyzer</title></head><body>Welcome</body></html>"
 
 

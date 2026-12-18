@@ -95,7 +95,7 @@ steps:
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let by_home = home.status == 200 && hb.contains(">Firewall Analyzer<");
       let by_login = login.status == 200 && lb.contains("Firewall Analyzer")
-        && ereg("Firewall Log Analytics Software from ManageEngine.*Copyright.*ZOHO Corp", lb);
+        && ereg("Firewall Log Analytics Software from ManageEngine[\\s\\S]*Copyright[\\s\\S]*ZOHO Corp", lb);
       let src = if by_home { hb } else { lb };
       let m = eregmatch("/cachestart/([0-9]+)/cacheend/", src);
       let build = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
