@@ -525,6 +525,7 @@ group "default" {
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
+    "clamav-detect-mock",
     "clamav-scan-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
@@ -635,6 +636,7 @@ group "default" {
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
+    "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
@@ -8305,6 +8307,14 @@ target "ckeditor-posteddata-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clamav-detect-mock" {
+  name       = "clamav-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clamav-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clamav-detect-mock:${variant}"]
+}
+
 target "clamav-scan-mock" {
   name       = "clamav-scan-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9289,6 +9299,15 @@ target "crestron-airmedia-3929-mock" {
   context    = "../docker/crestron-airmedia-3929-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crestron-airmedia-3929-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crestron-airmedia-detection-mock" {
+  name       = "crestron-airmedia-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crestron-airmedia-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crestron-airmedia-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1620,6 +1620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
 
+## clamav-detect-mock
+- clamav/clamav-clamd-detect
+
 ## clamav-scan-mock
 - clamav/clamav-scan-command-file-disclosure
 
@@ -1953,6 +1956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
+
+## crestron-airmedia-detection-mock
+- crestron-airmedia/crestron-airmedia-detection
 
 ## crestron-airmedia-mock
 - crestron-airmedia/CVE-2016-5639
