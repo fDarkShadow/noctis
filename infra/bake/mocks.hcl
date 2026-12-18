@@ -2770,6 +2770,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitmq-amqp-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -2821,6 +2822,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
@@ -28607,6 +28609,14 @@ target "rabbitmq-9494-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rabbitmq-amqp-detect-mock" {
+  name       = "rabbitmq-amqp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-amqp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-amqp-detect-mock:${variant}"]
+}
+
 target "rabbitwiki-title-xss-mock" {
   name       = "rabbitwiki-title-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29059,6 +29069,14 @@ target "ritsblog-login-sqli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rlogin-detect-mock" {
+  name       = "rlogin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rlogin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rlogin-detect-mock:${variant}"]
 }
 
 target "rm-safetynet-snpfiltered-xss-mock" {

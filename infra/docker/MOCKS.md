@@ -8517,6 +8517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
+## rabbitmq-amqp-detect-mock
+- rabbitmq/rabbitmq-amqp-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -8685,6 +8688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rlogin-detect-mock
+- rlogin/rlogin-detect
 
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss
