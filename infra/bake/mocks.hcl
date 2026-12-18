@@ -3488,6 +3488,7 @@ group "default" {
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
+    "wd-sharespace-web-detect-mock",
     "web-at-all-404-url-xss-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
@@ -35077,6 +35078,15 @@ target "wd-sharespace-config-mock" {
   context    = "../docker/wd-sharespace-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-sharespace-web-detect-mock" {
+  name       = "wd-sharespace-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

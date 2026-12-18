@@ -3709,6 +3709,7 @@
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
   "wd-mynet/CVE-2013-5006.yaml": "846ad05db9294f3b0137acf7a710721e5db19040cf2a1347b68d6a391467345e",
   "wd-sharespace/wd-sharespace-config-xml-disclosure.yaml": "12d1a7e6066264d505eb45f423956e082a4e7caafa46a48a8a491aef851fc711",
+  "wd-sharespace/wd-sharespace-web-detect.yaml": "9419e99ec6af1de5a1300178e0dd384681e0e68ef696052fb906c9d0892d1c55",
   "web-at-all/web-at-all-404-url-xss.yaml": "04b88e6a4a03f0b2ffddf62e2ea22b15e9423682b31fd1e6633d41699ac35317",
   "web-file-browser/CVE-2011-4831.yaml": "f5c666e9e151b1a7e52b67e408a50c0a49119a33d73ffd424485887e5eaebaa5",
   "web-remote-viewer/default-credentials.yaml": "789ed91ca45c504d1ebef8d31f39f6958c08cbc69609fa397d1d79ac3ac4c4c3",

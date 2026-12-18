@@ -10742,6 +10742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-sharespace-config-mock
 - wd-sharespace/wd-sharespace-config-xml-disclosure
 
+## wd-sharespace-web-detect-mock
+- wd-sharespace/wd-sharespace-web-detect
+
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
