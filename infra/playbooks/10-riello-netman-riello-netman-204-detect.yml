@@ -1,0 +1,10 @@
+---
+- name: "riello-netman-204-detect — Riello UPS NetMan 204 web interface detection"
+  hosts: rnm_detect
+  gather_facts: false
+  vars:
+    cve_id: "riello-netman-204-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/riello-netman/riello-netman-204-detect.yaml"
+  roles:
+    - common_docker
