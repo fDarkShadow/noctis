@@ -1918,6 +1918,7 @@ group "default" {
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
     "microfocus-obr-22502-mock",
+    "microfocus-smg-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -20906,6 +20907,15 @@ target "microfocus-obr-22502-mock" {
   context    = "../docker/microfocus-obr-22502-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microfocus-obr-22502-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-smg-detect-mock" {
+  name       = "microfocus-smg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-smg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-smg-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
