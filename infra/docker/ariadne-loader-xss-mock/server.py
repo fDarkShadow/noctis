@@ -31,10 +31,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path
         page = "<html><body>%s<p>Ariadne is free software</p></body></html>"
+        if p in (DIR + "/", DIR):
+            return self._send(200, '<html><body><a href="%s/loader.php/system/">start</a></body></html>' % DIR)
         if MODE == "echo":
             return self._send(200, page % p)
-        if p in (DIR + "/", DIR) :
-            return self._send(200, '<html><body><a href="%s/loader.php/system/">start</a></body></html>' % DIR)
         if p.startswith(DIR + "/loader.php/system/"):
             return self._send(200, page % (p if MODE == "vuln" else html.escape(p)))
         self._send(404, "Not found")
