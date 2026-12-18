@@ -1710,6 +1710,7 @@ group "default" {
     "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
+    "lantronix-udp-detect-mock",
     "lantronix-webmanager-noauth-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
@@ -19027,6 +19028,14 @@ target "lantronix-telnet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lantronix-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-udp-detect-mock" {
+  name       = "lantronix-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-udp-detect-mock:${variant}"]
 }
 
 target "lantronix-webmanager-noauth-mock" {
