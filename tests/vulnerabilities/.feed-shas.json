@@ -1913,6 +1913,7 @@
   "loganalyzer/CVE-2012-3790.yaml": "f4af67819eafea6b3e4056cd3b2db038bb5d3c82d039bdf983cdca5897f08643",
   "loganalyzer/CVE-2018-19877.yaml": "8a1ef99ef263e0d6b1144ff94bb67cb8c202077d009917ba82d062fcf29c540a",
   "logitech-media-server/logitech-media-server-detect.yaml": "8e0af8b49503efcfd0e01330f34ae68f394454d97f090a9830a88988bd5b839a",
+  "logitech-media-server/logitech-squeezecenter-cli-detect.yaml": "41dd1d6ee81d7d015a326dc679d3772511d360f30bd3d21f47a3da19ff2e5a66",
   "logrhythm/logrhythm-netmon-forged-token-auth-bypass.yaml": "dfefbd3fce8ff0fea1a073528a8762ffee5ca55f0976b0d39a0a8a49d1b0cc14",
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
   "logsign/logsign-log-browser-command-injection.yaml": "88696b06452d093cec8e1325d2055f9110223a031d65d1bf61901a5d03cea074",
