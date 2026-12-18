@@ -2891,6 +2891,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "scm-files-mock",
     "screenconnect-mock",
@@ -29697,6 +29698,15 @@ target "sawmill-users-cfg-mock" {
   context    = "../docker/sawmill-users-cfg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "schneider-modicon-m340-detect-mock" {
+  name       = "schneider-modicon-m340-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-modicon-m340-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-modicon-m340-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
