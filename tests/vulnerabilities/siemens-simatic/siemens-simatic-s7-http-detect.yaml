@@ -1,0 +1,85 @@
+# Siemens SIMATIC S7 web server detection (no CVE)
+#
+# The integrated web server of Siemens SIMATIC S7 controllers serves an identification page at /Portal/Portal.mwsl?PriNav=Ident that carries the Siemens logo and S7 web styling.
+#
+# Detection (QoD 70, read-only): GET /Portal/Portal.mwsl?PriNav=Ident must return HTTP 200 with the Siemens logo and an S7 page marker. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_siemens_simatic_s7_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3d4a7ac0-d80a-430c-99b4-cffbec7595b1
+name: "Siemens SIMATIC S7 web server detection"
+description: |
+  Detects the integrated web server of a Siemens SIMATIC S7 controller from the Siemens logo and S7 page markers of its identification page.
+
+  This check requests /Portal/Portal.mwsl?PriNav=Ident and reports the product when the reply is HTTP 200 and carries the Siemens logo image (alt text Siemens) plus at least one S7 page marker (the Simatic Controller image, the S7 title area, a SIMATIC page title, the s7webtable class or S7Web.css), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["siemens", "simatic", "s7", "plc", "detect"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Portal/Portal.mwsl?PriNav=Ident"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("alt=\"Siemens\"") && (b.contains("alt=\"Simatic Controller\"></td>") || b.contains("Title_Area_Name\">S7") || b.contains("title>SIMATIC") || b.contains("class=\"s7webtable\"") || b.contains("S7Web.css")) && ctl.status > 0 && !(c.contains("alt=\"Siemens\"")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Siemens SIMATIC S7 web server detection"
+        description: "/Portal/Portal.mwsl?PriNav=Ident returned the Siemens SIMATIC S7 identification page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Portal/Portal.mwsl?PriNav=Ident returned HTTP 200 with the Siemens SIMATIC S7 identification markers; a random absent path did not"
+      stop: true

@@ -1,0 +1,70 @@
+# PostgreSQL server supports SSL/TLS (TCP 5432, no CVE)
+#
+# A PostgreSQL server answers the protocol's SSLRequest message (length 8, code 80877103) with a single byte:
+# "S" when it accepts a TLS upgrade and "N" when it does not.
+#
+# Detection (QoD 70, read-only): send the 8-byte SSLRequest and read the reply; report the server when the reply is
+# exactly "S". The request opens no session and carries no credentials.
+#
+# Ported from OpenVAS/Greenbone NASL gb_postgresql_tls_support.nasl (GPL-2.0-only).
+uid: 28cca388-671c-4003-bbc7-e94377c58f22
+name: "PostgreSQL server supports SSL/TLS"
+description: |
+  A PostgreSQL server accepts the SSL/TLS upgrade of its wire protocol. Knowing that TLS is offered lets the protocol and cipher configuration of the server be assessed afterwards.
+
+  This check sends the 8-byte SSLRequest message that every PostgreSQL client may send before its startup packet, and reports the server when it answers with the single byte "S". A server that answers "N" or anything else is not reported. No session is opened and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [postgresql, postgres, tls, exposure, detection]
+services: [postgresql]
+ports: [5432]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: r
+    var_value: {response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: pg
+    port: "{{port}}"
+    timeout_secs: 4
+    store_as: o
+
+  - id: sslreq
+    action: tcp_send
+    handle: pg
+    send_hex: "0000000804d2162f"
+    timeout_secs: 4
+    condition: "o.connected"
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: pg
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r) == "map" && type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      #{ ok: h == "53" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PostgreSQL server supports SSL/TLS"
+        description: "The server answered the PostgreSQL SSLRequest with 'S': it accepts TLS connections."
+        remediation: "Make sure the server offers only current TLS protocol versions and strong ciphers (ssl_min_protocol_version, ssl_ciphers) and requires TLS for remote clients in pg_hba.conf (hostssl)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SSLRequest answered with 'S' (TLS accepted)"
