@@ -1,0 +1,89 @@
+# D-Link DCS IP camera web interface detection (no CVE)
+#
+# D-Link DCS network cameras identify themselves on the web interface either with a "Server: dcs-lig-httpd" header
+# or with an HTTP Basic/Digest authentication challenge whose realm is "DCS-<model>". The unauthenticated
+# /common/info.cgi page, when served, adds the model, firmware and hardware version.
+#
+# Detection (QoD 70, read-only): GET / must carry a Server header starting with dcs-lig-httpd, or answer HTTP 401 with a
+# Basic or Digest challenge whose realm starts with DCS-<digits>. The device identifies itself on every path, so no
+# absent-path control is used; a 200 reply that only carries a realm header is never reported. A second GET reads the
+# model and version from /common/info.cgi for the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dlink_dcs_http_detect.nasl (GPL-2.0-only);
+# improvement: the realm challenge must be an HTTP 401 with an anchored realm.
+uid: 7d2f5a18-39c6-4e0b-b184-5f0a9e6c2d73
+name: "D-Link DCS IP camera web interface detection"
+description: |
+  Detects D-Link DCS IP cameras by the Server header or the authentication realm of their web interface.
+
+  This check requests / and reports the product when the reply carries a Server header starting with dcs-lig-httpd, or is an HTTP 401 with a Basic or Digest challenge whose realm starts with DCS- followed by the model number. It then reads /common/info.cgi to add the model and firmware version to the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dlink, dcs, camera, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-i
+    action: set_var
+    var_name: i
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: info
+    action: http_request
+    method: GET
+    path: "/common/info.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: i
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hs = if type_of(r.headers) == "map" { r.headers } else { #{} };
+      let srv = if type_of(hs["server"]) == "string" { tolower(hs["server"]) } else { "" };
+      let auth = if type_of(hs["www-authenticate"]) == "string" { tolower(hs["www-authenticate"]) } else { "" };
+      let by_server = srv.starts_with("dcs-lig-httpd");
+      let by_realm = r.status == 401 && ereg("^\\s*(basic|digest)\\s+realm\\s*=\\s*[\"']?dcs-[0-9]+", auth);
+      let ib = if i.status == 200 && type_of(i.body) == "string" { i.body } else { "" };
+      let m = eregmatch("model=DCS-([0-9A-Z]+)", ib);
+      let f = eregmatch("version=([.0-9]+)", ib);
+      #{ ok: by_server || by_realm,
+         model: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" },
+         version: if type_of(f) == "array" && f.len() > 1 { f[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "D-Link DCS IP camera web interface detection"
+        description: "/ identified itself as a D-Link DCS camera by its Server header or authentication realm: the product is reachable."
+        remediation: "Restrict access to the camera web interface to the networks that need it and keep the firmware patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / identified a D-Link DCS camera (model DCS-{{v.model}}, firmware {{v.version}}) on port {{port}}"
+      stop: true

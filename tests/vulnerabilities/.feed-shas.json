@@ -778,6 +778,7 @@
   "dlink-dcs/CVE-2014-9234.yaml": "a4d7bc0ad8968dbcfd5d6befcebe1b751f4a3b4a0155899f5779214d61bf070f",
   "dlink-dcs/CVE-2014-9517.yaml": "027353e3cdc1c86be1b2f107998293eb44a888f7fd5307234d92e271c513f323",
   "dlink-dcs/CVE-2020-25078.yaml": "56b3ddf50907e9c71063a1039de409f1b657634c76a1b4f7a5ea1c68c4086fcc",
+  "dlink-dcs/dlink-dcs-detect.yaml": "20830fbbdd167d5434aa159530ed657112613b810c650aeaf1eec97f61611fc2",
   "dlink-dcs/dlink-dcs-getconfig-auth-bypass.yaml": "530a49d2c902ddadda616b73a9814528db03a0835263dd2420f366eca2c4d076",
   "dlink-dir3040/CVE-2021-21816.yaml": "d51d473e2457a8427b1ba9c7e32909f3f3f5be41e691b5cf78abc1f30f4a151d",
   "dlink-dir645/dlink-dir645-getcfg-auth-bypass.yaml": "5573923e82101ea669e76e00a40dabca7b950573ff563de6687aceee8d2d8f58",
