@@ -1,0 +1,91 @@
+# Generic reflected cross-site scripting on pages that do not exist
+#
+# Some web servers and applications print the requested URL inside an HTML page they return with status 200 for a
+# page that does not exist, so a crafted link injects markup into the page. Detection (benign, nothing is stored):
+# a series of made-up pages (/foo.jsp, /foo.shtml, /foo.thtml, /foo.cfm, /foo.php, a bare path) is requested with an
+# inert, per-run tag (<noctis-TOKEN>, never a script) in the query string or as the path itself; the page is reported
+# when the answer is 200 text/html and carries the tag unescaped. A reply that is not HTML (text/plain, JSON) is not
+# exploitable and is ignored. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL cross_site_scripting.nasl (GPL-2.0-only). No CVE is assigned to this issue.
+uid: f72927aa-6b60-45d6-8144-f74178123a88
+name: "Reflected cross-site scripting on a page that does not exist"
+description: |
+  The check requests made-up pages (foo.jsp, foo.shtml, foo.thtml, foo.cfm, foo.php and a bare path) with an inert,
+  per-run HTML tag in the query string or in the path, and reports the server when it answers 200 with an HTML page
+  that prints the tag back as markup. Such a server turns any link on its host into a script injection vector. Replies
+  that are not HTML, that are HTML-escaped or that answer with an error status are ignored. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [http, xss, reflected, generic]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: u
+      over:
+        - {pre: "/foo.jsp?param=", post: ""}
+        - {pre: "/foo.shtml?param=", post: ""}
+        - {pre: "/foo.thtml?param=", post: ""}
+        - {pre: "/foo.cfm?param=", post: ""}
+        - {pre: "/foo.php?param=", post: ""}
+        - {pre: "/", post: ""}
+        - {pre: "/foo.jsp?param=", post: ".jsp"}
+        - {pre: "/foo.shtml?param=", post: ".shtml"}
+        - {pre: "/foo.thtml?param=", post: ".thtml"}
+        - {pre: "/foo.cfm?param=", post: ".cfm"}
+        - {pre: "/foo.php?param=", post: ".php"}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{u.pre}}<noctis-{{tok}}>{{u.post}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'hit == ""'
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let ct = if "content-type" in probe.headers { tolower(probe.headers["content-type"]) } else { "" };
+      if probe.status == 200 && ct.contains("html") && b.contains("<noctis-" + tok + ">") { u.pre + u.post } else { "" }
+    condition: 'hit == ""'
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: ".+"
+    condition: 'hit != ""'
+    on_match:
+      finding:
+        title: "Reflected cross-site scripting on a page that does not exist"
+        description: "A made-up page requested as {{hit}} (with an inert tag) came back 200 text/html with the tag unescaped, so the server prints requested URLs as markup and script can be injected the same way."
+        remediation: "Escape or drop the requested URL in every page the server generates, including its not-found and error pages, and answer unknown pages with an error status."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{hit}} reflected <noctis-{{tok}}> unescaped in a 200 text/html reply"
+      stop: true
