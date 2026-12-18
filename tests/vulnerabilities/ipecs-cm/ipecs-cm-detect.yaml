@@ -1,0 +1,109 @@
+# iPECS (Ericsson-LG) CM web interface detected (no CVE)
+#
+# The iPECS CM (call manager) admin console lives under /ipecs-cm/admin/ and redirects to loginFrm.jsp.
+#
+# Detection (QoD 70, read-only): GET /ipecs-cm/admin/ ; when it answers with a 3xx that points at
+# /ipecs-cm/admin/loginFrm.jsp, GET that page instead. The page must be HTTP 200 and carry at least two of
+# the six iPECS-CM page markers (title, loginScript.jsp, progress.gif, jreRun.jsp, error.gif, nexticon.gif).
+# Control: a random absent path must not carry the iPECS-CM title. Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ipecs_cm_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: f2650b77-498b-4775-a8b9-9d5ffc23169e
+name: "iPECS (Ericsson-LG) CM web interface detected"
+description: |
+  The admin web interface of an iPECS (Ericsson-LG) CM call manager is reachable from the scanner, which exposes the telephony management portal to this network.
+
+  This check requests /ipecs-cm/admin/ (and /ipecs-cm/admin/loginFrm.jsp when the first reply redirects to it) and reports the product when the page is HTTP 200 and carries at least two of the characteristic iPECS-CM page markers, while a request for a random absent path does not carry the iPECS-CM title. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ipecs", "ericsson-lg", "cm", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/ipecs-cm/admin/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/ipecs-cm/admin/loginFrm.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r0.status >= 300 && r0.status < 400"
+    store_as: r1
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let loc = if r0.headers.contains("location") { "" + r0.headers["location"] } else { "" };
+      let redirected = r0.status >= 300 && r0.status < 400 && (loc.contains("loginFrm.jsp") || b0.contains("/ipecs-cm/admin/loginFrm.jsp"));
+      let s = if redirected { r1.status } else { r0.status };
+      let b = if redirected { (if type_of(r1.body) == "string" { r1.body } else { "" }) } else { b0 };
+      let pats = ["<title>iPECS-CM[^<]*</title>", "src=\"/ipecs-cm/admin/loginScript\\.jsp\">", "src=\"/ipecs-cm/images/progress\\.gif\"[^>]*>", "jumpto=\"jreRun\\.jsp\\?\"", "src=\"/ipecs-cm/images/error\\.gif\"[^>]*>", "src=\"/ipecs-cm/images/themes/default/icon/nexticon\\.gif\"[^>]*>"];
+      let found = 0;
+      for p in pats { if ereg(p, b) { found += 1; } }
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !ereg("<title>iPECS-CM", cb);
+      #{ ok: ctl_clean && s == 200 && found > 1 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "iPECS (Ericsson-LG) CM web interface detected"
+        description: "/ipecs-cm/admin/ returned the iPECS CM login page, while a random absent path did not: the call manager admin interface is reachable."
+        remediation: "Restrict access to the iPECS CM admin web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /ipecs-cm/admin/ returned the iPECS CM page; a random absent path did not"
+      stop: true

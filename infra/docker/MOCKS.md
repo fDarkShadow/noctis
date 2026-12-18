@@ -4500,6 +4500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipb-debug-mock
 - invision-power-board/ipb-sql-debug-disclosure
 
+## ipecs-cm-detect-mock
+- ipecs-cm/ipecs-cm-detect
+
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
 
