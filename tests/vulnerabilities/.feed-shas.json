@@ -1793,6 +1793,7 @@
   "keene-dms/keene-kspx-xss.yaml": "e43747fce59583c6f6b7ac16050fc18fac0443edad9d88aed3a0f147d6964b8c",
   "kentico/CVE-2019-10068.yaml": "9a946be49108437942d049c1f26f1f7d232c19c448905b0f103034ac35418f17",
   "kentico/CVE-2025-2747.yaml": "c19523b4367c841107a02e02458d3d5b8fb2dada6e1dbee5ff9a228804eb8adc",
+  "kerio-control/kerio-control-detect.yaml": "59cefe7c382134285986676a8256eb2dc21429c931fe0cc7d3ad5c3f7dc0e66b",
   "kerio-control/kerio-control-dologin-hash-xss.yaml": "709cd531ab91d94dc6a215113c64b3da6e2fa32dada2bba6c8e54fe02acbe020",
   "kerio-control/kerio-winroute-php-source-disclosure.yaml": "24f13ebe6adcc175b1afa4cdcf8ae70126ef1933d7aa3dd711beb8fa0b81e7f8",
   "kf-webserver/kf-webserver-percent00-directory-listing.yaml": "bc7984206246a09a68e878ef410a415faa38d4ceb417bdc5460385de4d040a84",
