@@ -75,7 +75,7 @@ steps:
     action: match
     source: trace.body
     pattern: "(^|\n)visit_scheme=.+"
-    condition: 'ctl_ok && trace.status == 200 && ereg("^text/plain", tolower(trace.headers["content-type"]))'
+    condition: 'ctl_ok && trace.status == 200 && trace.headers.contains("content-type") && ereg("^text/plain", tolower(trace.headers["content-type"])) && ereg("(^|\n)(colo|fl|ip)=", trace.body)'
     on_match:
       finding:
         title: "Cloudflare /cdn-cgi/trace debug output accessible"
