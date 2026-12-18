@@ -1455,6 +1455,7 @@ group "default" {
     "kronos-telnet-mock",
     "kuang2-mock",
     "kubernetes-mock",
+    "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
@@ -16489,6 +16490,15 @@ target "kubernetes-mock" {
   context    = "../docker/kubernetes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kubernetes-mock:${variant}"]
+}
+
+target "kusabax-animation-id-xss-mock" {
+  name       = "kusabax-animation-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kusabax-animation-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kusabax-animation-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "kyocera-1026-mock" {

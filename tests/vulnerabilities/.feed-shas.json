@@ -1585,6 +1585,7 @@
   "koschtit/CVE-2009-1510.yaml": "a2f10de8407ddc0f46b53754702c94544ea3228a30c15e96a74975a3263cabf8",
   "kronos/kronos-4500-telnet-default-credentials.yaml": "e0d730bc65f4fa26886d98c7a601dfb211961637f25bf5817211fe0e4012b760",
   "kuang2/kuang2-virus-backdoor.yaml": "fa72dee880f21c226a985a54668b39b4023de1a9af7365b09e6980334a3749df",
+  "kusabax/kusabax-animation-id-xss.yaml": "eec3be02e1f470eecbca161f72a51b3ad35b9407c6ea305007845edf45304fee",
   "kyocera/CVE-2022-1026.yaml": "2b31ae191ff4229bdd99a29ae29e1c33bcc046d5b4577f7560cb621133d629a3",
   "labwiki/index-from-parameter-xss.yaml": "1005ff26f99c8c22834786b601984005d59435575c830ddf7a29e7bae7b6339d",
   "labwiki/labwiki-recentchanges-page-no-xss.yaml": "87561be15586c78854456442a51829b43390c14a19071a3856705fe5cc19c6b6",
