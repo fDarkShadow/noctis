@@ -17,6 +17,7 @@ group "default" {
     "aardvark-topsites-mock",
     "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
+    "aastra-opencom-detect-mock",
     "aastra-telnet-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
@@ -31,6 +32,7 @@ group "default" {
     "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
+    "acti-devices-detect-mock",
     "activdesk-mock",
     "activehelper-livehelp-4513-mock",
     "activemq-0684-mock",
@@ -50,6 +52,7 @@ group "default" {
     "adaptbb-detect-mock",
     "adaptcms-mock",
     "adb-mock",
+    "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
     "admentor-mock",
@@ -150,6 +153,7 @@ group "default" {
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
+    "apc-ups-http-detect-mock",
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -1591,6 +1595,7 @@ group "default" {
     "lutron-telnet-mock",
     "luxcal-sqli-mock",
     "lyris-5188-mock",
+    "machform-detect-mock",
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
@@ -1684,6 +1689,7 @@ group "default" {
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
+    "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -3685,6 +3691,15 @@ target "aastra-opencom-1000-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aastra-opencom-detect-mock" {
+  name       = "aastra-opencom-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aastra-opencom-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aastra-opencom-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aastra-telnet-mock" {
   name       = "aastra-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3808,6 +3823,15 @@ target "acti-camera-mock" {
   context    = "../docker/acti-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acti-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acti-devices-detect-mock" {
+  name       = "acti-devices-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acti-devices-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acti-devices-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3979,6 +4003,15 @@ target "adb-mock" {
   context    = "../docker/adb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adb-mock:${variant}"]
+}
+
+target "adcon-a840-detect-mock" {
+  name       = "adcon-a840-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adcon-a840-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adcon-a840-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "adcon-a840-telnet-mock" {
@@ -4872,6 +4905,15 @@ target "apc-powerchute-xss-mock" {
   context    = "../docker/apc-powerchute-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-powerchute-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-ups-http-detect-mock" {
+  name       = "apc-ups-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-ups-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-ups-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17762,6 +17804,15 @@ target "lyris-5188-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "machform-detect-mock" {
+  name       = "machform-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/machform-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/machform-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "machform-mock" {
   name       = "machform-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18592,6 +18643,15 @@ target "metadot-session-sqli-mock" {
   context    = "../docker/metadot-session-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metadot-session-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meteocontrol-weblog-detect-mock" {
+  name       = "meteocontrol-weblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meteocontrol-weblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meteocontrol-weblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

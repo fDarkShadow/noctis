@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
+## aastra-opencom-detect-mock
+- aastra-opencom/aastra-opencom-detect
+
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
@@ -97,6 +100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## acti-camera-mock
 - acti/CVE-2017-3184
+
+## acti-devices-detect-mock
+- acti/acti-devices-detect
 
 ## activdesk-mock
 - activdesk/activdesk-search-xss
@@ -155,6 +161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## adb-mock
 - general/adb-service
+
+## adcon-a840-detect-mock
+- adcon-a840/adcon-a840-telemetry-gateway-detect
 
 ## adcon-a840-telnet-mock
 - adcon-a840/adcon-a840-telnet-default-adv
@@ -464,6 +473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apc-powerchute-xss-mock
 - apc/powerchute-security-applet-referrer-xss
+
+## apc-ups-http-detect-mock
+- apc/apc-ups-http-detect
 
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
@@ -4918,6 +4930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
+## machform-detect-mock
+- machform/machform-detect
+
 ## machform-mock
 - machform/CVE-2018-6410
 
@@ -5199,6 +5214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metadot-session-sqli-mock
 - metadot/metadot-session-key-sqli
+
+## meteocontrol-weblog-detect-mock
+- meteocontrol-weblog/meteocontrol-weblog-detect
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
