@@ -1,0 +1,10 @@
+---
+- name: "bigip-cookie-persistence — F5 BIG-IP cookie persistence backend address disclosure"
+  hosts: bigip_cookie_persistence
+  gather_facts: false
+  vars:
+    cve_id: "bigip-cookie-persistence"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bigip/bigip-cookie-persistence.yaml"
+  roles:
+    - common_docker
