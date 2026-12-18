@@ -562,6 +562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arecont-vision-nvr-mock
 - arecont-vision/arecont-vision-nvr-no-admin
 
+## argosoft-detect-mock
+- argosoft-mail-server/argosoft-http-detect
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 

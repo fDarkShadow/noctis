@@ -183,6 +183,7 @@
   "areca-raid/default-credentials.yaml": "ac1f64ef4ccb2d4b116e0ac37cdf9621ad80217741ec2920c10cdf3d7e23cfd6",
   "arecont-vision/arecont-vision-nvr-default-credentials.yaml": "2a5550567c3c42ba6c2aa789825aee39cab99eefa7a0125344f614b79cf1435d",
   "arecont-vision/arecont-vision-nvr-no-admin.yaml": "2ba30b3fc556a1772965ad0c971537724a9a91ad78ba56cc01b27657dcdd2f1c",
+  "argosoft-mail-server/argosoft-http-detect.yaml": "1af8595762dbaa3953d677d5574d88a084ffb390286209783df8d3322e8a75c7",
   "argus-surveillance-dvr/CVE-2018-15745.yaml": "3595762fc9e5f6f94caf7307bf2b8fcf97a744a701c52b43469ae94cc88c1576",
   "ariadne/ariadne-loader-system-xss.yaml": "f7167c42e894cffc46bd3871b00e904f3b225ab412e6e59e2cf52b4042ec1a8c",
   "arkeia/CVE-2014-2846.yaml": "7d929ad6ccdbe3fc7f259be4d9b73600a10e5a73d1383a241fc6c936902fc746",
