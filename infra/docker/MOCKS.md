@@ -7813,6 +7813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
 
+## security-txt-mock
+- general/security-txt-detect
+
 ## securitydbdata-xml-disclosure-mock
 - general/securitydbdata-xml-disclosure
 
