@@ -2823,7 +2823,7 @@
   "phreebooks/phreebooks-language-lfi.yaml": "57d85d5b20bfe1c32d355635e4ec30897ca377f39529b82f9c9cc49d61e3a1f7",
   "phreebooks/phreebooks-soap-db-lfi.yaml": "89bb7b25d975a6929ac94e2d8aaf953f7acfb52119a64fbf44ab981b63ff146e",
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
-  "pi-hole/pihole-dns-detect.yaml": "92fb5ce27c1a08b3f04b9699bdb096159c300a16a98d187ba3616d636962a25f",
+  "pi-hole/pihole-dns-detect.yaml": "db6f96dcd6280b94e12ac99cd7e0e61d12c2b1eea3ce7a303fc526fb0575ac12",
   "pineapp/CVE-2013-6827.yaml": "8fe93659f1e21268a47983d6c4a3d282b2fb524013a5b0aa87e327c75737f7a9",
   "pineapp/pineapp-ldapsyncnow-rce.yaml": "3654d216a7a283333d14b01065e552795108ac5a8c270538f871646f536c82c4",
   "pineapp/pineapp-livelog-command-injection.yaml": "072e21db66f174f8449de9a89e56e8568ee698fe472317b85dc2b09215a4cdc5",
