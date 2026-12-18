@@ -7,6 +7,8 @@ BWAF_MODE
   vuln     the page carries the markers
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
+  span     title-less page with the Barracuda span + bws_product link
+  echospan every path returns the span page (control must suppress it)
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -17,6 +19,9 @@ from mocklib import serve
 
 MODE = os.environ.get("BWAF_MODE", "patched")
 PAGE = "<html><head><title>Barracuda Web Application Firewall - Login</title><link rel=\"stylesheet\" href=\"/barracuda.css?v=12.1.0.012\"></head><body></body></html>"
+
+
+SPAN = "<html><body><span>Barracuda</span><a href=\"?a=bws_product\">Product</a></body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -33,6 +38,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        if MODE == "echospan":
+            return self._send(200, SPAN)
+        if MODE == "span" and path == "/cgi-mod/index.cgi":
+            return self._send(200, SPAN)
         if MODE == "echo":
             return self._send(200, PAGE)
         if path == "/cgi-mod/index.cgi":

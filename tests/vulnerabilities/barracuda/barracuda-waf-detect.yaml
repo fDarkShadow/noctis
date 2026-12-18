@@ -13,7 +13,7 @@ name: "Barracuda Web Application Firewall web interface detection"
 description: |
   Detects the Barracuda Web Application Firewall administration web interface.
 
-  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries "<title>Barracuda Web Application Firewall", while a request
+  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries either a title starting "Barracuda Web Application Firewall" or the Barracuda header span together with the bws_product link, while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
@@ -67,7 +67,7 @@ steps:
     code: |
       let b = if type_of(r.body) == "string" { r.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      #{ ok: r.status == 200 && (tolower(b).contains("<title>barracuda web application firewall") || (b.contains("<span>Barracuda</span>") && b.contains("a=bws_product"))) && ctl.status > 0 && !(tolower(c).contains("<title>barracuda web application firewall")) }
+      #{ ok: r.status == 200 && (tolower(b).contains("<title>barracuda web application firewall") || (b.contains("<span>Barracuda</span>") && b.contains("a=bws_product"))) && ctl.status > 0 && !(tolower(c).contains("<title>barracuda web application firewall") || (c.contains("<span>Barracuda</span>") && c.contains("a=bws_product"))) }
 
   - id: report
     action: match

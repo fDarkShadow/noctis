@@ -13,7 +13,7 @@ name: "Barracuda Web Filter web interface detection"
 description: |
   Detects the Barracuda Web Filter administration web interface.
 
-  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries "Web Filter: Welcome", while a request
+  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 with a BarracudaHTTP Server header and carries "Web Filter: Welcome", while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
