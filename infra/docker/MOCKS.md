@@ -2803,6 +2803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edimax-router-mock
 - edimax/CVE-2004-1791
 
+## edirectory-dhost-detect-mock
+- novell-edirectory/edirectory-dhost-detect
+
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868
 
