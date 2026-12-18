@@ -8842,6 +8842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
+## sangoma-sbc-detect-mock
+- sangoma-nsc/sangoma-sbc-detect
+
 ## santafox-mock
 - santafox/CVE-2010-3463
 
