@@ -8517,6 +8517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
+## rabbitmq-amqp-detect-mock
+- rabbitmq/rabbitmq-amqp-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -8587,6 +8590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reddoxx-traversal-mock
 - reddoxx/reddoxx-download-file-read
 
+## reddoxx-web-detect-mock
+- reddoxx/reddoxx-web-detect
+
 ## redis-mock
 - general/redis-unauthenticated
 - redis/CVE-2016-8339
@@ -8631,6 +8637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
+
+## reservo-detect-mock
+- reservo/reservo-detect
 
 ## resin-0281-mock
 - resin/CVE-2004-0281
@@ -8682,6 +8691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rlogin-detect-mock
+- rlogin/rlogin-detect
 
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss
