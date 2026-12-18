@@ -2977,6 +2977,7 @@ group "default" {
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
+    "simatic-scalance-http-detect-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
@@ -30477,6 +30478,15 @@ target "silverstripe-dev-build-mock" {
   context    = "../docker/silverstripe-dev-build-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silverstripe-dev-build-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simatic-scalance-http-detect-mock" {
+  name       = "simatic-scalance-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simatic-scalance-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simatic-scalance-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

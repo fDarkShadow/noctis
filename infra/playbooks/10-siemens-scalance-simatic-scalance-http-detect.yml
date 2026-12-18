@@ -1,0 +1,10 @@
+---
+- name: "simatic-scalance-http-detect — Siemens SIMATIC SCALANCE web interface detected"
+  hosts: scalance_detect
+  gather_facts: false
+  vars:
+    cve_id: "simatic-scalance-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/siemens-scalance/simatic-scalance-http-detect.yaml"
+  roles:
+    - common_docker

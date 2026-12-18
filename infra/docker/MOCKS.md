@@ -9166,6 +9166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstripe-dev-build-mock
 - silverstripe/dev-build-path-disclosure
 
+## simatic-scalance-http-detect-mock
+- siemens-scalance/simatic-scalance-http-detect
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
