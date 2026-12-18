@@ -2424,6 +2424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
+## dlink-dns-detect-mock
+- dlink-dns320/dlink-dns-detect
+
 ## dlink-dns-info-mock
 - dlink-dns320/dlink-dns-cgi-information-disclosure
 
@@ -2830,6 +2833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
+## efi-fiery-detect-mock
+- efi-fiery/efi-fiery-detect
+
 ## efront-1003-mock
 - efront/CVE-2010-1003
 
@@ -2931,6 +2937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## emc-esrs-detect-mock
 - emc-esrs/emc-esrs-detect
+
+## emc-mr-detect-mock
+- emc-mr/emc-mr-detect
 
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
