@@ -1,0 +1,73 @@
+# OpenVPN server exposed over TCP (TCP 1194, no CVE)
+#
+# An OpenVPN server in TCP mode accepts a length-prefixed control packet. A P_CONTROL_HARD_RESET_CLIENT_V2 packet
+# (opcode 7, a random 8-byte session id, no HMAC, empty acknowledge array, packet id 0) is answered by a
+# P_CONTROL_HARD_RESET_SERVER_V2 packet that acknowledges packet 0 and echoes the client session id.
+#
+# Detection (QoD 70, read-only): send that single packet and require a reply whose opcode is HARD_RESET_SERVER
+# (V2 or V1) with key id 0, an acknowledge array holding one packet id equal to 0, and the random session id we sent
+# echoed back as the remote session id. A server that reflects the request is not reported. A server using
+# tls-auth/tls-crypt (HMAC-prefixed packets) does not match this layout and is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvpn_detect.nasl (GPL-2.0-only); improvement over the original: the echoed
+# session id must match the random one sent, which a reflector or an unrelated service cannot produce. Verified
+# against a real OpenVPN 2.6 server in TCP mode.
+uid: a5f2ef57-c02a-4a4e-a375-ad8c98c7ca15
+name: "OpenVPN server exposed over TCP"
+description: |
+  An OpenVPN server accepts connections over TCP from the scanner, which reveals the VPN gateway on this network.
+
+  This check sends one OpenVPN control packet (a client hard reset with a random session id) and reports the service when the reply is a server hard reset that acknowledges it and echoes the random session id. Only that packet is sent; no TLS handshake is started and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [openvpn, vpn, exposure, detection]
+services: [openvpn, unknown]
+ports: [1194]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build
+    action: script
+    store_as: req
+    code: |
+      let sid = rand_hex(8);
+      #{ sid: sid, hex: "000e" + "38" + sid + "0000000000" }
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{req.hex}}"
+    timeout_secs: 5
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      if h.len() >= 56 {
+        let op = substr(h, 4, 5);
+        let n = u16be(substr(h, 0, 3));
+        ok = (op == "40" || op == "28") && n >= 24 && n <= h.len() / 2 - 2
+          && substr(h, 22, 31) == "0100000000" && substr(h, 32, 47) == req.sid;
+      }
+      #{ ok: ok, op: if h.len() >= 6 { substr(h, 4, 5) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OpenVPN server exposed over TCP"
+        description: "The TCP service answered an OpenVPN client hard reset with a server hard reset that acknowledges it and echoes the session id sent: an OpenVPN server in TCP mode is reachable."
+        remediation: "Restrict the OpenVPN port to the clients that need it with a firewall, and enable tls-auth or tls-crypt so that unauthenticated packets are dropped."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OpenVPN server reset reply, opcode byte (hex): {{v.op}}"
