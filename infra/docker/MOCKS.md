@@ -5402,6 +5402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-default-admin-password-mock
 - linksys/linksys-default-admin-password
 
+## linksys-detect-mock
+- linksys/linksys-device-detect
+
 ## linksys-ea2700-applycgi-lfi-mock
 - linksys/linksys-ea2700-apply-cgi-file-read
 
@@ -5493,6 +5496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logitech-media-server-detect-mock
 - logitech-media-server/logitech-media-server-detect
 
+## logitech-slimproto-detect-mock
+- logitech-media-server/logitech-slimproto-detect
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
@@ -5555,6 +5561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
+
+## lutron-detect-mock
+- lutron/lutron-detect
 
 ## lutron-quantum-7276-mock
 - lutron/CVE-2018-7276
@@ -5756,6 +5765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
 
+## master-ip-camera-detect-mock
+- master-ip-camera/master-ip-camera-detect
+
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
 
@@ -5879,6 +5891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## micollab-mock
 - micollab/CVE-2024-41713
+
+## microfocus-filr-admin-detect-mock
+- microfocus-filr/microfocus-filr-admin-detect
 
 ## microfocus-obr-22502-mock
 - microfocus-obr/CVE-2021-22502
