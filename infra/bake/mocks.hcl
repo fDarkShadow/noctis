@@ -2770,6 +2770,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitmq-amqp-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -2791,6 +2792,7 @@ group "default" {
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
+    "reddoxx-web-detect-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -2803,6 +2805,7 @@ group "default" {
     "reos-jobs-lang-lfi-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
+    "reservo-detect-mock",
     "resin-0281-mock",
     "resin-0399-mock",
     "resin-2032-mock",
@@ -2820,6 +2823,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
@@ -28605,6 +28609,14 @@ target "rabbitmq-9494-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rabbitmq-amqp-detect-mock" {
+  name       = "rabbitmq-amqp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-amqp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-amqp-detect-mock:${variant}"]
+}
+
 target "rabbitwiki-title-xss-mock" {
   name       = "rabbitwiki-title-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28793,6 +28805,15 @@ target "reddoxx-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reddoxx-web-detect-mock" {
+  name       = "reddoxx-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redis-mock" {
   name       = "redis-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28895,6 +28916,15 @@ target "reservo-5705-mock" {
   context    = "../docker/reservo-5705-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reservo-5705-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reservo-detect-mock" {
+  name       = "reservo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reservo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reservo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29048,6 +29078,14 @@ target "ritsblog-login-sqli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rlogin-detect-mock" {
+  name       = "rlogin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rlogin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rlogin-detect-mock:${variant}"]
 }
 
 target "rm-safetynet-snpfiltered-xss-mock" {
