@@ -1,0 +1,62 @@
+# Thin web server detection (no CVE)
+#
+# Thin is a Ruby web server that announces itself in the Server response header; exposing a development-grade server to untrusted networks aids fingerprinting.
+#
+# Detection (QoD 70, read-only): GET / ; the Server response header must be "thin", optionally followed by a version and codename (any status). Nothing is
+# sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL 2009/thin_webserver_detect.nasl (GPL-2.0-only);
+# the check is the same Server header test.
+uid: 9db94904-36d4-4d1c-b7fc-3b45423003b3
+name: "Thin web server detection"
+description: |
+  Detects the Thin Ruby web server through the Server header of the front page response.
+
+  This check requests / and reports the product when the Server response header of the reply is "thin" optionally
+  followed by a version number and release codename. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["thin", "ruby", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.status > 0 && type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: ereg("^thin( [0-9.]+)?( |$)", h), server: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Thin web server detection"
+        description: "The Server header of the response to / names the Thin web server: the product is reachable."
+        remediation: "Run Thin behind a hardened reverse proxy, do not expose it directly to untrusted networks and suppress version details where possible."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header of the response to /: {{v.server}}"
+      stop: true

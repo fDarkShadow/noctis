@@ -1519,6 +1519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-mse-detect-mock
+- cisco-mse/cisco-mse-detect
+
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
@@ -1531,6 +1534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-prime-collaboration-detect-mock
 - cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect
 
+## cisco-prime-dcnm-detect-mock
+- cisco-prime-dcnm/cisco-prime-dcnm-detect
+
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
 
@@ -1542,6 +1548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
+
+## cisco-small-business-router-detect-mock
+- cisco-rv/cisco-small-business-router-detect
 
 ## cisco-smart-install-mock
 - cisco-smart-install/CVE-2018-0171
@@ -9119,6 +9128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## theserver-mock
 - theserver/CVE-2002-2389
+
+## thin-webserver-detect-mock
+- thin/thin-webserver-detect
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
