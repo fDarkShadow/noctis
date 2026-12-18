@@ -2430,6 +2430,7 @@
   "oneorzero/index-path-xss.yaml": "4eb5d456741e6931bbae770cd8785e3235caf804447843b81af0a527015a050b",
   "online-grades/CVE-2009-2037.yaml": "1c75d2aa3436de018d2e0aff361a1a62d2a390064211c2703024687442c73e56",
   "op5-monitor/op5-monitor-license-welcome-rce.yaml": "6acc378def4ce21353f9f0889e9e34c669de9d4f4b1a39fa8606e48a9094b4a3",
+  "opac-kpwinsql/opac-kpwinsql-detect.yaml": "23ec56c00f30ba4fe813bd3c16d2af0e2597a67b83fbb2b30633dfd8c94dce0a",
   "opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli.yaml": "797e80abe027c5805612212acd7fb314221956d1f9322c6c25ffb39035a35f6b",
   "opc-ua/opcua-detect.yaml": "8a43cc0d7d8a64b10428158988901dab90fdfd72dd714fa4e2b3d2f3741933d9",
   "open-audit/open-audit-list-view-xss.yaml": "3a6231e58f1a467e8c7bab590a970a371c126b46857b3bc93d274f2474b91331",
