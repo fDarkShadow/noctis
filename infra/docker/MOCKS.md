@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 3com-nbx-1977-mock
 - 3com-nbx/CVE-2004-1977
 
+## 3com-officeconnect-mock
+- 3com-officeconnect/3com-officeconnect-vpn-firewall-detect
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
@@ -47,8 +50,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
+## aastra-opencom-detect-mock
+- aastra-opencom/aastra-opencom-detect
+
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
+
+## ab-ethernet-csp-mock
+- general/ab-ethernet-csp
 
 ## abantecart-limit-xss-mock
 - abantecart/abantecart-limit-xss
@@ -94,6 +103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## acti-camera-mock
 - acti/CVE-2017-3184
+
+## acti-devices-detect-mock
+- acti/acti-devices-detect
 
 ## activdesk-mock
 - activdesk/activdesk-search-xss
@@ -150,6 +162,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adb-mock
+- general/adb-service
+
+## adcon-a840-detect-mock
+- adcon-a840/adcon-a840-telemetry-gateway-detect
+
 ## adcon-a840-telnet-mock
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
@@ -169,8 +187,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
+## adobe-aem-detect-mock
+- adobe-aem/adobe-aem-detect
+
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
+
+## adobe-coldfusion-detect-mock
+- coldfusion/adobe-coldfusion-detect
 
 ## adpeeps-mock
 - adpeeps/CVE-2009-4939
@@ -191,11 +215,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## advantech-webaccess-detect-mock
+- advantech/advantech-webaccess-detect
+
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
+## aeromail-detect-mock
+- aeromail/aeromail-detect
+
 ## aerospike-info-mock
 - general/aerospike-info-service
+
+## aerospike-xdr-mock
+- general/aerospike-xdr
 
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
@@ -228,6 +261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
+## airplay-info-mock
+- general/airplay-info
+
 ## ajax-store-locator-download-lfi-mock
 - wordpress-ajax-store-locator/ajax-store-locator-download-lfi
 
@@ -253,6 +289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-detect-mock
+- akips/akips-detect
+
 ## akips-login-mock
 - akips/akips-login-username-command-injection
 
@@ -264,6 +303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alcatel-omniswitch-mock
 - alcatel-omniswitch/CVE-2002-1272
+
+## alcatel-omnivista-detect-mock
+- alcatel-omnivista/alcatel-omnivista-detect
 
 ## alcatel-omnivista-mock
 - alcatel-omnivista/CVE-2016-9796
@@ -334,11 +376,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-3948-mock
 - amcrest/CVE-2019-3948
 
+## amcrest-detect-mock
+- amcrest/amcrest-ip-camera-detect
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
 ## ampache-login-xss-mock
 - ampache/ampache-login-username-xss
+
+## amqp-mock
+- general/amqp-service
 
 ## amsi-download-mock
 - amsi/amsi-download-file-read
@@ -456,6 +504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-powerchute-xss-mock
 - apc/powerchute-security-applet-referrer-xss
 
+## apc-ups-http-detect-mock
+- apc/apc-ups-http-detect
+
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
@@ -482,6 +533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apphp-microblog-mock
 - apphp-microblog/apphp-microblog-index-php-injection
+
+## apple-tv-detect-mock
+- apple-tv/apple-tv-detect
 
 ## apprain-mock
 - apprain/CVE-2011-5228
@@ -510,6 +564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arecont-vision-nvr-mock
 - arecont-vision/arecont-vision-nvr-no-admin
+
+## argosoft-detect-mock
+- argosoft-mail-server/argosoft-http-detect
 
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
@@ -561,6 +618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asbru-cms-mock
 - asbru-cms/asbru-webinf-path-traversal
+
+## asbru-detect-mock
+- asbru-cms/asbru-detect
 
 ## asp-cms-mdb-mock
 - asp-cms/asp-cms-news-database-exposure
@@ -656,6 +716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atutor-acontent-lfi-mock
 - atutor-acontent/atutor-acontent-lti-local-file-inclusion
 
+## atutor-detect-mock
+- atutor/atutor-detect
+
 ## atutor-mock
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
@@ -702,6 +765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
+
+## avtech-detect-mock
+- avtech/avtech-device-detect
 
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
@@ -1401,6 +1467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-server-mock
 - general/citrix-ica-server-detect
 
+## citrix-netscaler-detect-mock
+- netscaler/citrix-netscaler-detect
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 
@@ -2051,6 +2120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discloser-mock
 - discloser/CVE-2009-4719
 
+## discourse-detect-mock
+- discourse/discourse-detect
+
 ## discuz-mock
 - discuz/CVE-2005-2614
 
@@ -2468,6 +2540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
+
+## easyio-signin-mock
+- easyio/easyio-detect
 
 ## easyphp-phpinfo-exposure-mock
 - easyphp/easyphp-phpinfo-exposure
@@ -3093,6 +3168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## froxlor-mock
 - froxlor/CVE-2015-5959
 
+## fsp-service-mock
+- general/fsp-service
+
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
 
@@ -3102,6 +3180,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftp-mock
 - general/CVE-1999-0527
 - general/ftp-anonymous
+
+## ftp-sanity-mock
+- general/ftp-bad-command-sequence
+- general/ftp-no-command-answers
 
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
@@ -4900,6 +4982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
+## machform-detect-mock
+- machform/machform-detect
+
 ## machform-mock
 - machform/CVE-2018-6410
 
@@ -5097,6 +5182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
 
+## mdaemon-detect-mock
+- alt-n-mdaemon/mdaemon-detect
+
 ## mdpro-mock
 - mdpro/CVE-2009-2618
 
@@ -5181,6 +5269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metadot-session-sqli-mock
 - metadot/metadot-session-key-sqli
+
+## meteocontrol-weblog-detect-mock
+- meteocontrol-weblog/meteocontrol-weblog-detect
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
@@ -6245,6 +6336,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
 
+## openmeetings-services-detect-mock
+- openmeetings/openmeetings-services-detect
+
 ## openmrs-mock
 - openmrs/CVE-2014-8071
 - openmrs/CVE-2018-19276
@@ -6922,6 +7016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpfaber-cms-mock
 - phpfaber-cms/CVE-2009-4382
+
+## phpfinance-detect-mock
+- phpfinance/phpfinance-detect
 
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion

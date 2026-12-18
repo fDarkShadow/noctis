@@ -1,0 +1,55 @@
+# Allen-Bradley Ethernet (CSP) service exposed (TCP 2222)
+#
+# AB Ethernet, also called CSP, is the protocol Allen-Bradley software such as RSLinx uses to talk to its PLCs. A host
+# that answers it on TCP 2222 hands out a session ID to any client, so an industrial controller (or a gateway in front
+# of one) is reachable from the network without authentication.
+#
+# Detection (QoD 70, read-only): send the 28-byte CSP session-register request and look for a reply that starts with
+# 02 01 (register-session reply). No tag is read or written.
+#
+# Ported from OpenVAS/Greenbone NVT gb_ab_ethernet_detect.nasl (GPL-2.0-only).
+uid: d877a4d3-ee8c-49f3-9b04-0110cca0ce90
+name: "Allen-Bradley Ethernet (CSP) service exposed (TCP 2222)"
+description: |
+  An Allen-Bradley Ethernet (CSP) service listens on TCP port 2222. CSP is used by Rockwell/Allen-Bradley software such
+  as RSLinx to communicate with PLCs and has no authentication, so exposing it lets anyone on the network reach the
+  controller.
+
+  This check sends one 28-byte session-register request and reports the issue when the service replies with the
+  register-session answer (the reply starts with 02 01) and a session ID. No data is read from or written to a PLC.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [allen-bradley, rockwell, csp, ics, exposure]
+services: [csp]
+ports: [2222]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rockwellautomation.com/en-us/products/software/factorytalk/designsuite/rslinx.html"
+# Source: OpenVAS/Greenbone NASL gb_ab_ethernet_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: register
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "01010000000000000000000000040005000000000000000000000000"
+    store_as: csp
+
+  - id: report
+    action: match
+    source: csp.response_hex
+    # register-session reply: 02 01, then at least the 4-byte session ID at offset 4
+    pattern: "^0201[0-9a-f]{12}"
+    condition: "csp.connected == true && type_of(csp.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Allen-Bradley Ethernet (CSP) service exposed (TCP 2222)"
+        description: "The TCP service answered the CSP session-register request with a register-session reply (02 01) and a session ID, so an Allen-Bradley Ethernet (CSP) service is reachable without authentication."
+        remediation: "Do not expose TCP 2222 to untrusted networks: firewall the PLC or gateway and reach it through a VPN or an industrial DMZ."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP reply to the CSP register request (hex): {{csp.response_hex}}"

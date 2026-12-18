@@ -1,0 +1,85 @@
+# ACTi device web interface exposed (no CVE)
+#
+# The web configurator of an ACTi camera / video device is served on the web port. Finding it tells an operator which device is exposed to the scanned network.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "<title>Web Configurator</title>" and "/live/live_layout.htm". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_acti_devices_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: a38651f8-ef3f-4020-a823-acc158542d17
+name: "ACTi device web interface exposed"
+description: |
+  The web configurator of an ACTi device (IP camera or video encoder) is reachable from the scanner, so the device is exposed to the network and can be fingerprinted by anyone.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "<title>Web Configurator</title>" and "/live/live_layout.htm", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["acti", "camera", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Web Configurator</title>") && b.contains("/live/live_layout.htm") && ctl.status > 0 && !(c.contains("<title>Web Configurator</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ACTi device web interface exposed"
+        description: "/ returned the ACTi Web Configurator page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the ACTi Web Configurator markers; a random absent path did not"
+      stop: true

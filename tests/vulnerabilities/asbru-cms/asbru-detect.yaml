@@ -1,0 +1,70 @@
+# Asbru Web Content Management System detection — no CVE
+#
+# Asbru WCM serves its landing page from index.jsp, in the web root or under /asbru or /wcm, with a heading
+# "Asbru Web Content Management" and a link to the vendor site www.asbrusoft.com.
+#
+# Detection (QoD 70): for each of the web root, /asbru and /wcm, GET {dir}/index.jsp must answer 2xx with
+# ">Asbru Web Content Management...<" and "www.asbrusoft.com" in the body.
+#
+# Ported from OpenVAS/Greenbone NVT gb_asbru_web_content_mgnt_sys_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: 22371453-879b-4cc1-ba21-f3cf3d657b6e
+name: "Asbru Web Content Management System detected"
+description: |
+  An Asbru Web Content Management System is reachable from the scanner. Its index.jsp page carries
+  the "Asbru Web Content Management" heading and a link to the vendor site, which identifies the
+  product and shows that the application is exposed to this network.
+
+  For the web root, /asbru and /wcm the test sends one GET request for index.jsp and reports the
+  product when the reply is a 2xx page carrying both markers. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [asbru, wcm, cms, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.asbrusoft.com/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/asbru", "/wcm"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ hit: page.status >= 200 && page.status < 300 && ereg(">Asbru Web Content Management.*<", b) && b.contains("www.asbrusoft.com") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Asbru Web Content Management System detected"
+        description: "{{dir}}/index.jsp returned the Asbru Web Content Management page: the Asbru application is reachable."
+        remediation: "Restrict access to the Asbru Web Content Management System to the users who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.jsp returned the Asbru Web Content Management page on port {{port}}"
+      stop: true
