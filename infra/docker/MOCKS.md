@@ -5156,6 +5156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
 
+## kerberos-tcp-detect-mock
+- general/kerberos-kdc-detect-tcp
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 
