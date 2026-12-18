@@ -1,0 +1,10 @@
+---
+- name: "manx-admin-login-path-xss — Manx admin login path XSS"
+  hosts: manx_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "manx-admin-login-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manx/manx-admin-login-path-xss.yaml"
+  roles:
+    - common_docker

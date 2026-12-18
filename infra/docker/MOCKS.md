@@ -4950,6 +4950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
+## manx-login-xss-mock
+- manx/manx-admin-login-path-xss
+
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
 
