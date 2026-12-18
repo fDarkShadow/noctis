@@ -83,9 +83,9 @@ steps:
     on_match:
       finding:
         title: "Sony Network Camera (SNC) web interface detected"
-        description: "/command/inquiry.cgi?inqjs=sysinfo returned the camera system information or a Sony Network Camera authentication realm, while a random absent path did not: the web interface is reachable."
+        description: "/command/inquiry.cgi?inqjs=sysinfo returned the camera system information or a Sony Network Camera authentication realm (for the system information variables, a random absent path did not return them): the web interface is reachable."
         remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /command/inquiry.cgi?inqjs=sysinfo returned a ModelName/SoftVersion/TitleBar variable or a Sony Network Camera SNC realm; a random absent path did not"
+        evidence: "GET /command/inquiry.cgi?inqjs=sysinfo returned a ModelName/SoftVersion/TitleBar variable or a Sony Network Camera SNC realm; for the variables, a random absent path did not return them"
       stop: true
