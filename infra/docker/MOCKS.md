@@ -472,6 +472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
+## appweb-ejs-xss-mock
+- mbedthis-appweb/appweb-ejs-path-xss
+
 ## aproxengine-include-mock
 - aproxengine/aproxengine-v6-vulnerable-release
 

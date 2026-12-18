@@ -152,6 +152,7 @@ group "default" {
     "apprain-mock",
     "appserv-appservlang-mock",
     "appweb-3008-mock",
+    "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
     "areca-raid-default-credentials-mock",
@@ -4819,6 +4820,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appweb-ejs-xss-mock" {
+  name       = "appweb-ejs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appweb-ejs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appweb-ejs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
