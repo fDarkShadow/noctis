@@ -1446,6 +1446,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
 
+## cisco-ace-detect-mock
+- cisco-ace/cisco-ace-detect
+
+## cisco-apic-detect-mock
+- cisco-apic/cisco-apic-detect
+
 ## cisco-apic-em-detect-mock
 - cisco-apic-em/cisco-apic-em-detect
 
@@ -1473,6 +1479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-csm-default-creds-mock
 - cisco-csm/cisco-csm-default-web-credentials
+
+## cisco-csm-detect-mock
+- cisco-csm/cisco-csm-detect
 
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
@@ -1510,6 +1519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-mse-detect-mock
+- cisco-mse/cisco-mse-detect
+
 ## cisco-nam-detect-mock
 - cisco-nam/cisco-nam-detect
 
@@ -1521,6 +1533,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
+
+## cisco-prime-collaboration-detect-mock
+- cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect
+
+## cisco-prime-dcnm-detect-mock
+- cisco-prime-dcnm/cisco-prime-dcnm-detect
 
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
@@ -1534,12 +1552,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
 
+## cisco-small-business-router-detect-mock
+- cisco-rv/cisco-small-business-router-detect
+
 ## cisco-smart-install-mock
 - cisco-smart-install/CVE-2018-0171
 - cisco-smart-install/smart-install-protocol-misuse
 
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
+
+## cisco-ucs-central-detection-mock
+- cisco-ucs/cisco-ucs-central-detection
 
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
@@ -9104,6 +9128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## theserver-mock
 - theserver/CVE-2002-2389
+
+## thin-webserver-detect-mock
+- thin/thin-webserver-detect
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
