@@ -1,0 +1,10 @@
+---
+- name: "pihole-dns-detect — Pi-hole DNS server detection"
+  hosts: pihole_detect
+  gather_facts: false
+  vars:
+    cve_id: "pihole-dns-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pi-hole/pihole-dns-detect.yaml"
+  roles:
+    - common_docker

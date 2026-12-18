@@ -2642,6 +2642,7 @@ group "default" {
     "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pihole-dns-detect-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -2721,6 +2722,7 @@ group "default" {
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-4854-mock",
+    "projectsend-detect-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -27464,6 +27466,14 @@ target "pie-register-7377-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pihole-dns-detect-mock" {
+  name       = "pihole-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
+}
+
 target "pineapp-4067-mock" {
   name       = "pineapp-4067-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28160,6 +28170,15 @@ target "projectsend-4854-mock" {
   context    = "../docker/projectsend-4854-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/projectsend-4854-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "projectsend-detect-mock" {
+  name       = "projectsend-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
