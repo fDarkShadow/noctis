@@ -1477,6 +1477,7 @@
   "ibm-director/CVE-2009-0880.yaml": "bb59c389f1248b507fa198291c67e725e9b72f1c79889a661f6052be12e2bf33",
   "ibm-gcm/CVE-2014-3080.yaml": "a187df4d5619b5789f58952e68ecdbf943f045126244a4dbf80371aa7c685208",
   "ibm-gcm/default-credentials.yaml": "b78fd1a7539af1d1b167a85b2c492a5fe8c30b13527e7b0e4adbd46f518ce8bf",
+  "ibm-gcm/ibm-gcm-http-detect.yaml": "070c923551f3d93371c3501e011b6242d9b93c121cda9fc2d84bbace57119640",
   "ibm-http-server/CVE-2011-1360.yaml": "90afaa784f1d6676989c10061d568de4ac99bf1feea0bf1ebbf0d4eb4da1e142",
   "ibm-http-server/ibm-http-server-slash-source-disclosure.yaml": "46cd2329f60be34db0f6bc2b8a84b843882943a68ce2cd15b659de437908ecd9",
   "ibm-lotus-sametime/CVE-2011-1038.yaml": "23a1d7f85c2708ed13ab10183021a91dd508848737164d4585db732aac39c2fc",

@@ -4155,6 +4155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-gcm-default-credentials-mock
 - ibm-gcm/default-credentials
 
+## ibm-gcm-detect-mock
+- ibm-gcm/ibm-gcm-http-detect
+
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
 

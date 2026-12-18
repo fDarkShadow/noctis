@@ -1343,6 +1343,7 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-default-credentials-mock",
+    "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
@@ -15697,6 +15698,15 @@ target "ibm-gcm-default-credentials-mock" {
   context    = "../docker/ibm-gcm-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-gcm-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-gcm-detect-mock" {
+  name       = "ibm-gcm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-gcm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-gcm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
