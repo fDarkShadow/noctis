@@ -3486,6 +3486,7 @@
   "tinyweb/CVE-2003-1510.yaml": "172e6b2327195288b0581b47ea1b103c611de08cf1f14db7c8bb3ae39d41e68c",
   "tinywebgallery/tinywebgallery-admin-xss-lfi.yaml": "3949c85906a032f1c173d83e739fce62770e18aa32b1048ca7d98084bf9e88ee",
   "todoyu/jscalendar-test-xss.yaml": "8a4d74397c3bb6f9a4d4a6a7b7569f4f916688a3158dafb556bfb2761f89bdc2",
+  "todoyu/todoyu-detect.yaml": "6d70346ba9dc61649555ce1ba9b9936e19dffc0cfc46cf97c6487f74a4515e15",
   "tomatocart/CVE-2012-5907.yaml": "44018861a5b862d780e7b3476959d8386cd4bd7a2af8a6a35613c7d972974dd2",
   "tomatocart/CVE-2014-3830.yaml": "288e0e6cf3b5befac93b9db2c5ecf7b39742ecc78996bf973dedb498d341171e",
   "tomcat/CVE-2002-0682.yaml": "99cc13bbc49ef0d9160e981f16bedbd8477ddd6ec539ccefab16ff456065fb84",

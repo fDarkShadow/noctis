@@ -3280,6 +3280,7 @@ group "default" {
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
+    "todoyu-detect-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
@@ -33201,6 +33202,15 @@ target "tls-sweet32-mock" {
   context    = "../docker/tls-sweet32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-sweet32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "todoyu-detect-mock" {
+  name       = "todoyu-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/todoyu-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/todoyu-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
