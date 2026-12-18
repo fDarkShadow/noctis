@@ -3764,6 +3764,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## graylog-default-credentials-mock
 - graylog/graylog-default-credentials
 
+## graylog-detect-mock
+- graylog/graylog-rest-api-detect
+- graylog/graylog-web-detect
+
 ## green-packet-router-mock
 - green-packet/green-packet-router-ping-command-injection
 

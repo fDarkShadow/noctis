@@ -1,0 +1,110 @@
+# Graylog REST API detection — no CVE
+#
+# The Graylog REST API (port 9000 on 4.x and later behind /api, 12900 on 2.x) answers GET /system/cluster/node with
+# a JSON object carrying "cluster_id" and "is_master" and an X-Graylog-Node-ID header; the API root /api/ also
+# returns a JSON object with "cluster_id".
+#
+# Detection (QoD 70, read-only): GET /system/cluster/node returns a body with "cluster_id" and "is_master" and an
+# X-Graylog-Node-ID header, or GET /api/ returns a body with "cluster_id". A random absent path must not carry
+# "cluster_id". Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NVT gb_graylog_rest_api_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: fc6c4298-7604-4bce-bbd1-b89b98ffbece
+name: "Graylog REST API detected"
+description: |
+  The Graylog log management REST API is reachable from the scanner. Its cluster node endpoint returns a JSON
+  object with the cluster ID and master flag together with an X-Graylog-Node-ID header (the API root also returns
+  the cluster ID), which identifies the product and shows that the API is exposed to this network.
+
+  The test requests /system/cluster/node and /api/ and reports Graylog when one of them returns HTTP 200 with the
+  expected markers, while a request for a random absent path does not carry the cluster ID. Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [graylog, logging, rest-api, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-node
+    action: set_var
+    var_name: node
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-api
+    action: set_var
+    var_name: api
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-node
+    action: http_request
+    method: GET
+    path: "/system/cluster/node"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: node
+
+  - id: probe-api
+    action: http_request
+    method: GET
+    path: "/api/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: api
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let nb = if type_of(node.body) == "string" { node.body } else { "" };
+      let ab = if type_of(api.body) == "string" { api.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let k = "\"cluster_id\":";
+      let id = if type_of(node.headers) == "map" && node.headers.contains("x-graylog-node-id") { node.headers["x-graylog-node-id"] } else { "" };
+      let via_node = node.status == 200 && id != "" && nb.contains(k) && nb.contains("is_master");
+      let via_api = api.status == 200 && ab.contains(k);
+      #{ ok: (via_node || via_api) && ctl.status > 0 && !c.contains(k), url: if via_node { "/system/cluster/node" } else { "/api/" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Graylog REST API detected"
+        description: "{{v.url}} returned the Graylog cluster information, while a random absent path did not: the Graylog REST API is reachable."
+        remediation: "Restrict access to the Graylog REST API to the networks and hosts that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.url}} returned the Graylog cluster ID on port {{port}}"
+      stop: true
