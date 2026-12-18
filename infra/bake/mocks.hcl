@@ -24589,6 +24589,7 @@ target "openvas-oap-detect-mock" {
   context    = "../docker/openvas-oap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openvpn-as-detect-mock" {
