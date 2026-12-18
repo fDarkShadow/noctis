@@ -32,6 +32,8 @@ body {
 }
 a { color: var(--sky); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text must not rely on colour alone (Lighthouse link-in-text-block). */
+section p a:not(.btn):not(.badge-new) { text-decoration: underline; text-decoration-color: rgba(56, 189, 248, .5); text-underline-offset: 3px; }
 code, pre { font-family: var(--mono); }
 img { max-width: 100%; }
 
