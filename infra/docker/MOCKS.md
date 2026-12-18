@@ -268,6 +268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-detect-mock
+- akips/akips-detect
+
 ## akips-login-mock
 - akips/akips-login-username-command-injection
 
