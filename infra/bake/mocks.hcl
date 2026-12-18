@@ -629,6 +629,7 @@ group "default" {
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
+    "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
@@ -9228,6 +9229,15 @@ target "crestron-airmedia-3929-mock" {
   context    = "../docker/crestron-airmedia-3929-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crestron-airmedia-3929-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crestron-airmedia-detection-mock" {
+  name       = "crestron-airmedia-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crestron-airmedia-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crestron-airmedia-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
