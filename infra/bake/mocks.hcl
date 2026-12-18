@@ -976,6 +976,7 @@ group "default" {
     "epmd-detect-mock",
     "epmm-mock",
     "epractize-showimg-mock",
+    "epson-printer-detection-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
@@ -1035,6 +1036,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "f5-bigiq-detect-mock",
+    "f5-enterprise-manager-detect-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -1236,6 +1238,7 @@ group "default" {
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
+    "hnap-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
     "home-folder-ssh-mock",
@@ -12388,6 +12391,15 @@ target "epractize-showimg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "epson-printer-detection-mock" {
+  name       = "epson-printer-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epson-printer-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epson-printer-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "erlang-otp-ssh-mock" {
   name       = "erlang-otp-ssh-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12913,6 +12925,15 @@ target "f5-bigiq-detect-mock" {
   context    = "../docker/f5-bigiq-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-bigiq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-enterprise-manager-detect-mock" {
+  name       = "f5-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14711,6 +14732,15 @@ target "hisilicon-telnet-mock" {
   context    = "../docker/hisilicon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hnap-detect-mock" {
+  name       = "hnap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hnap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hnap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

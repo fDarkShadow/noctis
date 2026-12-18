@@ -1,0 +1,10 @@
+---
+- name: "epson-printer-detection — Epson network printer web interface detection"
+  hosts: epson_detect
+  gather_facts: false
+  vars:
+    cve_id: "epson-printer-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/epson-printer/epson-printer-detection.yaml"
+  roles:
+    - common_docker

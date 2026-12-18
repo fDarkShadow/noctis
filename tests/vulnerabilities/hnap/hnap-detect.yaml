@@ -1,0 +1,101 @@
+# Home Network Administration Protocol (HNAP) detection (no CVE)
+#
+# HNAP is the SOAP management protocol of many consumer routers, cameras and NAS devices (Cisco/Linksys, D-Link ...).
+# The device answers a GetDeviceSettings call on /HNAP1/ with a SOAP envelope that lists its supported SOAPActions.
+#
+# Detection (QoD 70, read-only): POST /HNAP1/ with the GetDeviceSettings SOAP request must return HTTP 200 with
+# "soap:Envelope", "SOAPActions" and "http://purenetworks.com/HNAP1". Control: the same POST to a random absent path
+# must not carry those markers (a server answering every POST with the envelope is not reported). Nothing is changed
+# on the target; GetDeviceSettings is a read-only HNAP call.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hnap_detect.nasl (GPL-2.0-only); the /HNAP1/ request and its three reply markers
+# are taken from it. Differences: the NASL only calls /HNAP1/ when the front page mentions /Login.html - this check
+# probes /HNAP1/ directly, so devices with another front page are found too; the vendor-specific /DHMAPI/ fallback
+# (its success criterion is cut off in the reference) is not probed; an HTTP 200 requirement and an absent-path
+# control request were added.
+uid: e57e9f03-a95c-45a8-a6f8-84687022695d
+name: "Home Network Administration Protocol (HNAP) detection"
+description: |
+  Detects devices that expose the Home Network Administration Protocol (HNAP) management interface.
+
+  This check sends the read-only HNAP GetDeviceSettings SOAP request to /HNAP1/ and reports the service when the reply is
+  HTTP 200 and carries the SOAP envelope, the SOAPActions list and the HNAP namespace, while the same request to a random
+  absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["hnap", "soap", "router", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/HNAP1/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: '"http://purenetworks.com/HNAP1/GetDeviceSettings"'
+      X-Requested-With: "XMLHttpRequest"
+    body: '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetDeviceSettings xmlns="http://purenetworks.com/HNAP1/" /></soap:Body></soap:Envelope>'
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: '"http://purenetworks.com/HNAP1/GetDeviceSettings"'
+      X-Requested-With: "XMLHttpRequest"
+    body: '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetDeviceSettings xmlns="http://purenetworks.com/HNAP1/" /></soap:Body></soap:Envelope>'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("soap:Envelope") && b.contains("SOAPActions") && b.contains("http://purenetworks.com/HNAP1") && ctl.status > 0 && !c.contains("SOAPActions") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Home Network Administration Protocol (HNAP) detection"
+        description: "POST /HNAP1/ with the read-only GetDeviceSettings request returned a SOAP envelope with the SOAPActions list and the HNAP namespace, while the same request to a random absent path did not: the device exposes HNAP."
+        remediation: "Restrict access to the HNAP management interface to trusted networks, disable it when unused and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /HNAP1/ GetDeviceSettings returned HTTP 200 with soap:Envelope, SOAPActions and the HNAP namespace; a random absent path did not"
+      stop: true
