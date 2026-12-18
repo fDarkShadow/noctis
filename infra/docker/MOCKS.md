@@ -9485,6 +9485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
+## webgrind-index-xss-mock
+- webgrind/webgrind-index-datafile-xss
+
 ## webgrind-mock
 - webgrind/CVE-2018-12909
 
