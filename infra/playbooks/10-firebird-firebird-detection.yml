@@ -1,0 +1,10 @@
+---
+- name: "firebird-detection — Firebird / InterBase database server running"
+  hosts: firebird_detection
+  gather_facts: false
+  vars:
+    cve_id: "firebird-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/firebird/firebird-detection.yaml"
+  roles:
+    - common_docker

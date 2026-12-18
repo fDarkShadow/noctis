@@ -23,6 +23,7 @@ group "default" {
     "accellion-fta-mock",
     "acemanager-mock",
     "achecker-4501-mock",
+    "achievo-detect-mock",
     "achievo-xss-mock",
     "acidcat-cms-mock",
     "acontent-mock",
@@ -400,9 +401,12 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "chargen-0639-mock",
+    "checkpoint-fw1-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
+    "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
+    "cheops-ng-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "chillycms-mock",
@@ -425,6 +429,7 @@ group "default" {
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
+    "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
     "cisco-pix-pfm-mock",
@@ -444,6 +449,7 @@ group "default" {
     "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
     "citrix-ica-browser-mock",
+    "citrix-ica-server-mock",
     "citrix-netscaler-detect-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
@@ -457,6 +463,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "clearswift-mimesweeper-mock",
     "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -586,6 +593,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
     "cwp-44877-mock",
@@ -619,6 +627,7 @@ group "default" {
     "db4web-mock",
     "db4web-relay-mock",
     "dbman-mock",
+    "dcerpc-epmapper-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
     "dd-wrt-info-live-mock",
@@ -814,6 +823,7 @@ group "default" {
     "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
+    "egd-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -1632,6 +1642,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mcafee-epo-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -2860,6 +2871,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
+    "threecx-phone-system-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -3713,6 +3725,15 @@ target "achecker-4501-mock" {
   context    = "../docker/achecker-4501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/achecker-4501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "achievo-detect-mock" {
+  name       = "achievo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achievo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achievo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7090,6 +7111,14 @@ target "chargen-0639-mock" {
   tags       = ["noctis/chargen-0639-mock:${variant}"]
 }
 
+target "checkpoint-fw1-detect-mock" {
+  name       = "checkpoint-fw1-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-fw1-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-fw1-detect-mock:${variant}"]
+}
+
 target "checkpoint-mock" {
   name       = "checkpoint-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7107,6 +7136,15 @@ target "checkpoint-securemote-mock" {
   tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
+target "checkpoint-secureplatform-mock" {
+  name       = "checkpoint-secureplatform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-secureplatform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-secureplatform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "checkpoint-web-admin-mock" {
   name       = "checkpoint-web-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7114,6 +7152,14 @@ target "checkpoint-web-admin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cheops-ng-mock" {
+  name       = "cheops-ng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cheops-ng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cheops-ng-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
@@ -7314,6 +7360,15 @@ target "cisco-hyperflex-1498-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-ids-dm-mock" {
+  name       = "cisco-ids-dm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ids-dm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ids-dm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-ios-ftp-mock" {
   name       = "cisco-ios-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7483,6 +7538,14 @@ target "citrix-ica-browser-mock" {
   tags       = ["noctis/citrix-ica-browser-mock:${variant}"]
 }
 
+target "citrix-ica-server-mock" {
+  name       = "citrix-ica-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-ica-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-ica-server-mock:${variant}"]
+}
+
 target "citrix-netscaler-detect-mock" {
   name       = "citrix-netscaler-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7597,6 +7660,15 @@ target "clearsite-mock" {
   context    = "../docker/clearsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clearsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clearswift-mimesweeper-mock" {
+  name       = "clearswift-mimesweeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearswift-mimesweeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearswift-mimesweeper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8758,6 +8830,14 @@ target "cutenews-search-path-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cvs-pserver-mock" {
+  name       = "cvs-pserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cvs-pserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cvs-pserver-mock:${variant}"]
+}
+
 target "cvsweb-detect-mock" {
   name       = "cvsweb-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9051,6 +9131,14 @@ target "dbman-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dbman-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dcerpc-epmapper-mock" {
+  name       = "dcerpc-epmapper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcerpc-epmapper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcerpc-epmapper-mock:${variant}"]
 }
 
 target "dcp-portal-2511-mock" {
@@ -10797,6 +10885,14 @@ target "eftp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egd-mock" {
+  name       = "egd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egd-mock:${variant}"]
 }
 
 target "egroupware-jscalendar-xss-mock" {
@@ -18116,6 +18212,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-epo-console-mock" {
+  name       = "mcafee-epo-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-epo-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-epo-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29099,6 +29204,15 @@ target "thomson-twg-mock" {
   context    = "../docker/thomson-twg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thomson-twg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "threecx-phone-system-mock" {
+  name       = "threecx-phone-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/threecx-phone-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/threecx-phone-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

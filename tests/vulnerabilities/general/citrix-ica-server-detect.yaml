@@ -1,0 +1,58 @@
+# Citrix ICA server (TCP 1494) exposed
+#
+# A Citrix server (Presentation Server / XenApp / XenDesktop) sends an "ICA" greeting as soon as a client connects to TCP 1494.
+# Seeing it means a remote application / desktop gateway is reachable from the network.
+#
+# Detection (QoD 70, read-only): connect to the citrix-ica service (also tried on TCP 1494 whatever the discovered service name),
+# read the greeting the server sends first and look for "ICA" in it. Nothing is sent.
+#
+# Ported from OpenVAS/Greenbone NVT citrix_server_detect.nasl (GPL-2.0-only).
+uid: 5f62cc26-428a-406f-aa5d-48d11a8e8270
+name: "Citrix ICA server exposed (TCP 1494)"
+description: |
+  A Citrix server (Presentation Server, XenApp or XenDesktop) listens on TCP port 1494 and greets every client with a
+  banner containing "ICA" (Independent Computing Architecture). Its presence shows that a remote application and desktop
+  service is reachable from the network.
+
+  This check only connects to the port, reads the greeting the server sends first and reports the issue when it contains
+  "ICA". Nothing is sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [citrix, ica, remote-access, exposure]
+services: [citrix-ica]
+ports: [1494]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.citrix.com/"
+# Source: OpenVAS/Greenbone NASL citrix_server_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: greet
+    action: tcp_open
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    handle: ica
+    store_as: ica
+
+  - id: close
+    action: tcp_close
+    handle: ica
+
+  - id: report
+    action: match
+    source: ica.banner
+    pattern: "ICA"
+    condition: "ica.connected == true && type_of(ica.banner) == \"string\""
+    on_match:
+      finding:
+        title: "Citrix ICA server exposed (TCP 1494)"
+        description: "The TCP service greeted the client with a banner containing \"ICA\", which shows that a Citrix server (Presentation Server / XenApp / XenDesktop) is reachable."
+        remediation: "Restrict TCP 1494 to the networks that need Citrix access, or put the service behind a gateway or VPN."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Greeting: {{ica.banner}}"

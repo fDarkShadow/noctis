@@ -69,6 +69,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
+## achievo-detect-mock
+- achievo/achievo-detect
+
 ## achievo-xss-mock
 - achievo/login-query-string-xss
 
@@ -1241,14 +1244,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## checkpoint-fw1-detect-mock
+- checkpoint/checkpoint-fw1-secureremote-detect
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
 ## checkpoint-securemote-mock
 - checkpoint/CVE-2001-1303
 
+## checkpoint-secureplatform-mock
+- checkpoint/secureplatform-detect
+
 ## checkpoint-web-admin-mock
 - checkpoint/checkpoint-open-web-admin
+
+## cheops-ng-mock
+- general/cheops-ng-agent
 
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
@@ -1318,6 +1330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-hyperflex-1498-mock
 - cisco-hyperflex/CVE-2021-1498
 
+## cisco-ids-dm-mock
+- cisco-ids/cisco-ids-device-manager-detection
+
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
 
@@ -1377,6 +1392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-browser-mock
 - citrix-ica-browser/citrix-published-applications-enumeration
 
+## citrix-ica-server-mock
+- general/citrix-ica-server-detect
+
 ## citrix-netscaler-detect-mock
 - netscaler/citrix-netscaler-detect
 
@@ -1415,6 +1433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clearsite-mock
 - clearsite/CVE-2009-3306
+
+## clearswift-mimesweeper-mock
+- clearswift-mimesweeper/clearswift-mimesweeper-detect
 
 ## cleartext-login-mock
 - general/http-cleartext-credentials-submit
@@ -1809,6 +1830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cvs-pserver-mock
+- general/cvs-pserver
+
 ## cvsweb-detect-mock
 - viewcvs/cvsweb-detection
 
@@ -1908,6 +1932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dbman-mock
 - dbman/CVE-2000-0381
+
+## dcerpc-epmapper-mock
+- general/dcerpc-endpoint-mapper
 
 ## dcp-portal-2511-mock
 - dcp-portal/CVE-2004-2511
@@ -2506,6 +2533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
 
+## egd-mock
+- general/egd-service
+
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
 
@@ -2875,6 +2905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
+- firebird/firebird-detection
 
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
@@ -5040,6 +5071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mcafee-epo-console-mock
+- mcafee-epo/epo-console-detect
 
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect
@@ -8834,6 +8868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thomson-twg-mock
 - thomson-twg/thomson-twg850-gatewaysettings
+
+## threecx-phone-system-mock
+- 3cx/3cx-phone-system-detect
 
 ## thttpd-2628-mock
 - thttpd/CVE-2004-2628
