@@ -2939,7 +2939,7 @@
   "qnap-viostor/CVE-2013-0142.yaml": "936951d291496860e382e34f1637d8f7785a6ea97048d9d5f6c32a17e0566119",
   "qnap-viostor/CVE-2013-0143.yaml": "5395388c5ce4a2ce1ab3f1677de6137072d9da95148ac5666a4fe0322f643502",
   "qnap-viostor/CVE-2013-0144.yaml": "218e39c327c833c219ce698fd9c4036a85baf845165a4b0c32b226be232ff6d5",
-  "qotd/qotd-detect-tcp.yaml": "aaa0e47f15f899b1427ece45ddffaeb4dccd5dc3e67b9797d19d101694b11bdd",
+  "qotd/qotd-detect-tcp.yaml": "a435f213846e17837721b0257884f4d47169af1d3d72856b34b4dc1fa96c048b",
   "quagga/quagga-vty-no-password.yaml": "6fb8a21dbb69c644d1bd95f74ecb69be382e08e4b4abadb6213291833b97b3c6",
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
   "quest-dr-series/quest-dr-series-default-credentials.yaml": "b227f822caba57950ca94eaa4f8d56aa547ee6dfa36c481f9b68692311c2a605",

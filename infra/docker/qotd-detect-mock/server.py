@@ -2,10 +2,10 @@
 """Quote of the Day (TCP 17) mock.
 
 QOTD_MODE:
-  vuln     / sends a quotation followed by its author
-  patched  / accepts the connection and sends nothing
-  other    / greets like an SSH server (another service, must not be reported)
-  nofortune/ sends the "fortune: not found" message (reported)
+  vuln: sends a quotation followed by its author
+  patched: accepts the connection and sends nothing
+  other: greets like an SSH server (another service, must not be reported)
+  nofortune: sends the "fortune: not found" message (reported)
 """
 import os
 import socket
