@@ -2,7 +2,7 @@
 #
 # The web interface of the Sangoma Session Border Controller shows the Sangoma logo and a Session Controller banner on its start page.
 #
-# Detection (QoD 70, read-only): GET / must return HTTP 200 with "Session Controller" and "SNG_logo.png" alt="Sangoma"". Control: a random absent path must
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with the text "Session Controller" and the Sangoma logo image. Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
@@ -13,7 +13,7 @@ name: "Sangoma Session Border Controller web interface detection"
 description: |
   Detects the web interface of a Sangoma Session Border Controller.
 
-  This check requests / and reports the product when the reply is HTTP 200 and carries "Session Controller" and "SNG_logo.png" alt="Sangoma"", while a request
+  This check requests / and reports the product when the reply is HTTP 200 and carries the text "Session Controller" and the Sangoma logo image, while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
