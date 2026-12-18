@@ -2303,6 +2303,7 @@ group "default" {
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openvpn-as-detect-mock",
     "openwebmail-0445-mock",
     "openwebmail-mock",
     "openwebmail-userstat-command-exec-mock",
@@ -24370,6 +24371,15 @@ target "openvas-administrator-mock" {
   context    = "../docker/openvas-administrator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-administrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvpn-as-detect-mock" {
+  name       = "openvpn-as-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvpn-as-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvpn-as-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
