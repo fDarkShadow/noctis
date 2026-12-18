@@ -1850,6 +1850,7 @@ group "default" {
     "manageengine-admanager-plus-detect-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
+    "manageengine-assetexplorer-detect-mock",
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
@@ -20295,6 +20296,15 @@ target "manageengine-appmgr-schedule-mock" {
   context    = "../docker/manageengine-appmgr-schedule-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-appmgr-schedule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-assetexplorer-detect-mock" {
+  name       = "manageengine-assetexplorer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-assetexplorer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-assetexplorer-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
