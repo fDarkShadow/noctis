@@ -1,0 +1,85 @@
+# Micro Focus Secure Messaging Gateway web interface detection (no CVE)
+#
+# Micro Focus Secure Messaging Gateway (SMG, formerly Symantec Messaging Gateway) serves its login page at /authenticate/login.php, which carries a recognisable page title and a product-specific script marker.
+#
+# Detection (QoD 70, read-only): GET /authenticate/login.php must return HTTP 200 with "<title>Secure Messaging Gateway Messaging Security</title>" and "case 1600000004". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microfocus_smg_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 8ba3b3b0-af95-4cd3-a305-bf08de4c83e3
+name: "Micro Focus Secure Messaging Gateway web interface detection"
+description: |
+  Detects the web interface of Micro Focus Secure Messaging Gateway from its login page.
+
+  This check requests /authenticate/login.php and reports the product when the reply is HTTP 200 and carries "<title>Secure Messaging Gateway Messaging Security</title>" and "case 1600000004", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["microfocus", "smg", "secure-messaging-gateway", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/authenticate/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Secure Messaging Gateway Messaging Security</title>") && b.contains("case 1600000004") && ctl.status > 0 && !(c.contains("<title>Secure Messaging Gateway Messaging Security</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Micro Focus Secure Messaging Gateway web interface detection"
+        description: "/authenticate/login.php returned the Micro Focus Secure Messaging Gateway login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /authenticate/login.php returned HTTP 200 with the Micro Focus Secure Messaging Gateway login markers; a random absent path did not"
+      stop: true

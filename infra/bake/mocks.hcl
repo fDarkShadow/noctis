@@ -1924,6 +1924,7 @@ group "default" {
     "microfocus-filr-admin-detect-mock",
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
+    "microfocus-smg-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -2006,6 +2007,7 @@ group "default" {
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-mock",
+    "moxa-iologik-detect-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -20970,6 +20972,15 @@ target "microfocus-obr-22502-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microfocus-smg-detect-mock" {
+  name       = "microfocus-smg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-smg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-smg-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-httpsys-1635-mock" {
   name       = "microsoft-httpsys-1635-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21702,6 +21713,15 @@ target "moxa-edr-mock" {
   context    = "../docker/moxa-edr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-iologik-detect-mock" {
+  name       = "moxa-iologik-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-iologik-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-iologik-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
