@@ -3,7 +3,7 @@
 
 MAXDB_MODE:
   vuln     answers the pdbmsrv session request, then the dbm_version request with a VERSION block
-  slow     like vuln, the first reply is 1.2 s late
+  slow     like vuln, the first reply is 6.5 s late (after the 5 s read timeout)
   noversion answers the session request but the dbm_version reply has no VERSION (must not be reported)
   patched  accepts the connection and answers nothing
   echo     sends the received bytes back (honeypot, must not be reported)
@@ -45,7 +45,7 @@ def handle(c):
         if data[:2] != b"\x5a\x00":
             return
         if MODE == "slow":
-            time.sleep(1.2)
+            time.sleep(6.5)
         c.sendall(SESSION)
         data = c.recv(2048)
         if data and b"dbm_version" in data:

@@ -15,7 +15,7 @@ name: "SAP MaxDB database server detected"
 description: |
   A SAP MaxDB database server is reachable on this TCP port. MaxDB answers its x_server session protocol to any client before authentication, and the version query returns the server version and build.
 
-  This check opens the connection, sends the database manager session request and the dbm_version request, and reports the service when the replies carry the "pdbmsrv" program name and a VERSION line. The server version, when present, is added to the evidence. No login is attempted and nothing is changed on the server.
+  This check opens the connection, sends the database manager session request and the dbm_version request, and reports the service when the replies carry the "pdbmsrv" program name and a VERSION line with a version number, which is added to the evidence. No login is attempted and nothing is changed on the server.
 cves: []
 category: exposure
 severity: info
@@ -124,10 +124,10 @@ steps:
       let t = "";
       if type_of(b.response) == "string" { t += b.response; }
       if type_of(b_late.response) == "string" { t += b_late.response; }
-      let ok = stridx(h, "56455253494f4e") >= 0 && stridx(h, "6462645f76657273696f6e") < 0;
       let m = eregmatch("VERSION +=+ *([0-9][0-9.]*)", t);
       let ver = "unknown";
-      if ok && type_of(m) == "array" && m.len() > 1 { ver = m[1]; }
+      if type_of(m) == "array" && m.len() > 1 { ver = m[1]; }
+      let ok = stridx(h, "56455253494f4e") >= 0 && stridx(h, "6462645f76657273696f6e") < 0 && ver != "unknown";
       #{ ok: ok, version: ver }
 
   - id: report
