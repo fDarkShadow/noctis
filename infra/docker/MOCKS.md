@@ -4290,6 +4290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ikiwiki-detect-mock
+- ikiwiki/ikiwiki-detect
+
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
