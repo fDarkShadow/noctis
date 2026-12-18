@@ -801,6 +801,7 @@ group "default" {
     "dlink-dsl320b-config-mock",
     "dlink-dsl6850u-mock",
     "dlink-dsr-default-credentials-mock",
+    "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -10803,6 +10804,15 @@ target "dlink-dsr-default-credentials-mock" {
   context    = "../docker/dlink-dsr-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsr-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsr-http-detect-mock" {
+  name       = "dlink-dsr-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
