@@ -1,4 +1,4 @@
-# FreeSWITCH mod_event_socket service exposed (TCP 8021)
+# FreeSWITCH mod_event_socket service exposed
 #
 # mod_event_socket is the TCP control interface of FreeSWITCH (default port 8021). A client that connects is greeted at
 # once with a "Content-Type: auth/request" frame (or "text/rude-rejection" when its address is not allowed by the ACL).
@@ -8,7 +8,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT gb_freeswitch_mod_event_socket_service_detect.nasl (GPL-2.0-only).
 uid: 67315517-bd90-4054-92a5-6ac5cd964195
-name: "FreeSWITCH mod_event_socket service exposed (TCP 8021)"
+name: "FreeSWITCH mod_event_socket service exposed"
 description: |
   A FreeSWITCH mod_event_socket service is reachable from the network. mod_event_socket is the TCP interface used to
   control a FreeSWITCH telephony server; it is protected only by a password and an optional address ACL.
@@ -21,7 +21,7 @@ category: exposure
 severity: info
 confidence_base: 0.30
 tags: [freeswitch, mod_event_socket, voip, exposure]
-services: [mod_event_socket, freeswitch]
+services: [freeswitch-event, ftp-proxy, mod_event_socket, freeswitch]
 ports: [8021]
 author: noctis
 version: "1.0.0"
@@ -50,7 +50,7 @@ steps:
     condition: "es.connected == true && type_of(es.banner) == \"string\""
     on_match:
       finding:
-        title: "FreeSWITCH mod_event_socket service exposed (TCP 8021)"
+        title: "FreeSWITCH mod_event_socket service exposed"
         description: "The TCP service greeted the client with a Content-Type auth/request or text/rude-rejection frame, which shows that a FreeSWITCH mod_event_socket control interface is reachable."
         remediation: "Bind mod_event_socket to 127.0.0.1 or a management network (listen-ip), restrict it with apply-inbound-acl and set a strong password in event_socket.conf.xml."
         confidence_delta: 0.40
