@@ -4622,6 +4622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
+## java-rmi-detect-mock
+- java-rmi/java-rmi-detect
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
@@ -8520,6 +8523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-amqp-detect-mock
 - rabbitmq/rabbitmq-amqp-detect
 
+## rabbitmq-http-detect-mock
+- rabbitmq/rabbitmq-http-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -8677,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
+## ricoh-printer-detect-mock
+- ricoh-printer/ricoh-printer-detect
+
 ## riello-netman-204-detect-mock
 - riello-netman/riello-netman-204-detect
 
@@ -8765,6 +8774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
+## safenet-sas-owa-agent-detect-mock
+- safenet-sas/safenet-sas-owa-agent-detect
+
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
@@ -8819,6 +8831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-srn-mock
 - samsung-srn/CVE-2015-8279
+
+## samsung-syncthru-detect-mock
+- samsung-syncthru/samsung-syncthru-detect
 
 ## samsung-syncthru-mock
 - samsung-syncthru/CVE-2018-14904
