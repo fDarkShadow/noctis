@@ -1,0 +1,97 @@
+# Echelon i.LON LonWorks/IP server web interface detection — no CVE
+#
+# The i.LON 100 Internet Server and i.LON 600 LonWorks/IP Server (Echelon) serve an index page whose title names the
+# model and whose source links the system information form forms/Echelon/SystemInfo.htm.
+#
+# Detection (QoD 70, read-only): GET /index.htm (HTTP 200) whose title is "i.LON 600 LonWorks/IP Server" or
+# "i.LON 100 Internet Server" and which references forms/Echelon/SystemInfo.htm. Control: a random absent path must
+# not carry the markers (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_echelon_ilon_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: fba33846-6c94-4e6a-ac37-ce13e071f3cd
+name: "Echelon i.LON web interface detected"
+description: |
+  The web interface of an Echelon i.LON 100 or i.LON 600 building-automation server is reachable from the scanner.
+  The index page names the model and links the device system information form, which shows that the management
+  interface of the controller is exposed to this network.
+
+  The test requests /index.htm and reports the device when the reply is HTTP 200, the page title is
+  "i.LON 600 LonWorks/IP Server" or "i.LON 100 Internet Server", and the page references
+  forms/Echelon/SystemInfo.htm, while a request for a random absent path does not. Nothing is written or changed on
+  the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [echelon, ilon, lonworks, building-automation, ics, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.echelon.com/products/ilon-smartserver"
+  # Greenbone/OpenVAS NASL gb_echelon_ilon_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "/index.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let titled = la.contains("<title>i.LON 600 LonWorks/IP Server</title>") || la.contains("<title>i.LON 100 Internet Server</title>");
+      let is_ilon = a.status == 200 && titled && la.contains("forms/Echelon/SystemInfo.htm");
+      let ctl_clean = ctl.status > 0 && !ereg("i\\.LON|forms/Echelon", lc);
+      let m = eregmatch("i\\.LON ([0-9]+)", la);
+      #{ ok: is_ilon && ctl_clean, model: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Echelon i.LON web interface detected"
+        description: "The index page names an Echelon i.LON server and links its system information form, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the i.LON web interface to the building-automation management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /index.htm returned the Echelon i.LON {{v.model}} index page on port {{port}}"
+      stop: true
