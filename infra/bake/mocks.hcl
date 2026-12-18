@@ -2974,6 +2974,7 @@ group "default" {
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
+    "siemens-simatic-hmi-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -30464,6 +30465,15 @@ target "siemens-simatic-cp-detect-mock" {
   context    = "../docker/siemens-simatic-cp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-simatic-cp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-simatic-hmi-detect-mock" {
+  name       = "siemens-simatic-hmi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-simatic-hmi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-simatic-hmi-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -9157,6 +9157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-simatic-cp-detect-mock
 - siemens-simatic/simatic-cp-detect
 
+## siemens-simatic-hmi-detect-mock
+- siemens-simatic/simatic-hmi-detect
+
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 
