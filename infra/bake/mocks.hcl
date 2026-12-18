@@ -465,6 +465,7 @@ group "default" {
     "chyrp-mock",
     "cilem-haber-mock",
     "cis-manager-mock",
+    "cisco-apic-detect-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-asyncos-default-credentials-mock",
@@ -7746,6 +7747,15 @@ target "cis-manager-mock" {
   context    = "../docker/cis-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cis-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-apic-detect-mock" {
+  name       = "cisco-apic-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-apic-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-apic-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
