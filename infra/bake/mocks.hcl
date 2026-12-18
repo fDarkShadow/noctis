@@ -492,6 +492,7 @@ group "default" {
     "cisco-ip-phone-detection-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
+    "cisco-mse-detect-mock",
     "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
@@ -8002,6 +8003,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-mse-detect-mock" {
+  name       = "cisco-mse-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-mse-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-mse-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -507,6 +507,7 @@
   "cisco-ip-phone/cisco-ip-phone-detection.yaml": "b704507cfdd4406f447c1d23231cfddf0bbe2cb7bad2f1ee539d725aedb4720e",
   "cisco-ise/CVE-2025-20281.yaml": "a700359538822a39f806f418f4612fa534929c6b7667c3cd544b1000c139e054",
   "cisco-ise/cisco-ise-login-detect.yaml": "2f38efe191d32f2faa090ffb329eee522e425644c31e4b2f163dd82e2066b2c8",
+  "cisco-mse/cisco-mse-detect.yaml": "98feee16c025c8cdc5b93c2b43d78b123ddd4233bf2a899a303b586a988a5247",
   "cisco-pix-pfm/CVE-1999-0158.yaml": "1f9de53f24e190552355687ffd58378f440ea55608b552bb4824d72691581ef6",
   "cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect.yaml": "767d7971527c18bce428755f8191e5b65f5b60da4e4d923fa0fb51efd0e40ba0",
   "cisco-prime-infrastructure/CVE-2016-1289.yaml": "c6ead24637fd605059b2523c507536930d08bc492e327bc31039eccf9e561353",
