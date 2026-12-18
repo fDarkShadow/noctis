@@ -857,6 +857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-5902-mock
 - bigip/CVE-2020-5902
 
+## bigip-cookie-mock
+- bigip/bigip-cookie-persistence
+
 ## bigip-default-credentials-mock
 - bigip/bigip-default-credentials
 

@@ -275,6 +275,7 @@ group "default" {
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
+    "bigip-cookie-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
     "bigiq-default-credentials-mock",
@@ -5929,6 +5930,15 @@ target "bigip-5902-mock" {
   context    = "../docker/bigip-5902-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-5902-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigip-cookie-mock" {
+  name       = "bigip-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigip-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigip-cookie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
