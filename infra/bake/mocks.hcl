@@ -1775,6 +1775,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
+    "logitech-media-server-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -19609,6 +19610,15 @@ target "loganalyzer-filter-xss-mock" {
   context    = "../docker/loganalyzer-filter-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loganalyzer-filter-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logitech-media-server-detect-mock" {
+  name       = "logitech-media-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-media-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-media-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

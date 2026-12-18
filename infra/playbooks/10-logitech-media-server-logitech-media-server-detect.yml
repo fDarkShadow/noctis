@@ -1,0 +1,10 @@
+---
+- name: "logitech-media-server-detect — Logitech Media Server (SqueezeCenter) web interface detected"
+  hosts: lms_d_detect
+  gather_facts: false
+  vars:
+    cve_id: "logitech-media-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/logitech-media-server/logitech-media-server-detect.yaml"
+  roles:
+    - common_docker

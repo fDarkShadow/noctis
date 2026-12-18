@@ -5472,6 +5472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-filter-xss-mock
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
+## logitech-media-server-detect-mock
+- logitech-media-server/logitech-media-server-detect
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
