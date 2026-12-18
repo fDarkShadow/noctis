@@ -1,0 +1,10 @@
+---
+- name: "sharp-printer-http-detect — SHARP printer web interface detected"
+  hosts: sharpprn_detect
+  gather_facts: false
+  vars:
+    cve_id: "sharp-printer-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sharp-mx/sharp-printer-http-detect.yaml"
+  roles:
+    - common_docker
