@@ -1,0 +1,96 @@
+# Apple TV AirPlay /server-info exposed — no CVE
+#
+# An Apple TV answers GET /server-info on its AirPlay port (TCP 7000) with an XML property list holding the device
+# model ("AppleTV<major>,<minor>"), the OS build and, often, the MAC address. Seeing it means the device control
+# service is reachable from the scanned network.
+#
+# Detection (QoD 70, read-only): one GET /server-info; HTTP 200, body contains "AppleTV", and the plist carries the
+# model and osBuildVersion keys. Control: a random absent path must not return the plist. The model and build are
+# reported in the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_apple_tv_version.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 3f6a1d52-9c0b-4e8d-a7c4-5b2e91d0f6a3
+name: "Apple TV AirPlay server-info exposed (TCP 7000)"
+description: |
+  An Apple TV serves an XML property list at /server-info on its AirPlay port (TCP 7000). The list names the device
+  model, the operating system build and usually the MAC address, so anyone on the network can fingerprint the device.
+
+  The test sends one GET /server-info request and reports the device when the reply is HTTP 200 and contains an
+  "AppleTV<major>,<minor>" model key and an osBuildVersion key, while a request for a random absent path does not.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [apple-tv, airplay, exposure, detection]
+services: [airplay, http, https]
+ports: [7000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://support.apple.com/apple-tv"
+  # Greenbone/OpenVAS NASL gb_apple_tv_version.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/server-info"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("<key>model</key>\\s*<string>AppleTV([0-9]+,[0-9]+)</string>", b);
+      let k = eregmatch("<key>osBuildVersion</key>\\s*<string>([^<]+)</string>", b);
+      let ok = r.status == 200 && b.contains("AppleTV") && m.len() > 1 && k.len() > 1 && ctl.status > 0 && !c.contains("AppleTV");
+      #{ ok: ok, model: if m.len() > 1 { m[1] } else { "" }, build: if k.len() > 1 { k[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apple TV AirPlay server-info exposed (TCP 7000)"
+        description: "/server-info returned the Apple TV property list with the device model and OS build, while a random absent path did not."
+        remediation: "Restrict AirPlay access to the networks that need it (AirPlay security: password or onscreen code) and keep the Apple TV up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /server-info returned HTTP 200 with model AppleTV{{v.model}}, build {{v.build}}"
+      stop: true

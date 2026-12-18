@@ -543,6 +543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apphp-microblog-mock
 - apphp-microblog/apphp-microblog-index-php-injection
 
+## apple-tv-airplay-detect-mock
+- apple-tv/apple-tv-airplay-detect
+
 ## apple-tv-detect-mock
 - apple-tv/apple-tv-detect
 

@@ -177,6 +177,7 @@
   "apoll/apoll-lost-pass-sqli.yaml": "9e7a598e8f18d031e2af25d8069417fab5a62849de79e1cd5870963eca8920b3",
   "apphp-microblog/apphp-microblog-index-php-injection.yaml": "0192174f7a383102d22fa59c9e5871b1e27bc05659eedbee7dce6cc464251a7b",
   "apple-afp/afp-dsi-getstatus-detection.yaml": "a02fef92856c3692fbb6938833b3f60e73f8127ba97b3d4e7a4f96a5004a6868",
+  "apple-tv/apple-tv-airplay-detect.yaml": "c83bd7461527d8a76a0ed32f56e1b87708d905fd693f8f6e313ca218d1eac158",
   "apple-tv/apple-tv-detect.yaml": "1359a117db6bcc5684a38ad9d702ddc6d307ade7431a0ef879ea176e353192aa",
   "apprain/CVE-2011-5228.yaml": "7953a768995a532bbfa9a772eb8a0de0bab0f7e3fc31205db8e8aacf34cf53c4",
   "apprain/CVE-2012-1153.yaml": "3cb39a98c2fa976846db5e30ae163fc002fa5c4d1f7fa198d38b9bfc2d890fa0",
