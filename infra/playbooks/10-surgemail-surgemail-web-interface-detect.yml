@@ -1,0 +1,10 @@
+---
+- name: "surgemail-web-interface-detect — SurgeMail web interface detection"
+  hosts: sgm_detect
+  gather_facts: false
+  vars:
+    cve_id: "surgemail-web-interface-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/surgemail/surgemail-web-interface-detect.yaml"
+  roles:
+    - common_docker
