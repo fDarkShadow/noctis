@@ -1947,6 +1947,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
     "mikrotik-routeros-http-detect-mock",
+    "mikrotik-winbox-detect-mock",
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
@@ -21187,6 +21188,14 @@ target "mikrotik-routeros-http-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mikrotik-routeros-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mikrotik-winbox-detect-mock" {
+  name       = "mikrotik-winbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-winbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-winbox-detect-mock:${variant}"]
 }
 
 target "mikrotik-winbox-mock" {
