@@ -2642,6 +2642,7 @@ group "default" {
     "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pihole-dns-detect-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -2738,6 +2739,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "python-http-detect-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
@@ -27463,6 +27465,14 @@ target "pie-register-7377-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pihole-dns-detect-mock" {
+  name       = "pihole-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
+}
+
 target "pineapp-4067-mock" {
   name       = "pineapp-4067-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28310,6 +28320,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "python-http-detect-mock" {
+  name       = "python-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/python-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/python-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
