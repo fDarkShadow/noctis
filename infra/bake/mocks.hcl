@@ -364,6 +364,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "bookreview-mock",
+    "boonex-dolphin-detect-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
@@ -378,6 +379,7 @@ group "default" {
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
+    "brother-detect-mock",
     "brother-mock",
     "brother-telnet-mock",
     "brotli-decoder-mock",
@@ -6853,6 +6855,15 @@ target "bookreview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "boonex-dolphin-detect-mock" {
+  name       = "boonex-dolphin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boonex-dolphin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boonex-dolphin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brainkeeper-corp-search-xss-mock" {
   name       = "brainkeeper-corp-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6976,6 +6987,15 @@ target "brother-debut-mock" {
   context    = "../docker/brother-debut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-debut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-detect-mock" {
+  name       = "brother-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1124,6 +1124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## boonex-dolphin-detect-mock
+- boonex-dolphin/boonex-dolphin-detect
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 
@@ -1165,6 +1168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## brother-debut-mock
 - brother/debut-httpd-dos
+
+## brother-detect-mock
+- brother/brother-printer-detect
 
 ## brother-mock
 - brother/CVE-2017-7588
