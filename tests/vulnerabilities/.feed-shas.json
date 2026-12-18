@@ -3043,6 +3043,7 @@
   "ruubikcms/ruubikcms-image-traversal.yaml": "ce7a4965267e068cd5c062c39276df71572a1503c3c02517b6efd7a417228120",
   "s40-cms/search-field-xss.yaml": "cc5fc2c90d34813e147f9bd86161ba0f0a72c53111937366d02938ab50c5a70e",
   "safenet-sas/CVE-2014-5359.yaml": "795852125b2889e71301c6375297288cd8cc1f661e7712cd6db3c16ccfba6b8a",
+  "safenet-sas/safenet-sas-owa-agent-detect.yaml": "4a50b9539e43307cba1f24be742a06f01570cb7170e038fc9c4030b5b26760dc",
   "safenet-sentinel/CVE-2007-6483.yaml": "4303d67c922df7d900a9f38a9dba82b661ef48e30a1a13fe715f53dea7dba1a2",
   "sahana/CVE-2009-3625.yaml": "c442771152e87e4f9730fdd9d8f2dba8c862cca1b03ac2ef915e2d474e3c5d38",
   "sahana/sahana-accesscontroller-approot-lfi.yaml": "b147f7996faf63e5e6576aa6050e7a9b9123541dfbc859f6d88ac93a42d86279",
