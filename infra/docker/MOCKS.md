@@ -8368,6 +8368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-4854-mock
 - projectsend/projectsend-actions-log-export
 
+## projectsend-detect-mock
+- projectsend/projectsend-detect
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
@@ -8460,6 +8463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
 
+## qotd-udp-detect-mock
+- general/qotd-udp-detect
+
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
@@ -8541,6 +8547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
+## raritan-poweriq-detect-mock
+- raritan-poweriq/raritan-poweriq-detect
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
@@ -8560,6 +8569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
+
+## redatam-detect-mock
+- redatam/redatam-detect
 
 ## redatam-rpwebutilities-traversal-mock
 - redatam/redatam-rpwebutilities-traversal

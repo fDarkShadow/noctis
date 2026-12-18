@@ -2722,6 +2722,7 @@ group "default" {
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-4854-mock",
+    "projectsend-detect-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -2752,6 +2753,7 @@ group "default" {
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
+    "qotd-udp-detect-mock",
     "quagga-vty-mock",
     "quantum-mock",
     "quest-dr-series-default-credentials-mock",
@@ -2777,12 +2779,14 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
@@ -28172,6 +28176,15 @@ target "projectsend-4854-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "projectsend-detect-mock" {
+  name       = "projectsend-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "projectsend-mock" {
   name       = "projectsend-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28440,6 +28453,14 @@ target "qnap-viostor-0143-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qotd-udp-detect-mock" {
+  name       = "qotd-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qotd-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qotd-udp-detect-mock:${variant}"]
+}
+
 target "quagga-vty-mock" {
   name       = "quagga-vty-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28664,6 +28685,15 @@ target "raja-guestbook-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raritan-poweriq-detect-mock" {
+  name       = "raritan-poweriq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raritan-poweriq-mock" {
   name       = "raritan-poweriq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28715,6 +28745,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redatam-detect-mock" {
+  name       = "redatam-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redatam-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redatam-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
