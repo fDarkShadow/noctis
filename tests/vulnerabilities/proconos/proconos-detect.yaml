@@ -5,7 +5,7 @@
 # source.
 #
 # Detection (QoD 70, read-only): send the 10-byte information request cc 01 00 0b 40 02 00 00 47 ee and require a
-# reply of at least 106 bytes that starts with cc 01. The ladder logic runtime and PLC type strings of the reply are
+# reply of at least 106 bytes that starts with cc 01. The runtime version string of the reply is
 # added to the evidence. A reflector that echoes the request (10 bytes) or an unrelated service is not reported.
 #
 # Ported from OpenVAS/Greenbone NASL gb_proconos_tcp_detect.nasl (GPL-2.0-only).
