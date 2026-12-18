@@ -2887,6 +2887,7 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
@@ -2897,6 +2898,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "scm-files-mock",
     "screenconnect-mock",
@@ -29670,6 +29672,14 @@ target "sap-diag-detect-mock" {
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
+target "sap-message-server-detect-mock" {
+  name       = "sap-message-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-message-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-message-server-detect-mock:${variant}"]
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29756,6 +29766,15 @@ target "sawmill-users-cfg-mock" {
   context    = "../docker/sawmill-users-cfg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "schneider-modicon-m340-detect-mock" {
+  name       = "schneider-modicon-m340-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-modicon-m340-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-modicon-m340-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

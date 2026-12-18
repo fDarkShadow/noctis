@@ -8887,6 +8887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 
+## sap-message-server-detect-mock
+- sap-message-server/sap-message-server-detect
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
@@ -8917,6 +8920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sawmill-users-cfg-mock
 - sawmill/sawmill-users-cfg-disclosure
+
+## schneider-modicon-m340-detect-mock
+- schneider-modicon/modicon-m340-detect
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials

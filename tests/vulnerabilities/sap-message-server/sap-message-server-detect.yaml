@@ -1,0 +1,87 @@
+# SAP Message Server service exposed (TCP 36NN / 39NN, no CVE)
+#
+# The SAP Message Server is the central communication channel between the application servers (instances) of an SAP system
+# and does the logon load distribution for SAP GUI and RFC. It listens on TCP 36NN or 39NN (default 3900, 3600 for the
+# system NN 00) and answers a login message with a message of the same "**MESSAGE**" format that carries its own name.
+#
+# Detection (QoD 70, read-only): on a port in 3600-3699 or 3900-3999, send one MS_LOGIN_2 message (114 bytes, an
+# anonymous client name made of spaces) and require a reply of at least 112 bytes whose bytes 4-14 are "**MESSAGE**" and that is not an echo of the request. The
+# server name (bytes 72-111 of the reply) is added to the evidence. The information dump request of the original check
+# (MS_DUMP_INFO) is not sent, so no server parameters are requested.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sap_msg_service_detect.nasl (GPL-2.0-only); improvements: the dump request is
+# dropped and the reply length is checked against the 4-byte length prefix.
+uid: 84c010b2-0155-4b1b-a88d-6e9795cc00f6
+name: "SAP Message Server service exposed"
+description: |
+  A SAP Message Server, the central communication channel between the application servers of an SAP system, is listening on this TCP port (3600-3699 or 3900-3999). The Message Server answers a login message before any authentication.
+
+  This check sends a single MS_LOGIN_2 message with an empty client name and reports the service when the reply is a well-formed message starting with the **MESSAGE** marker. The server name announced in the reply is added to the evidence. No server information or parameter dump is requested, and nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [sap, message-server, msg-server, exposure, detection]
+services: [sapms, unknown]
+ports: [3600, 3900]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {responded: false, response_hex: null}
+
+  - id: open
+    action: tcp_open
+    handle: ms
+    port: "{{port}}"
+    timeout_secs: 5
+    condition: "(port >= 3600 && port < 3700) || (port >= 3900 && port < 4000)"
+    store_as: conn
+
+  - id: login
+    action: tcp_send
+    handle: ms
+    condition: "conn.connected == true"
+    send_hex: "0000006e2a2a4d4553534147452a2a0004002d20202020202020202020202020202020202020202020202020202020202020202020202020202000000000000000000000000000082d2020202020202020202020202020202020202020202020202020202020202020202020202020200000"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: ms
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      let name = "unknown";
+      if h.len() >= 224 && substr(h, 8, 29) == "2a2a4d4553534147452a2a" {
+        let n = u32be(substr(h, 0, 7));
+        // a reflector returns our own request: reject a reply that starts with it
+        ok = n >= 108 && h.len() >= 8 + 2 * n && stridx(h, "0000006e2a2a4d4553534147452a2a0004002d20202020202020202020202020202020202020202020202020202020202020202020202020202000000000000000000000000000082d2020202020202020202020202020202020202020202020202020202020202020202020202020200000") != 0;
+      }
+      if ok {
+        let t = if type_of(r.response) == "string" { r.response } else { "" };
+        let m = eregmatch("^.{72}([\\x21-\\x7e][\\x20-\\x7e]*)", t);
+        if m.len() > 1 { name = chomp(m[1]); }
+      }
+      #{ ok: ok, name: name }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SAP Message Server service exposed"
+        description: "The TCP service answered an MS_LOGIN_2 message with a **MESSAGE** reply: an SAP Message Server is reachable."
+        remediation: "Restrict the Message Server ports (36NN/39NN) to the application servers and administrators that need them, and set the Message Server profile parameter ms/acl_info to an access list."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SAP Message Server name: {{v.name}}"
