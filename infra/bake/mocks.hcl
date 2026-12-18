@@ -1950,6 +1950,7 @@ group "default" {
     "mintboard-login-xss-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
+    "mitel-enterprise-manager-detect-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -21189,6 +21190,15 @@ target "mitel-awc-vcs-mock" {
   context    = "../docker/mitel-awc-vcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mitel-awc-vcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mitel-enterprise-manager-detect-mock" {
+  name       = "mitel-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitel-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitel-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
