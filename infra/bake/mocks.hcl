@@ -273,6 +273,7 @@ group "default" {
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
     "axis-devices-default-credentials-mock",
+    "axis-devices-detection-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
@@ -6029,6 +6030,15 @@ target "axis-devices-default-credentials-mock" {
   context    = "../docker/axis-devices-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis-devices-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis-devices-detection-mock" {
+  name       = "axis-devices-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-devices-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-devices-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
