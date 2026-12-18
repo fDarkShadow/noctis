@@ -3810,6 +3810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## groupwise-admin-console-detect-mock
+- novell-groupwise/groupwise-admin-console-detect
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
