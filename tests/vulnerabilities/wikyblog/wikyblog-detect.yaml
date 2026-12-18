@@ -1,0 +1,88 @@
+# WikyBlog web interface detection (no CVE)
+#
+# WikyBlog is a PHP wiki/blog engine whose pages carry a 'Powered by WikyBlog' footer. This check recognises an exposed install.
+#
+# Detection (QoD 70, read-only): GET <dir>/index.php under the web root, /blog and /Wiky must return HTTP 200 with "<span>Powered by <a href="http://www.wikyblog.com"" and ">WikyBlog<". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but a few
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_wikyblog_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: aa70864b-0beb-4e6b-b0e9-aaa4d89c5f27
+name: "WikyBlog web interface detection"
+description: |
+  Detects an exposed WikyBlog (PHP wiki and blog engine) installation from the footer of its index page.
+
+  This check requests index.php under the web root, /blog and /Wiky and reports the product when the reply is HTTP 200 and carries "<span>Powered by <a href="http://www.wikyblog.com"" and ">WikyBlog<", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wikyblog", "php", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over: ["", "/blog", "/Wiky"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<span>Powered by <a href=\"http://www.wikyblog.com\"") && b.contains(">WikyBlog<") && ctl.status > 0 && !(c.contains("<span>Powered by <a href=\"http://www.wikyblog.com\"")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WikyBlog web interface detection"
+        description: "/index.php returned the WikyBlog page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /index.php returned HTTP 200 with the WikyBlog markers; a random absent path did not"
+      stop: true

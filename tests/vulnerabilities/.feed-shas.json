@@ -3782,6 +3782,7 @@
   "wikiwebhelp/wikiwebhelp-revert-rev-xss.yaml": "0ec0c0ea0d7f326b5f19a17a5c3de4b48fcdaa04a278ffd5214084dbfb4306ea",
   "wikkawiki/CVE-2013-5586.yaml": "967fc676e0e1667a2f798cdbc6f3c7b972d697b943b3439731efb4863d5bdb94",
   "wikyblog/CVE-2010-0754.yaml": "4b460ad4fa7ed1965a5c54247970ea059b79bf06fb121ca2e0013f1064d18aa4",
+  "wikyblog/wikyblog-detect.yaml": "868f57ab171ba2286ddd897a1e4ec098aaa29a4b25a912e063d43186c1cec8b0",
   "wili-cms/wili-cms-lfi-content-dir.yaml": "8bbd246f50260a5a920ed6efb3ecd11d99dc4ce7a73e8abea43565944118f24c",
   "wimax-mt711x/wimax-mt711x-multi-wifi-cgi.yaml": "b3fa589d73173a561bf80aad6a6a6436908950de95dc6750b242fe1874a6f011",
   "wincc/CVE-2010-2772.yaml": "1418d09821fc4b8a8c5e619e25b2337e80fabf1745de173cb1c0dbca6a4591e1",
