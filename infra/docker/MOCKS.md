@@ -1590,6 +1590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-wsa-default-credentials-mock
 - cisco-wsa/default-credentials
 
+## cisco-wsa-detect-mock
+- cisco-wsa/cisco-wsa-detect
+
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
 
