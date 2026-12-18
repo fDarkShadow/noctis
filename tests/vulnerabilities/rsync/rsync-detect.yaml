@@ -1,0 +1,67 @@
+# rsync daemon exposed (TCP 873, no CVE)
+#
+# An rsync daemon greets every client with its protocol version line "@RSYNCD: <version>". A daemon that refuses the
+# client answers "You are not welcome to use rsync from <host>", and a daemon in a broken state prints an rsync error
+# line instead.
+#
+# Detection (QoD 70, read-only, nothing is sent): connect and read the first reply line; report it when it is an
+# "@RSYNCD: <number>" greeting, the "You are not welcome to use rsync from" refusal, an "rsync: link_stat/error/unknown
+# option" line, an "rsync error:" line, or an "rsync version ... protocol version" line. The protocol version is added
+# to the evidence when the greeting carries one. A service that sends another greeting (SSH, SMTP...) is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_rsync_remote_detect.nasl (GPL-2.0-only).
+uid: 7222561d-a957-490c-9679-01fa6154f689
+name: "rsync daemon exposed"
+description: |
+  An rsync daemon is listening on TCP. The daemon announces itself and its protocol version to every client that connects, before any module is requested.
+
+  This check connects, sends nothing and reports the service when the first line is the rsync protocol greeting, the "not welcome to use rsync" refusal or one of the rsync error lines. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [rsync, rsyncd, exposure, detection]
+services: [rsync]
+ports: [873]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: greet
+    action: tcp_open
+    handle: rs
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    store_as: g
+
+  - id: close
+    action: tcp_close
+    handle: rs
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(g.banner) == "string" { g.banner } else { "" };
+      let pv = eregmatch("^@RSYNCD: ([0-9.]+)", b);
+      let ok = pv.len() > 1
+        || ereg("^You are not welcome to use rsync from ", b)
+        || ereg("^rsync: (link_stat |error |[^\n]+unknown option)", b)
+        || ereg("rsync error: (syntax or usage error|some files/attrs were not transferred) ", b)
+        || ereg("rsync[ \t]+version[ \t]+[^\n]+[ \t]+protocol version ", b);
+      #{ ok: ok, proto: if pv.len() > 1 { pv[1] } else { "not reported" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "rsync daemon exposed"
+        description: "The TCP service answered with an rsync daemon greeting or rsync error line: an rsync daemon is reachable."
+        remediation: "Restrict TCP port 873 to the hosts that need to synchronise files, and require authentication on every module."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "rsync daemon, protocol version: {{v.proto}}"
