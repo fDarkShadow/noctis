@@ -4664,6 +4664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 
+## jenkins-cli-tcp-detect-mock
+- jenkins/jenkins-cli-tcp-detect
+
 ## jenkins-default-credentials-mock
 - jenkins/jenkins-default-credentials
 
@@ -5137,6 +5140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kentico-mock
 - kentico/CVE-2025-2747
+
+## kerberos-detect-mock
+- general/kerberos-kdc-detect-udp
 
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
@@ -8510,6 +8516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## scrutinizer-mock
 - scrutinizer/CVE-2012-2962
 - scrutinizer/scrutinizer-uploader-file-upload
+
+## seagate-blackarmor-detect-mock
+- seagate-blackarmor/seagate-blackarmor-detect
 
 ## seagate-blackarmor-mock
 - seagate-blackarmor/localjob-session-rce
