@@ -3861,6 +3861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hnap-detect-mock
 - hnap/hnap-detect
 
+## home-assistant-detect-mock
+- home-assistant/home-assistant-detect
+
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
