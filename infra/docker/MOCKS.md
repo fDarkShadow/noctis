@@ -8681,6 +8681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiandy-ipcam-mock
 - tiandy-ipcam/CVE-2017-15236
 
+## tickets-cad-guest-tables-mock
+- tickets-cad/tickets-cad-guest-tables-disclosure
+
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
