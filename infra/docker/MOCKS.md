@@ -9145,6 +9145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
+## siemens-simatic-cp-detect-mock
+- siemens-simatic/simatic-cp-detect
+
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 

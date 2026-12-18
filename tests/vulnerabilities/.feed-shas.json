@@ -3175,6 +3175,7 @@
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "siemens-scalance/siemens-scalance-http-default-credentials.yaml": "4a17e1f80c2b6d8363a42202894cdecb458cf7cfa27b99d58b9a700c6998f86e",
   "siemens-simatic/siemens-simatic-s7-http-detect.yaml": "03f5ea328f48dd76bfcc86dd5b6f705e1c64364969368218832fc871f3c66cbf",
+  "siemens-simatic/simatic-cp-detect.yaml": "5573bbebe1003ddb8627953c261c52928bf0e6e3833d08f8037bbc73bbb1b085",
   "sierra-wireless-aleos/CVE-2015-6479.yaml": "0f258f760c845c87bc69fb13f04992b0adb1db60e936f499cc644b07e8a32faa",
   "sierra-wireless-aleos/acemanager-default-password.yaml": "e08fc1e9f87766770a2b6b9fbc180cc33289768a1f923c6103bb9acb829eae70",
   "siestta/CVE-2010-1710.yaml": "38230eb04047b9e25ae40228497c36734f20b998128208f3f802d2aa0f06d3b2",
