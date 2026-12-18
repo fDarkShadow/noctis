@@ -7248,6 +7248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
+## oracle-micros-pos-detect-mock
+- oracle-micros/oracle-micros-pos-detect
+
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
 

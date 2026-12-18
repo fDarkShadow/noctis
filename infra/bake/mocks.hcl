@@ -2355,6 +2355,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
+    "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
     "oracle-opera-mock",
@@ -24858,6 +24859,15 @@ target "oracle-jsp-mock" {
   context    = "../docker/oracle-jsp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-jsp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-micros-pos-detect-mock" {
+  name       = "oracle-micros-pos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-micros-pos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-micros-pos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
