@@ -4,7 +4,7 @@
 # the platform and the NPM module. The version, when printed, follows the module name.
 #
 # Detection (QoD 70, read-only): GET /Orion/Login.aspx; when that path answers 404, GET /Login.asp. The page is reported
-# when it names the platform ("SolarWinds Platform", "SolarWinds Orion", "Orion Platform" or "SolarWinds.Net") and the
+# when it answers HTTP 200 and names the platform ("SolarWinds Platform", "SolarWinds Orion", "Orion Platform" or "SolarWinds.Net") and the
 # module ("NPM" or "Network Performance Monitor"). The version is taken from the text that follows the module name.
 #
 # Ported from OpenVAS/Greenbone NASL gb_solarwinds_orion_npm_http_detect.nasl (GPL-2.0-only); same two paths, markers and
@@ -62,8 +62,8 @@ steps:
     store_as: v
     code: |
       let page = "";
-      if a.status != 404 && type_of(a.body) == "string" { page = a.body; }
-      else if type_of(b.body) == "string" { page = b.body; }
+      if a.status == 200 && type_of(a.body) == "string" { page = a.body; }
+      else if b.status == 200 && type_of(b.body) == "string" { page = b.body; }
       let platform = page.contains("SolarWinds Platform") || page.contains("SolarWinds Orion") || page.contains("Orion Platform") || page.contains("SolarWinds.Net");
       let module_ = ereg("(NPM|Network Performance Monitor)", page);
       let ver = "unknown";

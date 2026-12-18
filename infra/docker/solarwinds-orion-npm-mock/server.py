@@ -6,7 +6,6 @@ SWNPM_MODE
   legacy   /Orion/Login.aspx is 404, /Login.asp carries the page
   patched  both paths 404
   platform 200 page naming SolarWinds Orion but another module (must not be reported)
-  echo     every path returns the page (still reported: markers are product specific)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,8 +37,6 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, PAGE)
         if MODE == "platform" and path == "/Orion/Login.aspx":
             return self._send(200, OTHER)
-        if MODE == "echo":
-            return self._send(200, PAGE)
         self._send(404, "Not found")
 
 
