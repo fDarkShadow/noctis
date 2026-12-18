@@ -1,0 +1,10 @@
+---
+- name: "fins-tcp-detect — FINS on TCP 9600"
+  hosts: fins_tcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "fins-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/fins-tcp-detect.yaml"
+  roles:
+    - common_docker
