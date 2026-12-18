@@ -8686,6 +8686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rhinos-mock
 - rhinos/rhinos-gradient-tam-traversal
 
+## riak-http-mock
+- riak/riak-http-detect
+
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
