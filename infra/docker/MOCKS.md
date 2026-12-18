@@ -3078,6 +3078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exophpdesk-mock
 - exophpdesk/CVE-2011-3736
 
+## expect-ct-detect-mock
+- general/expect-ct-detect
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
@@ -3279,6 +3282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2007-6369
 - zimbra/CVE-2019-9621
 
+## file-replication-pro-detect-mock
+- file-replication-pro/file-replication-pro-detect
+
 ## file-replication-pro-lfi-mock
 - file-replication-pro/file-replication-pro-logreader-traversal
 
@@ -3299,6 +3305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0259
 - general/CVE-1999-0612
 - general/finger-exposed
+
+## fins-tcp-detect-mock
+- general/fins-tcp-detect
 
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
@@ -3734,6 +3743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grafana-mock
 - grafana/CVE-2021-43798
 
+## grandstream-gxp-http-detect-mock
+- grandstream-gxp/grandstream-gxp-http-detect
+
 ## grandstream-gxp-mock
 - grandstream-gxp/grandstream-gxp-default-credentials
 
@@ -3860,6 +3872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hnap-detect-mock
 - hnap/hnap-detect
+
+## home-assistant-detect-mock
+- home-assistant/home-assistant-detect
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482

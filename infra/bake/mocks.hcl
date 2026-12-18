@@ -1003,6 +1003,7 @@ group "default" {
     "exhibit-engine-mock",
     "exodus-spyware-mock",
     "exophpdesk-mock",
+    "expect-ct-detect-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -1059,12 +1060,14 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finger-mock",
+    "fins-tcp-detect-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
@@ -1206,6 +1209,7 @@ group "default" {
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
     "grandstream-telnet-mock",
     "grandstream-web-mock",
@@ -1248,6 +1252,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "hnap-detect-mock",
+    "home-assistant-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
     "home-folder-ssh-mock",
@@ -12639,6 +12644,15 @@ target "exophpdesk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "expect-ct-detect-mock" {
+  name       = "expect-ct-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expect-ct-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expect-ct-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "expedition-5910-mock" {
   name       = "expedition-5910-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13142,6 +13156,15 @@ target "file-read-honeypot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "file-replication-pro-detect-mock" {
+  name       = "file-replication-pro-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/file-replication-pro-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/file-replication-pro-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "file-replication-pro-lfi-mock" {
   name       = "file-replication-pro-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13193,6 +13216,14 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fins-tcp-detect-mock" {
+  name       = "fins-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fins-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fins-tcp-detect-mock:${variant}"]
 }
 
 target "firebird-4330-mock" {
@@ -14457,6 +14488,15 @@ target "grafana-mock" {
   tags       = ["noctis/grafana-mock:${variant}"]
 }
 
+target "grandstream-gxp-http-detect-mock" {
+  name       = "grandstream-gxp-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-gxp-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-gxp-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grandstream-gxp-mock" {
   name       = "grandstream-gxp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14830,6 +14870,15 @@ target "hnap-detect-mock" {
   context    = "../docker/hnap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hnap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-assistant-detect-mock" {
+  name       = "home-assistant-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
