@@ -3527,6 +3527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
+## ha-bridge-detect-mock
+- ha-bridge/ha-bridge-detect
+
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
