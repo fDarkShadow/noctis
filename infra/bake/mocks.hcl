@@ -1509,6 +1509,7 @@ group "default" {
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
+    "jenkins-autodiscovery-udp-mock",
     "jenkins-cli-mock",
     "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
@@ -1640,6 +1641,7 @@ group "default" {
     "joomla-zimbcomment-mock",
     "joostina-search-xss-mock",
     "jpgraph-mock",
+    "jquery-detect-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
     "jrun-1544-mock",
@@ -1650,6 +1652,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
+    "junos-space-detect-mock",
     "junos-web-login-mock",
     "jupyter-mock",
     "justaddcommerce-rtm-log-mock",
@@ -1785,6 +1788,7 @@ group "default" {
     "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
+    "loxone-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -3001,6 +3005,7 @@ group "default" {
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
+    "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "supermicro-ipmi-psblock-mock",
@@ -17226,6 +17231,14 @@ target "jenkins-8103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jenkins-autodiscovery-udp-mock" {
+  name       = "jenkins-autodiscovery-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-autodiscovery-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-autodiscovery-udp-mock:${variant}"]
+}
+
 target "jenkins-cli-mock" {
   name       = "jenkins-cli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18401,6 +18414,15 @@ target "jpgraph-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jquery-detect-mock" {
+  name       = "jquery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jquery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jquery-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jquery-file-upload-mock" {
   name       = "jquery-file-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18487,6 +18509,15 @@ target "junos-space-default-credentials-mock" {
   context    = "../docker/junos-space-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/junos-space-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "junos-space-detect-mock" {
+  name       = "junos-space-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-space-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-space-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19691,6 +19722,15 @@ target "loxone-default-login-mock" {
   context    = "../docker/loxone-default-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-default-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "loxone-detect-mock" {
+  name       = "loxone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30571,6 +30611,15 @@ target "sunftp-mock" {
   context    = "../docker/sunftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunny-webbox-detect-mock" {
+  name       = "sunny-webbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunny-webbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunny-webbox-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

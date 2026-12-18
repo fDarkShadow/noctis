@@ -1,0 +1,64 @@
+# Jenkins auto discovery service exposed (UDP 33848)
+#
+# Jenkins answers a UDP datagram on port 33848 with a small XML document describing the instance (the "auto discovery"
+# / UDP broadcast listener). It carries the server id, the URLs and the Jenkins version, so any host that can reach the
+# port learns that a Jenkins automation server runs there and which version.
+#
+# Detection (QoD 70, read-only): send one newline datagram to UDP 33848; the reply must contain both "<hudson><" and
+# "<server-id>". The <version> element, when present, is reported as evidence. Nothing is written to the server.
+#
+# Ported from OpenVAS/Greenbone NASL gb_jenkins_udp_detect.nasl (GPL-2.0-only).
+uid: 5d3b2c0e-6a41-4c7e-9b55-2f0a7d1e8c93
+name: "Jenkins auto discovery service exposed (UDP 33848)"
+description: |
+  A Jenkins automation server answers the UDP auto discovery protocol on port 33848. The reply is an XML document that
+  names the instance and discloses its server id, its URLs and its version, which helps an attacker target known
+  vulnerabilities.
+
+  This check sends a single newline datagram and reports the service when the reply contains both the "<hudson><" and
+  "<server-id>" markers. The version found in the reply, if any, is included in the finding. Nothing is written or
+  changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [jenkins, autodiscovery, udp, exposure, detection]
+services: [jenkins-listener]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.jenkins.io/"
+# Source: OpenVAS/Greenbone NASL gb_jenkins_udp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: discover
+    action: udp_probe
+    port: "{{port}}"
+    send: "\n"
+    timeout_secs: 5
+    store_as: disc
+
+  - id: parse
+    action: script
+    condition: "disc.responded == true && type_of(disc.response) == \"string\""
+    store_as: info
+    code: |
+      let r = disc.response;
+      let ok = stridx(r, "<hudson><") >= 0 && stridx(r, "<server-id>") >= 0;
+      let m = eregmatch("<version>([0-9.]+)</version>", r);
+      let v = if ok && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: ok, version: v }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "Jenkins auto discovery service exposed (UDP 33848)"
+        description: "The UDP service answered with the Jenkins auto discovery XML document, so a Jenkins server is reachable and discloses its server id and version."
+        remediation: "Disable the UDP auto discovery listener (-Dhudson.udp=-1) and firewall UDP port 33848 from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Jenkins version: {{info.version}}"

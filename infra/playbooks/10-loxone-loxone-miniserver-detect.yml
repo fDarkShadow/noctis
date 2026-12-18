@@ -1,0 +1,10 @@
+---
+- name: "loxone-miniserver-detect — Loxone Miniserver web interface detected"
+  hosts: loxdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "loxone-miniserver-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/loxone/loxone-miniserver-detect.yaml"
+  roles:
+    - common_docker

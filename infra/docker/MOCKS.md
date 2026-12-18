@@ -4664,6 +4664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-8103-mock
 - jenkins/CVE-2015-8103
 
+## jenkins-autodiscovery-udp-mock
+- jenkins/jenkins-autodiscovery-udp-detect
+
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 
@@ -5063,6 +5066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
 
+## jquery-detect-mock
+- jquery/jquery-detect
+
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
@@ -5092,6 +5098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
+
+## junos-space-detect-mock
+- juniper-junos/junos-space-detect
 
 ## junos-web-login-mock
 - juniper-junos/junos-web-login-xss
@@ -5501,6 +5510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loxone-default-login-mock
 - loxone/loxone-default-admin-login
+
+## loxone-detect-mock
+- loxone/loxone-miniserver-detect
 
 ## lucee-mock
 - lucee/CVE-2021-21307
@@ -9248,6 +9260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sunftp-mock
 - sunftp/CVE-2000-0856
 - sunftp/CVE-2001-0283
+
+## sunny-webbox-detect-mock
+- sunny-webbox/sunny-webbox-detect
 
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964

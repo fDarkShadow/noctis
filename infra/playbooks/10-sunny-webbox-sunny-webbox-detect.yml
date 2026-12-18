@@ -1,0 +1,10 @@
+---
+- name: "sunny-webbox-detect — SMA Sunny WebBox detection"
+  hosts: swb_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "sunny-webbox-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sunny-webbox/sunny-webbox-detect.yaml"
+  roles:
+    - common_docker
