@@ -42,6 +42,7 @@ group "default" {
     "activemq-1879-mock",
     "activemq-3088-mock",
     "activemq-6092-mock",
+    "activemq-http-detect-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-queuebrowse-xss-mock",
@@ -624,6 +625,7 @@ group "default" {
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
+    "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-help-lfi-mock",
@@ -3933,6 +3935,15 @@ target "activemq-6092-mock" {
   context    = "../docker/activemq-6092-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-6092-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-http-detect-mock" {
+  name       = "activemq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9138,6 +9149,15 @@ target "cwp-48703-mock" {
   context    = "../docker/cwp-48703-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cwp-48703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cwp-detect-mock" {
+  name       = "cwp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cwp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cwp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

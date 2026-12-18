@@ -1,0 +1,73 @@
+# Apache ActiveMQ web console detection — no CVE
+#
+# The ActiveMQ web console (default port 8161) answers /admin/index.jsp either with a page titled
+# "ActiveMQ Console" / "Apache ActiveMQ" or with a Basic-auth challenge for the realm ActiveMQRealm.
+#
+# Detection (QoD 70): GET /admin/index.jsp; the page title or the ActiveMQRealm challenge identifies the
+# product. The version is read from the broker table of the console page when it is served without login.
+#
+# Ported from OpenVAS/Greenbone NVT gb_apache_activemq_http_detect.nasl (GPL-2.0-only).
+# Differences: the status code is checked (2xx page for the title, 401 for the challenge).
+uid: 734972f4-3217-4e4a-9c4b-5b0889013fbe
+name: "Apache ActiveMQ web console detected"
+description: |
+  An Apache ActiveMQ web console is reachable from the scanner. Its /admin/index.jsp page is titled
+  "ActiveMQ Console" (or "Apache ActiveMQ"), or it asks for Basic authentication in the realm
+  ActiveMQRealm. Either shows that the broker administration interface is exposed to this network.
+
+  The test sends one GET request for /admin/index.jsp and reports the product when the reply is a 2xx page
+  with such a title or a 401 reply carrying the ActiveMQRealm challenge. The version is reported when the
+  console page shows it. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [activemq, apache, console, detection, informational]
+services: [http, https]
+ports: [8161]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://activemq.apache.org/"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/admin/index.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let auth = "";
+      if type_of(page.headers) == "map" && page.headers.contains("www-authenticate") { auth = "" + page.headers["www-authenticate"]; }
+      let titled = page.status >= 200 && page.status < 300 && eregmatch("(?i)(Apache )?ActiveMQ( Console)?</title>", b).len() > 0;
+      let challenged = page.status == 401 && auth.contains("ActiveMQRealm");
+      let v = "unknown";
+      if titled {
+        let m = eregmatch("(?s)Version.*?<td><b>([0-9.]+)", b);
+        if type_of(m) == "array" && m.len() > 1 { v = m[1]; }
+      }
+      #{ hit: titled || challenged, version: v, via: if challenged { "authentication challenge" } else { "page title" } }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Apache ActiveMQ web console detected"
+        description: "/admin/index.jsp identified the Apache ActiveMQ web console (by its {{res.via}})."
+        remediation: "Restrict access to the ActiveMQ web console to the administrators who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /admin/index.jsp identified the ActiveMQ web console by its {{res.via}} (version {{res.version}}) on port {{port}}"
+      stop: true
