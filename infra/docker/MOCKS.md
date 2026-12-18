@@ -3078,6 +3078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exophpdesk-mock
 - exophpdesk/CVE-2011-3736
 
+## expect-ct-detect-mock
+- general/expect-ct-detect
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 

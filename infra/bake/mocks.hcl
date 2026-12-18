@@ -1003,6 +1003,7 @@ group "default" {
     "exhibit-engine-mock",
     "exodus-spyware-mock",
     "exophpdesk-mock",
+    "expect-ct-detect-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -12635,6 +12636,15 @@ target "exophpdesk-mock" {
   context    = "../docker/exophpdesk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exophpdesk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expect-ct-detect-mock" {
+  name       = "expect-ct-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expect-ct-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expect-ct-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
