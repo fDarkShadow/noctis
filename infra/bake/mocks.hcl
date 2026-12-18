@@ -45,6 +45,7 @@ group "default" {
     "acute-control-panel-mock",
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
+    "adaptbb-detect-mock",
     "adaptcms-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
@@ -2129,6 +2130,8 @@ group "default" {
     "paypal-merchant-sdk-6099-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
+    "pcanywhere-data-tcp-mock",
+    "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
@@ -3894,6 +3897,15 @@ target "adaptbb-box-injection-mock" {
   context    = "../docker/adaptbb-box-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptbb-box-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptbb-detect-mock" {
+  name       = "adaptbb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22556,6 +22568,22 @@ target "pbboard-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pbboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pcanywhere-data-tcp-mock" {
+  name       = "pcanywhere-data-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-data-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-data-tcp-mock:${variant}"]
+}
+
+target "pcanywhere-status-udp-mock" {
+  name       = "pcanywhere-status-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-status-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-status-udp-mock:${variant}"]
 }
 
 target "pccs-mysqladm-mock" {
