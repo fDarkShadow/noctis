@@ -2750,6 +2750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dtls-detect-mock
+- general/dtls-detect
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -4025,6 +4028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-web-jetadmin-1857-mock
 - hp-web-jetadmin/CVE-2004-1857
 
+## hpe-moonshot-provision-manager-detect-mock
+- hpe-moonshot/hpe-moonshot-provision-manager-detect
+
 ## hpkp-hsts-on-http-mock
 - general/hpkp-hsts-on-http
 
@@ -4033,6 +4039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hserver-mock
 - hserver/CVE-2012-5100
+
+## hsts-detect-mock
+- general/hsts-detect
 
 ## htdig-2010-mock
 - htdig/CVE-2002-2010

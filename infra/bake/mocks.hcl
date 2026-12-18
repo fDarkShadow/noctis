@@ -897,6 +897,7 @@ group "default" {
     "dscribe-register-xss-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
+    "dtls-detect-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
     "e-vision-cms-mock",
@@ -1301,9 +1302,11 @@ group "default" {
     "hp-smh-4111-mock",
     "hp-smh-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpe-moonshot-provision-manager-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "hsts-detect-mock",
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
@@ -11703,6 +11706,14 @@ target "dsx-communication-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dtls-detect-mock" {
+  name       = "dtls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dtls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dtls-detect-mock:${variant}"]
+}
+
 target "dynmedia-downloadfile-mock" {
   name       = "dynmedia-downloadfile-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15314,6 +15325,15 @@ target "hp-web-jetadmin-1857-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hpe-moonshot-provision-manager-detect-mock" {
+  name       = "hpe-moonshot-provision-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpe-moonshot-provision-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpe-moonshot-provision-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hpkp-hsts-on-http-mock" {
   name       = "hpkp-hsts-on-http-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15338,6 +15358,15 @@ target "hserver-mock" {
   context    = "../docker/hserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hsts-detect-mock" {
+  name       = "hsts-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hsts-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hsts-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
