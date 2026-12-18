@@ -1,0 +1,10 @@
+---
+- name: "wedgeos-management-console-detect — Wedge Networks wedgeOS management console detection"
+  hosts: wos_detect
+  gather_facts: false
+  vars:
+    cve_id: "wedgeos-management-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wedgeos/wedgeos-management-console-detect.yaml"
+  roles:
+    - common_docker
