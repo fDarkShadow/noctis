@@ -5,7 +5,9 @@
 # (reflected cross-site scripting).
 #
 # Detection (QoD 75, read-only), per candidate directory (web root, /phpshop, /phpShop, /shop, /store):
-#   1. GET <dir>/?page=shop/browse answers 200 and the page names phpShop (a server that just echoes requests does not).
+#   1. GET <dir>/?page=shop/browse answers 200 and the page names phpShop, once the directory name is removed from the
+#      reply (an echo server only names phpShop through the request line, which carries /phpshop/; the real page names it in
+#      its own text).
 #   2. GET <dir>/?page=store/XSS&&"><script>noctis<random></script>=1 answers 200 and returns
 #      <script>noctis<random></script> unencoded. The script body is a random identifier, never a real payload.
 #
@@ -67,7 +69,7 @@ steps:
     method: GET
     port: "{{port}}"
     path: "{{adir}}/?page=store/XSS&%26%26%22%3E%3Cscript%3E{{q.m}}%3C/script%3E%3D1"
-    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && ereg("(?i)phpshop", base_resp.body)'
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && ereg("(?i)phpshop", ereg_replace("(?i)" + adir, "", base_resp.body))'
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
@@ -79,7 +81,7 @@ steps:
     code: |
       let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
       let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
-      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && ereg("(?i)phpshop", b)
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && ereg("(?i)phpshop", ereg_replace("(?i)" + adir, "", b))
             && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 }
 
   - id: report
