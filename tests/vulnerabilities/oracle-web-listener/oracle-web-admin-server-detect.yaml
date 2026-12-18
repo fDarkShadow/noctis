@@ -25,7 +25,6 @@ description: |
   The test sends one GET request for / and reports the service when all three
   markers are present. Nothing is written or changed on the target.
 cves: []
-cvss: 1.9
 severity: low
 category: exposure
 confidence_base: 0.30
