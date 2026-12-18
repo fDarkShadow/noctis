@@ -56,6 +56,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
+## ab-ethernet-csp-mock
+- general/ab-ethernet-csp
+
 ## abantecart-limit-xss-mock
 - abantecart/abantecart-limit-xss
 
@@ -184,8 +187,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
+## adobe-aem-detect-mock
+- adobe-aem/adobe-aem-detect
+
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
+
+## adobe-coldfusion-detect-mock
+- coldfusion/adobe-coldfusion-detect
 
 ## adpeeps-mock
 - adpeeps/CVE-2009-4939
@@ -268,8 +277,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-detect-mock
+- akips/akips-detect
+
 ## akips-login-mock
 - akips/akips-login-username-command-injection
+
+## akips-network-monitor-detect-mock
+- akips/akips-network-monitor-detect
 
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
@@ -279,6 +294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alcatel-omniswitch-mock
 - alcatel-omniswitch/CVE-2002-1272
+
+## alcatel-omnivista-detect-mock
+- alcatel-omnivista/alcatel-omnivista-detect
 
 ## alcatel-omnivista-mock
 - alcatel-omnivista/CVE-2016-9796
@@ -676,6 +694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## atutor-acontent-lfi-mock
 - atutor-acontent/atutor-acontent-lti-local-file-inclusion
+
+## atutor-detect-mock
+- atutor/atutor-detect
 
 ## atutor-mock
 - atutor/CVE-2005-2954
@@ -3132,6 +3153,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftp-mock
 - general/CVE-1999-0527
 - general/ftp-anonymous
+
+## ftp-sanity-mock
+- general/ftp-bad-command-sequence
+- general/ftp-no-command-answers
 
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption

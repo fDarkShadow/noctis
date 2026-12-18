@@ -19,6 +19,7 @@ group "default" {
     "aastra-opencom-1000-login-mock",
     "aastra-opencom-detect-mock",
     "aastra-telnet-mock",
+    "ab-ethernet-csp-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
     "acc-tigris-telnet-mock",
@@ -59,7 +60,9 @@ group "default" {
     "admidio-mock",
     "admin-news-tools-mock",
     "adminsystems-cms-mock",
+    "adobe-aem-detect-mock",
     "adobe-aem-mock",
+    "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -86,10 +89,13 @@ group "default" {
     "ajaxportal-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
+    "akips-detect-mock",
     "akips-login-mock",
+    "akips-network-monitor-detect-mock",
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
+    "alcatel-omnivista-detect-mock",
     "alcatel-omnivista-mock",
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
@@ -218,6 +224,7 @@ group "default" {
     "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-acontent-lfi-mock",
+    "atutor-detect-mock",
     "atutor-mock",
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
@@ -1007,6 +1014,7 @@ group "default" {
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
+    "ftp-sanity-mock",
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
@@ -3709,6 +3717,14 @@ target "aastra-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ab-ethernet-csp-mock" {
+  name       = "ab-ethernet-csp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ab-ethernet-csp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ab-ethernet-csp-mock:${variant}"]
+}
+
 target "abantecart-limit-xss-mock" {
   name       = "abantecart-limit-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4068,12 +4084,30 @@ target "adminsystems-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adobe-aem-detect-mock" {
+  name       = "adobe-aem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-aem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-aem-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adobe-aem-mock" {
   name       = "adobe-aem-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/adobe-aem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adobe-aem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adobe-coldfusion-detect-mock" {
+  name       = "adobe-coldfusion-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-coldfusion-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-coldfusion-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4310,12 +4344,30 @@ target "aker-6037-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "akips-detect-mock" {
+  name       = "akips-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "akips-login-mock" {
   name       = "akips-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/akips-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/akips-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "akips-network-monitor-detect-mock" {
+  name       = "akips-network-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-network-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-network-monitor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4343,6 +4395,15 @@ target "alcatel-omniswitch-mock" {
   context    = "../docker/alcatel-omniswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omniswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alcatel-omnivista-detect-mock" {
+  name       = "alcatel-omnivista-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alcatel-omnivista-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alcatel-omnivista-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5485,6 +5546,15 @@ target "atutor-acontent-lfi-mock" {
   context    = "../docker/atutor-acontent-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-detect-mock" {
+  name       = "atutor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12544,6 +12614,14 @@ target "ftp-mock" {
   context    = "../docker/ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftp-mock:${variant}"]
+}
+
+target "ftp-sanity-mock" {
+  name       = "ftp-sanity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-sanity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-sanity-mock:${variant}"]
 }
 
 target "ftpd-glob-mock" {
