@@ -6476,6 +6476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-dgn2200-detect-mock
+- netgear-dgn2200/netgear-dgn2200-detect
+
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
 
