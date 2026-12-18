@@ -1134,6 +1134,7 @@ group "default" {
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
+    "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
@@ -13644,6 +13645,15 @@ target "http-put-delete-mock" {
   context    = "../docker/http-put-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-trace-mock" {
+  name       = "http-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-trace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
