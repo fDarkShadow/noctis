@@ -878,6 +878,7 @@ group "default" {
     "drobo-droboaccess-detect-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
+    "drobo-mysql-detect-mock",
     "drobo-mysql-mock",
     "drobo-nasd-mock",
     "drupal-0899-mock",
@@ -942,6 +943,7 @@ group "default" {
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
     "elasticsearch-3337-mock",
+    "elasticsearch-detect-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
     "elastix-graph-mock",
@@ -11501,6 +11503,15 @@ target "drobo-drobopix-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "drobo-mysql-detect-mock" {
+  name       = "drobo-mysql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-mysql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-mysql-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "drobo-mysql-mock" {
   name       = "drobo-mysql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12069,6 +12080,15 @@ target "elasticsearch-3337-mock" {
   context    = "../docker/elasticsearch-3337-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-3337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elasticsearch-detect-mock" {
+  name       = "elasticsearch-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elasticsearch-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elasticsearch-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
