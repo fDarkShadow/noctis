@@ -4215,6 +4215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-sametime-4747-mock
 - ibm-sametime/CVE-2014-4747
 
+## ibm-sametime-detect-mock
+- ibm-sametime/ibm-sametime-detect
+
 ## ibm-security-network-protection-detect-mock
 - ibm-network-protection/ibm-security-network-protection-detect
 
@@ -4248,6 +4251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icewarp-55507-mock
 - icewarp/webmail-pda-raw-phpinfo
+
+## icewarp-detect-mock
+- icewarp/icewarp-detect
 
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
@@ -4365,17 +4371,26 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## infoblox-netmri-detect-mock
+- infoblox-netmri/infoblox-netmri-detect
+
 ## infoblox-netmri-mock
 - infoblox-netmri/CVE-2014-3418
 
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
+## ingate-siparator-detect-mock
+- ingate-siparator/ingate-siparator-detect
+
 ## ingreslock-mock
 - ingreslock/ingreslock-backdoor
 
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
+
+## inim-smartlan-detect-mock
+- inim/inim-smartlan-detect
 
 ## inim-smartlan-mock
 - inim/inim-smartlan-http-default-credentials
@@ -4395,11 +4410,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intel-amt-5689-mock
 - intel-amt/CVE-2017-5689
 
+## intelbras-ncloud-detect-mock
+- intelbras/intelbras-ncloud-detect
+
 ## intelbras-ncloud-mock
 - intelbras/CVE-2018-11094
 
 ## intelbras-ncloud300-telnet-mock
 - intelbras/intelbras-ncloud300-telnet-default-credentials
+
+## intelbras-wrn-detect-mock
+- intelbras/intelbras-wrn-detect
 
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
@@ -4503,6 +4524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ispworker-mock
 - ispworker/CVE-2007-5813
+
+## ispy-detect-mock
+- ispy/ispy-detect
 
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
@@ -10315,6 +10339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
+
+## websphere-http-detect-mock
+- websphere/ibm-websphere-http-detect
 
 ## websphere-mock
 - websphere/CVE-2015-7450
