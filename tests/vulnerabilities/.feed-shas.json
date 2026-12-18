@@ -1862,6 +1862,7 @@
   "lexmark-snf/CVE-2017-13771.yaml": "3eef911972a765fa94d4d2a10875ffac9e4ad9e0d656c8b39d9c8b898b0f35d7",
   "lexmark/CVE-2021-44736.yaml": "e1f3783046f517ca5800a2623048cbc9ec439b04a2db9b3c95ed14225e213a93",
   "lexmark/lexmark-fingerd-detect.yaml": "a5cbc0a9ed0b0223c8af8ff22234f8684cd2bcec9d7e1d2df7870dcdb4b8726c",
+  "lexmark/lexmark-printer-detect.yaml": "fb529f789c88729ec822e8f7e15cfcc57f8dfb105a5342c6682d0aebdacb88ec",
   "lg-smart-ip/smart-ip-default-credentials.yaml": "c75240393531044e07e411f9e1a021991f77fe2e7a0dfbd693caa1437240ea1f",
   "libupnp/CVE-2016-6255.yaml": "5d9953df45ff532a97cefeff2e8f1abbe4f23b28defa4df371d08a399f029528",
   "libupnp/libupnp-detect.yaml": "f0116f34a8e64cc02de91b6a766d4fa0e95b9e710ec86158abf7e29b1246c72b",

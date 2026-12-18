@@ -1726,6 +1726,7 @@ group "default" {
     "lexmark-mock",
     "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
+    "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
     "libupnp-detect-mock",
@@ -19179,6 +19180,15 @@ target "lexmark-mve-mock" {
   context    = "../docker/lexmark-mve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lexmark-printer-detect-mock" {
+  name       = "lexmark-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-printer-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,146 @@
+# Lexmark Printer Detection (HTTP) (no CVE)
+#
+# Lexmark network printers and MFPs serve an embedded web interface whose home page title carries the model name.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 whose <title> is "Lexmark <model>" (the space may be written
+# as the entity &#032;). Control: a random absent path must not carry such a title (a server answering every path with
+# the page is not reported). When detected, the firmware level is read from
+# /cgi-bin/dynamic/printer/config/reports/deviceinfo.html (cookie lexlang=0, the "Base" line) and, failing that, from
+# /webglue/content?c=%2FStatus&lang=en ("Firmware Level"), and added to the evidence. Only GET requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL 2013/gb_lexmark_printer_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request.
+uid: af8889bd-1fda-4318-80fc-96d5234187d7
+name: "Lexmark Printer Detection (HTTP)"
+description: |
+  Detects Lexmark network printers and multifunction devices by the model title of their embedded web interface.
+
+  This check requests / and reports the device when the reply is HTTP 200 and its title reads "Lexmark <model>",
+  while a request for a random absent path does not. The firmware level is then read from the device information
+  pages when they are served and added to the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["lexmark", "printer", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+  - id: init-fw1
+    action: set_var
+    var_name: fw1
+    var_value: {status: 0, body: ""}
+  - id: init-fw1ok
+    action: set_var
+    var_name: fw1_ok
+    var_value: false
+  - id: init-fw2
+    action: set_var
+    var_name: fw2
+    var_value: {status: 0, body: ""}
+
+  - id: rnd
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let pat = "(?i)<title>Lexmark(?: |&#032;)([^<]+)</title>";
+      let m = eregmatch(pat, b);
+      let ok = r.status == 200 && type_of(m) == "array" && m.len() > 1 && ctl.status > 0 && !ereg(pat, c);
+      #{ ok: ok, model: if ok { chomp(m[1]) } else { "" } }
+
+  # Firmware level (informational): deviceinfo page first, then the status page
+  - id: fw-deviceinfo
+    action: http_request
+    method: GET
+    path: "/cgi-bin/dynamic/printer/config/reports/deviceinfo.html"
+    headers:
+      Cookie: "lexlang=0;"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fw1
+    condition: "v.ok"
+
+  - id: fw1-check
+    action: script
+    store_as: fw1_ok
+    code: |
+      let b1 = if type_of(fw1.body) == "string" { fw1.body } else { "" };
+      ereg(">Base</p></td><td><p> =  [^ ]+", b1)
+
+  - id: fw-webglue
+    action: http_request
+    method: GET
+    path: "/webglue/content?c=%2FStatus&lang=en"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fw2
+    condition: "v.ok && fw1_ok == false"
+
+  - id: fwver
+    action: script
+    store_as: fw
+    condition: "v.ok"
+    code: |
+      let b1 = if type_of(fw1.body) == "string" { fw1.body } else { "" };
+      let b2 = if type_of(fw2.body) == "string" { fw2.body } else { "" };
+      let m1 = eregmatch(">Base</p></td><td><p> =  ([^ ]+)", b1);
+      let m2 = eregmatch("Firmware Level.*<span class=\"untranslated\">([^<]+)", b2);
+      let ver = if type_of(m1) == "array" && m1.len() > 1 { m1[1] } else if type_of(m2) == "array" && m2.len() > 1 { m2[1] } else { "unknown" };
+      #{ version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lexmark printer detection"
+        description: "/ returned the Lexmark web interface (model {{v.model}}, firmware {{fw.version}}), while a random absent path did not: the printer is reachable over HTTP."
+        remediation: "Restrict access to the printer web interface to the networks that need it, set an administrator password and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the title 'Lexmark {{v.model}}'; firmware level {{fw.version}}; a random absent path did not"
+      stop: true
