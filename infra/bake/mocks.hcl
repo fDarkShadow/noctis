@@ -1758,6 +1758,7 @@ group "default" {
     "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
+    "live555-http-detect-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
@@ -19455,6 +19456,15 @@ target "littlephpgallery-mock" {
   context    = "../docker/littlephpgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/littlephpgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "live555-http-detect-mock" {
+  name       = "live555-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/live555-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/live555-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

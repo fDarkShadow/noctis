@@ -1892,6 +1892,7 @@
   "literadius/literadius-locator-sqli.yaml": "872eabea55b84f73d2cc4e79b6d1c6415117d193f58ce31887533c6f99b59898",
   "litespeed/CVE-2010-2333.yaml": "0d743ff466d54f1729b3d0f967033f6fdbe2ebabca6a74ea615cb9e24e80cfb3",
   "littlephpgallery/CVE-2010-4406.yaml": "3b1fc0608eb34dd8dcd7533e8ca7a62ea5b52e15ef9d5c820617ac8b4d06f291",
+  "live555/live555-http-detect.yaml": "0eef660c8ea6802fb6951d9ed37972fbb4296df110f05b1e202d2fcd8c1b2289",
   "livelycart/CVE-2015-5148.yaml": "b6ed84c1fa6ba56ad301906b42a80ce756ed30409a11974ec428faca7e7cd9b8",
   "livewire/CVE-2025-54068.yaml": "155d718ed0b5e210a7f4ed00625a711f9337e150a01925efd8129de0bd44539b",
   "livezilla/CVE-2010-4276.yaml": "b8a0cf80d2c09f882ed19e2eae7c5fd80c559e991aa9c81e60401de2b7191edd",
