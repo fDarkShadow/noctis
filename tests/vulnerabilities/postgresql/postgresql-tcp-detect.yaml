@@ -1,0 +1,101 @@
+# PostgreSQL server detected over TCP (no CVE)
+#
+# A PostgreSQL server (default TCP port 5432) answers the startup message of any client before authentication,
+# either with an authentication request ('R') or, when it refuses the connection, with a FATAL error ('E').
+#
+# Detection (QoD 70, read-only): send a protocol 3.0 StartupMessage for user "postgres" and database "postgres" and
+# require a reply whose first message is either an authentication request (type 'R', length 8 or more, with a
+# known authentication code) or an ErrorResponse (type 'E') that carries the severity field FATAL and a five
+# character SQLSTATE code, in both cases with a length word that matches the bytes received. No password is sent,
+# so nothing is attempted beyond the connection request that every client makes.
+#
+# Ported from OpenVAS/Greenbone NASL gb_postgresql_tcp_detect.nasl (GPL-2.0-only); the startup message is the same as in
+# the original check. The original also tries default logins to read the version; that part is covered by the
+# separate weak-password feed, so this check stays pre-authentication. Verified against a real PostgreSQL 16 server.
+uid: 5b0d7e92-3f64-4c7a-8d15-9e2a41c6b3f8
+name: "PostgreSQL server detected (TCP)"
+description: |
+  A PostgreSQL database server is reachable on this TCP port. PostgreSQL answers the startup message of any client before authentication, which exposes the database service to anyone who can reach the port.
+
+  This check sends a protocol 3.0 startup message and reports the service when the reply is a well-formed authentication request or a FATAL error response with an SQLSTATE code and a matching length word. No password is sent and nothing is written to the database.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [postgresql, postgres, database, tcp, detection, exposure, informational]
+services: [postgresql, postgres]
+ports: [5432]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.postgresql.org/docs/current/protocol-message-formats.html"
+
+steps:
+  - id: startup
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "00000029000300007573657200706f73746772657300646174616261736500706f7374677265730000"
+    store_as: pg
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(pg.response_hex) == "string" { tolower(pg.response_hex) } else { "" };
+      let n = strlen(h) / 2;
+      let ok = false;
+      let kind = "";
+      if n >= 9 {
+        let t = substr(h, 0, 1);
+        let len = u32be(substr(h, 2, 9));
+        if t == "52" && len >= 8 && len <= n - 1 {
+          let code = u32be(substr(h, 10, 17));
+          let fixed = code == 0 || code == 2 || code == 3 || code == 7;
+          if (fixed && len == 8) || (code == 5 && len == 12) || ((code == 8 || code == 9 || code == 10 || code == 11 || code == 12) && len > 8) {
+            ok = true;
+            kind = "authentication request " + code.to_string();
+          }
+        } else if t == "45" && len == n - 1 && len >= 20 {
+          // walk the fields: <type byte> <NUL-terminated value> ... <0x00>
+          let pos = 10;
+          let end = strlen(h);
+          let sev = "";
+          let code = "";
+          let fine = true;
+          while pos < end && fine {
+            let ft = substr(h, pos, pos + 1);
+            if ft == "00" { break; }
+            pos += 2;
+            let val = "";
+            while pos < end && substr(h, pos, pos + 1) != "00" {
+              val += substr(h, pos, pos + 1);
+              pos += 2;
+            }
+            if pos >= end { fine = false; } else { pos += 2; }
+            if ft == "53" { sev = val; }
+            if ft == "43" { code = val; }
+          }
+          // the closing NUL must be the last byte of the message
+          if fine && pos + 2 == end && sev == "464154414c" && strlen(code) == 10 {
+            ok = true;
+            kind = "FATAL error response";
+          }
+        }
+      }
+      #{ ok: ok, kind: kind }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PostgreSQL server detected (TCP)"
+        description: "The TCP service answered a PostgreSQL startup message with a well-formed authentication request or FATAL error response, so a PostgreSQL server is reachable."
+        remediation: "Restrict the PostgreSQL port to the application servers and administrators that need it with a firewall, and set listen_addresses and pg_hba.conf so that only trusted networks can connect."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "PostgreSQL startup reply: {{v.kind}}"

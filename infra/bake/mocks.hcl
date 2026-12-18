@@ -2691,6 +2691,7 @@ group "default" {
     "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
+    "postgresql-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -27892,6 +27893,14 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "postgresql-detect-mock" {
+  name       = "postgresql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-detect-mock:${variant}"]
 }
 
 target "postgresql-trust-mock" {
