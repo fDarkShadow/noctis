@@ -2660,6 +2660,7 @@ group "default" {
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
+    "planex-csw50hd-detect-mock",
     "planex-mock",
     "plantvisor-mock",
     "platform-cgi-mock",
@@ -2700,6 +2701,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pqi-air-pen-express-detect-mock",
     "pqi-air-pen-mock",
     "prado-functional-tests-mock",
     "pragmamx-2452-mock",
@@ -27622,6 +27624,15 @@ target "planet-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "planex-csw50hd-detect-mock" {
+  name       = "planex-csw50hd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planex-csw50hd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planex-csw50hd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "planex-mock" {
   name       = "planex-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27973,6 +27984,15 @@ target "pppblog-search-xss-mock" {
   context    = "../docker/pppblog-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pqi-air-pen-express-detect-mock" {
+  name       = "pqi-air-pen-express-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pqi-air-pen-express-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pqi-air-pen-express-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

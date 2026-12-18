@@ -8180,6 +8180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 
+## planex-csw50hd-detect-mock
+- planex/planex-csw50hd-detect
+
 ## planex-mock
 - planex/CVE-2017-12574
 
@@ -8301,6 +8304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
+
+## pqi-air-pen-express-detect-mock
+- pqi-air-pen/pqi-air-pen-express-detect
 
 ## pqi-air-pen-mock
 - pqi-air-pen/pqi-air-pen-exportsettings-disclosure
