@@ -1300,6 +1300,7 @@ group "default" {
     "hp-smh-4111-mock",
     "hp-smh-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpkp-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -15302,6 +15303,15 @@ target "hp-web-jetadmin-1857-mock" {
   context    = "../docker/hp-web-jetadmin-1857-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-web-jetadmin-1857-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpkp-detect-mock" {
+  name       = "hpkp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
