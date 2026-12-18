@@ -1169,6 +1169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
+## brother-detect-mock
+- brother/brother-printer-detect
+
 ## brother-mock
 - brother/CVE-2017-7588
 

@@ -386,6 +386,7 @@
   "brocade-fabricos/brocade-fabricos-detect.yaml": "80ee67ef1b0e7d877e7ab1722924f173f342487b6517552559fa328a2d4f1401",
   "brother/CVE-2015-1056.yaml": "6007e52b76c646e56fb6eba03a86ee429f9c1537aa293d0e5c0fd3be9c6dd74b",
   "brother/CVE-2017-7588.yaml": "202df1eadc5c0b34e4a69b397e0593d7eeb0c4b28dadc6a224c04c2b4ab98bd4",
+  "brother/brother-printer-detect.yaml": "ee5cfcaff47f290bf88cac6ff465a220277c3a1954512cdb391ad5c216f9d957",
   "brother/brother-telnet-default-password.yaml": "f9c97bbced8a1850bf5ba9aae34e86c54777058a3c653657e0a2ff2901804824",
   "brother/debut-httpd-dos.yaml": "73b6f9914d11845d8957ead8cf25ea26b8dac5c0bd6be545db103cfdb7c5ef46",
   "brother/hl-5370dw-panel-auth-bypass.yaml": "4ce33f0a9ea5d0cf4162f05e201441cef37e103789776f0ccdf10d5bfcae4305",
