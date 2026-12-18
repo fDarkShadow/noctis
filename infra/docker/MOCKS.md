@@ -184,8 +184,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
+## adobe-aem-detect-mock
+- adobe-aem/adobe-aem-detect
+
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
+
+## adobe-coldfusion-detect-mock
+- coldfusion/adobe-coldfusion-detect
 
 ## adpeeps-mock
 - adpeeps/CVE-2009-4939
@@ -273,6 +279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## akips-login-mock
 - akips/akips-login-username-command-injection
+
+## akips-network-monitor-detect-mock
+- akips/akips-network-monitor-detect
 
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
