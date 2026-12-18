@@ -1151,6 +1151,7 @@ group "default" {
     "geeklog-1470-mock",
     "gemitel-mock",
     "geneko-confile-mock",
+    "geneko-router-detect-mock",
     "generic-http-dir-trav-mock",
     "generic-http-xss-mock",
     "genixcms-mock",
@@ -13953,6 +13954,15 @@ target "geneko-confile-mock" {
   context    = "../docker/geneko-confile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geneko-confile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-router-detect-mock" {
+  name       = "geneko-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
