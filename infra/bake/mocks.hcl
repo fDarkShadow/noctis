@@ -1143,6 +1143,7 @@ group "default" {
     "ganglia-3448-mock",
     "ganglia-6395-mock",
     "garrettcom-getsysteminformation-mock",
+    "garrettcom-switch-detect-mock",
     "gate-one-detect-mock",
     "gate-one-mock",
     "gcards-mock",
@@ -13884,6 +13885,15 @@ target "garrettcom-getsysteminformation-mock" {
   context    = "../docker/garrettcom-getsysteminformation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/garrettcom-getsysteminformation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "garrettcom-switch-detect-mock" {
+  name       = "garrettcom-switch-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/garrettcom-switch-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/garrettcom-switch-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

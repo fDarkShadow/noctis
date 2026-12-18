@@ -3543,6 +3543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## garrettcom-getsysteminformation-mock
 - garrettcom/garrettcom-getsysteminformation-auth-bypass
 
+## garrettcom-switch-detect-mock
+- garrettcom/garrettcom-switch-detect
+
 ## gate-one-detect-mock
 - gate-one/gate-one-detect
 
