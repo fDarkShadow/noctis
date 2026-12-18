@@ -2767,6 +2767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ecoder-edit-mode-xss-mock
 - ecoder/ecoder-edit-mode-xss
 
+## edgecore-es3526xa-detect-mock
+- edgecore/edgecore-es3526xa-detect
+
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
 

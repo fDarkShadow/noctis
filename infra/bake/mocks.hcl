@@ -901,6 +901,7 @@ group "default" {
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
     "ecoder-edit-mode-xss-mock",
+    "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
@@ -11680,6 +11681,15 @@ target "ecoder-edit-mode-xss-mock" {
   context    = "../docker/ecoder-edit-mode-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ecoder-edit-mode-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edgecore-es3526xa-detect-mock" {
+  name       = "edgecore-es3526xa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edgecore-es3526xa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edgecore-es3526xa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

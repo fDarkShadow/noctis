@@ -911,6 +911,7 @@
   "eclipse-ide/CVE-2010-4647.yaml": "71255f48a2b93bc22e1e89be7235db22d3f664a8d0e1e50862f3d173ae04b7d1",
   "ecoder/ecoder-edit-mode-xss.yaml": "c22e729e1ab1b0c25a09b8458fc20b95970bf766237cb0e9954e391cb9dfc7e8",
   "edgecore/edgecore-es3526xa-default-credentials.yaml": "41f37527ecba6d3b9c321d305e4c81e3eb46e4775fd0be6f9d66e026184ae69c",
+  "edgecore/edgecore-es3526xa-detect.yaml": "c2b175542610813750c6390830dd0b3cfdd0af5d7fe2ecfb3bd8a16d511e0f50",
   "edimax/CVE-2004-1791.yaml": "8df5ba45dfdd75c01f1205f8b7b20b52c25b2502ae47d6c15a93392a2162bf08",
   "edimax/edimax-function-script-exposure.yaml": "e3ce4de0d7b9fd2f89a7eb4135fe349e527361bc24fb4491a320e927b5437f09",
   "editeurscripts/CVE-2008-6868.yaml": "0b1e73cb5b8c76e5c0c1f4f589d7942644e8d37923fae2efab3223780b7faa5d",
