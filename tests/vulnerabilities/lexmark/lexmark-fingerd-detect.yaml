@@ -58,4 +58,4 @@ steps:
         remediation: "Disable the finger service on the printer or restrict TCP port 79 to administration hosts with a firewall."
         confidence_delta: 0.40
         qod: 70
-        evidence: "Reply to an empty finger query: {{fg.transcript}}"
+        evidence: "Lexmark model: {{m.model}}; reply to an empty finger query: {{fg.transcript}}"
