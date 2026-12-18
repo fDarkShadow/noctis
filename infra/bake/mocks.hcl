@@ -802,6 +802,7 @@ group "default" {
     "dlink-dsl6850u-mock",
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-mock",
+    "dlink-dwr-detection-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
     "dlink-nas-sharing-mock",
@@ -10811,6 +10812,15 @@ target "dlink-dsr-mock" {
   context    = "../docker/dlink-dsr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dwr-detection-mock" {
+  name       = "dlink-dwr-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dwr-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dwr-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
