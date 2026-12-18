@@ -1,0 +1,94 @@
+# ejabberd web admin interface detection (no CVE)
+#
+# The ejabberd XMPP server ships a web administration interface (default port 5280) whose documentation is served at
+# /admin/doc/README.txt: either the release notes naming ejabberd, or a Basic-auth challenge with the realm "ejabberd".
+# A reachable interface tells anyone on the network that the chat server administration is exposed.
+#
+# Detection (QoD 70, read-only): GET /admin/doc/README.txt must return HTTP 200 with "Release Notes" and "ejabberd" in
+# the body, or HTTP 401 with a WWW-Authenticate header of Basic realm "ejabberd". Control: a random absent path must
+# not return either, so catch-all servers are not reported. Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ejabberd_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request.
+uid: 7e30a5b0-b579-423e-acdc-4a1372193019
+name: "ejabberd web admin interface exposed"
+description: |
+  The web administration interface of an ejabberd XMPP server is reachable from the scanner. It identifies the chat
+  server and its admin console to anyone on the network.
+
+  This check requests /admin/doc/README.txt and reports the server when the reply is the ejabberd release notes (HTTP
+  200) or a Basic-auth challenge with the realm ejabberd (HTTP 401), while a request for a random absent path gets
+  neither. Nothing is written or changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [ejabberd, xmpp, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/admin/doc/README.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/admin/doc/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200 || r.status == 401"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn is_ejabberd(x) {
+        let b = if type_of(x.body) == "string" { x.body } else { "" };
+        let a = if type_of(x.headers) == "map" && "www-authenticate" in x.headers { "" + x.headers["www-authenticate"] } else { "" };
+        (x.status == 200 && b.contains("Release Notes") && b.contains("ejabberd"))
+          || (x.status == 401 && ereg("(?i)basic realm=.?ejabberd", a))
+      }
+      #{ ok: is_ejabberd(r) && ctl.status > 0 && !is_ejabberd(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ejabberd web admin interface exposed"
+        description: "/admin/doc/README.txt returned the ejabberd release notes or an ejabberd Basic-auth challenge, while a random absent path did not: an ejabberd web admin interface is reachable on port {{port}}."
+        remediation: "Restrict access to the ejabberd web admin interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /admin/doc/README.txt returned the ejabberd release notes or an ejabberd Basic realm challenge; a random absent path did not"
+      stop: true
