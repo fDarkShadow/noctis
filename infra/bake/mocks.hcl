@@ -1783,6 +1783,7 @@ group "default" {
     "loganalyzer-filter-xss-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
+    "logitech-slimproto-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -19692,6 +19693,14 @@ target "logitech-media-server-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logitech-media-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logitech-slimproto-detect-mock" {
+  name       = "logitech-slimproto-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-detect-mock:${variant}"]
 }
 
 target "logrhythm-netmon-mock" {
