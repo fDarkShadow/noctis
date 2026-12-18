@@ -1706,6 +1706,7 @@ group "default" {
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
+    "lantronix-config-tcp-mock",
     "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
@@ -18991,6 +18992,14 @@ target "lanproxy-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lanproxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-config-tcp-mock" {
+  name       = "lantronix-config-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-config-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-config-tcp-mock:${variant}"]
 }
 
 target "lantronix-detect-mock" {
