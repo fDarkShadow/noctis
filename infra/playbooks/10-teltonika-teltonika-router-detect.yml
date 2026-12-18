@@ -1,0 +1,10 @@
+---
+- name: "teltonika-router-detect — Teltonika router web interface detection"
+  hosts: teltonika_det_detect
+  gather_facts: false
+  vars:
+    cve_id: "teltonika-router-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/teltonika/teltonika-router-detect.yaml"
+  roles:
+    - common_docker
