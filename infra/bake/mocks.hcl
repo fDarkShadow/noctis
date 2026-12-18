@@ -3076,6 +3076,7 @@ group "default" {
     "webtitan-mock",
     "webtrees-100006-mock",
     "webui-mock",
+    "webwasher-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
@@ -3361,6 +3362,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
@@ -30975,6 +30977,15 @@ target "webui-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webwasher-mock" {
+  name       = "webwasher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webwasher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wedgeos-ssgimages-mock" {
   name       = "wedgeos-ssgimages-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33533,6 +33544,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-myheader-xss-mock" {
+  name       = "xoops-myheader-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-myheader-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

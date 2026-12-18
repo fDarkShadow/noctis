@@ -1,0 +1,10 @@
+---
+- name: "webwasher-conf-xss — WebWasher configuration XSS"
+  hosts: webwasher_xss
+  gather_facts: false
+  vars:
+    cve_id: "webwasher-conf-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webwasher/webwasher-conf-xss.yaml"
+  roles:
+    - common_docker
