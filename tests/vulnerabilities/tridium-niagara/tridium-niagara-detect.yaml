@@ -3,7 +3,7 @@
 # The pre-login page of the Tridium Niagara web server loads the Niagara login script and key image, and the server identifies itself in its Server header.
 #
 # Detection (QoD 70, read-only): GET /prelogin must return HTTP 200 with either a Server header naming the Niagara Web Server or both the "login/loginN4.js" and "login/keys.png" references. Control: a random absent path must
-# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# not carry both page markers (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_tridium_niagara_http_detect.nasl (GPL-2.0-only);
@@ -13,7 +13,7 @@ name: "Tridium Niagara web interface detection"
 description: |
   Detects the web interface of a Tridium Niagara building automation controller.
 
-  This check requests /prelogin and reports the product when the reply is HTTP 200 and carries "login/loginN4.js" and "login/keys.png", while a request
+  This check requests /prelogin and reports the product when the reply is HTTP 200 and either its Server header names the Niagara Web Server or the page carries "login/loginN4.js" and "login/keys.png", while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
@@ -68,11 +68,9 @@ steps:
       let b = if type_of(r.body) == "string" { r.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let hs = if type_of(r.headers) == "map" && "server" in r.headers { "" + r.headers["server"] } else { "" };
-      let hc = if type_of(ctl.headers) == "map" && "server" in ctl.headers { "" + ctl.headers["server"] } else { "" };
-      let ks = [];
-      for pair in [[b, hs], [c, hc]] {
-        ks.push(pair[1].contains("Niagara Web Server/") || (pair[0].contains("login/loginN4.js") && pair[0].contains("login/keys.png")));
-      }
+      let pk = hs.contains("Niagara Web Server/") || (b.contains("login/loginN4.js") && b.contains("login/keys.png"));
+      let ck = c.contains("login/loginN4.js") && c.contains("login/keys.png");
+      let ks = [pk, ck];
       #{ ok: r.status == 200 && ks[0] && ctl.status > 0 && !ks[1] }
 
   - id: report
