@@ -9791,6 +9791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synchrologic-email-accelerator-admin-exposed-mock
 - synchrologic/synchrologic-email-accelerator-admin-exposed
 
+## syncrify-detect-mock
+- syncrify/syncrify-detect
+
 ## syncrify-mock
 - syncrify/syncrify-security-bypass-version
 
