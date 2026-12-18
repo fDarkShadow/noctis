@@ -289,6 +289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allocpsa-sessid-xss-mock
+- allocpsa/allocpsa-login-sessid-xss
+
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
@@ -7020,6 +7023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
+
+## pithcms-lfi-mock
+- pithcms/pithcms-oldnews-reader-lang-lfi
 
 ## pivot-mock
 - pivot/pivot-module-db-rfi
