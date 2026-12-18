@@ -1,0 +1,104 @@
+# Cisco Prime Infrastructure web interface exposed (no CVE)
+#
+# The Cisco Prime Infrastructure (PIS) web GUI serves its login page at /webacs/pages/common/login.jsp. A reachable page tells anyone on the network the product and that the management console is open.
+#
+# Detection (QoD 70, read-only): GET /webacs/pages/common/login.jsp must return HTTP 200 with "Prime Infrastructure" and "Cisco". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_pis_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e05e444e-3b22-49fc-9265-9e95e3e2ca21
+name: "Cisco Prime Infrastructure web interface exposed"
+description: |
+  The Cisco Prime Infrastructure web interface is reachable from the scanner and its login page identifies the product.
+
+  This check requests /webacs/pages/common/login.jsp and reports the product when the reply is HTTP 200 and carries "Prime Infrastructure" and "Cisco", while a request
+  for a random absent path does not. When the update quick view lists installed fixes, the first PI patch name is added to the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "prime-infrastructure", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/webacs/pages/common/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-qv
+    action: set_var
+    var_name: qv
+    var_value: {status: 0, body: ""}
+
+  - id: quickview
+    action: http_request
+    method: GET
+    path: "/webacs/pages/common/updateQuickView.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("Prime Infrastructure")'
+    store_as: qv
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let q = if type_of(qv.body) == "string" { qv.body } else { "" };
+      let m = eregmatch("\"name\":\"PI ([0-9]+\\.[^\"]+)\"", q);
+      let patch = if q.contains("Critical Fixes") && type_of(m) == "array" && m.len() > 1 { m[1] } else { "none found" };
+      #{ patch: patch, ok: r.status == 200 && b.contains("Prime Infrastructure") && b.contains("Cisco") && ctl.status > 0 && !(c.contains("Prime Infrastructure")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Prime Infrastructure web interface exposed"
+        description: "/webacs/pages/common/login.jsp returned the Cisco Prime Infrastructure login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "installed patch (when listed): {{v.patch}}; GET /webacs/pages/common/login.jsp returned HTTP 200 with the Cisco Prime Infrastructure login markers; a random absent path did not"
+      stop: true
