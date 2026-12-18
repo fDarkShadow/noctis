@@ -2,7 +2,7 @@
 #
 # Belden GarrettCom managed switches serve a web interface whose start page /gc/flash.php carries a GarrettCom title and copyright meta tag.
 #
-# Detection (QoD 70, read-only): GET /gc/flash.php must return HTTP 200 with "<title>GarrettCom " and "Garrettcom"". Control: a random absent path must
+# Detection (QoD 70, read-only): GET /gc/flash.php must return HTTP 200 with a "<title>GarrettCom <model>" title and a copyright meta tag naming Garrettcom. Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
@@ -13,7 +13,7 @@ name: "Belden GarrettCom switch web interface detection"
 description: |
   Detects Belden GarrettCom managed switches by the start page of their web interface.
 
-  This check requests /gc/flash.php and reports the product when the reply is HTTP 200 and carries "<title>GarrettCom " and "Garrettcom"", while a request
+  This check requests /gc/flash.php and reports the product when the reply is HTTP 200 and carries a "<title>GarrettCom <model>" title and a copyright meta tag naming Garrettcom, while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
@@ -68,7 +68,7 @@ steps:
       let b = if type_of(r.body) == "string" { r.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let model = eregmatch("<title>GarrettCom ([^ <]+)", b);
-      #{ ok: r.status == 200 && ereg("CONTENT=\"Copyright .c. .... Garrettcom\"", b) && model.len() > 1 && b.contains("<title>GarrettCom ") && b.contains("Garrettcom\"") && ctl.status > 0 && !(c.contains("<title>GarrettCom ")) }
+      #{ model: if model.len() > 1 { model[1] } else { "" }, ok: r.status == 200 && ereg("CONTENT=\"Copyright .c. .... Garrettcom\"", b) && model.len() > 1 && ctl.status > 0 && !(c.contains("<title>GarrettCom ")) }
 
   - id: report
     action: match
@@ -82,5 +82,5 @@ steps:
         remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /gc/flash.php returned HTTP 200 with the GarrettCom markers; a random absent path did not"
+        evidence: "GET /gc/flash.php returned HTTP 200 with the GarrettCom markers (model {{v.model}}); a random absent path did not"
       stop: true
