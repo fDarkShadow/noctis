@@ -2814,6 +2814,7 @@ group "default" {
     "revsense-mock",
     "rezervi-mock",
     "rhinos-mock",
+    "ricoh-iwb-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -28993,6 +28994,15 @@ target "rhinos-mock" {
   context    = "../docker/rhinos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rhinos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ricoh-iwb-detect-mock" {
+  name       = "ricoh-iwb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricoh-iwb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricoh-iwb-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
