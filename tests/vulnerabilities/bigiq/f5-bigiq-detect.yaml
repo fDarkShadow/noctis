@@ -4,7 +4,7 @@
 #
 # Detection (QoD 70, read-only): GET /ui/login/ must return HTTP 200 with "<title>BIG-IQ" and "F5 Networks". Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
-# GET requests.
+# GET requests (three when the version has to be read from templates.js).
 #
 # The version is read from the ?ver=<version> of the login page assets, else from "Management&version=<version>" in
 # /ui/js/templates.js (the version is not required for the detection).
@@ -68,7 +68,7 @@ steps:
     follow_redirects: false
     timeout_secs: 10
     store_as: tpl
-    condition: "r.status == 200 && !r.body.contains(\"?ver=\")"
+    condition: "r.status == 200 && r.body.contains(\"<title>BIG-IQ\") && r.body.contains(\"F5 Networks\") && !ereg(\"\\\\?ver=[0-9.]+\", r.body)"
 
   - id: control
     action: http_request
