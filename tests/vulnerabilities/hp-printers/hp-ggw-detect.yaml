@@ -1,0 +1,47 @@
+# HP / JetDirect Generic Scan Gateway (GGW) service detection
+#
+# Backlog issue #5932. Source NVT: OpenVAS/Greenbone gb_generic_scan_gateway_detect.nasl (GPL-2.0-only).
+# Same acceptance rule (greeting "220 HP GGW server" or "220 JetDirect GGW server" on TCP 9220) and the same
+# follow-up "devi" command that returns the device information.
+uid: 9b5aba3a-55e8-4fc0-b231-ff76b96fa60c
+name: "HP Generic Scan Gateway (GGW) service detection"
+description: |
+  Connects to the Generic Scan Gateway port of HP and JetDirect multifunction devices (TCP 9220), reads the greeting
+  and reports the service when it starts with "220 HP GGW server" or "220 JetDirect GGW server". The service is
+  then asked for its device information with the read-only "devi" command and the reply is added to the finding.
+  Any other greeting, a closed connection or no greeting is not reported. Nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [hp, jetdirect, ggw, scan-gateway, printer, detection, service-detection]
+services: [hp-gsg]
+ports: [9220]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.hp.com/"
+
+steps:
+  - id: ggw
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    commands: ["devi"]
+    line_ending: "\n"
+    timeout_secs: 5
+    store_as: g
+
+  - id: report
+    action: match
+    source: g.banner
+    pattern: '^220 (HP|JetDirect) GGW server'
+    condition: "g.connected == true && type_of(g.banner) == \"string\""
+    on_match:
+      finding:
+        title: "HP Generic Scan Gateway (GGW) service detected"
+        description: "The TCP service greets with an HP / JetDirect Generic Scan Gateway (GGW) banner, which shows that a scan gateway of an HP multifunction device accepts connections from the network."
+        remediation: "Restrict the Generic Scan Gateway port (TCP 9220) to the hosts that need it with a firewall, or disable the scan-to-network feature if it is unused."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Greeting: {{g.banner}}; reply to devi: {{g.transcript}}"
