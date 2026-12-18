@@ -2750,6 +2750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dtls-detect-mock
+- general/dtls-detect
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -3777,6 +3780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 
+## greenbone-gos-detect-mock
+- greenbone-gos/greenbone-gos-detect
+
 ## greenbone-gsa-creds-mock
 - greenbone/gsa-default-credentials
 
@@ -3960,6 +3966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-ggw-detect-mock
+- hp-printers/hp-ggw-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
@@ -4021,6 +4030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-web-jetadmin-1857-mock
 - hp-web-jetadmin/CVE-2004-1857
+
+## hpe-moonshot-provision-manager-detect-mock
+- hpe-moonshot/hpe-moonshot-provision-manager-detect
 
 ## hpkp-detect-mock
 - general/hpkp-detect
