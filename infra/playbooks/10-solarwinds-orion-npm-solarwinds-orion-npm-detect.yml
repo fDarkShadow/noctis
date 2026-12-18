@@ -1,0 +1,10 @@
+---
+- name: "solarwinds-orion-npm-detect — SolarWinds Orion NPM web console detected"
+  hosts: solarwinds_orion_npm_detect
+  gather_facts: false
+  vars:
+    cve_id: "solarwinds-orion-npm-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solarwinds-orion-npm/solarwinds-orion-npm-detect.yaml"
+  roles:
+    - common_docker

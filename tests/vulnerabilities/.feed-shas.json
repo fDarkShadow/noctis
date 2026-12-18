@@ -3263,6 +3263,7 @@
   "solarwinds-fsm/CVE-2015-2284.yaml": "05e9e443a3f04eef0a1aee89ce2452573d8aca9016b830c57560b8894975e702",
   "solarwinds-fsm/solarwinds-fsm-detect.yaml": "2971caadef8221ba2e4d8c0b7f94302a0e06d0ac105f2922defb7989c086bf35",
   "solarwinds-lem/solarwinds-lem-web-detect.yaml": "6a39d3106a29d9f2c4d9047015c2d23993a97683a4b42039bc96021fe48cc18b",
+  "solarwinds-orion-npm/solarwinds-orion-npm-detect.yaml": "e9f435cc4de9fde7961f857fd9015fde4bb80f77a37adf288ea4b9d8ab3bcd7a",
   "solarwinds-srm/CVE-2016-4350.yaml": "141b883f1141d49c9db700f2b967370e0304590f8c5e681ced1a7e4b5b3a02d3",
   "solarwinds-storage-manager/loginservlet-sqli.yaml": "42fba1f176e4d4bc2e98cf5044a3a8c0a20593648ebdc59acc1f7f3c20b6665e",
   "solarwinds-storage-manager/solarwinds-storage-manager-upload-rce.yaml": "c63767d4393a4959ae0d8614e6e53c208db4eb55f38a8508a8a62ec786e4114a",
