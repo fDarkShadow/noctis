@@ -781,6 +781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
+## avm-fritzbox-web-detect-mock
+- fritzbox/avm-fritzbox-web-detect
+
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 

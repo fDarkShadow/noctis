@@ -1,0 +1,85 @@
+# AVM FRITZ!Box web interface detection (no CVE)
+#
+# The AVM FRITZ!Box router serves a login page on its web interface that names the product; exposing it to untrusted networks aids fingerprinting and brute force.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "FRITZ!Box" and "AVM". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_avm_fritz_box_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 57563548-3ca2-455c-81c8-75d9479f8918
+name: "AVM FRITZ!Box web interface detection"
+description: |
+  Detects an AVM FRITZ!Box router through the front page of its web interface.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "FRITZ!Box" and "AVM" (and not the FRITZ!WLAN Repeater or FRITZ!Powerline names), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["avm", "fritzbox", "router", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("FRITZ!Box") && b.contains("AVM") && !b.contains("FRITZ!WLAN Repeater") && !b.contains("FRITZ!Powerline") && ctl.status > 0 && !(c.contains("FRITZ!Box")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AVM FRITZ!Box web interface detection"
+        description: "/ returned the AVM FRITZ!Box page, while a random absent path did not: the product is reachable."
+        remediation: "Do not expose the FRITZ!Box web interface to the internet; restrict it to the local network or use the vendor VPN and keep the firmware current."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the AVM FRITZ!Box markers; a random absent path did not"
+      stop: true
