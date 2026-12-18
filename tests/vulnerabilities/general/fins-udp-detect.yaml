@@ -1,0 +1,67 @@
+# Omron FINS (Factory Interface Network Service) controller exposed (UDP 9600)
+#
+# FINS is the protocol Omron PLCs and many compatible controllers speak on UDP 9600 (and TCP 9600). It has no
+# authentication of its own, so a controller that answers it from the network can be read and, with further commands,
+# written by anyone who can reach it.
+#
+# Detection (QoD 70, read-only): send the 13-byte FINS "controller data read" command (0501) to UDP 9600 and accept a
+# reply of at least 49 bytes whose first byte is 0xC0 or 0xC1 (FINS response header); the controller model (bytes
+# 14-43) and version (bytes 44-48) are reported as evidence. Nothing is written to the controller.
+#
+# Ported from OpenVAS/Greenbone NASL gb_fins_udp_detect.nasl (GPL-2.0-only).
+uid: 0416660c-3f65-4077-b982-46fc69f9f763
+name: "Omron FINS controller service exposed (UDP 9600)"
+description: |
+  A controller answers the Factory Interface Network Service (FINS) protocol on UDP port 9600. FINS is used by Omron
+  PLCs and compatible devices and has no authentication, so exposing it lets anyone on the network query (and, with
+  other commands, change) the controller.
+
+  This check sends one FINS "controller data read" request and reports the service when the reply is at least 49 bytes
+  long and starts with a FINS response header (0xC0 or 0xC1). The controller model and version contained in the reply
+  are included in the finding. Nothing is written to the controller.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [fins, omron, plc, ics, udp, exposure]
+services: [fins, micromuse-ncpw]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.fa.omron.com/"
+# Source: OpenVAS/Greenbone NASL gb_fins_udp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: controller-data-read
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "800002000000006300ef050100"
+    timeout_secs: 5
+    store_as: fins
+
+  # Parse the reply: fins.ok is true for a FINS response header with the full 49-byte controller data block.
+  - id: parse
+    action: script
+    condition: "fins.responded == true && type_of(fins.response_hex) == \"string\""
+    store_as: info
+    code: |
+      let hex = tolower(fins.response_hex);
+      let first = substr(hex, 0, 1);
+      let ok = (first == "c0" || first == "c1") && strlen(hex) >= 98;
+      let model = if ok { ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(substr(hex, 28, 87)))) } else { "" };
+      let version = if ok { ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(substr(hex, 88, 97)))) } else { "" };
+      #{ ok: ok, model: model, version: version }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "Omron FINS controller service exposed (UDP 9600)"
+        description: "The UDP service answered the FINS controller data read command with a FINS response, so a FINS-capable controller is reachable from the network without authentication."
+        remediation: "Firewall UDP and TCP port 9600 from untrusted networks and place PLCs on an isolated control network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "FINS controller model: {{info.model}}, version: {{info.version}}"

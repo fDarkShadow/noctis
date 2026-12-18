@@ -3309,6 +3309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fins-tcp-detect-mock
 - general/fins-tcp-detect
 
+## fins-udp-detect-mock
+- general/fins-udp-detect
+
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
 - firebird/firebird-detection
