@@ -1317,6 +1317,7 @@ group "default" {
     "httpdx-mock",
     "https-cookie-secure-mock",
     "huawei-hg659-traversal-mock",
+    "huawei-ibmc-detect-mock",
     "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
@@ -15453,6 +15454,15 @@ target "huawei-hg659-traversal-mock" {
   context    = "../docker/huawei-hg659-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/huawei-hg659-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-ibmc-detect-mock" {
+  name       = "huawei-ibmc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-ibmc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-ibmc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
