@@ -289,6 +289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allocpsa-sessid-xss-mock
+- allocpsa/allocpsa-login-sessid-xss
+
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
@@ -3977,6 +3980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jhttpd-traversal-mock
 - jhttpd/jhttpd-directory-traversal
+
+## jibble-web-server-mock
+- jibble-web-server/jibble-web-server-1-0
 
 ## jira-8442-mock
 - jira/CVE-2019-8442
@@ -8683,6 +8689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tiandy-ipcam-mock
 - tiandy-ipcam/CVE-2017-15236
+
+## tickets-cad-guest-tables-mock
+- tickets-cad/tickets-cad-guest-tables-disclosure
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
