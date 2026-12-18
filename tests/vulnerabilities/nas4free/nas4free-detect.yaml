@@ -2,7 +2,7 @@
 #
 # NAS4Free (network storage appliance, PHP web GUI) serves its login page at /login.php.
 #
-# Detection (QoD 70, read-only): GET /login.php must return HTTP 200 with "The NAS4Free Project" and "title="www.nas4free.org"" and "username" and "password". Control: a random absent path must
+# Detection (QoD 70, read-only): GET /login.php must return HTTP 200 with "The NAS4Free Project" and a link titled www.nas4free.org and "username" and "password". Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
@@ -13,7 +13,7 @@ name: "NAS4Free web interface detected"
 description: |
   A NAS4Free web interface is reachable from the scanner, which reveals the storage appliance on this network.
 
-  This check requests /login.php and reports the product when the reply is HTTP 200 and carries "The NAS4Free Project" and "title="www.nas4free.org"" and "username" and "password", while a request
+  This check requests /login.php and reports the product when the reply is HTTP 200 and carries "The NAS4Free Project" and a link titled www.nas4free.org and "username" and "password", while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
