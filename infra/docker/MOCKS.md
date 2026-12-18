@@ -6443,6 +6443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ncftpd-site-symlink-mock
 - ncftpd/ncftpd-site-symlink-file-read
 
+## ndmp-detect-mock
+- ndmp/ndmp-detect
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
@@ -6568,6 +6571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
+
+## netis-http-detect-mock
+- netis/netis-http-detect
 
 ## netis-noauth-mock
 - netis/netis-router-no-auth
@@ -6773,6 +6779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-zam-mock
 - novell-zenworks-asset-management/CVE-2012-4933
+
+## novell-zenworks-control-center-detect-mock
+- novell-zenworks/novell-zenworks-control-center-detect
 
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779

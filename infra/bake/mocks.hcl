@@ -2094,6 +2094,7 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "ncftpd-site-symlink-mock",
+    "ndmp-detect-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -2135,6 +2136,7 @@ group "default" {
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
+    "netis-http-detect-mock",
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
     "netlinx-telnet-detect-mock",
@@ -2203,6 +2205,7 @@ group "default" {
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
+    "novell-zenworks-control-center-detect-mock",
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
@@ -22507,6 +22510,14 @@ target "ncftpd-site-symlink-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ndmp-detect-mock" {
+  name       = "ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ndmp-detect-mock:${variant}"]
+}
+
 target "nec-aterm-mock" {
   name       = "nec-aterm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22871,6 +22882,15 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
+}
+
+target "netis-http-detect-mock" {
+  name       = "netis-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netis-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netis-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netis-noauth-mock" {
@@ -23476,6 +23496,15 @@ target "novell-zam-mock" {
   context    = "../docker/novell-zam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-zam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-zenworks-control-center-detect-mock" {
+  name       = "novell-zenworks-control-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-zenworks-control-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-zenworks-control-center-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
