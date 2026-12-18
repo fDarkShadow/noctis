@@ -57,7 +57,9 @@ group "default" {
     "admidio-mock",
     "admin-news-tools-mock",
     "adminsystems-cms-mock",
+    "adobe-aem-detect-mock",
     "adobe-aem-mock",
+    "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -85,6 +87,7 @@ group "default" {
     "ajenti-4301-mock",
     "aker-6037-mock",
     "akips-login-mock",
+    "akips-network-monitor-detect-mock",
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
@@ -4048,12 +4051,30 @@ target "adminsystems-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adobe-aem-detect-mock" {
+  name       = "adobe-aem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-aem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-aem-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adobe-aem-mock" {
   name       = "adobe-aem-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/adobe-aem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adobe-aem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adobe-coldfusion-detect-mock" {
+  name       = "adobe-coldfusion-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-coldfusion-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-coldfusion-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4296,6 +4317,15 @@ target "akips-login-mock" {
   context    = "../docker/akips-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/akips-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "akips-network-monitor-detect-mock" {
+  name       = "akips-network-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-network-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-network-monitor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
