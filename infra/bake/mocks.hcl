@@ -3081,6 +3081,7 @@ group "default" {
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
+    "sophos-cyberoam-central-console-detect-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
@@ -31423,6 +31424,15 @@ target "sony-network-camera-default-credentials-mock" {
   context    = "../docker/sony-network-camera-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-cyberoam-central-console-detect-mock" {
+  name       = "sophos-cyberoam-central-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-cyberoam-central-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-cyberoam-central-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
