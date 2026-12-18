@@ -7362,6 +7362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ossec-wui-searchid-mock
 - ossec-wui/ossec-wui-searchid-xss
 
+## ossim-detect-mock
+- alienvault-ossim/alienvault-ossim-web-detect
+
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
 
