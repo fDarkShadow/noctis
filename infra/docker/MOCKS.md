@@ -7693,6 +7693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-utility-belt-ajax-code-execution-mock
 - php-utility-belt/php-utility-belt-ajax-code-execution
 
+## php-utility-belt-detect-mock
+- php-utility-belt/php-utility-belt-detect
+
 ## php-version-mock
 - php/CVE-2004-0594
 - php/php-mail-function-injection
