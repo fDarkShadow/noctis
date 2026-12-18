@@ -959,6 +959,7 @@
   "emby/emby-swagger-ui-directory-traversal-windows.yaml": "eec10a018c16c60d4494750e2eccb0cc058a6cada76bfc14edbbcc81573d21fd",
   "emc-cta/CVE-2014-0644.yaml": "e359a725c1de69174f8e906475ad581be1ba21b4a76aa941b885675d0c09c860",
   "emc-esrs/emc-esrs-detect.yaml": "791c5b4e356670c8f8e412fb5aae975b19f5ea2359d93fe11980193b85664a78",
+  "emc-mr/emc-mr-detect.yaml": "f8de5d7ebafdf227618e065ee795eeab64b8f5c1d4cb8d40c7eb7eeac413a9d7",
   "emo-realty-manager/CVE-2010-5006.yaml": "7e25dae70c588238d253185bff12f316accaf9bb6030307eeb7ccd25ed4196b9",
   "emule/CVE-2004-1892.yaml": "fb579f843fa996bf44c068c207cae589fd4fad0b7a021a1b0eae3b59a5b649de",
   "energine/CVE-2010-4185.yaml": "009bac4597b1b3aef852573e2872155b6f6ce9b7426ecf92208b33fe4accd191",
