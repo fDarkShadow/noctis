@@ -2294,6 +2294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
 
+## digitalisierungsbox-detect-mock
+- digitalisierungsbox/digitalisierungsbox-detect
+
 ## direct-connect-hub-mock
 - general/direct-connect-hub
 
