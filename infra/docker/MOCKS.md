@@ -6421,6 +6421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nas4free-default-credentials-mock
 - nas4free/nas4free-default-credentials
 
+## nas4free-detect-mock
+- nas4free/nas4free-detect
+
 ## nasdeluxe-ndl2400r-mock
 - nasdeluxe/nasdeluxe-ndl2400r-rce
 
