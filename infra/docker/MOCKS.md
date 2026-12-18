@@ -6645,6 +6645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
+## niagara-fox-detect-mock
+- niagara/niagara-fox-detect
+
 ## nisd-mock
 - solaris/CVE-1999-0008
 
