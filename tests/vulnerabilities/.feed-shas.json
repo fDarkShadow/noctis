@@ -2104,6 +2104,7 @@
   "mintboard/mintboard-login-name-xss.yaml": "9c2742655252f6a1918f96393a2bb7ce3ac605f669c7c2cec961531e8652eb7d",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",
   "mitel-awc/mitel-awc-vcs-command-execution.yaml": "fae355957c6f4f37d2e600404226b297e72574f49ba6cbe835467b2afdb2651c",
+  "mitel-em/mitel-enterprise-manager-detect.yaml": "a1233bfae44e083d7234c9f0e95f2372819c5a4ab3d2fff7148a0f03869b7868",
   "mldonkey/CVE-2009-0753.yaml": "571d048dce874214e09f207f0ac65865c6d6e5948bda237ca896407d03705788",
   "mnogosearch/search-cgi-template-include.yaml": "e9dda76438cdaf5658464bf68998108d7ed6587f5702cc5850c7e1fe20a7514f",
   "mobileiron/CVE-2020-15505.yaml": "eee820f2142c8e6a6512540f7021586062cdc0bc8e4e9752d00d46499f834700",
