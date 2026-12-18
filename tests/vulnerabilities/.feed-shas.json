@@ -2096,6 +2096,7 @@
   "microsoft-ssrs/CVE-2020-0618.yaml": "188e2d74c3ca7df6f7eab030784569d0fee58065955b71b7d2ea73c84186aad5",
   "miele-pg8528/CVE-2017-7240.yaml": "d40531e40b713a73049abcc7dbffebda7e106c56994a196f4344de1385349efe",
   "mikrotik/CVE-2018-14847.yaml": "e8541b7c08f3a13f260d590b38d44d8b6e54b06092ec855721ccc4e4c4eb6f2d",
+  "mikrotik/mikrotik-routeros-winbox-detect.yaml": "f83b1716be6e096ae180d55b47cb35a92fb613b4909c8e38bb2a613e42752ec2",
   "milesight/CVE-2016-2359.yaml": "5764b6d206b0928065ecaa2cd6d875fcd4b5645c00e7411edcba895b44c7544a",
   "milesight/default-credentials-admin-ms1234.yaml": "fe269607521307a3e824baf739ce61c3cf9eea31deb3fe54fc51105426134cae",
   "milw0rm-clone/CVE-2015-4137.yaml": "16f82dfb09091f722c896fb4345fcff96f0a5b1ab9878f8d61c371478823a7ff",
