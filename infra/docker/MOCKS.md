@@ -9430,6 +9430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-lem-web-detect-mock
 - solarwinds-lem/solarwinds-lem-web-detect
 
+## solarwinds-orion-npm-mock
+- solarwinds-orion-npm/solarwinds-orion-npm-detect
+
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
@@ -9495,6 +9498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
+
+## sony-snc-http-detect-mock
+- sony/sony-snc-http-detect
 
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
@@ -10113,6 +10119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
+
+## todoyu-detect-mock
+- todoyu/todoyu-detect
 
 ## todoyu-jscalendar-xss-mock
 - todoyu/jscalendar-test-xss
