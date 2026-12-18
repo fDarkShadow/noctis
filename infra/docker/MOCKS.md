@@ -4577,6 +4577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jboss-on-3737-mock
 - jboss-operations-network/CVE-2016-3737
 
+## jdwp-detect-mock
+- general/jdwp-detect
+
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
