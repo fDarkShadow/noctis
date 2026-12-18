@@ -1,0 +1,76 @@
+# Cobalt Web Administration Server detection — no CVE
+#
+# The Cobalt (Sun Cobalt Qube / RaQ) administration server answers an unauthenticated
+# request for /admin with HTTP 401, a Basic authentication challenge and a CobaltServer /
+# CobaltRQ marker, typically on TCP/81.
+#
+# Detection (QoD 70): GET /admin must answer 401 with a WWW-Authenticate header starting
+# with Basic, and "CobaltServer" or "CobaltRQ" must appear in the Server header or the body.
+#
+# Ported from OpenVAS/Greenbone NVT cobalt_web_admin_server.nasl (GPL-2.0-only). Difference:
+# the markers are looked for in the Server header and the body separately, the status line is
+# checked as a number, and the feed also runs on port 81 whatever the service name.
+uid: 8fe0a511-fc9b-4ff9-b807-3d6bfae587d9
+name: "Cobalt Web Administration Server exposed"
+description: |
+  The web administration server of a Cobalt appliance (Sun Cobalt Qube or RaQ) is reachable
+  from the scanner. It answers an unauthenticated request for /admin with an HTTP 401 status,
+  a Basic authentication challenge and a Cobalt server marker. Anyone who obtains valid
+  credentials can then administer the appliance, so the interface should not be exposed to
+  untrusted networks.
+
+  The test sends one GET request for /admin and reports the service when the three markers
+  are present. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cobalt, sun-cobalt, qube, raq, web-administration, detection, informational]
+services: [http, https]
+ports: [81]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://en.wikipedia.org/wiki/Cobalt_Qube"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/admin"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    code: |
+      let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+      let srv = if "server" in h { h["server"] } else { "" };
+      let auth = if "www-authenticate" in h { tolower(h["www-authenticate"]) } else { "" };
+      let body = if type_of(r.body) == "string" { r.body } else { "" };
+      let marker = srv.contains("CobaltServer") || srv.contains("CobaltRQ") || body.contains("CobaltServer") || body.contains("CobaltRQ");
+      #{ hit: r.status == 401 && marker && auth.starts_with("basic") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Cobalt Web Administration Server exposed"
+        description: "/admin answered 401 with a Basic authentication challenge and a CobaltServer/CobaltRQ marker: it is the Cobalt web administration server."
+        remediation: "Restrict access to the Cobalt administration interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /admin answered 401 with a Basic WWW-Authenticate challenge and a Cobalt marker"
+      stop: true

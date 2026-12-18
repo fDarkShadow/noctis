@@ -473,6 +473,7 @@ group "default" {
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
+    "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
@@ -7732,6 +7733,15 @@ target "cobalt-raq-mock" {
   context    = "../docker/cobalt-raq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cobalt-raq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-web-admin-mock" {
+  name       = "cobalt-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

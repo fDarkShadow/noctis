@@ -1466,6 +1466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
 
+## cobalt-web-admin-mock
+- sun-cobalt/cobalt-web-admin-detect
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
