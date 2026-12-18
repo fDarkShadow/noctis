@@ -2293,6 +2293,7 @@
   "netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple.yaml": "e80b403a795f499b1b98788910a30141f92d2e2ffa45c40e908fa4220ee70df5",
   "netiq-pum/CVE-2012-5932.yaml": "10eca79464146e4999c967eb3039f75b8bf77c6e11edf5ed8f73f74707be6678",
   "netis/CVE-2025-34117.yaml": "03d5a07b022d569e001a58c3875d470df49aaf40d7c595ae522ac8b57da9db41",
+  "netis/netis-http-detect.yaml": "cda852e12635ec9080d0dd9f66fce76247be73c83eb90bfd09b7e0a54bab7722",
   "netis/netis-router-no-auth.yaml": "93c6d3deea095f4cb5c51c0c7a89e791d33b0b05e189bb02d3b7bedf6f0fd47b",
   "netjukebox/netjukebox-message-skin-xss.yaml": "4c36faab835ee0274f536097f6ffb06b68155773dfc7b269b8f05241ca6cdd63",
   "netmaster-cable-modem/CVE-2014-4862.yaml": "a708610c65b9174645176af4bfc29380b01e41a463ca9a5713c2867adb610c3a",
