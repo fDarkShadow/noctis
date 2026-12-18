@@ -8769,6 +8769,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
+## tomcat-release-notes-detect-mock
+- tomcat/tomcat-release-notes-detect
+
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
 
