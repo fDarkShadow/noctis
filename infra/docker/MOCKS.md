@@ -140,6 +140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
+## adaptbb-detect-mock
+- adaptbb/adaptbb-detect
+
 ## adaptcms-mock
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
@@ -193,6 +196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aflog-mock
 - aflog/CVE-2008-4784
+
+## afs-callback-mock
+- afs/afs-client-version
 
 ## agora-mock
 - agora/CVE-2001-1199
@@ -660,6 +666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
+
+## aventail-asap-mock
+- sonicwall-aventail/aventail-asap-console-detect
 
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603

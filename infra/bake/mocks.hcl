@@ -45,6 +45,7 @@ group "default" {
     "acute-control-panel-mock",
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
+    "adaptbb-detect-mock",
     "adaptcms-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
@@ -62,6 +63,7 @@ group "default" {
     "aenovo-db-mock",
     "afian-document-manager-mock",
     "aflog-mock",
+    "afs-callback-mock",
     "agora-mock",
     "aihs-mock",
     "aiocp-mock",
@@ -212,6 +214,7 @@ group "default" {
     "av-arcade-mock",
     "avcon6-mock",
     "avenger-news-system-mock",
+    "aventail-asap-mock",
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
@@ -3900,6 +3903,15 @@ target "adaptbb-box-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adaptbb-detect-mock" {
+  name       = "adaptbb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adaptcms-mock" {
   name       = "adaptcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4050,6 +4062,15 @@ target "aflog-mock" {
   context    = "../docker/aflog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aflog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "afs-callback-mock" {
+  name       = "afs-callback-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afs-callback-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afs-callback-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5392,6 +5413,15 @@ target "avenger-news-system-mock" {
   context    = "../docker/avenger-news-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avenger-news-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aventail-asap-mock" {
+  name       = "aventail-asap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aventail-asap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aventail-asap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
