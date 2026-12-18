@@ -7,6 +7,9 @@ CNS_MODE
   vuln     the logon page carries the NetScaler Gateway title
   patched  the web interface is not served (404)
   echo     every path returns the logon page (control must suppress it)
+  login    Citrix Login title with the do_login form (vuln variant)
+  gwtitle  Citrix Gateway title with ns_body (vuln variant)
+  css      _ctxstxt_Netscaler CSS class (vuln variant)
   partial  Citrix Login title without the login form action (FP guard)
 """
 import os
@@ -38,6 +41,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/vpn/index.html":
             if MODE == "vuln":
                 return self._send(200, PAGE)
+            variants = {
+                "login": '<html><head><title>Citrix Login</title></head><body><form action="/login/do_login"></form></body></html>',
+                "gwtitle": '<html><head><title>Citrix Gateway</title></head><body class="ns_body">Log On</body></html>',
+                "css": '<html><body><span class="_ctxstxt_NetscalerLogon">Log On</span></body></html>',
+            }
+            if MODE in variants:
+                return self._send(200, variants[MODE])
             if MODE == "partial":
                 return self._send(200, "<html><head><title>Citrix Login</title></head><body>hello</body></html>")
         self._send(404, "Not found")
