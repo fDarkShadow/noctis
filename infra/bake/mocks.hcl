@@ -95,6 +95,7 @@ group "default" {
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
+    "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
@@ -159,6 +160,7 @@ group "default" {
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
+    "ariadne-loader-xss-mock",
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -1402,6 +1404,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joostina-search-xss-mock",
     "jpgraph-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
@@ -1454,9 +1457,11 @@ group "default" {
     "kronos-telnet-mock",
     "kuang2-mock",
     "kubernetes-mock",
+    "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
+    "lam-selfservicesaveok-xss-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -4312,6 +4317,15 @@ target "allwebmenus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "alpha-asl26555-mock" {
+  name       = "alpha-asl26555-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alpha-asl26555-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alpha-asl26555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "alstrasoft-askme-mock" {
   name       = "alstrasoft-askme-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4883,6 +4897,15 @@ target "argus-dvr-mock" {
   context    = "../docker/argus-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/argus-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ariadne-loader-xss-mock" {
+  name       = "ariadne-loader-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ariadne-loader-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ariadne-loader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16017,6 +16040,15 @@ target "joomla-zimbcomment-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joostina-search-xss-mock" {
+  name       = "joostina-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joostina-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joostina-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jpgraph-mock" {
   name       = "jpgraph-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16481,6 +16513,15 @@ target "kubernetes-mock" {
   tags       = ["noctis/kubernetes-mock:${variant}"]
 }
 
+target "kusabax-animation-id-xss-mock" {
+  name       = "kusabax-animation-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kusabax-animation-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kusabax-animation-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kyocera-1026-mock" {
   name       = "kyocera-1026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16505,6 +16546,15 @@ target "labwiki-xss-mock" {
   context    = "../docker/labwiki-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/labwiki-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lam-selfservicesaveok-xss-mock" {
+  name       = "lam-selfservicesaveok-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lam-selfservicesaveok-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
