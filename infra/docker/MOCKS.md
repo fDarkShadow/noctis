@@ -5705,6 +5705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-eventlog-6038-mock
 - manageengine/eventlog-analyzer-agenthandler-table-disclosure
 
+## manageengine-firewall-analyzer-detect-mock
+- manageengine/manageengine-firewall-analyzer-detect
+
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
