@@ -2975,6 +2975,7 @@
   "rconfig/CVE-2020-9425.yaml": "e4e86bbbb99641b548c1e8d6a557fa207d3fc8cbe5bc374d3636f70296c06eaf",
   "rconfig/rconfig-search-sqli.yaml": "629c84c6a5ea565887e79c7a5aaccd7cdee5253620eca64069d8dc6e3f83855b",
   "realty-web-base/CVE-2009-1658.yaml": "09cfc49e5ae63787a0be8c996322a0d917dda05bda84e8ccb288b1e14d61bd74",
+  "redatam/redatam-detect.yaml": "2c91b7288ced28bdbd91b5d1887e01462d89730d5a609abb18dab449d4956451",
   "redatam/redatam-rpwebutilities-traversal.yaml": "6f750a91164a47adeccf01e4a0d0776eb8eedf90a736ddf435f8c9fe03b997ae",
   "redaxscript/CVE-2011-5313.yaml": "664279ec42e61d2b7b2c69556e0c6b3e461f1521b6c0c66cdfe705c2160003bd",
   "redaxscript/CVE-2011-5314.yaml": "33b5f50b04b4cfe4821a81210de19e6ebd5bad267c207e3bfecae87a92402003",
