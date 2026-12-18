@@ -952,6 +952,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "electro-industries-gaugetech-detect-mock",
     "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
@@ -1028,6 +1029,7 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "f5-bigiq-detect-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -12168,6 +12170,15 @@ target "electro-industries-12921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "electro-industries-gaugetech-detect-mock" {
+  name       = "electro-industries-gaugetech-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/electro-industries-gaugetech-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/electro-industries-gaugetech-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elemata-cms-sqli-mock" {
   name       = "elemata-cms-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12846,6 +12857,15 @@ target "f3site-mock" {
   context    = "../docker/f3site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f3site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-bigiq-detect-mock" {
+  name       = "f5-bigiq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-bigiq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-bigiq-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
