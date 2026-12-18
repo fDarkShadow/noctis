@@ -7559,6 +7559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
 
+## pcworx-tcp-detect-mock
+- general/pcworx-tcp-detect
+
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
@@ -7853,6 +7856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
+## phpinfo-output-detect-mock
+- php/phpinfo-output-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 
@@ -7995,6 +8001,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyvisites-mock
 - phpmyvisites/CVE-2009-4763
 
+## phpnagios-detect-mock
+- phpnagios/phpnagios-detect
+
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 
@@ -8067,6 +8076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwebsite-49354-mock
 - phpwebsite/phpwebsite-publisher-artid-sqli
+
+## phpwebsite-detect-mock
+- phpwebsite/phpwebsite-http-detect
 
 ## phpwebsite-fckeditor-xss-mock
 - phpwebsite/phpwebsite-fckeditor-custom-xss
@@ -8671,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rstatd-mock
 - rstatd/CVE-1999-0624
+
+## rsync-detect-mock
+- rsync/rsync-detect
 
 ## rsync-mock
 - general/rsync-anonymous-list
