@@ -6861,6 +6861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
+## phpmyfaq-index-xss-mock
+- phpmyfaq/phpmyfaq-index-xss
+
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
