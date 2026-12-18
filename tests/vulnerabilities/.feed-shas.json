@@ -2538,6 +2538,7 @@
   "oracle-isqlplus/oracle9ias-isqlplus-username-xss.yaml": "e099b74e6f9bfd6efe71728a0f321cbe48a2d73a80e90e8225f7112d480a3368",
   "oracle-jsp/oracle-jsp-jserv-path-translation.yaml": "8675098a640c35a46f193c7cbcb1d31af4e953d5d242168f464cc718dcf2e5e6",
   "oracle-jsp/oraclejsp-demos-connstr-xss.yaml": "f2434e171239a25748811b6698d9580ef1bc7823880ca6e05fc569da26f8e0b1",
+  "oracle-micros/oracle-micros-pos-detect.yaml": "07b3f757cec7ded2f2940507b653428a1ebb9f89c33864d33688bcd65809480a",
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-one-hour-install/one-hour-install-exposed.yaml": "b6f05dd1e932b3e0feb871782d7748c704a37cc53e13c6eff87c26a5122e14d2",
   "oracle-opera/oracle-opera-multiple-vulns-2016.yaml": "e94c9f14d3985eb670ba256c8ad5030d7c3f601630c0bbc275d0adf1d43587ea",

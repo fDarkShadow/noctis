@@ -1,0 +1,10 @@
+---
+- name: "oracle-micros-pos-detect — Oracle MICROS POS (Simphony Mobile Web Server) detection"
+  hosts: micros_detect
+  gather_facts: false
+  vars:
+    cve_id: "oracle-micros-pos-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-micros/oracle-micros-pos-detect.yaml"
+  roles:
+    - common_docker
