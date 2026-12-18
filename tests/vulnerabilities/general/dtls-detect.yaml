@@ -49,8 +49,8 @@ steps:
     code: |
       let h12 = if type_of(r12.response_hex) == "string" { r12.response_hex } else { "" };
       let h10 = if type_of(r10.response_hex) == "string" { r10.response_hex } else { "" };
-      let ok12 = strlen(h12) >= 28 && ereg("^(16|15)fe(fd|ff|fc)", h12) && ((substr(h12, 0, 1) == "16" && (substr(h12, 26, 27) == "03" || substr(h12, 26, 27) == "02")) || (substr(h12, 0, 1) == "15" && strlen(h12) == 30));
-      let ok10 = strlen(h10) >= 28 && ereg("^(16|15)fe(fd|ff|fc)", h10) && ((substr(h10, 0, 1) == "16" && (substr(h10, 26, 27) == "03" || substr(h10, 26, 27) == "02")) || (substr(h10, 0, 1) == "15" && strlen(h10) == 30));
+      let ok12 = strlen(h12) >= 28 && ereg("^(16|15)fe(fd|ff|fc)", h12) && ((substr(h12, 0, 1) == "16" && (substr(h12, 26, 27) == "03" || substr(h12, 26, 27) == "02")) || (substr(h12, 0, 1) == "15" && strlen(h12) == 30 && substr(h12, 22, 25) == "0002" && (substr(h12, 26, 27) == "01" || substr(h12, 26, 27) == "02")));
+      let ok10 = strlen(h10) >= 28 && ereg("^(16|15)fe(fd|ff|fc)", h10) && ((substr(h10, 0, 1) == "16" && (substr(h10, 26, 27) == "03" || substr(h10, 26, 27) == "02")) || (substr(h10, 0, 1) == "15" && strlen(h10) == 30 && substr(h10, 22, 25) == "0002" && (substr(h10, 26, 27) == "01" || substr(h10, 26, 27) == "02")));
       #{ ok: ok12 || ok10, reply: if ok12 { h12 } else { h10 } }
 
   - id: report
