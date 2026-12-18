@@ -1,0 +1,73 @@
+# Open-Xchange Server detection — no CVE
+#
+# Open-Xchange Server 6 serves a start page /ox.html titled "Open-Xchange Server" that loads ox.js, usually in the
+# web root, /ox6 or /Open-Xchange.
+#
+# Detection (QoD 70): for each of the web root, /ox6 and /Open-Xchange, GET {dir}/ox.html must answer 2xx with
+# "<title>Open-Xchange Server</title" and "ox.js" in the body; the version ("<n.n> Rev<n>") is read from the page
+# when present.
+#
+# Ported from OpenVAS/Greenbone NVT gb_ox_server_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: 610031bd-8a0e-4011-8f4c-ae9d6017503f
+name: "Open-Xchange Server detected"
+description: |
+  Open-Xchange Server, a groupware and collaboration server, is reachable from the scanner. Its start page ox.html
+  is titled "Open-Xchange Server" and loads ox.js, which identifies the product and shows that it is exposed to
+  this network.
+
+  For the web root, /ox6 and /Open-Xchange the test sends one GET request for ox.html and reports the product when
+  the reply is a 2xx page carrying the title and the ox.js reference, with its version when the page shows one.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [open-xchange, groupware, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/ox6", "/Open-Xchange"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/ox.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let ver = "unknown";
+      let m = eregmatch("([0-9.]+) Rev([0-9]+)", b);
+      if m.len() >= 2 { ver = m[1]; }
+      #{ hit: page.status >= 200 && page.status < 300 && b.contains("<title>Open-Xchange Server</title") && b.contains("ox.js"), version: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Open-Xchange Server detected"
+        description: "{{dir}}/ox.html returned the Open-Xchange Server start page (version: {{res.version}})."
+        remediation: "Restrict access to Open-Xchange Server to the users who need it and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/ox.html returned a page titled Open-Xchange Server referencing ox.js on port {{port}}; version {{res.version}}"
+      stop: true
