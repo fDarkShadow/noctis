@@ -6184,8 +6184,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
+## moxa-eds-detect-mock
+- moxa-eds/moxa-eds-detect
+
 ## moxa-iologik-detect-mock
 - moxa-iologik/moxa-iologik-detect
+
+## moxa-mgate-detect-mock
+- moxa-mgate/moxa-mgate-detect
 
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
@@ -6221,6 +6227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
+
+## mssql-tcp-detect-mock
+- mssql/mssql-tcp-listener-detect
 
 ## multicms-lng-lfi-mock
 - multicms/multicms-lng-local-file-inclusion
@@ -6342,6 +6351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myserver-mock
 - myserver/myserver-dirlist-xss
+
+## mysql-enterprise-monitor-detect-mock
+- mysql-enterprise-monitor/mysql-enterprise-monitor-detect
 
 ## mysql-mock
 - mysql/CVE-2012-2122

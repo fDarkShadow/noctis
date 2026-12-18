@@ -2010,7 +2010,9 @@ group "default" {
     "moxa-edr-810-mock",
     "moxa-edr-detect-mock",
     "moxa-edr-mock",
+    "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
+    "moxa-mgate-detect-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -2022,6 +2024,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "mssql-tcp-detect-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
@@ -2062,6 +2065,7 @@ group "default" {
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
+    "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "mysqldumper-sql-php-mock",
@@ -21748,12 +21752,30 @@ target "moxa-edr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moxa-eds-detect-mock" {
+  name       = "moxa-eds-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-eds-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-eds-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moxa-iologik-detect-mock" {
   name       = "moxa-iologik-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/moxa-iologik-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-iologik-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-mgate-detect-mock" {
+  name       = "moxa-mgate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mgate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mgate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21851,6 +21873,14 @@ target "mssql-mock" {
   context    = "../docker/mssql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-mock:${variant}"]
+}
+
+target "mssql-tcp-detect-mock" {
+  name       = "mssql-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mssql-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mssql-tcp-detect-mock:${variant}"]
 }
 
 target "multicms-lng-lfi-mock" {
@@ -22210,6 +22240,15 @@ target "myserver-mock" {
   context    = "../docker/myserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mysql-enterprise-monitor-detect-mock" {
+  name       = "mysql-enterprise-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-enterprise-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-enterprise-monitor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

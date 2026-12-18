@@ -1,0 +1,72 @@
+# Microsoft SQL Server TCP/IP listener detected (no CVE)
+#
+# A Microsoft SQL Server instance listening on TCP (default 1433) answers a TDS PRELOGIN message before any login,
+# and the reply carries the server version.
+#
+# Detection (QoD 70, read-only): send a TDS7 PRELOGIN packet (type 0x12) and require a reply that is a TDS "tabular
+# result" packet (type 4) whose length word matches the bytes received, whose first option is the VERSION token (0)
+# and whose version data (offset and length announced by that token) lies inside the packet. The version is read
+# as major.minor.build.subbuild and added to the evidence. No login is attempted.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microsoft_sql_server_tcp_ip_listener_detect.nasl (GPL-2.0-only);
+# improvement: the TDS length word of the reply must match the received size, so an echo or a truncated frame is not
+# reported. The NASL retries nothing else and registers no further check, so every branch is covered.
+uid: a9e8fd8a-4fde-4ad7-bd15-69f0b2c6a27a
+name: "Microsoft SQL Server TCP/IP listener detected"
+description: |
+  A Microsoft SQL Server database listener is reachable on this TCP port. SQL Server answers the TDS PRELOGIN message of any client before authentication, which discloses the product and its version to anyone who can reach the port.
+
+  This check sends a TDS7 PRELOGIN packet and reports the service when the reply is a well-formed TDS response (packet type 4 with a matching length word) whose VERSION option points to at least six bytes of version data inside the packet. The version is added to the evidence. No login is attempted and nothing is written to the database.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [mssql, sql-server, microsoft, database, tds, detection, exposure]
+services: [ms-sql-s, mssql]
+ports: [1433]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/openspecs/windows_protocols/ms-tds/60f56408-0188-4cd5-8b90-25c6f2423868"
+
+steps:
+  - id: prelogin
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "1201002f0000000000001a00060100200001020021000103002200040400260001ff0d000000000000000000000000"
+    store_as: tds
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(tds.response_hex) == "string" { tolower(tds.response_hex) } else { "" };
+      let n = strlen(h) / 2;
+      let ok = false;
+      let ver = "";
+      if n >= 18 && u8(substr(h, 0, 1)) == 4 && u16be(substr(h, 4, 7)) == n && u8(substr(h, 16, 17)) == 0 {
+        let off = u16be(substr(h, 18, 21));
+        let blen = u16be(substr(h, 22, 25));
+        let p = 8 + off;
+        if blen >= 6 && p + 6 <= n {
+          ok = true;
+          ver = u8(substr(h, p * 2, p * 2 + 1)).to_string() + "." + u8(substr(h, p * 2 + 2, p * 2 + 3)).to_string() + "." + u16be(substr(h, p * 2 + 4, p * 2 + 7)).to_string() + "." + u16be(substr(h, p * 2 + 8, p * 2 + 11)).to_string();
+        }
+      }
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft SQL Server TCP/IP listener detected"
+        description: "The TCP service answered a TDS PRELOGIN message with a well-formed TDS response carrying a version option, so a Microsoft SQL Server listener is reachable."
+        remediation: "Restrict the SQL Server listener port to the application servers and administrators that need it with a firewall, and require encrypted connections."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TDS PRELOGIN response version option: {{v.version}}"
