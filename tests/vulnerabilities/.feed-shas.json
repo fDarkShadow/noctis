@@ -2521,6 +2521,7 @@
   "oracle-9ias/mod-plsql-gateway-config-menu.yaml": "4d022fae1e3f58ffa5752fc0a53e96ea249a1aacd38bdf7b2ffc785355ca2c46",
   "oracle-9ias/mod-plsql-no-dad-xss.yaml": "7407ba55e134b39bbe52f33350a06d8847ca0519dcfa5dc2e3d432dfb9d6a32c",
   "oracle-9ias/oracle9ias-soapdocs-documentation-exposed.yaml": "1bbc230754d8af68a0e8789c94f31431cdffaf6cfe289b44d1c8e88c7d232564",
+  "oracle-ats/oracle-application-testing-suite-detect.yaml": "f0ef4ea79babddc29b216f049401f03f583a574388cb7adbaac8a4dfe4c87986",
   "oracle-ats/oracle-ats-auth-bypass-upload.yaml": "34e07e7a00fa596721bb01a048ecda4ac7bde880b93b95332e75f01b16598716",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
