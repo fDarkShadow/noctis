@@ -7009,6 +7009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
 
+## pithcms-lfi-mock
+- pithcms/pithcms-oldnews-reader-lang-lfi
+
 ## pivot-mock
 - pivot/pivot-module-db-rfi
 
