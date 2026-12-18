@@ -2252,6 +2252,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
+    "phpshop-page-query-xss-mock",
     "phpsound-8954-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
@@ -23629,6 +23630,15 @@ target "phpshop-mock" {
   context    = "../docker/phpshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpshop-page-query-xss-mock" {
+  name       = "phpshop-page-query-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpshop-page-query-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpshop-page-query-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
