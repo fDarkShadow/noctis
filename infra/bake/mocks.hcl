@@ -3047,6 +3047,7 @@ group "default" {
     "snitz-forums-xff-mock",
     "snmp-mock",
     "snmpxdmid-mock",
+    "snom-http-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
@@ -31111,6 +31112,15 @@ target "snmpxdmid-mock" {
   context    = "../docker/snmpxdmid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snmpxdmid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snom-http-mock" {
+  name       = "snom-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snom-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snom-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
