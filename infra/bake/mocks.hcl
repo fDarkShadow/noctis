@@ -966,10 +966,12 @@ group "default" {
     "emc-cta-mock",
     "emc-esrs-detect-mock",
     "emc-mr-detect-mock",
+    "emc-networker-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
     "enigma2-mock",
+    "enip-detect-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -1135,6 +1137,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
+    "fxc-router-detect-mock",
     "galilery-index-d-traversal-mock",
     "gallarific-1326-mock",
     "gallery-mock",
@@ -1155,6 +1158,7 @@ group "default" {
     "geeklog-1470-mock",
     "gemitel-mock",
     "geneko-confile-mock",
+    "geneko-router-detect-mock",
     "generic-http-dir-trav-mock",
     "generic-http-xss-mock",
     "genixcms-mock",
@@ -12307,6 +12311,14 @@ target "emc-mr-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "emc-networker-detect-mock" {
+  name       = "emc-networker-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-networker-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-networker-detect-mock:${variant}"]
+}
+
 target "emo-realty-manager-mock" {
   name       = "emo-realty-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12341,6 +12353,14 @@ target "enigma2-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enigma2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enip-detect-mock" {
+  name       = "enip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enip-detect-mock:${variant}"]
 }
 
 target "eocms-index-theme-lfi-mock" {
@@ -13817,6 +13837,15 @@ target "fxc-router-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fxc-router-detect-mock" {
+  name       = "fxc-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fxc-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fxc-router-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "galilery-index-d-traversal-mock" {
   name       = "galilery-index-d-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13994,6 +14023,15 @@ target "geneko-confile-mock" {
   context    = "../docker/geneko-confile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geneko-confile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-router-detect-mock" {
+  name       = "geneko-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
