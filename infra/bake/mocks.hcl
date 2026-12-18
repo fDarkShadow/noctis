@@ -2102,6 +2102,7 @@ group "default" {
     "nessus-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
+    "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
@@ -22578,6 +22579,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netapp-ontap-detect-mock" {
+  name       = "netapp-ontap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netapp-ontap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netapp-ontap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

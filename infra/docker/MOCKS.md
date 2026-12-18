@@ -6467,6 +6467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
+## netapp-ontap-detect-mock
+- netapp/netapp-data-ontap-detect
+
 ## netart-car-portal-login-mock
 - netart-car-portal/login-sqli
 
