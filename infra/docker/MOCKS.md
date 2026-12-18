@@ -1417,6 +1417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudera-manager-config-mock
 - cloudera-manager/cloudera-manager-client-config-download
 
+## cloudflare-trace-mock
+- general/cloudflare-cdn-cgi-trace
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -3516,8 +3519,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-php-backup-files-mock
+- general/http-php-backup-files
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
+
+## http-trace-mock
+- general/http-trace-enabled
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
@@ -3687,6 +3696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
+
+## iis5-printer-mock
+- microsoft-iis/iis5-printer-isapi-filter
 
 ## iis5-sample-form-mock
 - microsoft-iis/iis5-sample-form-jscript-asp
@@ -7601,6 +7613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss
 
+## robots-txt-mock
+- general/robots-txt-exposed
+
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
 
@@ -9602,6 +9617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
+
+## webplus-mock
+- webplus/webplus-install-path-disclosure
 
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure

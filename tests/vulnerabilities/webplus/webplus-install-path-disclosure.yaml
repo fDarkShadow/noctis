@@ -1,0 +1,97 @@
+# Talentsoft Web+ — installation path disclosure through the error message of webplus.exe
+#
+# The Web+ application server answers a request for a script it cannot open with an error page ("Web+ Error Message")
+# that quotes the full file-system path of the script, which tells an attacker where the product is installed.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests), under the web root and the usual CGI folders:
+#   1. GET <dir>/webplus.exe?script=<random name> must answer with a "Web+ Error Message" page that quotes a path.
+#   2. Control: the same query on a random .exe of the same folder must NOT return that page, so servers that
+#      answer every URL with the marker are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/webplus_install_path.nasl (OID 1.3.6.1.4.1.25623.1.0.12074, GPL-2.0-only).
+# Improvements over the NVT: random script name, a control request, and the disclosed path is checked as a quoted path.
+uid: 9483e747-6739-485d-9159-0df3cb7265ca
+name: "Talentsoft Web+ installation path disclosure"
+description: |
+  Detects the installation path disclosure of the Talentsoft Web+ application server.
+
+  The test requests webplus.exe (under the web root, /cgi-bin, /scripts and /cgi-win) with a script name that does not
+  exist and reports the exposure when the reply is the "Web+ Error Message" page quoting the file-system path of the
+  script. A control request sends the same query to a random .exe of the same folder; a server that returns the Web+
+  error page for it as well is only echoing a fixed page and is not reported. Nothing is stored on the target.
+cves: []
+severity: low
+category: exposure
+cvss: 2.1
+confidence_base: 0.30
+tags: [webplus, talentsoft, information-disclosure, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ script: "noctis" + rand_hex(6), ctl: "noctis" + rand_hex(8) + ".exe" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cgi-bin", "/scripts", "/cgi-win"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false, path: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/webplus.exe?script={{sc.script}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{sc.ctl}}?script={{sc.script}}"
+    port: "{{port}}"
+    condition: 'type_of(resp.body) == "string" && stridx(resp.body, "Web+ Error Message") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let m = if type_of(resp.body) == "string" { eregmatch("Web\\+ Error Message[^']*'([A-Za-z]:\\\\[^']+|/[^']+)'", resp.body) } else { [] };
+      let p = if m.len() > 1 { m[1] } else { "" };
+      #{ ok: p != "" && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, "Web+ Error Message") < 0, path: p }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Talentsoft Web+ installation path disclosure"
+        description: "A request to webplus.exe for a script that does not exist returned the Web+ error page, which quotes the file-system path of the script (a random .exe of the same folder did not return it): the error message discloses where the product is installed."
+        remediation: "Restrict access to webplus.exe, disable the display of detailed Web+ error messages, or update to a release that no longer quotes file-system paths in error pages."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/webplus.exe?script={{sc.script}} returned the Web+ Error Message page disclosing the path {{v.path}}"
+      stop: true

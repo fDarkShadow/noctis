@@ -457,6 +457,7 @@ group "default" {
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cloudera-manager-config-mock",
+    "cloudflare-trace-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -1133,7 +1134,9 @@ group "default" {
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
+    "http-php-backup-files-mock",
     "http-put-delete-mock",
+    "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
@@ -1188,6 +1191,7 @@ group "default" {
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
+    "iis5-printer-mock",
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
@@ -2461,6 +2465,7 @@ group "default" {
     "risearch-mock",
     "ritsblog-login-sqli-mock",
     "rm-safetynet-snpfiltered-xss-mock",
+    "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -3109,6 +3114,7 @@ group "default" {
     "webnms-mock",
     "weborf-mock",
     "webpagetest-gettext-mock",
+    "webplus-mock",
     "websense-triton-jsp-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
@@ -7577,6 +7583,15 @@ target "cloudera-manager-config-mock" {
   context    = "../docker/cloudera-manager-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cloudera-manager-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudflare-trace-mock" {
+  name       = "cloudflare-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudflare-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudflare-trace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13638,12 +13653,30 @@ target "http-cookie-secure-attribute-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-php-backup-files-mock" {
+  name       = "http-php-backup-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-php-backup-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-php-backup-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-put-delete-mock" {
   name       = "http-put-delete-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/http-put-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-trace-mock" {
+  name       = "http-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-trace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14130,6 +14163,15 @@ target "iis-welcome-page-mock" {
   context    = "../docker/iis-welcome-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-welcome-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis5-printer-mock" {
+  name       = "iis5-printer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis5-printer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis5-printer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25519,6 +25561,15 @@ target "rm-safetynet-snpfiltered-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "robots-txt-mock" {
+  name       = "robots-txt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/robots-txt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/robots-txt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rockmongo-default-credentials-mock" {
   name       = "rockmongo-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31315,6 +31366,15 @@ target "webpagetest-gettext-mock" {
   context    = "../docker/webpagetest-gettext-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webpagetest-gettext-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webplus-mock" {
+  name       = "webplus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webplus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webplus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
