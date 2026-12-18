@@ -7134,6 +7134,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openssl-http-detect-mock
+- openssl/openssl-http-detect
+
 ## openssl-padding-oracle-mock
 - openssl/CVE-2016-2107
 
