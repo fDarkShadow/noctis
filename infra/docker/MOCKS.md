@@ -3510,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
+## http-trace-mock
+- general/http-trace-enabled
+
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
 
