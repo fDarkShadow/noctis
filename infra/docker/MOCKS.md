@@ -1241,6 +1241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## checkpoint-fw1-webauth-mock
+- checkpoint/checkpoint-fw1-web-auth
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
