@@ -2277,6 +2277,7 @@
   "netgear-prosafe/netgear-gs108e-default-password.yaml": "64ca37e0c842e1ae20c02cba76d5fe700cc100113c9169a0992ec26960d57ab5",
   "netgear-prosafe/netgear-gs108t-default-password.yaml": "73c4e7abae36c96325019d14c48d7184c5783ebd06ce07a0ed05407e980996b0",
   "netgear-prosafe/netgear-gs110tp-default-password.yaml": "7fbefe78d79d331c48dccf487aa4d1c098d4214a93ed721b53ee5b4754cfdcbf",
+  "netgear-prosafe/netgear-prosafe-detect.yaml": "d0fc87848e5bb78f7e7b6251da789bd31980dd3b3a9d346e7f086f571b9ea383",
   "netgear-readynas/netgear-readynas-cmd-injection.yaml": "a9d13aa655ddff8123d43e72ac392d37b9c188dbccfb9087d4e5c612cff8a49a",
   "netgear-routers/CVE-2016-10174.yaml": "9de4c9e71b75c38f7287cb0089d0477f82d8a6e9e0747a4db82cf17921d4ace2",
   "netgear-routers/CVE-2016-5649.yaml": "d59f74438afe1f111df8441f04834f245b017801db2fc8e5cf17cd5396b15faf",

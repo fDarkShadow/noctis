@@ -6530,6 +6530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-n300-bypass-mock
 - netgear-routers/n300-brs-auth-bypass
 
+## netgear-prosafe-detect-mock
+- netgear-prosafe/netgear-prosafe-detect
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
