@@ -62,6 +62,7 @@ group "default" {
     "advantech-mesr901-mock",
     "advantech-mock",
     "aenovo-db-mock",
+    "aerospike-info-mock",
     "afian-document-manager-mock",
     "aflog-mock",
     "afp-dsi-mock",
@@ -4080,6 +4081,14 @@ target "aenovo-db-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aenovo-db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aerospike-info-mock" {
+  name       = "aerospike-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aerospike-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aerospike-info-mock:${variant}"]
 }
 
 target "afian-document-manager-mock" {

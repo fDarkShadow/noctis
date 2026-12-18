@@ -194,6 +194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
+## aerospike-info-mock
+- general/aerospike-info-service
+
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
 
