@@ -1516,6 +1516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
 
+## cisco-prime-collaboration-detect-mock
+- cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect
+
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
 
