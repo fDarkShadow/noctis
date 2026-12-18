@@ -1251,6 +1251,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hirschmann-webui-detect-mock",
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
@@ -14865,6 +14866,15 @@ target "hikvision-default-credentials-mock" {
   context    = "../docker/hikvision-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hirschmann-webui-detect-mock" {
+  name       = "hirschmann-webui-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hirschmann-webui-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hirschmann-webui-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
