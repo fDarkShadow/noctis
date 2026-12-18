@@ -69,6 +69,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
+## achievo-detect-mock
+- achievo/achievo-detect
+
 ## achievo-xss-mock
 - achievo/login-query-string-xss
 
@@ -1388,6 +1391,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## citrix-ica-browser-mock
 - citrix-ica-browser/citrix-published-applications-enumeration
+
+## citrix-ica-server-mock
+- general/citrix-ica-server-detect
 
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
@@ -2896,6 +2902,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
+- firebird/firebird-detection
 
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
@@ -5064,6 +5071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mcafee-epo-console-mock
+- mcafee-epo/epo-console-detect
 
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect

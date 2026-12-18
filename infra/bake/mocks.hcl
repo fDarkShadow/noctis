@@ -23,6 +23,7 @@ group "default" {
     "accellion-fta-mock",
     "acemanager-mock",
     "achecker-4501-mock",
+    "achievo-detect-mock",
     "achievo-xss-mock",
     "acidcat-cms-mock",
     "acontent-mock",
@@ -448,6 +449,7 @@ group "default" {
     "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
     "citrix-ica-browser-mock",
+    "citrix-ica-server-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -1640,6 +1642,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mcafee-epo-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -3722,6 +3725,15 @@ target "achecker-4501-mock" {
   context    = "../docker/achecker-4501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/achecker-4501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "achievo-detect-mock" {
+  name       = "achievo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achievo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achievo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7524,6 +7536,14 @@ target "citrix-ica-browser-mock" {
   context    = "../docker/citrix-ica-browser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/citrix-ica-browser-mock:${variant}"]
+}
+
+target "citrix-ica-server-mock" {
+  name       = "citrix-ica-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-ica-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-ica-server-mock:${variant}"]
 }
 
 target "citrix-nfuse-1157-mock" {
@@ -18191,6 +18211,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-epo-console-mock" {
+  name       = "mcafee-epo-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-epo-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-epo-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
