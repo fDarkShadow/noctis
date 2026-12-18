@@ -1,0 +1,70 @@
+# Alt-N MDaemon web interface detection — no CVE
+#
+# The WorldClient webmail of Alt-N MDaemon mail server answers on / with a page that names
+# MDaemon Webmail (or a WDaemon Server header) and references WorldClient.dll.
+#
+# Detection (QoD 70): GET / must answer 2xx with "WorldClient.dll" in the body and either
+# "MDaemon Webmail" / "MDaemon-Webmail" in the body or a Server header naming WDaemon. The version is
+# read from a ".js?v=x.y" script reference or an "MDaemon ... vx.y" mention when present.
+#
+# Ported from OpenVAS/Greenbone NVT gb_altn_mdaemon_http_detect.nasl (GPL-2.0-only).
+# Difference: the status code is checked.
+uid: 44bf34d7-b904-4532-855f-7080bea474d5
+name: "Alt-N MDaemon webmail detected"
+description: |
+  The WorldClient webmail interface of an Alt-N MDaemon mail server is reachable from the scanner.
+  Its landing page names MDaemon Webmail (or is served by WDaemon) and references WorldClient.dll,
+  which identifies the product and shows that the web interface is exposed to this network.
+
+  The test sends one GET request for / and reports the product when the reply is a 2xx page
+  referencing WorldClient.dll together with an MDaemon Webmail mention or a WDaemon Server header.
+  The version is reported when the page shows one. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mdaemon, alt-n, worldclient, mail, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://mdaemon.com/"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let s = if "server" in page.headers { page.headers["server"] } else { "" };
+      let named = ereg("MDaemon[- ]Webmail", b) || ereg("(?i)^WDaemon", s);
+      let hit = page.status >= 200 && page.status < 300 && b.contains("WorldClient.dll") && named;
+      let m = eregmatch("\\.js\\?v=([0-9]+\\.[0-9.]+)", b);
+      if type_of(m) != "array" || m.len() < 2 { m = eregmatch("MDaemon.*v([0-9]+\\.[0-9.]+)", b); }
+      let v = if hit && type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ hit: hit, version: v }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Alt-N MDaemon webmail detected"
+        description: "The landing page returned the MDaemon WorldClient webmail page: the MDaemon web interface is reachable."
+        remediation: "Restrict access to the MDaemon web interface to the users who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the MDaemon WorldClient page (version {{res.version}}) on port {{port}}"
+      stop: true

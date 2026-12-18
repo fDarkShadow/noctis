@@ -5152,6 +5152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
 
+## mdaemon-detect-mock
+- alt-n-mdaemon/mdaemon-detect
+
 ## mdpro-mock
 - mdpro/CVE-2009-2618
 

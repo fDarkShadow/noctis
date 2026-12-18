@@ -113,6 +113,7 @@
   "allocpsa/allocpsa-login-sessid-xss.yaml": "6be8f0c3735636fd1375ae4ccaa8a72b98ad79f7a7f580d5e6cc5e65f8795990",
   "alpha-networks/alpha-networks-asl26555-info-disclosure.yaml": "0184fdc54fddfa95dd2b8c082a4a6efa1b2b1f131d33fa4d55b14623a4ad6f08",
   "alstrasoft-askme/CVE-2008-2902.yaml": "a5bb8d07f83f9c7aa49eec6448331c9408ea45482feefc2fc44fc3d6a6f6fb77",
+  "alt-n-mdaemon/mdaemon-detect.yaml": "997b951b07accbb437578f1098457e3fb3489e61fea00a2f52fbab79bbe21d0c",
   "alt-n-webadmin/alt-n-webadmin-login-wdm-source-disclosure.yaml": "77f895b313725824a85d93ab0376825f34b4762363fc28e38ece4780d12e831f",
   "alt-n-webadmin/webadmin-dll-multiple-vulnerabilities.yaml": "db88f7ff4b1b0c3efaac2a69a9f729df3f6a2a5866350c0d3bd42236b4315a61",
   "amanda/amanda-client-version.yaml": "7f1aec394c663b138ddb643a1d022b728813c8fc772dcb27f55274b596f87995",
