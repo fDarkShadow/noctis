@@ -1,0 +1,127 @@
+# Oracle WebLogic Server detection over HTTP (no CVE)
+#
+# WebLogic announces itself in the Server header ("Server: WebLogic Server 12.2.1.4 ..." on older releases),
+# and its administration console login page carries a recognisable title and version.
+#
+# Detection (QoD 70, read-only): GET / and read the Server header; a value that contains "WebLogic " is reported,
+# with the version and service pack when it carries them. Otherwise GET /console/login/LoginForm.jsp: a 200 page
+# titled "Oracle WebLogic Server Administration Console" (or "BEA WebLogic ...", or a WebLogic Server console
+# login title) is reported, with the version it shows. Control for the page branch: a random absent path must not
+# carry the same title, so a server answering every path with the page is not reported. Nothing is sent but GET
+# requests (three at most).
+#
+# Ported from OpenVAS/Greenbone NASL gb_oracle_weblogic_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request on the page branch. The follow-up probes of the original check for
+# the /_async/ WSDL endpoints are not ported.
+uid: 663e98ac-ec6c-49fd-a290-fd0888e8e847
+name: "Oracle WebLogic Server HTTP detection"
+description: |
+  Detects an Oracle WebLogic Server from the Server header of its HTTP replies or from its administration console
+  login page, and its version when one of them shows it.
+
+  This check requests / and reads the Server header. When the header does not name WebLogic, it requests
+  /console/login/LoginForm.jsp and looks for the WebLogic Server Administration Console title, while a request for a
+  random absent path does not carry it. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [weblogic, oracle, java, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-console
+    action: http_request
+    method: GET
+    path: "/console/login/LoginForm.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+    condition: "r.status > 0 && !ereg(\"WebLogic \", if type_of(r.headers) == \"map\" && r.headers.contains(\"server\") { r.headers[\"server\"] } else { \"\" })"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/console/login/{{rnd.name}}.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+    condition: "c.status == 200"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let title = "(<title>(Oracle|BEA) WebLogic Server Administration Console|<TITLE>WebLogic Server.*Console Login)";
+      let ok = false;
+      let ver = "unknown";
+      let via = "";
+      if ereg("WebLogic ", s) {
+        ok = true;
+        via = "Server header";
+        let m = eregmatch("WebLogic (Server )?([0-9.]+)", s);
+        if m.len() >= 3 { ver = m[2]; }
+      } else if c.status == 200 && type_of(c.body) == "string" && ereg(title, c.body) {
+        let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+        if ctl.status > 0 && !ereg(title, cb) {
+          ok = true;
+          via = "console login page";
+          let m = eregmatch("WebLogic Server ([0-9.]+)", c.body);
+          if m.len() < 2 { m = eregmatch("WebLogic Server Version: ([0-9.]+)", c.body); }
+          if m.len() >= 2 { ver = m[1]; }
+        }
+      }
+      #{ ok: ok, version: ver, via: via }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Oracle WebLogic Server HTTP detection"
+        description: "The web server identifies as Oracle WebLogic Server through its {{v.via}} (version: {{v.version}})."
+        remediation: "Do not expose the WebLogic administration console to untrusted networks and keep the server patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "WebLogic Server detected via the {{v.via}}; version {{v.version}}"
+      stop: true

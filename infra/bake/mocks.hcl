@@ -2350,6 +2350,7 @@ group "default" {
     "oracle-9ias-soap-mock",
     "oracle-9ias-xsql-0126-mock",
     "oracle-9ias-xsql-mock",
+    "oracle-application-testing-suite-detect-mock",
     "oracle-ats-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
@@ -2394,6 +2395,7 @@ group "default" {
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossec-authd-detect-mock",
     "ossec-wui-searchid-mock",
     "ossim-download-mock",
     "osticket-14396-mock",
@@ -3439,6 +3441,7 @@ group "default" {
     "weblogic-2725-mock",
     "weblogic-4852-mock",
     "weblogic-encoded-listing-mock",
+    "weblogic-http-detect-mock",
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
@@ -24818,6 +24821,15 @@ target "oracle-9ias-xsql-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-application-testing-suite-detect-mock" {
+  name       = "oracle-application-testing-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-application-testing-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-application-testing-suite-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-ats-mock" {
   name       = "oracle-ats-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25212,6 +25224,14 @@ target "oscss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossec-authd-detect-mock" {
+  name       = "ossec-authd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossec-authd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossec-authd-detect-mock:${variant}"]
 }
 
 target "ossec-wui-searchid-mock" {
@@ -34558,6 +34578,15 @@ target "weblogic-encoded-listing-mock" {
   context    = "../docker/weblogic-encoded-listing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-encoded-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-http-detect-mock" {
+  name       = "weblogic-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

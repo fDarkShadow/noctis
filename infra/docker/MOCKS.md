@@ -7233,6 +7233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-xsql-mock
 - oracle-9ias/CVE-2002-1631
 
+## oracle-application-testing-suite-detect-mock
+- oracle-ats/oracle-application-testing-suite-detect
+
 ## oracle-ats-mock
 - oracle-ats/oracle-ats-auth-bypass-upload
 
@@ -7364,6 +7367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscss-mock
 - oscss/CVE-2011-4713
+
+## ossec-authd-detect-mock
+- ossec-authd/ossec-authd-detect
 
 ## ossec-wui-searchid-mock
 - ossec-wui/ossec-wui-searchid-xss
@@ -10596,6 +10602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weblogic-encoded-listing-mock
 - weblogic/encoded-path-directory-listing
+
+## weblogic-http-detect-mock
+- weblogic/weblogic-http-detect
 
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure

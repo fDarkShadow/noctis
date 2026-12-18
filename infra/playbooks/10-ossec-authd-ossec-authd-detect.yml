@@ -1,0 +1,10 @@
+---
+- name: "ossec-authd-detect — ossec-authd service on TCP 1515"
+  hosts: ossec_authd_detect
+  gather_facts: false
+  vars:
+    cve_id: "ossec-authd-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ossec-authd/ossec-authd-detect.yaml"
+  roles:
+    - common_docker
