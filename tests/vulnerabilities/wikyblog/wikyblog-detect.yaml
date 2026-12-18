@@ -13,8 +13,9 @@ name: "WikyBlog web interface detection"
 description: |
   Detects an exposed WikyBlog (PHP wiki and blog engine) installation from the footer of its index page.
 
-  This check requests index.php under the web root, /blog and /Wiky and reports the product when the reply is HTTP 200 and carries "<span>Powered by <a href="http://www.wikyblog.com"" and ">WikyBlog<", while a request
-  for a random absent path does not. Nothing is written or changed on the target.
+  This check requests index.php under the web root, /blog and /Wiky. It reports WikyBlog when a reply is HTTP 200
+  and carries the "Powered by WikyBlog" footer link to wikyblog.com together with the WikyBlog link text, while a
+  request for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -79,10 +80,10 @@ steps:
     condition: "v.ok"
     on_match:
       finding:
-        title: "WikyBlog web interface detection"
-        description: "/index.php returned the WikyBlog page, while a random absent path did not: the product is reachable."
-        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        title: "WikyBlog installation detected"
+        description: "An index.php page carrying the WikyBlog footer was served, while a random absent path was not: a WikyBlog installation is exposed on this host."
+        remediation: "Keep WikyBlog up to date, restrict access to the installation to the users who need it, and remove it if it is no longer used."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /index.php returned HTTP 200 with the WikyBlog markers; a random absent path did not"
+        evidence: "GET {{item}}/index.php returned HTTP 200 with the WikyBlog markers; a random absent path did not"
       stop: true

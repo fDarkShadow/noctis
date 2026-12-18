@@ -7,6 +7,7 @@ WIKYDET_MODE
   vuln     the page carries the markers
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
+  blog     page only under /blog/index.php
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -34,6 +35,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if MODE == "echo":
+            return self._send(200, PAGE)
+        if MODE == "blog" and path == "/blog/index.php":
             return self._send(200, PAGE)
         if path == "/index.php":
             if MODE == "vuln":
