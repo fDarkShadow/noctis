@@ -6837,6 +6837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nubuilder-report-lfi-mock
 - nubuilder/nubuilder-report-local-file-inclusion
 
+## nucom-device-detect-mock
+- nucom/nucom-device-detect
+
 ## nucom-mock
 - nucom/CVE-2018-8755
 
