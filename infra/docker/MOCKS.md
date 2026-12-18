@@ -8455,6 +8455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-cgi-heap-mock
 - qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
 
+## qnap-nas-web-detect-mock
+- qnap-qts/qnap-nas-web-detect
+
 ## qnap-photostation-7195-mock
 - qnap-qts/CVE-2019-7195
 
@@ -8889,6 +8892,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
+
+## sap-maxdb-detect-mock
+- sap-maxdb/sap-maxdb-detect
 
 ## sap-message-server-detect-mock
 - sap-message-server/sap-message-server-detect
