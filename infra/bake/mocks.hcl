@@ -1707,6 +1707,7 @@ group "default" {
     "lantronix-mock",
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
+    "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
@@ -18995,6 +18996,15 @@ target "lantronix-webmanager-noauth-mock" {
   context    = "../docker/lantronix-webmanager-noauth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lantronix-webmanager-noauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "laravel-http-detect-mock" {
+  name       = "laravel-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laravel-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laravel-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

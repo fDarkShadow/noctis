@@ -5266,6 +5266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 
+## laravel-http-detect-mock
+- laravel/laravel-http-detect
+
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
