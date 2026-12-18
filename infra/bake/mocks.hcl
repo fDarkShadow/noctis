@@ -815,6 +815,7 @@ group "default" {
     "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
+    "egd-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -10806,6 +10807,14 @@ target "eftp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egd-mock" {
+  name       = "egd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egd-mock:${variant}"]
 }
 
 target "egroupware-jscalendar-xss-mock" {
