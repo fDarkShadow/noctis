@@ -2916,6 +2916,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
+    "sophos-web-appliance-detect-mock",
     "sophos-web-appliance-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
@@ -29799,6 +29800,15 @@ target "sophos-utm-blocked-xss-mock" {
   context    = "../docker/sophos-utm-blocked-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-utm-blocked-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-web-appliance-detect-mock" {
+  name       = "sophos-web-appliance-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-web-appliance-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-web-appliance-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
