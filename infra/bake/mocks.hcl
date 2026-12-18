@@ -1591,6 +1591,7 @@ group "default" {
     "lutron-telnet-mock",
     "luxcal-sqli-mock",
     "lyris-5188-mock",
+    "machform-detect-mock",
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
@@ -17760,6 +17761,15 @@ target "lyris-5188-mock" {
   context    = "../docker/lyris-5188-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lyris-5188-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "machform-detect-mock" {
+  name       = "machform-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/machform-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/machform-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

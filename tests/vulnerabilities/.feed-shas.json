@@ -1725,6 +1725,7 @@
   "luxcal/index-id-sqli.yaml": "82eb7fc454112f56583d9e478e336d7751312a3e538897f729fd8d20edc57861",
   "lyris-listmanager/CVE-2014-5188.yaml": "97ef64264e0006e88897b946e7e4fe8b9564e1ad097ea9ca013f9c665d7f19f8",
   "machform/CVE-2018-6410.yaml": "d61ba3eaa252b15fdade667d83fb0f1378d207c9168060d275b43135bb05bb1f",
+  "machform/machform-detect.yaml": "5beb75179c3c145b04e40acd0564b171a612cb3332d28ab2715185e6014d50ed",
   "macos-x/CVE-2001-1446.yaml": "b4d2b33c520cc75e874951d8bca0f6db2166f3b679e87cfba191c4be2af331ae",
   "macos-x/macos-finder-ds-store-exposure.yaml": "66588bd250b0a2fd692fde0b39e02bdf6ad39ec1db1155a590285d17b11784d2",
   "magento/CVE-2011-2461.yaml": "bfd4510a5e37ab1b362ec61db27cfccc751512351b1fa4061a3120f67d33c3a9",
