@@ -56,6 +56,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
+## ab-ethernet-csp-mock
+- general/ab-ethernet-csp
+
 ## abantecart-limit-xss-mock
 - abantecart/abantecart-limit-xss
 
@@ -267,6 +270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aker-6037-mock
 - aker/CVE-2013-6037
+
+## akips-detect-mock
+- akips/akips-detect
 
 ## akips-login-mock
 - akips/akips-login-username-command-injection
@@ -676,6 +682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## atutor-acontent-lfi-mock
 - atutor-acontent/atutor-acontent-lti-local-file-inclusion
+
+## atutor-detect-mock
+- atutor/atutor-detect
 
 ## atutor-mock
 - atutor/CVE-2005-2954
