@@ -2172,6 +2172,7 @@
   "netdecision/CVE-2012-1466.yaml": "7d943a7dc76670bd05d91bdd9fbcf13a610b77dea5b05c741845564e0a9a61b3",
   "netdecision/netdecision-directory-traversal.yaml": "6c214b6a394c3e22e364a5d2e0ad5d9120127ed11f0416e2faeb609662c1a123",
   "netdynamics/CVE-2001-0922.yaml": "6610bccd42196aea5acd52e81cb34c1037415e9d5bbb1b293d8cdafec2480714",
+  "netex-hyperip/hyperip-detect.yaml": "347114e26f8397485880904e803c5dd59ea33a82eec16bb7f657c3ff2cd19283",
   "netgain/netgain-download-do-file-disclosure.yaml": "9756cd18b34fdc77cec00503cf4ee28a75c29061690562c415db0b4c889e71f6",
   "netgear-dgn2200/netgear-dgn2200-currentsetting-exposure.yaml": "6279002411a2f8dd73ff51bfb0fb92822ac4efde3530a3145973ff2d42b3bb78",
   "netgear-dgnd3700/netgear-dgnd3700-password-recovery.yaml": "c8670b8e73ed07e8414d74618081f73abe4e2b1642cc945962036afebd5e452e",

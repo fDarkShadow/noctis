@@ -4140,6 +4140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hybris-mock
 - hybris/CVE-2014-8871
 
+## hyperip-detect-mock
+- netex-hyperip/hyperip-detect
+
 ## iball-baton-default-mock
 - iball/iball-baton-default-credentials
 
