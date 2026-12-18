@@ -586,9 +586,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-appliance-58348-mock
 - arkeia/arkeia-appliance-lang-cookie-traversal
 
+## arkeia-arkeiad-detect-mock
+- general/arkeia-arkeiad
+
 ## arkeia-arkeiad-mock
 - arkeia/CVE-2015-7709
-- general/arkeia-arkeiad
 
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
