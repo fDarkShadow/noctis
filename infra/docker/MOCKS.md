@@ -604,6 +604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asbru-cms-mock
 - asbru-cms/asbru-webinf-path-traversal
 
+## asbru-detect-mock
+- asbru-cms/asbru-detect
+
 ## asp-cms-mdb-mock
 - asp-cms/asp-cms-news-database-exposure
 
