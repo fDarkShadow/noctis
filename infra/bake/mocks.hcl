@@ -1999,6 +1999,7 @@ group "default" {
     "moveit-mock",
     "moxa-awk-8724-mock",
     "moxa-awk-8725-mock",
+    "moxa-awk-detect-mock",
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-mock",
@@ -21636,6 +21637,15 @@ target "moxa-awk-8725-mock" {
   context    = "../docker/moxa-awk-8725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-awk-8725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-awk-detect-mock" {
+  name       = "moxa-awk-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-awk-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-awk-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
