@@ -3062,6 +3062,7 @@
   "samsung-srn/CVE-2015-8279.yaml": "d7d1627113da1c15794654fbcc7f1152d7ee6781bd02ec4eee748b62a5bc886e",
   "samsung-syncthru/CVE-2018-14904.yaml": "81bf04d8a8a767e4762312649534756f0899fd20f7912b2e2333cb04cdc5a933",
   "samsung-syncthru/CVE-2018-14908.yaml": "ddeba6f6b0d6c32ad489ca877a6cc0cf2c54e8b4f1ee6259b8b20f3d5afd1e82",
+  "samsung-syncthru/samsung-syncthru-detect.yaml": "e2e4876caf28ca4f7beb2299193bfcf50663acdd5645aff1c820bfd58bbd2e03",
   "sandbox/sandbox-admin-lfi.yaml": "db8c9db16d9e8de4649936e071d3d246b054a52840771c225595d42455b62fab",
   "sangoma-nsc/CVE-2017-17430.yaml": "fd903518c9a90a57fa157ccdc33e38b4e314d6cb5d5b0a6f0136506aa1e96dbb",
   "santafox/CVE-2010-3463.yaml": "6168128533500252f825904b81f37e2659c91d2f0de3ce5f7226a3ca5d99a603",

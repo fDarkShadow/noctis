@@ -2864,6 +2864,7 @@ group "default" {
     "samsung-ipolis-default-credentials-mock",
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
+    "samsung-syncthru-detect-mock",
     "samsung-syncthru-mock",
     "sandbox-admin-lfi-mock",
     "sangoma-nsc-mock",
@@ -29441,6 +29442,15 @@ target "samsung-srn-mock" {
   context    = "../docker/samsung-srn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-srn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-syncthru-detect-mock" {
+  name       = "samsung-syncthru-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-syncthru-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-syncthru-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
