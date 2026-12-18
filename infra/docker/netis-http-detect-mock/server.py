@@ -4,10 +4,10 @@
 GET /login.htm, /index.htm
 
 NETIS_MODE
-  vuln     /login.htm answers 401 with Basic realm "WF2409E"
+  vuln     every path answers 401 with Basic realm "WF2409E" (whole web root behind Basic auth)
   ctx      /index.htm answers 200 with the netcore.js page (second marker branch)
   patched  404
-  echo     every path answers like vuln (control must suppress it)
+  echo     every path answers 200 with the netcore.js page (control must suppress it)
   partial  generic 401 realm and generic 200 page without the markers (FP guard)
 """
 import os
@@ -38,8 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         realm = {"WWW-Authenticate": 'Basic realm="WF2409E"'}
         if MODE == "echo":
-            return self._send(401, "Unauthorized", realm)
-        if MODE == "vuln" and path == "/login.htm":
+            return self._send(200, PAGE)
+        if MODE == "vuln":
             return self._send(401, "Unauthorized", realm)
         if MODE == "ctx" and path == "/index.htm":
             return self._send(200, PAGE)
