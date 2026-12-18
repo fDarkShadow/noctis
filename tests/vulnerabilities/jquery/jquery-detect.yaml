@@ -1,0 +1,104 @@
+# jQuery library detection (HTTP)
+#
+# Web pages usually load jQuery through a script tag such as <script src="/js/jquery-3.6.0.min.js">. Old jQuery releases
+# carry known cross-site scripting flaws, so knowing that a site serves jQuery (and which release) is a useful inventory item.
+#
+# Detection (QoD 70, read-only): GET / and look for a script src ending in jquery[-version][.min|.slim].js on the same host;
+# fetch that file and require the jQuery licence/version header ("jQuery v3.6.0" or "jQuery JavaScript Library v1.12.4").
+# The version is read from that header. Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_jquery_http_detect.nasl (GPL-2.0-only); this check inspects the site root only and
+# confirms the library from the downloaded file instead of trusting the file name.
+uid: d87fdc47-ddd6-42ca-9f68-31e9d9e8450f
+name: "jQuery library detected (HTTP)"
+description: |
+  The web site loads the jQuery JavaScript library. Releases before 3.5.0 are affected by cross-site scripting flaws, so an
+  inventory of the jQuery files a site serves helps keep them up to date.
+
+  This check requests / and looks for a script tag whose src ends in jquery[-version][.min|.slim].js on the same host,
+  downloads that file and reports the library when its header reads "jQuery v<version>" or "jQuery JavaScript Library
+  v<version>". Only two GET requests are sent; nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [jquery, javascript, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://jquery.com/"
+# Source: OpenVAS/Greenbone NASL gb_jquery_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-js
+    action: set_var
+    var_name: js
+    var_value: {status: 0, body: ""}
+
+  - id: init-jp
+    action: set_var
+    var_name: jp
+    var_value: {path: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: find-src
+    action: script
+    store_as: jp
+    code: |
+      let b = if r.status >= 200 && r.status < 300 && type_of(r.body) == "string" { r.body } else { "" };
+      let m = eregmatch(`src=["']([^"' ]*jquery[-.]?[0-9.]*(-rc[0-9])?([.]min|[.]slim|[.]slim[.]min)?[.]js)`, b);
+      let p = if m.len() > 1 { m[1] } else { "" };
+      let out = if p.starts_with("http") || p.starts_with("//") { "" }
+        else if p.starts_with("/") { p }
+        else if p.starts_with("./") { p.sub_string(1) }
+        else if p.len() > 0 { "/" + p }
+        else { "" };
+      #{ path: out }
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{jp.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "jp.path != \"\""
+    store_as: js
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if js.status == 200 && type_of(js.body) == "string" { js.body } else { "" };
+      let m = eregmatch("jQuery (JavaScript Library )?v([0-9][0-9a-zA-Z.-]*)", b);
+      #{ ok: m.len() > 2, version: if m.len() > 2 { m[2] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "jQuery library detected (HTTP)"
+        description: "The site root references a jQuery script whose header identifies jQuery {{v.version}}. Check that the release is current."
+        remediation: "Keep jQuery up to date (3.5.0 or later fixes known cross-site scripting issues) and remove copies that are not used."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "script {{jp.path}} identifies jQuery {{v.version}}"
