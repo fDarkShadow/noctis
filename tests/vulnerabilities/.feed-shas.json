@@ -248,6 +248,7 @@
   "avocent-kvm/default-credentials.yaml": "0744f35b9260d8f3e49480b15d9b45ec3f5f656189a9145c360d8529ab3bc622",
   "avotus/avotus-mm-file-retrieval.yaml": "8567bcf461ca9d9f8a972c97851f2c3ef020341c137c02b4a30a219d0804e616",
   "avtech/avtech-avc787-default-credentials.yaml": "000bfb10aaa43d1b8e963f2e2149e562e6bd7d7eebd5622ebdfa8deabfedba58",
+  "avtech/avtech-device-detect.yaml": "9a42917c568b322a5bac3a3e2a292d75274c0cfd8629d41bc9ae793faffc3a16",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "avtech/avtech-machine-cgi-exposure.yaml": "378f9ccc3b60c1ea506d85cb457da33afc140223c17efb235cc2b61b1db58157",
   "avtech/ip-camera-default-credentials.yaml": "8def70418a3258cc4bd616f003be2b210f16b65d7b6173fb65efd43f02e5fd07",
