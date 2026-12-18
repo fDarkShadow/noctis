@@ -3186,6 +3186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f5-enterprise-manager-detect-mock
 - f5-enterprise-manager/f5-enterprise-manager-detect
 
+## f5-linerate-detection-mock
+- f5-linerate/f5-linerate-detection
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
