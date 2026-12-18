@@ -2326,6 +2326,7 @@ group "default" {
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openvas-oap-detect-mock",
     "openvpn-as-detect-mock",
     "openvpn-udp-detect-mock",
     "openwebmail-0445-mock",
@@ -2359,6 +2360,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
+    "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
     "oracle-opera-mock",
@@ -2397,6 +2399,7 @@ group "default" {
     "oscss-mock",
     "ossec-authd-detect-mock",
     "ossec-wui-searchid-mock",
+    "ossim-detect-mock",
     "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -24607,6 +24610,15 @@ target "openvas-administrator-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openvas-oap-detect-mock" {
+  name       = "openvas-oap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvas-oap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openvpn-as-detect-mock" {
   name       = "openvpn-as-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24900,6 +24912,15 @@ target "oracle-jsp-mock" {
   context    = "../docker/oracle-jsp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-jsp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-micros-pos-detect-mock" {
+  name       = "oracle-micros-pos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-micros-pos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-micros-pos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25241,6 +25262,15 @@ target "ossec-wui-searchid-mock" {
   context    = "../docker/ossec-wui-searchid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ossec-wui-searchid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossim-detect-mock" {
+  name       = "ossim-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

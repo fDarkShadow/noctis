@@ -1,0 +1,74 @@
+# OpenVAS Administrator (OAP) service detected (no CVE)
+#
+# The OpenVAS Administrator daemon (default TCP port 9393) speaks the OpenVAS Administrator Protocol (OAP), an XML
+# command protocol. A command it does not know is answered with an "oap_response" element that lists the supported
+# commands, among them GET_VERSION.
+#
+# Detection (QoD 70, read-only): over TLS (the OAP port is TLS-only, as in the CVE-2013-6766 feed) send the one-line XML command "<openvas/>" and require a reply that contains both
+# "oap_response" and "GET_VERSION". No valid command is executed and nothing is authenticated or changed.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvas_administrator_detect.nasl (GPL-2.0-only);
+# the request and the two reply markers are the same as in the original check.
+uid: 00046234-3fae-4fdd-b34c-dc89eb4eaf1f
+name: "OpenVAS Administrator (OAP) service detected"
+description: |
+  An OpenVAS Administrator service, the management daemon of the OpenVAS vulnerability scanner, is reachable on this TCP port. It exposes the administrative XML protocol (OAP) of the scanner to this network.
+
+  This check sends an unknown one-line XML command and reports the service when the reply carries the "oap_response" element together with the "GET_VERSION" command name. No login is attempted and no valid command is run.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["openvas", "oap", "administrator", "greenbone", "detection", "informational"]
+services: [oap]
+ports: [9393]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init
+    action: script
+    code: '#{ sent: false, responded: false, response: () }'
+    store_as: oap
+
+  - id: open
+    action: tcp_open
+    handle: oc
+    port: "{{port}}"
+    tls: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: send
+    action: tcp_send
+    handle: oc
+    condition: "conn.connected == true"
+    send: "<openvas/>\r\n"
+    timeout_secs: 5
+    store_as: oap
+
+  - id: close
+    action: tcp_close
+    handle: oc
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let t = if type_of(oap.response) == "string" { oap.response } else { "" };
+      let ok = stridx(t, "<oap_response") >= 0 && stridx(t, "GET_VERSION") >= 0;
+      #{ ok: ok, text: if ok { substr(t, 0, 199) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.text
+    pattern: "oap_response"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OpenVAS Administrator (OAP) service detected"
+        description: "The TLS service answered an unknown XML command with an oap_response element that lists GET_VERSION, so an OpenVAS Administrator service is reachable."
+        remediation: "Restrict the OpenVAS Administrator port (TCP 9393) to the hosts that administer the scanner with a firewall, or bind it to the loopback interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OAP reply: {{v.text}}"
