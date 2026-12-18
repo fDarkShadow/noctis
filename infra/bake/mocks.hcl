@@ -2629,6 +2629,7 @@ group "default" {
     "phpwiki-pagename-xss-mock",
     "phpwind-goto-url-xss-mock",
     "phpx-mock",
+    "phreebooks-detect-mock",
     "phreebooks-language-lfi-mock",
     "phreebooks-soap-db-lfi-mock",
     "phux-download-manager-mock",
@@ -24191,6 +24192,7 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openbb-board-fid-xss-mock" {
@@ -27329,6 +27331,15 @@ target "phpx-mock" {
   context    = "../docker/phpx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreebooks-detect-mock" {
+  name       = "phreebooks-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

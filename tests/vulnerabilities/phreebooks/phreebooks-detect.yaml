@@ -1,0 +1,89 @@
+# PhreeBooks detection (no CVE)
+#
+# The start page of PhreeBooks (index.php) carries the HTML title "PhreeBooks".
+#
+# Detection (QoD 70, read-only): GET <dir>/index.php for the web root and the directories /phreeBooks, /phreebooks and
+# /pb must return HTTP 200 with the title "<title>PhreeBooks</title>" (case-insensitive), while a random absent .php
+# file in the same directory does not carry it. Two requests per directory at most.
+#
+# Ported from OpenVAS/Greenbone NASL gb_phreebooks_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e1822dc7-a25b-4def-96b5-509e54d6b9cc
+name: "PhreeBooks detection"
+description: |
+  Detects a PhreeBooks (open-source accounting and ERP) installation from its start page.
+
+  This check requests index.php under the web root, /phreeBooks, /phreebooks and /pb and reports the product when the
+  reply is HTTP 200 and carries the title "PhreeBooks", while a request for a random absent .php file in the same
+  directory does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [phreebooks, erp, accounting, php, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/phreeBooks", "/phreebooks", "/pb"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.to_lower().contains("<title>phreebooks</title>") && ctl.status > 0 && !c.to_lower().contains("<title>phreebooks</title>") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PhreeBooks detection"
+        description: "The PhreeBooks start page was served at {{dir}}/index.php, while a random absent file was not: the product is reachable."
+        remediation: "Restrict access to the application to the networks that need it and keep it up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned HTTP 200 with the PhreeBooks title; a random absent file did not"
+      stop: true
