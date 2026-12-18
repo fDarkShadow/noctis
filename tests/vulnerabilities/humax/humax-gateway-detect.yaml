@@ -14,7 +14,7 @@ name: "HUMAX gateway web interface detection"
 description: |
   Detects a HUMAX gateway web interface and reads the model name.
 
-  This check requests / and reports the product when the reply is HTTP 200 and carries "HUMAX" and "<title id="model_title">Quick Setup</title>" and "<legend>Login Area</legend>", while a request
+  This check requests / and reports the product when the reply is HTTP 200 and carries the text "HUMAX", the Quick Setup page title and the Login Area legend, while a request
   for a random absent path does not. It then asks the JSON-RPC API (POST /api, Device.getDBInfo) for the model name and reports the gateway only when a model comes back. Nothing is written or changed on the target.
 cves: []
 severity: info

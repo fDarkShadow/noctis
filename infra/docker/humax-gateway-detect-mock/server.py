@@ -7,6 +7,7 @@ HUMAXGW_MODE
   vuln     the page carries the markers
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
+  nomodel  page served but POST /api carries no model (must not report)
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -43,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, PAGE)
         if path == "/":
-            if MODE == "vuln":
+            if MODE in ("vuln", "nomodel"):
                 return self._send(200, PAGE)
             if MODE == "partial":
                 return self._send(200, "<html><head><title>Welcome</title></head></html>")
