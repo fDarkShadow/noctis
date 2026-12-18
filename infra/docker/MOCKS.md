@@ -4368,6 +4368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## inim-smartlan-detect-mock
+- inim-smartlan/inim-smartlan-detect
+
 ## inim-smartlan-mock
 - inim/inim-smartlan-http-default-credentials
 
@@ -4491,6 +4494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ispworker-mock
 - ispworker/CVE-2007-5813
+
+## ispy-detect-mock
+- ispy/ispy-detect
 
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529

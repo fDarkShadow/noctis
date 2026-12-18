@@ -1413,6 +1413,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "inim-smartlan-detect-mock",
     "inim-smartlan-mock",
     "inim-smartlan-telnet-mock",
     "innoedit-mock",
@@ -1454,6 +1455,7 @@ group "default" {
     "iscripts-autohoster-mock",
     "ispcp-net2ftp-mock",
     "ispworker-mock",
+    "ispy-detect-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
@@ -16337,6 +16339,15 @@ target "ingress-nginx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inim-smartlan-detect-mock" {
+  name       = "inim-smartlan-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inim-smartlan-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inim-smartlan-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "inim-smartlan-mock" {
   name       = "inim-smartlan-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16699,6 +16710,15 @@ target "ispworker-mock" {
   context    = "../docker/ispworker-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ispworker-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ispy-detect-mock" {
+  name       = "ispy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ispy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ispy-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
