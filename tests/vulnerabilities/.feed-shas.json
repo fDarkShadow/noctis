@@ -3267,6 +3267,7 @@
   "solarwinds-srm/CVE-2016-4350.yaml": "141b883f1141d49c9db700f2b967370e0304590f8c5e681ced1a7e4b5b3a02d3",
   "solarwinds-storage-manager/loginservlet-sqli.yaml": "42fba1f176e4d4bc2e98cf5044a3a8c0a20593648ebdc59acc1f7f3c20b6665e",
   "solarwinds-storage-manager/solarwinds-storage-manager-upload-rce.yaml": "c63767d4393a4959ae0d8614e6e53c208db4eb55f38a8508a8a62ec786e4114a",
+  "solarwinds-virtualization-manager/solarwinds-virtualization-manager-detect.yaml": "90193c9e42c0193519c0f73eb810331088e1408e78ab98bca4aff5c94c76caa9",
   "solgens-ecommerce/solgens-ecommerce-pid-sqli.yaml": "250efca5f6405275c11af3ecc951d2941e43ddf52485b2f0e5cbdd414a7cddb7",
   "sollae/CVE-2018-12924.yaml": "b5ddda66d15c13b35e1342025f64030a380e080b6c8b7ca6da87a9a50307822f",
   "sonexis/sonexis-conferencemanager-backup-settings-exposure.yaml": "91ccf73484e7a8706effe1dbfef5f68d424503ebf13ad8b9c5461bd1d4cb8f86",
