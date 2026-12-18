@@ -855,6 +855,7 @@ group "default" {
     "dolphin-mock",
     "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
+    "dorg-detect-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
@@ -11295,6 +11296,15 @@ target "domoticz-mock" {
   context    = "../docker/domoticz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/domoticz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dorg-detect-mock" {
+  name       = "dorg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

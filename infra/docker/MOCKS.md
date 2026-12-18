@@ -2624,6 +2624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## domoticz-mock
 - domoticz/no-password
 
+## dorg-detect-mock
+- dorg/dorg-detect
+
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
