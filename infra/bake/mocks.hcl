@@ -2682,6 +2682,7 @@ group "default" {
     "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
+    "postgresql-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -24188,6 +24189,7 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openbb-board-fid-xss-mock" {
@@ -27800,6 +27802,14 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "postgresql-detect-mock" {
+  name       = "postgresql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-detect-mock:${variant}"]
 }
 
 target "postgresql-trust-mock" {
