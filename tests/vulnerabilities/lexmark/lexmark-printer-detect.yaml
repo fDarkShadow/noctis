@@ -28,12 +28,6 @@ author: noctis
 version: "1.0.0"
 
 steps:
-  - id: gen
-    action: script
-    store_as: rnd
-    code: |
-      #{ name: "noctis" + rand_hex(6) }
-
   - id: init-r
     action: set_var
     var_name: r
@@ -92,7 +86,7 @@ steps:
       let ok = r.status == 200 && type_of(m) == "array" && m.len() > 1 && ctl.status > 0 && !ereg(pat, c);
       #{ ok: ok, model: if ok { chomp(m[1]) } else { "" } }
 
-  # Firmware level (informational): first source, then the fallback of the NASL
+  # Firmware level (informational): deviceinfo page first, then the status page
   - id: fw-deviceinfo
     action: http_request
     method: GET
