@@ -1,0 +1,117 @@
+# BestShopPro nowosci.php str reflected XSS (no CVE)
+#
+# nowosci.php of BestShopPro prints its str parameter into the page without encoding it, so a <script> element supplied
+# there comes back as markup (reflected cross-site scripting).
+#
+# Detection (QoD 75, read-only), per candidate directory (/bst, web root):
+#   1. GET <dir>/index.php answers 200 and carries the BestShopPro signature ("by BST" or "www.bst.pl").
+#   2. GET <dir>/nowosci.php?a=1&str=<script>noctis<random></script> answers 200 and returns
+#      <script>noctis<random></script> unencoded.
+#   3. Witness: the same value in an unrelated parameter must NOT be reflected, so servers that echo any query value
+#      are discarded. The script body is a random identifier, never a real payload.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_BestShopPro_50490.nasl (GPL-2.0-only);
+# improvements: a random marker instead of a fixed string, a baseline and an echo-server witness.
+uid: a9e4cf42-3307-4eb2-a1da-f7a5bbec5453
+name: "BestShopPro nowosci.php str reflected cross-site scripting"
+description: |
+  The nowosci.php script of BestShopPro writes its str parameter into the page without encoding it, which allows
+  reflected cross-site scripting against anyone who follows a crafted link.
+
+  Under the usual locations (/bst, web root), this check first requests index.php and requires a 200
+  reply carrying the BestShopPro signature. It then requests nowosci.php with str set to a script element holding a random identifier, and reports the
+  issue when the reply contains that element unencoded. The same value in an unrelated parameter must not be
+  reflected, otherwise the server is only echoing its query and nothing is reported. Nothing is written to the
+  target.
+cves: []
+cvss: 2.6
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [bestshoppro, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, mark: "<script>" + m + "</script>" }
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["/bst", ""]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/nowosci.php?a=1&str=%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && (stridx(base_resp.body, "by BST") >= 0 || stridx(base_resp.body, "www.bst.pl") >= 0)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/nowosci.php?a=1&nosearch=%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.mark) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && wit_resp.status == 200
+            && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 && stridx(w, q.mark) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "BestShopPro nowosci.php str reflected cross-site scripting"
+        description: "The str parameter of nowosci.php came back in the page as an intact script element, while the same value in an unrelated parameter did not: the value is inserted into the page without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Apply the vendor fix that encodes the str parameter of nowosci.php, or replace the shop software."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/nowosci.php?str=<script><marker></script> reflected the script element unencoded; the same value in another parameter was not reflected"
+      stop: true

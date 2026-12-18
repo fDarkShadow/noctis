@@ -809,6 +809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
+## bestshoppro-nowosci-str-xss-mock
+- bestshoppro/bestshoppro-nowosci-str-xss
+
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
 

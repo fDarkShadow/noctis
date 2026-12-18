@@ -279,6 +279,7 @@
   "belkin/CVE-2014-2962.yaml": "942e2fa972b53ad8b81c5357c743b7b8608ddea2cb703fc192f7c27dbfa615b8",
   "belkin/belkin-2307-unprotected-console.yaml": "2214b082912e21ba8a9cd11463434220376c50e4a22ad3a3659e6258e6502af5",
   "berta-cms/CVE-2015-2780.yaml": "69b2d092481e90a6f53bd0ec4b431e6315df1311df726da8aea9bde9658aaedf",
+  "bestshoppro/bestshoppro-nowosci-str-xss.yaml": "ad462f64ad3e91a1fcfcc9e364e9f3e4ffa0cea329410072941880abc5dd30af",
   "betsy/betsy-ress-page-lfi.yaml": "74e8acebc7636085ca6a4a46f928db5e726eb9694d21beb005dd631cb884ca2e",
   "beward/CVE-2025-34042.yaml": "f7f501e4562eaf612bd24cbbecd0c0d7356463d89cee2599d9b545d8cf02b815",
   "beward/beward-cgi-view-image-unauthenticated.yaml": "31a3e3709f3b06111b4c5a180be8494df085cbb444a5c417e437d5f128462360",

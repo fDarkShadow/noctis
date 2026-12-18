@@ -259,6 +259,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
@@ -5765,6 +5766,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bestshoppro-nowosci-str-xss-mock" {
+  name       = "bestshoppro-nowosci-str-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bestshoppro-nowosci-str-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bestshoppro-nowosci-str-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
