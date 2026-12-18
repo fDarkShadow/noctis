@@ -1209,6 +1209,7 @@ group "default" {
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
     "grandstream-telnet-mock",
     "grandstream-web-mock",
@@ -14484,6 +14485,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandstream-gxp-http-detect-mock" {
+  name       = "grandstream-gxp-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-gxp-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-gxp-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "grandstream-gxp-mock" {

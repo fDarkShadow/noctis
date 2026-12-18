@@ -1339,6 +1339,7 @@
   "grafana/CVE-2021-43798.yaml": "e0874c7b42ee8705e17fe9e8f4d132ca3a65e4a998807bdbe79666798a6c55f7",
   "grafana/CVE-2022-26148.yaml": "45118dbc72182f23e309d4ff78ef2d1175e4cb3f7ced869b67cbf2a7fc08bb1f",
   "grandstream-gxp/grandstream-gxp-default-credentials.yaml": "4b14e7e58986e7d58c1eb7aed8e5704687585bc5c8c6821daeb7843051e088b1",
+  "grandstream-gxp/grandstream-gxp-http-detect.yaml": "8a024496fd7de59e6d4e3d0e0e7a2c9e31c76f124ffbae47f717e8c70ffd599e",
   "grandstream-gxp/grandstream-web-default-credentials.yaml": "dab8d3582732541d5888b2d8073e614c34a76ac6ad9652b1facd21b37c3c76ca",
   "grandstream/CVE-2013-3542.yaml": "26ce930f15c6213e3a54675f1492aadab291d3c135d655219f08a523ac690237",
   "graphite/CVE-2013-5093.yaml": "be6f05c9facb0015f037e541d40573f90ec8a700f92b8ff202c7090897b5477b",
