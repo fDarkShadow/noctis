@@ -283,9 +283,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## akips-login-mock
 - akips/akips-login-username-command-injection
 
-## akips-network-monitor-detect-mock
-- akips/akips-network-monitor-detect
-
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
 
