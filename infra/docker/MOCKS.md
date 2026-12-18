@@ -1058,6 +1058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boltwire-2651-mock
 - boltwire/CVE-2013-2651
 
+## bonita-bpm-detect-mock
+- bonita/bonita-bpm-detect
+
 ## bonita-mock
 - bonita/CVE-2015-3897
 
