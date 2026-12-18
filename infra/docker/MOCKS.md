@@ -517,6 +517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arkoon-mock
+- arkoon/arkoon-appliance-detect
+
 ## arris-2307-mock
 - arris/arris-2307-unprotected-console
 
@@ -857,6 +860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bgp-service-mock
+- general/bgp-service
+
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
@@ -940,6 +946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bluadmin-sqli-mock
 - bluadmin/get-flash-info-ver-sqli
+
+## bluecoat-proxysg-console-mock
+- bluecoat/bluecoat-proxysg-console-detect
 
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
@@ -1096,6 +1105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ca-arcserve-d2d-3011-mock
 - ca-arcserve-d2d/CVE-2011-3011
+
+## ca-arcserve-laptops-mock
+- ca-arcserve-laptops/arcserve-laptops-version
 
 ## ca-license-mock
 - ca-license/CVE-2005-0581
@@ -1471,6 +1483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
+
+## cobalt-web-admin-mock
+- sun-cobalt/cobalt-web-admin-detect
 
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal

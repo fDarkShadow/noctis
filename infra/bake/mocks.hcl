@@ -167,6 +167,7 @@ group "default" {
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arkoon-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
@@ -275,6 +276,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bgp-service-mock",
     "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
@@ -303,6 +305,7 @@ group "default" {
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
+    "bluecoat-proxysg-console-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -354,6 +357,7 @@ group "default" {
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
+    "ca-arcserve-laptops-mock",
     "ca-license-mock",
     "cachelogic-expired-domains-mock",
     "cacti-mock",
@@ -475,6 +479,7 @@ group "default" {
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
+    "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
@@ -5000,6 +5005,15 @@ target "arkeia-ava-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arkoon-mock" {
+  name       = "arkoon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkoon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkoon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "arris-2307-mock" {
   name       = "arris-2307-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5965,6 +5979,14 @@ target "beyondtrust-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bgp-service-mock" {
+  name       = "bgp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bgp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bgp-service-mock:${variant}"]
+}
+
 target "bigace-cms-404-url-xss-mock" {
   name       = "bigace-cms-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6213,6 +6235,15 @@ target "bluadmin-sqli-mock" {
   context    = "../docker/bluadmin-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluecoat-proxysg-console-mock" {
+  name       = "bluecoat-proxysg-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluecoat-proxysg-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluecoat-proxysg-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6673,6 +6704,14 @@ target "ca-arcserve-d2d-3011-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ca-arcserve-d2d-3011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-arcserve-laptops-mock" {
+  name       = "ca-arcserve-laptops-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-laptops-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-laptops-mock:${variant}"]
 }
 
 target "ca-license-mock" {
@@ -7754,6 +7793,15 @@ target "cobalt-raq-mock" {
   context    = "../docker/cobalt-raq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cobalt-raq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-web-admin-mock" {
+  name       = "cobalt-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
