@@ -1982,6 +1982,7 @@
   "netiq-pum/CVE-2012-5932.yaml": "10eca79464146e4999c967eb3039f75b8bf77c6e11edf5ed8f73f74707be6678",
   "netis/CVE-2025-34117.yaml": "03d5a07b022d569e001a58c3875d470df49aaf40d7c595ae522ac8b57da9db41",
   "netis/netis-router-no-auth.yaml": "93c6d3deea095f4cb5c51c0c7a89e791d33b0b05e189bb02d3b7bedf6f0fd47b",
+  "netjukebox/netjukebox-message-skin-xss.yaml": "4c36faab835ee0274f536097f6ffb06b68155773dfc7b269b8f05241ca6cdd63",
   "netmaster-cable-modem/CVE-2014-4862.yaml": "a708610c65b9174645176af4bfc29380b01e41a463ca9a5713c2867adb610c3a",
   "netobserve/netobserve-unauthenticated-file-access.yaml": "87de294a02abf6f846e927313ca6cd74594ac358f609071edf5a1d7cdb034287",
   "netoffice/netoffice-dwins-approveexpense-sqli.yaml": "48be5a840d6396e7bc2cb357b01fd5f28dd695c1b14e54fabae998eb9dec24e5",
