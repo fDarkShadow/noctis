@@ -1566,6 +1566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
 
+## composer-files-mock
+- composer/composer-files-exposed
+
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
 

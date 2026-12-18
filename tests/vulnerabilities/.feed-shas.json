@@ -538,6 +538,7 @@
   "compaq-wbem/CVE-2001-0374.yaml": "89039b10afbc5b2f7ed3f26ffc159c71ada0bf51e79a1b921cff55dc3e483955",
   "compaq-wbem/compaq-web-management-default-password.yaml": "0554d64dfbf6d818987df287f8665b272fe77b0b8a5c88123abdec58bfa4d1f3",
   "comparison-engine-power/comparison-engine-power-sqli.yaml": "4337626a906725f34d03db88662a86c26a0fea074f6cfb9efab83157ae23c965",
+  "composer/composer-files-exposed.yaml": "d5f938f381e6c7555b062d2b92cc947ddca3354635e79e53362b43d95446975c",
   "conceptronic/conceptronic-nas-log-cgi-traversal.yaml": "4bbeff4a9a97277bcb24ff6127b5fccb3ca28403bd53a347c71d3ec76222e331",
   "concrete5/CVE-2014-5107.yaml": "ea5c2ff0dec2bb304107de01a3bfac6a008a04fa085619f29640627f75a923d4",
   "confluence/CVE-2015-8398.yaml": "ce1de2dec2fc08027387e68943d912b027c8c84631c8ec272e2f6af0e223df61",

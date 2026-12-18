@@ -506,6 +506,7 @@ group "default" {
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
+    "composer-files-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
     "confluence-26084-mock",
@@ -8008,6 +8009,15 @@ target "comparison-engine-power-mock" {
   context    = "../docker/comparison-engine-power-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comparison-engine-power-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "composer-files-mock" {
+  name       = "composer-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/composer-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/composer-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
