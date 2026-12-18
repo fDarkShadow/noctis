@@ -1852,6 +1852,7 @@ group "default" {
     "netwin-webnews-mock",
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
+    "newsportal-post-xss-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
@@ -20033,6 +20034,15 @@ target "newscoop-1935-mock" {
   context    = "../docker/newscoop-1935-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/newscoop-1935-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "newsportal-post-xss-mock" {
+  name       = "newsportal-post-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newsportal-post-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newsportal-post-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
