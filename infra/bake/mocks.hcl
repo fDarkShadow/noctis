@@ -3211,6 +3211,7 @@ group "default" {
     "telnet-mock",
     "telpho10-backup-mock",
     "telpho10-detect-mock",
+    "teltonika-router-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "tenable-nessus-detect-mock",
@@ -3356,6 +3357,7 @@ group "default" {
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "untangle-ng-firewall-detect-mock",
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
@@ -32568,6 +32570,15 @@ target "telpho10-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teltonika-router-detect-mock" {
+  name       = "teltonika-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teltonika-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teltonika-router-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tematres-mock" {
   name       = "tematres-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33867,6 +33878,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "untangle-ng-firewall-detect-mock" {
+  name       = "untangle-ng-firewall-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/untangle-ng-firewall-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/untangle-ng-firewall-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
