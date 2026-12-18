@@ -1449,6 +1449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ace-detect-mock
 - cisco-ace/cisco-ace-detect
 
+## cisco-apic-detect-mock
+- cisco-apic/cisco-apic-detect
+
 ## cisco-apic-em-detect-mock
 - cisco-apic-em/cisco-apic-em-detect
 

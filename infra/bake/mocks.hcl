@@ -469,6 +469,7 @@ group "default" {
     "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-ace-detect-mock",
+    "cisco-apic-detect-mock",
     "cisco-apic-em-detect-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
@@ -7794,6 +7795,15 @@ target "cisco-ace-detect-mock" {
   context    = "../docker/cisco-ace-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ace-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-apic-detect-mock" {
+  name       = "cisco-apic-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-apic-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-apic-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
