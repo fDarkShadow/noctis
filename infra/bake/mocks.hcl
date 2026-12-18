@@ -766,8 +766,10 @@ group "default" {
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
     "dlink-dcs-9517-mock",
+    "dlink-dcs-detect-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
+    "dlink-dir-detect-mock",
     "dlink-dir-session-cgi-mock",
     "dlink-dir100-7051-mock",
     "dlink-dir100-7055-mock",
@@ -908,6 +910,7 @@ group "default" {
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
     "ecoder-edit-mode-xss-mock",
+    "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
@@ -946,6 +949,7 @@ group "default" {
     "emby-traversal-mock",
     "emby-win-traversal-mock",
     "emc-cta-mock",
+    "emc-esrs-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
@@ -10484,6 +10488,15 @@ target "dlink-dcs-9517-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dcs-detect-mock" {
+  name       = "dlink-dcs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dcs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dcs-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dcs-getconfig-mock" {
   name       = "dlink-dcs-getconfig-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10499,6 +10512,15 @@ target "dlink-dcs-mock" {
   context    = "../docker/dlink-dcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir-detect-mock" {
+  name       = "dlink-dir-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11752,6 +11774,15 @@ target "ecoder-edit-mode-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edgecore-es3526xa-detect-mock" {
+  name       = "edgecore-es3526xa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edgecore-es3526xa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edgecore-es3526xa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "edgecore-es3526xa-mock" {
   name       = "edgecore-es3526xa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12090,6 +12121,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emc-esrs-detect-mock" {
+  name       = "emc-esrs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-esrs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-esrs-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
