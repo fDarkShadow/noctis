@@ -6220,6 +6220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mpc-hc-webserver-mock
 - mpc-hc/mpc-hc-webserver-browser-path-xss
 
+## mqtt-detect-mock
+- general/mqtt-detect
+
 ## mqtt-mock
 - general/mqtt-anonymous
 

@@ -2022,6 +2022,7 @@ group "default" {
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
     "mpc-hc-webserver-mock",
+    "mqtt-detect-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -21864,6 +21865,14 @@ target "mpc-hc-webserver-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mpc-hc-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mqtt-detect-mock" {
+  name       = "mqtt-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mqtt-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mqtt-detect-mock:${variant}"]
 }
 
 target "mqtt-mock" {
