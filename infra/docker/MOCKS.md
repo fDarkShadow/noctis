@@ -6551,6 +6551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netjukebox-message-xss-mock
 - netjukebox/netjukebox-message-skin-xss
 
+## netlinx-telnet-detect-mock
+- amx-netlinx/netlinx-telnet-detect
+
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 

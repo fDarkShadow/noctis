@@ -125,6 +125,7 @@
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
   "ampache/ampache-login-username-xss.yaml": "5f7704f8521be9d079a2187090ec9b8ded48faa04decb3caa45c7c5060c56b12",
   "amsi/amsi-download-file-read.yaml": "fc63116fa53c462b3f257e3b34ab453ede3f22204fb9591c82936840206d27d8",
+  "amx-netlinx/netlinx-telnet-detect.yaml": "91fc02134df6686443f43a9b79262eb4d6ed5aa5fd38ea283e3d9ccd5fed6114",
   "an-guestbook/CVE-2009-2224.yaml": "4b262734239704971012d8dfd6bbbca91cbfae72059a38699a8ef43e4f2addb7",
   "an-image-gallery/CVE-2009-3366.yaml": "dc7737f8613b0352c2d0997f4a445842a4bc10c40d17733181c85e394a0175d3",
   "an-image-gallery/CVE-2009-3367.yaml": "a8fee88075d6e78302d5c4564e063206de51ff8c630d9351addd694d754ae880",
