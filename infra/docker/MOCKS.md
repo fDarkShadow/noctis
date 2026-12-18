@@ -2992,6 +2992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## epractize-showimg-mock
 - epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
 
+## epson-printer-detection-mock
+- epson-printer/epson-printer-detection
+
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
 
