@@ -2886,6 +2886,7 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
@@ -2959,6 +2960,7 @@ group "default" {
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
+    "siemens-gigaset-sx762-detect-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
     "siemens-scalance-login-mock",
@@ -3042,6 +3044,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
@@ -3351,6 +3354,7 @@ group "default" {
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
@@ -29663,6 +29667,14 @@ target "sap-diag-detect-mock" {
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
+target "sap-message-server-detect-mock" {
+  name       = "sap-message-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-message-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-message-server-detect-mock:${variant}"]
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30312,6 +30324,15 @@ target "siemens-climatix-4174-mock" {
   context    = "../docker/siemens-climatix-4174-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-climatix-4174-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-gigaset-sx762-detect-mock" {
+  name       = "siemens-gigaset-sx762-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-gigaset-sx762-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-gigaset-sx762-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31052,6 +31073,15 @@ target "softbiz-classifieds-mock" {
   context    = "../docker/softbiz-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softnas-cloud-detect-mock" {
+  name       = "softnas-cloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softnas-cloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softnas-cloud-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33821,6 +33851,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "unraid-detect-mock" {
+  name       = "unraid-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unraid-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unraid-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "unraid-mock" {
