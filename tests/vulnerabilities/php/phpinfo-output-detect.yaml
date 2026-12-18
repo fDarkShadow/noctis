@@ -1,0 +1,115 @@
+# phpinfo() output exposure (HTTP)
+#
+# Administrators and installers often leave a one-line script that calls phpinfo() on the web root. The page lists
+# the PHP version, build options, loaded modules, environment variables and server paths. The probe requests a short
+# list of the file names such pages usually have and, for each reply, requires a 200 whose body holds the PHP version
+# banner together with the Zend Engine credits that only a real phpinfo() page prints. A random absent path is
+# requested first: a server that answers every path with such a page (catch-all) is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_phpinfo_output_detect.nasl (GPL-2.0-only); improvements: an absent-path
+# control request and the version taken from the page into the evidence. The file list of the NASL is not
+# reproduced in full: these are the common names.
+uid: 9789fdb8-f171-44ed-a17c-89321a86c07c
+name: "phpinfo() output exposed (HTTP)"
+description: |
+  A web path serves the output of the PHP phpinfo() function. The page discloses the PHP version, the build
+  configuration, loaded extensions, environment variables and file system paths, which helps an attacker pick
+  version specific exploits and locate files.
+
+  The check requests common phpinfo script names (/phpinfo.php, /info.php, /php.php, /test.php, /i.php, /pinfo.php and others) and reports the first one whose reply is HTTP 200
+  with the "PHP Version" heading and the Zend Engine credits of a phpinfo() page, while a request for a random absent
+  path does not return such a page. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [php, phpinfo, information-disclosure, detection, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.php.net/manual/en/function.phpinfo.php"
+
+steps:
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "noctis-" + rand_hex(8) + ".php"
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  - id: init-probe
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - "/phpinfo.php"
+        - "/info.php"
+        - "/php.php"
+        - "/test.php"
+        - "/i.php"
+        - "/pinfo.php"
+        - "/php_info.php"
+        - "/phpinfo.php3"
+        - "/phpinfo"
+        - "/php-info.php"
+        - "/infophp.php"
+        - "/info1.php"
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let body = if type_of(page.body) == "string" { page.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let want = "PHP Version [0-9]+\\.[0-9]+[\\s\\S]*Zend (Scripting Language )?Engine";
+      let seen = page.status == 200 && ereg(want, body);
+      let catch_all = control.status == 200 && ereg(want, cbody);
+      let m = eregmatch(">PHP Version ([.0-9A-Za-z_+~-]+)", body);
+      #{ ok: seen && !catch_all, version: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: item
+    pattern: ".+"
+    condition: "hit.ok"
+    on_match:
+      finding:
+        title: "phpinfo() output exposed: {{item}}"
+        description: "{{item}} returns the output of phpinfo() (PHP version {{hit.version}}), while a random absent path does not."
+        remediation: "Delete the phpinfo() script or restrict it to administrators, and do not leave diagnostic scripts in the web root."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}} returned HTTP 200 with the phpinfo() page, PHP version {{hit.version}}; a random absent path did not"
+      stop: true
