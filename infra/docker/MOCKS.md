@@ -7118,6 +7118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openvas-administrator-mock
 - greenbone/CVE-2013-6766
 
+## openvpn-as-detect-mock
+- openvpn/openvpn-as-detect
+
 ## openwebmail-0445-mock
 - openwebmail/CVE-2005-0445
 
