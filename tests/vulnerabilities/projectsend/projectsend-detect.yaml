@@ -75,7 +75,8 @@ steps:
       let nb = if inst.status == 200 && type_of(inst.body) == "string" { inst.body } else { "" };
       let login = ereg("Provided by[\\s\\S]*>ProjectSend[\\s\\S]*Free software", ib) && stridx(ib, "<title>Log in") >= 0 && stridx(ib, ">Username") >= 0 && stridx(ib, ">Password") >= 0;
       let installer = ereg("<title>Install &raquo; ProjectSend</title>", ib) || ereg("<title>Install &raquo; ProjectSend</title>", nb);
-      #{ ok: login || installer, kind: if login { "login page" } else { "installer" } }
+      #{ ok: login || installer, kind: if login { "login page" } else { "installer" },
+         ev: if login { "GET " + dir + "/index.php returned HTTP 200 with the ProjectSend login page markers" } else { "the ProjectSend installer page (HTTP 200) is served under " + dir + "/" } }
 
   - id: report
     action: match
@@ -89,5 +90,5 @@ steps:
         remediation: "Restrict the application to the users that need it, remove the install directory once the instance is configured, and keep ProjectSend up to date."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET {{dir}}/index.php returned HTTP 200 with the ProjectSend {{v.kind}} markers"
+        evidence: "{{v.ev}}"
       stop: true
