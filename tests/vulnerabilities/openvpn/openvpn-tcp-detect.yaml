@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # OpenVPN server detected over TCP (no CVE)
 #
 # An OpenVPN server in TCP mode (default port 1194) answers the first packet of the OpenVPN control channel (a
@@ -17,10 +18,33 @@ description: |
   An OpenVPN server is listening on this TCP port. OpenVPN answers the first control-channel packet of any client before authentication, which reveals the VPN endpoint to anyone who can reach the port.
 
   This check sends an OpenVPN control-channel hard-reset request and reports the service when the reply is a hard-reset response whose length prefix matches the received size and which acknowledges the request packet. No handshake is completed and no credential is sent.
+=======
+# OpenVPN server exposed over TCP (TCP 1194, no CVE)
+#
+# An OpenVPN server in TCP mode accepts a length-prefixed control packet. A P_CONTROL_HARD_RESET_CLIENT_V2 packet
+# (opcode 7, a random 8-byte session id, no HMAC, empty acknowledge array, packet id 0) is answered by a
+# P_CONTROL_HARD_RESET_SERVER_V2 packet that acknowledges packet 0 and echoes the client session id.
+#
+# Detection (QoD 70, read-only): send that single packet and require a reply whose opcode is HARD_RESET_SERVER_V2 (0x40)
+# with key id 0, an acknowledge array holding one packet id equal to 0, and the random session id we sent
+# echoed back as the remote session id. A server that reflects the request is not reported. A server using
+# tls-auth/tls-crypt (HMAC-prefixed packets) does not match this layout and is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvpn_detect.nasl (GPL-2.0-only); improvement over the original: the echoed
+# session id must match the random one sent, which a reflector or an unrelated service cannot produce. Verified
+# against a real OpenVPN 2.6 server in TCP mode.
+uid: a5f2ef57-c02a-4a4e-a375-ad8c98c7ca15
+name: "OpenVPN server exposed over TCP"
+description: |
+  An OpenVPN server accepts connections over TCP from the scanner, which reveals the VPN gateway on this network.
+
+  This check sends one OpenVPN control packet (a client hard reset with a random session id) and reports the service when the reply is a server hard reset that acknowledges it and echoes the random session id. Only that packet is sent; no TLS handshake is started and nothing is changed on the target.
+>>>>>>> origin/main
 cves: []
 category: exposure
 severity: info
 confidence_base: 0.30
+<<<<<<< HEAD
 tags: [openvpn, vpn, tcp, detection, exposure, informational]
 services: [openvpn]
 ports: [1194]
@@ -37,11 +61,35 @@ steps:
     timeout_secs: 10
     send_hex: "000e3811223344556677880000000000"
     store_as: ovpn
+=======
+tags: [openvpn, vpn, exposure, detection]
+services: [openvpn, unknown]
+ports: [1194]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build
+    action: script
+    store_as: req
+    code: |
+      let sid = rand_hex(8);
+      #{ sid: sid, hex: "000e" + "38" + sid + "0000000000" }
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{req.hex}}"
+    timeout_secs: 5
+    store_as: r
+>>>>>>> origin/main
 
   - id: verdict
     action: script
     store_as: v
     code: |
+<<<<<<< HEAD
       let h = if type_of(ovpn.response_hex) == "string" { tolower(ovpn.response_hex) } else { "" };
       let n = strlen(h) / 2;
       let ok = false;
@@ -50,6 +98,17 @@ steps:
         ok = (op == "40" || op == "28") && substr(h, 22, 31) == "0100000000" && strlen(h) >= 48 && substr(h, 32, 47) == "1122334455667788";
       }
       #{ ok: ok, opcode: if n >= 3 { substr(h, 4, 5) } else { "" } }
+=======
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      if h.len() >= 56 {
+        let op = substr(h, 4, 5);
+        let n = u16be(substr(h, 0, 3));
+        ok = op == "40" && n >= 24 && n <= h.len() / 2 - 2
+          && substr(h, 22, 31) == "0100000000" && substr(h, 32, 47) == req.sid;
+      }
+      #{ ok: ok, op: if h.len() >= 6 { substr(h, 4, 5) } else { "" } }
+>>>>>>> origin/main
 
   - id: report
     action: match
@@ -58,9 +117,18 @@ steps:
     condition: "v.ok"
     on_match:
       finding:
+<<<<<<< HEAD
         title: "OpenVPN server detected (TCP)"
         description: "The TCP service answered an OpenVPN control-channel hard-reset request with a hard-reset reply that acknowledges the request, so an OpenVPN server is reachable."
         remediation: "Restrict the OpenVPN port to the clients that need it with a firewall, and use tls-auth or tls-crypt so that unauthenticated packets are dropped."
         confidence_delta: 0.40
         qod: 70
         evidence: "OpenVPN hard-reset reply opcode byte (hex): {{v.opcode}}"
+=======
+        title: "OpenVPN server exposed over TCP"
+        description: "The TCP service answered an OpenVPN client hard reset with a server hard reset that acknowledges it and echoes the session id sent: an OpenVPN server in TCP mode is reachable."
+        remediation: "Restrict the OpenVPN port to the clients that need it with a firewall, and enable tls-auth or tls-crypt so that unauthenticated packets are dropped."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OpenVPN server reset reply, opcode byte (hex): {{v.op}}"
+>>>>>>> origin/main

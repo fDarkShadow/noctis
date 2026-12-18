@@ -1,0 +1,94 @@
+# AlienVault OSSIM / USM web interface detection (no CVE)
+#
+# The web interface of AlienVault OSSIM (Open Source SIEM) and of AlienVault USM serves its login page at
+# <install dir>/session/login.php with a product title ("AlienVault ... Open Source SIM/SIEM", "OSSIM Framework Login",
+# "AlienVault OSSIM" or "AlienVault USM").
+#
+# Detection (QoD 70, read-only): GET /ossim/session/login.php, then /session/login.php; the first reply that is HTTP 200
+# and carries one of those titles is reported, with the model (USM or OSSIM) taken from the title. Two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ossim_web_detect.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 is required on the page that carries the title.
+uid: 7dc9fde7-7c03-4910-a5ab-8e017437394c
+name: "AlienVault OSSIM / USM web interface detected"
+description: |
+  Detects the web interface of AlienVault OSSIM or AlienVault USM from the title of its login page.
+
+  This check requests /ossim/session/login.php and /session/login.php and reports the product when the reply is HTTP 200
+  and its title is one of the AlienVault OSSIM / USM login titles. The reported model (OSSIM or USM) comes from the
+  title. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [alienvault, ossim, usm, siem, detection, http, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: probe-ossim-dir
+    action: http_request
+    method: GET
+    path: "/ossim/session/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/session/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let model = "";
+      let where = "";
+      let pages = [["/ossim/session/login.php", a], ["/session/login.php", b]];
+      for p in pages {
+        let r = p[1];
+        if model == "" && r.status == 200 && type_of(r.body) == "string" {
+          let t = r.body;
+          if ereg("<title>AlienVault USM", t) {
+            model = "USM";
+          } else if ereg("<title> AlienVault.*Open Source (SIM|SIEM)", t) || ereg("<title> OSSIM Framework Login", t) || ereg("<title>AlienVault (USM|OSSIM)", t) {
+            model = "OSSIM";
+          }
+          if model != "" { where = p[0]; }
+        }
+      }
+      #{ ok: model != "", model: model, where: where }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AlienVault OSSIM / USM web interface detected"
+        description: "{{v.where}} is the login page of AlienVault {{v.model}}: the web interface is reachable."
+        remediation: "Restrict access to the AlienVault web interface to the management networks and keep the platform updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "AlienVault {{v.model}} login page at {{v.where}}"
+      stop: true

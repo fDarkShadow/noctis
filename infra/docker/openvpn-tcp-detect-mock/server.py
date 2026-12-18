@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+<<<<<<< HEAD
 """OpenVPN (TCP, port 1194) detection mock (no CVE).
 
 OVPN_MODE:
@@ -22,11 +23,35 @@ PORT = int(os.environ.get("OVPN_PORT", "1194"))
 def reply(op=0x40, ack=b"\x01\x00\x00\x00\x00", lie=0, sid=b"\x11\x22\x33\x44\x55\x66\x77\x88"):
     body = bytes([op]) + b"\xaa\xbb\xcc\xdd\x01\x02\x03\x04" + ack + sid + b"\x00\x00\x00\x00"
     return (len(body) + lie).to_bytes(2, "big") + body
+=======
+"""OpenVPN (TCP 1194) mock.
+
+OPENVPN_MODE:
+  vuln     / answers a client hard reset with a server hard reset (acks packet 0, echoes the session id)
+  patched  / reads the request and closes without a reply
+  echo     / echoes the request back (a reflector must not be reported)
+  wrongsid / valid-looking server reset whose remote session id is not the one sent
+  other    / answers with an unrelated text reply
+"""
+import os
+import socket
+import struct
+import threading
+
+MODE = os.environ.get("OPENVPN_MODE", "patched")
+PORT = int(os.environ.get("OPENVPN_PORT", "1194"))
+
+
+def reset_reply(sid):
+    body = bytes([8 << 3]) + os.urandom(8) + b"\x01" + bytes(4) + sid + bytes(4)
+    return struct.pack(">H", len(body)) + body
+>>>>>>> origin/main
 
 
 def handle(c):
     try:
         c.settimeout(5)
+<<<<<<< HEAD
         data = c.recv(2048)
         if len(data) < 3 or data[2] != 0x38:
             return
@@ -44,6 +69,20 @@ def handle(c):
             c.sendall(data)
         elif MODE == "other":
             c.sendall(b"220 hello openvpn\r\n")
+=======
+        data = c.recv(512)
+        if len(data) < 16 or data[2] >> 3 != 7:
+            return
+        sid = data[3:11]
+        if MODE == "vuln":
+            c.sendall(reset_reply(sid))
+        elif MODE == "wrongsid":
+            c.sendall(reset_reply(os.urandom(8)))
+        elif MODE == "echo":
+            c.sendall(data)
+        elif MODE == "other":
+            c.sendall(b"HTTP/1.1 400 Bad Request\r\n\r\n")
+>>>>>>> origin/main
     except OSError:
         pass
     finally:

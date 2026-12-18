@@ -7160,6 +7160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openvas-administrator-mock
 - greenbone/CVE-2013-6766
 
+## openvas-oap-detect-mock
+- greenbone/openvas-administrator-detect
+
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
 
@@ -7380,6 +7383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ossec-wui-searchid-mock
 - ossec-wui/ossec-wui-searchid-xss
 
+## ossim-detect-mock
+- alienvault-ossim/alienvault-ossim-web-detect
+
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
 
@@ -7492,6 +7498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-gp-mock
 - panos/CVE-2026-0257
+
+## panos-http-detect-mock
+- panos/panos-http-detect
 
 ## panos-mock
 - panos/CVE-2024-3400

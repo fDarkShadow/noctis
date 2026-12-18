@@ -1,5 +1,9 @@
 FROM python:3.11-slim
 COPY server.py /app/server.py
+<<<<<<< HEAD
 ENV OVPN_MODE=vuln
+=======
+ENV OPENVPN_MODE=vuln
+>>>>>>> origin/main
 EXPOSE 1194
 CMD ["python3", "/app/server.py"]

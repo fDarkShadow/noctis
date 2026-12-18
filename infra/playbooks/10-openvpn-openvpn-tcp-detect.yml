@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 - name: "openvpn-tcp-detect — OpenVPN server detected (TCP)"
   hosts: ovpn_tcp_detect
+=======
+---
+- name: "openvpn-tcp-detect — OpenVPN server on TCP 1194"
+  hosts: openvpn_tcp_detect
+>>>>>>> origin/main
   gather_facts: false
   vars:
     cve_id: "openvpn-tcp-detect"

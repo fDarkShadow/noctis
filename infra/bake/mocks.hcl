@@ -2326,6 +2326,7 @@ group "default" {
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openvas-oap-detect-mock",
     "openvpn-as-detect-mock",
     "openvpn-tcp-detect-mock",
     "openvpn-udp-detect-mock",
@@ -2399,6 +2400,7 @@ group "default" {
     "oscss-mock",
     "ossec-authd-detect-mock",
     "ossec-wui-searchid-mock",
+    "ossim-detect-mock",
     "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -2436,6 +2438,7 @@ group "default" {
     "panos-15944-mock",
     "panos-3657-mock",
     "panos-gp-mock",
+    "panos-http-detect-mock",
     "panos-mock",
     "panos-ztp-mock",
     "papercut-27350-mock",
@@ -24608,6 +24611,15 @@ target "openvas-administrator-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openvas-oap-detect-mock" {
+  name       = "openvas-oap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvas-oap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openvpn-as-detect-mock" {
   name       = "openvpn-as-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25262,6 +25274,15 @@ target "ossec-wui-searchid-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ossim-detect-mock" {
+  name       = "ossim-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ossim-download-mock" {
   name       = "ossim-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25591,6 +25612,15 @@ target "panos-gp-mock" {
   context    = "../docker/panos-gp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-gp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panos-http-detect-mock" {
+  name       = "panos-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
