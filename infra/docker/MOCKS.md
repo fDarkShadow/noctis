@@ -1446,6 +1446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
 
+## cisco-ace-detect-mock
+- cisco-ace/cisco-ace-detect
+
 ## cisco-apic-em-detect-mock
 - cisco-apic-em/cisco-apic-em-detect
 
@@ -1473,6 +1476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-csm-default-creds-mock
 - cisco-csm/cisco-csm-default-web-credentials
+
+## cisco-csm-detect-mock
+- cisco-csm/cisco-csm-detect
 
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
@@ -1518,6 +1524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
+
+## cisco-prime-collaboration-detect-mock
+- cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect
 
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
