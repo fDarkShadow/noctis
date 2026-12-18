@@ -1505,6 +1505,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
+    "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
@@ -17174,6 +17175,14 @@ target "jenkins-cli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-cli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-cli-tcp-detect-mock" {
+  name       = "jenkins-cli-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-cli-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-cli-tcp-detect-mock:${variant}"]
 }
 
 target "jenkins-default-credentials-mock" {
