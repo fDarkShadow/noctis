@@ -796,7 +796,7 @@
   "dlink-dsl/CVE-2019-15655.yaml": "1247c2ca7ace2da9a4bb475e4b3e435f38afd32e2901c803960de64dd3a914b7",
   "dlink-dsl/CVE-2019-15656.yaml": "35ac652178bd583f245a96a65f0ad544d02ce24ce795e5eaebbbdbcd0c74efa6",
   "dlink-dsl/dlink-dsl-320b-config-bin-disclosure.yaml": "6253070c0876273f2b88a5c56280709cd1da88b7236109bba3a3a202aab15ea0",
-  "dlink-dsl/dlink-dsl-detect.yaml": "12f37ff5ded65b04c1005094b5f8c6e70469309ef14d9e1499cc751af3401c8f",
+  "dlink-dsl/dlink-dsl-detect.yaml": "544fc82586e7ae607a3dadd9617f2eefb26bc5c940ba81defa2d0e9ad6fd6a03",
   "dlink-dsl/dlink-dsl-password-cgi-auth-bypass.yaml": "f5be2e8c6f87d09b0f4bc31b10e1d01114a59d7c07acbb5206faf4cd152c847a",
   "dlink-dsl/dlink-dsl6850u-default-credentials.yaml": "8453a79a1889c1be38d418132281811d62d387e54263d526173193e142d9460d",
   "dlink-dsl/dlink-webproc-errorpage-file-disclosure.yaml": "57a699a59ad5b53ddd71dccfa2a71107339e67886bbd7c97f0697d38e0942567",

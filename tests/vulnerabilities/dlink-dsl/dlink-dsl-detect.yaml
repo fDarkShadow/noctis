@@ -95,7 +95,7 @@ steps:
     follow_redirects: false
     timeout_secs: 10
     store_as: lg
-    condition: "root.status >= 300 && root.status < 400 && type_of(root.headers) == \"map\" && \"location\" in root.headers && root.headers[\"location\"].contains(\"/page/login/login.html\")"
+    condition: "(type_of(root.headers) == \"map\" && \"location\" in root.headers && root.headers[\"location\"].contains(\"/page/login/login.html\")) || (type_of(wp.headers) == \"map\" && \"location\" in wp.headers && wp.headers[\"location\"].contains(\"/page/login/login.html\"))"
 
   - id: control
     action: http_request
@@ -133,7 +133,7 @@ steps:
         if b.contains("<title>D-Link DSL-") { return true; }
         if b.contains("D-Link") {
           if ereg("Product Page\\s*:\\s*(<[^>]+>)?DSL-", b) { return true; }
-          if ereg("Server\\s*:\\s*Linux, WEBACCESS/1\\.0, DSL-", b) { return true; }
+          if ereg("(?i)Server\\s*:\\s*Linux, WEBACCESS/1\\.0, DSL-", b) { return true; }
         }
         if b.contains("DSL Router") && ereg("Copyright[^\\n]*D-Link Systems", b) { return true; }
         if b.contains("<TITLE>DSL-") && b.contains("var PingDlink") { return true; }
@@ -143,20 +143,28 @@ steps:
       let b2 = buf(wp);
       let b3 = buf(lg);
       let bc = buf(ctl);
-      // NASL order: "/" (login page when redirected), then /cgi-bin/webproc
+      // reference order: "/" then /cgi-bin/webproc; a reply redirecting to the login page is replaced by that page
+      fn redirected(r) {
+        if type_of(r.headers) != "map" { return false; }
+        if !("location" in r.headers) { return false; }
+        r.headers["location"].contains("/page/login/login.html")
+      }
+      let have_lg = lg.status > 0 && type_of(lg.body) == "string";
+      let s1 = if redirected(root) && have_lg { b3 } else { b1 };
+      let s2 = if redirected(wp) && have_lg { b3 } else { b2 };
       let src = "";
       let via = "";
-      if root.status > 0 && is_dsl(if b3 != "" && lg.status > 0 { b3 } else { b1 }) {
-        src = if b3 != "" && lg.status > 0 { b3 } else { b1 };
-        via = "/";
-      } else if wp.status > 0 && is_dsl(b2) {
-        src = b2;
-        via = "/cgi-bin/webproc";
+      if root.status > 0 && is_dsl(s1) {
+        src = s1;
+        via = if redirected(root) && have_lg { "/page/login/login.html" } else { "/" };
+      } else if wp.status > 0 && is_dsl(s2) {
+        src = s2;
+        via = if redirected(wp) && have_lg { "/page/login/login.html" } else { "/cgi-bin/webproc" };
       }
       let mo = eregmatch("DSL-([0-9A-Z]+)", src);
       let fw = eregmatch("(Firmware Version ?: |var SoftwareVersion?=\")([A-Z]+_|V)?([0-9.]+)", src);
       #{
-        ok: src != "" && ctl.status > 0 && !is_dsl(bc),
+        ok: src != "" && !(ctl.status == 200 && is_dsl(bc)),
         via: via,
         model: if type_of(mo) == "array" && mo.len() > 1 { mo[1] } else { "unknown" },
         fw: if type_of(fw) == "array" && fw.len() > 3 { fw[3] } else { "unknown" }

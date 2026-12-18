@@ -4,6 +4,7 @@
 DLINKDSLD_MODE
   vuln     GET / -> 200, Server: Boa, "<title>D-Link DSL-2750B</title>" + firmware version
   webproc  only GET /cgi-bin/webproc answers: 401 Basic realm="DSL-2640B", Server: micro_httpd
+  webaccess  GET / -> 200, Server: Linux, WEBACCESS/1.0, DSL-2640U + D-Link page
   login    GET / redirects to /page/login/login.html ("DSL Router" page + D-Link Systems copyright)
   patched  nothing recognisable (404)
   echo     every path returns the vuln page (the control request must suppress it)
@@ -46,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "webproc" and path == "/cgi-bin/webproc":
             return self._send(401, "Unauthorized", "micro_httpd",
                               [("WWW-Authenticate", 'Basic realm="DSL-2640B"')])
+        if MODE == "webaccess" and path == "/":
+            return self._send(200, "<html><body>D-Link</body></html>", "Linux, WEBACCESS/1.0, DSL-2640U")
         if MODE == "login":
             if path == "/":
                 return self._send(302, "", extra=[("Location", "/page/login/login.html")])
