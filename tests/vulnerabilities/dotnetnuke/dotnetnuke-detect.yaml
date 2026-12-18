@@ -1,0 +1,177 @@
+# DotNetNuke (DNN) CMS detected (no CVE)
+#
+# DotNetNuke / DNN is recognised from its home page markers (the DnnModule CSS class, the dnnVariable script object, the
+# DesktopModules path ...), from its installation wizard page, or from the licence file bundled with its OpenID
+# authentication module, in the web root or in one of the usual installation directories.
+#
+# Detection (QoD 70, read-only), for the directories "", /dotnetduke, /dnnarticle, /cms, /DotNetNuke and
+# "/DotNetNuke Website": the installation wizard (HTTP 200 with "DotNetNuke Installation Wizard"), the OpenID licence
+# file (HTTP 200 mentioning DotNetNuke and www.dotnetnuke.com), or the home page / default.aspx (HTTP 200 with a DotNetNuke
+# or DnnModule marker together with a DesktopModules, dnnVariable, www.dotnetnuke.com, DNN_HTML or DotNetNukeAnonymous
+# marker, or both id="dnn_ and class="DnnModule). Control: a random absent .aspx page in the web root must not carry the
+# home page markers (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_dotnetnuke_http_detect.nasl (GPL-2.0-only);
+# improvements: absent-path control request. The directories reported by the CGI directory discovery of the
+# original check are not enumerated.
+uid: 4c23f4ae-4465-4ca8-92ad-57a2951de19b
+name: "DotNetNuke (DNN) CMS detected"
+description: |
+  A DotNetNuke (DNN) content management system is reachable from the scanner. DNN installations are a frequent target
+  and their version and modules should be kept up to date.
+
+  The test requests, for the web root and the usual installation directories (/dotnetduke, /dnnarticle, /cms,
+  /DotNetNuke, /DotNetNuke Website), the installation wizard, the licence file of the OpenID authentication module, the
+  home page and default.aspx, and reports DNN when one of them carries the DotNetNuke markers. A request for a random
+  absent .aspx page must not carry them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dotnetnuke, dnn, cms, aspnet, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.dnnsoftware.com/"
+  # Greenbone/OpenVAS NASL gb_dotnetnuke_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: control-verdict
+    action: script
+    store_as: cv
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = b.contains("DotNetNuke") || b.contains("DnnModule") || b.contains("Installation Wizard");
+      #{ clean: ctl.status != 200 || !hit }
+
+  # one pass per installation directory (a loop step runs with the following non-loop steps)
+  - id: init-pass
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: ""
+        - dir: "/dotnetduke"
+        - dir: "/dnnarticle"
+        - dir: "/cms"
+        - dir: "/DotNetNuke"
+        - dir: "/DotNetNuke%20Website"
+
+  - id: init-wiz
+    action: set_var
+    var_name: wiz
+    var_value: {status: 0, body: ""}
+
+  - id: init-lic
+    action: set_var
+    var_name: lic
+    var_value: {status: 0, body: ""}
+
+  - id: init-def
+    action: set_var
+    var_name: dflt
+    var_value: {status: 0, body: ""}
+
+  - id: wizard
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/Install/InstallWizard.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wiz
+
+  - id: license
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/DesktopModules/AuthenticationServices/OpenID/license.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: lic
+
+  - id: homepage
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: default-aspx
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/default.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: dflt
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn body(r) { if type_of(r.body) == "string" { r.body } else { "" } }
+      fn is_home(r) {
+        if r.status != 200 { return false; }
+        let b = body(r);
+        if b.contains("id=\"dnn_") && b.contains("class=\"DnnModule") { return true; }
+        if !(b.contains("DotNetNuke") || b.contains("DnnModule")) { return false; }
+        b.contains("DesktopModules") || b.contains("dnnVariable") || b.contains("www.dotnetnuke.com")
+          || b.contains("DNN_HTML") || b.contains("DotNetNukeAnonymous")
+      }
+      let via = "";
+      if wiz.status == 200 && body(wiz).contains("DotNetNuke Installation Wizard") {
+        via = item.dir + "/Install/InstallWizard.aspx";
+      } else if lic.status == 200 && body(lic).contains("DotNetNuke") && body(lic).contains("www.dotnetnuke.com") {
+        via = item.dir + "/DesktopModules/AuthenticationServices/OpenID/license.txt";
+      } else if is_home(home) {
+        via = item.dir + "/";
+      } else if is_home(dflt) {
+        via = item.dir + "/default.aspx";
+      }
+      #{ ok: via != "" && cv.clean, via: via }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DotNetNuke (DNN) CMS detected"
+        description: "{{v.via}} carries the DotNetNuke markers, while a random absent .aspx page did not: a DNN installation is reachable."
+        remediation: "Keep DNN and its modules up to date, remove the installation wizard and restrict the administration pages to the networks that need them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.via}} on port {{port}} carries the DotNetNuke markers"
+      stop: true

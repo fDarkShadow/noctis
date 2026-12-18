@@ -2469,6 +2469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
 
+## dlink-dwr-detection-mock
+- dlink-dwr/dlink-dwr-detection
+
 ## dlink-dwr-mock
 - dlink-dwr/CVE-2018-19300
 
@@ -2651,6 +2654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-ajaxfbs-mock
 - dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure
 
+## dotnetnuke-detect-mock
+- dotnetnuke/dotnetnuke-detect
+
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 
@@ -2686,6 +2692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drobo-drobopix-mock
 - drobo/drobopix-demo-rce
+
+## drobo-mysql-detect-mock
+- drobo/drobo-mysql-detect
 
 ## drobo-mysql-mock
 - drobo/CVE-2018-14703
@@ -3246,6 +3255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
 - firebird/firebird-detection
+
+## firemon-immediate-insight-detect-mock
+- firemon/firemon-immediate-insight-detect
 
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
