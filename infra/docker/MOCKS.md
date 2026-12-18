@@ -9597,6 +9597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
+## webplus-mock
+- webplus/webplus-install-path-disclosure
+
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure
 
