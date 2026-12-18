@@ -227,6 +227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aeromail-detect-mock
 - aeromail/aeromail-detect
 
+## aerospike-info-mock
+- general/aerospike-info-service
+
 ## aerospike-xdr-mock
 - general/aerospike-xdr
 
@@ -745,6 +748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avcon6-mock
 - avcon6/avcon6-login-action-ognl-rce
 
+## avcon6-smp-detect-mock
+- avcon6/avcon6-smp-detect
+
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
 
@@ -877,6 +883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-mock
 - barracuda/CVE-2010-20109
+
+## barracuda-waf-detect-mock
+- barracuda/barracuda-waf-detect
 
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
@@ -1691,6 +1700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## comicshout-mock
 - comicshout/CVE-2008-6425
+
+## communigate-detect-mock
+- communigate-pro/communigate-pro-detect
 
 ## community-cms-mock
 - community-cms/CVE-2009-4794

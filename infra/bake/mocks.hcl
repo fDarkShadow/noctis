@@ -73,6 +73,7 @@ group "default" {
     "advantech-webaccess-detect-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
+    "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
     "aflog-mock",
@@ -240,6 +241,7 @@ group "default" {
     "authenex-asas-mock",
     "av-arcade-mock",
     "avcon6-mock",
+    "avcon6-smp-detect-mock",
     "avenger-news-system-mock",
     "aventail-asap-mock",
     "aviatrix-mock",
@@ -282,6 +284,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "barracuda-waf-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -548,6 +551,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
+    "communigate-detect-mock",
     "community-cms-mock",
     "community-server-tagselector-mock",
     "commvault-mock",
@@ -4218,6 +4222,14 @@ target "aeromail-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aerospike-info-mock" {
+  name       = "aerospike-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aerospike-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aerospike-info-mock:${variant}"]
+}
+
 target "aerospike-xdr-mock" {
   name       = "aerospike-xdr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5708,6 +5720,15 @@ target "avcon6-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avcon6-smp-detect-mock" {
+  name       = "avcon6-smp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avcon6-smp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avcon6-smp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avenger-news-system-mock" {
   name       = "avenger-news-system-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6082,6 +6103,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barracuda-waf-detect-mock" {
+  name       = "barracuda-waf-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-waf-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-waf-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8461,6 +8491,15 @@ target "comicshout-mock" {
   context    = "../docker/comicshout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comicshout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "communigate-detect-mock" {
+  name       = "communigate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/communigate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/communigate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
