@@ -1455,9 +1455,11 @@ group "default" {
     "kronos-telnet-mock",
     "kuang2-mock",
     "kubernetes-mock",
+    "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
+    "lam-selfservicesaveok-xss-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -16491,6 +16493,15 @@ target "kubernetes-mock" {
   tags       = ["noctis/kubernetes-mock:${variant}"]
 }
 
+target "kusabax-animation-id-xss-mock" {
+  name       = "kusabax-animation-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kusabax-animation-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kusabax-animation-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kyocera-1026-mock" {
   name       = "kyocera-1026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16515,6 +16526,15 @@ target "labwiki-xss-mock" {
   context    = "../docker/labwiki-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/labwiki-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lam-selfservicesaveok-xss-mock" {
+  name       = "lam-selfservicesaveok-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lam-selfservicesaveok-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
