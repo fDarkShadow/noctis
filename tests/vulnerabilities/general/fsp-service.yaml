@@ -33,7 +33,7 @@ steps:
   - id: version-request
     action: udp_probe
     port: "{{port}}"
-    send_hex: "1044f033040000000000000000"
+    send_hex: "1044f0330400000000000000"
     timeout_secs: 5
     store_as: fsp
 
