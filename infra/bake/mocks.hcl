@@ -966,6 +966,7 @@ group "default" {
     "emc-cta-mock",
     "emc-esrs-detect-mock",
     "emc-mr-detect-mock",
+    "emc-networker-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
@@ -12305,6 +12306,14 @@ target "emc-mr-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-mr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emc-networker-detect-mock" {
+  name       = "emc-networker-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-networker-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-networker-detect-mock:${variant}"]
 }
 
 target "emo-realty-manager-mock" {

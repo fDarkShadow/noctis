@@ -2965,6 +2965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-mr-detect-mock
 - emc-mr/emc-mr-detect
 
+## emc-networker-detect-mock
+- emc-networker/emc-networker-portmapper-detect
+
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
 
