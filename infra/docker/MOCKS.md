@@ -5496,6 +5496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logitech-media-server-detect-mock
 - logitech-media-server/logitech-media-server-detect
 
+## logitech-slimproto-detect-mock
+- logitech-media-server/logitech-slimproto-detect
+
 ## logitech-slimproto-udp-mock
 - logitech-media-server/logitech-media-server-udp-detect
 
@@ -5765,6 +5768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
 
+## master-ip-camera-detect-mock
+- master-ip-camera/master-ip-camera-detect
+
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
 
@@ -5888,6 +5894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## micollab-mock
 - micollab/CVE-2024-41713
+
+## microfocus-filr-admin-detect-mock
+- microfocus-filr/microfocus-filr-admin-detect
 
 ## microfocus-obr-22502-mock
 - microfocus-obr/CVE-2021-22502
