@@ -2458,6 +2458,7 @@ group "default" {
     "pcanywhere-data-tcp-mock",
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
+    "pcworx-tcp-detect-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
@@ -25797,6 +25798,14 @@ target "pccs-mysqladm-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pccs-mysqladm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pcworx-tcp-detect-mock" {
+  name       = "pcworx-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcworx-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcworx-tcp-detect-mock:${variant}"]
 }
 
 target "pdg-shopping-cart-mock" {
