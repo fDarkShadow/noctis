@@ -508,6 +508,7 @@ group "default" {
     "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
     "cisco-smi-detect-mock",
+    "cisco-telepresence-server-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
     "cisco-ucs-director-detect-mock",
@@ -8160,6 +8161,15 @@ target "cisco-smi-detect-mock" {
   context    = "../docker/cisco-smi-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-smi-detect-mock:${variant}"]
+}
+
+target "cisco-telepresence-server-detect-mock" {
+  name       = "cisco-telepresence-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-telepresence-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-telepresence-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cisco-ucm-pingexecute-mock" {

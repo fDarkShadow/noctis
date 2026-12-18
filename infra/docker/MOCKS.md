@@ -1568,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-smi-detect-mock
 - cisco-smart-install/smi-detect
 
+## cisco-telepresence-server-detect-mock
+- cisco-telepresence/cisco-telepresence-server-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
