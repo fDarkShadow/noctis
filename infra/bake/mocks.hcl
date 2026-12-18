@@ -1816,6 +1816,7 @@ group "default" {
     "mailreader-mock",
     "mailspect-login-xss-mock",
     "majordomo2-mock",
+    "mako-detect-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
@@ -19976,6 +19977,15 @@ target "majordomo2-mock" {
   context    = "../docker/majordomo2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/majordomo2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mako-detect-mock" {
+  name       = "mako-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mako-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mako-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

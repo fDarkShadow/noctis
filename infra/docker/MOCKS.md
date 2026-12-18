@@ -5596,6 +5596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
+## mako-detect-mock
+- mako-server/mako-server-detect
+
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce
 
