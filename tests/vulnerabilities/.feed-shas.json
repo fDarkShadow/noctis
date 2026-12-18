@@ -1075,6 +1075,7 @@
   "general/ab-ethernet-csp.yaml": "0f636bd7ab29abfeb86e7b6328334778ebe9c9e6a1287bc16a0f276d8dfc40ca",
   "general/adb-service.yaml": "0879d34314b0cc94febe2a49f54946896681e480e4ed343e882871f53d308b9a",
   "general/aerospike-xdr.yaml": "febf9dec202975c5de04382577cc331cfbae381e2e36888191fbb3ad3f1761b6",
+  "general/airplay-info.yaml": "95a75884db051aaadc8c17d886b9971e72b653e33372252199336ba4a94d0933",
   "general/amqp-service.yaml": "a1d71430dc77627bd455816c503bf40edd0c56c847309f45e836a852da8d89fb",
   "general/bgp-service.yaml": "b83fb1fde3d3b715107e4129d2403ccb0ad8fdf60543644667ca29649325b7be",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
