@@ -248,6 +248,7 @@
   "authenex-asas/CVE-2011-4801.yaml": "d0ff4ef80cfe0dd56be9735beb13b571bca061be3d9537d7fb0f8c07de55d275",
   "av-arcade/CVE-2010-2933.yaml": "6e16b27c66fc8390d0937a82b64415a5f569eb4d50f03ed6e1e2af735bca9a85",
   "avcon6/avcon6-login-action-ognl-rce.yaml": "e662e4ca75021edeaedb1cf0b8ef8eb221c8cd5bcdf47c77953565cf8ee4f6b7",
+  "avcon6/avcon6-smp-detect.yaml": "308c69c97938dd441a741eaf33e177b97717085e48eb40ea168500461380218e",
   "avenger-news-system/CVE-2002-0307.yaml": "f6ec66d793bb9e2a593948d6d26fea5435e6d2f1ffa5901db62e0ec40d2c2c5a",
   "aviatrix/CVE-2024-50603.yaml": "1dd96dc43d7a903af5ec949cb9576cdf03b81fe748fb2c3e1fc5acea1e2a07ec",
   "avigilon/avigilon-camera-default-credentials.yaml": "1cca43b5a63239a047008a9d5811214f61b41ae855d750de1cd55bc76248e18e",
