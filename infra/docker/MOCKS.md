@@ -2630,6 +2630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-ajaxfbs-mock
 - dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure
 
+## dotnetnuke-detect-mock
+- dotnetnuke/dotnetnuke-detect
+
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 

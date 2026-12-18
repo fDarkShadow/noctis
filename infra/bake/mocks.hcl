@@ -857,6 +857,7 @@ group "default" {
     "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-ajaxfbs-mock",
+    "dotnetnuke-detect-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
@@ -11294,6 +11295,15 @@ target "dotnetnuke-ajaxfbs-mock" {
   context    = "../docker/dotnetnuke-ajaxfbs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotnetnuke-ajaxfbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotnetnuke-detect-mock" {
+  name       = "dotnetnuke-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
