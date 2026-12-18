@@ -2421,6 +2421,7 @@
   "online-grades/CVE-2009-2037.yaml": "1c75d2aa3436de018d2e0aff361a1a62d2a390064211c2703024687442c73e56",
   "op5-monitor/op5-monitor-license-welcome-rce.yaml": "6acc378def4ce21353f9f0889e9e34c669de9d4f4b1a39fa8606e48a9094b4a3",
   "opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli.yaml": "797e80abe027c5805612212acd7fb314221956d1f9322c6c25ffb39035a35f6b",
+  "opc-ua/opcua-detect.yaml": "db381dcb856363e29733742c8f906cf582f944e259182b9a8d60904442d76036",
   "open-audit/open-audit-list-view-xss.yaml": "3a6231e58f1a467e8c7bab590a970a371c126b46857b3bc93d274f2474b91331",
   "open-ftpd/CVE-2010-2620.yaml": "c7fe83fa9a81c2a76162e0afe9153717ff8db3fa3f9c5d9ea3c17a65233375c9",
   "open-ftpd/open-ftpd-retr-traversal.yaml": "9e3a924da048e91c30299061d184b3539ff5c7bab672181783f9f40731157e9f",

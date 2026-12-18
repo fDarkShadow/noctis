@@ -1,0 +1,69 @@
+# OPC UA service exposed (TCP 4840, no CVE)
+#
+# OPC Unified Architecture (OPC UA) is the industrial-automation protocol of PLCs, SCADA gateways and historians.
+# Over its binary TCP transport a client opens with a Hello message ("HELF"); the server answers an Acknowledge
+# ("ACKF") or an Error ("ERRF") message.
+#
+# Detection (QoD 70, read-only): send a Hello message with this host's opc.tcp endpoint URL and the standard buffer
+# sizes, and require a reply whose first four bytes are "ACKF" or "ERRF" followed by a plausible little-endian message
+# size (8 to 65536). A server that echoes the request back (it starts with "HELF") is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_opc_ua_tcp_detect.nasl (GPL-2.0-only).
+uid: 6955316e-1048-44f0-bfeb-9432fdcbe95a
+name: "OPC UA service exposed"
+description: |
+  An OPC Unified Architecture (OPC UA) server, as found on industrial controllers and SCADA gateways, answers on TCP. OPC UA servers reply to a Hello message with an Acknowledge or Error message.
+
+  This check sends an OPC UA Hello message and reports the service when the reply starts with the Acknowledge (ACKF) or Error (ERRF) message type and a plausible message size. Only that read-only Hello is sent; no session is opened and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [opc-ua, opcua, scada, industrial, exposure, detection]
+services: [opc-ua, opcua, unknown]
+ports: [4840]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build
+    action: script
+    store_as: hello
+    code: |
+      let url = "opc.tcp://" + target_host + ":" + port;
+      let body = "00000000" + "00000100" + "00000100" + "00000000" + "00000000" + p32le(strlen(url)) + hexstr(url);
+      #{ hex: "48454c46" + p32le(strlen(body) / 2 + 8) + body }
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{hello.hex}}"
+    timeout_secs: 5
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      if h.len() >= 16 && (substr(h, 0, 7) == "41434b46" || substr(h, 0, 7) == "45525246") {
+        let n = u32le(substr(h, 8, 15));
+        ok = n >= 8 && n <= 65536;
+      }
+      #{ ok: ok, kind: if h.len() >= 8 { substr(h, 0, 7) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OPC UA service exposed"
+        description: "The TCP service answered an OPC UA Hello message with an Acknowledge or Error message: an OPC Unified Architecture server is reachable."
+        remediation: "Restrict the OPC UA port (default TCP 4840) to the clients that need it with a firewall, and require message security and authenticated sessions."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OPC UA reply type (hex): {{v.kind}}"

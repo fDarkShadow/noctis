@@ -2258,6 +2258,7 @@ group "default" {
     "online-grades-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-zaznam-mock",
+    "opcua-detect-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-realty-mock",
@@ -23971,6 +23972,14 @@ target "opac-kpwinsql-zaznam-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opac-kpwinsql-zaznam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opcua-detect-mock" {
+  name       = "opcua-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opcua-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opcua-detect-mock:${variant}"]
 }
 
 target "open-audit-list-xss-mock" {

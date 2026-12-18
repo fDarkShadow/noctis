@@ -6942,6 +6942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opac-kpwinsql-zaznam-mock
 - opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
 
+## opcua-detect-mock
+- opc-ua/opcua-detect
+
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
 
