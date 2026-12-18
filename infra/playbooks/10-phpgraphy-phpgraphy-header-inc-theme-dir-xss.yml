@@ -1,0 +1,10 @@
+---
+- name: "phpgraphy-header-inc-theme-dir-xss — phpGraphy header.inc.php theme_dir reflected XSS"
+  hosts: phpgraphy_theme_dir_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpgraphy-header-inc-theme-dir-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpgraphy/phpgraphy-header-inc-theme-dir-xss.yaml"
+  roles:
+    - common_docker

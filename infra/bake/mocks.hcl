@@ -2201,6 +2201,7 @@ group "default" {
     "phpfaber-cms-mock",
     "phpgedview-rfi-mock",
     "phpgenealogie-mock",
+    "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpip-management-mock",
@@ -23175,6 +23176,15 @@ target "phpgenealogie-mock" {
   context    = "../docker/phpgenealogie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgraphy-theme-xss-mock" {
+  name       = "phpgraphy-theme-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgraphy-theme-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgraphy-theme-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
