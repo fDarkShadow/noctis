@@ -289,6 +289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allocpsa-sessid-xss-mock
+- allocpsa/allocpsa-login-sessid-xss
+
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
@@ -811,6 +814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
+
+## bestshoppro-nowosci-str-xss-mock
+- bestshoppro/bestshoppro-nowosci-str-xss
 
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
@@ -3978,6 +3984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jhttpd-traversal-mock
 - jhttpd/jhttpd-directory-traversal
 
+## jibble-web-server-mock
+- jibble-web-server/jibble-web-server-1-0
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 
@@ -6991,6 +7000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phreebooks-language-lfi-mock
 - phreebooks/phreebooks-language-lfi
 
+## phreebooks-soap-db-lfi-mock
+- phreebooks/phreebooks-soap-db-lfi
+
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
@@ -7017,6 +7029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
+
+## pithcms-lfi-mock
+- pithcms/pithcms-oldnews-reader-lang-lfi
 
 ## pivot-mock
 - pivot/pivot-module-db-rfi

@@ -93,6 +93,7 @@ group "default" {
     "alienvault-ossim-tele-compress-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
+    "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
@@ -260,6 +261,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
@@ -1281,6 +1283,7 @@ group "default" {
     "jetty-webinf-mock",
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
+    "jibble-web-server-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -2266,6 +2269,7 @@ group "default" {
     "phpwind-goto-url-xss-mock",
     "phpx-mock",
     "phreebooks-language-lfi-mock",
+    "phreebooks-soap-db-lfi-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -2275,6 +2279,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
+    "pithcms-lfi-mock",
     "pivot-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
@@ -4286,6 +4291,15 @@ target "allegro-rompager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "allocpsa-sessid-xss-mock" {
+  name       = "allocpsa-sessid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allocpsa-sessid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allocpsa-sessid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "allwebmenus-mock" {
   name       = "allwebmenus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5776,6 +5790,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bestshoppro-nowosci-str-xss-mock" {
+  name       = "bestshoppro-nowosci-str-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bestshoppro-nowosci-str-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bestshoppro-nowosci-str-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14922,6 +14945,15 @@ target "jhttpd-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jibble-web-server-mock" {
+  name       = "jibble-web-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jibble-web-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jibble-web-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jira-8442-mock" {
   name       = "jira-8442-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23747,6 +23779,15 @@ target "phreebooks-language-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phreebooks-soap-db-lfi-mock" {
+  name       = "phreebooks-soap-db-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-soap-db-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-soap-db-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phux-download-manager-mock" {
   name       = "phux-download-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23825,6 +23866,15 @@ target "pirelli-age-mb-telnet-mock" {
   context    = "../docker/pirelli-age-mb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pithcms-lfi-mock" {
+  name       = "pithcms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pithcms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pithcms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
