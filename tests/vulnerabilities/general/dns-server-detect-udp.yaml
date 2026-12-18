@@ -1,0 +1,59 @@
+# DNS server detection over UDP (backlog #5739)
+#
+# Source NVT: OpenVAS/Greenbone dns_server.nasl (OID 1.3.6.1.4.1.25623.1.0.100069,
+# GPL-2.0-only). Same PTR query for 127.0.0.1 (txid 0xB84C, RD=1) and the same
+# test: the reply is longer than 3 bytes and has the QR (response) bit set in the
+# first flags byte.
+#
+# Deviations from the NVT: it ran on the port of an unknown-service detection
+# (default 53/udp); here the feed runs on the `domain` service. The follow-up
+# version.bind query only feeds the NVT's report text and is not sent.
+uid: 45bd1be0-6772-47ad-bfd9-d2feaa755753
+name: "DNS server detection (UDP)"
+description: |
+  Sends one DNS query over UDP (a recursive PTR question for 127.0.0.1) and
+  checks that the answer is a DNS response: at least four bytes long with the
+  QR bit set in the flags. A listener that sends nothing back, or that echoes
+  the query unchanged (QR bit clear), is not reported. The check sends a single
+  read-only query and changes nothing on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dns, domain, detection, service-detection, udp]
+services: [domain]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1035"
+
+steps:
+  - id: query
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "b84c010000010000000000000131013001300331323707696e2d61646472046172706100000c0001"
+    timeout_secs: 5
+    store_as: dns
+
+  - id: is-response
+    action: script
+    code: |
+      let h = "";
+      if type_of(dns.response_hex) == "string" { h = dns.response_hex; }
+      if h.len() >= 8 && (u8(substr(h, 4, 5)) & 128) != 0 { "yes" } else { "no" }
+    store_as: ok
+
+  - id: detected
+    action: match
+    condition: "dns.responded == true"
+    source: ok
+    pattern: "^yes$"
+    on_match:
+      stop: true
+      finding:
+        title: "DNS server detected (UDP)"
+        description: "A DNS server answers a standard query over UDP on this port."
+        remediation: "Make sure the DNS service is meant to be reachable from this network; restrict it to the clients that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DNS response (hex): {{dns.response_hex}}"
