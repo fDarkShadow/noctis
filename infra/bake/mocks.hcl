@@ -280,6 +280,7 @@ group "default" {
     "backuppc-index-xss-mock",
     "backwpup-5208-mock",
     "backwpup-mock",
+    "bacnet-device-mock",
     "baconmap-mock",
     "bacula-web-mock",
     "balero-cms-mock",
@@ -6080,6 +6081,14 @@ target "backwpup-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backwpup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bacnet-device-mock" {
+  name       = "bacnet-device-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bacnet-device-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bacnet-device-mock:${variant}"]
 }
 
 target "baconmap-mock" {

@@ -870,6 +870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backwpup-mock
 - wordpress/CVE-2011-4342
 
+## bacnet-device-mock
+- general/bacnet-device
+
 ## baconmap-mock
 - baconmap/CVE-2010-4800
 - baconmap/CVE-2010-4801
