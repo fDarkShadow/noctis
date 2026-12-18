@@ -2689,6 +2689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ehcp-applyforaccount-mock
 - ehcp/ehcp-applyforaccount-ftp-account-bypass
 
+## ejabberd-detect-mock
+- ejabberd/ejabberd-http-detect
+
 ## ektron-mock
 - ektron/CVE-2012-5357
 
