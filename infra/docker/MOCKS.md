@@ -8347,6 +8347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-4854-mock
 - projectsend/projectsend-actions-log-export
 
+## projectsend-detect-mock
+- projectsend/projectsend-detect
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 

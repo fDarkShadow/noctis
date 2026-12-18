@@ -2898,6 +2898,7 @@
   "projectbutler/CVE-2009-2791.yaml": "fe8c1cd820dfe89b74cc5aa46810ea3dd6a8999c15968aeb25ae30b524e23e78",
   "projectsend/CVE-2024-11680.yaml": "f99832b0ae8c2462b64e9959b1c3c1261d7fa9310c9b88e52705fefced4721f5",
   "projectsend/projectsend-actions-log-export.yaml": "c5837433ec562b608568fcee7b92bf9ad2cc311229c1debff459e02fe0fd6f4f",
+  "projectsend/projectsend-detect.yaml": "3d29890db0ffba467947483959528bf49f2d985fadd0240119537c61868d43d8",
   "prolink/prolink-prn2001-default-credentials.yaml": "21aed839427e5e8f1602dd6f2cc389b29dd8befe2e3869bc30a514fea9819d18",
   "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",

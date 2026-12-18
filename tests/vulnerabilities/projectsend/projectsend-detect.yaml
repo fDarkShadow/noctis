@@ -1,0 +1,93 @@
+# ProjectSend web interface detection (HTTP)
+#
+# ProjectSend is a PHP file sharing application. A configured instance serves a login page at /index.php that
+# carries the "Provided by ... ProjectSend ... Free software" footer; an instance that has not been installed yet
+# redirects /index.php to /install/make-config.php, whose title is "Install » ProjectSend". The probe tries the web
+# root, /ProjectSend and /project and reports the first directory where one of the two pages is served. Only GET
+# requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_projectsend_http_detect.nasl (GPL-2.0-only); improvement: the page markers
+# are matched on the body of an HTTP 200 reply only.
+uid: 8c51f530-138c-4ae5-a4aa-5286430cc987
+name: "ProjectSend web interface detected (HTTP)"
+description: |
+  A web path serves the ProjectSend file sharing application, either its login page or, on an instance that is
+  not installed yet, its installer. An exposed installer lets whoever reaches it configure the database and create
+  the administrator account, and a reachable login page tells an attacker which product and version family to
+  target.
+
+  The check requests /index.php in the web root, /ProjectSend and /project (following the installer redirect to
+  /install/make-config.php) and reports the first directory whose HTTP 200 page carries the ProjectSend login
+  markers (footer, "Log in" title, Username and Password fields) or the "Install » ProjectSend" title. Nothing is
+  written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [projectsend, file-sharing, php, detection, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.projectsend.org/"
+
+steps:
+  - id: init-index
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: dir
+      over: ["", "/ProjectSend", "/project"]
+
+  - id: init-install
+    action: set_var
+    var_name: inst
+    var_value: {status: 0, body: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: idx
+
+  # An instance without configuration redirects to the installer.
+  - id: install
+    action: http_request
+    method: GET
+    path: "{{dir}}/install/make-config.php"
+    port: "{{port}}"
+    condition: 'idx.status >= 300 && idx.status < 400 && "location" in idx.headers && stridx(idx.headers["location"], "install/make-config.php") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: inst
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ib = if idx.status == 200 && type_of(idx.body) == "string" { idx.body } else { "" };
+      let nb = if inst.status == 200 && type_of(inst.body) == "string" { inst.body } else { "" };
+      let login = ereg("Provided by[\\s\\S]*>ProjectSend[\\s\\S]*Free software", ib) && stridx(ib, "<title>Log in") >= 0 && stridx(ib, ">Username") >= 0 && stridx(ib, ">Password") >= 0;
+      let installer = ereg("<title>Install &raquo; ProjectSend</title>", ib) || ereg("<title>Install &raquo; ProjectSend</title>", nb);
+      #{ ok: login || installer, kind: if login { "login page" } else { "installer" } }
+
+  - id: report
+    action: match
+    source: v.kind
+    pattern: ".+"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ProjectSend web interface detected"
+        description: "The path '{{dir}}/' serves the ProjectSend {{v.kind}}, so the file sharing application is reachable here."
+        remediation: "Restrict the application to the users that need it, remove the install directory once the instance is configured, and keep ProjectSend up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned HTTP 200 with the ProjectSend {{v.kind}} markers"
+      stop: true
