@@ -1,0 +1,10 @@
+---
+- name: "dhcp-server-detect — DHCP server on UDP"
+  hosts: dhcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "dhcp-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dhcp-server-detect.yaml"
+  roles:
+    - common_docker

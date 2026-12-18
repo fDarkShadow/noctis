@@ -1,0 +1,87 @@
+# Arkoon security appliance detection — no CVE
+#
+# An Arkoon security appliance runs its SSH service (an SSF server) on TCP/822, the Arkoon Manager
+# on TCP/1750 and Arkoon Monitoring on TCP/1751.
+#
+# Detection (QoD 70): the SSH service must greet with an "SSH-<version>-SSF" banner, and TCP/1750 and
+# TCP/1751 must both accept a connection. One banner read and two connects; nothing is sent or written.
+#
+# Source: Greenbone/OpenVAS NASL arkoon.nasl (OID 1.3.6.1.4.1.25623.1.0.14377, GPL-2.0-only).
+# Difference: the SSH banner is read on the matched SSH service or port 822 instead of the fixed port 822.
+uid: c2a1e7d4-8b53-4f0e-a6d9-3e4b7f1c9a85
+name: "Arkoon security appliance detected"
+description: |
+  The host looks like an Arkoon security appliance: its SSH service greets with an SSF banner and the
+  Arkoon Manager (TCP/1750) and Arkoon Monitoring (TCP/1751) ports accept connections. The management
+  ports of a firewall should only be reachable from administration networks.
+
+  The test reads the SSH banner of the matched service, which must be of the form SSH-<version>-SSF, and
+  then connects to TCP/1750 and TCP/1751. The appliance is reported only when the banner matches and both
+  ports accept the connection. Nothing is written on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [arkoon, firewall, appliance, exposure, detection]
+services: [ssh]
+ports: [822]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.arkoon.net/"
+  # Greenbone/OpenVAS NASL arkoon.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ssh
+    action: set_var
+    var_name: ssh
+    var_value: {connected: false, banner: ""}
+
+  - id: init-mgr
+    action: set_var
+    var_name: mgr
+    var_value: {connected: false}
+
+  - id: init-mon
+    action: set_var
+    var_name: mon
+    var_value: {connected: false}
+
+  - id: ssh
+    action: tcp_connect
+    port: "{{port}}"
+    store_as: ssh
+
+  - id: manager
+    action: tcp_connect
+    port: "1750"
+    condition: 'ssh.connected && type_of(ssh.banner) == "string" && ereg("^SSH-[0-9.]+-SSF", ssh.banner)'
+    store_as: mgr
+
+  - id: monitoring
+    action: tcp_connect
+    port: "1751"
+    condition: 'mgr.connected'
+    store_as: mon
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ssh.banner) == "string" { ssh.banner } else { "" };
+      #{ hit: ssh.connected && ereg("^SSH-[0-9.]+-SSF", b) && mgr.connected && mon.connected }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Arkoon security appliance detected"
+        description: "The SSH service on port {{port}} greets with an SSF banner and TCP/1750 (Arkoon Manager) and TCP/1751 (Arkoon Monitoring) accept connections."
+        remediation: "Restrict the Arkoon Manager and Monitoring ports to administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SSH banner {{ssh.banner}} with TCP/1750 and TCP/1751 open"
+      stop: true

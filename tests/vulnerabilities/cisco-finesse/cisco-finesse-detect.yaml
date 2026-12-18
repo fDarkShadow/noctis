@@ -1,0 +1,85 @@
+# Cisco Finesse web interface detection (no CVE)
+#
+# The Cisco Finesse agent desktop serves a sign-in page at /desktop/container/ titled Sign in to Cisco Finesse, posting to j_security_check.
+#
+# Detection (QoD 70, read-only): GET /desktop/container/ must return HTTP 200 with ">Sign in to Cisco Finesse</title>" and "j_security_check" and "Cisco Systems, Inc". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_finesse_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 457ff938-54b8-4ca4-8d90-bdafa6616f74
+name: "Cisco Finesse web interface detection"
+description: |
+  Detects the Cisco Finesse agent desktop web interface.
+
+  This check requests /desktop/container/ and reports the product when the reply is HTTP 200 and carries ">Sign in to Cisco Finesse</title>" and "j_security_check" and "Cisco Systems, Inc", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "finesse", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/desktop/container/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains(">Sign in to Cisco Finesse</title>") && b.contains("j_security_check") && b.contains("Cisco Systems, Inc") && ctl.status > 0 && !(c.contains(">Sign in to Cisco Finesse</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Finesse web interface detection"
+        description: "/desktop/container/ returned the Cisco Finesse sign-in page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /desktop/container/ returned HTTP 200 with the Cisco Finesse sign-in markers; a random absent path did not"
+      stop: true

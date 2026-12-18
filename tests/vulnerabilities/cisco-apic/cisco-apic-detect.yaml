@@ -1,0 +1,106 @@
+# Cisco Application Policy Infrastructure Controller Detection (no CVE)
+#
+# The Cisco APIC web interface serves a page titled "APIC" and exposes its version in /insieme/stromboli/meta/Version.js.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "<title>APIC</title>", and GET /insieme/stromboli/meta/Version.js must
+# return HTTP 200 with "insieme.stromboli.meta.Version" and "versionString:". Control: a random absent path must not carry the
+# Version.js markers (a server answering every path with the same body is not reported). Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_apic_web_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirements and an absent-path control request.
+uid: 0ebc563c-1b49-4ead-9647-f9c859096701
+name: "Cisco Application Policy Infrastructure Controller Detection"
+description: |
+  Detects the Cisco Application Policy Infrastructure Controller (APIC) web interface.
+
+  This check requests / and /insieme/stromboli/meta/Version.js and reports the product when the front page is titled "APIC" and the
+  script carries the version object markers, while a request for a random absent path does not. The version string is
+  included in the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "apic", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: ver
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: front
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: version
+    action: http_request
+    method: GET
+    path: "/insieme/stromboli/meta/Version.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ver
+    condition: "r.status == 200"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/insieme/stromboli/meta/{{rnd.name}}.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+    condition: "r.status == 200"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let vb = if type_of(ver.body) == "string" { ver.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("versionString: '([^']+)'", vb);
+      let version = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: r.status == 200 && b.contains("<title>APIC</title>") && ver.status == 200 && vb.contains("insieme.stromboli.meta.Version") && vb.contains("versionString:") && ctl.status > 0 && !c.contains("insieme.stromboli.meta.Version"), version: version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Application Policy Infrastructure Controller Detection"
+        description: "The front page is titled APIC and /insieme/stromboli/meta/Version.js returned the version object (version {{v.version}}), while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the controller patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned <title>APIC</title>; /insieme/stromboli/meta/Version.js returned versionString {{v.version}}"
+      stop: true

@@ -1,0 +1,93 @@
+# Blue Coat ProxySG management console detection (no CVE)
+#
+# The management console of a Blue Coat ProxySG appliance (default port 8082) serves a logout page at
+# /Secure/Local/console/logout.htm without authentication. An exposed console lets anyone reach the appliance's
+# administrative interface.
+#
+# Detection (QoD 70, read-only): GET /Secure/Local/console/logout.htm must return HTTP 200 with the title
+# "Blue Coat Systems  - Logout" (two spaces before the dash, as the console writes it). Control: a random absent .htm
+# page in the same folder must not return that title (a server answering every path with the page is not reported).
+# Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL bluecoat_mgnt_console.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request.
+uid: 32b3b7d8-664a-491c-9274-d596dea278a7
+name: "Blue Coat ProxySG management console exposed"
+description: |
+  The management console of a Blue Coat ProxySG appliance is reachable from the scanner. Its console pages are
+  served without authentication, so the administrative interface of the appliance is exposed to the network.
+
+  This check requests /Secure/Local/console/logout.htm and reports the console when the reply is HTTP 200 and carries
+  the title "Blue Coat Systems  - Logout", while a request for a random absent .htm page does not. Nothing is written or
+  changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [bluecoat, proxysg, exposure, detection]
+services: [http, https]
+ports: [8082]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Secure/Local/console/logout.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/Secure/Local/console/{{rnd.name}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("<title>Blue Coat Systems  - Logout</title>")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "<title>Blue Coat Systems  - Logout</title>";
+      #{ ok: r.status == 200 && b.contains(t) && ctl.status > 0 && !c.contains(t) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Blue Coat ProxySG management console exposed"
+        description: "/Secure/Local/console/logout.htm returned the ProxySG console logout page, while a random absent page did not: the administrative console of a Blue Coat ProxySG appliance is reachable."
+        remediation: "Restrict access to the ProxySG management console to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Secure/Local/console/logout.htm returned HTTP 200 with the title Blue Coat Systems  - Logout; a random absent page did not"
+      stop: true

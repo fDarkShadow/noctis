@@ -1,0 +1,100 @@
+# MikroTik RouterOS web interface detection (no CVE)
+#
+# The WebFig home page of MikroTik RouterOS identifies the product in one of three forms: a "RouterOS router
+# configuration page" heading with the "mikrotik" brand and a Login link (current versions), a "mikrotik routeros <version>
+# configuration page" banner (older versions) or the page title "RouterOS" with a Login label. The version, when printed
+# as ">RouterOS v<version><" or in the older banner, goes to the evidence.
+#
+# Detection (QoD 70, read-only): GET / must answer HTTP 200 with one of those three marker sets, while a random absent
+# path does not carry the "RouterOS" marker (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT gb_mikrotik_router_routeros_http_detect.nasl (GPL-2.0-only); improvements: an
+# HTTP 200 requirement and an absent-path control request.
+uid: 19dd0f3b-049f-4b54-b7b8-2bb33b7812d9
+name: "MikroTik RouterOS web interface detected"
+description: |
+  The WebFig web interface of a MikroTik RouterOS device is reachable. Exposing the management interface of a router
+  widens its attack surface, and the RouterOS version it prints tells which known vulnerabilities may apply.
+
+  The check requests the home page and reports the device when it carries one of the RouterOS configuration page
+  markers while a random absent path does not. The version, when the page prints it, is added to the finding. Nothing is
+  written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [mikrotik, routeros, router, detection, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://mikrotik.com/software"
+# Source: OpenVAS/Greenbone NASL gb_mikrotik_router_routeros_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let a = b.contains(">RouterOS router configuration page<") && b.contains("mikrotik<") && b.contains(">Login<");
+      let o = b.contains(">mikrotik routeros") && b.contains("configuration page</div>");
+      let t = b.contains("<title>RouterOS</title>") && ereg(">Login:?<", b);
+      let m = eregmatch(">RouterOS v([A-Za-z0-9.]+)<", b);
+      if type_of(m) != "array" || m.len() < 2 { m = eregmatch(">mikrotik routeros ([A-Za-z0-9.]+) configuration page<", b); }
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
+      let ctl_hit = c.contains("RouterOS") || c.contains("mikrotik");
+      #{ ok: r.status == 200 && (a || o || t) && ctl.status > 0 && !ctl_hit,
+        note: if ver != "" { ", version " + ver } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MikroTik RouterOS web interface detected"
+        description: "The home page of this web service is the MikroTik RouterOS configuration page, while a random absent path is not: the router's web interface is reachable."
+        remediation: "Restrict access to the RouterOS web interface to the management network (firewall the www and www-ssl services) and keep RouterOS updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the MikroTik RouterOS configuration page on port {{port}}{{v.note}}"
+      stop: true

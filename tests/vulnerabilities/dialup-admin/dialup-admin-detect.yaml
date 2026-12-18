@@ -1,0 +1,111 @@
+# dialup_admin Detection (no CVE)
+#
+# dialup_admin is a PHP web administration interface for the FreeRADIUS server. It is usually installed under its own
+# directory, sometimes at the web root.
+#
+# Detection (QoD 70, read-only), per candidate directory (web root, /dialup, /dialup_admin, /dialup-admin, /radius): the
+# directory index must be HTTP 200 with a title ending in "dialup administration", or /content.html below it must be HTTP 200 with
+# "A web based administration interface for the freeradius radius server". Control: a random absent file in the same
+# directory must carry neither marker (a server answering every path with the page is not reported). Only GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dialup_admin_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirements and an absent-path control request.
+uid: 871ac87a-f11a-4bf2-9d5b-34c26afa9b38
+name: "dialup_admin (FreeRADIUS) Detection"
+description: |
+  Detects the dialup_admin web administration interface of FreeRADIUS.
+
+  For each candidate directory this check requests the directory index and content.html and reports the product when the
+  index title reads "dialup administration" or content.html describes the FreeRADIUS administration interface, while a
+  request for a random absent file in the same directory carries neither marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["dialup_admin", "freeradius", "radius", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/dialup", "/dialup_admin", "/dialup-admin", "/radius"]
+
+  - id: init-c
+    action: set_var
+    var_name: cnt
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: idx
+
+  - id: content
+    action: http_request
+    method: GET
+    path: "{{dir}}/content.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cnt
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(idx.body) == "string" { tolower(idx.body) } else { "" };
+      let b = if type_of(cnt.body) == "string" { tolower(cnt.body) } else { "" };
+      let c = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      let t = "dialup administration</title>";
+      let s = "<b>a web based administration interface for the freeradius radius server</b>";
+      let hit = (idx.status == 200 && a.contains(t)) || (cnt.status == 200 && b.contains(s));
+      let chit = c.contains(t) || c.contains(s);
+      #{ ok: hit && ctl.status > 0 && !chit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "dialup_admin (FreeRADIUS) Detection"
+        description: "{{dir}}/ answered with the dialup_admin pages, while a random absent file in the same directory did not: the FreeRADIUS web administration interface is reachable."
+        remediation: "Restrict access to the dialup_admin interface to the administrators who need it, and keep it behind authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/ or {{dir}}/content.html returned the dialup_admin markers on port {{port}}; a random absent file did not"
+      stop: true

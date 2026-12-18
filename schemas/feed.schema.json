@@ -188,6 +188,12 @@
           "default": false,
           "description": "tcp_open only — connect from a reserved source port (512-1023), as BSD r-services (rsh/rlogin) require. Needs root or CAP_NET_BIND_SERVICE; otherwise falls back to an ephemeral port (read the result's local_port)."
         },
+        "source_port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "udp_probe only — bind the local UDP socket to this source port before sending, for services that only reply to a fixed client port (DHCP 68, RIP 520). Ports below 1024 need root or CAP_NET_BIND_SERVICE; otherwise falls back to an ephemeral port (read the result's local_port)."
+        },
         "window": {
           "type": "integer",
           "minimum": 0,

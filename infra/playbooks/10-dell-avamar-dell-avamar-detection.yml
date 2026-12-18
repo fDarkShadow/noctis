@@ -1,0 +1,10 @@
+---
+- name: "dell-avamar-detection — Dell EMC Avamar web interface detection"
+  hosts: avamar_detect
+  gather_facts: false
+  vars:
+    cve_id: "dell-avamar-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dell-avamar/dell-avamar-detection.yaml"
+  roles:
+    - common_docker

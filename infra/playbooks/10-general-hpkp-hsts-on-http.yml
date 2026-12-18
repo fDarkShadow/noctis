@@ -1,0 +1,10 @@
+---
+- name: "hpkp-hsts-on-http — HPKP/HSTS/Expect-CT headers sent over plain HTTP"
+  hosts: hpkp_hsts_on_http
+  gather_facts: false
+  vars:
+    cve_id: "hpkp-hsts-on-http"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/hpkp-hsts-on-http.yaml"
+  roles:
+    - common_docker

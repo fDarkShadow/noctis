@@ -1,0 +1,10 @@
+---
+- name: "dsx-communication-device-detect — DSX communication device web interface detection"
+  hosts: dsxd_detect
+  gather_facts: false
+  vars:
+    cve_id: "dsx-communication-device-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dsx/dsx-communication-device-detect.yaml"
+  roles:
+    - common_docker

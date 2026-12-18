@@ -1,0 +1,10 @@
+---
+- name: "Alt-N MDaemon detection"
+  hosts: mdaemon_detect
+  gather_facts: false
+  vars:
+    cve_id: "mdaemon-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alt-n-mdaemon/mdaemon-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "hpkp-detect — HPKP header detection"
+  hosts: hpkd_detect
+  gather_facts: false
+  vars:
+    cve_id: "hpkp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/hpkp-detect.yaml"
+  roles:
+    - common_docker

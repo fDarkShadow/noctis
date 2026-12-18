@@ -1,0 +1,10 @@
+---
+- name: "cheops-ng-agent — Cheops NG agent running"
+  hosts: cheops_ng_agent
+  gather_facts: false
+  vars:
+    cve_id: "cheops-ng-agent"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/cheops-ng-agent.yaml"
+  roles:
+    - common_docker

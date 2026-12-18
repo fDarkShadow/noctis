@@ -1,0 +1,113 @@
+# Kerio Control web interface exposed (no CVE)
+#
+# Kerio Control (firewall / UTM appliance) serves its administration and user interface on HTTPS port 4081. Its login
+# page /login is delivered by the "Kerio Control Embedded Web Server" and loads the kerio.engine JavaScript library;
+# /weblib/int/webAssist/webAssist.js carries the running version.
+#
+# Detection (QoD 70, read-only): GET /login must answer with a Server header "Kerio Control Embedded Web Server",
+# or with HTTP 200 and a page containing both "var kerio" and "kerio.engine" (the page markers are not trusted when a
+# random absent path carries them too). The version and build are read from webAssist.js when present and added to
+# the evidence. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_kerio_control_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control for the page-marker branch.
+uid: ce357d8b-ebe2-4fe9-b762-64523a6843e6
+name: "Kerio Control web interface exposed"
+description: |
+  The web interface of a Kerio Control firewall appliance is reachable from the network.
+
+  This check requests /login and reports the product when the reply carries the Server header
+  "Kerio Control Embedded Web Server", or is HTTP 200 and contains the "var kerio" and "kerio.engine" markers while a
+  random absent path does not. It then reads /weblib/int/webAssist/webAssist.js to add the version and build to the
+  evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [kerio, kerio-control, firewall, exposure]
+services: [http, https]
+ports: [4081]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-js
+    action: set_var
+    var_name: js
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: login
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: version
+    action: http_request
+    method: GET
+    path: "/weblib/int/webAssist/webAssist.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: js
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(login.body) == "string" { login.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let srv = if type_of(login.headers) == "map" && login.headers.contains("server") { "" + login.headers["server"] } else { "" };
+      let hdr = ereg("Kerio Control Embedded Web Server", srv);
+      let page = login.status == 200 && b.contains("var kerio") && b.contains("kerio.engine")
+                 && ctl.status > 0 && !(c.contains("var kerio") && c.contains("kerio.engine"));
+      let jb = if js.status == 200 && type_of(js.body) == "string" { js.body } else { "" };
+      let m = eregmatch("this.k_version\\s*=\\s*'([0-9.]+)-([0-9]+)'", jb);
+      let ver = if m.len() > 2 { m[1] + " (build " + m[2] + ")" } else { "unknown" };
+      #{ ok: hdr || page, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Kerio Control web interface exposed"
+        description: "/login is served by the Kerio Control web server (Server header or kerio.engine page markers): the Kerio Control administration interface is reachable."
+        remediation: "Restrict the Kerio Control web interface to the management networks, and keep the appliance up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login is served by Kerio Control; version: {{v.version}}"
+      stop: true

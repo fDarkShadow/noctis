@@ -1,0 +1,10 @@
+---
+- name: "kusabax-animation-id-xss — Kusaba X animation.php id reflected cross-site scripting"
+  hosts: kbx_xss
+  gather_facts: false
+  vars:
+    cve_id: "kusabax-animation-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kusabax/kusabax-animation-id-xss.yaml"
+  roles:
+    - common_docker

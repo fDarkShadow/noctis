@@ -1,0 +1,10 @@
+---
+- name: "jenkins-cli-tcp-detect — Jenkins CLI subsystem service detection"
+  hosts: jenkins_cli_tcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "jenkins-cli-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jenkins/jenkins-cli-tcp-detect.yaml"
+  roles:
+    - common_docker

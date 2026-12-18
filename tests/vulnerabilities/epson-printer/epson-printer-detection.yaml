@@ -1,0 +1,111 @@
+# Epson network printer web interface detection (no CVE)
+#
+# The embedded web server of Epson network printers serves an information page whose "Model Name" row names the printer
+# and a firmware row on the advanced information page.
+#
+# Detection (QoD 70, read-only): GET /PRESENTATION/HTML/TOP/PRTINFO.HTML must return HTTP 200 with a "Model Name" row and
+# the word EPSON, or GET /PRESENTATION/ADVANCED/INFO_PRTINFO/TOP must return HTTP 200 with the word EPSON and a
+# "Firmware" row. Control: a random absent path must not mention EPSON (a server answering every path with the page
+# is not reported). Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_epson_printer_http_detect.nasl (GPL-2.0-only); the URL table of the original
+# lives in an include that the issue does not quote, so the two pages whose patterns the issue quotes are probed
+# (the model page path is the one the Epson web interface uses for its "Model Name" table);
+# improvements: an EPSON marker requirement and an absent-path control request.
+uid: 5fdce954-5e1f-4bbf-a9f4-014f2018198e
+name: "Epson network printer web interface detection"
+description: |
+  Detects the web interface of Epson network printers from the model and firmware rows of its information pages.
+
+  This check requests /PRESENTATION/HTML/TOP/PRTINFO.HTML and /PRESENTATION/ADVANCED/INFO_PRTINFO/TOP and reports the
+  product when one of them returns HTTP 200 with the word EPSON and the model or firmware row, while a request for a
+  random absent path does not mention EPSON. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["epson", "printer", "detection", "http"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-1
+    action: http_request
+    method: GET
+    path: "/PRESENTATION/HTML/TOP/PRTINFO.HTML"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe-2
+    action: http_request
+    method: GET
+    path: "/PRESENTATION/ADVANCED/INFO_PRTINFO/TOP"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b1 = if r1.status == 200 && type_of(r1.body) == "string" { r1.body } else { "" };
+      let b2 = if r2.status == 200 && type_of(r2.body) == "string" { r2.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m1 = eregmatch("<B>Model Name</B></TD>\\s*[^>]+>([^&<]+)", b1, true);
+      let fw = eregmatch("Firmware[^-]+[^>]+>([^<]+)<", b2, true);
+      let model = "";
+      if m1.len() > 1 && ereg("EPSON", b1, true) { model = m1[1]; }
+      else if fw.len() > 1 && ereg("EPSON", b2, true) { model = "firmware " + fw[1]; }
+      #{ ok: model != "" && ctl.status > 0 && !ereg("EPSON", c, true), model: model }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Epson network printer web interface detection"
+        description: "An Epson information page was returned by the web interface, while a random absent path did not mention Epson: the printer is reachable."
+        remediation: "Restrict access to the printer web interface to the networks that need it and keep the printer firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Epson printer web interface information page found: {{v.model}}"
+      stop: true

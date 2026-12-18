@@ -1,0 +1,69 @@
+# Amanda backup client (amandad) — service and version exposed over UDP
+#
+# amandad answers an Amanda protocol REQ packet for an unknown service with a NAK/ACK/REP packet that starts with the
+# protocol version ("Amanda 2.5"), which identifies the backup client and its protocol level to anyone on the network.
+#
+# Detection (QoD 70, non-intrusive: one UDP datagram asking for a random service name that does not exist):
+#   "Amanda 2.3 REQ HANDLE 000-65637373 SEQ 954568800\nSERVICE <random>\n" on a UDP port discovered as an amanda service (10080 / 10081 by default) must be answered with
+#   "Amanda <major>.<minor> ACK|NAK|REP ...". A server that echoes the request back (REQ) is discarded.
+#
+# Ported from OpenVAS/Greenbone NVT amanda_detect.nasl (GPL-2.0-only).
+uid: 8a9bdfb8-3821-4cb3-9a1d-52ea9547eeca
+name: "Amanda backup client exposed (version disclosure)"
+description: |
+  Detects an Amanda backup client (amandad) reachable over UDP and reads its protocol version.
+
+  The test sends one Amanda protocol REQ packet that asks for a randomly named service to every UDP port discovered as an amanda
+  service (10080 and 10081 by default) and reports the exposure when the reply is an Amanda ACK, NAK or REP packet; the
+  version found in the reply is part of the evidence. A server that merely echoes the request is not reported.
+  Nothing is stored on the target and no backup is started.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [amanda, amandad, backup, udp, detection]
+services: [amanda]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ svc: rand_str(8) }
+
+  - id: init-am
+    action: set_var
+    var_name: am
+    var_value: {responded: false, response: ""}
+
+  - id: probe
+    action: udp_probe
+    port: "{{port}}"
+    send: "Amanda 2.3 REQ HANDLE 000-65637373 SEQ 954568800\nSERVICE {{sc.svc}}\n"
+    timeout_secs: 5
+    store_as: am
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if am.responded && type_of(am.response) == "string" { am.response } else { "" };
+      let m = eregmatch("^(Amanda [0-9]+\\.[0-9]+) (ACK|NAK|REP)", r);
+      #{ ok: m.len() > 1, version: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Amanda backup client exposed (version disclosure)"
+        description: "The host answered an Amanda protocol request over UDP with an ACK, NAK or REP packet that discloses the protocol version: an Amanda backup client is reachable from the network."
+        remediation: "Restrict the amandad UDP port to the backup server (firewall or the auth/host list of amandad) and disable the service when it is not used."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP request to port {{port}} answered by {{v.version}}"
+      stop: true

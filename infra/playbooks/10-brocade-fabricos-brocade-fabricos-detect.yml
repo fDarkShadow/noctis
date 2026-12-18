@@ -1,0 +1,10 @@
+---
+- name: "brocade-fabricos-detect — Brocade Fabric OS web interface exposed"
+  hosts: brocade-fabricos
+  gather_facts: false
+  vars:
+    cve_id: "brocade-fabricos-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brocade-fabricos/brocade-fabricos-detect.yaml"
+  roles:
+    - common_docker

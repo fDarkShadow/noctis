@@ -1,0 +1,65 @@
+# Ingate SIParator web server detection (no CVE)
+#
+# The Ingate SIParator (SIP session border controller) administration web server announces itself in the Server
+# response header as "Ingate-SIParator/<version>".
+#
+# Detection (QoD 70, read-only): GET / ; the Server header must contain "Ingate-SIParator" (any status code, as the
+# header is what identifies the product). The version is read from "Ingate-SIParator/<version>" when present.
+# No absent-path control: the real product sends the header on every response, so it would suppress it.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ingate_siparator_detect.nasl (GPL-2.0-only).
+uid: 354e9c08-1247-4969-9384-c1239abab7aa
+name: "Ingate SIParator web server detection"
+description: |
+  Detects the web interface of an Ingate SIParator from the Server response header and reports the version when
+  the header carries it.
+
+  This check requests / and reports the product when the Server header of the reply contains Ingate-SIParator.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ingate, siparator, sip, detection, webui]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if r.status > 0 && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let m = eregmatch("Ingate-SIParator/([0-9.]+)", s);
+      #{ ok: s.contains("Ingate-SIParator"), version: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Ingate SIParator web server detection"
+        description: "The Server response header identifies an Ingate SIParator: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned a Server header of Ingate-SIParator (version {{v.version}})"
+      stop: true

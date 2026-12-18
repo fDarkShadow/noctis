@@ -1,0 +1,61 @@
+# RemotelyAnywhere — remote administration service detected over HTTP
+#
+# The RemotelyAnywhere web interface (default port 2000) identifies itself in the Server header of every reply.
+#
+# Detection (QoD 70, non-intrusive: one read-only GET request):
+#   GET / must answer with a Server header that starts with RemotelyAnywhere.
+#
+# Ported from OpenVAS/Greenbone NVT RA_www_detect.nasl (GPL-2.0-only).
+uid: c0743e86-982c-4569-87ba-315d98d61adc
+name: "RemotelyAnywhere web interface exposed"
+description: |
+  Detects the web interface of the RemotelyAnywhere remote administration product.
+
+  The test requests the root page and reports the exposure when the Server response header starts with
+  RemotelyAnywhere, which means a remote-control service is reachable on that port. Nothing is stored on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [remotelyanywhere, remote-administration, detection]
+services: [http, https]
+ports: [2000, 2001]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if resp.status > 0 && type_of(resp.headers["server"]) == "string" { resp.headers["server"] } else { "" };
+      #{ ok: egrep("^RemotelyAnywhere", s) != "", server: s }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RemotelyAnywhere web interface exposed"
+        description: "The Server header of the web service identifies RemotelyAnywhere, a remote administration product: the remote-control interface is reachable from the network."
+        remediation: "Restrict access to the RemotelyAnywhere port to trusted addresses (firewall or VPN) and enforce strong authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / answered with Server: {{v.server}}"
+      stop: true

@@ -1,0 +1,84 @@
+# Java Debug Wire Protocol (JDWP) service exposed (TCP)
+#
+# A JVM started with -agentlib:jdwp=...transport=dt_socket,server=y listens for debugger connections and answers the
+# 14-byte handshake "JDWP-Handshake" by sending the same 14 bytes back. A reachable JDWP port lets anyone attach a
+# debugger and run code in the JVM.
+#
+# Detection (QoD 70, read-only): first send "TestThis\r\n" on a separate connection; a service that echoes it back
+# is a generic echo server and is not reported. Then send the handshake and require a reply that is exactly
+# "JDWP-Handshake" (hex 4a4457502d48616e647368616b65). Nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NVT gb_jdwp_tcp_detect.nasl (GPL-2.0-only).
+uid: 9705bf42-715d-4033-a938-6c14fc85b08f
+name: "Java Debug Wire Protocol (JDWP) service exposed"
+description: |
+  A Java Debug Wire Protocol (JDWP) service is reachable from the network. JDWP has no authentication: anyone who can
+  connect can attach a debugger to the JVM and execute code in it.
+
+  This check first confirms that the port is not a generic echo service (a "TestThis" line is not sent back), then
+  sends the 14-byte "JDWP-Handshake" and reports the issue when the service answers with exactly the same bytes.
+  Nothing else is sent and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [jdwp, java, debug, exposure]
+services: [jdwp]
+ports: [8000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.oracle.com/javase/8/docs/technotes/guides/jpda/jdwp-spec.html"
+# Source: OpenVAS/Greenbone NASL gb_jdwp_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-echo
+    action: set_var
+    var_name: echo
+    var_value: {connected: false, responses: []}
+
+  # echo test, as a plain line on its own connection
+  - id: echo-test
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    commands:
+      - "TestThis"
+    store_as: echo
+
+  - id: init-hs
+    action: set_var
+    var_name: hs
+    var_value: {connected: false}
+
+  - id: handshake
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "4a4457502d48616e647368616b65"
+    store_as: hs
+
+  # a service that sends the test line back is a generic echo server
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(echo.responses) == "array" && echo.responses.len() > 0 { "" + echo.responses[0] } else { "" };
+      let h = if type_of(hs.response_hex) == "string" { hs.response_hex } else { "" };
+      #{ ok: hs.connected == true && h == "4a4457502d48616e647368616b65" && !r.contains("TestThis") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Java Debug Wire Protocol (JDWP) service exposed"
+        description: "The TCP service answered the 14-byte JDWP-Handshake with the same bytes while it does not echo arbitrary input, which shows that a JDWP debug port is reachable."
+        remediation: "Do not expose JDWP: remove the -agentlib:jdwp / -Xrunjdwp option from production JVMs or bind the debug address to 127.0.0.1 and firewall the port."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Handshake reply (hex): {{hs.response_hex}}"

@@ -1,0 +1,10 @@
+---
+- name: "aerospike-xdr — Aerospike info service on TCP 3000"
+  hosts: aerospike_xdr
+  gather_facts: false
+  vars:
+    cve_id: "aerospike-xdr"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/aerospike-xdr.yaml"
+  roles:
+    - common_docker

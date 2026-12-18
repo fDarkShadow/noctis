@@ -1,0 +1,103 @@
+# XAMPP — reflected cross-site scripting in perlinfo.pl (path info)
+#
+# The perlinfo.pl demonstration script that ships with XAMPP (up to 1.7.7) writes the extra path information of
+# the request URL into the page without encoding it, so a path that closes the markup and adds a script element
+# runs in the visitor's browser. (The other issues of the advisory are not tested here.)
+#
+# Detection (QoD 75, read-only): under the web root and /xampp, send verbatim (the path holds characters an HTTP
+# client would encode)
+#   GET perlinfo.pl/"><script>alert(/<token>/)</script> HTTP/1.0
+# and report when the reply is 200 and holds "><script>alert(/<token>/)</script> unchanged. A control GET of the same
+# path suffix on a random absent .pl name in the same directory must not echo it (fail-closed; suppresses servers
+# that reflect every request URL).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_xampp_50564.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token instead of vt-xss-test, a 200 status is required,
+# the absent-page control is added, the installation directory (taken from the detection KB there) is searched
+# among the root and /xampp.
+uid: 6d4b9a17-3e82-4f50-a1c6-8b2f7e0d5c39
+name: "XAMPP perlinfo.pl path cross-site scripting"
+description: |
+  The perlinfo.pl demonstration script of XAMPP writes the path information of the request URL into the output
+  without encoding it, which allows reflected cross-site scripting.
+
+  This check requests perlinfo.pl with a path suffix that closes the markup and adds a script element carrying
+  a random token, and reports the issue when the 200 reply contains the element unchanged. A control request
+  to a page that does not exist must not echo it. Nothing is stored on the target.
+cves: []
+cvss: 2.6
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [xampp, perl, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_xampp_50564.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let sfx = "\"><script>alert(/" + t + "/)</script>";
+      #{ sfx: sfx, needle: sfx, absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/xampp"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/perlinfo.pl/{{sc.sfx}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{sc.absent}}.pl/{{sc.sfx}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "probe.connected == true && type_of(probe.banner) == \"string\" && stridx(probe.banner, sc.needle) >= 0"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let ok = (b.starts_with("HTTP/1.0 200") || b.starts_with("HTTP/1.1 200")) && stridx(b, sc.needle) >= 0;
+      let clean = ctl.connected == true && stridx(c, sc.needle) < 0;
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "XAMPP perlinfo.pl path cross-site scripting"
+        description: "A GET to perlinfo.pl with a path suffix adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Upgrade XAMPP, or remove its demonstration scripts (perlinfo.pl) from the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/perlinfo.pl/<script suffix> with a random token returned it unencoded"
+      stop: true

@@ -1,0 +1,64 @@
+# Apple AirPlay receiver exposed (HTTP /info on TCP 5000 / 7000)
+#
+# An AirPlay receiver (Apple TV, HomePod, macOS or a third-party AirPlay server) answers GET /info on its control port
+# with a binary property list that names the device, its model, its features and its firmware. Anyone on the network
+# can read that, and an AirPlay receiver without a pairing password accepts media streams from any client.
+#
+# Detection (QoD 70, read-only): GET /info must answer 200 with a body that starts a binary property list
+# ("bplist00") and that mentions AirPlay or is served as application/x-apple-binary-plist.
+#
+# Ported from OpenVAS/Greenbone NVT gb_airplay_detect.nasl (GPL-2.0-only).
+uid: 272e9abb-f438-40fa-b4cd-632ecb45eee2
+name: "Apple AirPlay receiver exposed"
+description: |
+  An AirPlay receiver answers the unauthenticated /info request of its control service (typically TCP 5000 or 7000)
+  with a binary property list describing the device: name, model, supported features and firmware version.
+
+  This check sends GET /info and reports the issue when the reply is a 200 with a "bplist00" body that mentions
+  AirPlay or is served as application/x-apple-binary-plist. Nothing is played, paired or changed on the device.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [airplay, apple, iot, detection, exposure]
+services: [http, https, airplay]
+ports: [5000, 7000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://openairplay.github.io/airplay-spec/"
+# Source: OpenVAS/Greenbone NASL gb_airplay_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: info
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/info"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: info
+
+  - id: verdict
+    action: script
+    store_as: v
+    condition: "info.status == 200"
+    code: |
+      let ct = info.headers["content-type"];
+      let plist_type = type_of(ct) == "string" && ct.contains("application/x-apple-binary-plist");
+      #{ ok: info.body.contains("bplist00") && (info.body.contains("AirPlay") || plist_type) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "info.status == 200 && v.ok"
+    on_match:
+      finding:
+        title: "Apple AirPlay receiver exposed"
+        description: "GET /info answered 200 with a binary property list (bplist00) that identifies an AirPlay receiver, so the device describes itself to anyone who can reach its control port."
+        remediation: "Limit AirPlay to trusted devices (for example 'Allow AirPlay for: Current User' or a password / pairing requirement) and keep the control ports off untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /info returned a bplist00 body (HTTP {{info.status}})"

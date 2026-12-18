@@ -1,0 +1,10 @@
+---
+- name: "airplay-info — Apple AirPlay receiver /info"
+  hosts: airplay_info
+  gather_facts: false
+  vars:
+    cve_id: "airplay-info"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/airplay-info.yaml"
+  roles:
+    - common_docker

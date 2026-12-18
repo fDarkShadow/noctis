@@ -1,0 +1,10 @@
+---
+- name: "allocPSA login.php sessID cross-site scripting"
+  hosts: allocpsa_xss
+  gather_facts: false
+  vars:
+    cve_id: "allocpsa-login-sessid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/allocpsa/allocpsa-login-sessid-xss.yaml"
+  roles:
+    - common_docker

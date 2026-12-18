@@ -1,0 +1,10 @@
+---
+- name: "broadwin-webaccess-detect — BroadWin WebAccess web interface detection"
+  hosts: bwa_detect
+  gather_facts: false
+  vars:
+    cve_id: "broadwin-webaccess-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/advantech/broadwin-webaccess-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "cisco-ucs-central-detection — Cisco UCS Central web interface detection"
+  hosts: ucscentral_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ucs-central-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ucs/cisco-ucs-central-detection.yaml"
+  roles:
+    - common_docker

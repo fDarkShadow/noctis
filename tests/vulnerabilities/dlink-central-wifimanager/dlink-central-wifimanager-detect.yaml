@@ -1,0 +1,85 @@
+# D-Link Central WiFiManager web interface detection (no CVE)
+#
+# The D-Link Central WiFiManager software controller serves a language file (/Lang/en-US/common.js) whose strings name the product.
+#
+# Detection (QoD 70, read-only): GET /Lang/en-US/common.js must return HTTP 200 with "Central WiFiManager". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dlink_wifimanger_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: a39ecffb-fe88-481e-b2d2-2c385a20b8cd
+name: "D-Link Central WiFiManager web interface detection"
+description: |
+  Detects the D-Link Central WiFiManager software controller web interface by its English language file.
+
+  This check requests /Lang/en-US/common.js and reports the product when the reply is HTTP 200 and carries "Central WiFiManager", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["dlink", "central-wifimanager", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Lang/en-US/common.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Central WiFiManager") && ctl.status > 0 && !(c.contains("Central WiFiManager")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "D-Link Central WiFiManager web interface detection"
+        description: "/Lang/en-US/common.js returned the Central WiFiManager language file page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Lang/en-US/common.js returned HTTP 200 with the Central WiFiManager language file markers; a random absent path did not"
+      stop: true

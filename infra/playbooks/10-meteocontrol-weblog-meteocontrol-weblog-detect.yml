@@ -1,0 +1,10 @@
+---
+- name: "meteocontrol-weblog-detect — Meteocontrol WEB'log overview page exposed"
+  hosts: meteocontrol_weblog
+  gather_facts: false
+  vars:
+    cve_id: "meteocontrol-weblog-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/meteocontrol-weblog/meteocontrol-weblog-detect.yaml"
+  roles:
+    - common_docker

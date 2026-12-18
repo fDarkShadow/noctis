@@ -1,0 +1,53 @@
+# FSP (File Service Protocol) server exposed (UDP 21 / 2000 / 2221)
+#
+# FSP is a UDP file-serving protocol (fspd). A server answers the protocol's version request with a packet whose first
+# byte is 0x10 and which carries the server software banner. Its presence means files are served over a connectionless
+# protocol with no real authentication and spoofable source addresses.
+#
+# Detection (QoD 70, read-only): send the 12-byte FSP version request 10 44 f0 33 04 00 00 00 00 00 00 00 to the UDP
+# service and look for a reply that starts with 0x10 and holds at least a full 12-byte FSP header.
+#
+# Ported from OpenVAS/Greenbone NVT fsp_detection.nasl (GPL-2.0-only).
+uid: 9dbf6072-c957-4429-a930-c18215e9b717
+name: "FSP (File Service Protocol) server exposed"
+description: |
+  A File Service Protocol (FSP) server listens on a UDP port (typically 21, 2000 or 2221). FSP serves files over UDP
+  with a very light password scheme, so anyone who can reach the port can browse and download what it shares.
+
+  This check sends the 12-byte FSP version request and reports the issue when the reply starts with the version
+  command byte 0x10 and carries a complete FSP header. Nothing is read from the shared tree and nothing is written to
+  the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [fsp, udp, file-service, exposure]
+services: [fsp]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://fsp.sourceforge.net/"
+# Source: OpenVAS/Greenbone NASL fsp_detection.nasl (GPL-2.0-only)
+
+steps:
+  - id: version-request
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "1044f0330400000000000000"
+    timeout_secs: 5
+    store_as: fsp
+
+  - id: report
+    action: match
+    source: fsp.response_hex
+    # command byte 0x10, then the rest of the 12-byte FSP header
+    pattern: "^10[0-9a-f]{22}"
+    condition: "fsp.responded == true"
+    on_match:
+      finding:
+        title: "FSP (File Service Protocol) server exposed"
+        description: "The UDP service answered the FSP version request with a version reply (command byte 0x10 and a full FSP header), so an FSP file server is reachable."
+        remediation: "Firewall the FSP UDP port from untrusted networks, or replace FSP with an authenticated protocol such as SFTP."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP reply to the FSP version request (hex): {{fsp.response_hex}}"

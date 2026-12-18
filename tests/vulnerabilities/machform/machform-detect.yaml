@@ -1,0 +1,72 @@
+# Appnitro MachForm detection — no CVE
+#
+# MachForm (PHP form builder) serves its administration login from index.php, usually in the
+# web root or under /machform. The page is titled "MachForm Admin Panel" and invites the
+# visitor to "Sign in below to create or edit your forms".
+#
+# Detection (QoD 70): for each of the web root and /machform, GET {dir}/index.php must answer
+# 2xx with both markers in the body.
+#
+# Ported from OpenVAS/Greenbone NVT gb_appnitro_machform_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: 41d8b4da-cf05-441d-b08e-f2a3ad12f09f
+name: "Appnitro MachForm admin panel detected"
+description: |
+  Appnitro MachForm, a PHP form builder, is reachable from the scanner. Its index.php serves
+  the "MachForm Admin Panel" sign-in page, which identifies the product and shows that the
+  administration login is exposed to this network.
+
+  For the web root and /machform the test sends one GET request for index.php and reports the
+  application when the reply is a 2xx page carrying the admin panel title and the sign-in
+  sentence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [machform, appnitro, php, form-builder, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.machform.com/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/machform"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ hit: page.status >= 200 && page.status < 300 && b.contains("<title>MachForm Admin Panel</title>") && b.contains("Sign in below to create or edit your forms") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Appnitro MachForm admin panel detected"
+        description: "{{dir}}/index.php returned the MachForm Admin Panel sign-in page: the MachForm application is reachable."
+        remediation: "Restrict access to the MachForm administration panel to trusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned the MachForm Admin Panel sign-in page on port {{port}}"
+      stop: true

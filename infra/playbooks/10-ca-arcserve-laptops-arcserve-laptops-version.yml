@@ -1,0 +1,10 @@
+---
+- name: "arcserve-laptops-version — CA ARCserve Laptops and Desktops version"
+  hosts: arcserve_laptops_version
+  gather_facts: false
+  vars:
+    cve_id: "arcserve-laptops-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ca-arcserve-laptops/arcserve-laptops-version.yaml"
+  roles:
+    - common_docker

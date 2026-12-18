@@ -1,0 +1,10 @@
+---
+- name: "beward-ip-camera-detect — Beward IP Camera Detection"
+  hosts: beward_det_detect
+  gather_facts: false
+  vars:
+    cve_id: "beward-ip-camera-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beward/beward-ip-camera-detect.yaml"
+  roles:
+    - common_docker

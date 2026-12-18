@@ -1,0 +1,73 @@
+# Echo service (TCP port 7) exposed
+#
+# The echo service (RFC 862) sends back every byte it receives. It has no legitimate use on a production host and
+# can be abused for traffic loops between two services.
+#
+# Detection (QoD 70, read-only): send a string made of a fixed prefix and the unique run token to the discovered echo
+# service over TCP and report it when the reply is exactly that string.
+#
+# Ported from OpenVAS/Greenbone NVT echo.nasl (GPL-2.0-only).
+uid: 8e82d2ad-4e07-450c-a5fb-bce02ddbb5d6
+name: "Echo service exposed (TCP)"
+description: |
+  The echo service (RFC 862) returns whatever it receives. It is a leftover of the inetd defaults and can be abused
+  for traffic loops between hosts.
+
+  This check sends a unique string over TCP to the echo port and reports the issue when the service replies with
+  exactly the same string. Nothing is written to the target.
+cves: []
+category: exposure
+severity: low
+confidence_base: 0.30
+tags: [echo, inetd, tcp, exposure]
+services: [echo]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc862"
+# Source: OpenVAS/Greenbone NASL echo.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-echo
+    action: set_var
+    var_name: echo
+    var_value: {sent: false, responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "echo"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send
+    action: tcp_send
+    handle: "echo"
+    send: "Noctis-Echo-{{oob_token}}"
+    timeout_secs: 5
+    store_as: echo
+
+  - id: close
+    action: tcp_close
+    handle: "echo"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(echo.response) == "string" { echo.response } else { "" };
+      #{ ok: r == "Noctis-Echo-" + oob_token }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Echo service exposed (TCP)"
+        description: "The service on this TCP port sends back the exact string it receives, which is the behaviour of the echo service (RFC 862)."
+        remediation: "Disable the echo service (inetd/xinetd) and firewall port 7."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service echoed the unique probe string back over TCP"

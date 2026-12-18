@@ -1,0 +1,10 @@
+---
+- name: "citrix-ica-server-detect — Citrix ICA server on TCP 1494"
+  hosts: citrix_ica_server_detect
+  gather_facts: false
+  vars:
+    cve_id: "citrix-ica-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/citrix-ica-server-detect.yaml"
+  roles:
+    - common_docker

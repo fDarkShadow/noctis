@@ -1,0 +1,10 @@
+---
+- name: "xampp-perlinfo-path-xss — XAMPP perlinfo.pl path XSS"
+  hosts: xampp_perlinfo_xss
+  gather_facts: false
+  vars:
+    cve_id: "xampp-perlinfo-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xampp/xampp-perlinfo-path-xss.yaml"
+  roles:
+    - common_docker

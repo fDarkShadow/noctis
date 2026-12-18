@@ -1,0 +1,101 @@
+# Firebird / InterBase database server reachable
+#
+# A Firebird (or InterBase) server listens on TCP 3050 (gds_db) and answers the wire-protocol connect request of any
+# client. The database port should only be reachable from the application servers that need it.
+#
+# Detection (QoD 70, read-only): send the op_connect request (offering protocol version 10, no database is attached)
+# and require either an op_accept reply for protocol version 10 or 8, or an op_reject reply (the four bytes 00 00 00 04).
+# Anything else, or silence, is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT firebird_detect.nasl (GPL-2.0-only).
+# Difference: the connect frame is the one the sibling default-credentials feed sends (protocol 10, file name chosen
+# at random); only the connect exchange is made and nothing is attached.
+uid: 426d9d40-3b9c-4dd2-bfbd-a20041abbf53
+name: "Firebird / InterBase database server running"
+description: |
+  Detects a Firebird or InterBase database server answering on TCP 3050.
+
+  The test sends the Firebird wire-protocol connect request on a new connection, without attaching to any database.
+  The service is reported when the server accepts the connection with protocol version 10 or 8, or rejects it with the
+  four-byte reject reply. Any other reply, or no reply, is not reported.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [firebird, interbase, database, exposure]
+services: [gds_db]
+ports: [3050]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://firebirdsql.org/file/documentation/html/en/firebirddocs/wireprotocol/firebird-wire-protocol.html"
+  - "OpenVAS/Greenbone NASL firebird_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    code: |
+      let file = "/noctis" + rand_hex(6) + ".fdb";
+      let user = "noctis";
+      let host = "noctis-scan";
+      let xf = hexstr(file);
+      let fpad = ""; let fl = strlen(file);
+      if fl % 4 != 0 { fpad = crap(2 * (4 - fl % 4), "0"); }
+      let fx = p32be(fl) + xf + fpad;
+      let uid = "01" + p8(strlen(user)) + hexstr(user) + "04" + p8(strlen(host)) + hexstr(host) + "0600";
+      let ul = strlen(user) + strlen(host) + 6;
+      let upad = "";
+      if ul % 4 != 0 { upad = crap(2 * (4 - ul % 4), "0"); }
+      #{ connect: p32be(1) + p32be(19) + p32be(3) + p32be(1) + fx + p32be(1) + p32be(ul) + uid + upad
+                  + "0000000a" + "00000001" + "00000000" + "00000005" + "00000002" }
+    store_as: fb
+
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: fb
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: fb
+    send_hex: "{{fb.connect}}"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: fb
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      reply.responded == true && (ereg("^00000003(0000000a|00000008|ffff800[0-9a-f])", h) || h == "00000004")
+
+  - id: report
+    action: match
+    source: reply.response_hex
+    pattern: "^0000000[34]"
+    condition: "v"
+    on_match:
+      finding:
+        title: "Firebird / InterBase database server running"
+        description: "The port answered the Firebird wire-protocol connect request with an accept (protocol version 10 or 8) or a reject reply: a Firebird or InterBase database server is reachable."
+        remediation: "Restrict TCP port 3050 to the application servers that need the database, with a firewall or the server's access settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "connect reply on port {{port}}: {{reply.response_hex}}"

@@ -1,0 +1,10 @@
+---
+- name: "logstash-detect — Elastic Logstash monitoring API detection"
+  hosts: lsd_detect
+  gather_facts: false
+  vars:
+    cve_id: "logstash-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/logstash/logstash-detect.yaml"
+  roles:
+    - common_docker

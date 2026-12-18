@@ -1,0 +1,77 @@
+# Elasticsearch HTTP service detection (no CVE)
+#
+# Elasticsearch answers GET / with a JSON banner on an open node, and with a 401 (still carrying an
+# X-elastic-product header) when security is enabled; Elastic Cloud endpoints add an X-Cloud-Request-Id header. The sibling
+# feed general/elasticsearch-unauth.yaml only reports nodes that serve the banner without credentials; this one also
+# identifies secured nodes.
+#
+# Detection (QoD 70, read-only): one GET /, any HTTP status. The reply must be JSON or carry X-elastic-product: Elasticsearch,
+# and then either carry the banner (build_hash / build_timestamp / build_date, lucene_version, and elasticsearch or the tagline
+# "You Know, for Search"), or the Elastic Cloud reply {"ok":false,"message":"Unknown resource."} with an
+# X-Cloud-Request-Id header, or the X-elastic-product: Elasticsearch header.
+#
+# Ported from OpenVAS/Greenbone NASL gb_elastic_elasticsearch_http_detect.nasl (GPL-2.0-only).
+uid: 8c7d33fb-cfe7-43a7-9355-fdad98cc707b
+name: "Elasticsearch HTTP service detected"
+description: |
+  An Elasticsearch service answers on a web port. Elasticsearch is a search and analytics engine whose REST API should
+  not be reachable from untrusted networks.
+
+  This check sends one GET / request and reports the product when the reply (any status, including 401) is JSON or carries
+  an X-elastic-product: Elasticsearch header and holds the cluster banner (build information, lucene_version and the
+  elasticsearch name or the tagline), the Elastic Cloud "Unknown resource" reply with an X-Cloud-Request-Id header, or the
+  X-elastic-product header itself. Nothing is read from an index.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [elasticsearch, elastic, detection]
+services: [http, https]
+ports: [9200]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.elastic.co/guide/en/elasticsearch/reference/current/security-minimal-setup.html"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+      let ct = if h.contains("content-type") { tolower(`${h["content-type"]}`) } else { "" };
+      let xp = h.contains("x-elastic-product") && tolower(`${h["x-elastic-product"]}`).contains("elasticsearch");
+      let banner = (b.contains("build_hash") || b.contains("build_timestamp") || b.contains("build_date")) && b.contains("lucene_version") && (b.contains("elasticsearch") || b.contains("You Know, for Search"));
+      let cloud = b.contains("{\"ok\":false,\"message\":\"Unknown resource.\"}") && h.contains("x-cloud-request-id");
+      #{ ok: r.status > 0 && (ct.contains("application/json") || xp) && (banner || cloud || xp) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "Elasticsearch HTTP service detected"
+        description: "GET / returned an Elasticsearch reply (cluster banner, Elastic Cloud reply or X-elastic-product header): an Elasticsearch REST API is reachable."
+        remediation: "Restrict the Elasticsearch port (9200) to the application hosts that need it, enable authentication and TLS, and do not expose the REST API to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / answered HTTP {{r.status}} with Elasticsearch markers"
+      stop: true

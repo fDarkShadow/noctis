@@ -1,0 +1,65 @@
+# AVTECH device web server detection (no CVE)
+#
+# The embedded web server of AVTECH IP cameras, NVRs and DVRs announces the vendor in its Server response header
+# ("Server: Avtech ..."). A reachable device tells anyone on the network that an AVTECH appliance is exposed, a family
+# with a long history of unauthenticated disclosure and command-execution flaws.
+#
+# Detection (QoD 70, read-only): one GET / on the HTTP(S) service; the Server header must contain "Avtech"
+# (case-insensitive). Nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_avtech_device_detect.nasl (GPL-2.0-only);
+# improvement: the check is made on a real request status (any reply) rather than on a raw header dump.
+uid: 92f68d2f-1cb8-4248-8e02-e615f7f1606a
+name: "AVTECH device web interface exposed"
+description: |
+  The web server of an AVTECH device (IP camera, NVR or DVR) is reachable from the scanner. It identifies the
+  appliance vendor to anyone on the network.
+
+  This check sends one GET request to / and reports the device when the Server response header names Avtech.
+  Nothing is written or changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [avtech, camera, dvr, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let s = if type_of(res.headers) == "map" && "server" in res.headers { "" + res.headers["server"] } else { "" };
+      res.status > 0 && ereg("(?i)avtech", s)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "AVTECH device web interface exposed"
+        description: "The Server header on port {{port}} names Avtech: an AVTECH IP camera, NVR or DVR web interface is reachable."
+        remediation: "Restrict access to the device web interface to trusted administration networks and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The Server header on port {{port}} contains Avtech"
+      stop: true

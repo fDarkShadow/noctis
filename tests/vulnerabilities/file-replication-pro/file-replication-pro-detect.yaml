@@ -1,0 +1,86 @@
+# File Replication Pro Management Console detection (no CVE)
+#
+# File Replication Pro (a file replication / backup product) serves a web management console login page on TCP 9100.
+#
+# Detection (QoD 70, read-only): GET /Login.jsp must return HTTP 200 with "FileReplicationPro Management Console<". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_file_replica_pro_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: ccd5f737-0185-4b22-af1e-6cadfc006d58
+name: "File Replication Pro Management Console detection"
+description: |
+  Detects the File Replication Pro Management Console web interface.
+
+  This check requests /Login.jsp and reports the product when the reply is HTTP 200 and carries "FileReplicationPro Management Console<", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["file-replication-pro", "detection", "service-detection", "web"]
+services: [http, https]
+ports: [9100]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("FileReplicationPro Management Console<") && ctl.status > 0 && !(c.contains("FileReplicationPro Management Console<")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "File Replication Pro Management Console detection"
+        description: "/Login.jsp returned the File Replication Pro Management Console page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict the management console (default TCP 9100) to the administrators that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Login.jsp returned HTTP 200 with the File Replication Pro Management Console markers; a random absent path did not"
+      stop: true

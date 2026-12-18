@@ -1,0 +1,10 @@
+---
+- name: "ibm-security-identity-manager-detect — IBM Security Identity Manager web interface detection"
+  hosts: isim_detect
+  gather_facts: false
+  vars:
+    cve_id: "ibm-security-identity-manager-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-isim/ibm-security-identity-manager-detect.yaml"
+  roles:
+    - common_docker

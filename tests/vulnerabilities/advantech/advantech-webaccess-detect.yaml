@@ -1,0 +1,69 @@
+# Advantech WebAccess detection — no CVE
+#
+# Advantech WebAccess (SCADA / HMI web portal) serves its start page at /broadWeb/bwRoot.asp, which names the
+# product and, in most builds, carries the build number.
+#
+# Detection (QoD 70): GET /broadWeb/bwRoot.asp; a 2xx reply whose body contains "Advantech WebAccess" identifies
+# the product. The build is read from "Software Build : <n>", else from the class=e5 or class="version" element.
+#
+# Ported from OpenVAS/Greenbone NVT gb_advantech_webaccess_detect.nasl (GPL-2.0-only).
+# Differences: the status code is checked.
+uid: 21878126-06be-4b7c-9a80-293c1303ef7c
+name: "Advantech WebAccess web portal detected"
+description: |
+  An Advantech WebAccess web portal is reachable from the scanner. Its start page /broadWeb/bwRoot.asp names
+  the product and usually shows the build number, which identifies the software and shows that the SCADA
+  portal is exposed to this network.
+
+  The test sends one GET request for /broadWeb/bwRoot.asp and reports the product when the reply is a 2xx
+  page that contains "Advantech WebAccess". The build is reported when the page shows one. Nothing is written
+  or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [advantech, webaccess, scada, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.advantech.com/"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/broadWeb/bwRoot.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let hit = page.status >= 200 && page.status < 300 && b.contains("Advantech WebAccess");
+      let v = "unknown";
+      let m = eregmatch("Software Build : ([0-9.-]+)", b);
+      if type_of(m) != "array" || m.len() < 2 { m = eregmatch("class=e5>.*: ([0-9.-]+)", b); }
+      if type_of(m) != "array" || m.len() < 2 { m = eregmatch("class=\"version\">.*: ([0-9.-]+)", b); }
+      if hit && type_of(m) == "array" && m.len() > 1 { v = m[1]; }
+      #{ hit: hit, version: v }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Advantech WebAccess web portal detected"
+        description: "/broadWeb/bwRoot.asp returned a page naming Advantech WebAccess: the SCADA web portal is reachable."
+        remediation: "Restrict access to the WebAccess web portal to the networks and operators that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /broadWeb/bwRoot.asp returned an Advantech WebAccess page (build {{res.version}}) on port {{port}}"
+      stop: true

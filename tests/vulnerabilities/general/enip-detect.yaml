@@ -1,0 +1,56 @@
+# EtherNet/IP service exposed (TCP 44818)
+#
+# An EtherNet/IP device answers the encapsulation command ListIdentity (0x0063) with an identity item (type 0x000C)
+# giving its vendor, product name and serial number. Its presence shows that an industrial automation device (PLC,
+# drive, I/O module...) accepts CIP traffic from the network.
+#
+# Detection (QoD 70, read-only): send the 24-byte ListIdentity request to the EtherNet/IP service (also tried on
+# TCP 44818 whatever the discovered service name) and require a ListIdentity reply carrying an identity item.
+#
+# Ported from OpenVAS/Greenbone NVT gb_ethernetip_tcp_detect.nasl (GPL-2.0-only).
+uid: d02e4872-6e5d-4daf-b525-deb0ae251b9e
+name: "EtherNet/IP service exposed (TCP 44818)"
+description: |
+  An EtherNet/IP service is reachable on the network. EtherNet/IP carries the Common Industrial Protocol over
+  Ethernet and is used to manage PLCs, robots, drives, sensors and other industrial machines, usually without any
+  authentication.
+
+  This check sends the read-only ListIdentity encapsulation command and reports the issue when the service answers
+  with a ListIdentity reply that holds an identity item. Nothing else is sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [ethernet-ip, enip, cip, scada, ics, exposure]
+services: [enip]
+ports: [44818]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.odva.org/technology-standards/key-technologies/ethernet-ip/"
+# Source: OpenVAS/Greenbone NASL gb_ethernetip_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: list-identity
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # command 0x0063, length 0, session 0, status 0, sender context 8 bytes, options 0
+    send_hex: "630000000000000000000000000000000000000000000000"
+    store_as: enip
+
+  - id: report
+    action: match
+    source: enip.response_hex
+    # command 0x0063, status 0, then one or more items, the first of type 0x000C (identity)
+    pattern: "^6300[0-9a-f]{12}00000000[0-9a-f]{24}[0-9a-f]{2}000c00"
+    condition: "enip.connected == true && type_of(enip.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "EtherNet/IP service exposed (TCP 44818)"
+        description: "The TCP service answered an EtherNet/IP ListIdentity request with an identity item, which shows that an EtherNet/IP device is reachable from the network."
+        remediation: "Restrict TCP/UDP 44818 and 2222 to the engineering stations and controllers that need them and do not expose industrial devices to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "EtherNet/IP ListIdentity reply (hex): {{enip.response_hex}}"

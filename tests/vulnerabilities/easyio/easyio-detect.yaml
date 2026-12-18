@@ -1,0 +1,90 @@
+# EasyIO controller detection (no CVE)
+#
+# EasyIO building-automation controllers serve a CPT Graphics sign-in page at /sdcard/cpt/app/signin.php. A reachable
+# page tells anyone on the network that a building controller is exposed.
+#
+# Detection (QoD 70, read-only): GET /sdcard/cpt/app/signin.php must return HTTP 200 with the title
+# "Signin CPT Graphics". Control: a random absent .php page in the same folder must not return that title (a server
+# answering every path with the page is not reported). Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_EasyIO_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request.
+uid: 552e967b-c22a-44d1-80b1-63053c3f6fe2
+name: "EasyIO controller sign-in page exposed"
+description: |
+  The CPT Graphics sign-in page of an EasyIO building-automation controller is reachable from the scanner. It
+  identifies the controller and its web interface to anyone on the network.
+
+  This check requests /sdcard/cpt/app/signin.php and reports the controller when the reply is HTTP 200 and carries the
+  title "Signin CPT Graphics", while a request for a random absent .php page in the same folder does not. Nothing is
+  written or changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [easyio, building-automation, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/sdcard/cpt/app/signin.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/sdcard/cpt/app/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("<title>Signin CPT Graphics</title>")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "<title>Signin CPT Graphics</title>";
+      #{ ok: r.status == 200 && b.contains(t) && ctl.status > 0 && !c.contains(t) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EasyIO controller sign-in page exposed"
+        description: "/sdcard/cpt/app/signin.php returned the CPT Graphics sign-in page, while a random absent page did not: an EasyIO controller web interface is reachable."
+        remediation: "Restrict access to the controller web interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /sdcard/cpt/app/signin.php returned HTTP 200 with the title Signin CPT Graphics; a random absent page did not"
+      stop: true

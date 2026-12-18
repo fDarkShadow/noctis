@@ -1,0 +1,76 @@
+# Internet Printing Protocol (IPP) service exposed (no CVE)
+#
+# The Internet Printing Protocol (IPP, RFC 8011) runs over HTTP, by default on TCP 631 (CUPS and most network
+# printers). A server that answers an anonymous Get-Printer-Attributes operation exposes its printer description
+# (name, make and model, state) to the network.
+#
+# Detection (QoD 70, read-only): one HTTP/1.0 POST of an IPP Get-Printer-Attributes request (Content-Type
+# application/ipp). The reply must be HTTP 200 as application/ipp whose IPP status is successful (0x0000-0x0002),
+# whose request id is the one sent and whose attribute groups contain a "printer-" attribute. A server that merely
+# echoes the request carries operation 0x000b, not a successful status, and is not reported. Nothing is written.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ipp_detect.nasl (GPL-2.0-only);
+# improvements: the IPP status, request id and the HTTP reply type are checked.
+uid: fbe5b718-83ee-4731-bf78-5ffa08d46819
+name: "Internet Printing Protocol (IPP) service exposed"
+description: |
+  A server on this port answers the Internet Printing Protocol (IPP) and returns the attributes of its printer to an
+  anonymous client, which reveals the printer name, model and state to anyone on the network.
+
+  This check sends one IPP Get-Printer-Attributes request in an HTTP POST and reports the service when the reply is an
+  HTTP 200 application/ipp message with a successful IPP status, the request id sent and at least one printer attribute.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ipp, cups, printer, exposure, detection]
+services: [ipp, http, https]
+ports: [631]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "504f5354202f20485454502f312e300d0a486f73743a206c6f63616c686f73740d0a436f6e74656e742d547970653a206170706c69636174696f6e2f6970700d0a436f6e74656e742d4c656e6774683a203130340d0a0d0a0101000b0000000101470012617474726962757465732d6368617273657400057574662d3848001b617474726962757465732d6e61747572616c2d6c616e67756167650002656e45000b7072696e7465722d75726900106970703a2f2f6c6f63616c686f73742f03"
+    store_as: ipp
+
+  - id: verdict
+    action: script
+    condition: "ipp.connected == true"
+    store_as: v
+    code: |
+      let hex = if type_of(ipp.response_hex) == "string" { tolower(ipp.response_hex) } else { "" };
+      let hdr = stridx(hex, "0d0a0d0a");
+      let ok = false;
+      if hdr > 0 && hdr % 2 == 0 && hex.starts_with("485454502f") {
+        let head = substr(hex, 0, hdr - 1);
+        let b = substr(hex, hdr + 8, strlen(hex) - 1);
+        let st = u16be(substr(b, 4, 7));
+        ok = ereg("^485454502f312e3[01]20323030", head)
+          && stridx(head, "6170706c69636174696f6e2f697070") > 0
+          && strlen(b) > 16
+          && substr(b, 0, 1) == "01" && st <= 2
+          && substr(b, 8, 15) == "00000001"
+          && stridx(b, "7072696e7465722d") > 0;
+      }
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "ipp.connected == true && v.ok"
+    on_match:
+      finding:
+        title: "Internet Printing Protocol (IPP) service exposed"
+        description: "The service answered an anonymous IPP Get-Printer-Attributes request with a successful application/ipp reply that carries printer attributes."
+        remediation: "Restrict the Internet Printing Protocol port to the networks that print, disable it where printing is not needed, and require authentication for administrative operations."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "IPP Get-Printer-Attributes returned HTTP 200 application/ipp with a successful status and printer attributes"
+      stop: true

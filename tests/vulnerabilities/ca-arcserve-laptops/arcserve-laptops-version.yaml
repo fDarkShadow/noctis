@@ -1,0 +1,67 @@
+# CA ARCserve Backup for Laptops and Desktops detection (TCP 1900)
+#
+# The server of CA ARCserve Backup for Laptops and Desktops (formerly CA XOsoft/BrightStor for Laptops) listens on
+# TCP 1900 and answers the length-prefixed text request "rxrGetServerVersion" with its version number.
+#
+# Detection (QoD 70, read-only): send that request and report the service when the reply holds a dotted
+# three-part version number. The version is shown in the finding.
+#
+# Ported from OpenVAS/Greenbone NVT arcserve_backup_detect.nasl (GPL-2.0-only).
+# Improvement over the NASL: the reply must be a length-prefixed frame (ten digits, like the request) that holds the
+# version, so SSH, HTTP or FTP banners that carry a version number on the same port, and a reflector that echoes
+# the request, are not reported.
+uid: 32382b67-6d37-4f77-aba1-9515facd8ab3
+name: "CA ARCserve Backup for Laptops and Desktops detection"
+description: |
+  The server of CA ARCserve Backup for Laptops and Desktops answers on TCP port 1900 to a version request and
+  discloses its version number, which tells an attacker the exact release of the backup server.
+
+  This check sends the request rxrGetServerVersion and reports the service when the reply is a length-prefixed
+  frame (ten digits, like the request) that holds a dotted three-part version number. The version is shown in the finding. Nothing is written to the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ca, arcserve, backup, version-disclosure, detection]
+services: [arcserve-laptops]
+ports: [1900]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL arcserve_backup_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {responses: []}
+
+  - id: version-request
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "3030303030303030313972787247657453657276657256657273696f6e0a"
+    store_as: ver
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = "";
+      if type_of(ver.responses) == "array" && ver.responses.len() > 0 { r = "" + ver.responses[0]; }
+      let m = eregmatch("^[0-9]{10}r?([0-9]+[.][0-9]+[.][0-9]+)", r);
+      #{ ok: m.len() > 1 && stridx(r, "rxrGetServerVersion") < 0, ver: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "CA ARCserve Backup for Laptops and Desktops detected"
+        description: "TCP port 1900 answered the version request with the version number {{v.ver}}: CA ARCserve Backup for Laptops and Desktops is running on this host."
+        remediation: "Restrict access to the ARCserve backup server port to the managed clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "rxrGetServerVersion reply held version {{v.ver}}"

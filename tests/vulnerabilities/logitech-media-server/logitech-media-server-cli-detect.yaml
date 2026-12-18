@@ -1,0 +1,73 @@
+# Logitech Media Server / SqueezeCenter CLI service detection (TCP 9090)
+#
+# Logitech Media Server (formerly SqueezeCenter / SlimServer) exposes a text command line interface on TCP port 9090.
+# The interface needs no authentication unless a password is configured, and answers "serverstatus" with a line made of
+# URL-encoded key:value pairs (version, uuid, library totals, player count).
+#
+# Detection (QoD 70, read-only): send "serverstatus" and require a reply line starting with "serverstatus", at least one
+# of the server markers (lastscan, version, uuid, player count) and at least one of the library totals (albums, artists,
+# genres, songs). The version is taken from the reply. No setting of the server is changed.
+#
+# Ported from OpenVAS/Greenbone NASL gb_logitech_media_server_cli_detect.nasl (GPL-2.0-only).
+uid: b5c50de4-c915-47dd-96b9-f9372755cc86
+name: "Logitech Media Server CLI service detected (TCP)"
+description: |
+  A Logitech Media Server (SqueezeCenter) command line interface answers on a TCP port (9090 by default). The interface
+  lets any client on the network query the server and, with further commands, control its players and library unless a
+  password is set.
+
+  This check sends the "serverstatus" command and reports the service when the reply starts with "serverstatus" and
+  carries both a server marker (lastscan, version, uuid or player count) and a library total (albums, artists, genres or
+  songs). The server version found in the reply is included in the finding. No setting is changed on the server.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [logitech, squeezecenter, media-server, cli, detection]
+services: [squeezecenter-cli]
+ports: [9090]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://lyrion.org/"
+# Source: OpenVAS/Greenbone NASL gb_logitech_media_server_cli_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-cli
+    action: set_var
+    var_name: cli
+    var_value: {connected: false}
+
+  - id: status
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: ["serverstatus"]
+    line_ending: "\r\n"
+    timeout_secs: 5
+    store_as: cli
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if cli.connected == true && type_of(cli.responses) == "array" && cli.responses.len() > 0 { cli.responses[0] } else { "" };
+      let head = ereg("^serverstatus[ \t]+", r);
+      let srv = r.contains(" lastscan%3A") || r.contains(" version%3A") || r.contains(" uuid%3A") || r.contains("player%20count%3A");
+      let lib = r.contains(" info%20total%20albums%3A") || r.contains(" info%20total%20artists%3A") || r.contains(" info%20total%20genres%3A") || r.contains(" info%20total%20songs%3A");
+      let m = eregmatch("version%3A([0-9.]+) ", r);
+      #{ ok: head && srv && lib, version: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "Logitech Media Server CLI service detected (TCP)"
+        description: "The TCP service answered the serverstatus command with a Logitech Media Server status line, so the server command line interface is reachable from the network."
+        remediation: "Restrict the command line interface port (9090) to trusted hosts with a firewall and set a CLI password in the server settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "serverstatus reply identifies a Logitech Media Server CLI, version: {{v.version}}"

@@ -30,7 +30,8 @@ fn parse_feed(raw: &str) -> std::result::Result<TestDef, serde_saphyr::Error> {
     let options = serde_saphyr::options! {
         strict_booleans: true,
         leading_zero_numbers_as_strings: true,
-        underscored_numbers_as_strings: true,
+        allow_numeric_underscores: false,
+        lowercase_radix_prefixes_only: true,
     };
     serde_saphyr::from_str_with_options(raw, options)
 }

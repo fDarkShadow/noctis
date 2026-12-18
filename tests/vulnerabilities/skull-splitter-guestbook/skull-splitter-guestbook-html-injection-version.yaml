@@ -1,0 +1,78 @@
+# Skull-Splitter PHP Guestbook HTML injection (versions before 2.3) (no CVE)
+#
+# Skull-Splitter's PHP Guestbook up to 2.2 does not filter HTML in guestbook entries, so entries can carry markup that
+# runs in the browser of whoever views the guestbook.
+#
+# Detection (QoD 70, read-only version check): GET <dir>/guestbook.php under /guestbook and the web root. The page
+# must answer 200 and its footer must read "Powered by ... Skull-Splitter's PHP Guestbook <version>" with a version
+# of 0.x, 1.x or 2.0 to 2.2. No entry is posted; the finding rests on the version printed by the application.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/skullsplitter_html_injection.nasl (OID 1.3.6.1.4.1.25623.1.0.18265,
+# GPL-2.0-only). No CVE is assigned. Difference: status 200 is required.
+uid: d6982b1e-8938-4ee0-bca1-d95e76bba15a
+name: "Skull-Splitter PHP Guestbook version affected by HTML injection"
+description: |
+  Skull-Splitter's PHP Guestbook up to version 2.2 does not filter HTML in guestbook entries, so a visitor can store
+  markup that runs in the browser of whoever views the guestbook.
+
+  The test requests guestbook.php under /guestbook and the web root and reports the finding when the page answers
+  200 and its footer names Skull-Splitter's PHP Guestbook in version 0.x, 1.x or 2.0 to 2.2. It is a version check: no
+  entry is posted and nothing is written.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [skull-splitter, guestbook, php, xss, html-injection, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.skull-splitter.de/"
+  # Greenbone/OpenVAS NASL pre2008/skullsplitter_html_injection.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/guestbook", ""]
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: ""
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/guestbook.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: extract
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let m = if page.status == 200 { eregmatch("Powered by[^\\r\\n]*Skull-Splitter's PHP Guestbook ([01]\\.[0-9.]*|2\\.[0-2])(?:[^0-9]|$)", b) } else { [] };
+      #{ v: if m.len() > 1 { m[1] } else { "" } }
+    store_as: found
+
+  - id: report
+    action: match
+    source: found.v
+    pattern: "^.+$"
+    condition: 'found.v != ""'
+    on_match:
+      finding:
+        title: "Skull-Splitter PHP Guestbook version affected by HTML injection"
+        description: "{{dir}}/guestbook.php on port {{port}} identifies itself as Skull-Splitter's PHP Guestbook {{found.v}}, a release (up to 2.2) that does not filter HTML in guestbook entries. This is a version check: no entry was posted."
+        remediation: "Upgrade Skull-Splitter's PHP Guestbook to a release later than 2.2 or remove it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/guestbook.php on port {{port}} printed Skull-Splitter's PHP Guestbook {{found.v}}"
+      stop: true

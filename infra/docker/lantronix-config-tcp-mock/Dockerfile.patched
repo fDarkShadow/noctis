@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV LANTRONIX_CFG_MODE=patched
+EXPOSE 30718
+CMD ["python3", "/app/server.py"]

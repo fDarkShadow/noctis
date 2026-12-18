@@ -1,0 +1,10 @@
+---
+- name: "ibm-informix-detect — IBM Informix database server detection"
+  hosts: ifxd_detect
+  gather_facts: false
+  vars:
+    cve_id: "ibm-informix-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/informix/ibm-informix-detect.yaml"
+  roles:
+    - common_docker

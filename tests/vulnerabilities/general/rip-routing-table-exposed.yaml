@@ -1,0 +1,89 @@
+# RIP service answers an unauthenticated routing table request (UDP 520)
+#
+# The Routing Information Protocol (RFC 1058 / RFC 2453) lets any host ask a router for its whole routing table: a
+# request whose single entry has address family 0 and metric 16 is answered with the table. The probe sends exactly that
+# request (RIP command 1, version 1) from an ephemeral UDP port, then from source port 520 when nothing came back
+# (some implementations only answer a client on the RIP port). A reply counts when it is a RIP response (command 2,
+# version 1 or 2) whose length is a whole number of 20-byte route entries with at least one entry. Nothing is announced,
+# so no route is injected or changed.
+#
+# Ported from OpenVAS/Greenbone NVT rip_poison.nasl (GPL-2.0-only). The NVT goes further and injects a bogus route for
+# a documentation address to prove the routing table can be poisoned; that write is deliberately not performed: the
+# response to the table request already shows that the router speaks RIP to arbitrary hosts, which is what makes
+# poisoning possible. A table answered over RIPv2 with a leading authentication entry is still reported (the request
+# itself needed no password).
+uid: 7c4e91d2-5b3a-4f08-b6d1-2a9f0e8c3d57
+name: "RIP routing table readable without authentication (UDP)"
+description: |
+  A host answers Routing Information Protocol requests from arbitrary clients with its routing table. A router that
+  accepts and sends RIP to any host on the network can be fed false routes by an attacker on the same segment
+  (route poisoning), redirecting or black-holing traffic, and the table it returns discloses the internal network
+  layout.
+
+  The check sends a RIP request for the whole routing table (command 1, version 1, address family 0, metric 16) and
+  reports the service when the reply is a RIP response made of 20-byte route entries. No route is announced or
+  changed.
+cves: []
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [rip, routing, udp, exposure]
+services: [route, rip, router]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2453"
+# Source: OpenVAS/Greenbone NASL pre2008/rip_poison.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: { responded: false }
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: { responded: false }
+
+  - id: request
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "010100000000000000000000000000000000000000000010"
+    timeout_secs: 3
+    store_as: a
+
+  - id: request-520
+    action: udp_probe
+    port: "{{port}}"
+    source_port: 520
+    send_hex: "010100000000000000000000000000000000000000000010"
+    timeout_secs: 3
+    condition: "!a.responded"
+    store_as: b
+
+  # RIP response: command 2, version 1 or 2, then 20-byte entries (length 4 + 20 * n, n >= 1).
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ha = if type_of(a.response_hex) == "string" { a.response_hex } else { "" };
+      let hb = if type_of(b.response_hex) == "string" { b.response_hex } else { "" };
+      let h = if strlen(ha) > 0 { ha } else { hb };
+      let n = strlen(h) / 2;
+      let ok = n >= 24 && (n - 4) % 20 == 0 && substr(h, 0, 1) == "02" && (substr(h, 2, 3) == "01" || substr(h, 2, 3) == "02") && n <= 504;
+      #{ ok: ok, entries: if ok { (n - 4) / 20 } else { 0 }, ver: if ok { substr(h, 2, 3) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ver
+    pattern: "^0[12]$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RIP routing table readable without authentication (UDP)"
+        description: "The UDP service answered a RIP whole-table request with a RIP response of route entries, so the host speaks RIP to arbitrary clients and discloses its routing table."
+        remediation: "Disable RIP on interfaces that do not need it, enable RIPv2 authentication, use passive interfaces and filter UDP port 520 from untrusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RIP response version {{v.ver}} with {{v.entries}} route entries"

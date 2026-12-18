@@ -1,0 +1,96 @@
+# Mitel Enterprise Manager web interface detection (no CVE)
+#
+# Mitel (MiVoice) Enterprise Manager serves its administration login page on /LoginPage.do (TCP 9090 by default);
+# exposing the management interface aids fingerprinting.
+#
+# Detection (QoD 70, read-only): POST /LoginPage.do with the form body supportedBrowser=yes must return HTTP 200 with
+# a <title> starting with "Enterprise Manager" or "MiVoice Enterprise Manager" and either the
+# enterprise_manager_administrator_guide.htm link or the text "Mitel Networks". Control: the same POST to a random
+# absent .do path must not carry that title. Nothing is sent but two requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mitel_enterprise_manager_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 0a31729e-9acf-4487-9422-f5d722c419ae
+name: "Mitel Enterprise Manager web interface detection"
+description: |
+  Detects the Mitel (MiVoice) Enterprise Manager administration web interface.
+
+  This check posts the form field supportedBrowser=yes to /LoginPage.do and reports the product when the reply is
+  HTTP 200 with an Enterprise Manager page title and a Mitel marker (the administrator guide link or the text
+  "Mitel Networks"), while the same request to a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["mitel", "enterprise-manager", "detection"]
+services: [http, https]
+ports: [9090]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/LoginPage.do"
+    port: "{{port}}"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "supportedBrowser=yes"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/{{rnd.name}}.do"
+    port: "{{port}}"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "supportedBrowser=yes"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "<title>(MiVoice )?Enterprise Manager";
+      #{ ok: r.status == 200 && ereg(t, b) && (b.contains("enterprise_manager_administrator_guide.htm") || b.contains("Mitel Networks")) && ctl.status > 0 && !ereg(t, c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Mitel Enterprise Manager web interface detection"
+        description: "POST /LoginPage.do returned the Mitel Enterprise Manager login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the management interface to the administration networks and keep Enterprise Manager up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /LoginPage.do returned HTTP 200 with an Enterprise Manager title and a Mitel marker; a random absent path did not"
+      stop: true

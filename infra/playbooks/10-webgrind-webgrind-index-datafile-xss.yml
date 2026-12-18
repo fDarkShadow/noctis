@@ -1,0 +1,10 @@
+---
+- name: "webgrind index.php dataFile cross-site scripting"
+  hosts: webgrind_index_xss
+  gather_facts: false
+  vars:
+    cve_id: "webgrind-index-datafile-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webgrind/webgrind-index-datafile-xss.yaml"
+  roles:
+    - common_docker

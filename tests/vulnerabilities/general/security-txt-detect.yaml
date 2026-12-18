@@ -1,0 +1,97 @@
+# security.txt detection — no CVE
+#
+# A web server may publish a security.txt file (RFC 9116) with contact details for security
+# researchers. Detection (QoD 70): /.well-known/security.txt, then the legacy /security.txt,
+# must answer HTTP 200 with a text/plain Content-Type and a body that has an "Expires:" or
+# "Contact:" field at the start of a line. The well-known file wins when both exist.
+#
+# Ported from OpenVAS/Greenbone NVT 2024/gb_security_txt_detect.nasl (GPL-2.0-only).
+uid: c9994a0e-fc1a-4231-8d7c-c102ef96c20b
+name: "security.txt file published"
+description: |
+  The web server publishes a security.txt file (RFC 9116), which tells security researchers
+  how to contact the site operators. This is informational: the file is meant to be public,
+  and the finding records where it is and which contact it names.
+
+  The test requests /.well-known/security.txt and then the legacy location /security.txt. A
+  file is reported when the reply is HTTP 200 with a text/plain Content-Type and a line that
+  starts with "Contact:" or "Expires:". The well-known file is reported when both exist.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [security-txt, rfc9116, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc9116"
+
+steps:
+  - id: init-w
+    action: set_var
+    var_name: w
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: wellknown
+    action: http_request
+    method: GET
+    path: "/.well-known/security.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: w
+
+  - id: legacy
+    action: http_request
+    method: GET
+    path: "/security.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: verdict
+    action: script
+    code: |
+      let out = #{ hit: false, url: "", fields: "" };
+      for pair in [["/.well-known/security.txt", w], ["/security.txt", l]] {
+        let r = pair[1];
+        if out.hit { continue; }
+        if r.status != 200 || type_of(r.body) != "string" { continue; }
+        let ct = if "content-type" in r.headers { tolower(r.headers["content-type"]) } else { "" };
+        if !ct.starts_with("text/plain") { continue; }
+        let f = [];
+        for line in r.body.split("\n") {
+          let t = tolower(line);
+          t.trim();
+          if t.starts_with("contact:") { f.push("Contact"); }
+          if t.starts_with("expires:") { f.push("Expires"); }
+        }
+        if f.len() > 0 { out = #{ hit: true, url: pair[0], fields: f[0] }; }
+      }
+      out
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "security.txt file published"
+        description: "A security.txt file with security contact details is served."
+        remediation: "No action needed if the file is intended. Keep its Contact and Expires fields current."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{res.url}} answered 200 text/plain with a {{res.fields}} field"
+      stop: true

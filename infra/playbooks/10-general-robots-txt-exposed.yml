@@ -1,0 +1,10 @@
+---
+- name: "robots-txt-exposed — robots.txt file present on the web server"
+  hosts: robots_txt
+  gather_facts: false
+  vars:
+    cve_id: "robots-txt-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/robots-txt-exposed.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,102 @@
+# Microsoft Exchange Outlook Web App (OWA) logon page detected (no CVE)
+#
+# Microsoft Exchange Outlook Web App / Outlook Web Access serves its logon page at /owa/auth/logon.aspx (often reached through a redirect from /owa).
+#
+# Detection (QoD 70, read-only): GET /owa/auth/logon.aspx must return HTTP 200 with at least two Outlook Web App markers (page title, "signInHeader" class,
+# OwaPage comment, Microsoft copyright line, themes href, or an X-OWA-Version header; redirects are followed).
+# Control: a random absent path must
+# not carry two of them (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microsoft_exchange_outlook_web_app_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 372e127d-eed3-4b1a-ba22-2f725082c656
+name: "Microsoft Exchange Outlook Web App (OWA) logon page detected"
+description: |
+  A Microsoft Exchange Outlook Web App (Outlook Web Access) logon page is reachable from the scanner, which reveals the mail server product on this network.
+
+  This check requests /owa/auth/logon.aspx and reports the product when the reply is HTTP 200 and carries at least two Outlook Web App markers (page title, "signInHeader" class, OwaPage comment, Microsoft copyright line, themes link or X-OWA-Version header), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["exchange", "owa", "outlook-web-app", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/owa/auth/logon.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: true
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hits = |t, hdr| {
+        let n = 0;
+        if ereg("Microsoft Corporation\\.\\s+All rights reserved", t) { n += 1; }
+        if ereg("<title>[^<]*Outlook Web ?App[^<]*</title>", t) { n += 1; }
+        if ereg("<title>Outlook</title>", t) { n += 1; }
+        if ereg("<title>Microsoft Exchange - Outlook Web Access</title>", t) { n += 1; }
+        if hdr { n += 1; }
+        if ereg("class=\"signInHeader\">Outlook", t) { n += 1; }
+        if ereg("OwaPage = ASP\\.auth_logon_aspx", t) { n += 1; }
+        if ereg(" href=\"/owa/(auth/)?[0-9.]+/themes/(resources|base)/", t) { n += 1; }
+        n
+      };
+      let hdr = r.status > 0 && r.headers.contains("x-owa-version");
+      let n = hits.call(b, hdr);
+      let nc = hits.call(c, false);
+      #{ ok: r.status == 200 && n >= 2 && ctl.status > 0 && nc < 2, hits: n }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft Exchange Outlook Web App (OWA) logon page detected"
+        description: "/owa/auth/logon.aspx returned the Outlook Web App logon page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /owa/auth/logon.aspx returned HTTP 200 with the Outlook Web App logon markers; a random absent path did not"
+      stop: true

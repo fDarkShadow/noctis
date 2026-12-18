@@ -1,0 +1,72 @@
+# HTTP security response headers inventory (no CVE)
+#
+# Reports which well-known security response headers the web server sends, with their values. The missing-header
+# findings stay in general/http-security-headers.yaml; this feed is the inventory side (present headers only).
+#
+# Detection (QoD 70, read-only): one GET / ; the finding fires when the reply carries at least one of the
+# known headers. The header names and values are listed in the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_http_security_headers_detect.nasl (GPL-2.0-only);
+# improvement: the present headers are only reported when the server answered with a status line.
+uid: d5b160c6-eeb4-4d22-bf40-65af0989a60c
+name: "HTTP security response headers inventory"
+description: |
+  Requests / once and lists which of the common HTTP security response headers the server sends, together with
+  their values: Strict-Transport-Security, X-Frame-Options, X-XSS-Protection, X-Content-Type-Options, Content-Security-Policy, X-Permitted-Cross-Domain-Policies, Referrer-Policy, Feature-Policy, Permissions-Policy, Document-Policy, Cross-Origin-Embedder-Policy, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy, Expect-CT, Public-Key-Pins, Clear-Site-Data. A finding is reported when at least one of them is present, and its evidence names every
+  header found. Nothing is written or changed on the target. Missing headers are reported by the separate
+  missing-security-headers check.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [http, headers, hardening, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let known = ["Strict-Transport-Security", "X-Frame-Options", "X-XSS-Protection", "X-Content-Type-Options", "Content-Security-Policy", "X-Permitted-Cross-Domain-Policies", "Referrer-Policy", "Feature-Policy", "Permissions-Policy", "Document-Policy", "Cross-Origin-Embedder-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Resource-Policy", "Expect-CT", "Public-Key-Pins", "Clear-Site-Data"];
+      let found = [];
+      if r.status > 0 {
+        for n in known {
+          let k = tolower(n);
+          if r.headers.contains(k) {
+            found.push(n + ": " + r.headers[k]);
+          }
+        }
+      }
+      #{ n: found.len(), text: found }
+
+  - id: report
+    action: match
+    source: v.n
+    pattern: "^[1-9]"
+    condition: "v.n > 0"
+    on_match:
+      finding:
+        title: "HTTP security response headers inventory"
+        description: "The web server answered GET / with at least one known security response header; the evidence lists them."
+        remediation: "No action is required for headers that are present. Review the values against your policy and add the headers that are missing."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Security headers sent by GET /: {{v.text}}"
+      stop: true

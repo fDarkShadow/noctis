@@ -1,0 +1,10 @@
+---
+- name: "phpwebsite-fckeditor-custom-xss — phpWebSite FCKeditor custom.php reflected XSS"
+  hosts: phpwebsite_fckeditor_custom_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpwebsite-fckeditor-custom-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpwebsite/phpwebsite-fckeditor-custom-xss.yaml"
+  roles:
+    - common_docker

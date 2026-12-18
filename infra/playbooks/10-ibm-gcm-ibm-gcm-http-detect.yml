@@ -1,0 +1,10 @@
+---
+- name: "ibm-gcm-http-detect — IBM Global Console Manager (GCM) web interface detected"
+  hosts: gcmd_detect
+  gather_facts: false
+  vars:
+    cve_id: "ibm-gcm-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-gcm/ibm-gcm-http-detect.yaml"
+  roles:
+    - common_docker

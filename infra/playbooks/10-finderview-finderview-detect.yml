@@ -1,0 +1,10 @@
+---
+- name: "FinderView detection"
+  hosts: finderview_detect
+  gather_facts: false
+  vars:
+    cve_id: "finderview-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/finderview/finderview-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,110 @@
+# Gate One web terminal detection (no CVE)
+#
+# Gate One (Liftoff Software) is an HTML5 terminal emulator and SSH client served over HTTP(S). Its /auth endpoint
+# hands out a gateone_user session cookie and the front page then carries the GateOne.init() bootstrap.
+#
+# Detection (QoD 70, read-only): GET /auth?next=%2F must answer with a gateone_user cookie; GET / sent with that
+# cookie must return HTTP 200 containing both id="gateone" and GateOne.init(). Control: a random absent path requested
+# with the same cookie must not contain id="gateone" (a server answering every path with the page is not reported).
+# Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_gate_one_http_detect.nasl (GPL-2.0-only); the /auth request is made over a raw
+# socket so every Set-Cookie header of the reply is visible; improvements: an HTTP 200 requirement and an absent-path
+# control request.
+uid: c86b80aa-3f33-4f83-b8aa-97cec2e78f24
+name: "Gate One web terminal detection"
+description: |
+  Detects the Gate One HTML5 terminal and SSH client from its web interface.
+
+  This check requests /auth?next=%2F, takes the gateone_user session cookie the application issues, and requests the
+  front page with that cookie. The product is reported when the page is served with the Gate One bootstrap markers,
+  while a random absent path requested with the same cookie does not carry them. Nothing is written or changed on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["gate-one", "terminal", "ssh", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-pg
+    action: set_var
+    var_name: pg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: auth
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /auth?next=%2F HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: authr
+
+  - id: cookie
+    action: script
+    store_as: ck
+    code: |
+      let b = if type_of(authr.banner) == "string" { authr.banner } else { "" };
+      let m = eregmatch("gateone_user=[^;\\r\\n ]+", b);
+      if m.len() > 0 { m[0] } else { "" }
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "ck != \"\""
+    headers:
+      Cookie: "{{ck}}"
+    store_as: pg
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "ck != \"\""
+    headers:
+      Cookie: "{{ck}}"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(pg.body) == "string" { pg.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: pg.status == 200 && b.contains("id=\"gateone\"") && b.contains("GateOne.init()") && ctl.status > 0 && !c.contains("id=\"gateone\"") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Gate One web terminal detection"
+        description: "The front page of the Gate One web terminal was served after the application issued its session cookie, while a random absent path did not carry the markers: the product is reachable."
+        remediation: "Restrict access to the Gate One web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / with the gateone_user cookie returned HTTP 200 with id=\"gateone\" and GateOne.init(); a random absent path did not"
+      stop: true

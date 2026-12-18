@@ -1,0 +1,92 @@
+# Arkeia backup server (arkeiad, TCP 617) exposed
+#
+# The Arkeia Network Backup agent/server daemon arkeiad listens on TCP 617 and answers a connection request from any
+# client with a framed reply whose header is 00 60 00 04. A client on the network can therefore identify the
+# backup service and start talking its protocol.
+#
+# Detection (QoD 70, read-only): on one connection, send the arkeiad connection request (ARKADMIN login frame) and
+# then a short status frame; both replies must begin with the arkeiad reply header 00 60 00 04.
+#
+# Ported from OpenVAS/Greenbone NVT gb_arkeia_virtual_appliance_detect_617.nasl (GPL-2.0-only), first two exchanges;
+# the version query of the original is not sent.
+uid: c1e23c4e-4689-42f6-9d87-23db9ae85332
+name: "Arkeia backup service (arkeiad) exposed (TCP 617)"
+description: |
+  An Arkeia Network Backup daemon (arkeiad) answers on TCP 617 to protocol frames from any client. The service
+  identifies itself by its framed replies, which shows that the backup system is reachable from the network.
+
+  This check opens one connection, sends the arkeiad connection request and a status frame, and reports the issue
+  when both replies carry the arkeiad reply header. No backup data is read and nothing is changed.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [arkeia, backup, arkeiad, exposure]
+services: [arkeiad]
+ports: [617]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.arkeia.com/"
+# Source: OpenVAS/Greenbone NASL gb_arkeia_virtual_appliance_detect_617.nasl (GPL-2.0-only)
+
+steps:
+  - id: init
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: ark
+    tls: false
+    timeout_secs: 5
+    store_as: c
+
+  - id: connect-request
+    action: tcp_send
+    handle: ark
+    send_hex: "0041000000000073000000000000000000000000c0a8027400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007402a8c041524b41444d494e00726f6f7400726f6f74000000342e332e302d310000000000000000000000"
+    condition: "c.connected == true"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: status-request
+    action: tcp_send
+    handle: ark
+    send_hex: "007300000000000c320000000000000000000000"
+    condition: "r1.responded == true && type_of(r1.response_hex) == \"string\" && r1.response_hex.starts_with(\"00600004\")"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: ark
+
+  - id: verdict
+    action: script
+    store_as: ok
+    code: |
+      let a = if type_of(r1.response_hex) == "string" { r1.response_hex } else { "" };
+      let b = if type_of(r2.response_hex) == "string" { r2.response_hex } else { "" };
+      a.starts_with("00600004") && b.starts_with("00600004")
+
+  - id: finding
+    action: match
+    source: r1.response_hex
+    pattern: "^00600004"
+    condition: "ok"
+    on_match:
+      finding:
+        title: "Arkeia backup service (arkeiad) exposed (TCP 617)"
+        description: "The TCP service answered the arkeiad connection request and a status frame with the arkeiad reply header 00 60 00 04, so an Arkeia backup daemon is reachable from this network."
+        remediation: "Restrict TCP 617 to the backup server and its clients with a firewall and keep the Arkeia software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "arkeiad replies (hex): {{r1.response_hex}} / {{r2.response_hex}}"

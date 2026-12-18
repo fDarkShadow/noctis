@@ -1,0 +1,75 @@
+# Asterisk PBX SIP guest access enabled
+#
+# An Asterisk server that allows guest SIP calls (allowguest=yes) accepts an INVITE from an unauthenticated
+# caller and goes on to look the called extension up instead of asking for credentials, so anyone who can reach
+# the SIP port can place calls through the PBX's dial plan.
+#
+# Detection (QoD 70, read-only): send one SIP INVITE over UDP to a made-up peer (NotExistingPeer<n>@<target>)
+# from a made-up caller and report when the first reply is "100 Trying" or "404 Not Found" (the call was routed
+# instead of challenged with 401/407/403) and carries a Server header naming Asterisk. No call is established.
+#
+# Ported from OpenVAS/Greenbone NVT 2008/asterisk_pbx_guest_access_enabled.nasl (GPL-2.0-only).
+# Differences from the NASL: UDP only; the Via/From/Contact headers carry the target's address (the scanner's
+# own address is not known to a feed — the server answers the packet's source); the Server header is required
+# to name Asterisk (the NASL relies on a previous Asterisk detection).
+uid: b4e72c19-5d83-4a06-8f1e-9c3a7d2b6e50
+name: "Asterisk PBX SIP guest access enabled"
+description: |
+  The Asterisk PBX accepts SIP calls from unauthenticated callers (guest access), so the called extension is
+  looked up and routed without asking the caller for credentials.
+
+  This check sends one SIP INVITE over UDP from an unknown caller to a made-up peer and reports the issue when
+  the first reply is a "100 Trying" or "404 Not Found" response from a server that identifies itself as Asterisk,
+  instead of a 401, 403 or 407 challenge. No call is established.
+cves: []
+cvss: 3.5
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [asterisk, sip, voip, guest-access]
+services: [sip]
+ports: [5060]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2008/asterisk_pbx_guest_access_enabled.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ peer: "NotExistingPeer" + rand_int(100, 999), caller: "noctis" + rand_int(100, 999), callid: rand_int(100000, 999999) }
+
+  - id: init-inv
+    action: set_var
+    var_name: inv
+    var_value: {responded: false, response: ""}
+
+  - id: invite
+    action: udp_probe
+    port: "{{port}}"
+    send: "INVITE sip:{{sc.peer}}@{{target_host}} SIP/2.0\r\nVia: SIP/2.0/UDP {{target_host}}:{{port}};rport;branch=z9hG4bK{{sc.callid}}\r\nTo: <sip:{{sc.peer}}@{{target_host}}:{{port}}>\r\nFrom: <sip:{{sc.caller}}@{{target_host}}:{{port}}>;tag={{sc.callid}}\r\nCall-ID: {{sc.callid}}\r\nCSeq: {{sc.callid}} INVITE\r\nContact: <sip:{{sc.caller}}@{{target_host}}>\r\nContent-Length: 0\r\n\r\n"
+    timeout_secs: 5
+    store_as: inv
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(inv.response) == "string" { inv.response } else { "" };
+      let ok = inv.responded == true && (ereg("^SIP/2\\.0 (100 Trying|404 Not Found)", r)) && ereg("(?i)\\r\\nServer:[ \\t]*Asterisk", r);
+      #{ ok: ok, line: if ok { r.split("\r\n")[0] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Asterisk PBX SIP guest access enabled"
+        description: "An unauthenticated SIP INVITE for a non-existent peer was answered with '{{v.line}}' by an Asterisk server instead of an authentication challenge, so guest calls are accepted."
+        remediation: "Set allowguest=no in the [general] section of sip.conf so that unauthenticated callers are challenged."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SIP reply to an INVITE from an unknown caller: {{v.line}}"

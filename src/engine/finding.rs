@@ -166,6 +166,7 @@ mod tests {
             line_ending: None,
             handle: None,
             reserved_source_port: None,
+            source_port: None,
             window: None,
             duration_ms: None,
             community: None,

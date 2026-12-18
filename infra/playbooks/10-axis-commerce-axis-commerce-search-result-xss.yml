@@ -1,0 +1,10 @@
+---
+- name: "axis-commerce-search-result-xss — Axis Commerce XSS"
+  hosts: axc_grp
+  gather_facts: false
+  vars:
+    cve_id: "axis-commerce-search-result-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/axis-commerce/axis-commerce-search-result-xss.yaml"
+  roles:
+    - common_docker

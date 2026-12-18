@@ -1,0 +1,10 @@
+---
+- name: "cisco-prime-home-detect — Cisco Prime Home web interface detection"
+  hosts: cphd_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-prime-home-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-prime-home/cisco-prime-home-detect.yaml"
+  roles:
+    - common_docker

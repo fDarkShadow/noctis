@@ -1,0 +1,79 @@
+# File Alteration Monitor daemon (famd) exposed
+#
+# famd, the File Alteration Monitor, lets clients watch files and directories for changes. It is meant to serve the local
+# machine only (it can run on any free privileged port, and the option -L or "local_only" restricts it to loopback), so a
+# famd reachable over the network is an unnecessary exposure.
+#
+# Detection (QoD 70, read-only): send the FAM client hello frame (4-byte length 0x1a, then the "N0 500 500 sockmeister"
+# connect request) and require a framed reply: three zero bytes, a length byte equal to the rest of the reply, a "/" as the
+# first payload byte and a terminating NUL. Anything else is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT famd_detect.nasl (GPL-2.0-only).
+# The check keeps the NVT's framing test. Runs on ports whose service is unidentified, since famd can use any port.
+uid: 49d50e5a-019a-45bd-93a2-a38005af9fe9
+name: "File Alteration Monitor daemon (famd) running"
+description: |
+  Detects a File Alteration Monitor daemon (FAM/famd) answering on a TCP port.
+
+  The test sends the FAM connect request (a length-prefixed message announcing the client as "sockmeister") and reports the
+  service when the reply is a well-formed FAM frame: it starts with three zero bytes, its fourth byte is the length of the
+  remainder, the payload begins with "/" and ends with a NUL byte. No file or directory is watched and nothing is changed.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [famd, fam, exposure, legacy]
+services: [famd, fam, unknown]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://oss.sgi.com/projects/fam/"
+  - "OpenVAS/Greenbone NASL famd_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: fam
+    tls: false
+    timeout_secs: 3
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: fam
+    send_hex: "0000001a4e30203530302035303020736f636b6d65697374657200300a00"
+    condition: "conn.connected == true"
+    timeout_secs: 3
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: fam
+
+  - id: verdict
+    action: script
+    store_as: ok
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let l = strlen(h) / 2;
+      l >= 5 && l < 512 && substr(h, 0, 5) == "000000" && u8(substr(h, 6, 7)) == l - 4 && substr(h, 8, 9) == "2f" && substr(h, 2 * l - 2, 2 * l - 1) == "00"
+
+  - id: finding
+    action: match
+    source: reply.response_hex
+    pattern: "^000000[0-9a-f]{2}2f[0-9a-f]*00$"
+    condition: "ok"
+    on_match:
+      finding:
+        title: "File Alteration Monitor daemon (famd) running"
+        description: "The port answered the FAM connect request with a well-formed FAM frame: a File Alteration Monitor daemon is reachable and does not need to be exposed beyond the local machine."
+        remediation: "Restrict famd to the loopback interface (run it with -L or set local_only in /etc/fam.conf) and block its port from other hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "famd frame on port {{port}}: {{reply.response_hex}}"

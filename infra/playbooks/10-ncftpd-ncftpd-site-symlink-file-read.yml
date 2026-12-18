@@ -1,0 +1,10 @@
+---
+- name: "ncftpd-site-symlink-file-read — NcFTPd SITE SYMLINK arbitrary file read"
+  hosts: ncf_symlink
+  gather_facts: false
+  vars:
+    cve_id: "ncftpd-site-symlink-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ncftpd/ncftpd-site-symlink-file-read.yaml"
+  roles:
+    - common_docker

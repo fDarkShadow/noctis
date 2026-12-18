@@ -1,0 +1,116 @@
+# Liferay Portal / DXP web interface detected (no CVE)
+#
+# Liferay Portal and Liferay DXP answer with a "Liferay-Portal" response header (carrying the edition and version, for
+# example "Liferay Community Edition Portal 7.4.3.12 GA12") or an "X-Liferay-Request" header.
+#
+# Detection (QoD 70, read-only): GET /, /web/guest, /Liferay/ and /Liferay/web/guest; a reply of HTTP 200 or a 3xx
+# redirect carrying a Liferay-Portal or X-Liferay-Request header reports the product, with the header value as evidence.
+# Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_liferay_http_detect.nasl (GPL-2.0-only);
+# improvement: the header is only trusted on a 200 / 3xx reply.
+uid: 0f74c9ae-faa7-406f-9f94-ef3d1d021c36
+name: "Liferay Portal / DXP web interface detected"
+description: |
+  A Liferay Portal or Liferay DXP web application is reachable from the scanner. Liferay announces itself in its HTTP response headers, often with the edition and version.
+
+  This check requests the root, /web/guest and the same paths under /Liferay, and reports the product when a reply is HTTP 200 or a redirect carrying a Liferay-Portal or X-Liferay-Request header. Only plain GET requests are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["liferay", "portal", "dxp", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: init1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, headers: {}}
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/web/guest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: init2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, headers: {}}
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/Liferay/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: init3
+    action: set_var
+    var_name: r3
+    var_value: {status: 0, headers: {}}
+
+  - id: probe3
+    action: http_request
+    method: GET
+    path: "/Liferay/web/guest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r3
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h0 = (r0.status == 200 || (r0.status >= 300 && r0.status < 400)) && (r0.headers.contains("liferay-portal") || r0.headers.contains("x-liferay-request"));
+      let h1 = (r1.status == 200 || (r1.status >= 300 && r1.status < 400)) && (r1.headers.contains("liferay-portal") || r1.headers.contains("x-liferay-request"));
+      let h2 = (r2.status == 200 || (r2.status >= 300 && r2.status < 400)) && (r2.headers.contains("liferay-portal") || r2.headers.contains("x-liferay-request"));
+      let h3 = (r3.status == 200 || (r3.status >= 300 && r3.status < 400)) && (r3.headers.contains("liferay-portal") || r3.headers.contains("x-liferay-request"));
+      let lp = "";
+      if h0 && lp == "" { lp = if r0.headers.contains("liferay-portal") { "" + r0.headers["liferay-portal"] } else { "X-Liferay-Request header present" }; }
+      if h1 && lp == "" { lp = if r1.headers.contains("liferay-portal") { "" + r1.headers["liferay-portal"] } else { "X-Liferay-Request header present" }; }
+      if h2 && lp == "" { lp = if r2.headers.contains("liferay-portal") { "" + r2.headers["liferay-portal"] } else { "X-Liferay-Request header present" }; }
+      if h3 && lp == "" { lp = if r3.headers.contains("liferay-portal") { "" + r3.headers["liferay-portal"] } else { "X-Liferay-Request header present" }; }
+      #{ ok: h0 || h1 || h2 || h3, banner: lp }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Liferay Portal / DXP web interface detected"
+        description: "A reply from the web server carried a Liferay-Portal or X-Liferay-Request header: a Liferay portal is reachable."
+        remediation: "Keep Liferay on a supported release and restrict access to the portal to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Liferay header: {{v.banner}}"
+      stop: true

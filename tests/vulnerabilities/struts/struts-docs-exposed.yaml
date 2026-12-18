@@ -1,0 +1,106 @@
+# Apache Struts 2 documentation published on the web server (no CVE)
+#
+# Struts distributions ship their API documentation (struts2-core-apidocs). Deployed as part of a web application or
+# left in a web root, the pages show which Struts 2 release is installed and that the documentation tree was never
+# removed.
+#
+# Detection (QoD 70, read-only): GET struts2-core-apidocs/help-doc.html, overview-summary.html and index-all.html under
+# /struts, /docs, /docs/docs and the web root; a page counts when it answers HTTP 200 and carries "Struts 2 Core".
+# A random absent path is requested first and must not carry the marker (catch-all and echo servers are not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_apache_struts_http_detect.nasl (GPL-2.0-only), documentation-page branch;
+# improvement: the control request against catch-all servers.
+uid: 0e9629d2-3a64-4787-8f9f-9a4a3a2ed9da
+name: "Apache Struts 2 documentation exposed (HTTP)"
+description: |
+  The Apache Struts 2 API documentation is reachable on the web server. These pages disclose that Struts 2 is in use
+  and which release, and show that the documentation tree was left deployed.
+
+  This check requests the struts2-core-apidocs pages under /struts, /docs, /docs/docs and the web root and reports
+  the first one that answers HTTP 200 with "Struts 2 Core", while a random absent path does not. Only GET requests
+  are sent; nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [apache, struts, java, documentation, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://struts.apache.org/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/struts2-core-apidocs/index-all.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-probe
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /struts/struts2-core-apidocs/help-doc.html
+        - path: /struts/struts2-core-apidocs/overview-summary.html
+        - path: /struts/struts2-core-apidocs/index-all.html
+        - path: /docs/struts2-core-apidocs/help-doc.html
+        - path: /docs/struts2-core-apidocs/overview-summary.html
+        - path: /docs/struts2-core-apidocs/index-all.html
+        - path: /docs/docs/struts2-core-apidocs/help-doc.html
+        - path: /docs/docs/struts2-core-apidocs/overview-summary.html
+        - path: /docs/docs/struts2-core-apidocs/index-all.html
+        - path: /struts2-core-apidocs/help-doc.html
+        - path: /struts2-core-apidocs/overview-summary.html
+        - path: /struts2-core-apidocs/index-all.html
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Struts 2 Core") && ctl.status > 0 && !c.contains("Struts 2 Core"), path: item.path }
+
+  - id: report
+    action: match
+    source: v.path
+    pattern: ".+"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache Struts 2 documentation exposed (HTTP)"
+        description: "The Struts 2 Core API documentation was served, while a random absent path was not: Struts 2 documentation is deployed on this server."
+        remediation: "Remove the Struts documentation tree from the web root and from deployed applications, and keep Struts 2 up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.path}} returned HTTP 200 with Struts 2 Core; a random absent path did not"
+      stop: true

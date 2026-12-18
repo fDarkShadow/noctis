@@ -1,0 +1,107 @@
+# Alpha Networks ADSL2/2+ Wireless Router ASL-26555 — unauthenticated JSON configuration disclosure (no CVE)
+#
+# /APIS/returnJSON.htm answers any visitor with a JSON document holding the router's USERNAME and PASSWORD fields.
+#
+# Detection (QoD 75, category exposure): the landing page title must be ASL-26555 and must not echo a random marker
+# put in the query (echo/honeypot guard); /APIS/returnJSON.htm must answer 200 with "USERNAME": plus one of
+# "PASSWORD":, "USER": or "RETURN":. Control: an absent file next to it must not carry that JSON. Only a boolean is
+# kept: the credentials never reach the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_alpha_networks_adsl_26555.nasl (GPL-2.0-only).
+# Improvement: control request and landing echo guard; the credential values are not copied into the evidence.
+uid: 91a204c6-0c37-470a-ae05-4b3f28719023
+name: "Alpha Networks ASL-26555 router unauthenticated JSON configuration disclosure"
+description: |
+  The Alpha Networks ADSL2/2+ wireless router ASL-26555 serves /APIS/returnJSON.htm to anyone, without logging in.
+  The JSON document lists the device user name and password fields.
+
+  The test first checks that the landing page title is ASL-26555, then requests /APIS/returnJSON.htm and reports the
+  device when the reply is a 200 whose JSON holds the "USERNAME" key together with "PASSWORD", "USER" or "RETURN".
+  A request for a made-up file in the same directory must not return that JSON. The credential values are never
+  copied into the finding.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [alpha-networks, asl-26555, router, exposure, information-disclosure]
+services: [http, https]
+ports: [8000]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, body: ""}
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: landing
+    action: http_request
+    method: GET
+    path: "/?x={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/APIS/returnJSON.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'l.status == 200 && type_of(l.body) == "string" && l.body.contains("<TITLE>ASL-26555") && !l.body.contains(g.m)'
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/APIS/{{g.m}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'p.status == 200'
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let has = |r| r.status == 200 && type_of(r.body) == "string" && r.body.contains("\"USERNAME\":")
+        && (r.body.contains("\"PASSWORD\":") || r.body.contains("\"USER\":") || r.body.contains("\"RETURN\":"));
+      #{ hit: has.call(p) && c.status != 0 && !has.call(c) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Alpha Networks ASL-26555 router unauthenticated JSON configuration disclosure"
+        description: "/APIS/returnJSON.htm returned the router's JSON configuration, with its USERNAME and PASSWORD keys, to an anonymous request, while a made-up file in the same directory did not."
+        remediation: "Restrict /APIS/returnJSON.htm to authenticated sessions, update the firmware, and do not expose the management interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /APIS/returnJSON.htm on an ASL-26555 device returned a JSON document with USERNAME and PASSWORD keys"
+      stop: true

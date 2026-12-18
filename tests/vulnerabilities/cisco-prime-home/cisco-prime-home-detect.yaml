@@ -1,0 +1,134 @@
+# Cisco Prime Home web interface detection — no CVE
+#
+# The web interface of Cisco Prime Home (a TR-069 device management platform) serves a login page titled
+# "Cisco Prime Home Login" whose markup names the product (productFamily / productName elements, a "powered-by"
+# footer or the buildVersionInfoHtml build-info link). The page is reachable on /, /prime-home/login/ or /web/guest.
+#
+# Detection (QoD 70, read-only): GET /, then /prime-home/login/, then /web/guest; the first reply with HTTP 200
+# carrying one of the product markers wins. Control: a random absent path must not carry any marker.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_prime_home_web_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 9e3b6c1a-52d4-4f7e-8a20-c7d1b4e95f38
+name: "Cisco Prime Home web interface detected"
+description: |
+  The web interface of Cisco Prime Home, the TR-069 device management platform, is reachable from the scanner. The
+  login page names the product, which shows that the management portal is exposed to this network.
+
+  The test requests /, /prime-home/login/ and /web/guest in turn and reports the product when a page answers
+  HTTP 200 with the "Cisco Prime Home Login" title, the productFamily and productName markers, the Cisco Prime Home
+  "powered-by" footer or the buildVersionInfoHtml link. A request for a random absent path must not carry any of
+  these markers. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cisco, prime-home, tr-069, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.cisco.com/c/en/us/support/cloud-systems-management/prime-home/series.html"
+  # Greenbone/OpenVAS NASL gb_cisco_prime_home_web_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/prime-home/login/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: guest
+    action: http_request
+    method: GET
+    path: "/web/guest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(status, body) {
+        status == 200 && type_of(body) == "string" && (
+          body.contains("<title>Cisco Prime Home Login</title>")
+          || (body.contains("productFamily\">Cisco Prime<") && body.contains("productName\">Home<"))
+          || body.contains("powered-by\"> Cisco Prime Home")
+          || body.contains("buildVersionInfoHtml"))
+      }
+      let via = if hit(a.status, a.body) { "/" } else if hit(b.status, b.body) { "/prime-home/login/" } else if hit(c.status, c.body) { "/web/guest" } else { "" };
+      let src = if via == "/" { a.body } else if via == "/prime-home/login/" { b.body } else if via == "/web/guest" { c.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !hit(200, lc);
+      let m = eregmatch("acsVersion\">([0-9.]+[^<]*)</div>", src);
+      let m2 = eregmatch("buildVersionInfoHtml\\(this\\)\">([0-9.]+[^<]*)</a>", src);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else if type_of(m2) == "array" && m2.len() > 1 { m2[1] } else { "unknown" };
+      #{ ok: via != "" && ctl_clean, via: via, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Prime Home web interface detected"
+        description: "The web interface answered with Cisco Prime Home markers, while a random absent path did not: the management portal is reachable."
+        remediation: "Restrict access to the Cisco Prime Home web interface to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned the Cisco Prime Home web page (version {{v.version}}) on port {{port}}"
+      stop: true

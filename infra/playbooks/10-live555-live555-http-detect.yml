@@ -1,0 +1,10 @@
+---
+- name: "live555-http-detect — LIVE555 Streaming Media Server web interface detection"
+  hosts: live555_detect
+  gather_facts: false
+  vars:
+    cve_id: "live555-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/live555/live555-http-detect.yaml"
+  roles:
+    - common_docker

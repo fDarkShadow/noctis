@@ -1,0 +1,10 @@
+---
+- name: "avcon6-smp-detect — AVCON6 systems management platform"
+  hosts: avcon6_smp_detect
+  gather_facts: false
+  vars:
+    cve_id: "avcon6-smp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/avcon6/avcon6-smp-detect.yaml"
+  roles:
+    - common_docker

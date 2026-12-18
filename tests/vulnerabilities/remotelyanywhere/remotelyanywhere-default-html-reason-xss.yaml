@@ -1,0 +1,98 @@
+# RemotelyAnywhere default.html reason parameter reflected cross-site scripting (no CVE)
+#
+# The RemotelyAnywhere remote-administration web interface writes the reason parameter of its logon page into the
+# page without encoding it, so a value that closes the element and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): GET /default.html?logout=asdf&reason="><script>alert(/<token>/);</script>, where
+# <token> is random. The reply must be a 200 whose Server header names RemotelyAnywhere and that carries the script
+# element unescaped. Control: the same value sent to a random absent .html page must not be reflected, so echo
+# servers that reflect every request are not reported (fail-closed). Only a harmless alert call is reflected;
+# nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/RA_www_css.nasl (GPL-2.0-only); improvements: the NVT only matched a
+# plain-text sentence (which proves no missing encoding), this check reflects a script element with a random marker
+# and adds the absent-page control.
+uid: 4849f8db-0e86-4f7c-9c48-d524cd081361
+name: "RemotelyAnywhere default.html reason parameter reflected cross-site scripting"
+description: |
+  The logon page of the RemotelyAnywhere web interface returns the reason parameter without encoding it, which
+  allows script injection into the page of a user who follows a crafted link.
+
+  This check requests /default.html on a service whose Server header names RemotelyAnywhere, with a reason value
+  that opens a script element carrying a random marker, and reports the host when the 200 reply returns that
+  element unescaped. The same value sent to a random absent page must not be reflected. Nothing is stored on the
+  target.
+cves: []
+cvss: 2.6
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [remotelyanywhere, xss, reflected]
+services: [http, https]
+ports: [2000, 2001]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/default.html?logout=asdf&reason=%22%3E%3Cscript%3Ealert%28/{{g.tok}}/%29;%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let srv = if type_of(probe.headers["server"]) == "string" { probe.headers["server"] } else { "" };
+      let mark = "\"><script>alert(/" + g.tok + "/);</script>";
+      #{ ok: probe.status == 200 && srv.contains("RemotelyAnywhere") && b.contains(mark) }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.ctl}}.html?logout=asdf&reason=%22%3E%3Cscript%3Ealert%28/{{g.tok}}/%29;%3C/script%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "\"><script>alert(/" + g.tok + "/);</script>";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RemotelyAnywhere reflected cross-site scripting: /default.html"
+        description: "/default.html returned the reason parameter as an unescaped script element on a RemotelyAnywhere server, while the same value sent to a random absent page was not reflected."
+        remediation: "Update RemotelyAnywhere to a release that encodes the reason parameter, and do not expose the interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /default.html with a marker script element in reason on port {{port}} returned the element unescaped; a random absent page did not reflect it"

@@ -1,0 +1,10 @@
+---
+- name: "intelbras-ncloud-detect — Intelbras NCLOUD router web interface detection"
+  hosts: ibncl_detect
+  gather_facts: false
+  vars:
+    cve_id: "intelbras-ncloud-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intelbras/intelbras-ncloud-detect.yaml"
+  roles:
+    - common_docker

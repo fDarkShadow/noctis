@@ -1,0 +1,10 @@
+---
+- name: "Nakid CMS KCFinder browse.php cross-site scripting"
+  hosts: nakid_kcfinder
+  gather_facts: false
+  vars:
+    cve_id: "nakid-cms-kcfinder-browse-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nakid-cms/nakid-cms-kcfinder-browse-xss.yaml"
+  roles:
+    - common_docker

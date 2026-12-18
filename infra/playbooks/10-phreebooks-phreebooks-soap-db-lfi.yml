@@ -1,0 +1,10 @@
+---
+- name: "phreebooks-soap-db-lfi — PhreeBooks soap/application_top.php db LFI"
+  hosts: pbx_soap_lfi
+  gather_facts: false
+  vars:
+    cve_id: "phreebooks-soap-db-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phreebooks/phreebooks-soap-db-lfi.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,94 @@
+# Meteocontrol WEB'log detection (no CVE)
+#
+# The Meteocontrol WEB'log solar-plant data logger serves a plant overview page at /html/en/index.html without
+# authentication. A reachable page tells anyone on the network that a photovoltaic plant logger is exposed.
+#
+# Detection (QoD 70, read-only): GET /html/en/index.html must return HTTP 200 with the text "System Survey of the
+# Plant" and the product name block <div class="cProductname">&nbsp;WEB&#180;log</div>. Control: a random absent .html
+# page in the same folder must not return that block (a server answering every path with the page is not reported).
+# Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_Meteocontrol_detect.nasl (GPL-2.0-only);
+# improvements: an absent-page control request.
+uid: e25a9ce8-a39d-4eea-b640-bc2a0f9a93a2
+name: "Meteocontrol WEB'log overview page exposed"
+description: |
+  The plant overview page of a Meteocontrol WEB'log data logger is reachable from the scanner. It identifies the
+  logger of a photovoltaic plant and its web interface to anyone on the network.
+
+  This check requests /html/en/index.html and reports the logger when the reply is HTTP 200, shows the "System Survey of
+  the Plant" heading and the WEB'log product name block, while a request for a random absent .html page in the same
+  folder does not. Nothing is written or changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [meteocontrol, weblog, solar, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/html/en/index.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/html/en/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("System Survey of the Plant")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let n = "<div class=\"cProductname\">&nbsp;WEB&#180;log</div>";
+      let s = "System Survey of the Plant";
+      let hit = r.status == 200 && b.contains("WEB'log") && b.contains(s) && b.contains(n);
+      let chit = c.contains(s) && c.contains(n);
+      #{ ok: hit && ctl.status > 0 && !chit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Meteocontrol WEB'log overview page exposed"
+        description: "/html/en/index.html returned the WEB'log plant overview page, while a random absent page did not: a Meteocontrol WEB'log data logger web interface is reachable."
+        remediation: "Restrict access to the data logger web interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /html/en/index.html returned HTTP 200 with the System Survey of the Plant page and the WEB'log product block; a random absent page did not"
+      stop: true

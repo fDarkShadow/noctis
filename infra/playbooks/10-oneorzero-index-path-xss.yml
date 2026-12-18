@@ -1,0 +1,10 @@
+---
+- name: "index-path-xss — OneOrZero AIMS index.php path reflected cross-site scripting"
+  hosts: oozx_xss
+  gather_facts: false
+  vars:
+    cve_id: "index-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oneorzero/index-path-xss.yaml"
+  roles:
+    - common_docker

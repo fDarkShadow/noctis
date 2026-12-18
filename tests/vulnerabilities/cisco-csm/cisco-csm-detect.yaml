@@ -1,0 +1,115 @@
+# Cisco Content Security Management (CSM) appliance web interface detection — no CVE
+#
+# The web interface of a Cisco Content Security Management appliance (formerly IronPort SMA) serves a login page at
+# /login whose title reads "Cisco IronPort ..." or "Cisco Content Security Management [Virtual] Appliance" and whose
+# source mentions SecurityManagementApp. Some builds only answer on /euq-login (end-user quarantine login), which
+# names a "Security Management [Virtual] Appliance" and the "NG_SMA" marker.
+#
+# Detection (QoD 70, read-only): GET /login (HTTP 200) with one of the login-page markers; when absent, GET /euq-login
+# (HTTP 200) with both the appliance wording and NG_SMA. Control: a random absent path must not carry the markers.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_csma_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 6d2f9a84-1b7c-4e35-b0c8-3a95e7d41f62
+name: "Cisco Content Security Management appliance web interface detected"
+description: |
+  The web interface of a Cisco Content Security Management (CSM, formerly IronPort Security Management) appliance is
+  reachable from the scanner. The login page names the product, which shows that the appliance management portal is
+  exposed to this network.
+
+  The test requests /login and reports the appliance when the page carries the Cisco IronPort or Content Security
+  Management title, or the SecurityManagementApp marker. It falls back to /euq-login and requires the Security
+  Management Appliance wording together with the NG_SMA marker. A request for a random absent path must not carry
+  the markers. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cisco, csm, ironport, sma, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.cisco.com/c/en/us/products/security/content-security-management-appliance/index.html"
+  # Greenbone/OpenVAS NASL gb_cisco_csma_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-e
+    action: set_var
+    var_name: e
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: euq
+    action: http_request
+    method: GET
+    path: "/euq-login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: e
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let le = if type_of(e.body) == "string" { e.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let is_a = a.status == 200 && (ereg("<title>Cisco IronPort", la) || la.contains("SecurityManagementApp") || ereg("(?i)<title>\\s*Cisco\\s*Content Security Management( Virtual)? Appliance", la));
+      let is_e = e.status == 200 && ereg("Security Management( Virtual)? Appliance", le) && le.contains("NG_SMA");
+      let ctl_clean = ctl.status > 0 && !ereg("Security ?Management|Cisco IronPort|NG_SMA", lc);
+      let src = if is_a { la } else { le };
+      let m = eregmatch("Version: (([0-9.]+)-?[0-9]+)", src);
+      #{ ok: (is_a || is_e) && ctl_clean, via: if is_a { "/login" } else { "/euq-login" }, version: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Content Security Management appliance web interface detected"
+        description: "The login page of the appliance names Cisco Content Security Management, while a random absent path did not: the management portal is reachable."
+        remediation: "Restrict access to the appliance web interface to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned the Cisco Content Security Management login page (version {{v.version}}) on port {{port}}"
+      stop: true

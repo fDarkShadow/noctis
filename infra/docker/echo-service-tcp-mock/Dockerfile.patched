@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV ECHO_MODE=patched
+EXPOSE 7
+CMD ["python3", "/app/server.py"]

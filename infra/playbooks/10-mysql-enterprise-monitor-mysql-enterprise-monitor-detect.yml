@@ -1,0 +1,10 @@
+---
+- name: "mysql-enterprise-monitor-detect — MySQL Enterprise Monitor web interface detection"
+  hosts: mysqlem_detect
+  gather_facts: false
+  vars:
+    cve_id: "mysql-enterprise-monitor-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mysql-enterprise-monitor/mysql-enterprise-monitor-detect.yaml"
+  roles:
+    - common_docker

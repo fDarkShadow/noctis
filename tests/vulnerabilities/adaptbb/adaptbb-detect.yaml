@@ -1,0 +1,97 @@
+# AdaptBB forum detection — no CVE
+#
+# AdaptBB is a PHP forum. Its index page carries a "Powered by AdaptBB" footer.
+#
+# Detection (QoD 70): GET <dir>/index.php under /adaptbb, /forum, /board and the web root must
+# return the footer. A control request for an absent page in the same directory must not
+# return it, so servers that answer every path with the same content are not reported.
+# One GET per directory plus one control; nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL adaptbb_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.100127, GPL-2.0-only).
+# Differences: the control request for an absent page is required, the version is not extracted.
+uid: 6d3c7f10-2b8a-4a59-9e0a-5d1f8c7b3a42
+name: "AdaptBB forum detected"
+description: |
+  An AdaptBB forum is installed on the web server. Its index page carries the "Powered by AdaptBB"
+  footer. Knowing which forum software runs on a host lets an attacker pick the matching known
+  flaws, so an installation that is not meant to be public should not be reachable.
+
+  The test requests index.php under /adaptbb, /forum, /board and the web root and reports the
+  installation when the footer is returned. A request for an absent page in the same directory must
+  not return it, so servers that answer every path with the same content are not reported. Nothing
+  is written on the server.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [adaptbb, forum, php, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://sourceforge.net/projects/adaptbb/"
+  # Greenbone/OpenVAS NASL adaptbb_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/adaptbb", "/forum", "/board", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{g.nm}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'page.status == 200 && type_of(page.body) == "string" && tolower(page.body).contains("powered by adaptbb")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(page.body) == "string" { tolower(page.body) } else { "" };
+      let cb = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      #{ hit: page.status == 200 && pb.contains("powered by adaptbb") && ctl.status > 0 && !cb.contains("powered by adaptbb") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "AdaptBB forum detected"
+        description: "{{dir}}/index.php on port {{port}} carries the Powered by AdaptBB footer, while an absent page in the same directory does not."
+        remediation: "Remove the forum when it is not used, or restrict access to it and keep AdaptBB up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php on port {{port}} returned the Powered by AdaptBB footer"
+      stop: true

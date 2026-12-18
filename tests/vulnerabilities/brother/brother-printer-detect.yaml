@@ -1,0 +1,114 @@
+# Brother printer web interface detection (no CVE)
+#
+# Brother printers and multifunction devices serve a web management interface whose pages carry a
+# "Brother <model>" title (for example "Brother HL-L2350DW series") and, on the status page, the
+# firmware version.
+#
+# Detection (QoD 70, read-only): GET /general/status.html and GET / must return HTTP 200 with a
+# title starting "Brother"; the first page that does is reported with its model. Control: a random
+# absent path must not carry such a title (a server answering every path with a Brother page is
+# not reported). The model comes from the title.
+#
+# Ported from OpenVAS/Greenbone NASL gb_brother_printer_http_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's list of per-model URLs lives in an include file; this feed probes the two
+# pages shared by the Brother web interfaces, requires an HTTP 200 and adds the absent-path control.
+uid: 7812a46a-5715-4067-9a68-f2eb81370b81
+name: "Brother printer web interface detected"
+description: |
+  A Brother printer or multifunction device exposes its web management interface to the scanner.
+  The interface pages carry a title naming the device ("Brother <model>"), which identifies the
+  product and its model.
+
+  The test requests /general/status.html and /, and reports the device when one of them answers
+  HTTP 200 with a title starting "Brother" while a request for a random absent path does not. The
+  model is taken from the title. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [brother, printer, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.brother.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-status
+    action: set_var
+    var_name: status_page
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-root
+    action: set_var
+    var_name: root_page
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: status
+    action: http_request
+    method: GET
+    path: "/general/status.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: status_page
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root_page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  # "Brother <model> ..." title of the first page that carries one, "" when none (or the control carries one too).
+  - id: verdict
+    action: script
+    store_as: dev
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if ctl.status <= 0 || ereg("(?i)<title>\\s*Brother", c) { return ""; }
+      let b = if type_of(status_page.body) == "string" { status_page.body } else { "" };
+      let m = eregmatch("(?i)<title>\\s*(Brother[^<]*?)\\s*</title>", b);
+      if status_page.status == 200 && m.len() > 1 { return m[1]; }
+      b = if type_of(root_page.body) == "string" { root_page.body } else { "" };
+      m = eregmatch("(?i)<title>\\s*(Brother[^<]*?)\\s*</title>", b);
+      if root_page.status == 200 && m.len() > 1 { m[1] } else { "" }
+
+  - id: report
+    action: match
+    source: dev
+    pattern: "(?s)^Brother"
+    on_match:
+      finding:
+        title: "Brother printer web interface detected"
+        description: "The web interface answered with the page title \"{{dev}}\", while a random absent path did not: a Brother device is reachable."
+        remediation: "Restrict access to the printer web interface to the networks that need it, set an administrator password and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Page title \"{{dev}}\" on port {{port}}"
+      stop: true

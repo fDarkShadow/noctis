@@ -1,0 +1,88 @@
+# Barracuda Web Application Firewall Detection (no CVE)
+#
+# The Barracuda Web Application Firewall serves a web interface at /cgi-mod/index.cgi whose page title names the product.
+#
+# Detection (QoD 70, read-only): GET /cgi-mod/index.cgi must return HTTP 200 with "<title>Barracuda Web Application Firewall", or with both
+# "<span>Barracuda</span>" and "a=bws_product" (second page layout). Control: a random absent path must
+# not carry either marker set (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_barracuda_web_application_firewall_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 39e8bd0d-116d-496d-b53f-7aa177c9d529
+name: "Barracuda Web Application Firewall Detection"
+description: |
+  Detects the Barracuda Web Application Firewall management web interface by its login page title.
+
+  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries "<title>Barracuda Web Application Firewall" (or the "<span>Barracuda</span>" and "a=bws_product" markers of the second layout), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["barracuda", "waf", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-mod/index.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = b.contains("<title>Barracuda Web Application Firewall") || (b.contains("<span>Barracuda</span>") && b.contains("a=bws_product"));
+      let chit = c.contains("<title>Barracuda Web Application Firewall") || (c.contains("<span>Barracuda</span>") && c.contains("a=bws_product"));
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !chit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Barracuda Web Application Firewall Detection"
+        description: "/cgi-mod/index.cgi returned the Barracuda Web Application Firewall page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-mod/index.cgi returned HTTP 200 with the Barracuda Web Application Firewall markers; a random absent path did not"
+      stop: true

@@ -1,0 +1,110 @@
+# HP printer embedded web server detection (no CVE)
+#
+# The embedded web server (EWS) of HP LaserJet / OfficeJet / DeskJet / PageWide printers announces the product in the
+# page title of its landing pages, in the LEDM device-management XML and in its Server header.
+#
+# Detection (QoD 70, read-only): one of GET /, /hp/device/this.LCDispatcher,
+# /hp/device/InternalPages/Index?id=UsagePage, /DevMgmt/ProductConfigDyn.xml, /DevMgmt/DiscoveryTree.xml or
+# /info_configuration.html?tab=Home&menu=DevInfo must return HTTP 200 with the HP printer marker (an HP title naming
+# a printer family, the "Usage Page" internal page, a MakeAndModel element starting with HP, or the HP LEDM schema
+# namespace), or GET / must carry a "HP HTTP Server" / "HP-ChaiServer" Server header. Control: a random absent page
+# must not match the same marker (a server answering every path with the marker is not reported). Nothing is sent
+# but GET requests; the model is read from the matched title when there is one.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hp_printer_http_detect.nasl (GPL-2.0-only); the URL/pattern list of the NASL
+# lives in an include that the issue does not reproduce, so the list above is rebuilt from the markers the NASL's
+# own title/model groups imply; improvements: an HTTP 200 requirement and an absent-page control.
+uid: 69ba597d-e941-4171-a390-3f9660304c69
+name: "HP printer embedded web server detection"
+description: |
+  Detects the embedded web server of an HP printer (LaserJet, OfficeJet, DeskJet, PageWide and similar) from its
+  landing pages, its device-management XML or its Server header, and reports the model when a page carries it.
+
+  This check requests the printer landing and device-information pages and reports the product when one answers HTTP
+  200 with the HP printer marker (or the root page carries an HP printer Server header), while a random absent page
+  does not. Nothing is written or changed on the device.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["hp", "printer", "ews", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - {path: "/", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
+        - {path: "/hp/device/this.LCDispatcher", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
+        - {path: "/hp/device/InternalPages/Index?id=UsagePage", want: "(?is)<title>\\s*([^<]*\\bHP\\b[^<]*)</title>.*Usage Page"}
+        - {path: "/DevMgmt/ProductConfigDyn.xml", want: "(?i)<(?:\\w+:)?MakeAndModel>\\s*(HP[^<]*?)\\s*</(?:\\w+:)?MakeAndModel>"}
+        - {path: "/DevMgmt/DiscoveryTree.xml", want: "(?i)xmlns:\\w+=\"http://www\\.hp\\.com/schemas/imaging/con/ledm/[^\"]*\"()"}
+        - {path: "/info_configuration.html?tab=Home&menu=DevInfo", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok = false;
+      let model = "";
+      let m = eregmatch(item.want, b);
+      if r.status == 200 && m.len() > 0 && ctl.status > 0 && !ereg(item.want, cb) { ok = true; if m.len() > 1 { model = m[1]; } }
+      if !ok && item.path == "/" && r.status > 0 {
+        let sv = if "server" in r.headers { r.headers["server"] } else { "" };
+        if type_of(sv) == "string" && ereg("(?i)(HP HTTP Server|HP-ChaiServer)", sv) { ok = true; model = sv; }
+      }
+      #{ ok: ok, model: model, path: item.path }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HP printer embedded web server detection"
+        description: "A page of the embedded web server (or its Server header) carries the HP printer marker while a random absent page does not: an HP printer web interface is reachable."
+        remediation: "Restrict access to the printer web interface to the networks that need it, set an administrator password and keep the firmware current."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.path}} returned the HP printer marker: {{v.model}}"
+      stop: true

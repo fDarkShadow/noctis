@@ -1,0 +1,10 @@
+---
+- name: "cassandra-thrift — Apache Cassandra Thrift RPC on TCP 9160"
+  hosts: cassandra_thrift
+  gather_facts: false
+  vars:
+    cve_id: "cassandra-thrift"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/cassandra-thrift.yaml"
+  roles:
+    - common_docker

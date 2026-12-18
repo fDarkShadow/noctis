@@ -1,0 +1,90 @@
+# Factory Interface Network Service (FINS, Omron) exposed (TCP 9600)
+#
+# An Omron PLC / Ethernet unit answers the FINS/TCP node address request with a frame that starts with "FINS" and
+# carries the node address it assigns to the client; a following "controller data read" returns the controller model
+# and version. Its presence shows that an industrial controller accepts FINS traffic, which has no authentication,
+# from the network.
+#
+# Detection (QoD 70, read-only): on the fins service (also tried on TCP 9600 whatever the discovered service name)
+# send the node address request, require a reply starting with "FINS" (at least 24 bytes), then send the controller
+# data read addressed with the node address of that reply (byte 23) and report both replies as evidence.
+#
+# Ported from OpenVAS/Greenbone NVT gb_fins_tcp_detect.nasl (GPL-2.0-only).
+uid: f9aac361-ba7d-49df-9fd6-20cf7811fe70
+name: "FINS service exposed (TCP 9600)"
+description: |
+  A Factory Interface Network Service (FINS) endpoint is reachable on the network. FINS is the command protocol of
+  Omron PLCs and network units; it can read and write controller memory and has no authentication.
+
+  This check sends the FINS/TCP node address request and reports the issue when the service answers with a frame
+  that starts with "FINS". It then sends the read-only controller data read command and returns the reply, which
+  holds the controller model and version, as evidence. Nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [fins, omron, plc, scada, ics, exposure]
+services: [fins]
+ports: [9600]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.fa.omron.com/"
+# Source: OpenVAS/Greenbone NASL gb_fins_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: fins
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: conn
+
+  # FINS/TCP node address data send: "FINS", length 12, command 0, error 0, client node 0
+  - id: node-address
+    action: tcp_send
+    handle: fins
+    condition: "conn.connected == true"
+    send_hex: "46494e530000000c000000000000000000000000"
+    timeout_secs: 10
+    store_as: addr
+
+  # Frame the controller data read with the node address the server returned (byte 23 of its reply).
+  - id: build
+    action: script
+    condition: "conn.connected == true && addr.responded == true && type_of(addr.response_hex) == \"string\""
+    store_as: nxt
+    code: |
+      let h = tolower(addr.response_hex);
+      if h.len() >= 48 && h.sub_string(0, 8) == "46494e53" {
+        #{ ok: true, frame: "46494e53" + "00000015" + "00000002" + "00000000" + "80000200" + h.sub_string(46, 2) + "000000ef05050100" }
+      } else {
+        #{ ok: false, frame: "" }
+      }
+
+  - id: controller-data
+    action: tcp_send
+    handle: fins
+    condition: "nxt.ok == true"
+    send_hex: "{{nxt.frame}}"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: close
+    action: tcp_close
+    handle: fins
+
+  - id: report
+    action: match
+    source: addr.response_hex
+    # "FINS", then at least 20 more bytes (the node address reply is 24 bytes)
+    pattern: "^46494e53[0-9a-f]{40,}"
+    condition: "conn.connected == true && type_of(addr.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "FINS service exposed (TCP 9600)"
+        description: "The TCP service answered a FINS node address request with a FINS frame, which shows that an Omron FINS endpoint (PLC or Ethernet unit) is reachable from the network."
+        remediation: "Restrict TCP/UDP 9600 to the engineering stations that need it and do not expose industrial controllers to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "FINS node address reply (hex): {{addr.response_hex}}"

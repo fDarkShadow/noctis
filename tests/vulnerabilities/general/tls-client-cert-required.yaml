@@ -1,0 +1,96 @@
+# TLS service that asks the client for a certificate (mutual TLS).
+#
+# Sends one TLS 1.2 ClientHello (ECDHE/RSA/DHE AES-GCM and AES-CBC suites) and walks the server's first handshake flight
+# (ServerHello, Certificate, ServerKeyExchange, CertificateRequest, ServerHelloDone). A handshake message of type 13
+# (CertificateRequest) means the service requires or requests a client certificate. A handshake_failure alert
+# (record type 0x15) or a flight without a CertificateRequest is not reported; nothing is sent after the flight.
+# Records: type(1) version(2) len(2) = 10 hex chars; handshake message: type(1) len(3).
+#
+# Ported from OpenVAS/Greenbone NVT 2021/gb_ssl_tls_client_cert_req.nasl (GPL-2.0-only).
+# Difference from the NVT: one TLS 1.2 hello instead of one probe per supported protocol version (a TLS 1.3 server
+# encrypts its CertificateRequest, so it can only be seen on a TLS 1.2 handshake).
+uid: b6f3036b-415d-499a-9f35-3d548b51e1ae
+name: "TLS service requires a client certificate"
+description: |
+  Sends one TLS 1.2 ClientHello to the service and reads the server's first handshake flight. When the flight carries a
+  CertificateRequest message, the service asks clients for a certificate (mutual TLS), so plain HTTPS or TLS clients
+  without one cannot use it; this is useful to know before testing the service further. A server that answers with an
+  alert, or whose flight has no CertificateRequest, produces no finding. Nothing is exchanged after the server's first
+  handshake flight.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [tls, ssl, client-certificate, mutual-tls, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc5246#section-7.4.4"
+
+steps:
+  # tls: false — we speak the TLS records ourselves on the raw socket.
+  - id: open
+    action: tcp_open
+    handle: tlscc
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: tlscc
+    condition: "conn.connected == true"
+    send_hex: "16030100650100006103036e6f637469732d63636572742d70726f62652d30313233343536373839616263000010c02fc030009c009d002f0035009e009f01000028000a000a0008001700180019001d000d001600140601050104010201060305030403020308050804"
+    timeout_secs: 5
+    store_as: sh
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true && sh.sent == true"
+    store_as: cc
+    code: |
+      let hex = if type_of(sh.response_hex) == "string" { tolower(sh.response_hex) } else { "" };
+      let n = strlen(hex);
+      let hs = "";
+      let pos = 0;
+      let hello_seen = false;
+      while pos + 10 <= n {
+        let rtype = u8(substr(hex, pos, pos + 1));
+        let rlen = u16be(substr(hex, pos + 6, pos + 9));
+        if rtype != 22 { break; }
+        let end = pos + 10 + rlen * 2;
+        if end > n { end = n; }
+        if end > pos + 10 { hs += substr(hex, pos + 10, end - 1); }
+        pos = pos + 10 + rlen * 2;
+      }
+      let req = false;
+      let p = 0;
+      let m = strlen(hs);
+      while p + 8 <= m {
+        let t = u8(substr(hs, p, p + 1));
+        let l = u8(substr(hs, p + 2, p + 3)) * 65536 + u8(substr(hs, p + 4, p + 5)) * 256 + u8(substr(hs, p + 6, p + 7));
+        if t == 1 { break; }
+        if t == 2 { hello_seen = true; }
+        if t == 13 && hello_seen { req = true; break; }
+        p = p + 8 + l * 2;
+      }
+      #{ req: req }
+
+  - id: close
+    action: tcp_close
+    handle: tlscc
+
+  - id: check-cert-req
+    action: match
+    source: cc.req
+    pattern: "^true$"
+    condition: "cc.req"
+    on_match:
+      finding:
+        title: "TLS service requires a client certificate"
+        description: "The server's TLS handshake flight contains a CertificateRequest message: the service asks clients for a certificate (mutual TLS) and rejects or limits clients that do not present one."
+        remediation: "No fix is needed when mutual TLS is intended. Scan the service with a client certificate, and confirm that the service is not exposed to clients that cannot present one."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "ServerHello followed by a CertificateRequest handshake message on port {{port}}"

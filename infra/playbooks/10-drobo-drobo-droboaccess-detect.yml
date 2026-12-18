@@ -1,0 +1,10 @@
+---
+- name: "drobo-droboaccess-detect — Drobo DroboAccess web interface detection"
+  hosts: drad_detect
+  gather_facts: false
+  vars:
+    cve_id: "drobo-droboaccess-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drobo/drobo-droboaccess-detect.yaml"
+  roles:
+    - common_docker

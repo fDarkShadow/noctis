@@ -1,0 +1,70 @@
+# Apple TV DAAP service exposed — no CVE
+#
+# An Apple TV answers HTTP requests on TCP 3689 (DAAP, the iTunes media sharing protocol) with the response header
+# "DAAP-Server: iTunes/<version> (OS X)". Seeing it means the device media sharing service is reachable from the
+# scanned network.
+#
+# Detection (QoD 70, read-only): one GET / on the daap service (also tried on TCP 3689 whatever the discovered service
+# name); the response must carry a DAAP-Server header starting with "iTunes/" whose value contains "OS X".
+#
+# Source: Greenbone/OpenVAS NASL gb_apple_tv_detect.nasl (GPL-2.0-only).
+uid: c09db511-3cac-452e-a039-f0391d7d6576
+name: "Apple TV media sharing service exposed (TCP 3689)"
+description: |
+  An Apple TV listens on TCP port 3689 and answers HTTP requests with a DAAP-Server response header of the form
+  "iTunes/<version> (OS X)". Its presence shows that the device media sharing service is reachable from the network.
+
+  The test sends one GET / request to the port and reports the device when the DAAP-Server header starts with
+  "iTunes/" and mentions "OS X". Nothing is written on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [apple-tv, daap, media-sharing, exposure, detection]
+services: [daap]
+ports: [3689]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://support.apple.com/apple-tv"
+  # Greenbone/OpenVAS NASL gb_apple_tv_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: resp
+
+  - id: verdict
+    action: script
+    code: |
+      let h = "";
+      if resp.status > 0 && type_of(resp.headers) == "map" && "daap-server" in resp.headers {
+        h = resp.headers["daap-server"];
+      }
+      #{ hit: h.starts_with("iTunes/") && h.contains("OS X"), hdr: h }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Apple TV media sharing service exposed (TCP 3689)"
+        description: "The service on port {{port}} answered with a DAAP-Server header of an Apple TV (iTunes media sharing on OS X), which shows that the device is reachable."
+        remediation: "Restrict TCP 3689 to the local networks that need media sharing, or disable media sharing on the Apple TV."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DAAP-Server: {{res.hdr}}"

@@ -1,0 +1,111 @@
+# Exposed Composer manifest and lock files (composer.json / composer.lock) (no CVE)
+#
+# A PHP web root deployed with its Composer files serves the project manifest and the lock file. They list the
+# application's dependencies with exact versions, which tells an attacker which known vulnerabilities to try.
+#
+# Detection (QoD 70, read-only), under the web root and /.composer: GET <dir>/composer.json, composer.lock,
+# composer.json-dist and composer.json.dist must return HTTP 200 with a JSON or octet-stream content type and a body
+# that starts with an object holding a top-level description, require, require-dev, license or packages member.
+# Control: a random absent .json file in the same directory must not return such a body (a server answering every
+# path with Composer-looking JSON is not reported). Only the file name is recorded, never the dependency list.
+#
+# Ported from OpenVAS/Greenbone NASL 2020/composer/gb_composer_json_lock_accessible.nasl (GPL-2.0-only);
+# improvements: an absent-file control request.
+uid: bebc7c25-dbf8-4a5d-8951-2832a00fd72e
+name: "Composer composer.json / composer.lock exposed over HTTP"
+description: |
+  The web server serves the Composer manifest (composer.json) or lock file (composer.lock) of a PHP application.
+  These files list the application's dependencies and their exact versions and disclose the structure of the site.
+
+  This check requests composer.json, composer.lock, composer.json-dist and composer.json.dist under the web root and
+  /.composer and reports the exposure when the reply is HTTP 200 with a JSON or octet-stream content type and a body
+  that is a JSON object holding a Composer member (description, require, require-dev, license or packages), while a
+  request for a random absent .json file in the same directory does not. Only the file name is recorded, never the
+  dependency list.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [composer, php, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - {dir: "", file: composer.json}
+        - {dir: "", file: composer.lock}
+        - {dir: "", file: composer.json-dist}
+        - {dir: "", file: composer.json.dist}
+        - {dir: /.composer, file: composer.json}
+        - {dir: /.composer, file: composer.lock}
+        - {dir: /.composer, file: composer.json-dist}
+        - {dir: /.composer, file: composer.json.dist}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/{{item.file}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: resp
+
+  - id: shape
+    action: script
+    store_as: s
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let ct = if type_of(resp.headers["content-type"]) == "string" { resp.headers["content-type"] } else { "" };
+      #{ ok: resp.status == 200 && ereg("application/(octet-stream|json)", tolower(ct)) && ereg("^\\s*\\{", b) && ereg("(?m)^\\s*\"(description|require(-dev)?|license|packages)\"\\s*:\\s*[\"{\\[]", b) }
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/{{rnd.name}}.json"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "s.ok"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: s.ok && ctl.status > 0 && !ereg("(?m)^\\s*\"(description|require(-dev)?|license|packages)\"\\s*:\\s*[\"{\\[]", c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Composer {{item.file}} exposed over HTTP"
+        description: "A request for {{item.dir}}/{{item.file}} returned a Composer JSON file, while a request for a random absent .json file in the same directory did not: the dependencies and versions of the application are exposed."
+        remediation: "Remove composer.json and composer.lock from the web root (keep them above the document root) and deny web access to them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.dir}}/{{item.file}} returned HTTP 200 with a Composer JSON body (dependency list not recorded); the absent-file control did not"
+      stop: true

@@ -1,0 +1,166 @@
+# Citrix NetScaler / Gateway web interface detection (no CVE)
+#
+# A Citrix NetScaler (Citrix Gateway / Access Gateway) appliance publishes its logon page on the web port. Finding
+# the product tells an operator which appliance is exposed to the scanned network.
+#
+# Detection (QoD 70, read-only): GET the logon pages /vpn/index.html, /vpn/tmindex.html, /logon/LogonPoint/index.html
+# and /; a page is the NetScaler logon page when it carries one of the product markers (Citrix Login title + login
+# form action, "NetScaler Gateway" / "Citrix Access Gateway" / "Citrix Gateway" titles, the _ctxstxt_Netscaler or
+# CTXMSAM_LogonFont CSS classes). Control: a random absent path must not carry a marker (a server that answers every
+# path with the page is not reported). Nothing is sent but six GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL citrix_netscaler_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request.
+uid: 97dbd180-1cf6-44aa-a4fc-7dc8b1518f3d
+name: "Citrix NetScaler Gateway web interface exposed"
+description: |
+  A Citrix NetScaler (Citrix Gateway / Access Gateway) logon page is reachable from the scanner, so the appliance is
+  exposed to the network and can be fingerprinted by anyone.
+
+  This check requests the logon pages /vpn/index.html, /vpn/tmindex.html, /logon/LogonPoint/index.html, /logon/LogonPoint/tmindex.html and /, and
+  reports the appliance when a page carries a NetScaler marker (the Citrix Login title with its login form, the
+  NetScaler Gateway, Citrix Access Gateway or Citrix Gateway title, or a NetScaler logon CSS class) while a request for
+  a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [citrix, netscaler, gateway, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: init-p3
+    action: set_var
+    var_name: p3
+    var_value: {status: 0, body: ""}
+
+  - id: init-p4
+    action: set_var
+    var_name: p4
+    var_value: {status: 0, body: ""}
+
+  - id: init-p5
+    action: set_var
+    var_name: p5
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-vpn
+    action: http_request
+    method: GET
+    path: "/vpn/index.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p1
+
+  - id: probe-tm
+    action: http_request
+    method: GET
+    path: "/vpn/tmindex.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p2
+
+  - id: probe-logon
+    action: http_request
+    method: GET
+    path: "/logon/LogonPoint/index.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p3
+
+  - id: probe-logon-tm
+    action: http_request
+    method: GET
+    path: "/logon/LogonPoint/tmindex.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p5
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p4
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let pages = [p1, p2, p3, p4, p5];
+      let hit = "";
+      for p in pages {
+        let b = if type_of(p.body) == "string" { p.body } else { "" };
+        if p.status == 200 && (
+            (ereg("(?is)<title>Citrix Login</title>", b) && ereg("(?is)action=.(/login/do_login|/ws/login\\.pl).", b)) ||
+            ereg("(?is)<title>netscaler gateway</title>", b) ||
+            ereg("(?is)citrix access gateway(\\s*-\\s*[^<]*edition)?</title>", b) ||
+            ereg("(?is)<title>Citrix Gateway</title>.+(ns_body|Citrix Systems, Inc\\.|/vpn/nsshare\\.js)", b) ||
+            b.contains("class=\"_ctxstxt_Netscaler") ||
+            b.contains("class=\"CTXMSAM_LogonFont\">")) {
+          hit = "found";
+          break;
+        }
+      }
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_marked = ereg("(?i)netscaler gateway|citrix access gateway|<title>Citrix Gateway|_ctxstxt_Netscaler|CTXMSAM_LogonFont|<title>Citrix Login", cb);
+      #{ ok: hit == "found" && ctl.status > 0 && !ctl_marked }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Citrix NetScaler Gateway web interface exposed"
+        description: "A logon page carrying Citrix NetScaler / Gateway markers was served, while a random absent path did not: a Citrix NetScaler appliance is reachable."
+        remediation: "Restrict access to the NetScaler web interface to the networks that need it and keep the appliance patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "A NetScaler logon page marker was found on one of /vpn/index.html, /vpn/tmindex.html, /logon/LogonPoint/index.html, /logon/LogonPoint/tmindex.html or /; a random absent path carried none"
+      stop: true
