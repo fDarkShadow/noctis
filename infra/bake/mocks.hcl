@@ -1309,6 +1309,7 @@ group "default" {
     "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
     "hpe-moonshot-provision-manager-detect-mock",
+    "hpkp-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -15390,6 +15391,15 @@ target "hpe-moonshot-provision-manager-detect-mock" {
   context    = "../docker/hpe-moonshot-provision-manager-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hpe-moonshot-provision-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpkp-detect-mock" {
+  name       = "hpkp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
