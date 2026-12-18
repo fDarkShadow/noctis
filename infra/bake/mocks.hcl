@@ -71,6 +71,7 @@ group "default" {
     "advantech-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
+    "aerospike-xdr-mock",
     "afian-document-manager-mock",
     "aflog-mock",
     "afp-dsi-mock",
@@ -169,6 +170,7 @@ group "default" {
     "apoll-lostpass-mock",
     "apoll-mock",
     "apphp-microblog-mock",
+    "apple-tv-detect-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
     "appweb-3008-mock",
@@ -1669,6 +1671,7 @@ group "default" {
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
+    "mdaemon-detect-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "media-in-spot-page-lfi-mock",
@@ -4183,6 +4186,14 @@ target "aeromail-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aerospike-xdr-mock" {
+  name       = "aerospike-xdr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aerospike-xdr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aerospike-xdr-mock:${variant}"]
+}
+
 target "afian-document-manager-mock" {
   name       = "afian-document-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5057,6 +5068,14 @@ target "apphp-microblog-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apphp-microblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apple-tv-detect-mock" {
+  name       = "apple-tv-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apple-tv-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apple-tv-detect-mock:${variant}"]
 }
 
 target "apprain-mock" {
@@ -18472,6 +18491,15 @@ target "mcshoutbox-mock" {
   context    = "../docker/mcshoutbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcshoutbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mdaemon-detect-mock" {
+  name       = "mdaemon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mdaemon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mdaemon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

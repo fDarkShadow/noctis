@@ -221,6 +221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aeromail-detect-mock
 - aeromail/aeromail-detect
 
+## aerospike-xdr-mock
+- general/aerospike-xdr
+
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
 
@@ -521,6 +524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apphp-microblog-mock
 - apphp-microblog/apphp-microblog-index-php-injection
+
+## apple-tv-detect-mock
+- apple-tv/apple-tv-detect
 
 ## apprain-mock
 - apprain/CVE-2011-5228
@@ -5154,6 +5160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
+
+## mdaemon-detect-mock
+- alt-n-mdaemon/mdaemon-detect
 
 ## mdpro-mock
 - mdpro/CVE-2009-2618
