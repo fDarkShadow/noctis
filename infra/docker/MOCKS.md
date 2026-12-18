@@ -3105,6 +3105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eyesofnetwork-9465-mock
 - eyesofnetwork/CVE-2020-9465
 
+## eyesofnetwork-detect-mock
+- eyesofnetwork/eyesofnetwork-detect
+
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
 

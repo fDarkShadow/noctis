@@ -1012,6 +1012,7 @@ group "default" {
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
+    "eyesofnetwork-detect-mock",
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
@@ -12692,6 +12693,15 @@ target "eyesofnetwork-9465-mock" {
   context    = "../docker/eyesofnetwork-9465-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eyesofnetwork-9465-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyesofnetwork-detect-mock" {
+  name       = "eyesofnetwork-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyesofnetwork-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyesofnetwork-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
