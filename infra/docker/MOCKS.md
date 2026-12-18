@@ -2690,6 +2690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drobo-nasd-mock
 - drobo/drobo-nasd-unauthenticated-command
 
+## drobopix-detect-mock
+- drobo/drobopix-detect
+
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
 

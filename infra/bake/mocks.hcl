@@ -877,6 +877,7 @@ group "default" {
     "drobo-drobopix-mock",
     "drobo-mysql-mock",
     "drobo-nasd-mock",
+    "drobopix-detect-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
@@ -11482,6 +11483,15 @@ target "drobo-nasd-mock" {
   context    = "../docker/drobo-nasd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drobo-nasd-mock:${variant}"]
+}
+
+target "drobopix-detect-mock" {
+  name       = "drobopix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobopix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobopix-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "drupal-0899-mock" {
