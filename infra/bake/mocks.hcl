@@ -155,6 +155,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "apache-wicket-detect-mock",
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
@@ -4933,6 +4934,15 @@ target "apache-tiles-mock" {
   context    = "../docker/apache-tiles-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-tiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-wicket-detect-mock" {
+  name       = "apache-wicket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-wicket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-wicket-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

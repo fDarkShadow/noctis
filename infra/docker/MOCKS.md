@@ -480,6 +480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
 
+## apache-wicket-detect-mock
+- apache-wicket/apache-wicket-detect
+
 ## apc-nmc-telnet-mock
 - apc-nmc/apc-nmc-telnet-default-credentials
 
