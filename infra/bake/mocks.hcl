@@ -3063,6 +3063,7 @@ group "default" {
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
+    "solarwinds-orion-npm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -31270,6 +31271,15 @@ target "solarwinds-lem-web-detect-mock" {
   context    = "../docker/solarwinds-lem-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-lem-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-orion-npm-mock" {
+  name       = "solarwinds-orion-npm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-orion-npm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-orion-npm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

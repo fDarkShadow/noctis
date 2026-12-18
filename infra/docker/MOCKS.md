@@ -9430,6 +9430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-lem-web-detect-mock
 - solarwinds-lem/solarwinds-lem-web-detect
 
+## solarwinds-orion-npm-mock
+- solarwinds-orion-npm/solarwinds-orion-npm-detect
+
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
