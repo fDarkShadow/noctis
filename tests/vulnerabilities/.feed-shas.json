@@ -1060,6 +1060,7 @@
   "general/http-cookie-httponly-attribute.yaml": "b1e051dd098d3d285f5d8c925ca5ff958b77d6f7ce4097f000bd8f3e3a2931c5",
   "general/http-cookie-secure-attribute.yaml": "cd314c3322076530d560f24973bf9fd47e8b27b52b16ebb6318d201e156ec5e4",
   "general/http-security-headers.yaml": "2565bbdbc23e27c0544b77c92910594a0898cb29b35477dbd6318b0137f9fbd4",
+  "general/http-trace-enabled.yaml": "2541e01e5c227d8b937ea18287d0dbbe6e077b5d31446028c45be5e4d9fb6eae",
   "general/https-cookie-missing-secure.yaml": "9a142bd887775f414129f5583257e153633d0b723f14033591b76d6050181285",
   "general/imap-cleartext-auth.yaml": "d69ab4823b01fae3a3dfefa4c0fb603cf580fedbc02eabae849aafa100f10516",
   "general/jenkins-anonymous.yaml": "618a040c2be541020f71a30b9e75506580b9cb7f424b85fef6a466d37644e3b9",
