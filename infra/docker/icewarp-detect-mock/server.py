@@ -25,6 +25,9 @@ GENERIC = "<html><head><title>Welcome</title></head><body>hello</body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
+    def version_string(self):
+        return "IceWarp/12.1.0.0" if MODE in ("vuln", "header") and self.path == "/" else "Apache"
+
     def log_message(self, *args):
         pass
 
@@ -44,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, GENERIC)
         if path == "/" and MODE in ("vuln", "header"):
-            return self._send(200, GENERIC, [("Server", "IceWarp/12.1.0.0")])
+            return self._send(200, GENERIC)
         if path == "/webmail/":
             if MODE == "vuln" and query == "":
                 return self._send(200, PAGE)
