@@ -131,6 +131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-6092-mock
 - activemq/CVE-2012-6092
 
+## activemq-http-detect-mock
+- activemq/activemq-http-detect
+
 ## activemq-jolokia-mock
 - activemq/CVE-2026-34197
 

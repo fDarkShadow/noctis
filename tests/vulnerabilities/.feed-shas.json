@@ -44,6 +44,7 @@
   "activemq/CVE-2016-3088.yaml": "29ce13a702fa62443a4fe0d0023b6b42b6a4d50b6807fb5b03be47296b4baa6d",
   "activemq/CVE-2023-46604.yaml": "7d6d3603cd59e1d174212ac5ed643bd2131c584a9cb8ef7c6bc26f097d5d239b",
   "activemq/CVE-2026-34197.yaml": "e961eca8cf7c5beebb872b5b90d70992a29e2bb0bd1608d199fc31a11dd530f0",
+  "activemq/activemq-http-detect.yaml": "1f990fa07f8b7ab41e5d4b8a9ac9a4c1de6415b6091ddd11b6c15b1acca8346e",
   "activemq/queuebrowse-xss.yaml": "eb9303a3795fb1b094bfd108337123b6cb72a07387f987c7bd952b94796e4627",
   "activemq/web-console-default-credentials.yaml": "61cbf7b8e54760b48d3e5e05bf3e3b882b3444a3392caa4c3b05d6a832a23af8",
   "actualanalyzer/actualanalyzer-lite-ant-cookie-rce.yaml": "670f64b599d3e9872686a8e238c00c13d8e0a17ee63c5ac8a1f2e6a5e4e2b847",
