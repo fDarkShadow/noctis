@@ -4338,6 +4338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ike-detect-mock
+- general/ike-isakmp-detect
+
 ## ikiwiki-detect-mock
 - ikiwiki/ikiwiki-detect
 
@@ -4497,6 +4500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipb-debug-mock
 - invision-power-board/ipb-sql-debug-disclosure
 
+## ipecs-cm-detect-mock
+- ipecs-cm/ipecs-cm-detect
+
 ## ipecs-nms-detect-mock
 - ipecs-nms/ipecs-nms-detect
 
@@ -4598,6 +4604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jaow-add-ons-mock
 - jaow/jaow-add-ons-xss
 
+## jasig-cas-detect-mock
+- jasig-cas/jasig-cas-detect
+
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
@@ -4630,6 +4639,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jboss-on-3737-mock
 - jboss-operations-network/CVE-2016-3737
+
+## jboss-on-detect-mock
+- jboss-operations-network/jboss-on-detect
 
 ## jdwp-detect-mock
 - general/jdwp-detect
@@ -5214,6 +5226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lam-selfservicesaveok-xss-mock
 - ldap-account-manager/login-selfservicesaveok-xss
+
+## lancom-detect-mock
+- lancom/lancom-detect
 
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
@@ -8982,6 +8997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sophos-utm-blocked-xss-mock
 - sophos-utm/sophos-utm-blocked-page-url-xss
+
+## sophos-web-appliance-detect-mock
+- sophos-web-appliance/sophos-web-appliance-detect
 
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641

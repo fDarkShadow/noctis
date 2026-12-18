@@ -1,0 +1,10 @@
+---
+- name: "ike-isakmp-detect — IKE / ISAKMP service on UDP"
+  hosts: ike_detect
+  gather_facts: false
+  vars:
+    cve_id: "ike-isakmp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ike-isakmp-detect.yaml"
+  roles:
+    - common_docker

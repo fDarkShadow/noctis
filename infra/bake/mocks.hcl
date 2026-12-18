@@ -1403,6 +1403,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -1456,6 +1457,7 @@ group "default" {
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipb-debug-mock",
+    "ipecs-cm-detect-mock",
     "ipecs-nms-detect-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
@@ -1488,6 +1490,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "jaow-add-ons-mock",
+    "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
@@ -1498,6 +1501,7 @@ group "default" {
     "jboss-invoker-mock",
     "jboss-mock",
     "jboss-on-3737-mock",
+    "jboss-on-detect-mock",
     "jdwp-detect-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
@@ -1690,6 +1694,7 @@ group "default" {
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
+    "lancom-detect-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -2914,6 +2919,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
+    "sophos-web-appliance-detect-mock",
     "sophos-web-appliance-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
@@ -16270,6 +16276,14 @@ target "ike-aggressive-mock" {
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
+target "ike-detect-mock" {
+  name       = "ike-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-detect-mock:${variant}"]
+}
+
 target "ikiwiki-detect-mock" {
   name       = "ikiwiki-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16743,6 +16757,15 @@ target "ipb-debug-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipecs-cm-detect-mock" {
+  name       = "ipecs-cm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipecs-cm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipecs-cm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ipecs-nms-detect-mock" {
   name       = "ipecs-nms-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17025,6 +17048,15 @@ target "jaow-add-ons-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jasig-cas-detect-mock" {
+  name       = "jasig-cas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jasig-cas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jasig-cas-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jasig-cas-openid-username-xss-mock" {
   name       = "jasig-cas-openid-username-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17111,6 +17143,15 @@ target "jboss-on-3737-mock" {
   context    = "../docker/jboss-on-3737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jboss-on-3737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jboss-on-detect-mock" {
+  name       = "jboss-on-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jboss-on-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jboss-on-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18831,6 +18872,15 @@ target "lam-selfservicesaveok-xss-mock" {
   context    = "../docker/lam-selfservicesaveok-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lancom-detect-mock" {
+  name       = "lancom-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lancom-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lancom-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29780,6 +29830,15 @@ target "sophos-utm-blocked-xss-mock" {
   context    = "../docker/sophos-utm-blocked-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-utm-blocked-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-web-appliance-detect-mock" {
+  name       = "sophos-web-appliance-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-web-appliance-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-web-appliance-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

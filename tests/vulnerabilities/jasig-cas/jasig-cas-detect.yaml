@@ -1,0 +1,138 @@
+# Jasig / Apereo Central Authentication Service (CAS) web interface detection (no CVE)
+#
+# CAS serves its login page at /cas/login (or /login, /cas-server-webapp/login) with CAS-specific markup, and recent
+# versions announce themselves in the Server header.
+#
+# Detection (QoD 70, read-only): GET /login, /cas/login and /cas-server-webapp/login; each must answer HTTP 200 and is
+# scored: a Server header starting with "Apereo CAS" counts 2; an id="cas..." attribute, the id="fm1" login form, a
+# "Powered by Jasig Central Authentication Service / Apereo CAS" footer, a "CAS - Central Authentication Service"
+# title and a /js/cas.js script count 1 each. A score above 1 reports CAS. When none of the login pages qualifies,
+# the Server header of / alone (score 2) is accepted.
+#
+# Ported from OpenVAS/Greenbone NASL gb_jasig_apereo_cas_http_detect.nasl (GPL-2.0-only).
+# The extra directories the original takes from the scanner's CGI-directory list and its version lookup (truncated in
+# the backlog source) are not ported.
+uid: 3cba3d28-cabc-463e-ab45-1e624d51df33
+name: "Jasig / Apereo CAS web interface detection"
+description: |
+  Detects the Jasig / Apereo Central Authentication Service (CAS) from its login page and its Server header.
+
+  This check requests /login, /cas/login and /cas-server-webapp/login. A page is reported as CAS when it answers
+  HTTP 200 and carries enough CAS markers (Server header, id="cas..." attributes, the fm1 login form, the "Powered
+  by" footer, the CAS page title or the cas.js script). As a fallback, a Server header of / that starts with "Apereo
+  CAS" is accepted. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cas", "apereo", "jasig", "sso", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-l0
+    action: set_var
+    var_name: l0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-l1
+    action: set_var
+    var_name: l1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-l2
+    action: set_var
+    var_name: l2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-login
+    action: http_request
+    method: GET
+    path: "/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l0
+
+  - id: probe-cas-login
+    action: http_request
+    method: GET
+    path: "/cas/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l1
+
+  - id: probe-webapp-login
+    action: http_request
+    method: GET
+    path: "/cas-server-webapp/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l2
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = false;
+      let ev = "";
+      let pages = [#{ p: "/login", r: l0 }, #{ p: "/cas/login", r: l1 }, #{ p: "/cas-server-webapp/login", r: l2 }];
+      for pg in pages {
+        let r = pg.r;
+        if ok || r.status != 200 { continue; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let srv = if type_of(r.headers) == "map" && type_of(r.headers["server"]) == "string" { r.headers["server"] } else { "" };
+        let score = 0;
+        let hits = "";
+        if ereg("^\\s*Apereo CAS", srv) { score += 2; hits += " server-header"; }
+        if ereg(" id=\"cas[^\"\\n]*\"", b) { score += 1; hits += " id-cas"; }
+        if b.contains("id=\"fm1\" action=\"login\">") { score += 1; hits += " fm1-form"; }
+        if ereg("Powered by[^>\\n]+>(Jasig Central Authentication Service|Apereo CAS<)", b) { score += 1; hits += " powered-by"; }
+        if ereg("(?m)^\\s*<title>[^<]*CAS (-|&#8211;) Central Authentication Service[^<]*</title>", b) { score += 1; hits += " title"; }
+        if ereg("src=\"[^>\\n]*/js/cas\\.js[^>\\n]*\"></script>", b) { score += 1; hits += " cas-js"; }
+        if score > 1 {
+          ok = true;
+          ev = "GET " + pg.p + " returned HTTP 200 with CAS markers (score " + score + "):" + hits;
+        }
+      }
+      if !ok {
+        let srv = if type_of(root.headers) == "map" && type_of(root.headers["server"]) == "string" { root.headers["server"] } else { "" };
+        if ereg("^\\s*Apereo CAS", srv) { ok = true; ev = "Server header \"" + srv + "\" on /"; }
+      }
+      #{ ok: ok, ev: ev }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Jasig / Apereo CAS web interface detection"
+        description: "The login page or the Server header carries several CAS-specific markers: a Central Authentication Service is reachable."
+        remediation: "Restrict access to the CAS login interface to the networks that need it and keep CAS patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.ev}}"
+      stop: true
