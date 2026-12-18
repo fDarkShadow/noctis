@@ -121,6 +121,7 @@ group "default" {
     "amanda-udp-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
+    "amcrest-detect-mock",
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
@@ -2051,6 +2052,7 @@ group "default" {
     "openmairie-openregistrecil-mock",
     "openmediavault-default-credentials-mock",
     "openmeetings-mock",
+    "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
     "opennms-mock",
@@ -4633,6 +4635,15 @@ target "amcrest-3948-mock" {
   context    = "../docker/amcrest-3948-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-3948-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amcrest-detect-mock" {
+  name       = "amcrest-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21895,6 +21906,15 @@ target "openmeetings-mock" {
   context    = "../docker/openmeetings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmeetings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmeetings-services-detect-mock" {
+  name       = "openmeetings-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmeetings-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmeetings-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
