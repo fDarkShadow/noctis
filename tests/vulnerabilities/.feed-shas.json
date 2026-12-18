@@ -2919,6 +2919,7 @@
   "pwsphp/CVE-2005-1508.yaml": "ac39014d791e8ddc091e0ddd87910ff6f50b837587a5764eff8000fe0ca3697d",
   "pydio/CVE-2019-10046.yaml": "57704227e64e7c27c3a1cdb6b6fbcc412503cccfaea7933a3b9a920951db8beb",
   "pyftpd/CVE-2010-2073.yaml": "34dc525acb872ed1b29198797a71b0e9f839b5de6f594b3542ad663cc80a32db",
+  "python/python-http-detect.yaml": "d661cdc5adeb695ca7fbba187257e87beb7ead37ae882666ac2ca0f62d360946",
   "q-see/qsee-default-credentials.yaml": "5bf8fb9d4e1b19560a14d87b4a6248204f047a3ef4b1c124c240c3721573d5e9",
   "qianbo/qianbo-search-keyword-xss.yaml": "29e3bae496d0dc8d460bdd417718de9b13dd48aaceea0ae19c6df701ca2d7669",
   "qianbo/qianbo-search-xss.yaml": "1502597f7f05eb581b5525b064a7e12fe8ed4f662f1b5d46d1bda327f4e94d08",

@@ -1,0 +1,10 @@
+---
+- name: "python-http-detect — Python detection (HTTP)"
+  hosts: pythonh_detect
+  gather_facts: false
+  vars:
+    cve_id: "python-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/python/python-http-detect.yaml"
+  roles:
+    - common_docker
