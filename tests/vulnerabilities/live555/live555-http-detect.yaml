@@ -1,0 +1,67 @@
+# LIVE555 Streaming Media Server web interface detection (no CVE)
+#
+# The LIVE555 Streaming Media server announces itself, with its version, in the headers of its HTTP (RTSP-over-HTTP tunnelling) front end; exposing it aids fingerprinting.
+#
+# Detection (QoD 70, read-only): GET / ; a response header must contain "LIVE555 Streaming Media" (any status). Nothing is
+# sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_live555_http_detect.nasl (GPL-2.0-only);
+# the check is the same Server header test.
+uid: 3c07fd97-5512-4d22-b017-f663e3d26ac2
+name: "LIVE555 Streaming Media Server web interface detection"
+description: |
+  Detects the LIVE555 Streaming Media server through the HTTP response headers of the front page.
+
+  This check requests / and reports the product when a response header contains "LIVE555 Streaming Media" (the Server header on real servers).
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["live555", "streaming", "rtsp", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if r.status > 0 && type_of(r.headers) == "map" {
+        for k in r.headers.keys() {
+          if r.headers[k].contains("LIVE555 Streaming Media") { h += k + ": " + r.headers[k] + "\n"; }
+        }
+      }
+      #{ ok: h.contains("LIVE555 Streaming Media"), server: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "LIVE555 Streaming Media Server web interface detection"
+        description: "A header of the response to / identifies the LIVE555 Streaming Media server: the product is reachable."
+        remediation: "Restrict access to the streaming server to the networks that need it and keep LIVE555 up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Matching headers of the response to /: {{v.server}}"
+      stop: true

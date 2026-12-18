@@ -1,0 +1,64 @@
+# Mako Web Server exposed (no CVE)
+#
+# Real Time Logic's Mako Server / Mako Web Server (embedded Lua application server, default HTTP port 9357) announces
+# itself in the Server response header as "MakoServer.net".
+#
+# Detection (QoD 70, read-only): GET / must answer with a Server header containing "MakoServer.net" (any HTTP status:
+# the header is sent on every reply, including errors). Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mako_web_server_detect.nasl (GPL-2.0-only).
+uid: b9d4a3e1-2f68-4d07-8c15-6e0a7b3f9d42
+name: "Mako Web Server exposed"
+description: |
+  A Mako Web Server (Mako Server application server by Real Time Logic) is reachable from the network.
+
+  This check requests / and reports the server when the Server response header contains "MakoServer.net". The header
+  is evaluated whatever the HTTP status of the reply. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mako, mako-server, exposure]
+services: [http, https]
+ports: [9357]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let srv = if type_of(r.headers) == "map" && r.headers.contains("server") { "" + r.headers["server"] } else { "" };
+      let m = eregmatch("MakoServer\\.net(/[0-9.]+)?", srv);
+      #{ ok: r.status > 0 && m.len() > 0, banner: srv }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Mako Web Server exposed"
+        description: "The Server response header announces MakoServer.net: a Mako Web Server is reachable."
+        remediation: "Restrict the Mako Server to the networks that need it, and keep it up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header: {{v.banner}}"
+      stop: true

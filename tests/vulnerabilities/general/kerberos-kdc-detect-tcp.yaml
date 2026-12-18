@@ -1,0 +1,83 @@
+# Kerberos KDC detection (TCP 88)
+#
+# A Kerberos KDC listening on TCP answers an AS-REQ (RFC 4120, section 7.2.2: a 4-byte big-endian length followed by the
+# message) with an AS-REP or, for an unknown principal or a missing pre-authentication, a KRB-ERROR. The probe sends an
+# AS-REQ for the made-up principal noctis@NOCTIS without pre-authentication data and reports the service when the reply
+# is a well-formed Kerberos v5 message: the TCP length prefix equals the bytes that follow, the message is a KRB-ERROR
+# (APPLICATION 30) or AS-REP (APPLICATION 11) whose DER length covers it exactly, and its first fields are pvno 5 and the
+# matching message type. No credentials are sent and no ticket is requested for a real account.
+#
+# Ported from OpenVAS/Greenbone NVT gb_kerberos_detect.nasl (GPL-2.0-only); improvements: the reply is validated
+# structurally (TCP length, DER length, pvno, message type) instead of being scanned byte by byte for a realm and a
+# server time, and the probe runs on every port whose service is Kerberos rather than on port 88 only.
+uid: 3c843f84-f2d5-433e-ade4-9cac4c1d2008
+name: "Kerberos KDC detected (TCP)"
+description: |
+  A service on a TCP port answers Kerberos version 5 requests: the host is a Kerberos key distribution center (KDC),
+  typically an Active Directory domain controller or an MIT / Heimdal KDC. An exposed KDC lets anyone enumerate valid
+  principals and request AS-REP material for accounts without pre-authentication, so knowing which hosts run one is part
+  of an exposure review.
+
+  The check sends an AS-REQ for a made-up principal without pre-authentication data, framed with the 4-byte length
+  prefix used on TCP, and reports the service when the reply is a Kerberos v5 KRB-ERROR or AS-REP message whose lengths
+  are consistent. No credentials are used and no ticket is issued.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [kerberos, kdc, tcp, detection, exposure]
+services: [kerberos-sec, kerberos, kerberos5, krb5, kdc]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc4120"
+# Source: OpenVAS/Greenbone NASL gb_kerberos_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: as-req
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "0000007f6a7d307ba103020105a20302010aa46f306da00703050050800010a1133011a003020101a10a30081b066e6f63746973a2081b064e4f43544953a31b3019a003020102a11230101b066b72627467741b064e4f43544953a511180f32303337303931333032343830355aa70602044e6f6374a80b3009020112020111020117"
+    store_as: r
+
+  # Reply: 4-byte length, tag (7e KRB-ERROR / 6b AS-REP), DER length (short, 81 xx or 82 xx xx), SEQUENCE, [0] pvno 5, [1] msg-type.
+  - id: verdict
+    action: script
+    condition: "r.connected == true"
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let total = strlen(h) / 2;
+      let n = total - 4;
+      let hdr = 0;
+      let len = 0;
+      let framed = false;
+      if total >= 16 {
+        framed = u32be(substr(h, 0, 7)) == n;
+        let b = u8(substr(h, 10, 11));
+        if b < 128 { hdr = 2; len = b; }
+        else if b == 129 { hdr = 3; len = u8(substr(h, 12, 13)); }
+        else if b == 130 { hdr = 4; len = u16be(substr(h, 12, 15)); }
+      }
+      let m = if total >= 16 { substr(h, 8, strlen(h) - 1) } else { "" };
+      let kind = if ereg("^7e", m) { "krb-error" } else if ereg("^6b", m) { "as-rep" } else { "" };
+      let mt = if kind == "krb-error" { "a10302011e" } else { "a10302010b" };
+      let ok = framed && kind != "" && hdr > 0 && len + hdr == n
+        && ereg("^30(..|81..|82....)a003020105" + mt, substr(m, hdr * 2, strlen(m) - 1));
+      #{ ok: if ok { "yes" } else { "no" }, kind: kind }
+
+  - id: report
+    action: match
+    condition: 'v.ok == "yes"'
+    source: v.ok
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "Kerberos KDC detected (TCP)"
+        description: "The TCP service answered a Kerberos AS-REQ with a well-formed Kerberos v5 message, so a Kerberos key distribution center is running on this port."
+        remediation: "Expose the KDC only to the clients that need it (filter TCP/UDP port 88 at the network boundary), require pre-authentication for every account and monitor AS-REQ failures."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Kerberos v5 {{v.kind}} reply to an AS-REQ for the principal noctis@NOCTIS"

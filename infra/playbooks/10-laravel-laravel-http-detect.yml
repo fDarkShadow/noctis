@@ -1,0 +1,10 @@
+---
+- name: "laravel-http-detect — Laravel Framework detection"
+  hosts: laravel_detect
+  gather_facts: false
+  vars:
+    cve_id: "laravel-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/laravel/laravel-http-detect.yaml"
+  roles:
+    - common_docker

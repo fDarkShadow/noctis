@@ -1,0 +1,10 @@
+---
+- name: "libupnp-detect — libupnp (UPnP SDK) HTTP server detected"
+  hosts: libupnp_d_detect
+  gather_facts: false
+  vars:
+    cve_id: "libupnp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/libupnp/libupnp-detect.yaml"
+  roles:
+    - common_docker
