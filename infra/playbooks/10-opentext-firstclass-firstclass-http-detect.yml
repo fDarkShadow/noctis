@@ -1,0 +1,10 @@
+---
+- name: "firstclass-http-detect — OpenText FirstClass server detection"
+  hosts: firstclass_detect
+  gather_facts: false
+  vars:
+    cve_id: "firstclass-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opentext-firstclass/firstclass-http-detect.yaml"
+  roles:
+    - common_docker
