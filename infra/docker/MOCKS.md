@@ -3078,6 +3078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exophpdesk-mock
 - exophpdesk/CVE-2011-3736
 
+## expect-ct-detect-mock
+- general/expect-ct-detect
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
@@ -3185,6 +3188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-enterprise-manager-detect-mock
 - f5-enterprise-manager/f5-enterprise-manager-detect
+
+## f5-linerate-detection-mock
+- f5-linerate/f5-linerate-detection
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
@@ -3299,6 +3305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0259
 - general/CVE-1999-0612
 - general/finger-exposed
+
+## fins-tcp-detect-mock
+- general/fins-tcp-detect
 
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
@@ -3857,6 +3866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hnap-detect-mock
 - hnap/hnap-detect
+
+## home-assistant-detect-mock
+- home-assistant/home-assistant-detect
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482

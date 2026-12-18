@@ -1,0 +1,10 @@
+---
+- name: "expect-ct-detect — Expect-CT header detection"
+  hosts: ect_detect
+  gather_facts: false
+  vars:
+    cve_id: "expect-ct-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/expect-ct-detect.yaml"
+  roles:
+    - common_docker
