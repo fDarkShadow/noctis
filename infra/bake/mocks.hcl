@@ -886,6 +886,7 @@ group "default" {
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
+    "echelon-ilon-detect-mock",
     "echo-service-tcp-mock",
     "echo-service-udp-mock",
     "eclime-mock",
@@ -11538,6 +11539,15 @@ target "ecava-integraxor-mock" {
   context    = "../docker/ecava-integraxor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ecava-integraxor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echelon-ilon-detect-mock" {
+  name       = "echelon-ilon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echelon-ilon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echelon-ilon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
