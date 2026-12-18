@@ -1,0 +1,134 @@
+# Linksys device web interface detection (no CVE)
+#
+# Linksys routers, access points and gateways identify themselves on their web interface in one of three ways: a Basic
+# authentication challenge whose realm starts with "Linksys" (older firmware), the "Vendor:LINKSYS" tag or a page title
+# "Linksys" in the home page (newer firmware). Newer models also answer a JNAP GetDeviceInfo call with their model
+# number and firmware version.
+#
+# Detection (QoD 70, read-only): GET / must carry the realm in a WWW-Authenticate header of an HTTP 401 reply, or answer
+# HTTP 200 with the "Vendor:LINKSYS" or "<title>Linksys" marker while a random absent path does not carry it (a server
+# answering every path with that page is not reported). When the device is detected, one POST of the JNAP
+# GetDeviceInfo action (a read-only query) adds the model and firmware version to the evidence.
+#
+# Ported from OpenVAS/Greenbone NVT gb_linksys_devices_http_detect.nasl (GPL-2.0-only); improvements: the 200 branches
+# require an absent-path control and the model comes from the realm or JNAP only when it has the expected shape.
+uid: ab28e854-7977-4c5b-a128-9289413ef03b
+name: "Linksys device web interface detected"
+description: |
+  The web interface of a Linksys network device (router, access point or gateway) is reachable. Exposing the management
+  interface of a network device widens its attack surface, and the model and firmware it reports tell which known
+  vulnerabilities may apply.
+
+  The check requests the home page and reports the device when it answers with a Linksys authentication realm, or with
+  the Linksys vendor tag or page title while a random absent path does not. For a detected device one read-only JNAP
+  GetDeviceInfo request adds the model number and firmware version. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [linksys, router, detection, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.linksys.com/"
+# Source: OpenVAS/Greenbone NASL gb_linksys_devices_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: root-verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+      let auth = if "www-authenticate" in h { "" + h["www-authenticate"] } else { "" };
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let realm = r.status == 401 && ereg("^Basic realm=\"Linksys", auth);
+      let marker = b.contains("Vendor:LINKSYS") || b.contains("title>Linksys");
+      let cmarker = c.contains("Vendor:LINKSYS") || c.contains("title>Linksys");
+      let page = r.status == 200 && marker && ctl.status > 0 && !cmarker;
+      let m = eregmatch("Basic realm=\"Linksys[- ]([^\"]+)", auth);
+      let model = if realm && type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
+      #{ ok: realm || page, model: model }
+
+  - id: jnap
+    action: http_request
+    condition: "v.ok"
+    method: POST
+    path: "/JNAP/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/json; charset=UTF-8"
+      X-JNAP-Action: "http://cisco.com/jnap/core/GetDeviceInfo"
+    body: "{}"
+    store_as: j
+
+  - id: summary
+    action: script
+    condition: "v.ok"
+    store_as: s
+    code: |
+      let b = if type_of(j.body) == "string" { j.body } else { "" };
+      let m = eregmatch("\"modelNumber\": \"([A-Za-z0-9._-]+)\"", b);
+      let f = eregmatch("\"firmwareVersion\": \"([0-9.]+)\"", b);
+      let model = v.model;
+      if type_of(m) == "array" && m.len() > 1 { model = m[1]; }
+      let fw = if type_of(f) == "array" && f.len() > 1 { f[1] } else { "" };
+      let t = "";
+      if model != "" { t = ", model " + model; }
+      if fw != "" { t += ", firmware " + fw; }
+      #{ note: t }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Linksys device web interface detected"
+        description: "The home page of this web service identified itself as a Linksys device (authentication realm, vendor tag or page title; the tag and title are not served on a random absent path)."
+        remediation: "Restrict access to the device web interface to the management network, change the default credentials and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / identified a Linksys device on port {{port}}{{s.note}}"
+      stop: true
