@@ -9231,6 +9231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sunftp/CVE-2000-0856
 - sunftp/CVE-2001-0283
 
+## sunny-webbox-detect-mock
+- sunny-webbox/sunny-webbox-detect
+
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
 

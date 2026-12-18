@@ -2995,6 +2995,7 @@ group "default" {
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
+    "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "supermicro-ipmi-psblock-mock",
@@ -30512,6 +30513,15 @@ target "sunftp-mock" {
   context    = "../docker/sunftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunny-webbox-detect-mock" {
+  name       = "sunny-webbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunny-webbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunny-webbox-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
