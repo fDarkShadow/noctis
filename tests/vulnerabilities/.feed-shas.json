@@ -69,6 +69,7 @@
   "advantech/CVE-2013-1627.yaml": "6d416901771311ec7ef3ed0f2f676cf90d1be7739c24f7a2471e4a27c2de569a",
   "advantech/CVE-2017-5152.yaml": "c307bd0f94ffa82f67d94e1ae500d0adeaf95fa35ec90ffbd858b92b608ad7d5",
   "advantech/CVE-2017-7909.yaml": "ac76e87def983a307250d6dd7e9176370cdb3af7b1cdf84db33f1b4c9137372c",
+  "advantech/advantech-webaccess-detect.yaml": "c83984c2f1e4fd7c6ab0c6f762205fd32f26ef1fcaf4454b528c85f8927083df",
   "aenovo/aenovo-database-disclosure.yaml": "3ad17cb8a07a7a907b388aeac5b7b2f3e4e17c51863f0743445381e374a4e5ca",
   "aeromail/aeromail-detect.yaml": "fd72036dce87f91d6b1fa90d90f840cade35abb49faf66b375afef34baff9e9b",
   "afian-document-manager/afian-includer-file-disclosure.yaml": "89e01fce3751e615848a740ef88a07d5043d39faecf61b001a2b21330c5e2740",

@@ -203,6 +203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## advantech-webaccess-detect-mock
+- advantech/advantech-webaccess-detect
+
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
 
