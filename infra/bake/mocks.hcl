@@ -2221,6 +2221,7 @@ group "default" {
     "ntpsec-mock",
     "nubuilder-mock",
     "nubuilder-report-lfi-mock",
+    "nucom-device-detect-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -23642,6 +23643,15 @@ target "nubuilder-report-lfi-mock" {
   context    = "../docker/nubuilder-report-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nubuilder-report-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nucom-device-detect-mock" {
+  name       = "nucom-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nucom-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nucom-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
