@@ -3540,6 +3540,7 @@
   "tribiq/CVE-2011-2727.yaml": "193636698426092a03df1c134cec435292c45b2a173aebb112aba54778bc1df6",
   "tribisur/CVE-2010-0958.yaml": "87392f5c2058dfc34c46f4da40b31a1a013a3f9a1cb7bdabb906ee15c4b0b5d6",
   "tridium-niagara/tridium-niagara-detect.yaml": "142ff42e7dd7b266e881feb3b8223be268a2f936bda2e98adc673bda6b369d78",
+  "trihedral-vtscada/trihedral-vtscada-detect.yaml": "b69c7a42776e91d8a53dd03494e2839b88eb614017679d1aa1159d0c2655f701",
   "tripwire-webpages/tripwire-webpages-detect.yaml": "811766575aaf84b0df8d15c74bd7466cfc83a5b69295d32cfd9f6560a6dd3145",
   "trombinoscope/CVE-2012-4282.yaml": "9a92d6873c613e77d4f1a457eee9a033bc4cfd59b73a112cc24ba2d92802b0b0",
   "truc/CVE-2010-1095.yaml": "b5402a791bbaaf6d5a58aec72897f8cffab348cbec5dfa3d7b6bfcdabce634cc",
