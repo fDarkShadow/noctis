@@ -1,0 +1,10 @@
+---
+- name: "http-security-headers-inventory — HTTP security response headers inventory"
+  hosts: hsh_detect
+  gather_facts: false
+  vars:
+    cve_id: "http-security-headers-inventory"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-security-headers-inventory.yaml"
+  roles:
+    - common_docker

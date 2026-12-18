@@ -1301,6 +1301,7 @@ group "default" {
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
+    "hp-printer-detect-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
@@ -1325,6 +1326,7 @@ group "default" {
     "http-cookie-secure-attribute-mock",
     "http-php-backup-files-mock",
     "http-put-delete-mock",
+    "http-security-headers-inventory-mock",
     "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
@@ -1348,11 +1350,14 @@ group "default" {
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
+    "ibm-db2-das-detect-mock",
     "ibm-director-mock",
     "ibm-gcm-default-credentials-mock",
+    "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
+    "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
     "ibm-sametime-detect-mock",
@@ -1392,6 +1397,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
@@ -15331,6 +15337,15 @@ target "hp-power-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-printer-detect-mock" {
+  name       = "hp-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-printer-pjl-mock" {
   name       = "hp-printer-pjl-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15545,6 +15560,15 @@ target "http-put-delete-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-security-headers-inventory-mock" {
+  name       = "http-security-headers-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-security-headers-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-security-headers-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-trace-mock" {
   name       = "http-trace-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15751,6 +15775,14 @@ target "ibm-clearquest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-db2-das-detect-mock" {
+  name       = "ibm-db2-das-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-db2-das-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-db2-das-detect-mock:${variant}"]
+}
+
 target "ibm-director-mock" {
   name       = "ibm-director-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15766,6 +15798,15 @@ target "ibm-gcm-default-credentials-mock" {
   context    = "../docker/ibm-gcm-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-gcm-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-gcm-detect-mock" {
+  name       = "ibm-gcm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-gcm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-gcm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15793,6 +15834,15 @@ target "ibm-http-server-source-mock" {
   context    = "../docker/ibm-http-server-source-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-http-server-source-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-qradar-siem-detect-mock" {
+  name       = "ibm-qradar-siem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-qradar-siem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-qradar-siem-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16143,6 +16193,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ikiwiki-detect-mock" {
+  name       = "ikiwiki-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ikiwiki-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ikiwiki-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ileys-sqli-mock" {
