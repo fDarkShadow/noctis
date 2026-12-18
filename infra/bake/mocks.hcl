@@ -700,6 +700,7 @@ group "default" {
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
     "dasan-gpon-grant-cookie-mock",
+    "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
     "datalife-1412-mock",
     "datatrack-mock",
@@ -860,6 +861,7 @@ group "default" {
     "draytek-8515-mock",
     "drb-mock",
     "dreambox-4714-mock",
+    "drobo-droboaccess-detect-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drobo-mysql-mock",
@@ -893,6 +895,7 @@ group "default" {
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "echelon-ilon-detect-mock",
+    "echelon-smartserver-detect-mock",
     "echo-service-tcp-mock",
     "echo-service-udp-mock",
     "eclime-mock",
@@ -9884,6 +9887,15 @@ target "dasan-gpon-grant-cookie-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dasan-gpon-ont-detect-mock" {
+  name       = "dasan-gpon-ont-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dasan-gpon-ont-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dasan-gpon-ont-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dasblog-mock" {
   name       = "dasblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11316,6 +11328,15 @@ target "dreambox-4714-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "drobo-droboaccess-detect-mock" {
+  name       = "drobo-droboaccess-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-droboaccess-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-droboaccess-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "drobo-droboaccess-mock" {
   name       = "drobo-droboaccess-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11608,6 +11629,15 @@ target "echelon-ilon-detect-mock" {
   context    = "../docker/echelon-ilon-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/echelon-ilon-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echelon-smartserver-detect-mock" {
+  name       = "echelon-smartserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echelon-smartserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echelon-smartserver-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2152,6 +2152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-grant-cookie-mock
 - dasan-gpon/auth-bypass-grant-cookie
 
+## dasan-gpon-ont-detect-mock
+- dasan-gpon/dasan-gpon-ont-detect
+
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
@@ -2639,6 +2642,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dreambox-4714-mock
 - dreambox/CVE-2015-4714
 
+## drobo-droboaccess-detect-mock
+- drobo/drobo-droboaccess-detect
+
 ## drobo-droboaccess-mock
 - drobo/CVE-2018-14699
 
@@ -2741,6 +2747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## echelon-ilon-detect-mock
 - echelon-ilon/echelon-ilon-detect
+
+## echelon-smartserver-detect-mock
+- echelon-ilon/echelon-smartserver-detect
 
 ## echo-service-tcp-mock
 - general/echo-service-tcp
