@@ -1337,6 +1337,7 @@ group "default" {
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
+    "humax-gateway-detect-mock",
     "humax-hg100r-mock",
     "hybris-mock",
     "hyperip-detect-mock",
@@ -15647,6 +15648,15 @@ target "hughes-modem-mock" {
   context    = "../docker/hughes-modem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hughes-modem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "humax-gateway-detect-mock" {
+  name       = "humax-gateway-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/humax-gateway-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/humax-gateway-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
