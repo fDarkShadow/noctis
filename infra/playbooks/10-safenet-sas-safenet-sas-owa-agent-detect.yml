@@ -1,0 +1,10 @@
+---
+- name: "safenet-sas-owa-agent-detect — SafeNet SAS OWA Agent detected"
+  hosts: safenetowa_detect
+  gather_facts: false
+  vars:
+    cve_id: "safenet-sas-owa-agent-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/safenet-sas/safenet-sas-owa-agent-detect.yaml"
+  roles:
+    - common_docker
