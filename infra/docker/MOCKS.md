@@ -4338,6 +4338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ike-detect-mock
+- general/ike-isakmp-detect
+
 ## ikiwiki-detect-mock
 - ikiwiki/ikiwiki-detect
 
@@ -4430,6 +4433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
+
+## interchange-detect-mock
+- interchange/interchange-detect
 
 ## interleave-xss-mock
 - interleave/basicstats-xss

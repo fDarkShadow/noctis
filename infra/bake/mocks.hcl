@@ -1403,6 +1403,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -1434,6 +1435,7 @@ group "default" {
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
+    "interchange-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
     "interscan-emanager-mock",
@@ -16269,6 +16271,14 @@ target "ike-aggressive-mock" {
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
+target "ike-detect-mock" {
+  name       = "ike-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-detect-mock:${variant}"]
+}
+
 target "ikiwiki-detect-mock" {
   name       = "ikiwiki-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16541,6 +16551,15 @@ target "interactive-story-mock" {
   context    = "../docker/interactive-story-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interactive-story-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interchange-detect-mock" {
+  name       = "interchange-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interchange-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interchange-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
