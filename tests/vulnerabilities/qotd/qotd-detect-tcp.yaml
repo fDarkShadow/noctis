@@ -1,0 +1,61 @@
+# Quote of the Day (qotd) service exposed over TCP (port 17, no CVE)
+#
+# A qotd daemon sends one quotation, usually followed by its author, as soon as a client connects (RFC 865).
+#
+# Detection (QoD 70, read-only, nothing is sent): connect and read the first reply line; report it when it looks like
+# a quotation with an attribution: an author line in the form "Name (year)" or a quotation followed by a known
+# author line, or the fortune program's "not found" message. Any other greeting (SSH, SMTP...) is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_qotd_detect_tcp.nasl (GPL-2.0-only).
+uid: 5daf02b9-05c7-43e3-a030-fa917ae876a3
+name: "Quote of the Day (qotd) service exposed over TCP"
+description: |
+  A Quote of the Day (qotd) service is listening on TCP. It sends a short quotation to every client that connects.
+
+  This check connects, sends nothing and reports the service when the first reply looks like a quotation followed by its author, or is the "fortune: not found" message printed by a qotd daemon whose quotation program is missing. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [qotd, quote-of-the-day, exposure, detection]
+services: [qotd]
+ports: [17]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: greet
+    action: tcp_open
+    handle: q
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    store_as: g
+
+  - id: close
+    action: tcp_close
+    handle: q
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(g.banner) == "string" { g.banner } else { "" };
+      let ok = ereg("(\n|^)[ \t]*[A-Z][A-Za-z.' -]{3,}[ \t]+\\((1[0-9]{3}|20[0-9]{2})(-[0-9]{4})?\\)[ \t\r]*(\n|$)", b)
+        || ereg("\n[ \t]+(A\\. A\\. Milne|Albert Einstein|Charles Dickens|George Bernard Shaw|Johann Wolfgang von Goethe|Konfucius|Lord Philip Chesterfield|Montaigne|Petrarca|Ralph Waldo Emerson|Seneca|Syrus|Autor desconocido|Anonimo)[ \t\r]*(\n|$)", b)
+        || stridx(b, "/usr/games/fortune: not found") >= 0;
+      #{ ok: ok, quote: if ok { chomp(substr(b, 0, 120)) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Quote of the Day (qotd) service exposed over TCP"
+        description: "The TCP service answered like a Quote of the Day (RFC 865) daemon: a qotd service is reachable."
+        remediation: "Disable the qotd service (inetd/xinetd) or restrict TCP port 17 to the hosts that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "qotd reply: {{v.quote}}"
