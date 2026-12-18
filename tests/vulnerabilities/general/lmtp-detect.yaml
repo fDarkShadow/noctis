@@ -1,0 +1,68 @@
+# Local Mail Transfer Protocol (LMTP) service exposed (TCP 24)
+#
+# LMTP (RFC 2033) is the protocol an MTA uses to hand mail to a mailbox store (Dovecot, Cyrus, Apache James...). It
+# is meant to listen on a local socket or an internal network only; on a reachable port it lets anyone submit mail
+# straight to local mailboxes, bypassing the SMTP front end's anti-spam and relay controls.
+#
+# Detection (QoD 70, read-only): read the 220 greeting, send "LHLO" and require a 250 reply. An SMTP server answers
+# LHLO with a 5xx error, so a 250 reply tells LMTP apart from SMTP. The greeting is reported as evidence. No mail is
+# submitted; the dialogue ends with QUIT.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lmtp_service_detect.nasl (GPL-2.0-only);
+# improvement: the greeting must be a 220 line and LHLO must be answered 250.
+uid: a37bf728-3bf1-4390-9bda-21302e3f5a2e
+name: "LMTP service exposed (TCP 24)"
+description: |
+  A Local Mail Transfer Protocol (LMTP) server answers on a network port. LMTP is used between a mail server and a
+  mailbox store and should only be reachable from the local host or a trusted internal network.
+
+  This check reads the greeting and sends an LHLO command, then QUIT. The service is reported when the greeting is a
+  220 line and the LHLO command is answered 250 (an SMTP server rejects LHLO). The greeting is included in the finding.
+  No mail is submitted and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [lmtp, mail, exposure, detection]
+services: [lmtp]
+ports: [24]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2033"
+# Source: OpenVAS/Greenbone NASL gb_lmtp_service_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: lhlo
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 8
+    commands:
+      - "LHLO noctis.local"
+      - "QUIT"
+    store_as: lm
+
+  - id: parse
+    action: script
+    condition: "lm.connected == true && type_of(lm.banner) == \"string\""
+    store_as: info
+    code: |
+      let ban = lm.banner;
+      let r = if lm.responses.len() > 0 { lm.responses[0] } else { "" };
+      let ok = ereg("^220[ -]", ban) && ereg("^250[ -]", r);
+      #{ ok: ok, banner: chomp(ban) }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "LMTP service exposed (TCP 24)"
+        description: "The service greeted with a 220 line and answered the LMTP LHLO command with 250, so a Local Mail Transfer Protocol server is reachable from the network."
+        remediation: "Bind the LMTP listener to a local socket or loopback and firewall the port from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "LMTP greeting: {{info.banner}}"
