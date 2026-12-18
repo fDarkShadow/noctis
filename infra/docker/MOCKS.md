@@ -7859,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 
+## phpip-management-detect-mock
+- phpip-management/phpip-management-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 

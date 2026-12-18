@@ -2555,6 +2555,7 @@ group "default" {
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpinfo-output-detect-mock",
+    "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
@@ -26676,6 +26677,15 @@ target "phpinfo-output-detect-mock" {
   context    = "../docker/phpinfo-output-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpinfo-output-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpip-management-detect-mock" {
+  name       = "phpip-management-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpip-management-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpip-management-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
