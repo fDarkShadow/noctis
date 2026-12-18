@@ -1684,6 +1684,7 @@ group "default" {
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
+    "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -18705,6 +18706,15 @@ target "logsign-mock" {
   context    = "../docker/logsign-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logstash-detect-mock" {
+  name       = "logstash-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logstash-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logstash-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
