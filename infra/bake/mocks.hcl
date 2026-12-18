@@ -1784,6 +1784,7 @@ group "default" {
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
+    "logitech-slimproto-udp-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -19705,6 +19706,14 @@ target "logitech-slimproto-detect-mock" {
   context    = "../docker/logitech-slimproto-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logitech-slimproto-detect-mock:${variant}"]
+}
+
+target "logitech-slimproto-udp-mock" {
+  name       = "logitech-slimproto-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-udp-mock:${variant}"]
 }
 
 target "logrhythm-netmon-mock" {
