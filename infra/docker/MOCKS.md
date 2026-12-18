@@ -4404,6 +4404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intel-amt-5689-mock
 - intel-amt/CVE-2017-5689
 
+## intel-me-detect-mock
+- intel-me/intel-me-detect
+
 ## intelbras-ncloud-detect-mock
 - intelbras/intelbras-ncloud-detect
 

@@ -1425,6 +1425,7 @@ group "default" {
     "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
+    "intel-me-detect-mock",
     "intelbras-ncloud-detect-mock",
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
@@ -16455,6 +16456,15 @@ target "intel-amt-5689-mock" {
   context    = "../docker/intel-amt-5689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intel-amt-5689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intel-me-detect-mock" {
+  name       = "intel-me-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intel-me-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intel-me-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
