@@ -1231,6 +1231,7 @@ group "default" {
     "greenbone-omp-mock",
     "greenstone-users-gdb-mock",
     "greymatter-2816-mock",
+    "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
     "gw-security-camera-default-mock",
@@ -1863,6 +1864,7 @@ group "default" {
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
     "manageengine-secmgr-store-mock",
+    "manageengine-servicedesk-plus-detect-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
@@ -1918,6 +1920,7 @@ group "default" {
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
+    "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
@@ -1997,6 +2000,7 @@ group "default" {
     "moveit-mock",
     "moxa-awk-8724-mock",
     "moxa-awk-8725-mock",
+    "moxa-awk-detect-mock",
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-mock",
@@ -14781,6 +14785,15 @@ target "greymatter-2816-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "groupwise-admin-console-detect-mock" {
+  name       = "groupwise-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/groupwise-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/groupwise-admin-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gscripts-dns-tools-mock" {
   name       = "gscripts-dns-tools-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20419,6 +20432,15 @@ target "manageengine-secmgr-store-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-servicedesk-plus-detect-mock" {
+  name       = "manageengine-servicedesk-plus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-servicedesk-plus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-servicedesk-plus-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageupsnet-ftp-mock" {
   name       = "manageupsnet-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20907,6 +20929,15 @@ target "microfocus-filr-admin-detect-mock" {
   context    = "../docker/microfocus-filr-admin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microfocus-filr-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-filr-detect-mock" {
+  name       = "microfocus-filr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-filr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-filr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21614,6 +21645,15 @@ target "moxa-awk-8725-mock" {
   context    = "../docker/moxa-awk-8725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-awk-8725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-awk-detect-mock" {
+  name       = "moxa-awk-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-awk-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-awk-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

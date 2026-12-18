@@ -1,0 +1,10 @@
+---
+- name: "groupwise-admin-console-detect — GroupWise Administration Console web interface detected"
+  hosts: gwac_detect
+  gather_facts: false
+  vars:
+    cve_id: "groupwise-admin-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-groupwise/groupwise-admin-console-detect.yaml"
+  roles:
+    - common_docker

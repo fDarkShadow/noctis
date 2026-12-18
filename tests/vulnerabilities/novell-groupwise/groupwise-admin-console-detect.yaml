@@ -1,0 +1,86 @@
+# GroupWise Administration Console web interface detected (no CVE)
+#
+# The Micro Focus (Novell) GroupWise Administration Console (default port 9710) serves its login page at /gwadmin-console/login.jsp.
+#
+# Detection (QoD 70, read-only): GET /gwadmin-console/login.jsp must return HTTP 200 with "<title>GroupWise Administration Console</title>" and "username_ui". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microfocus_groupwise_admin_console_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 254d76ff-2a71-4be2-9807-68f6727d1815
+name: "GroupWise Administration Console web interface detected"
+description: |
+  The login page of a GroupWise Administration Console is reachable from the scanner, which exposes the mail system administration interface to this network.
+
+  This check requests /gwadmin-console/login.jsp and reports the product when the reply is HTTP 200 and carries "<title>GroupWise Administration Console</title>" and "username_ui", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["groupwise", "microfocus", "novell", "detection", "informational"]
+services: [http, https]
+ports: [9710]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/gwadmin-console/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>GroupWise Administration Console</title>") && b.contains("username_ui") && ctl.status > 0 && !(c.contains("<title>GroupWise Administration Console</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "GroupWise Administration Console web interface detected"
+        description: "/gwadmin-console/login.jsp returned the GroupWise Administration Console login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the GroupWise Administration Console to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /gwadmin-console/login.jsp returned HTTP 200 with the GroupWise Administration Console login markers; a random absent path did not"
+      stop: true
