@@ -6109,6 +6109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
+## moxa-mxview-detect-mock
+- moxa-mxview/moxa-mxview-detect
+
 ## moxa-mxview-mock
 - moxa-mxview/moxa-mxview-key-disclosure
 
