@@ -1,0 +1,10 @@
+---
+- name: "riak-http-detect — Basho Riak HTTP interface detection"
+  hosts: riak_detect
+  gather_facts: false
+  vars:
+    cve_id: "riak-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/riak/riak-http-detect.yaml"
+  roles:
+    - common_docker
