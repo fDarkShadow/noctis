@@ -2653,7 +2653,7 @@
   "phpscheduleit/CVE-2008-6132.yaml": "86b43e5c1fbba6d937724d160dc6a5712e24293822ca58417a8307c343961232",
   "phpshop/CVE-2009-4570.yaml": "596a3cf0d7d429678e692253abd1335b643f313f4e5e8992ab12cd07abc16598",
   "phpshop/phpshop-cart-sqli.yaml": "cdc33d7107c32565bbff117e430dff0ff97026b209ea7ed639115804c35c91c4",
-  "phpshop/phpshop-page-query-xss.yaml": "885d8c11f5b99686c3710a1180d75164183483d09d8bb9cdfd0cf66a6c3e283d",
+  "phpshop/phpshop-page-query-xss.yaml": "75ddf1126d148767e1fe4a5fe39684121ff30f5997ffa9b7953a87be37811041",
   "phpsound/CVE-2014-8954.yaml": "7eba5bd5049c19baad01527610e0b2d1b6910ee4f889ec586186af59819f74ff",
   "phpsurveyor/CVE-2005-2398.yaml": "b101aee28b3eb9975a7cca597a9e30e49114ada20cbb84099b68878d2e13d6c8",
   "phpsurveyor/CVE-2005-4586.yaml": "837c18264a32dc354e8e841f4a807658bce1feda0825fd7ffd406820084e864e",
