@@ -9,7 +9,8 @@
 # Ported from OpenVAS/Greenbone NVT gb_dhcp_detect.nasl (GPL-2.0-only); improvements: the reply is validated (op,
 # transaction ID, magic cookie, message type) instead of being accepted as any datagram. The client address (ciaddr)
 # stays 0.0.0.0 because the scanner does not know the source address of its own datagram; servers take it from the
-# packet's source address.
+# packet's source address. Detection is therefore best-effort: a server that ignores an INFORM without ciaddr, or
+# that answers by broadcast, is not seen.
 uid: 3b2a1d6c-8f0e-4c55-9a47-6d2e8b7f1c90
 name: "DHCP server detected (UDP)"
 description: |
