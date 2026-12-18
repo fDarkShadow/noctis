@@ -404,6 +404,7 @@ group "default" {
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
+    "cheops-ng-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "chillycms-mock",
@@ -7127,6 +7128,14 @@ target "checkpoint-web-admin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cheops-ng-mock" {
+  name       = "cheops-ng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cheops-ng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cheops-ng-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
