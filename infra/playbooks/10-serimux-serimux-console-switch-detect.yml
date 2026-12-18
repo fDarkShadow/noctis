@@ -1,0 +1,10 @@
+---
+- name: "serimux-console-switch-detect — Serimux SSH Console Switch web interface detection"
+  hosts: serimux_detect
+  gather_facts: false
+  vars:
+    cve_id: "serimux-console-switch-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/serimux/serimux-console-switch-detect.yaml"
+  roles:
+    - common_docker
