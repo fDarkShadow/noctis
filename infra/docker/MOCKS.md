@@ -2741,6 +2741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dscribe-register-xss-mock
 - digital-scribe/register-xss
 
+## dsx-communication-device-detect-mock
+- dsx/dsx-communication-device-detect
+
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 

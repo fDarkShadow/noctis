@@ -894,6 +894,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
+    "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -11647,6 +11648,15 @@ target "dscribe-register-xss-mock" {
   context    = "../docker/dscribe-register-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsx-communication-device-detect-mock" {
+  name       = "dsx-communication-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsx-communication-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsx-communication-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

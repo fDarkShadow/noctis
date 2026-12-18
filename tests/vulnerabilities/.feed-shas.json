@@ -901,6 +901,7 @@
   "drupal/drupal-restws-passthru-rce.yaml": "c59607c5d5ff84625413dc659b5be0cf02df9313e80743ea9af46c2ec58de095",
   "ds3-authserver/ds3-authserver-mult-vuln.yaml": "157e2d21eab4dd57afe0693e316a73d5c3583007e12423a6a5bd5d07a2cb7863",
   "dsx/dsx-communication-device-default-credentials.yaml": "8b981d9b3cfd6218c2f5ee5c6429395b5c8f330d2c69cf02a0c716335661d818",
+  "dsx/dsx-communication-device-detect.yaml": "92b841619c0b01e7fc7cf009922c5705d0ad8296d40050460351398710d98ab9",
   "dynmedia/dynmedia-pro-downloadfile-local-file-disclosure.yaml": "695ebb219d78f0670000e5fa53a48f39c1d995e22af95f96308effc29011780f",
   "dynpage/dynpage-dynpage-load-local-file-disclosure.yaml": "d7252dbe564de5050b4ffcd3a3a8999cfd9e42b9a3404d58d678f3a40de7a4e0",
   "e-vision-cms/CVE-2008-6551.yaml": "14ea1a83d64fee4cee49c1a942b89ab7795c1e0e7f6df14e2168dea29fa15299",
