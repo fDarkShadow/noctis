@@ -302,6 +302,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "boltwire-2651-mock",
+    "bonita-bpm-detect-mock",
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
@@ -6141,6 +6142,15 @@ target "boltwire-2651-mock" {
   context    = "../docker/boltwire-2651-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/boltwire-2651-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bonita-bpm-detect-mock" {
+  name       = "bonita-bpm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bonita-bpm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bonita-bpm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
