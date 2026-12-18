@@ -21,6 +21,7 @@ category: exposure
 confidence_base: 0.30
 tags: ["sap", "management-console", "detection"]
 services: [http, https]
+ports: [50013]
 author: noctis
 version: "1.0.0"
 
