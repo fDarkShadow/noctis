@@ -1,0 +1,10 @@
+---
+- name: "logitech-media-server-udp-detect — Logitech Media Server discovery on UDP 3483"
+  hosts: logitech_media_server_udp_detect
+  gather_facts: false
+  vars:
+    cve_id: "logitech-media-server-udp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/logitech-media-server/logitech-media-server-udp-detect.yaml"
+  roles:
+    - common_docker

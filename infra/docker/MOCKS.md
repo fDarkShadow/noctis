@@ -3810,6 +3810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## groupwise-admin-console-detect-mock
+- novell-groupwise/groupwise-admin-console-detect
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
@@ -5499,6 +5502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logitech-slimproto-detect-mock
 - logitech-media-server/logitech-slimproto-detect
 
+## logitech-slimproto-udp-mock
+- logitech-media-server/logitech-media-server-udp-detect
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
@@ -5735,6 +5741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-secmgr-store-mock
 - manageengine/manageengine-security-manager-plus-store-traversal
 
+## manageengine-servicedesk-plus-detect-mock
+- manageengine/manageengine-servicedesk-plus-detect
+
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
@@ -5900,6 +5909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microfocus-filr-admin-detect-mock
 - microfocus-filr/microfocus-filr-admin-detect
+
+## microfocus-filr-detect-mock
+- microfocus-filr/microfocus-filr-detect
 
 ## microfocus-obr-22502-mock
 - microfocus-obr/CVE-2021-22502
