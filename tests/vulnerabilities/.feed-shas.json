@@ -1373,6 +1373,7 @@
   "hisilicon-encoder/CVE-2020-24219.yaml": "da6f7089f22a3251b55ebe68c1a459459bffa400e9d7d6ba3ba9ad9a9d7187d1",
   "hnap/hnap-detect.yaml": "930c523e614081b3f03e7e06c2cc04b413c7ba9654d6bf7ffa63354b0200d64d",
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
+  "home-assistant/home-assistant-detect.yaml": "c5292b4d890b76a48b5051a6692798aff7a43bcd4e4c1d389f9107d709e481d9",
   "home-assistant/no-password.yaml": "5bc06d193969391c0430effa964e78cf8beb3883b2736400fed6610c1cd72b5a",
   "home-ftp-server/home-ftp-server-retr-traversal.yaml": "f30b9b8f9167aeeaa8d1cf29155dff3d136f6b2ff5296c61c74147fae0f9a14a",
   "homematic/homematic-ccu2-rega-script-rce.yaml": "5750a2dc545a9c1c59abaed3d04848fdca0cbb17c996a90f47156a54d2f543be",

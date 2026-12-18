@@ -1,0 +1,10 @@
+---
+- name: "home-assistant-detect — Home Assistant web interface detection"
+  hosts: hasd_detect
+  gather_facts: false
+  vars:
+    cve_id: "home-assistant-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/home-assistant/home-assistant-detect.yaml"
+  roles:
+    - common_docker
