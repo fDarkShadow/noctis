@@ -1242,6 +1242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
 
+## cambium-cnpilot-detect-mock
+- cambium-cnpilot/cambium-cnpilot-detect
+
 ## cambium-nss-sensitive-files-disclosure-mock
 - cambium-nss/cambium-nss-sensitive-files-disclosure
 
@@ -1434,6 +1437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-dpc2420-config-disclosure-mock
 - cisco-dpc2420/cisco-dpc2420-config-disclosure
+
+## cisco-esa-detect-mock
+- cisco-esa/cisco-esa-detect
 
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497
@@ -3208,6 +3214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
+
+## fritz-wlan-repeater-mock
+- fritz-wlan-repeater/fritz-wlan-repeater-detect
 
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
@@ -9171,6 +9180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
+
+## tomcat-release-notes-detect-mock
+- tomcat/tomcat-release-notes-detect
 
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872

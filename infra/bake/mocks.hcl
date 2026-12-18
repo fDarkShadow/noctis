@@ -402,6 +402,7 @@ group "default" {
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "calibre-static-traversal-mock",
+    "cambium-cnpilot-detect-mock",
     "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
@@ -464,6 +465,7 @@ group "default" {
     "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
+    "cisco-esa-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
@@ -1033,6 +1035,7 @@ group "default" {
     "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
+    "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
@@ -2971,6 +2974,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-jk-status-mock",
     "tomcat-put-mock",
+    "tomcat-release-notes-detect-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
     "torrenttrader-mock",
@@ -7171,6 +7175,15 @@ target "calibre-static-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cambium-cnpilot-detect-mock" {
+  name       = "cambium-cnpilot-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cambium-cnpilot-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cambium-cnpilot-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cambium-nss-sensitive-files-disclosure-mock" {
   name       = "cambium-nss-sensitive-files-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7719,6 +7732,15 @@ target "cisco-dpc2420-config-disclosure-mock" {
   context    = "../docker/cisco-dpc2420-config-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-dpc2420-config-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-esa-detect-mock" {
+  name       = "cisco-esa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-esa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-esa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12812,6 +12834,15 @@ target "freznoshop-mock" {
   context    = "../docker/freznoshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freznoshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fritz-wlan-repeater-mock" {
+  name       = "fritz-wlan-repeater-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fritz-wlan-repeater-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fritz-wlan-repeater-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30145,6 +30176,15 @@ target "tomcat-put-mock" {
   context    = "../docker/tomcat-put-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-put-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-release-notes-detect-mock" {
+  name       = "tomcat-release-notes-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-release-notes-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-release-notes-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
