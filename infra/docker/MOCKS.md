@@ -1417,6 +1417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-asyncos-default-credentials-mock
 - cisco-esa/cisco-esa-default-credentials
 
+## cisco-ata-detect-mock
+- cisco-ata/cisco-ata-detect
+
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
 
