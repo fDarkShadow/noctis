@@ -102,7 +102,7 @@ steps:
   - id: report
     action: match
     source: dev
-    pattern: "^Brother.*$"
+    pattern: "(?s)^Brother"
     on_match:
       finding:
         title: "Brother printer web interface detected"
