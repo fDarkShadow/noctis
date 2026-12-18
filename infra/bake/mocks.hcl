@@ -1029,6 +1029,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "f5-bigiq-detect-mock",
+    "f5-enterprise-manager-detect-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -12855,6 +12856,15 @@ target "f5-bigiq-detect-mock" {
   context    = "../docker/f5-bigiq-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-bigiq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-enterprise-manager-detect-mock" {
+  name       = "f5-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
