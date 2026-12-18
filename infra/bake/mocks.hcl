@@ -761,6 +761,7 @@ group "default" {
     "diy-cms-mock",
     "dl-stats-mock",
     "dlguard-5115-mock",
+    "dlink-dap-detection-mock",
     "dlink-dap1320-mock",
     "dlink-dap1522-mock",
     "dlink-dap2020-mock",
@@ -10442,6 +10443,15 @@ target "dlguard-5115-mock" {
   context    = "../docker/dlguard-5115-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlguard-5115-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dap-detection-mock" {
+  name       = "dlink-dap-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
