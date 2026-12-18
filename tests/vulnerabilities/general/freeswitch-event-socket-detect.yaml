@@ -1,0 +1,58 @@
+# FreeSWITCH mod_event_socket service exposed
+#
+# mod_event_socket is the TCP control interface of FreeSWITCH (default port 8021). A client that connects is greeted at
+# once with a "Content-Type: auth/request" frame (or "text/rude-rejection" when its address is not allowed by the ACL).
+#
+# Detection (QoD 70, read-only): connect to the service (also tried on TCP 8021 whatever the discovered service
+# name), read the greeting and require one of those two Content-Type headers at its start. Nothing is sent.
+#
+# Ported from OpenVAS/Greenbone NVT gb_freeswitch_mod_event_socket_service_detect.nasl (GPL-2.0-only).
+uid: 67315517-bd90-4054-92a5-6ac5cd964195
+name: "FreeSWITCH mod_event_socket service exposed"
+description: |
+  A FreeSWITCH mod_event_socket service is reachable from the network. mod_event_socket is the TCP interface used to
+  control a FreeSWITCH telephony server; it is protected only by a password and an optional address ACL.
+
+  This check connects to the service, reads the greeting the server sends first and reports the issue when it starts
+  with a Content-Type header of auth/request (password requested) or text/rude-rejection (address refused). Nothing is
+  sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [freeswitch, mod_event_socket, voip, exposure]
+services: [freeswitch-event, ftp-proxy, mod_event_socket, freeswitch]
+ports: [8021]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developer.signalwire.com/freeswitch/FreeSWITCH-Explained/Client-and-Developer-Interfaces/Event-Socket-Library/mod_event_socket_1048924"
+# Source: OpenVAS/Greenbone NASL gb_freeswitch_mod_event_socket_service_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: greet
+    action: tcp_open
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    handle: es
+    store_as: es
+
+  - id: close
+    action: tcp_close
+    handle: es
+
+  - id: report
+    action: match
+    source: es.banner
+    pattern: "^Content-Type\\s*:\\s*(auth/request|text/rude-rejection)"
+    condition: "es.connected == true && type_of(es.banner) == \"string\""
+    on_match:
+      finding:
+        title: "FreeSWITCH mod_event_socket service exposed"
+        description: "The TCP service greeted the client with a Content-Type auth/request or text/rude-rejection frame, which shows that a FreeSWITCH mod_event_socket control interface is reachable."
+        remediation: "Bind mod_event_socket to 127.0.0.1 or a management network (listen-ip), restrict it with apply-inbound-acl and set a strong password in event_socket.conf.xml."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Greeting: {{es.banner}}"

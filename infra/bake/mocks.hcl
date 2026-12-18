@@ -1120,6 +1120,7 @@ group "default" {
     "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
+    "freeswitch-event-socket-detect-mock",
     "freeswitch-http-detect-mock",
     "freeswitch-mock",
     "freeway-3739-mock",
@@ -1185,6 +1186,7 @@ group "default" {
     "github-enterprise-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
+    "gitlab-detect-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
     "gitlab-uninitialized-admin-mock",
@@ -1222,6 +1224,7 @@ group "default" {
     "graylog-detect-mock",
     "green-packet-router-mock",
     "greenbone-gos-25047-mock",
+    "greenbone-gos-detect-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
@@ -1242,6 +1245,7 @@ group "default" {
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
+    "hcl-domino-detect-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
@@ -1252,6 +1256,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hirschmann-webui-detect-mock",
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
@@ -1263,6 +1268,7 @@ group "default" {
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
@@ -1282,6 +1288,7 @@ group "default" {
     "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-ggw-detect-mock",
     "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
@@ -1297,12 +1304,15 @@ group "default" {
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
+    "hp-sim-detect-mock",
     "hp-sim-mock",
     "hp-sitescope-mock",
     "hp-smh-4111-mock",
     "hp-smh-mock",
+    "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
     "hpe-moonshot-provision-manager-detect-mock",
+    "hpkp-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -1329,7 +1339,9 @@ group "default" {
     "hughes-modem-mock",
     "humax-hg100r-mock",
     "hybris-mock",
+    "hyperip-detect-mock",
     "iball-baton-default-mock",
+    "iball-baton-detect-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
@@ -13697,6 +13709,14 @@ target "freeswitch-19911-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeswitch-event-socket-detect-mock" {
+  name       = "freeswitch-event-socket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-event-socket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-event-socket-detect-mock:${variant}"]
+}
+
 target "freeswitch-http-detect-mock" {
   name       = "freeswitch-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14278,6 +14298,15 @@ target "gitlab-ci-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gitlab-detect-mock" {
+  name       = "gitlab-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gitlab-mock" {
   name       = "gitlab-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14609,6 +14638,15 @@ target "greenbone-gos-25047-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "greenbone-gos-detect-mock" {
+  name       = "greenbone-gos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gos-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "greenbone-gsa-creds-mock" {
   name       = "greenbone-gsa-creds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14787,6 +14825,15 @@ target "hastymail-4542-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hcl-domino-detect-mock" {
+  name       = "hcl-domino-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hcl-domino-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hcl-domino-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "helpcenterlive-mock" {
   name       = "helpcenterlive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14874,6 +14921,15 @@ target "hikvision-default-credentials-mock" {
   context    = "../docker/hikvision-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hirschmann-webui-detect-mock" {
+  name       = "hirschmann-webui-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hirschmann-webui-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hirschmann-webui-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14973,6 +15029,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "honeywell-ip-camera-detect-mock" {
+  name       = "honeywell-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/honeywell-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/honeywell-ip-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15147,6 +15212,14 @@ target "hp-data-protector-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-ggw-detect-mock" {
+  name       = "hp-ggw-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ggw-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ggw-detect-mock:${variant}"]
+}
+
 target "hp-ip-console-switch-default-credentials-mock" {
   name       = "hp-ip-console-switch-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15279,6 +15352,15 @@ target "hp-saniq-hydra-mock" {
   tags       = ["noctis/hp-saniq-hydra-mock:${variant}"]
 }
 
+target "hp-sim-detect-mock" {
+  name       = "hp-sim-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-sim-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-sim-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-sim-mock" {
   name       = "hp-sim-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15315,6 +15397,15 @@ target "hp-smh-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-van-sdn-controller-detect-mock" {
+  name       = "hp-van-sdn-controller-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-van-sdn-controller-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-van-sdn-controller-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-web-jetadmin-1857-mock" {
   name       = "hp-web-jetadmin-1857-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15330,6 +15421,15 @@ target "hpe-moonshot-provision-manager-detect-mock" {
   context    = "../docker/hpe-moonshot-provision-manager-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hpe-moonshot-provision-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpkp-detect-mock" {
+  name       = "hpkp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15567,12 +15667,30 @@ target "hybris-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hyperip-detect-mock" {
+  name       = "hyperip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hyperip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hyperip-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iball-baton-default-mock" {
   name       = "iball-baton-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/iball-baton-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iball-baton-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iball-baton-detect-mock" {
+  name       = "iball-baton-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iball-baton-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iball-baton-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
