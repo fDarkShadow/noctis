@@ -45,6 +45,7 @@ group "default" {
     "acute-control-panel-mock",
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
+    "adaptbb-detect-mock",
     "adaptcms-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
@@ -3895,6 +3896,15 @@ target "adaptbb-box-injection-mock" {
   context    = "../docker/adaptbb-box-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptbb-box-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptbb-detect-mock" {
+  name       = "adaptbb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
