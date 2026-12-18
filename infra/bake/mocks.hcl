@@ -807,6 +807,7 @@ group "default" {
     "dm-filemanager-mock",
     "dmanager-mock",
     "dmxready-sdl-mock",
+    "dnalims-detect-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
@@ -10839,6 +10840,15 @@ target "dmxready-sdl-mock" {
   context    = "../docker/dmxready-sdl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dmxready-sdl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnalims-detect-mock" {
+  name       = "dnalims-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnalims-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnalims-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

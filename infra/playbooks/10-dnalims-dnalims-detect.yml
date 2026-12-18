@@ -1,0 +1,10 @@
+---
+- name: "dnalims-detect — dnaTools dnaLIMS login page exposed"
+  hosts: dna_detect
+  gather_facts: false
+  vars:
+    cve_id: "dnalims-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dnalims/dnalims-detect.yaml"
+  roles:
+    - common_docker
