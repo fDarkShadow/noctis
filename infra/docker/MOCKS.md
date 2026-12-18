@@ -7838,6 +7838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
+## phpip-management-detect-mock
+- phpip-management/phpip-management-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 

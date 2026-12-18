@@ -2548,6 +2548,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
@@ -24187,6 +24188,7 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openbb-board-fid-xss-mock" {
@@ -26597,6 +26599,15 @@ target "phpgroupware-mock" {
   context    = "../docker/phpgroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpip-management-detect-mock" {
+  name       = "phpip-management-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpip-management-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpip-management-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
