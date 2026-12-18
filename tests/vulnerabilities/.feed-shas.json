@@ -1820,6 +1820,7 @@
   "metacart/metacart-productsbycategory-sqli.yaml": "4a0c1ce849e06d9472903674b82189eac56adc805cf1356396e862715c0dc0a2",
   "metadot/metadot-session-key-sqli.yaml": "bf1c837980b2af3f36b559e767b04a648c24b160e08a166728c6a9836c242dde",
   "meteocontrol-weblog/CVE-2016-2296.yaml": "a3248ef5f6dbd01d4561383664e7e85db36da7471913b37f7c61cb63343b5aaa",
+  "meteocontrol-weblog/meteocontrol-weblog-detect.yaml": "1142fdf8eb058623831810b6544fe0897f6244798aa7e9813add1f91a6e60167",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
   "microsoft-httpsys/CVE-2015-1635.yaml": "2f5c24144fa16de328ddc4d71a6c6cfa51cf1d07045254939490d7a0a40516f0",
