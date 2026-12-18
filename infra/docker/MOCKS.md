@@ -8731,6 +8731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
+## rockwell-micrologix-http-detect-mock
+- rockwell-micrologix/rockwell-micrologix-http-detect
+
 ## rompager-rom0-mock
 - allegro-rompager/rompager-rom-0-config-disclosure
 

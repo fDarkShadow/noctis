@@ -2836,6 +2836,7 @@ group "default" {
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
+    "rockwell-micrologix-http-detect-mock",
     "rompager-rom0-mock",
     "room-juice-display-xss-mock",
     "roundcube-12641-mock",
@@ -29203,6 +29204,15 @@ target "rockmongo-mock" {
   context    = "../docker/rockmongo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockwell-micrologix-http-detect-mock" {
+  name       = "rockwell-micrologix-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockwell-micrologix-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockwell-micrologix-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

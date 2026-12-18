@@ -3033,6 +3033,7 @@
   "rm-safetynet/snpfiltered-u-xss.yaml": "01b53b470bc89cc88d6c7c551c9d51c5ecd1f654013401a12822c3b6923a5f8b",
   "rockmongo/CVE-2013-5108.yaml": "b5c4536a969bc28f290c843eb639b7cf76909dfd61f58114c69dd4ae041f2f0d",
   "rockmongo/rockmongo-default-credentials.yaml": "8568f04578a33efa3f61ffe8ce9f9d97cffb1351c9c777d63425feb8be59bd51",
+  "rockwell-micrologix/rockwell-micrologix-http-detect.yaml": "186bb6c0a4738fe8dba0596d6162b3c87e1fa54a715455d7e2fda9d0bd8035a2",
   "room-juice/room-juice-display-filename-xss.yaml": "f971d9131e9d9369fced4e0b17d9bb09ea86bae1166f603221aef6ec5827efc9",
   "rootkit-backdoors/alya-cgi-backdoor.yaml": "013633ad7a89a2141ba37077f6dc5acab5bc110b98a253d68c1fb8972d9ea32d",
   "roundcube/CVE-2020-12641.yaml": "6f0c764f8309dec44a5c2392a72c27beb1ef9f337919196148a93e0301441eb7",
