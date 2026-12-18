@@ -2883,6 +2883,7 @@ group "default" {
     "santafox-mock",
     "sanyo-camera-mock",
     "sap-configservlet-mock",
+    "sap-diag-detect-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "sapid-get-tree-root-path-lfi-mock",
@@ -29627,6 +29628,14 @@ target "sap-configservlet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-configservlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-diag-detect-mock" {
+  name       = "sap-diag-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-diag-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
 target "sap-netweaver-mock" {
