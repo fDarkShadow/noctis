@@ -1,0 +1,10 @@
+---
+- name: "phreedom-erp-detect — Phreedom ERP detected"
+  hosts: phrd_detect
+  gather_facts: false
+  vars:
+    cve_id: "phreedom-erp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phreedom/phreedom-erp-detect.yaml"
+  roles:
+    - common_docker

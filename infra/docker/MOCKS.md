@@ -7859,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 
+## phpip-management-detect-mock
+- phpip-management/phpip-management-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 
@@ -8112,11 +8115,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phreebooks-soap-db-lfi-mock
 - phreebooks/phreebooks-soap-db-lfi
 
+## phreedom-erp-mock
+- phreedom/phreedom-erp-detect
+
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
+
+## pihole-dns-detect-mock
+- pi-hole/pihole-dns-detect
 
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
@@ -8176,6 +8185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
+
+## planex-csw50hd-detect-mock
+- planex/planex-csw50hd-detect
 
 ## planex-mock
 - planex/CVE-2017-12574
@@ -8299,6 +8311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pqi-air-pen-express-detect-mock
+- pqi-air-pen/pqi-air-pen-express-detect
+
 ## pqi-air-pen-mock
 - pqi-air-pen/pqi-air-pen-exportsettings-disclosure
 
@@ -8353,6 +8368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-4854-mock
 - projectsend/projectsend-actions-log-export
 
+## projectsend-detect-mock
+- projectsend/projectsend-detect
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
@@ -8403,6 +8421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## python-http-detect-mock
+- python/python-http-detect
 
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
