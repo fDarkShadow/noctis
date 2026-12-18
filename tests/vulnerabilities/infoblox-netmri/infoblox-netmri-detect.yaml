@@ -1,0 +1,96 @@
+# Infoblox NetMRI web interface detected (no CVE)
+#
+# The Infoblox NetMRI network automation appliance serves its login form from /netmri/config/userAdmin/login.tdf.
+# The page carries a title of "NetMRI Login" or "Network Automation Login", or the text "Infoblox NetMRI Appliance".
+#
+# Detection (QoD 70, read-only): POST mode=LOGIN-FORM to /netmri/config/userAdmin/login.tdf must return HTTP 200 with one
+# of the markers. Control: the same POST to a random absent path must not carry any marker, so a server answering every
+# path with the page is not reported. When the page lists a "Version:" row, the version is added to the evidence.
+# Nothing is sent that logs in or changes state.
+#
+# Ported from OpenVAS/Greenbone NASL gb_infoblox_netmri_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 0a03abef-a5ce-49f6-b2b5-9eba79fb23c2
+name: "Infoblox NetMRI web interface detected"
+description: |
+  The web interface of an Infoblox NetMRI appliance is reachable from the scanner, which exposes the network automation login portal to this network.
+
+  This check posts the login-form request (mode=LOGIN-FORM) to /netmri/config/userAdmin/login.tdf and reports the product when the reply is HTTP 200 with the "NetMRI Login" or "Network Automation Login" title, or the "Infoblox NetMRI Appliance" text, while the same request to a random absent path does not. No credentials are submitted and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["infoblox", "netmri", "network-automation", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/netmri/config/userAdmin/login.tdf"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "mode=LOGIN-FORM"
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/{{rnd.name}}/login.tdf"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "mode=LOGIN-FORM"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = b.contains("<title>NetMRI Login") || b.contains("<title>Network Automation Login") || b.contains("Infoblox NetMRI Appliance");
+      let chit = c.contains("<title>NetMRI Login") || c.contains("<title>Network Automation Login") || c.contains("Infoblox NetMRI Appliance");
+      let m = eregmatch("Version:[^\n]*\n\\s*<td>([^<]+)</td>", b);
+      let ver = if m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !chit, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Infoblox NetMRI web interface detected"
+        description: "The NetMRI login form request returned the NetMRI login page, while a random absent path did not: the network automation portal is reachable."
+        remediation: "Restrict access to the NetMRI web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /netmri/config/userAdmin/login.tdf (mode=LOGIN-FORM) returned the NetMRI login page; version: {{v.version}}; a random absent path did not"
+      stop: true
