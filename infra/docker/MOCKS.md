@@ -2535,6 +2535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dnp3-detect-mock
+- general/dnp3-detect
+
 ## dns-axfr-mock
 - general/CVE-1999-0532
 
@@ -2701,6 +2704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drobo-nasd-mock
 - drobo/drobo-nasd-unauthenticated-command
+
+## drobopix-detect-mock
+- drobo/drobopix-detect
 
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
@@ -2895,6 +2901,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elasticsearch-3337-mock
 - elasticsearch/CVE-2015-3337
+
+## elasticsearch-detect-mock
+- elasticsearch/elasticsearch-http-detect
 
 ## elasticsearch-mock
 - general/elasticsearch-unauth
@@ -5194,6 +5203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
+
+## logstash-detect-mock
+- logstash/logstash-detect
 
 ## lokomedia-downlot-mock
 - lokomedia/lokomedia-downlot-file-download

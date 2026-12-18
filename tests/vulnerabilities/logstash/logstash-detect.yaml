@@ -1,0 +1,95 @@
+# Elastic Logstash monitoring API detection — no CVE
+#
+# The Logstash monitoring API (default port 9600) answers GET / with a JSON node description: host, "version", the
+# node id, "ephemeral_id", status and the HTTP address.
+#
+# Detection (QoD 70, read-only): GET / with HTTP 200 whose body contains "version" and either "logstash" or
+# "ephemeral_id". The version is read from the "version":"x.y.z", field. Control: a random absent path must not carry
+# the node description (a server answering every path with it is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_elastic_logstash_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 2a9a80ed-ebac-48c4-8067-e8fd442e893a
+name: "Elastic Logstash monitoring API detected"
+description: |
+  The monitoring API of an Elastic Logstash node is reachable from the scanner without authentication. It describes the
+  node and reports its version, which shows that the pipeline monitoring interface is exposed to this network.
+
+  The test requests / and reports Logstash when the reply is HTTP 200 and the body carries "version" together with
+  "logstash" or "ephemeral_id", while a request for a random absent path does not. The version is extracted when
+  present. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [elastic, logstash, monitoring-api, detection, informational]
+services: [http, https]
+ports: [9600]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.elastic.co/logstash"
+  # Greenbone/OpenVAS NASL gb_elastic_logstash_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let is_ls = a.status == 200 && la.contains("version") && (la.contains("logstash") || la.contains("ephemeral_id"));
+      let ctl_clean = ctl.status > 0 && !(lc.contains("ephemeral_id") || lc.contains("logstash"));
+      let m = eregmatch("(?i)\"version\":\"([0-9a-z.]+)\",", la);
+      #{ ok: is_ls && ctl_clean, version: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Elastic Logstash monitoring API detected"
+        description: "The root of the service returned a Logstash node description, while a random absent path did not: the monitoring API is reachable."
+        remediation: "Bind the Logstash monitoring API to localhost or restrict it to the management network, and enable authentication on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the Logstash node description (version {{v.version}}) on port {{port}}"
+      stop: true

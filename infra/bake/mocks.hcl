@@ -826,6 +826,7 @@ group "default" {
     "dnalims-detect-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
+    "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
     "dns-mock",
@@ -881,6 +882,7 @@ group "default" {
     "drobo-mysql-detect-mock",
     "drobo-mysql-mock",
     "drobo-nasd-mock",
+    "drobopix-detect-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
@@ -943,6 +945,7 @@ group "default" {
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
     "elasticsearch-3337-mock",
+    "elasticsearch-detect-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
     "elastix-graph-mock",
@@ -1683,6 +1686,7 @@ group "default" {
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
+    "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -11040,6 +11044,14 @@ target "dnet-live-stats-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dnp3-detect-mock" {
+  name       = "dnp3-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnp3-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnp3-detect-mock:${variant}"]
+}
+
 target "dns-axfr-mock" {
   name       = "dns-axfr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11526,6 +11538,15 @@ target "drobo-nasd-mock" {
   context    = "../docker/drobo-nasd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drobo-nasd-mock:${variant}"]
+}
+
+target "drobopix-detect-mock" {
+  name       = "drobopix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobopix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobopix-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "drupal-0899-mock" {
@@ -12079,6 +12100,15 @@ target "elasticsearch-3337-mock" {
   context    = "../docker/elasticsearch-3337-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-3337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elasticsearch-detect-mock" {
+  name       = "elasticsearch-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elasticsearch-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elasticsearch-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18695,6 +18725,15 @@ target "logsign-mock" {
   context    = "../docker/logsign-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logstash-detect-mock" {
+  name       = "logstash-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logstash-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logstash-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
