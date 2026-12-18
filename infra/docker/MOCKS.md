@@ -7574,6 +7574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
 
+## pelco-sarix-detect-mock
+- pelco-sarix/pelco-sarix-detect
+
 ## pelco-videoxpert-detect-mock
 - pelco-videoxpert/pelco-videoxpert-detect
 
