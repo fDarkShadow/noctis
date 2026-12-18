@@ -4332,6 +4332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
 
+## joostina-search-xss-mock
+- joostina/joostina-com-search-ordering-xss
+
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
 
