@@ -5,7 +5,8 @@
 #
 # Detection (QoD 70, read-only): open a connection to the port, send the ident query "<server port>,<client source port>"
 # (the real ports of that very connection) and require an answer of the form
-# "<server port>, <client port> : USERID|ERROR : ..." that echoes both ports. Silence, or any other reply, is not reported.
+# "<server port>, <client port> : USERID|ERROR : ..." that echoes the client source port (the server port is any number,
+# since a forward or NAT can change it). Silence, or any other reply, is not reported.
 #
 # Ported from OpenVAS/Greenbone NVT auth_enabled.nasl (GPL-2.0-only).
 # Improvement over the NVT: the reply must have the RFC 1413 shape and echo the ports queried, instead of any text that
@@ -66,7 +67,7 @@ steps:
     store_as: verdict
     code: |
       let r = if type_of(reply.response) == "string" { reply.response } else { "" };
-      let q = port.to_string() + "\\s*,\\s*" + conn.local_port.to_string();
+      let q = "[0-9]+\\s*,\\s*" + conn.local_port.to_string();
       reply.responded == true && conn.local_port > 0 && ereg("^\\s*" + q + "\\s*:\\s*(USERID|ERROR)\\s*:", r)
 
   - id: finding

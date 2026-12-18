@@ -2,7 +2,7 @@
 """Minimal ident (RFC 1413) mock on TCP 113.
 
 IDENT_MODE:
-  vuln     - answers "<sport>, <cport>" with "<sport> , <cport> : USERID : UNIX : nobody"
+  vuln     - answers "<sport>, <cport>" with "<sport>, <cport> : USERID : UNIX : nobody"
   patched  - ident disabled: reads the query, sends nothing
   echo     - answers every query with a fixed "ERROR" text that does not echo the ports (must not be reported)
 """
@@ -18,7 +18,7 @@ def handle(c):
         q = f.readline().strip().decode("latin1")
         parts = [p.strip() for p in q.split(",")]
         if MODE == "vuln" and len(parts) == 2 and all(p.isdigit() for p in parts):
-            c.sendall(("%s , %s : USERID : UNIX : nobody\r\n" % (parts[0], parts[1])).encode())
+            c.sendall(("%s, %s : USERID : UNIX : nobody\r\n" % (parts[0], parts[1])).encode())
         elif MODE == "echo":
             c.sendall(b"ERROR something went wrong\r\n")
     except OSError:
