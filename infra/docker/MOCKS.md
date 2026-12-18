@@ -3669,6 +3669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-ci-mock
 - gitlab/CVE-2021-22175
 
+## gitlab-detect-mock
+- gitlab/gitlab-detect
+
 ## gitlab-mock
 - gitlab/CVE-2021-22205
 
@@ -3880,6 +3883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
 
+## hirschmann-webui-detect-mock
+- hirschmann/hirschmann-webui-detect
+
 ## hisilicon-asic-traversal-mock
 - hisilicon-asic/hisilicon-asic-webserver-path-traversal
 
@@ -4045,6 +4051,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hpe-moonshot-provision-manager-detect-mock
 - hpe-moonshot/hpe-moonshot-provision-manager-detect
+
+## hpkp-detect-mock
+- general/hpkp-detect
 
 ## hpkp-hsts-on-http-mock
 - general/hpkp-hsts-on-http
