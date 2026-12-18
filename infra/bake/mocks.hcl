@@ -1660,6 +1660,7 @@ group "default" {
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
+    "mdaemon-detect-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "media-in-spot-page-lfi-mock",
@@ -18385,6 +18386,15 @@ target "mcshoutbox-mock" {
   context    = "../docker/mcshoutbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcshoutbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mdaemon-detect-mock" {
+  name       = "mdaemon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mdaemon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mdaemon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
