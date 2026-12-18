@@ -1074,6 +1074,7 @@ group "default" {
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
+    "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -2267,6 +2268,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
     "open-audit-list-xss-mock",
@@ -13419,6 +13421,15 @@ target "firestats-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "firstclass-http-detect-mock" {
+  name       = "firstclass-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firstclass-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firstclass-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fishcart-mock" {
   name       = "fishcart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24066,6 +24077,15 @@ target "op5-monitor-mock" {
   context    = "../docker/op5-monitor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/op5-monitor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opac-kpwinsql-detect-mock" {
+  name       = "opac-kpwinsql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opac-kpwinsql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opac-kpwinsql-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
