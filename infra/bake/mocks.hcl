@@ -1037,6 +1037,7 @@ group "default" {
     "f5-bigip-detect-mock",
     "f5-bigiq-detect-mock",
     "f5-enterprise-manager-detect-mock",
+    "f5-linerate-detection-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -12936,6 +12937,15 @@ target "f5-enterprise-manager-detect-mock" {
   context    = "../docker/f5-enterprise-manager-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-enterprise-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-linerate-detection-mock" {
+  name       = "f5-linerate-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-linerate-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-linerate-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
