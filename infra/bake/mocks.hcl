@@ -1914,6 +1914,7 @@ group "default" {
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
+    "microfocus-filr-admin-detect-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
@@ -20866,6 +20867,15 @@ target "micollab-mock" {
   context    = "../docker/micollab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/micollab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-filr-admin-detect-mock" {
+  name       = "microfocus-filr-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-filr-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-filr-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

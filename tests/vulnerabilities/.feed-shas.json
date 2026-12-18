@@ -2055,6 +2055,7 @@
   "meteocontrol-weblog/CVE-2016-2296.yaml": "a3248ef5f6dbd01d4561383664e7e85db36da7471913b37f7c61cb63343b5aaa",
   "meteocontrol-weblog/meteocontrol-weblog-detect.yaml": "1142fdf8eb058623831810b6544fe0897f6244798aa7e9813add1f91a6e60167",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
+  "microfocus-filr/microfocus-filr-admin-detect.yaml": "e6c6aff2c161b8318b8daae5efd1881cdce1867c5d42e02b4438814650c383ab",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
   "microsoft-httpsys/CVE-2015-1635.yaml": "2f5c24144fa16de328ddc4d71a6c6cfa51cf1d07045254939490d7a0a40516f0",
   "microsoft-iis/CVE-1999-0736.yaml": "2de6a07fb075f20b11a056faf8054a49566558f98da843a929339fe4a9cb78e6",
