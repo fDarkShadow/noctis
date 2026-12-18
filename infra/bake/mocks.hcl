@@ -2666,6 +2666,7 @@ group "default" {
     "rezervi-mock",
     "rhinos-mock",
     "riello-netman-204-mock",
+    "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -27538,6 +27539,14 @@ target "riello-netman-204-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riello-netman-204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rip-table-mock" {
+  name       = "rip-table-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rip-table-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rip-table-mock:${variant}"]
 }
 
 target "rips-scanner-mock" {

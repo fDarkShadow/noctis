@@ -8221,6 +8221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
+## rip-table-mock
+- general/rip-routing-table-exposed
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
