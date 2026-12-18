@@ -1,0 +1,10 @@
+---
+- name: "kerio-control-detect — Kerio Control web interface exposed"
+  hosts: kerio_control_detect
+  gather_facts: false
+  vars:
+    cve_id: "kerio-control-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kerio-control/kerio-control-detect.yaml"
+  roles:
+    - common_docker
