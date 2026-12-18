@@ -5,6 +5,7 @@ pub mod raw_socket;
 pub mod snmp;
 pub mod ssh;
 pub mod synscan;
+pub mod synttl;
 pub mod tcp;
 pub mod tls;
 pub mod udp;

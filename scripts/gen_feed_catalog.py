@@ -347,6 +347,8 @@ def step_line(st: dict) -> str | None:
         line = "SNMP v2c GET" + (" trying several community strings" if st.get("communities") else "")
     elif a == "tcp_syn":
         line = "Raw SYN half-open port probe"
+    elif a == "tcp_syn_ttl":
+        line = "TTL-limited SYN sweep collecting ICMP time-exceeded replies"
     elif a == "wait_oob":
         line = "Waits for an out-of-band callback from the target (blind confirmation)"
     elif a == "script":
