@@ -2006,6 +2006,7 @@
   "mantisbt/upgrade-unattended-db-type.yaml": "3553597ddb40ef06829ebaa81ca3d11afb7930f80335a098a464301a07525adb",
   "manx/manx-admin-login-path-xss.yaml": "b92a778fb42cc95b8366c1ec912971c2dfdbc3068690e54d55241302a0a0d6cb",
   "march-networks/march-networks-visionweb-default-credentials.yaml": "09f79708b45a10f1f88329f87b1596f76e5a8463e6c8217fcbc9626918ee60f8",
+  "master-ip-camera/master-ip-camera-detect.yaml": "387df3a96d89b89ef53bd579710e7e5838ba65b06dd3441ba14b0ca63986d5e8",
   "mathopd/CVE-2012-1050.yaml": "6a22b1f1ed1b12977f93412cefabced7625d896453bc68a200f113cc700510a5",
   "matt-wright-guestbook/CVE-1999-1053.yaml": "80b3179d911778e8459724c36b429ec52db88041470dea4f27151b92465647db",
   "mattermost/mattermost-detect.yaml": "dc886a1cdade96f37ba5d4c5f60842e50930ff27208d59bd9f8ba235c55b88f4",
