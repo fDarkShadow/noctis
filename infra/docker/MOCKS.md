@@ -5982,6 +5982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
 
+## mikrotik-routeros-http-detect-mock
+- mikrotik/mikrotik-routeros-http-detect
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
