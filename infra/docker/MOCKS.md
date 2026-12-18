@@ -1169,6 +1169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
+## brother-detect-mock
+- brother/brother-printer-detect
+
 ## brother-mock
 - brother/CVE-2017-7588
 
@@ -1497,6 +1500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
+
+## cisco-ip-phone-detection-mock
+- cisco-ip-phone/cisco-ip-phone-detection
 
 ## cisco-ise-detect-mock
 - cisco-ise/cisco-ise-login-detect
@@ -10784,6 +10790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
+
+## xaraya-detect-mock
+- xaraya/xaraya-detect
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
