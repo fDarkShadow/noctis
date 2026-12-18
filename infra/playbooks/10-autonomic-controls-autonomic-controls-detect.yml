@@ -1,0 +1,10 @@
+---
+- name: "Autonomic Controls detection"
+  hosts: autonomic_controls_detect
+  gather_facts: false
+  vars:
+    cve_id: "autonomic-controls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/autonomic-controls/autonomic-controls-detect.yaml"
+  roles:
+    - common_docker

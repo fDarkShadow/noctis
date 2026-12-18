@@ -1,0 +1,62 @@
+# BACnet/IP building automation device exposed (UDP 47808)
+#
+# BACnet/IP devices answer unauthenticated requests on UDP 47808 (0xBAC0). A ReadProperty request for the object
+# identifier of the "any device" instance (4194303) is answered by every device with its own device object identifier,
+# so anyone who can reach the port learns that a building automation controller is there and can query it.
+#
+# Detection (QoD 70, read-only): send the 17-byte BVLC/NPDU/ReadProperty datagram and require a reply that starts with
+# the BVLC type 0x81 and function 0x0a (Original-Unicast-NPDU), whose BVLC length field equals the datagram size and
+# which is not a copy of the request.
+#
+# Ported from OpenVAS/Greenbone NVT gb_bacnet_detect.nasl (GPL-2.0-only); the vendor / model / firmware queries of the
+# original are not sent, and the reply is checked beyond its first byte.
+uid: 80103561-70ac-4f2a-8fa4-45fd1a68f166
+name: "BACnet/IP device exposed (UDP 47808)"
+description: |
+  A BACnet/IP building automation device answers on UDP port 47808 to requests from any client. BACnet has no
+  authentication of its own, so the device can be identified and queried by anyone who reaches the port.
+
+  This check sends one ReadProperty request (the object identifier of the wildcard device instance) and reports the
+  issue when the reply is a well-formed BACnet/IP unicast message whose length field matches its size and which is not
+  an echo of the request. Nothing is written to the device.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [bacnet, building-automation, udp, ics, exposure]
+services: [bacnet]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.bacnet.org/"
+# Source: OpenVAS/Greenbone NASL gb_bacnet_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: read-property
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "810a001101040005010c0c023fffff194b"
+    timeout_secs: 5
+    store_as: bac
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(bac.response_hex) == "string" { bac.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      #{ ok: bac.responded == true && n >= 8 && substr(h, 0, 3) == "810a" && u16be(substr(h, 4, 7)) == n && h != "810a001101040005010c0c023fffff194b" }
+
+  - id: report
+    action: match
+    source: bac.response_hex
+    pattern: "^810a"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "BACnet/IP device exposed (UDP 47808)"
+        description: "The UDP service answered a BACnet ReadProperty request with a BACnet/IP unicast message whose length field matches its size, so a building automation device is reachable from this network."
+        remediation: "Do not expose BACnet/IP to untrusted networks: restrict UDP 47808 to the building management systems with a firewall or place the devices behind a VPN."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP reply to the BACnet ReadProperty request (hex): {{bac.response_hex}}"

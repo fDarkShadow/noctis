@@ -1,0 +1,114 @@
+# Alcatel-Lucent OmniVista web interface exposed — no CVE
+#
+# The home page of an Alcatel-Lucent OmniVista network management server has the page title "Alcatel-Lucent OmniVista";
+# newer releases answer / differently but serve /login.html with the title "OmniVista" and the "OmniVistaApp" application.
+# Seeing it means the management interface is reachable from the scanned network.
+#
+# Detection (QoD 70): GET / must contain the first title, otherwise GET /login.html must contain both the second title and
+# "OmniVistaApp". A control request for an absent page must not contain them, so servers that answer every path with the
+# same content are not reported. Nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL gb_alcatel_omnivista_detect.nasl (GPL-2.0-only).
+# Difference: the control request for an absent page is required.
+uid: 5aef75de-7783-476d-89d0-0c03d81e326f
+name: "Alcatel-Lucent OmniVista web interface exposed"
+description: |
+  The web interface of an Alcatel-Lucent OmniVista network management server is reachable: the home page carries the
+  title "Alcatel-Lucent OmniVista", or /login.html carries the "OmniVista" title and the OmniVistaApp application.
+  The management interface of a network management system should only be reachable from administration networks.
+
+  The test requests / and, when needed, /login.html, and reports the server when one of them contains those markers.
+  A request for an absent page must not contain them, so servers that answer every path with the same content are
+  not reported. Nothing is written on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [alcatel-lucent, omnivista, network-management, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.al-enterprise.com/"
+  # Greenbone/OpenVAS NASL gb_alcatel_omnivista_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: home
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'home.status > 0 && !(type_of(home.body) == "string" && home.body.contains("<title>Alcatel-Lucent OmniVista"))'
+    store_as: login
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{g.nm}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'home.status > 0'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let hb = if type_of(home.body) == "string" { home.body } else { "" };
+      let lb = if type_of(login.body) == "string" { login.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let on_home = hb.contains("<title>Alcatel-Lucent OmniVista");
+      let on_login = lb.contains("<title>OmniVista") && lb.contains("OmniVistaApp");
+      let c_hit = cb.contains("<title>Alcatel-Lucent OmniVista") || (cb.contains("<title>OmniVista") && cb.contains("OmniVistaApp"));
+      #{ hit: (on_home || on_login) && ctl.status > 0 && !c_hit, url: if on_home { "/" } else { "/login.html" } }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Alcatel-Lucent OmniVista web interface exposed"
+        description: "The page {{res.url}} on port {{port}} carries the Alcatel-Lucent OmniVista title, while an absent page does not."
+        remediation: "Restrict the web interface of the network management server to administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{res.url}} on port {{port}} carried the OmniVista page marker"
+      stop: true

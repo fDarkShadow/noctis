@@ -1,0 +1,10 @@
+---
+- name: "cvs-pserver — CVS pserver running"
+  hosts: cvs_pserver
+  gather_facts: false
+  vars:
+    cve_id: "cvs-pserver"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/cvs-pserver.yaml"
+  roles:
+    - common_docker

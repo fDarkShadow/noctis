@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV BGP_MODE=patched
+EXPOSE 179
+CMD ["python3","/app/server.py"]

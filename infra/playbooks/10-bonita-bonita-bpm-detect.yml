@@ -1,0 +1,10 @@
+---
+- name: "bonita-bpm-detect — Bonita BPM Portal Detection"
+  hosts: bonita_det_detect
+  gather_facts: false
+  vars:
+    cve_id: "bonita-bpm-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bonita/bonita-bpm-detect.yaml"
+  roles:
+    - common_docker

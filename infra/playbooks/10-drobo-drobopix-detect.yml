@@ -1,0 +1,10 @@
+---
+- name: "drobopix-detect — Drobo DroboPix web application exposed"
+  hosts: dpix_detect
+  gather_facts: false
+  vars:
+    cve_id: "drobopix-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drobo/drobopix-detect.yaml"
+  roles:
+    - common_docker

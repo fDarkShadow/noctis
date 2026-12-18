@@ -1,0 +1,53 @@
+# Aerospike Database info service exposed (TCP 3003)
+#
+# Aerospike answers the plain-text "version" info command on its service port (TCP 3003 by default, also reachable
+# through the telnet-style info interface) with a banner such as "Aerospike Community Edition build 5.7.0.7".
+# A database node reachable like that exposes its configuration and statistics to anyone who can connect.
+#
+# Detection (QoD 70, read-only): send "version" and require an "Aerospike ... build" banner in the reply.
+#
+# Ported from OpenVAS/Greenbone NVT gb_aerospike_telnet_detect.nasl (GPL-2.0-only).
+uid: d3b6f1c2-7a45-4e08-b9d1-2c8e5f0a6b71
+name: "Aerospike Database info service exposed"
+description: |
+  Aerospike Database exposes a plain-text info interface (TCP 3003 by default). Sending the "version" command returns
+  a banner naming the product, its edition and its build.
+
+  This check sends "version" and reports the issue when the reply is an "Aerospike ... build" banner. Only the info command is sent;
+  nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [aerospike, database, nosql, exposure]
+services: [aerospike]
+ports: [3003]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://aerospike.com/docs/server/reference/info"
+# Source: OpenVAS/Greenbone NASL gb_aerospike_telnet_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: info
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: ["version"]
+    line_ending: "\n"
+    timeout_secs: 5
+    store_as: av
+
+  - id: report
+    action: match
+    source: av.transcript
+    pattern: 'Aerospike.*build'
+    condition: "av.connected == true && type_of(av.transcript) == \"string\""
+    on_match:
+      finding:
+        title: "Aerospike Database info service exposed"
+        description: "The TCP service answered the \"version\" info command with an Aerospike banner, which shows that an Aerospike Database node accepts info requests from the network."
+        remediation: "Restrict the Aerospike service and info ports to the application hosts and cluster peers with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply to version: {{av.transcript}}"

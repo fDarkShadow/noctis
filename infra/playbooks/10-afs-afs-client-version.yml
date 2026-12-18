@@ -1,0 +1,10 @@
+---
+- name: "afs-client-version — AFS client version disclosure"
+  hosts: afs_client_version
+  gather_facts: false
+  vars:
+    cve_id: "afs-client-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/afs/afs-client-version.yaml"
+  roles:
+    - common_docker

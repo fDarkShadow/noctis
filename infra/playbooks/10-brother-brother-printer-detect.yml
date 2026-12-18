@@ -1,0 +1,10 @@
+---
+- name: "brother-printer-detect — Brother printer web interface detection"
+  hosts: brother_detect
+  gather_facts: false
+  vars:
+    cve_id: "brother-printer-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brother/brother-printer-detect.yaml"
+  roles:
+    - common_docker

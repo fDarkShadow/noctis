@@ -1,0 +1,67 @@
+# Jibble Web Server ("Mini Web Server") 1.0 — directory traversal and cross-site scripting
+#
+# Jibble Web Server 1.0 does not sanitise the user-supplied path and query data it serves, which allows
+# directory traversal and cross-site scripting. The advisory gives no request that triggers either, so this
+# check only identifies the vulnerable version from the Server header.
+#
+# Detection (QoD 70, read-only): GET / and report when the Server header is JibbleWebServer/1.0.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_mini_web_server_39780.nasl (GPL-2.0-only).
+# Differences from the NASL: none in the version test (equal to 1.0); the header comes from a GET / of the
+# discovered service.
+uid: 7c2e9d54-1a68-4b30-95fe-4d8b3a6c0e17
+name: "Jibble Web Server 1.0 directory traversal and cross-site scripting"
+description: |
+  Jibble Web Server (also distributed as Mini Web Server) version 1.0 does not sanitise user-supplied input,
+  which allows directory traversal and cross-site scripting.
+
+  This check requests / and reads the Server response header, and reports the issue when it names
+  JibbleWebServer version 1.0. No traversal or script payload is sent.
+cves: []
+cvss: 2.6
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [jibble, mini-web-server, xss, traversal, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2010/gb_mini_web_server_39780.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: page
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let sv = if "server" in page.headers { page.headers["server"] } else { "" };
+      let m = eregmatch("JibbleWebServer/([0-9.]+)", sv);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
+      #{ ok: page.status > 0 && ver == "1.0", ver: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Jibble Web Server 1.0 directory traversal and cross-site scripting"
+        description: "The Server header identifies JibbleWebServer {{v.ver}}, a version that does not sanitise user-supplied input (directory traversal and cross-site scripting). No payload was sent."
+        remediation: "Replace Jibble Web Server 1.0 with a maintained web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: JibbleWebServer/{{v.ver}}"

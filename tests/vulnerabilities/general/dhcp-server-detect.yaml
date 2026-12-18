@@ -1,0 +1,86 @@
+# DHCP server detection (UDP)
+#
+# A DHCP server answers a DHCPINFORM (RFC 2131 section 3.4: a client that already has an address asks for local
+# configuration parameters) with a DHCPACK that carries the same transaction ID and no lease. The probe is sent from
+# UDP source port 68 (servers answer clients on that port) with a random transaction ID and a locally administered
+# hardware address; a reply counts only when it is a BOOTREPLY with the same transaction ID, the DHCP magic cookie and
+# a DHCP message type option of ACK. DHCPINFORM never allocates or changes a lease.
+#
+# Ported from OpenVAS/Greenbone NVT gb_dhcp_detect.nasl (GPL-2.0-only); improvements: the reply is validated (op,
+# transaction ID, magic cookie, message type) instead of being accepted as any datagram. The client address (ciaddr)
+# stays 0.0.0.0 because the scanner does not know the source address of its own datagram; servers take it from the
+# packet's source address. Detection is therefore best-effort: a server that ignores an INFORM without ciaddr, or
+# that answers by broadcast, is not seen.
+uid: 3b2a1d6c-8f0e-4c55-9a47-6d2e8b7f1c90
+name: "DHCP server detected (UDP)"
+description: |
+  A service on a UDP port answers DHCP requests: the host is a Dynamic Host Configuration Protocol server (or a relay
+  or gateway embedding one). A rogue or unexpectedly reachable DHCP server can hand out wrong addresses, gateways and
+  DNS servers, so knowing which hosts run one is part of an exposure review.
+
+  The check sends a DHCPINFORM from UDP port 68 with a random transaction ID and reports the service when it answers
+  with a DHCPACK carrying the same transaction ID. No lease is requested or changed.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [dhcp, bootp, udp, detection, exposure]
+services: [dhcps, dhcp, bootps]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2131"
+# Source: OpenVAS/Greenbone NASL gb_dhcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ xid: rand_hex(4) }
+
+  # BOOTREQUEST, Ethernet, hlen 6, xid, no ciaddr, chaddr 02:00:5e:10:00:01, magic cookie,
+  # option 53 = DHCPINFORM, option 55 = subnet mask/router/DNS/domain, end.
+  - id: inform
+    action: udp_probe
+    port: "{{port}}"
+    source_port: 68
+    send_hex: "01010600{{g.xid}}000000000000000000000000000000000000000002005e100001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006382536335010837040103060fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    timeout_secs: 4
+    store_as: r
+
+  # BOOTREPLY (op 2), same xid, magic cookie at byte 236, then options: DHCP message type (53) must be ACK (5).
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      let mt = 0;
+      if strlen(h) >= 486 && substr(h, 0, 1) == "02" && substr(h, 8, 15) == g.xid && substr(h, 472, 479) == "63825363" {
+        let i = 480;
+        while i + 3 < strlen(h) {
+          let code = substr(h, i, i + 1);
+          if code == "ff" { break; }
+          if code == "00" { i += 2; continue; }
+          let l = u8(substr(h, i + 2, i + 3));
+          if code == "35" && l == 1 { mt = u8(substr(h, i + 4, i + 5)); break; }
+          i += 4 + l * 2;
+        }
+        ok = mt == 5;
+      }
+      #{ ok: ok, mt: mt }
+
+  - id: report
+    action: match
+    source: v.mt
+    pattern: "^5$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DHCP server detected (UDP)"
+        description: "The UDP service answered a DHCPINFORM with a DHCPACK carrying the request's transaction ID, so a DHCP server is running on this host."
+        remediation: "Run DHCP only on the hosts and network segments that need it, filter UDP ports 67 and 68 at the boundary and enable DHCP snooping on the switches."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DHCPACK (message type {{v.mt}}) to a DHCPINFORM with transaction ID {{g.xid}}"

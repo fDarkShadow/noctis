@@ -1,0 +1,114 @@
+# Cheops NG agent service reachable
+#
+# Cheops NG is a network management / mapping tool. Its agent listens on TCP 2300 and either asks for a password or,
+# when it is not protected, accepts commands from any client.
+#
+# Detection (QoD 70, read-only), on one connection: send the 20-byte agent hello. An agent that answers with the
+# 8-byte header 00 00 00 10 00 0c 00 6c requires a password. When the hello gets no reply, send the 32-byte probe
+# carrying the 127.0.0.1 address: a reply starting with three zero bytes and containing 01 00 00 7f means the agent
+# answers without authentication. Anything else is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT cheopsNG_detect.nasl (GPL-2.0-only).
+# Improvement over the NVT: the unprotected agent is reported as its own finding with a higher severity.
+uid: 4cc361c1-baf4-499a-a9c6-d1dc387a3cc8
+name: "Cheops NG agent running"
+description: |
+  Detects a Cheops NG agent listening on TCP 2300 (default port).
+
+  The test sends the agent hello on one connection. A reply with the password-request header means the agent asks for
+  a password; no reply to the hello followed by a reply to a second probe that echoes the loopback address means the
+  agent answers without any authentication. The two cases are reported as separate findings.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [cheops, cheops-ng, network-management, exposure]
+services: [cheops-ng]
+ports: [2300]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL cheopsNG_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: ch
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: hello
+    action: tcp_send
+    handle: ch
+    send_hex: "00000014000c0004000000000100000002000000"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: probe
+    action: tcp_send
+    handle: ch
+    send_hex: "00000020000c0002000000000100007f0100007f0000000000000000b8df0d08"
+    condition: "conn.connected == true && r1.responded == false"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: ch
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(r1.response_hex) == "string" { r1.response_hex } else { "" };
+      let b = if type_of(r2.response_hex) == "string" { r2.response_hex } else { "" };
+      #{
+        pw: r1.responded == true && ereg("^00000010000c006c", a),
+        open: r2.responded == true && ereg("^000000([0-9a-f]{2})*0100007f", b)
+      }
+
+  - id: report-password
+    action: match
+    source: r1.response_hex
+    pattern: "^00000010000c006c"
+    condition: "v.pw"
+    on_match:
+      finding:
+        title: "Cheops NG agent running (password protected)"
+        description: "The port answered the Cheops NG agent hello with the password-request header: a Cheops NG agent is reachable and asks for a password."
+        remediation: "Restrict TCP port 2300 to the management hosts, or stop the Cheops NG agent if it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "agent hello reply on port {{port}}: {{r1.response_hex}}"
+
+  - id: report-open
+    action: match
+    source: r2.response_hex
+    pattern: "^000000"
+    condition: "v.open"
+    on_match:
+      finding:
+        title: "Cheops NG agent running without authentication"
+        description: "The port answered the Cheops NG probe without asking for a password: a Cheops NG agent is reachable and accepts commands from any client."
+        remediation: "Restrict TCP port 2300 to the management hosts, set a password on the agent, or stop it if it is not needed."
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "agent probe reply on port {{port}}: {{r2.response_hex}}"

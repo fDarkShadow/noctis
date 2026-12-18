@@ -1,0 +1,86 @@
+# iPECS (Ericsson-LG) NMS web interface detected (no CVE)
+#
+# The iPECS network management system (Ericsson-LG) serves a start page titled "iPECS NMS" that references images/ipecs.png.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 carrying <title>iPECS NMS</title> and images/ipecs.png. Control: a random absent path must not carry the marker, so a server answering every path with the page is not reported. Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ipecs_nms_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 26fd360e-ebff-416f-b42b-283b9d465790
+name: "iPECS (Ericsson-LG) NMS web interface detected"
+description: |
+  The web interface of an iPECS (Ericsson-LG) NMS is reachable from the scanner, which exposes the telephony management portal to this network.
+
+  This check requests / and reports the product when the reply is HTTP 200 with the title "iPECS NMS" and the images/ipecs.png logo reference, while a request for a random absent path does not carry the title. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ipecs", "ericsson-lg", "nms", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s0 = r0.status;
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let h0 = if r0.headers.contains("www-authenticate") { "" + r0.headers["www-authenticate"] } else { "" };
+      let ok0 = s0 == 200 && b0.contains("<title>iPECS NMS</title>") && b0.contains("images/ipecs.png");
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !cb.contains("iPECS NMS");
+      #{ ok: ctl_clean && (ok0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "iPECS (Ericsson-LG) NMS web interface detected"
+        description: "/ returned the iPECS NMS page, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the iPECS NMS web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the iPECS NMS page; a random absent path did not"
+      stop: true

@@ -1,0 +1,56 @@
+# DCE/RPC (MSRPC) endpoint mapper exposed (TCP 135)
+#
+# A host running the DCE/RPC endpoint mapper (Windows RPC locator and other DCE/RPC implementations) accepts a
+# connection-oriented RPC bind on TCP 135. That service enumerates the RPC interfaces registered on the machine and
+# is the entry point of many remote Windows attacks, so it should not be reachable from untrusted networks.
+#
+# Detection (QoD 70, read-only): send a connection-oriented DCE/RPC bind request for the endpoint mapper interface
+# (e1af8308-5d1f-11c9-91a4-08002b14a0fa v3.0, NDR transfer syntax) and look for a bind_ack PDU (version 5, type 12).
+# Nothing is looked up or registered on the target.
+#
+# Ported from OpenVAS/Greenbone NVT dcetest.nasl (GPL-2.0-only).
+uid: c955d393-c8a0-40b1-acb8-9e843dc55e07
+name: "DCE/RPC endpoint mapper exposed (TCP 135)"
+description: |
+  The DCE/RPC (MSRPC) endpoint mapper listens on TCP port 135 and lists the RPC services registered on the host
+  (scheduler, DNS server, Terminal Services, ...), which helps an attacker to pick a remote target.
+
+  This check sends one connection-oriented bind request for the endpoint mapper interface and reports the issue when
+  the service answers with a DCE/RPC bind_ack PDU. No endpoint lookup is made and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [dcerpc, msrpc, epmapper, exposure]
+services: [msrpc]
+ports: [135]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://pubs.opengroup.org/onlinepubs/9629399/chap12.htm"
+# Source: OpenVAS/Greenbone NASL dcetest.nasl (GPL-2.0-only)
+
+steps:
+  - id: bind
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # DCE/RPC v5.0 bind (type 11), epmapper e1af8308-5d1f-11c9-91a4-08002b14a0fa v3.0, NDR 8a885d04-1ceb-11c9-9fe8-08002b104860 v2
+    send_hex: "05000b03100000004800000001000000b810b8100000000001000000000001000883afe11f5dc91191a408002b14a0fa03000000045d888aeb1cc9119fe808002b10486002000000"
+    store_as: rpc
+
+  - id: report
+    action: match
+    source: rpc.response_hex
+    # version 5.0, PDU type 12 (bind_ack)
+    pattern: "^05000c"
+    condition: "rpc.connected == true && type_of(rpc.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "DCE/RPC endpoint mapper exposed (TCP 135)"
+        description: "The TCP service answered a DCE/RPC bind request for the endpoint mapper interface with a bind_ack PDU, so the MSRPC endpoint mapper is reachable and can be queried for the RPC services registered on the host."
+        remediation: "Block TCP 135 (and the dynamic RPC port range) from untrusted networks with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP reply to DCE/RPC bind (hex): {{rpc.response_hex}}"

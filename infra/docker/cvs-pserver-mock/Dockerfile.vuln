@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV CVS_MODE=vuln
+EXPOSE 2401
+CMD ["python3","/app/server.py"]

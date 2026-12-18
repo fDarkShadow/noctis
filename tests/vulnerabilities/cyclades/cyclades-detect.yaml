@@ -1,0 +1,115 @@
+# Cyclades console server web interface detection — no CVE
+#
+# The web interface of a Cyclades (Avocent ACS) console server greets with "Welcome to the Cyclades" on /home.asp
+# (ASP firmware) or /logon.php (PHP firmware). The page also lists the model, hostname and firmware version
+# (class="is" cells, or the #003366 font lines of older firmware).
+#
+# Detection (QoD 70, read-only): GET /home.asp, then GET /logon.php?redirect=index.php&nouser=1; the first reply with
+# HTTP 200 carrying "Welcome to the Cyclades" and a model/version cell wins. Control: a random absent path must not carry the
+# marker.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cyclades_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 4c7a1e92-6d38-4b05-9f41-e8a2d0b73c15
+name: "Cyclades console server web interface detected"
+description: |
+  The web interface of a Cyclades console server is reachable from the scanner. The start page names the product and
+  usually the model, hostname and firmware version, which shows that the management portal is exposed to this network.
+
+  The test requests /home.asp and then /logon.php?redirect=index.php&nouser=1 and reports the device when a page
+  answers HTTP 200 with the "Welcome to the Cyclades" greeting and a model/version cell. A request for a random absent path
+  must not carry the greeting. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cyclades, avocent, console-server, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.vertiv.com/en-us/products-catalog/monitoring-control-and-management/serial-consoles/"
+  # Greenbone/OpenVAS NASL gb_cyclades_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "/home.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: logon
+    action: http_request
+    method: GET
+    path: "/logon.php?redirect=index.php&nouser=1"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(status, body) {
+        status == 200 && type_of(body) == "string" && body.contains("Welcome to the Cyclades")
+          && (body.contains("class=\"is\"") || body.contains("color=\"#003366\""))
+      }
+      let via = if hit(a.status, a.body) { "/home.asp" } else if hit(b.status, b.body) { "/logon.php" } else { "" };
+      let src = if via == "/home.asp" { a.body } else if via == "/logon.php" { b.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !lc.contains("Welcome to the Cyclades");
+      let m = eregmatch("V_([^ <]+)", src);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: via != "" && ctl_clean, via: via, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cyclades console server web interface detected"
+        description: "The web interface greeted with the Cyclades welcome text, while a random absent path did not: the management portal is reachable."
+        remediation: "Restrict access to the console server web interface to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned the Cyclades start page (version {{v.version}}) on port {{port}}"
+      stop: true

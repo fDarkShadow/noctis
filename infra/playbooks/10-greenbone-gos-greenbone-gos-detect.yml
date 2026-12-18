@@ -1,0 +1,10 @@
+---
+- name: "Greenbone GOS web interface detection"
+  hosts: greenbone_gos_detect
+  gather_facts: false
+  vars:
+    cve_id: "greenbone-gos-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/greenbone-gos/greenbone-gos-detect.yaml"
+  roles:
+    - common_docker

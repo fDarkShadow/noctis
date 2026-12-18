@@ -1,0 +1,62 @@
+# Echo service (UDP port 7) exposed
+#
+# The echo service (RFC 862) sends back every byte it receives. It has no legitimate use on a production host and
+# can be abused for UDP reflection and traffic loops.
+#
+# Detection (QoD 70, read-only): send a string made of a fixed prefix and the unique run token to the discovered echo
+# service over UDP and report it when the reply is exactly that string.
+#
+# Ported from OpenVAS/Greenbone NVT echo_udp.nasl (GPL-2.0-only).
+uid: 9c484216-acfb-48bc-be8e-08b0b85b7d78
+name: "Echo service exposed (UDP)"
+description: |
+  The echo service (RFC 862) returns whatever it receives. It is a leftover of the inetd defaults and can be abused
+  for traffic loops and UDP reflection between hosts.
+
+  This check sends a unique string over UDP to the echo port and reports the issue when the service replies with
+  exactly the same string. Nothing is written to the target.
+cves: []
+category: exposure
+severity: low
+confidence_base: 0.30
+tags: [echo, inetd, udp, exposure]
+services: [echo]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc862"
+# Source: OpenVAS/Greenbone NASL echo_udp.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-echo
+    action: set_var
+    var_name: echo
+    var_value: {responded: false, response: ""}
+
+  - id: send
+    action: udp_probe
+    port: "{{port}}"
+    send: "Noctis-Echo-{{oob_token}}"
+    timeout_secs: 5
+    store_as: echo
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(echo.response) == "string" { echo.response } else { "" };
+      #{ ok: r == "Noctis-Echo-" + oob_token }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Echo service exposed (UDP)"
+        description: "The service on this UDP port sends back the exact string it receives, which is the behaviour of the echo service (RFC 862)."
+        remediation: "Disable the echo service (inetd/xinetd) and firewall port 7."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service echoed the unique probe string back over UDP"

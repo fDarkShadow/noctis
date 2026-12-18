@@ -1,0 +1,10 @@
+---
+- name: "cloudflare-cdn-cgi-trace — Cloudflare /cdn-cgi/trace accessible"
+  hosts: cloudflare_trace
+  gather_facts: false
+  vars:
+    cve_id: "cloudflare-cdn-cgi-trace"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/cloudflare-cdn-cgi-trace.yaml"
+  roles:
+    - common_docker

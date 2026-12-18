@@ -1,0 +1,10 @@
+---
+- name: "eyesofnetwork-detect — Eyes Of Network (EON) web interface detection"
+  hosts: eond_detect
+  gather_facts: false
+  vars:
+    cve_id: "eyesofnetwork-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/eyesofnetwork/eyesofnetwork-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,99 @@
+# DD-WRT /Info.live.htm unauthenticated information disclosure (no CVE)
+#
+# DD-WRT serves its status page /Info.live.htm to anyone, without authentication. The page lists the LAN and WAN MAC
+# addresses, the LAN address and protocol in the firmware's {key::value} format.
+#
+# Detection (QoD 75, read-only), per candidate directory (web root, /router):
+#   1. GET <dir>/Info.live.htm answers 200 and contains the keys {lan_mac::, {wan_mac::, {lan_ip:: and {lan_proto::.
+#   2. Control: a GET of a random absent .htm page of the same directory must not return those keys, so a server
+#      printing the same page everywhere is not reported.
+# The page content is not reported, only that the keys were present.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_dd_wrt_45598.nasl (GPL-2.0-only);
+# improvements: an absent-page control and four required keys.
+uid: 8499f585-a074-44fe-a9a4-948817bd3b6c
+name: "DD-WRT Info.live.htm unauthenticated status disclosure"
+description: |
+  The DD-WRT web interface serves its status page Info.live.htm without authentication. The page carries the LAN and
+  WAN MAC addresses, the LAN address and the LAN protocol of the router.
+
+  Under the usual locations (web root, /router), this check requests the page and reports the issue when the 200
+  reply holds the lan_mac, wan_mac, lan_ip and lan_proto keys of the firmware's status format. A request for a
+  random absent page of the same directory must not return those keys, so a server printing the same text everywhere
+  is not reported. Only the presence of the keys is checked; nothing is written to the target.
+cves: []
+cvss: 3.3
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [dd-wrt, router, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ ctl: "/" + m + ".htm" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/router"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/Info.live.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}{{q.ctl}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, "{lan_mac::") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: resp.status == 200 && stridx(b, "{lan_mac::") >= 0 && stridx(b, "{wan_mac::") >= 0
+            && stridx(b, "{lan_ip::") >= 0 && stridx(b, "{lan_proto::") >= 0
+            && ctl.status > 0 && stridx(c, "{lan_mac::") < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DD-WRT Info.live.htm unauthenticated status disclosure"
+        description: "Info.live.htm answered without authentication with the router's status page (LAN and WAN MAC addresses, LAN address and protocol), while an absent page of the same directory did not: the status page is readable by anyone who can reach the web interface."
+        remediation: "Upgrade DD-WRT to a release that requires authentication for Info.live.htm, or restrict access to the web interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/Info.live.htm returned the lan_mac, wan_mac, lan_ip and lan_proto status keys without authentication; the absent-page control did not"
+      stop: true

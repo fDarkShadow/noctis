@@ -1,0 +1,117 @@
+# Cisco Prime Infrastructure Health Monitor login page detection (no CVE)
+#
+# Cisco Prime Infrastructure ships a Health Monitor web GUI (TCP 8082 by default) whose login page names the product.
+# A reachable page tells anyone on the network that the appliance's monitoring console is exposed.
+#
+# Detection (QoD 70, read-only): GET /login.jsp must return HTTP 200 with "Cisco Prime Infrastructure" and
+# "Health Monitor Login Page". The version is read from the productVersion element when present. Control: a random
+# absent .jsp page must not return the login page (a server answering every path with it is not reported). The
+# Health Monitor is normally served over HTTPS but a port found on 8082 may be reported as plain http: when the first
+# request gets no HTTP answer (or a 400, as plain HTTP to a TLS port often draws), the same request is retried with the other scheme. At most three GET requests are
+# sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_pis_health_monitor_webgui_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request.
+uid: b47c2e90-15d8-4a6f-9c3e-7f1a08d6e254
+name: "Cisco Prime Infrastructure Health Monitor login page exposed"
+description: |
+  The Health Monitor web interface of a Cisco Prime Infrastructure appliance is reachable from the scanner (TCP 8082
+  by default). Its login page identifies the product and its version to anyone on the network.
+
+  This check requests /login.jsp and reports the appliance when the reply is HTTP 200 and contains "Cisco Prime
+  Infrastructure" and "Health Monitor Login Page", while a request for a random absent .jsp page does not. The
+  version is reported when the page shows it. When the target does not answer in the scheme of the discovered
+  service (the console is usually HTTPS), the request is repeated with the other scheme. Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cisco, prime-infrastructure, health-monitor, exposure, detection]
+services: [http, https]
+ports: [8082]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.cisco.com/c/en/us/support/cloud-systems-management/prime-infrastructure/series.html"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: flip-scheme
+    action: script
+    store_as: scheme
+    condition: "r.status == 0 || r.status == 400"
+    code: |
+      if scheme == "https" { "http" } else { "https" }
+
+  - id: probe-alt
+    action: http_request
+    method: GET
+    path: "/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 0 || r.status == 400"
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("Health Monitor Login Page")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("productVersion\">[\r\n]*\\s*Version: ([0-9.]+)", b);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: r.status == 200 && b.contains("Cisco Prime Infrastructure") && b.contains("Health Monitor Login Page") && ctl.status > 0 && !c.contains("Health Monitor Login Page"), version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Prime Infrastructure Health Monitor login page exposed"
+        description: "/login.jsp returned the Cisco Prime Infrastructure Health Monitor login page, while a random absent page did not: the Health Monitor web interface is reachable."
+        remediation: "Restrict access to the Health Monitor web interface (TCP 8082) to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login.jsp returned HTTP 200 with the Cisco Prime Infrastructure Health Monitor login page (version: {{v.version}}); a random absent page did not"
+      stop: true

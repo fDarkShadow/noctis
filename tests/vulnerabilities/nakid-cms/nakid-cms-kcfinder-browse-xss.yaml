@@ -1,0 +1,110 @@
+# Nakid CMS <= 1.0.2 — reflected cross-site scripting in the bundled KCFinder browse.php (no CVE)
+#
+# assets/addons/kcfinder/browse.php?CKEditorFuncNum=<value> prints the value inside a JavaScript call without
+# escaping it, so a closing parenthesis followed by a statement ends the call and runs script.
+#
+# Detection (QoD 75, category xss): the landing page under /nakid, /cms, /nakidcms or the web root must answer HTTP 200
+# with the Nakid name and not echo the request; browse.php with CKEditorFuncNum=0);alert(<random>);// must then answer
+# HTTP 200 with that statement returned unescaped. Control: the same request with the bare marker must not carry the
+# statement.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_nakid_cms_48109.nasl (GPL-2.0-only).
+# Improvement: random marker, a Nakid fingerprint gate and a control request.
+uid: 998991b1-90d2-4770-a4c6-c71d054dc6f2
+name: "Nakid CMS KCFinder browse.php cross-site scripting"
+description: |
+  The KCFinder browser bundled with Nakid CMS (1.0.2 and earlier) writes the CKEditorFuncNum request parameter into
+  an inline JavaScript call without escaping it, so a crafted link runs script in the browser of whoever opens it.
+
+  The test checks that a Nakid page is served, requests assets/addons/kcfinder/browse.php with a CKEditorFuncNum
+  value that closes the call and adds an alert of a random marker, and reports the site when that statement is
+  returned unescaped. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [nakid, nakid-cms, kcfinder, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/nakid", "/cms", "/nakidcms"]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: landing
+    action: http_request
+    method: GET
+    path: "{{dir}}/?x={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/assets/addons/kcfinder/browse.php?CKEditorFuncNum=0);alert({{g.m}});//"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'l.status == 200 && type_of(l.body) == "string" && tolower(l.body).contains("nakid") && !l.body.contains(g.m)'
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/assets/addons/kcfinder/browse.php?CKEditorFuncNum={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'p.status == 200 && type_of(p.body) == "string" && p.body.contains("0);alert(" + g.m + ");//")'
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "0);alert(" + g.m + ");//";
+      let pb = if type_of(p.body) == "string" { p.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ hit: p.status == 200 && pb.contains(inj) && c.status == 200 && !cb.contains(inj) && !cb.contains("alert(" + g.m + ")") && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Nakid CMS KCFinder browse.php cross-site scripting"
+        description: "browse.php returned the injected alert statement from the CKEditorFuncNum parameter, while a request with a plain value did not."
+        remediation: "Cast CKEditorFuncNum to an integer in browse.php, update KCFinder, or remove the add-on."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/assets/addons/kcfinder/browse.php reflected an alert statement carrying the random marker unescaped"
+      stop: true

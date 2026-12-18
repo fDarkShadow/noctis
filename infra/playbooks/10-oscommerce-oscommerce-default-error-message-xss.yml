@@ -1,0 +1,10 @@
+---
+- name: "oscommerce-default-error-message-xss — osCommerce XSS"
+  hosts: osc_grp
+  gather_facts: false
+  vars:
+    cve_id: "oscommerce-default-error-message-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/oscommerce-default-error-message-xss.yaml"
+  roles:
+    - common_docker

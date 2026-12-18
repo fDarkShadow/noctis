@@ -1,0 +1,10 @@
+---
+- name: "crestron-airmedia-detection — Crestron AirMedia web interface detection"
+  hosts: airmedia_detect
+  gather_facts: false
+  vars:
+    cve_id: "crestron-airmedia-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/crestron-airmedia/crestron-airmedia-detection.yaml"
+  roles:
+    - common_docker

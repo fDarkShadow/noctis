@@ -1,0 +1,10 @@
+---
+- name: "amqp-service — AMQP running"
+  hosts: amqp_service
+  gather_facts: false
+  vars:
+    cve_id: "amqp-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/amqp-service.yaml"
+  roles:
+    - common_docker

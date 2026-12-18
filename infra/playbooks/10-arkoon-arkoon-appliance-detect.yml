@@ -1,0 +1,13 @@
+---
+- name: "arkoon-appliance-detect — Arkoon security appliance detection"
+  hosts: arkoon_appliance_detect
+  gather_facts: false
+  # TCP/1750 and TCP/1751 are published on the same fixed host ports for every host
+  # (container_extra_ports): run hosts one at a time so they never collide.
+  serial: 1
+  vars:
+    cve_id: "arkoon-appliance-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/arkoon/arkoon-appliance-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,52 @@
+# ClamAV clamd service exposed (TCP 3310)
+#
+# The ClamAV daemon (clamd) listens on TCP 3310 when configured with TCPSocket and answers the plain-text VERSION
+# command with a banner such as "ClamAV 0.103.8/26953/Fri Dec 15 08:30:02 2023". A scan daemon reachable from the
+# network lets anyone submit files and stream data to it and shows its version and signature database date.
+#
+# Detection (QoD 70, read-only): send "VERSION" and require a "ClamAV <version>" banner in the reply. Nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_clamav_remote_detect.nasl (GPL-2.0-only).
+uid: 11c56f17-f57c-443c-a6d3-8f487117d644
+name: "ClamAV clamd service exposed"
+description: |
+  The ClamAV daemon (clamd) accepts connections on its TCP socket (3310 by default). Its VERSION command returns a
+  banner naming ClamAV, its version and the date of the signature database.
+
+  This check sends VERSION and reports the issue when the reply is a "ClamAV <version>" banner. Only the VERSION command is sent; nothing is scanned or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [clamav, clamd, antivirus, exposure, detection]
+services: [clamd]
+ports: [3310]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.clamav.net/manual/Usage/Scanning.html#clamd"
+# Source: OpenVAS/Greenbone NASL gb_clamav_remote_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: ver
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: ["VERSION"]
+    line_ending: "\n"
+    timeout_secs: 5
+    store_as: cv
+
+  - id: report
+    action: match
+    source: cv.transcript
+    pattern: 'ClamAV [0-9]+\.[0-9]+'
+    condition: "cv.connected == true && type_of(cv.transcript) == \"string\""
+    on_match:
+      finding:
+        title: "ClamAV clamd service exposed"
+        description: "The TCP service answered the VERSION command with a ClamAV banner, which shows that a ClamAV daemon accepts requests from the network."
+        remediation: "Bind clamd to a local socket or restrict its TCP port (3310) to the hosts that need it with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply to VERSION: {{cv.transcript}}"

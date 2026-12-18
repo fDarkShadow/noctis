@@ -6,7 +6,9 @@ Reads every feed under tests/vulnerabilities/ and writes, under docs/feeds/:
     products.json     product names / CVEs / check names for the header search
     index.html        the catalogue: one row per product, searchable by product,
                       check name and CVE ID, filterable by category and severity
-    <product>.html    one page per product directory, one section per feed
+    <product>.html    one page per product directory, one section per feed,
+                      highest CVSS first
+    cve/<CVE-ID>.html one page per CVE ID (its own URL, indexable)
 
 The output is generated, not committed (docs/feeds/ is git-ignored): the Pages
 workflow runs this script before Jekyll. Preview locally with `task docs-catalog`.
@@ -266,8 +268,20 @@ def top_severity(feeds) -> str:
     return min(sevs, key=SEVERITIES.index) if sevs else ""
 
 
-def cve_link(c: str) -> str:
-    return f'<a href="https://nvd.nist.gov/vuln/detail/{esc(c)}" rel="nofollow">{esc(c)}</a>'
+def cve_link(c: str, prefix: str = "cve/") -> str:
+    """Link to the CVE's own catalog page (feeds/cve/<id>.html)."""
+    return f'<a href="{prefix}{esc(c)}.html">{esc(c)}</a>'
+
+
+def nvd_link(c: str) -> str:
+    return f'<a href="https://nvd.nist.gov/vuln/detail/{esc(c)}" rel="nofollow noopener">{esc(c)} on NVD</a>'
+
+
+def feed_sort_key(f: dict):
+    """Highest CVSS first (feeds without a score last), then severity, then name."""
+    cvss = f["cvss"] if isinstance(f["cvss"], (int, float)) else -1
+    sev = SEVERITIES.index(f["severity"]) if f["severity"] in SEVERITIES else 9
+    return (-cvss, sev, f["name"])
 
 
 SKIP_ACTIONS = {"set_var", "sleep", "tcp_close"}
@@ -425,12 +439,12 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
     else:
         out.append(f"<p>noctis ships {checks} for {esc(label)}"
                    + (f", covering {len(cves)} CVE{'s' if len(cves) > 1 else ''}" if cves else "")
-                   + "; each one has to <strong>observe</strong> the bug on the live service "
-                   "before it reports a finding.</p>\n")
+                   + ", listed from the highest CVSS score down; each one has to <strong>observe</strong> "
+                   "the bug on the live service before it reports a finding.</p>\n")
     out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
     shown = collections.Counter(display_name(f["name"]) for f in feeds)
-    for f in sorted(feeds, key=lambda f: (SEVERITIES.index(f["severity"]) if f["severity"] in SEVERITIES else 9, f["name"])):
+    for f in sorted(feeds, key=feed_sort_key):
         heading = display_name(f["name"])
         if shown[heading] > 1:  # two feeds that differ only by their CVE suffix: keep it
             heading = _CVSS_SUFFIX.sub("", _CVE_PREFIX.sub("", f["name"]))
@@ -466,6 +480,66 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
             out.append("</ul>\n")
         out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
                    f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
+    out.append("{% endraw %}\n")
+    return "".join(out)
+
+
+def cve_page(cve: str, entries, modified=None) -> str:
+    """One page per CVE ID: what noctis sends for it and what confirms the finding.
+    `entries` = [(slug, label, feed)] of every feed that tracks the CVE."""
+    entries = sorted(entries, key=lambda e: feed_sort_key(e[2]))
+    slug, label, lead = entries[0]
+    seo_title = next(t for t in (f"{cve} detection — {label}", f"{cve} — {label}", cve) if len(t) <= 56)
+    desc = f"{cve} ({label}): " + (lead["description"] or display_name(lead["name"]))
+    out = [front_matter(
+        title=seo_title,
+        nav_title=cve,
+        description=clip(desc),
+        permalink=f"/feeds/cve/{cve}.html",
+        source_path=lead["path"],
+        last_modified_at=modified,
+    )]
+    items = [("Home", f"{SITE}/"), ("Feed catalog", f"{SITE}/feeds/"), (label, f"{SITE}/feeds/{slug}.html"),
+             (cve, f"{SITE}/feeds/cve/{cve}.html")]
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › '
+               f'<a href="../">Feed catalog</a> › <a href="../{esc(slug)}.html">{esc(label)}</a> › '
+               f'<span aria-current="page">{esc(cve)}</span></nav>\n'
+               f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+    out.append(f"<h1>{esc(cve)} — {esc(display_name(lead['name']))}</h1>\n")
+    out.append(f"<p>noctis detects {esc(cve)} on {esc(label)} with an open-source YAML check that "
+               f"<strong>observes</strong> the bug on the live service before it reports a finding. "
+               f'<a href="../{esc(slug)}.html">All {esc(label)} checks →</a> · {nvd_link(cve)}</p>\n')
+    for slug, label, f in entries:
+        heading = display_name(f["name"])
+        out.append(f'\n<h2 id="{esc(f["id"])}">{esc(heading)}</h2>\n<table class="feed-meta"><tbody>\n')
+        others = [c for c in f["cves"] if c != cve]
+        if others:
+            out.append(f'<tr><th>Also tracked as</th><td>{", ".join(cve_link(c, "") for c in others)}</td></tr>\n')
+        sev = sev_badge(f["severity"]) + (f' · CVSS {esc(f["cvss"])}' if f["cvss"] is not None else "")
+        out.append(f"<tr><th>Severity</th><td>{sev}</td></tr>\n")
+        out.append(f'<tr><th>Product</th><td><a href="../{esc(slug)}.html">{esc(label)}</a></td></tr>\n')
+        if f["category"]:
+            out.append(f'<tr><th>Category</th><td><code>{esc(f["category"])}</code> — '
+                       f'{esc(CATEGORY_LABELS.get(f["category"], f["category"]))}</td></tr>\n')
+        if f["services"]:
+            out.append(f'<tr><th>Services</th><td>{", ".join("<code>" + esc(x) + "</code>" for x in f["services"])}</td></tr>\n')
+        how = ", ".join("<code>" + esc(a) + "</code>" for a in f["actions"])
+        if f["qod"]:
+            how += f" · highest QoD {f['qod']}"
+        if f["credentials"]:
+            how += " · needs scan credentials"
+        out.append(f"<tr><th>Detection</th><td>{how}</td></tr>\n")
+        out.append(f'<tr><th>Feed</th><td><a href="{REPO}/blob/main/{esc(f["path"])}"><code>{esc(f["path"])}</code></a></td></tr>\n')
+        out.append("</tbody></table>\n")
+        for para in [p.strip() for p in re.split(r"\n\s*\n", f["description"]) if p.strip()]:
+            out.append("<p>" + esc(" ".join(para.split())) + "</p>\n")
+        out.append(steps_html(f))
+        refs = [r for r in f["references"] if r.startswith(("http://", "https://"))]
+        if refs:
+            out.append("<p>References:</p>\n<ul>\n" + "".join(
+                f'<li><a href="{esc(r)}" rel="nofollow noopener">{esc(r)}</a></li>\n' for r in refs) + "</ul>\n")
     out.append("{% endraw %}\n")
     return "".join(out)
 
@@ -526,10 +600,10 @@ def index_page(rows, n_feeds, n_cves, cat_counts, sev_counts, modified=None) -> 
         sevs = sorted({f["severity"] for f in feeds if f["severity"]})
         key = " ".join([label, slug, names, " ".join(cves), " ".join(cats)]).lower()
         shown, rest = cves[:3], cves[3:]
-        cve_html = " ".join(f'<span class="cve" data-cve="{esc(c.lower())}">{esc(c)}</span>' for c in shown)
+        cve_html = " ".join(f'<a class="cve" href="cve/{esc(c)}.html" data-cve="{esc(c.lower())}">{esc(c)}</a>' for c in shown)
         if rest:
             cve_html += (f' <details class="more"><summary>+{len(rest)}</summary>'
-                         + " ".join(f'<span class="cve" data-cve="{esc(c.lower())}">{esc(c)}</span>' for c in rest)
+                         + " ".join(f'<a class="cve" href="cve/{esc(c)}.html" data-cve="{esc(c.lower())}">{esc(c)}</a>' for c in rest)
                          + "</details>")
         out.append(
             f'<tr data-k="{esc(key)}" data-cats="{esc(" ".join(cats))}" data-sevs="{esc(" ".join(sevs))}" '
@@ -561,11 +635,15 @@ def main() -> None:
     shutil.rmtree(args.out, ignore_errors=True)
     os.makedirs(args.out)
 
+    by_cve = collections.defaultdict(list)
     rows, cves_all, cats, sevs = [], set(), collections.Counter(), collections.Counter()
     for slug, feeds in products.items():
         with open(os.path.join(args.out, f"{slug}.html"), "w", encoding="utf-8") as fh:
             fh.write(product_page(slug, labels[slug], feeds, modified.get(slug)))
         cves = sorted({c for f in feeds for c in f["cves"]}, key=cve_key, reverse=True)
+        for f in feeds:
+            for c in f["cves"]:
+                by_cve[c].append((slug, labels[slug], f))
         rows.append({"slug": slug, "label": labels[slug], "feeds": feeds, "cves": cves,
                      "sev": top_severity(feeds)})
         cves_all.update(cves)
@@ -574,6 +652,11 @@ def main() -> None:
                 cats[f["category"]] += 1
             if f["severity"] in SEVERITIES:
                 sevs[f["severity"]] += 1
+
+    os.makedirs(os.path.join(args.out, "cve"))
+    for cve, entries in by_cve.items():
+        with open(os.path.join(args.out, "cve", f"{cve}.html"), "w", encoding="utf-8") as fh:
+            fh.write(cve_page(cve, entries, modified.get(entries[0][0])))
 
     rows.sort(key=lambda r: r["label"].lower())
     n_feeds = sum(len(r["feeds"]) for r in rows)

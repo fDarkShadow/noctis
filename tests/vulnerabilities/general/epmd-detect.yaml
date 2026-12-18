@@ -1,0 +1,55 @@
+# Erlang Port Mapper Daemon (epmd) exposed (TCP 4369)
+#
+# epmd answers the NAMES request (0x00 0x01 'n') with the port it listens on (4369 = 0x1111) followed by the list of
+# registered Erlang nodes ("name <node> at port <port>"). Its presence on the network tells an attacker which Erlang
+# distribution ports exist (RabbitMQ, CouchDB, ejabberd...), the entry point for cookie-guessing attacks.
+#
+# Detection (QoD 70, read-only): send the NAMES request to the epmd service (also tried on TCP 4369 whatever the
+# discovered service name) and require a reply starting with 00001111.
+#
+# Ported from OpenVAS/Greenbone NVT gb_epmd_detect.nasl (GPL-2.0-only).
+uid: f32d2986-abea-4a01-b60a-77084e2fb04b
+name: "Erlang Port Mapper Daemon (epmd) exposed (TCP 4369)"
+description: |
+  The Erlang Port Mapper Daemon (epmd) is reachable from the network. epmd lists the Erlang nodes registered on the
+  host together with their distribution ports, which are protected only by a shared cookie.
+
+  This check sends the epmd NAMES request and reports the issue when the reply starts with the epmd port number
+  (0x00001111). The registered node names, if any, are returned as evidence. Only the read-only NAMES request is
+  sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [epmd, erlang, exposure]
+services: [epmd]
+ports: [4369]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.erlang.org/doc/apps/erts/epmd_cmd.html"
+# Source: OpenVAS/Greenbone NASL gb_epmd_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: names
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "00016e"
+    store_as: ep
+
+  - id: report
+    action: match
+    source: ep.response_hex
+    # the reply starts with the epmd port, 4369 = 0x1111, as a 4-byte integer
+    pattern: "^00001111"
+    condition: "ep.connected == true && type_of(ep.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Erlang Port Mapper Daemon (epmd) exposed (TCP 4369)"
+        description: "The TCP service answered the epmd NAMES request with the epmd port number and its node list, which shows that an Erlang Port Mapper Daemon is reachable from the network."
+        remediation: "Firewall TCP 4369 and the Erlang distribution port range from untrusted networks, bind epmd to a private interface (ERL_EPMD_ADDRESS) and use a strong, unique Erlang cookie."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "epmd reply (hex): {{ep.response_hex}}"

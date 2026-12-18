@@ -1,0 +1,10 @@
+---
+- name: "http-trace-enabled — HTTP TRACE method enabled"
+  hosts: http_trace_enabled
+  gather_facts: false
+  vars:
+    cve_id: "http-trace-enabled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-trace-enabled.yaml"
+  roles:
+    - common_docker

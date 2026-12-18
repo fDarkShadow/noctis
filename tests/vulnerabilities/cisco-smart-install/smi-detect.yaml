@@ -1,0 +1,59 @@
+# Cisco Smart Install (SMI) Protocol Detection (no CVE)
+#
+# Smart Install is a plug-and-play feature of Cisco IOS switches that listens on TCP 4786.
+#
+# Detection (QoD 70, read-only): one 17-byte SMI hello frame is sent to the port; a Smart Install client answers with a
+# fixed 20-byte frame (hex 0000000400000000000000040000000400000001). Nothing but the hello frame is sent: no
+# configuration, copy or tftp message. Complements smart-install-protocol-misuse.yaml (which exploits the exposure)
+# by reporting plain presence with the lighter hello of the services probe.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_smi_tcp_detect.nasl (GPL-2.0-only);
+# improvement: the 20-byte reply is matched on its hex form and the service name, not only the default port, is used.
+uid: 05e78a33-fca9-4cca-8c18-899934859b9f
+name: "Cisco Smart Install (SMI) Protocol Detection"
+description: |
+  Detects a service speaking the Cisco Smart Install (SMI) protocol on TCP 4786.
+
+  This check sends a 17-byte SMI hello frame and reports the service when the reply is the exact 20-byte SMI answer
+  (0000000400000000000000040000000400000001). No configuration or command message is sent, nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "smart-install", "smi", "detection", "exposure", "tcp-4786"]
+services: [smart-install]
+ports: [4786]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "0000000100000001000000030000000100"
+    store_as: smi
+
+  - id: verdict
+    action: script
+    condition: "smi.connected == true"
+    store_as: sig
+    code: |
+      let h = if type_of(smi.response_hex) == "string" { smi.response_hex } else { "" };
+      #{ ok: h == "0000000400000000000000040000000400000001" }
+
+  - id: report
+    action: match
+    source: sig.ok
+    pattern: "^true$"
+    condition: "smi.connected == true && sig.ok"
+    on_match:
+      finding:
+        title: "Cisco Smart Install (SMI) Protocol Detection"
+        description: "The service answered the SMI hello frame with the 20-byte Smart Install reply: a Cisco Smart Install client is reachable."
+        remediation: "Disable Smart Install with `no vstack` on devices that do not use it, and restrict TCP 4786 to the director."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SMI hello answered with {{smi.response_hex}}"
+      stop: true

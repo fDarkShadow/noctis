@@ -1,0 +1,10 @@
+---
+- name: "tls-dh-weak-group — TLS service uses a weak Diffie-Hellman group"
+  hosts: tls_dh_weak_group
+  gather_facts: false
+  vars:
+    cve_id: "tls-dh-weak-group"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-dh-weak-group.yaml"
+  roles:
+    - common_docker

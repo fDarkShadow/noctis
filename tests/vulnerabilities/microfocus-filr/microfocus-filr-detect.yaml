@@ -1,0 +1,118 @@
+# Micro Focus (Novell) Filr web interface detection (no CVE)
+#
+# Micro Focus (formerly Novell) Filr is a file sharing and collaboration platform. Its web client login page is
+# titled "Micro Focus Filr" (or "Novell Filr" on older releases), and its public REST endpoint reports the version.
+#
+# Detection (QoD 70, read-only): GET /filr/ (the source's /filr/#/login, whose fragment never reaches a server),
+# then /ssf/a/do?p_name=ss_forum&p_action=1&action=__login when the first reply is not the Micro Focus page; a
+# 200 reply titled "Micro Focus Filr" or "Novell Filr" is reported, with the version read from GET /rest/public
+# ("productVersion"). Control: a random absent path must not carry the same title (a server answering every path
+# with the page is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microfocus_filr_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 9f00cb81-f241-42fc-b3ab-ea0ffad39aa4
+name: "Micro Focus (Novell) Filr web interface detection"
+description: |
+  Detects a reachable Micro Focus (Novell) Filr file sharing server from the title of its web client login page.
+
+  This check requests /filr/ and the legacy login action /ssf/a/do?p_name=ss_forum&p_action=1&action=__login, and
+  reports the product when a reply is HTTP 200 and titled "Micro Focus Filr" or "Novell Filr", while a request for
+  a random absent path does not carry the title. The version is read from the public REST endpoint /rest/public
+  when it is exposed. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [filr, microfocus, novell, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - "/filr/"
+        - "/ssf/a/do?p_name=ss_forum&p_action=1&action=__login"
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: init-rest
+    action: set_var
+    var_name: rest
+    var_value: {status: 0, body: ""}
+
+  - id: probe-rest
+    action: http_request
+    method: GET
+    path: "/rest/public"
+    headers:
+      Content-Type: "application/json; charset=utf-8"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: rest
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let is_filr = |x| {
+        type_of(x.body) == "string" && x.status == 200 && ereg("<title>(Novell|Micro Focus) Filr</title>", x.body)
+      };
+      let ver = "unknown";
+      if type_of(rest.body) == "string" {
+        let m = eregmatch("\"productVersion\":\"([0-9.]+)\"", rest.body);
+        if m.len() >= 2 { ver = m[1]; }
+      }
+      #{ ok: is_filr.call(r) && ctl.status > 0 && !is_filr.call(ctl), version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Micro Focus (Novell) Filr web interface detection"
+        description: "{{item}} returned the Filr login page, while a random absent path did not (version: {{v.version}})."
+        remediation: "Restrict access to the Filr web interface to the networks that need it and keep the server updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}} returned HTTP 200 titled Micro Focus / Novell Filr; version {{v.version}}"
+      stop: true

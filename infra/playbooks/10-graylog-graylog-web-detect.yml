@@ -1,0 +1,10 @@
+---
+- name: "Graylog web interface detection"
+  hosts: graylog_web_detect
+  gather_facts: false
+  vars:
+    cve_id: "graylog-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/graylog/graylog-web-detect.yaml"
+  roles:
+    - common_docker

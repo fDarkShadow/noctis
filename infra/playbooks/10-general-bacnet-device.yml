@@ -1,0 +1,10 @@
+---
+- name: "bacnet-device — BACnet/IP device on UDP 47808"
+  hosts: bacnet_device
+  gather_facts: false
+  vars:
+    cve_id: "bacnet-device"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/bacnet-device.yaml"
+  roles:
+    - common_docker

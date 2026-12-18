@@ -1,0 +1,100 @@
+# phpShop <= 0.8.1 index page query string reflected XSS (no CVE)
+#
+# The front controller of phpShop (/?page=<module>/<page>) writes the query string it received into the page without
+# encoding it, so a request whose query carries a closing quote and a <script> element comes back as markup
+# (reflected cross-site scripting).
+#
+# Detection (QoD 75, read-only), per candidate directory (web root, /phpshop, /phpShop, /shop, /store):
+#   1. GET <dir>/?page=shop/browse answers 200 and the page names phpShop, once the directory name is removed from the
+#      reply (an echo server only names phpShop through the request line, which carries /phpshop/; the real page names it in
+#      its own text).
+#   2. GET <dir>/?page=store/XSS&&"><script>noctis<random></script>=1 answers 200 and returns
+#      <script>noctis<random></script> unencoded. The script body is a random identifier, never a real payload.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_phpshop_46561.nasl (GPL-2.0-only);
+# improvements: a random marker instead of a fixed string and a product-name gate that discards echo servers.
+uid: 78fa56a9-2fe3-4cc3-968d-a3102fa70702
+name: "phpShop index page query string reflected cross-site scripting"
+description: |
+  The front controller of phpShop writes the query string of the request into the returned page without encoding it,
+  which allows reflected cross-site scripting against anyone who follows a crafted link.
+
+  Under the usual locations (web root, /phpshop, /phpShop, /shop, /store), this check first requests the browse page
+  and requires a 200 reply that names phpShop. It then repeats the request with a query carrying a closing quote and a
+  script element holding a random identifier, and reports the issue when the reply contains that element unencoded.
+  Nothing is written to the target.
+cves: []
+cvss: 2.6
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [phpshop, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, mark: "<script>" + m + "</script>" }
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/phpshop", "/phpShop", "/shop", "/store"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/?page=shop/browse"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/?page=store/XSS&%26%26%22%3E%3Cscript%3E{{q.m}}%3C/script%3E%3D1"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && ereg("(?i)phpshop", ereg_replace("(?i)" + adir, "", base_resp.body))'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && ereg("(?i)phpshop", ereg_replace("(?i)" + adir, "", b))
+            && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "phpShop index page query string reflected cross-site scripting"
+        description: "The query string of a request to the phpShop front controller came back in the page as an intact script element: the query is inserted into the page without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Upgrade phpShop to a release that encodes the query string it prints, or replace the shop software."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/?page=store/XSS&&\"><script><marker></script>=1 reflected the script element unencoded"
+      stop: true

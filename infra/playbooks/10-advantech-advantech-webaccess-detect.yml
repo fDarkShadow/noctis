@@ -1,0 +1,10 @@
+---
+- name: "Advantech WebAccess detection"
+  hosts: advantech_webaccess_detect
+  gather_facts: false
+  vars:
+    cve_id: "advantech-webaccess-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/advantech/advantech-webaccess-detect.yaml"
+  roles:
+    - common_docker

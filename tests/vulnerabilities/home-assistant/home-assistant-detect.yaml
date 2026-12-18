@@ -1,0 +1,158 @@
+# Home Assistant web interface detection (no CVE)
+#
+# Home Assistant is a home-automation platform whose frontend (default port 8123) serves a page titled Home Assistant.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with the "<title>Home Assistant<" title; a 30x answer whose
+# Location points to /onboarding.html (a fresh install) is followed once to that page. Control: a random absent path must not
+# carry the title (a server answering every path with the page is not reported). The version is read, when served, from
+# "version" in /api/discovery_info; /api/config answering 401 is noted as an authentication-protected API.
+#
+# Ported from OpenVAS/Greenbone NASL gb_home_assistant_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request and an HTTP 200 requirement on the page.
+uid: 7e4b40d4-0156-42ab-8a1c-be9d27e1266f
+name: "Home Assistant web interface detection"
+description: |
+  Detects the Home Assistant web interface by the title of its frontend page.
+
+  This check requests / (following a redirect to /onboarding.html on a fresh installation) and reports the product when the reply is HTTP 200 and its title is Home Assistant, while a request for a random absent path does not. It also reads the version from /api/discovery_info when that endpoint is served. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["home-assistant", "home-automation", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ob
+    action: set_var
+    var_name: ob
+    var_value: {status: 0, body: ""}
+
+  - id: init-disc
+    action: set_var
+    var_name: disc
+    var_value: {status: 0, body: ""}
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: redirect-target
+    action: script
+    store_as: rd
+    code: |
+      let p = "/onboarding.html";
+      if r.status >= 300 && r.status < 400 && type_of(r.headers) == "map" && type_of(r.headers["location"]) == "string" && stridx(r.headers["location"], "/onboarding.html") >= 0 {
+        let l = r.headers["location"];
+        let i = stridx(l, "://");
+        if i >= 0 {
+          let rest = substr(l, i + 3, strlen(l));
+          let j = stridx(rest, "/");
+          p = if j >= 0 { substr(rest, j, strlen(rest)) } else { "/" };
+        } else {
+          p = l;
+        }
+        #{ follow: true, path: p }
+      } else {
+        #{ follow: false, path: p }
+      }
+
+  - id: onboarding
+    action: http_request
+    method: GET
+    path: "{{rd.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rd.follow"
+    store_as: ob
+
+  - id: discovery
+    action: http_request
+    method: GET
+    path: "/api/discovery_info"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: disc
+
+  - id: api-config
+    action: http_request
+    method: GET
+    path: "/api/config"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cfg
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let page = if r.status == 200 && type_of(r.body) == "string" { r.body } else if ob.status == 200 && type_of(ob.body) == "string" { ob.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = page.contains("<title>Home Assistant<");
+      let version = "unknown";
+      if disc.status == 200 && type_of(disc.body) == "string" {
+        let m = eregmatch("\"version\":\\s*\"([0-9.]+)\"", disc.body);
+        if m.len() > 1 { version = m[1]; }
+      }
+      let api = if cfg.status == 401 { "; /api/config requires authentication" } else { "" };
+      #{ ok: hit && ctl.status > 0 && !c.contains("<title>Home Assistant<"), ev: "GET " + (if r.status == 200 { "/" } else { rd.path }) + " returned HTTP 200 with the Home Assistant title; a random absent path did not; version " + version + api }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Home Assistant web interface detection"
+        description: "The frontend page carries the Home Assistant title, while a random absent path does not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.ev}}"
+      stop: true

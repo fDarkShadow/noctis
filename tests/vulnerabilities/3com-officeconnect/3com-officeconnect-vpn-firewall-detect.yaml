@@ -1,0 +1,92 @@
+# 3Com OfficeConnect VPN Firewall web interface exposed — no CVE
+#
+# The root page of a 3Com OfficeConnect VPN Firewall carries the page title "3Com - OfficeConnect VPN Firewall".
+# Seeing it means the device web interface is reachable from the scanned network.
+#
+# Detection (QoD 70): GET / must contain that title. A control request for an absent page must not contain it,
+# so servers that answer every path with the same content are not reported. Two GET requests; nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL gb_3com_officeconnect_vpn_firewall_detect.nasl (GPL-2.0-only).
+# Difference: the control request for an absent page is required.
+uid: 3f4e08da-705d-4b65-abae-0fd80b45b24b
+name: "3Com OfficeConnect VPN Firewall web interface exposed"
+description: |
+  The web interface of a 3Com OfficeConnect VPN Firewall is reachable: the root page carries the page title
+  "3Com - OfficeConnect VPN Firewall". The management interface of a firewall should only be reachable from
+  administration networks.
+
+  The test requests / and reports the device when the response contains that title. A request for an absent
+  page must not contain it, so servers that answer every path with the same content are not reported. Nothing
+  is written on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [3com, officeconnect, firewall, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.3com.com/"
+  # Greenbone/OpenVAS NASL gb_3com_officeconnect_vpn_firewall_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{g.nm}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'page.status > 0 && type_of(page.body) == "string" && page.body.contains("3Com - OfficeConnect VPN Firewall")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ hit: page.status > 0 && pb.contains("3Com - OfficeConnect VPN Firewall") && ctl.status > 0 && !cb.contains("3Com - OfficeConnect VPN Firewall") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "3Com OfficeConnect VPN Firewall web interface exposed"
+        description: "The root page on port {{port}} carries the 3Com OfficeConnect VPN Firewall page title, while an absent page does not."
+        remediation: "Restrict the web interface of the firewall to administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / on port {{port}} carried the 3Com OfficeConnect VPN Firewall title"
+      stop: true

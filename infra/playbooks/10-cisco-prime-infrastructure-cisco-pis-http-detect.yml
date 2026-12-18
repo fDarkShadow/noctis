@@ -1,0 +1,10 @@
+---
+- name: "cisco-pis-http-detect — Cisco Prime Infrastructure web interface exposed"
+  hosts: cpis_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-pis-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-prime-infrastructure/cisco-pis-http-detect.yaml"
+  roles:
+    - common_docker

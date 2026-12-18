@@ -1,0 +1,85 @@
+# Apache Tomcat release notes exposure detection (no CVE)
+#
+# The Apache Tomcat distribution ships RELEASE-NOTES.txt (and a docs web application); when it is reachable over HTTP the server identifies itself as Apache Tomcat.
+#
+# Detection (QoD 70, read-only): GET /RELEASE-NOTES.txt must return HTTP 200 with "RELEASE NOTES" and "Apache Tomcat". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2009/gb_apache_tomcat_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: b454d005-543b-492f-8a7e-ab4c0ae6026d
+name: "Apache Tomcat release notes exposure detection"
+description: |
+  Detects an Apache Tomcat server through the RELEASE-NOTES.txt file that its distribution leaves in the web root.
+
+  This check requests /RELEASE-NOTES.txt and reports the product when the reply is HTTP 200 and carries "RELEASE NOTES" and "Apache Tomcat", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tomcat", "detection", "java"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/RELEASE-NOTES.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("RELEASE NOTES") && b.contains("Apache Tomcat") && ctl.status > 0 && !(c.contains("RELEASE NOTES")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache Tomcat release notes exposure detection"
+        description: "/RELEASE-NOTES.txt returned the Apache Tomcat release notes page, while a random absent path did not: the product is reachable."
+        remediation: "Remove RELEASE-NOTES.txt and the docs web application from the production web root and restrict the Tomcat ports to the networks that need them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /RELEASE-NOTES.txt returned HTTP 200 with the Apache Tomcat release notes markers; a random absent path did not"
+      stop: true

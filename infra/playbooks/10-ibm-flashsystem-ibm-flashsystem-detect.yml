@@ -1,0 +1,10 @@
+---
+- name: "ibm-flashsystem-detect — IBM FlashSystem web interface detected"
+  hosts: ifs_detect
+  gather_facts: false
+  vars:
+    cve_id: "ibm-flashsystem-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-flashsystem/ibm-flashsystem-detect.yaml"
+  roles:
+    - common_docker

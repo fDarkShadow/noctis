@@ -1,0 +1,10 @@
+---
+- name: "phpLDAPadmin index.php server_id cross-site scripting"
+  hosts: phpldapadmin_serverid_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpldapadmin-index-server-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpldapadmin/phpldapadmin-index-server-id-xss.yaml"
+  roles:
+    - common_docker

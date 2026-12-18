@@ -1,0 +1,94 @@
+# Embedthis Appweb — reflected cross-site scripting in the Ejscript error page (/ejs/ path)
+#
+# Appweb 3.2.2 and earlier write the requested path of an /ejs/ URL, URL-decoded and unencoded, into the
+# "Ejscript error" page, so a script element in the path runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): when the Server header of the target names Embedthis-Appweb, GET
+# /ejs/<script>alert('<token>')</script> (percent-encoded) and report when the 200 or error reply holds the
+# script element unchanged together with the text "Ejscript error". A control GET of the same element under a
+# different, absent top-level path must not echo it (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_appweb_45568.nasl (GPL-2.0-only).
+# Differences from the NASL: random token, the Server header is read from the probe reply itself, an
+# absent-path control is added.
+uid: e6aa7474-8d2d-4960-9d36-2a94bcdc2ce1
+name: "Embedthis Appweb Ejscript error page cross-site scripting"
+description: |
+  Embedthis Appweb up to 3.2.2 writes the requested path of an /ejs/ URL into its Ejscript error page without
+  encoding it, which allows reflected cross-site scripting.
+
+  This check requests /ejs/ followed by a script element that carries a random token, and reports the issue
+  when the reply comes from an Appweb server, shows the Ejscript error text and contains the element unchanged.
+  A control request under an unrelated path must not echo it. Nothing is stored on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [appweb, embedthis, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let enc = "%3Cscript%3Ealert%28%27" + t + "%27%29%3C/script%3E";
+      #{ enc: enc, needle: "<script>alert('" + t + "')</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/ejs/{{sc.enc}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{sc.absent}}/{{sc.enc}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let srv = "";
+      if type_of(probe.headers) == "map" && probe.headers.contains("server") { srv = probe.headers["server"]; }
+      let ok = type_of(probe.body) == "string" && stridx(probe.body, sc.needle) >= 0 && stridx(probe.body, "Ejscript error") >= 0 && stridx(srv, "Embedthis-Appweb/") >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Embedthis Appweb Ejscript error page cross-site scripting"
+        description: "A GET to /ejs/ followed by a script element was echoed unencoded in the Ejscript error page of an Appweb server, while a control path did not echo it."
+        remediation: "Upgrade Embedthis Appweb to a release newer than 3.2.2."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /ejs/ with a script element carrying a random token returned it unencoded in the Ejscript error page"
+      stop: true

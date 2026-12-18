@@ -1,0 +1,85 @@
+# Dell EMC Avamar web interface detection (no CVE)
+#
+# The Dell EMC Avamar server serves a home page at /dtlt/home.html whose title starts with 'Avamar' and whose banner carries the dtlt-banner-product-name-avamar element.
+#
+# Detection (QoD 70, read-only): GET /dtlt/home.html must return HTTP 200 with "Avamar" and "dtlt-banner-product-name-avamar". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dell_avamar_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e8081758-9e4c-400d-8725-9465c13346b6
+name: "Dell EMC Avamar web interface detection"
+description: |
+  Detects the web interface of a Dell EMC Avamar backup server from the product banner on its /dtlt/home.html page.
+
+  This check requests /dtlt/home.html and reports the product when the reply is HTTP 200 and carries "Avamar" and "dtlt-banner-product-name-avamar", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["dell", "emc", "avamar", "backup", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/dtlt/home.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Avamar") && b.contains("dtlt-banner-product-name-avamar") && ctl.status > 0 && !(c.contains("Avamar")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Dell EMC Avamar web interface detection"
+        description: "/dtlt/home.html returned the Avamar home page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /dtlt/home.html returned HTTP 200 with the Avamar home markers; a random absent path did not"
+      stop: true

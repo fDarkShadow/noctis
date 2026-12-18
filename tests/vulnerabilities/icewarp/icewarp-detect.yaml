@@ -1,0 +1,105 @@
+# IceWarp Mail Server web interface detection (no CVE)
+#
+# IceWarp Mail Server announces itself in the Server header and serves its WebClient from /webmail/ (also reachable
+# as /webmail/?interface=basic), with an "IceWarp Web..." page title, an "IceWarp Server" copyright link or a
+# <base href> built from the product's session path.
+#
+# Detection (QoD 70, read-only): three independent GET requests, any one of which reports the product: / whose Server
+# header starts with IceWarp, /webmail/ and /webmail/?interface=basic whose body carries one of the IceWarp markers.
+#
+# Ported from OpenVAS/Greenbone NASL gb_icewarp_http_detect.nasl (GPL-2.0-only).
+# The version lookup of the original (truncated in the backlog source) is not ported.
+uid: 6083244d-b276-4075-bf83-e10a61cb4813
+name: "IceWarp Mail Server web interface detection"
+description: |
+  Detects the IceWarp Mail Server web interface from its Server header and its WebClient pages.
+
+  This check requests /, /webmail/ and /webmail/?interface=basic. It reports the product when the Server header of
+  / starts with IceWarp, or when one of the webmail pages carries an IceWarp title, the "IceWarp Server" copyright
+  link or the product's session-path base URL. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["icewarp", "mail", "webmail", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-w1
+    action: set_var
+    var_name: w1
+    var_value: {status: 0, body: ""}
+
+  - id: init-w2
+    action: set_var
+    var_name: w2
+    var_value: {status: 0, body: ""}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: probe-webmail
+    action: http_request
+    method: GET
+    path: "/webmail/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: w1
+
+  - id: probe-webmail-basic
+    action: http_request
+    method: GET
+    path: "/webmail/?interface=basic"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: w2
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let pat = "(?m)(^\\s*<title>IceWarp Web[^<]+</title>|>IceWarp Server</a> &copy;|<base href=.+/-\\.\\._\\._\\.--\\.\\._[0-9]+/webmail/)";
+      let srv = if type_of(root.headers) == "map" && type_of(root.headers["server"]) == "string" { root.headers["server"] } else { "" };
+      let hs = ereg("(?i)^\\s*IceWarp", srv);
+      let b1 = if type_of(w1.body) == "string" { w1.body } else { "" };
+      let b2 = if type_of(w2.body) == "string" { w2.body } else { "" };
+      let h1 = ereg(pat, b1);
+      let h2 = ereg(pat, b2);
+      let ev = "";
+      if hs { ev += "Server header \"" + srv + "\" on /"; }
+      if h1 { ev += (if ev == "" { "" } else { "; " }) + "IceWarp marker on /webmail/"; }
+      if h2 { ev += (if ev == "" { "" } else { "; " }) + "IceWarp marker on /webmail/?interface=basic"; }
+      #{ ok: hs || h1 || h2, ev: ev }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IceWarp Mail Server web interface detection"
+        description: "The Server header or the webmail pages carry IceWarp-specific markers: an IceWarp Mail Server is reachable."
+        remediation: "Restrict access to the webmail interface to the networks that need it and keep IceWarp patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.ev}}"
+      stop: true

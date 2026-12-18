@@ -1,0 +1,10 @@
+---
+- name: "dlink-dir-detect — D-Link DIR Devices Detection"
+  hosts: dlink_dir_detect
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dir-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dir/dlink-dir-detect.yaml"
+  roles:
+    - common_docker

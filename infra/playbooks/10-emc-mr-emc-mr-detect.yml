@@ -1,0 +1,10 @@
+---
+- name: "emc-mr-detect — EMC M&R (Watch4net) About page"
+  hosts: emc_mr_detect
+  gather_facts: false
+  vars:
+    cve_id: "emc-mr-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/emc-mr/emc-mr-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "ejabberd-http-detect — ejabberd web admin interface exposed"
+  hosts: ejabberd
+  gather_facts: false
+  vars:
+    cve_id: "ejabberd-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ejabberd/ejabberd-http-detect.yaml"
+  roles:
+    - common_docker

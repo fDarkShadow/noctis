@@ -1,0 +1,10 @@
+---
+- name: "humax-gateway-detect — HUMAX gateway web interface detection"
+  hosts: humaxgw_detect
+  gather_facts: false
+  vars:
+    cve_id: "humax-gateway-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/humax/humax-gateway-detect.yaml"
+  roles:
+    - common_docker

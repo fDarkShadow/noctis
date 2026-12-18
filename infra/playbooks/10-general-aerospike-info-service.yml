@@ -1,0 +1,10 @@
+---
+- name: "aerospike-info-service — Aerospike info service on TCP 3003"
+  hosts: aerospike_info_service
+  gather_facts: false
+  vars:
+    cve_id: "aerospike-info-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/aerospike-info-service.yaml"
+  roles:
+    - common_docker

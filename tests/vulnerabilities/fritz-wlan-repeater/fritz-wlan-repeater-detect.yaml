@@ -1,0 +1,98 @@
+# AVM FRITZ!WLAN Repeater web interface detection (no CVE)
+#
+# The web interface of an AVM FRITZ!WLAN Repeater serves a start page that names the product and carries one of
+# the repeater GUI markers. A reachable page tells anyone on the network that the repeater and its admin login are
+# exposed.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "FRITZ!WLAN Repeater" and one of
+# "GUI_IS_REPEATER":true, facNotAllowedOr10Min or g_HelpWin. The model is read from the "bluBarTitle" field when
+# present. Control: a random absent page must not return the product name (a server answering every path with the
+# page is not reported). Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_avm_fritz_wlanrepeater_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request. The NASL's fallback that hashes a
+# banner image to guess the model is not ported.
+uid: 8e2f6a71-4c93-4b1d-a5f0-3d7c19b84e26
+name: "AVM FRITZ!WLAN Repeater web interface exposed"
+description: |
+  The web interface of an AVM FRITZ!WLAN Repeater is reachable from the scanner. Its start page identifies the
+  device and offers the administration login to anyone on the network.
+
+  This check requests the start page and reports the repeater when the reply is HTTP 200, names "FRITZ!WLAN
+  Repeater" and carries a repeater interface marker, while a request for a random absent page does not name the
+  product. The model is reported when the page shows it. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [avm, fritz, repeater, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://avm.de/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("FRITZ!WLAN Repeater")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let n = "FRITZ!WLAN Repeater";
+      let marker = b.contains("\"GUI_IS_REPEATER\":true") || b.contains("facNotAllowedOr10Min") || b.contains("g_HelpWin");
+      let m = eregmatch("\"bluBarTitle\":[ ]?\"FRITZ!WLAN Repeater ([^\"]+)\"", b);
+      let model = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: r.status == 200 && b.contains(n) && marker && ctl.status > 0 && !c.contains(n), model: model }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AVM FRITZ!WLAN Repeater web interface exposed"
+        description: "The start page names an AVM FRITZ!WLAN Repeater and carries its interface markers, while a random absent page does not: the repeater web interface is reachable."
+        remediation: "Restrict access to the repeater web interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 naming FRITZ!WLAN Repeater (model: {{v.model}}); a random absent page did not"
+      stop: true

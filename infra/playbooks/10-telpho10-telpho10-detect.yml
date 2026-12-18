@@ -1,0 +1,10 @@
+---
+- name: "telpho10-detect — telpho10 web interface detection"
+  hosts: telpho10_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "telpho10-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/telpho10/telpho10-detect.yaml"
+  roles:
+    - common_docker

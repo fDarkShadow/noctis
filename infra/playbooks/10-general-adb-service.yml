@@ -1,0 +1,10 @@
+---
+- name: "adb-service — ADB exposed"
+  hosts: adb_service
+  gather_facts: false
+  vars:
+    cve_id: "adb-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/adb-service.yaml"
+  roles:
+    - common_docker

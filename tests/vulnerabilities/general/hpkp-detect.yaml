@@ -1,0 +1,75 @@
+# HTTP Public Key Pinning (HPKP) header detection — no CVE
+#
+# HPKP (RFC 7469, deprecated) told browsers to accept only certificates matching pinned public key hashes for max-age
+# seconds. Checking which HTTPS services still send it shows deployments with a pinning policy that can lock visitors
+# out when the pinned keys change.
+#
+# Detection (QoD 70, read-only): GET / over TLS and read the response header block. The Public-Key-Pins header counts
+# when it carries at least one pin-sha256 value and a max-age greater than zero (max-age=0 clears the pins). The
+# Public-Key-Pins-Report-Only test header is not considered. The max-age and includeSubDomains directive are reported.
+# Header names appearing only in the body do not count. Plain HTTP services are out of scope.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hpkp_http_detect.nasl (GPL-2.0-only);
+# improvements: the header is read from the response header map, not the body.
+uid: b0cef310-abac-4e04-8007-763eadd8da60
+name: "HTTP Public Key Pinning (HPKP) enabled"
+description: |
+  The HTTPS service sends a Public-Key-Pins (HPKP) response header with pinned key hashes and a positive max-age, so
+  browsers remember the pins for this host. The header is deprecated, and a wrong pin can lock visitors out.
+
+  This check requests the root page over TLS and reads the Public-Key-Pins response header. It reports the service when
+  the header carries a pin-sha256 value and a max-age greater than zero, and states the max-age and whether
+  includeSubDomains is set. Headers with max-age=0, without max-age or without a pin, the Report-Only variant, header
+  names that only appear in the body and plain HTTP services are not reported. Nothing is written to the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [https, headers, hpkp, pinning, detection, informational]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc7469"
+  # Greenbone/OpenVAS NASL gb_hpkp_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && r.headers.contains("public-key-pins") { r.headers["public-key-pins"] } else { "" };
+      let hl = tolower(h);
+      let ma = eregmatch("max-age=\"?([0-9]+)", hl);
+      let age = if type_of(ma) == "array" && ma.len() > 1 { int(ma[1]) } else { 0 };
+      #{ ok: r.status >= 200 && r.status < 400 && age > 0 && hl.contains("pin-sha256="), age: age, subs: hl.contains("includesubdomains") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HTTP Public Key Pinning (HPKP) enabled"
+        description: "The HTTPS service sends a Public-Key-Pins header with pinned key hashes and a positive max-age. The header is deprecated and a wrong pin can lock visitors out."
+        remediation: "Remove the Public-Key-Pins header (HPKP is deprecated and removed from browsers) and rely on Certificate Transparency."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Public-Key-Pins header on port {{port}}: max-age={{v.age}}, includeSubDomains={{v.subs}}"
+      stop: true

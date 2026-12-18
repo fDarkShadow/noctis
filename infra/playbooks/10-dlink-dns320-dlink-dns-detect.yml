@@ -1,0 +1,10 @@
+---
+- name: "dlink-dns-detect — D-Link DNS ShareCenter NAS web interface detection"
+  hosts: dnas_detect
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dns-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dns320/dlink-dns-detect.yaml"
+  roles:
+    - common_docker

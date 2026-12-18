@@ -1,0 +1,10 @@
+---
+- name: "modbus-detect — Modbus/TCP service on TCP 502"
+  hosts: modbus_detect
+  gather_facts: false
+  vars:
+    cve_id: "modbus-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/modbus-detect.yaml"
+  roles:
+    - common_docker

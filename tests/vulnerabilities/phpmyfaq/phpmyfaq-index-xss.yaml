@@ -1,0 +1,109 @@
+# phpMyFAQ before 2.6.9 — index.php path info reflected cross-site scripting
+#
+# index.php of phpMyFAQ prints the extra path after the script name (PATH_INFO) inside the action attribute of its
+# forms without escaping it, so a quote and a closing bracket break out of the attribute and inject markup.
+#
+# Detection (benign, nothing is stored): per install location (/phpmyfaq, web root, /faq), index.php is requested
+# with /"><b id="noctis<token>"> appended (an inert random tag instead of a script, so nothing can run); the page
+# must answer 200, carry the phpMyFAQ application marker and return the tag unescaped. A control request through a
+# folder that does not exist must not reflect it, so a server that echoes every URL is not reported. QoD 75
+# (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2010/gb_phpmyfaq_43560.nasl (OID 1.3.6.1.4.1.25623.1.0.100842, GPL-2.0-only).
+# No CVE is assigned to this issue.
+uid: 34bc2884-537b-40a3-a1b6-263c3f0b1229
+name: "phpMyFAQ index.php path info cross-site scripting"
+description: |
+  phpMyFAQ before 2.6.9 prints the extra path after index.php inside the action attribute of its forms without
+  escaping it. Under /phpmyfaq, the web root and /faq the check requests index.php with a quote, a closing bracket
+  and an inert, per-run HTML tag appended to the path, and reports the flaw when a phpMyFAQ page returns the tag as
+  markup. A control request through a folder that does not exist must not reflect the tag. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpmyfaq, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/phpmyfaq", "", "/faq"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php/%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status == 200 && b.contains("\"><b id=\"noctis" + tok + "\">") && b.contains("phpMyFAQ") { "xss" } else { "" }
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/noctis-absent-{{tok}}/index.php/%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit == "xss"'
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      b.contains("noctis" + tok)
+    condition: 'hit == "xss"'
+    store_as: ctrl_hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    condition: 'ctrl.status > 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "phpMyFAQ index.php path info cross-site scripting"
+        description: "The path info of {{dir}}/index.php is printed without escaping in a phpMyFAQ page: an inert tag after a quote and closing bracket came back as markup, while a request through a folder that does not exist did not reflect it, so script can be injected the same way."
+        remediation: "Update phpMyFAQ to 2.6.9 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php/\"><b id=\"noctis{{tok}}\"> returned the tag unescaped in a phpMyFAQ page; the control request did not"
+      stop: true

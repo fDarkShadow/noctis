@@ -1,0 +1,96 @@
+# BGP (Border Gateway Protocol) service reachable
+#
+# A host answering on TCP 179 with a BGP message is a router (or a routing daemon) that accepts BGP sessions from any
+# client address. BGP should only be reachable from the configured peers.
+#
+# Detection (QoD 70, read-only): open the port, send a BGP OPEN message (RFC 4271: 16-byte 0xFF marker, length 45,
+# type 1, version 4, AS 64512, hold time 180, the scanner's own address as BGP identifier, one multiprotocol capability
+# plus two capability parameters) and require a reply that starts with the 16-byte 0xFF marker and carries a message of
+# type OPEN (1) or NOTIFICATION (3). Silence, or any other reply, is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT bgp_detect.nasl (GPL-2.0-only).
+# Improvements over the NVT: the optional-parameters length of the OPEN message is set to the real size of the
+# parameters, and the reply type must be OPEN or NOTIFICATION instead of any message after the marker.
+uid: 6bd18689-a935-4855-a5eb-ad173b42c6e2
+name: "BGP service running"
+description: |
+  Detects a BGP (Border Gateway Protocol) speaker listening on TCP 179.
+
+  The test sends a BGP OPEN message and reports the service when the reply starts with the 16-byte all-ones marker and
+  is an OPEN or a NOTIFICATION message. A host answering this way is a router or routing daemon that accepts BGP
+  connections from the scanner's address.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [bgp, router, exposure]
+services: [bgp]
+ports: [179]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc4271"
+  - "OpenVAS/Greenbone NASL bgp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, local_ip: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: bgp
+    timeout_secs: 5
+    store_as: conn
+
+  - id: build
+    action: script
+    store_as: msg
+    code: |
+      let ip = if type_of(conn.local_ip) == "string" { conn.local_ip } else { "" };
+      let o = split(ip, ".");
+      if conn.connected == true && o.len() == 4 {
+        let id = p8(int(o[0])) + p8(int(o[1])) + p8(int(o[2])) + p8(int(o[3]));
+        let hdr = "ffffffffffffffffffffffffffffffff";
+        #{ ok: true, hex: hdr + "002d01" + "04" + "fc00" + "00b4" + id + "10" + "0206010400010001" + "02025000" + "02020200" }
+      } else { #{ ok: false, hex: "" } }
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: bgp
+    send_hex: "{{msg.hex}}"
+    condition: "msg.ok == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: bgp
+
+  - id: parse
+    action: script
+    store_as: verdict
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      reply.responded == true && ereg("^f{32}[0-9a-f]{4}0[13]", h)
+
+  - id: finding
+    action: match
+    source: reply.response_hex
+    pattern: "^f{32}"
+    condition: "verdict"
+    on_match:
+      finding:
+        title: "BGP service running"
+        description: "The port answered a BGP OPEN message with a BGP OPEN or NOTIFICATION message: a BGP speaker (router or routing daemon) accepts connections from the scanner."
+        remediation: "Restrict TCP port 179 to the configured BGP peers with a firewall or the router's neighbor access list."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "BGP reply on port {{port}}: {{reply.response_hex}}"

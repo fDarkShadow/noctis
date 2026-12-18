@@ -1,0 +1,65 @@
+# libupnp (UPnP SDK) HTTP server detected (no CVE)
+#
+# Devices built on the Portable / Intel / WindRiver SDK for UPnP (libupnp) announce it in the Server header of their
+# embedded HTTP server (default port 49152).
+#
+# Detection (QoD 70, read-only): GET / ; the Server response header must contain "SDK for UPnP", whatever the
+# status code. The SDK version, when the header shows it, is added to the evidence. A header-only banner check has
+# no meaningful absent-path control (the banner is the same on every reply). Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_libupnp_http_detect.nasl (GPL-2.0-only).
+uid: 96e34e70-c86e-4c30-abd8-b01e85a496bf
+name: "libupnp (UPnP SDK) HTTP server detected"
+description: |
+  An HTTP server built on the UPnP SDK (libupnp) is reachable from the scanner, which reveals the UPnP stack and its version on this device.
+
+  This check requests / (also on port 49152) and reports the product when the Server response header contains "SDK for UPnP" (for example "Portable SDK for UPnP devices/1.6.18"). The version in the header is added to the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["libupnp", "upnp", "detection", "informational"]
+services: [http, https]
+ports: [49152]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let srv = if r0.status > 0 && r0.headers.contains("server") { "" + r0.headers["server"] } else { "" };
+      let m = eregmatch("(Portable|Intel|WindRiver) SDK for UPnP devices ?/([0-9.]+)", srv);
+      let ver = if m.len() > 2 { m[2] } else { "unknown" };
+      #{ ok: ereg("SDK for UPnP", srv), server: srv, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "libupnp (UPnP SDK) HTTP server detected"
+        description: "The Server header of the HTTP service names the SDK for UPnP (libupnp): the device runs a UPnP stack."
+        remediation: "Do not expose UPnP devices to untrusted networks and keep the device firmware (libupnp) up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{v.server}} (SDK version: {{v.version}})"
+      stop: true

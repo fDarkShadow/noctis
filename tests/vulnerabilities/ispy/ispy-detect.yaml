@@ -1,0 +1,88 @@
+# iSpyConnect iSpy web server detected (no CVE)
+#
+# iSpy (iSpyConnect) is a Windows video surveillance application with a built-in web server on port 8080.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "iSpy is running. Access this server via the website" or a Server header starting with iSpy. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ispy_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request (for the page text; the Server header names the product itself).
+uid: ef2a9546-3c09-4cac-bb98-8c57e02488d0
+name: "iSpyConnect iSpy web server detected"
+description: |
+  The built-in web server of the iSpyConnect iSpy surveillance application is reachable from the scanner. Its root page says "iSpy is running" and its Server header names iSpy, which identifies the product and shows that the camera server is exposed to this network.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "iSpy is running. Access this server via the website" or a Server header starting with iSpy, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ispy"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let s = if type_of(r.headers) == "map" && "server" in r.headers { "" + r.headers["server"] } else { "" };
+      let page = ereg("iSpy is running\\. Access this server via the website", b) && !ereg("iSpy is running\\. Access this server via the website", c);
+      let hdr = ereg("^iSpy", s);
+      #{ ok: r.status == 200 && ctl.status > 0 && (page || hdr) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "iSpyConnect iSpy web server detected"
+        description: "/ returned the iSpy web server page or Server header, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the iSpy page text or Server header; a random absent path did not"
+      stop: true

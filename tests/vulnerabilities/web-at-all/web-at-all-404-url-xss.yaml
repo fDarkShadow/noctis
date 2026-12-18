@@ -4,7 +4,7 @@
 #
 # Detection (QoD 75, read-only): under /webatall, /weball and the web root, GET
 # /404.php?url=1%3Cscript%3Ealert(%27<random token>%27)%3C/script%3E (request line sent verbatim); the reply is
-# reported when it answers 200 and holds the decoded script tag unchanged.
+# reported when it answers 200 and holds the decoded script tag unchanged. Control: the same value sent to a random absent .php page must not be reflected, so echo servers that reflect every request are not reported.
 #
 # Ported from OpenVAS/Greenbone NVT 2011/gb_webatall_45976.nasl (GPL-2.0-only).
 # Improvement over the NASL: the alert argument is a random token; the NASL's leading space before the tag is
@@ -31,7 +31,7 @@ steps:
     action: script
     store_as: sc
     code: |
-      #{ tok: "noctis" + rand_hex(6) }
+      #{ tok: "noctis" + rand_hex(6), ctl: "nx" + rand_hex(6) }
 
   - id: init-xss
     action: set_var
@@ -56,11 +56,34 @@ steps:
       let needle = "<script>alert('" + sc.tok + "')</script>";
       #{ ok: ereg("^HTTP/1\\.[01] 200", b) && stridx(b, needle) >= 0 }
 
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  # Control: the same value sent to a random absent page of the same directory must not be reflected, so an echo
+  # server that reflects every request is not reported (fail-closed: the control must answer).
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{sc.ctl}}.php?url=1%3Cscript%3Ealert(%27{{sc.tok}}%27)%3C/script%3E HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "v.ok"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict2
+    action: script
+    store_as: v2
+    code: |
+      let c = if ctl.connected && type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let needle = "<script>alert('" + sc.tok + "')</script>";
+      #{ ok: v.ok && ereg("^HTTP/1\\.[01] [0-9]{3}", c) && stridx(c, needle) < 0 }
+
   - id: report
     action: match
-    source: v.ok
+    source: v2.ok
     pattern: "^true$"
-    condition: "v.ok"
+    condition: "v2.ok"
     on_match:
       finding:
         title: "web@all 404.php url cross-site scripting"

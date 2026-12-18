@@ -1,0 +1,10 @@
+---
+- name: "asterisk — SIP guest access enabled (asterisk-sip-guest-access)"
+  hosts: asterisk_guest
+  gather_facts: false
+  vars:
+    cve_id: "asterisk-sip-guest-access"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asterisk/asterisk-sip-guest-access.yaml"
+  roles:
+    - common_docker

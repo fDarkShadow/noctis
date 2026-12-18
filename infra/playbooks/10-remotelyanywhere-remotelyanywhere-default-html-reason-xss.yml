@@ -1,0 +1,10 @@
+---
+- name: "remotelyanywhere-default-html-reason-xss — RemotelyAnywhere default.html reason reflected XSS"
+  hosts: remotelyanywhere_reason_xss
+  gather_facts: false
+  vars:
+    cve_id: "remotelyanywhere-default-html-reason-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/remotelyanywhere/remotelyanywhere-default-html-reason-xss.yaml"
+  roles:
+    - common_docker

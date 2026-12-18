@@ -1,0 +1,88 @@
+# ManageEngine ADManager Plus web interface detected (no CVE)
+#
+# ManageEngine ADManager Plus (Active Directory management, default port 8080) serves a login page at /.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with a title "ManageEngine ... ADManager Plus", the
+# hidden AUTHRULE_NAME=ADAuthenticator input and the admp.login.browserinfo.message marker. Control: a random
+# absent path must not carry the ADManager Plus title, so a server answering every path with the page is not
+# reported. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_manageengine_admanager_plus_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 54ab1e01-9008-4bd7-a612-666a288750f8
+name: "ManageEngine ADManager Plus web interface detected"
+description: |
+  The login page of a ManageEngine ADManager Plus server is reachable from the scanner, which exposes the Active Directory management portal to this network.
+
+  This check requests / (also on port 8080) and reports the product when the reply is HTTP 200 with a "ManageEngine" title ending in "ADManager Plus", the hidden AUTHRULE_NAME input set to ADAuthenticator and the admp.login.browserinfo.message marker, while a request for a random absent path does not carry the ADManager Plus title. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["manageengine", "admanager-plus", "detection", "informational"]
+services: [http, https]
+ports: [8080]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok0 = r0.status == 200 && b.contains("<title>ManageEngine") && b.contains("ADManager Plus</title>") && b.contains("<input type=\"hidden\" name=\"AUTHRULE_NAME\" value=\"ADAuthenticator\">") && b.contains("admp.login.browserinfo.message");
+      let ctl_clean = ctl.status > 0 && !cb.contains("ADManager Plus</title>");
+      #{ ok: ctl_clean && ok0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ManageEngine ADManager Plus web interface detected"
+        description: "/ returned the ADManager Plus login page, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the ADManager Plus web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the ADManager Plus login page; a random absent path did not"
+      stop: true

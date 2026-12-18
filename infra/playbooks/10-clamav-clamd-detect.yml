@@ -1,0 +1,10 @@
+---
+- name: "clamav-clamd-detect — ClamAV clamd on TCP 3310"
+  hosts: clamav_clamd_detect
+  gather_facts: false
+  vars:
+    cve_id: "clamav-clamd-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clamav/clamav-clamd-detect.yaml"
+  roles:
+    - common_docker

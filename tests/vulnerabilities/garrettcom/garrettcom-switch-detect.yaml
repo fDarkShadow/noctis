@@ -1,0 +1,86 @@
+# Belden GarrettCom switch web interface detection (no CVE)
+#
+# Belden GarrettCom managed switches serve a web interface whose start page /gc/flash.php carries a GarrettCom title and copyright meta tag.
+#
+# Detection (QoD 70, read-only): GET /gc/flash.php must return HTTP 200 with a "<title>GarrettCom <model>" title and a copyright meta tag naming Garrettcom. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_garrettcom_switch_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: dfa94b89-e462-4333-9867-988d5435322e
+name: "Belden GarrettCom switch web interface detection"
+description: |
+  Detects Belden GarrettCom managed switches by the start page of their web interface.
+
+  This check requests /gc/flash.php and reports the product when the reply is HTTP 200 and carries a "<title>GarrettCom <model>" title and a copyright meta tag naming Garrettcom, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["garrettcom", "belden", "switch", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/gc/flash.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let model = eregmatch("<title>GarrettCom ([^ <]+)", b);
+      #{ model: if model.len() > 1 { model[1] } else { "" }, ok: r.status == 200 && ereg("CONTENT=\"Copyright .c. .... Garrettcom\"", b) && model.len() > 1 && ctl.status > 0 && !(c.contains("<title>GarrettCom ")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Belden GarrettCom switch web interface detection"
+        description: "/gc/flash.php returned the GarrettCom page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /gc/flash.php returned HTTP 200 with the GarrettCom markers (model {{v.model}}); a random absent path did not"
+      stop: true

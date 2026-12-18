@@ -1,0 +1,186 @@
+# D-Link DSL router web interface detected (no CVE)
+#
+# The web interface of a D-Link DSL modem/router is recognised from its home page ("/"), from /cgi-bin/webproc, or from
+# the login page /page/login/login.html that the home page redirects to. The device reveals itself in one of several
+# ways: an HTTP Basic realm "DSL-<model>", a "<title>D-Link DSL-" page title, a "Product Page: DSL-" line, the
+# "DSL Router" page carrying the D-Link Systems copyright, a "PingDlink" script variable, or the Manufacturer/ModelName
+# script variables.
+#
+# Detection (QoD 70, read-only): GET / and GET /cgi-bin/webproc (plus /page/login/login.html when / redirects there)
+# are inspected (status line headers + body). A reply is only considered when its Server header is Boa, micro_httpd,
+# Linux, RomPager or uhttpd, or it mentions /cgi-bin/SETUP/sp_home.asp, /page/login/login.html or the "VDSL Router"
+# title; one of the D-Link DSL fingerprints must then match. Control: a random absent path must not match any
+# fingerprint (a server answering every path with the page is not reported). The model and firmware version are
+# extracted when present.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dlink_dsl_http_detect.nasl (GPL-2.0-only);
+# improvements: absent-path control request.
+uid: 2d55b7a7-a0dd-4fb0-85bf-07dbc2c85d89
+name: "D-Link DSL router web interface detected"
+description: |
+  The web interface of a D-Link DSL modem/router is reachable from the scanner, which exposes the device
+  administration portal to this network.
+
+  The test requests / and /cgi-bin/webproc (and the login page /page/login/login.html when the home page redirects to
+  it) and reports the device when a reply from an embedded web server carries a D-Link DSL fingerprint: a Basic
+  authentication realm "DSL-<model>", a "D-Link DSL-" page title, a D-Link "Product Page: DSL-" line, the "DSL Router"
+  page with the D-Link Systems copyright, or the D-Link Manufacturer and DSL ModelName variables. A request for a random
+  absent path must not carry a fingerprint. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dlink, dsl, router, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.dlink.com/"
+  # Greenbone/OpenVAS NASL gb_dlink_dsl_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-wp
+    action: set_var
+    var_name: wp
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-lg
+    action: set_var
+    var_name: lg
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: webproc
+    action: http_request
+    method: GET
+    path: "/cgi-bin/webproc"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wp
+
+  # NASL: a "Location: /page/login/login.html" reply is replaced by the login page itself
+  - id: login
+    action: http_request
+    method: GET
+    path: "/page/login/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: lg
+    condition: "(type_of(root.headers) == \"map\" && \"location\" in root.headers && root.headers[\"location\"].contains(\"/page/login/login.html\")) || (type_of(wp.headers) == \"map\" && \"location\" in wp.headers && wp.headers[\"location\"].contains(\"/page/login/login.html\"))"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      // reply as the NASL sees it: the interesting headers followed by the body
+      fn hdr(r, k) {
+        if type_of(r.headers) != "map" { return ""; }
+        if !(k in r.headers) { return ""; }
+        k + ": " + r.headers[k] + "\n"
+      }
+      fn buf(r) {
+        let body = if type_of(r.body) == "string" { r.body } else { "" };
+        hdr(r, "server") + hdr(r, "location") + hdr(r, "www-authenticate") + body
+      }
+      fn gated(b) {
+        if ereg("(?im)^server\\s*:\\s*(Boa|micro_httpd|Linux|RomPager|uhttpd)", b) { return true; }
+        if b.contains("/cgi-bin/SETUP/sp_home.asp") { return true; }
+        if b.contains("/page/login/login.html") { return true; }
+        b.contains("<title>VDSL Router</title>")
+      }
+      fn is_dsl(b) {
+        if !gated(b) { return false; }
+        if ereg("(?im)www-authenticate\\s*:\\s*Basic realm=\"DSL-[0-9A-Z]+", b) { return true; }
+        if b.contains("<title>D-Link DSL-") { return true; }
+        if b.contains("D-Link") {
+          if ereg("Product Page\\s*:\\s*(<[^>]+>)?DSL-", b) { return true; }
+          if ereg("(?i)Server\\s*:\\s*Linux, WEBACCESS/1\\.0, DSL-", b) { return true; }
+        }
+        if b.contains("DSL Router") && ereg("Copyright[^\\n]*D-Link Systems", b) { return true; }
+        if b.contains("<TITLE>DSL-") && b.contains("var PingDlink") { return true; }
+        b.contains("var Manufacturer=\"D-Link\"") && b.contains("var ModelName=\"DSL-")
+      }
+      let b1 = buf(root);
+      let b2 = buf(wp);
+      let b3 = buf(lg);
+      let bc = buf(ctl);
+      // reference order: "/" then /cgi-bin/webproc; a reply redirecting to the login page is replaced by that page
+      fn redirected(r) {
+        if type_of(r.headers) != "map" { return false; }
+        if !("location" in r.headers) { return false; }
+        r.headers["location"].contains("/page/login/login.html")
+      }
+      let have_lg = lg.status > 0 && type_of(lg.body) == "string";
+      let s1 = if redirected(root) && have_lg { b3 } else { b1 };
+      let s2 = if redirected(wp) && have_lg { b3 } else { b2 };
+      let src = "";
+      let via = "";
+      if root.status > 0 && is_dsl(s1) {
+        src = s1;
+        via = if redirected(root) && have_lg { "/page/login/login.html" } else { "/" };
+      } else if wp.status > 0 && is_dsl(s2) {
+        src = s2;
+        via = if redirected(wp) && have_lg { "/page/login/login.html" } else { "/cgi-bin/webproc" };
+      }
+      let mo = eregmatch("DSL-([0-9A-Z]+)", src);
+      let fw = eregmatch("(Firmware Version ?: |var SoftwareVersion?=\")([A-Z]+_|V)?([0-9.]+)", src);
+      #{
+        ok: src != "" && !(ctl.status == 200 && is_dsl(bc)),
+        via: via,
+        model: if type_of(mo) == "array" && mo.len() > 1 { mo[1] } else { "unknown" },
+        fw: if type_of(fw) == "array" && fw.len() > 3 { fw[3] } else { "unknown" }
+      }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "D-Link DSL router web interface detected"
+        description: "A D-Link DSL fingerprint was found on the reply to {{v.via}}, while a random absent path did not carry one: the router web interface is reachable."
+        remediation: "Restrict access to the router web interface to the local network, do not expose it to the Internet and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned a D-Link DSL router page (model DSL-{{v.model}}, firmware {{v.fw}}) on port {{port}}"
+      stop: true

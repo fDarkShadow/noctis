@@ -1,0 +1,10 @@
+---
+- name: "lucee-http-detect — Lucee CFML server detection"
+  hosts: lucee_detect
+  gather_facts: false
+  vars:
+    cve_id: "lucee-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lucee/lucee-http-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,100 @@
+# OneOrZero AIMS — reflected XSS through the path information of index.php
+#
+# index.php of OneOrZero AIMS writes the part of the URL that follows the script name into the page without
+# encoding it, so index.php/"><script>...</script> is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests), under /service, /helpdesk, /ooz and the web root:
+#   1. GET <dir>/index.php/"><script>alert(noctis<random>)</script> (quote, brackets percent-encoded) must answer 200,
+#      carry the "Powered by OneOrZero" footer and contain the script tag verbatim.
+#   2. Control: the same suffix after a random .php script of the same directory must NOT be reflected, so servers
+#      that echo the path of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_OneOrZero_51549.nasl (OID 1.3.6.1.4.1.25623.1.0.103391, GPL-2.0-only).
+# Improvements over the NVT: random token instead of a fixed marker, the footer is checked on the probe reply
+# itself, and a control request is added.
+uid: e995eeaa-10af-4a69-ba8b-5f81caed9325
+name: "OneOrZero AIMS index.php path reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the path information of index.php in OneOrZero AIMS.
+
+  The test requests index.php (under /service, /helpdesk, /ooz and the web root) followed by a quote, a closing
+  bracket and a script tag that calls alert with a random token, and reports the vulnerability when the reply is a
+  200 that carries the OneOrZero footer and contains the tag unescaped. A control request sends the same suffix after a
+  random .php script of the same directory; a server that reflects it as well is only echoing the path and is not
+  reported. Nothing is stored on the target.
+cves: []
+severity: low
+category: xss
+confidence_base: 0.30
+tags: [oneorzero, aims, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/51549"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "\"><script>alert(" + m + ")</script>", enc: "%22%3E%3Cscript%3Ealert%28" + m + "%29%3C%2Fscript%3E", ctl: "noctis" + rand_hex(8) + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/service", "/helpdesk", "/ooz", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php/{{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{sc.ctl}}/{{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(tolower(resp.body), "powered by oneorzero") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OneOrZero AIMS index.php path reflected XSS"
+        description: "A request to index.php followed by a quote, a bracket and a script tag returned the tag unescaped on a OneOrZero AIMS page (the same suffix after a random script was not reflected): the path information is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Update OneOrZero AIMS to a release that encodes the request path before writing it into pages, or restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php/{{sc.enc}} returned the injected script tag unescaped on a OneOrZero AIMS page; the same suffix after a random .php script did not"
+      stop: true

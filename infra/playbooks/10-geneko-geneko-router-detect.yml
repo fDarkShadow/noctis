@@ -1,0 +1,10 @@
+---
+- name: "geneko-router-detect — Geneko router web interface detected"
+  hosts: gnkd_detect
+  gather_facts: false
+  vars:
+    cve_id: "geneko-router-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/geneko/geneko-router-detect.yaml"
+  roles:
+    - common_docker

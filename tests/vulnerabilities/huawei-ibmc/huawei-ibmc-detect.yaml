@@ -1,0 +1,110 @@
+# Huawei iBMC web interface detection (no CVE)
+#
+# The Huawei iBMC (intelligent baseboard management controller) of Huawei servers serves a web login page titled iBMC Login.
+#
+# Detection (QoD 70, read-only): GET /login.html must return HTTP 200 with the "<title>iBMC Login</title>" title and the
+# "lnkNetAddr" marker. Control: a random absent path must not carry the title (a server answering every path with the page
+# is not reported). The model is read, when served, from SystemName in the reply to the read-only property query the login
+# page itself issues (POST /bmc/php/getmultiproperty.php, class BMC, properties SystemName and HostName).
+#
+# Ported from OpenVAS/Greenbone NASL gb_huawei_ibmc_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 0828d6ef-54c2-4268-9e43-de1e11ac4360
+name: "Huawei iBMC web interface detection"
+description: |
+  Detects the Huawei iBMC (baseboard management controller) web interface by its login page.
+
+  This check requests /login.html and reports the product when the reply is HTTP 200 and carries the iBMC Login title and the lnkNetAddr marker, while a request for a random absent path does not. It also sends the read-only property query of the login page to read the system name. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["huawei", "ibmc", "bmc", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-prop
+    action: set_var
+    var_name: prop
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: model
+    action: http_request
+    method: POST
+    path: "/bmc/php/getmultiproperty.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded; charset=UTF-8"
+      X-Requested-With: "XMLHttpRequest"
+      Accept: "application/json, text/javascript, */*; q=0.01"
+    body: "str_input=%5B%7B%22class_name%22%3A%22BMC%22%2C%22obj_name%22%3A%22BMC%22%2C%22property_list%22%3A%5B%22SystemName%22%2C%22HostName%22%5D%7D%5D"
+    store_as: prop
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let model = "unknown";
+      if prop.status == 200 && type_of(prop.body) == "string" {
+        let m = eregmatch("\"SystemName\": ?\"([^\"]+)", prop.body);
+        if m.len() > 1 { model = m[1]; }
+      }
+      #{ ok: r.status == 200 && b.contains("<title>iBMC Login</title>") && b.contains("lnkNetAddr") && ctl.status > 0 && !c.contains("<title>iBMC Login</title>"), model: model }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Huawei iBMC web interface detection"
+        description: "/login.html returned the iBMC login page, while a random absent path did not: the management controller is reachable."
+        remediation: "Restrict access to the management interface to a dedicated management network and keep the iBMC firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login.html returned HTTP 200 with the iBMC Login title and the lnkNetAddr marker (system name {{v.model}}); a random absent path did not"
+      stop: true

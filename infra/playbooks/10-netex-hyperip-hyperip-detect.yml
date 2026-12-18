@@ -1,0 +1,10 @@
+---
+- name: "hyperip-detect — NetEx HyperIP web interface exposed"
+  hosts: hyperip_detect
+  gather_facts: false
+  vars:
+    cve_id: "hyperip-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netex-hyperip/hyperip-detect.yaml"
+  roles:
+    - common_docker

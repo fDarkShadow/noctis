@@ -1,0 +1,65 @@
+# Network Data Management Protocol (NDMP) service exposed (TCP 10000, no CVE)
+#
+# NDMP is the protocol backup software uses to drive NAS filers and tape servers. The server speaks first: it sends a
+# record-marked greeting (last-fragment bit set, 31-bit length) whose body starts with the 32-bit word 1 (the
+# sequence number of the NDMP_NOTIFY_CONNECTED message).
+#
+# Detection (QoD 70, read-only): connect and read the greeting without sending anything. The first 4 bytes must be a
+# record marker 0x80xxxxxx whose length is between 24 and 100, the body must be exactly that long, and its first
+# word must be 00000001. Nothing is sent to the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ndmp_detect.nasl (GPL-2.0-only).
+uid: 617dbc99-8064-4d5b-b5d7-13a824474da9
+name: "NDMP service exposed"
+description: |
+  A Network Data Management Protocol (NDMP) service, used to back up NAS filers and tape servers, is listening. NDMP announces itself with a binary greeting as soon as a client connects.
+
+  This check connects to the port, sends nothing and reports the service when the greeting is a record-marked message with a length of 24 to 100 bytes whose body starts with the word 00000001. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [ndmp, backup, nas, exposure, detection]
+services: [ndmp, unknown]
+ports: [10000]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: greet
+    action: tcp_open
+    handle: nd
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    store_as: g
+
+  - id: close
+    action: tcp_close
+    handle: nd
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(g.banner_hex) == "string" { g.banner_hex } else { "" };
+      let ok = false;
+      if h.len() >= 16 && ereg("^800000", h) {
+        let n = u32be(substr(h, 0, 7)) & 0x7fffffff;
+        ok = n >= 24 && n <= 100 && h.len() == (4 + n) * 2 && substr(h, 8, 15) == "00000001";
+      }
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NDMP service exposed"
+        description: "The TCP service sent an NDMP greeting (NDMP_NOTIFY_CONNECTED) on connect: a Network Data Management Protocol backup service is reachable."
+        remediation: "Restrict the NDMP port (default TCP 10000) to the backup servers with a firewall and require NDMP authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NDMP greeting: {{g.banner_hex}}"

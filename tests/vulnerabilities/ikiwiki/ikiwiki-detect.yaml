@@ -1,0 +1,127 @@
+# IkiWiki web interface exposed (no CVE)
+#
+# IkiWiki is a wiki compiler; its CGI serves an informational page under /ikiwiki/ that states
+# "This wiki is powered by ikiwiki." and, on recent releases, the running version.
+#
+# Detection (QoD 70, read-only): GET /ikiwiki/ and /cgi-bin/ikiwiki/ (the web root and the usual CGI directory); the
+# first page that is HTTP 200 and carries the "powered by ikiwiki" sentence is reported, unless a random absent path
+# under the same directory carries it too (a server answering every path with the page is not reported). The version
+# is extracted into the evidence when printed. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ikiwiki_webui_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e072e3a1-7b75-4aa9-9c02-db0321591050
+name: "IkiWiki web interface exposed"
+description: |
+  An IkiWiki web interface is reachable from the network. IkiWiki serves a page under /ikiwiki/ that states that the
+  wiki is powered by ikiwiki and may disclose the running version.
+
+  This check requests /ikiwiki/ and /cgi-bin/ikiwiki/ and reports the product when a page is HTTP 200 and contains the
+  "This wiki is powered by ikiwiki." sentence, while a random absent path in the same directory does not. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ikiwiki, wiki, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: ""}
+
+  - id: init-root-ctl
+    action: set_var
+    var_name: root_ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-cgi
+    action: set_var
+    var_name: cgi
+    var_value: {status: 0, body: ""}
+
+  - id: init-cgi-ctl
+    action: set_var
+    var_name: cgi_ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/ikiwiki/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: control-root
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root_ctl
+
+  - id: probe-cgi
+    action: http_request
+    method: GET
+    path: "/cgi-bin/ikiwiki/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cgi
+
+  - id: control-cgi
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cgi_ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let m = "This wiki is powered by <a href=\"http://ikiwiki.info/\">ikiwiki</a>.";
+      let rb = if type_of(root.body) == "string" { root.body } else { "" };
+      let rc = if type_of(root_ctl.body) == "string" { root_ctl.body } else { "" };
+      let cb = if type_of(cgi.body) == "string" { cgi.body } else { "" };
+      let cc = if type_of(cgi_ctl.body) == "string" { cgi_ctl.body } else { "" };
+      let root_ok = root.status == 200 && rb.contains(m) && root_ctl.status > 0 && !rc.contains(m);
+      let cgi_ok = cgi.status == 200 && cb.contains(m) && cgi_ctl.status > 0 && !cc.contains(m);
+      let page = if root_ok { rb } else if cgi_ok { cb } else { "" };
+      let ver = eregmatch("Currently running version ([0-9.]+)", page);
+      let vs = if ver.len() > 1 { ver[1] } else { "unknown" };
+      #{ ok: root_ok || cgi_ok, version: vs, where: if root_ok { "/ikiwiki/" } else { "/cgi-bin/ikiwiki/" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IkiWiki web interface exposed"
+        description: "The IkiWiki information page is served and states that the wiki is powered by ikiwiki, while a random absent path does not: the product is reachable."
+        remediation: "Restrict access to the wiki to the networks that need it and keep IkiWiki up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.where}} states that the wiki is powered by ikiwiki; version: {{v.version}}"
+      stop: true

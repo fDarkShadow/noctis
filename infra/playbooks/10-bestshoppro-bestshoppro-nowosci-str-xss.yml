@@ -1,0 +1,10 @@
+---
+- name: "bestshoppro-nowosci-str-xss — BestShopPro nowosci.php str reflected cross-site scripting"
+  hosts: bsp_xss
+  gather_facts: false
+  vars:
+    cve_id: "bestshoppro-nowosci-str-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bestshoppro/bestshoppro-nowosci-str-xss.yaml"
+  roles:
+    - common_docker

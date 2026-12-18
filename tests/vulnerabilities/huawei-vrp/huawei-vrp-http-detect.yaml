@@ -1,0 +1,118 @@
+# Huawei VRP network device detection (HTTP) — no CVE
+#
+# Huawei Versatile Routing Platform (VRP) routers and WLAN controllers serve a small web interface
+# whose static files and login pages identify the product.
+#
+# Detection (QoD 70, read-only), three URLs tried in turn, the first match wins:
+#   /copyright/info.js     2xx, and either a "Server: HUAWEI/HuaWei/AR<digit>/WLAN..." header or a
+#                          `var COPYRIGHT = { manufacturer: "Huawei"` object
+#   /view/loginPro.html    2xx, "Huawei" and "Log In to (WLAN|AR|Router) Web" in the body
+#   /view/login.html       same body markers
+# A random absent path is requested first: a server that answers every path with the login page
+# (body marker on the control) is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT gb_huawei_vrp_network_device_http_detect.nasl (GPL-2.0-only).
+# Differences: HTTP 2xx is required on /copyright/info.js, the Server prefix AR must be followed by a digit, and an absent-path control
+# request (a Server header repeated on every path does not count).
+uid: 349deb30-59b2-4d50-b48a-9cebdbf3fc44
+name: "Huawei VRP network device web interface detected"
+description: |
+  A Huawei Versatile Routing Platform (VRP) router or WLAN controller exposes its web interface to the
+  scanner. The device is recognised from its copyright script or from its login page, which
+  show that the management interface is reachable from this network.
+
+  The test requests /copyright/info.js, /view/loginPro.html and /view/login.html (in that order) and reports the
+  device when the script carries a Huawei Server header or manufacturer object, or when a login page
+  names Huawei and a WLAN, AR or Router web login. A request for a random absent path must not carry the login
+  marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [huawei, vrp, router, wlan, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://support.huawei.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: url
+      over: ["/copyright/info.js", "/view/loginPro.html", "/view/login.html"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let s = if type_of(page.headers) == "map" && "server" in page.headers { "" + page.headers["server"] } else { "" };
+      let cs = if type_of(ctl.headers) == "map" && "server" in ctl.headers { "" + ctl.headers["server"] } else { "" };
+      let ok2xx = page.status >= 200 && page.status < 300;
+      let login_re = "Log In to (WLAN|AR|Router) Web";
+      let hit = false;
+      let how = "";
+      if url == "/copyright/info.js" {
+        if ok2xx && ereg("^(HUAWEI|HuaWei|AR[0-9]|WLAN)", s) && !ereg("^(HUAWEI|HuaWei|AR[0-9]|WLAN)", cs) {
+          hit = true; how = "Server: " + s;
+        } else if ok2xx && ereg("var COPYRIGHT[ ]*=[ \t\r\n]*[{][ \t\r\n]*manufacturer[ ]*:[ ]*\"Huawei\"", b) && !cb.contains("manufacturer") {
+          hit = true; how = "COPYRIGHT manufacturer Huawei";
+        }
+      } else if ok2xx && b.contains("Huawei") && ereg(login_re, b) && !ereg(login_re, cb) {
+        hit = true; how = "Huawei login page";
+      }
+      let model = "unknown";
+      let m = eregmatch("^HuaWei-(.+)$", s);
+      if m.len() > 1 { model = m[1]; }
+      #{ hit: hit, how: how, model: model }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Huawei VRP network device web interface detected"
+        description: "{{url}} identifies a Huawei VRP device ({{res.how}}): its web interface is reachable from this network."
+        remediation: "Restrict the web management interface of the device to trusted management networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{url}} on port {{port}}: {{res.how}}, model {{res.model}}"
+      stop: true

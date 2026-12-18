@@ -1,0 +1,10 @@
+---
+- name: "dlink-dsl-detect — D-Link DSL router web interface detection"
+  hosts: dlkd_detect
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dsl-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dsl/dlink-dsl-detect.yaml"
+  roles:
+    - common_docker

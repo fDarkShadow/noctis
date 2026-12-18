@@ -1,0 +1,70 @@
+# Graylog web interface detection — no CVE
+#
+# The Graylog web interface answers GET / with a page titled "Graylog Web Interface" and an
+# X-Graylog-Node-ID response header.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 whose body contains "<title>Graylog Web Interface</title>"
+# and whose response carries an X-Graylog-Node-ID header. No absent-path control is sent: the web interface is a
+# single-page application that may answer unknown paths with its start page, and the node ID header is specific.
+# Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NVT gb_graylog_http_detect.nasl (GPL-2.0-only);
+# improvement: an HTTP 200 requirement.
+uid: d3d58011-45dd-4895-992c-811bca8ae61b
+name: "Graylog web interface detected"
+description: |
+  The Graylog log management web interface is reachable from the scanner. Its start page is titled
+  "Graylog Web Interface" and the reply carries the X-Graylog-Node-ID header naming the node, which identifies the
+  product and shows that its interface is exposed to this network.
+
+  The test requests / and reports Graylog when the reply is HTTP 200, the page carries the title and the node ID
+  header is present. Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [graylog, logging, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let t = "<title>Graylog Web Interface</title>";
+      let id = if type_of(r.headers) == "map" && r.headers.contains("x-graylog-node-id") { r.headers["x-graylog-node-id"] } else { "" };
+      #{ ok: r.status == 200 && b.contains(t) && id != "" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Graylog web interface detected"
+        description: "/ returned the Graylog Web Interface page with an X-Graylog-Node-ID header: Graylog is reachable."
+        remediation: "Restrict access to the Graylog web interface to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 titled Graylog Web Interface with an X-Graylog-Node-ID header on port {{port}}"
+      stop: true

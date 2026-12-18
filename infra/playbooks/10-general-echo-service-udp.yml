@@ -1,0 +1,10 @@
+---
+- name: "echo-service-udp — echo service over UDP"
+  hosts: echo_service_udp
+  gather_facts: false
+  vars:
+    cve_id: "echo-service-udp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/echo-service-udp.yaml"
+  roles:
+    - common_docker

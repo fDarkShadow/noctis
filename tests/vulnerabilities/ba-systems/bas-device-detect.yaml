@@ -1,0 +1,69 @@
+# Building Automation Systems BAS device web interface detection — no CVE
+#
+# The embedded web server of a Building Automation Systems (BAS) controller announces itself in its Server response
+# header as "BAS<model> HTTPserv:00002", for example "BAS920 HTTPserv:00002".
+#
+# Detection (QoD 70, read-only): GET / must carry a Server header matching "BAS<model> HTTPserv:00002" (any status
+# code: the header is what identifies the device). The model is reported in the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ba_systems_web_detect.nasl (GPL-2.0-only).
+uid: 8b0e4c17-52d6-4f3a-9a71-6c2d5e0b7f94
+name: "Building Automation Systems BAS device web interface detected"
+description: |
+  A Building Automation Systems (BAS) controller exposes its embedded web server to the scanner. The server names
+  itself in its Server response header as "BAS<model> HTTPserv:00002", which identifies the device family and model
+  and shows that its management interface is reachable from this network.
+
+  The test sends one GET request for / and reports the device when the Server header matches that form. The model is
+  taken from the header. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ba-systems, bas, building-automation, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.ba-systems.com/"
+  # Greenbone/OpenVAS NASL gb_ba_systems_web_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let s = if "server" in page.headers { page.headers["server"] } else { "" };
+      let m = eregmatch("^BAS([0-9A-Z]+) HTTPserv:00002", s);
+      let hit = page.status > 0 && type_of(m) == "array" && m.len() > 1;
+      #{ hit: hit, model: if hit { m[1] } else { "unknown" } }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Building Automation Systems BAS device web interface detected"
+        description: "The Server header of / names a BAS controller (BAS<model> HTTPserv:00002): the device web interface is reachable."
+        remediation: "Restrict access to the BAS controller web interface to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned Server header naming a BAS device (model {{res.model}}) on port {{port}}"
+      stop: true

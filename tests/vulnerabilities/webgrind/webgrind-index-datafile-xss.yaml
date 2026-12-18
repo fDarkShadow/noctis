@@ -1,0 +1,103 @@
+# webgrind 1.0 — index.php dataFile parameter reflected cross-site scripting
+#
+# The index.php page of webgrind prints its dataFile parameter into the page without escaping it.
+#
+# Detection (benign, nothing is stored): per location (web root, /webgrind, /grind), index.php is requested with dataFile set to an inert random tag (an HTML tag with a per-run token instead of a script, so nothing can run); the page must answer 200, carry the product marker "<title>webgrind</title>" and return the tag unescaped. A control request through a folder that does not exist must not reflect it, so a server that echoes every query value is not reported. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2012/gb_webgrind_52068.nasl (GPL-2.0-only).
+# No CVE is assigned to this issue.
+uid: ba1f52e8-3f5a-4184-8eb4-b08b5ef09ef8
+name: "webgrind index.php dataFile cross-site scripting"
+description: |
+  The index.php page of webgrind prints its dataFile parameter without escaping it. Under the web root, /webgrind and /grind the
+  check requests index.php with dataFile set to an inert, per-run HTML tag and reports the flaw when a webgrind page
+  returns the tag as markup. A control request through a folder that does not exist must not reflect the tag. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [webgrind, php, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/webgrind", "/grind"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?dataFile=%3Cb%20id%3Dnoctis{{tok}}%3E&op=function_list"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status == 200 && b.contains("<b id=noctis" + tok + ">") && b.contains("<title>webgrind</title>") { "xss" } else { "" }
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/noctis-absent-{{tok}}/index.php?dataFile=%3Cb%20id%3Dnoctis{{tok}}%3E&op=function_list"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit == "xss"'
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      b.contains("noctis" + tok)
+    condition: 'hit == "xss"'
+    store_as: ctrl_hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    condition: 'ctrl.status > 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "webgrind index.php dataFile cross-site scripting"
+        description: "The dataFile parameter of {{dir}}/index.php is printed without escaping in a webgrind page: an inert tag came back as markup, while a request through a folder that does not exist did not reflect it, so script can be injected the same way."
+        remediation: "Update webgrind to a release that escapes the dataFile parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?dataFile=<b id=noctis{{tok}}>&op=function_list came back with the tag unescaped in the webgrind page; the control request did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "inim-smartlan-detect — Inim SmartLAN web interface detected"
+  hosts: ism_detect
+  gather_facts: false
+  vars:
+    cve_id: "inim-smartlan-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/inim/inim-smartlan-detect.yaml"
+  roles:
+    - common_docker

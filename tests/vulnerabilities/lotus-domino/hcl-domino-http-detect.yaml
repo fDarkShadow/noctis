@@ -1,0 +1,144 @@
+# HCL / IBM / Lotus Domino web server detection (no CVE)
+#
+# HCL Domino (formerly IBM / Lotus Domino) publishes its client install fileset descriptors under /download/filesets/
+# and stamps the iNotes form databases with a "Domino Release" comment; the HTTP task also announces itself in the
+# Server header.
+#
+# Detection (QoD 70, read-only): one of the 17 /download/filesets/*.inf files must return HTTP 200 with a
+# "Version=<release>" line, or one of /iNotes/Forms5.nsf .. Forms9.nsf must return HTTP 200 with the
+# "<!-- Domino Release <release> -->" comment, or GET / must answer with a Server header naming Lotus/IBM/HCL Domino.
+# Control: a random absent .inf / .nsf path must not match the same pattern (a server answering every path with the
+# marker is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hcl_domino_http_detect.nasl (GPL-2.0-only); every path listed in the
+# issue is probed (the tail of the NASL list is truncated there); improvements: an HTTP 200 requirement and
+# absent-path controls.
+uid: 66bf2cc2-8e25-4d30-9b11-f5d4b86bf24a
+name: "HCL / IBM / Lotus Domino web server detection"
+description: |
+  Detects an HCL Domino (formerly IBM / Lotus Domino) HTTP server from its fileset descriptors, its iNotes forms
+  databases or its Server header, and reports the release when a page carries it.
+
+  This check requests the Domino fileset descriptors under /download/filesets/, the /iNotes/Forms5.nsf to
+  /iNotes/Forms9.nsf databases and the root page, and reports the product when one answers HTTP 200 with the Domino
+  release marker (or a Domino Server header), while a random absent path does not. Nothing is written or changed on
+  the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["domino", "lotus", "hcl", "ibm", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-cinf
+    action: set_var
+    var_name: cinf
+    var_value: {status: 0, body: ""}
+
+  - id: init-cnsf
+    action: set_var
+    var_name: cnsf
+    var_value: {status: 0, body: ""}
+
+  - id: control-inf
+    action: http_request
+    method: GET
+    path: "/download/filesets/{{rnd.name}}.inf"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cinf
+
+  - id: control-nsf
+    action: http_request
+    method: GET
+    path: "/iNotes/{{rnd.name}}.nsf"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cnsf
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - {path: "/download/filesets/l_LOTUS_SCRIPT.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_LOTUS_SCRIPT.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SEARCH.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SEARCH.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SHIMMER9.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SHIMMER8_5_en.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SHIMMER8_en.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SHIMMER8_5.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_SHIMMER8.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SHIMMER9.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SHIMMER8_5_en.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SHIMMER8_en.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SHIMMER8_5.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_SHIMMER8.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_MAPI.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/l_English.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/download/filesets/n_DOLBASE.inf", cls: inf, want: "(?m)^Version=([0-9FP.]+)"}
+        - {path: "/iNotes/Forms5.nsf", cls: nsf, want: "<!-- Domino Release ([0-9FP.]+)"}
+        - {path: "/iNotes/Forms6.nsf", cls: nsf, want: "<!-- Domino Release ([0-9FP.]+)"}
+        - {path: "/iNotes/Forms7.nsf", cls: nsf, want: "<!-- Domino Release ([0-9FP.]+)"}
+        - {path: "/iNotes/Forms8.nsf", cls: nsf, want: "<!-- Domino Release ([0-9FP.]+)"}
+        - {path: "/iNotes/Forms9.nsf", cls: nsf, want: "<!-- Domino Release ([0-9FP.]+)"}
+        - {path: "/", cls: hdr, want: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if item.cls == "inf" { if type_of(cinf.body) == "string" { cinf.body } else { "" } } else if item.cls == "nsf" { if type_of(cnsf.body) == "string" { cnsf.body } else { "" } } else { "" };
+      let ctl_ok = if item.cls == "inf" { cinf.status > 0 } else if item.cls == "nsf" { cnsf.status > 0 } else { true };
+      let ok = false;
+      let rel = "";
+      if item.cls == "hdr" {
+        let sv = if "server" in r.headers { r.headers["server"] } else { "" };
+        if r.status > 0 && type_of(sv) == "string" && ereg("(?i)(lotus|ibm|hcl)[- ]domino", sv) { ok = true; rel = sv; }
+      } else {
+        let m = eregmatch(item.want, b);
+        if r.status == 200 && m.len() > 1 && ctl_ok && !ereg(item.want, cb) { ok = true; rel = m[1]; }
+      }
+      #{ ok: ok, rel: rel, path: item.path }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HCL / IBM / Lotus Domino web server detection"
+        description: "A Domino release marker (fileset descriptor, iNotes form database comment or Server header) was returned while a random absent path did not: an HCL Domino web server is reachable."
+        remediation: "Restrict access to the Domino web server to the networks that need it, remove the install fileset downloads and keep the server patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.path}} returned the Domino marker: {{v.rel}}"
+      stop: true

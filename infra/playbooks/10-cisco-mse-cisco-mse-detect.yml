@@ -1,0 +1,10 @@
+---
+- name: "cisco-mse-detect — Cisco Mobility Services Engine web interface detection"
+  hosts: mse_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-mse-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-mse/cisco-mse-detect.yaml"
+  roles:
+    - common_docker

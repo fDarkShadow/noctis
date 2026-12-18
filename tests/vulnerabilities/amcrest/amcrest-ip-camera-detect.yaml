@@ -1,0 +1,90 @@
+# Amcrest IP camera web interface detected — no CVE
+#
+# The web interface of Amcrest IP cameras serves its English language file, which carries the vendor copyright and a camera-info label.
+#
+# Detection (QoD 70): GET /custom_lang/English.txt must return all of these markers: "Amcrest Technologies", "w_camera_info". A control request for an absent
+# page must not return them, so servers that answer every path with the same content are not reported.
+# Two GET requests; nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL gb_amcrest_ip_camera_http_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.114084, GPL-2.0-only).
+# Difference: the control request for an absent page is required.
+uid: e2cf138c-8ada-4806-aad4-af7a78069522
+name: "Amcrest IP camera web interface detected"
+description: |
+  An Amcrest Technologies IP camera web interface answers on this port: its English language file (/custom_lang/English.txt) carries the Amcrest Technologies copyright line and the camera-info label.
+
+  The test requests /custom_lang/English.txt and reports the product when the response contains all of these markers: "Amcrest Technologies", "w_camera_info".
+  A request for an absent page must not return them, so servers that answer every path with the same
+  content are not reported. Nothing is written on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [amcrest, ip-camera, iot, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://amcrest.com/"
+  # Greenbone/OpenVAS NASL gb_amcrest_ip_camera_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/custom_lang/English.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{g.nm}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'page.status > 0 && type_of(page.body) == "string" && page.body.contains("Amcrest Technologies") && page.body.contains("w_camera_info")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ hit: page.status > 0 && (pb.contains("Amcrest Technologies") && pb.contains("w_camera_info")) && ctl.status > 0 && !cb.contains("Amcrest Technologies") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Amcrest IP camera web interface detected"
+        description: "The page /custom_lang/English.txt on port {{port}} identifies Amcrest IP camera, while an absent page does not."
+        remediation: "Do not expose the camera web interface to untrusted networks; restrict it to a management network or VPN."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /custom_lang/English.txt on port {{port}} returned the Amcrest IP camera page markers"
+      stop: true

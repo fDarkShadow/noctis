@@ -1,0 +1,90 @@
+# Lexmark MarkVision Enterprise web interface detected (no CVE)
+#
+# Lexmark MarkVision Enterprise (printer fleet management, default port 9788) serves its help pages under /mve/help/.
+#
+# Detection (QoD 70, read-only): GET /mve/help/en/inventory/am_about.html must return HTTP 200 with the title
+# "About Information" and the word "MarkVision". Control: a random absent path must not carry "MarkVision", so a
+# server answering every path with the page is not reported. The version, when the page shows it, is added to the
+# evidence. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lexmark_markvision_enterprise_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3cf6b724-d295-4c6f-9794-e7704cbf4733
+name: "Lexmark MarkVision Enterprise web interface detected"
+description: |
+  The web interface of a Lexmark MarkVision Enterprise server is reachable from the scanner, which exposes the printer fleet management portal to this network.
+
+  This check requests /mve/help/en/inventory/am_about.html (also on port 9788) and reports the product when the reply is HTTP 200 with the title "About Information" and the word "MarkVision", while a request for a random absent path does not carry "MarkVision". The version shown on the page is added to the evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["lexmark", "markvision", "detection", "informational"]
+services: [http, https]
+ports: [9788]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/mve/help/en/inventory/am_about.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok0 = r0.status == 200 && b.contains("<title>About Information</title>") && b.contains("MarkVision");
+      let ctl_clean = ctl.status > 0 && !cb.contains("MarkVision");
+      let m = eregmatch("<p>MarkVision[ A-Za-z]*[ ]([0-9][^<]*)</p>", b);
+      let ver = if m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: ctl_clean && ok0, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lexmark MarkVision Enterprise web interface detected"
+        description: "/mve/help/en/inventory/am_about.html returned the MarkVision About page, while a random absent path did not: the fleet management interface is reachable."
+        remediation: "Restrict access to the MarkVision Enterprise web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /mve/help/en/inventory/am_about.html returned the MarkVision About page (version: {{v.version}}); a random absent path did not"
+      stop: true

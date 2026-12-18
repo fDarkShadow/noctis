@@ -1,0 +1,10 @@
+---
+- name: "struts-docs-exposed — Apache Struts 2 documentation exposed"
+  hosts: sdocs_detect
+  gather_facts: false
+  vars:
+    cve_id: "struts-docs-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/struts/struts-docs-exposed.yaml"
+  roles:
+    - common_docker

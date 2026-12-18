@@ -1,0 +1,10 @@
+---
+- name: "tls-client-cert-required — TLS service requires a client certificate"
+  hosts: tls_client_cert_required
+  gather_facts: false
+  vars:
+    cve_id: "tls-client-cert-required"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-client-cert-required.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,132 @@
+# Interchange administration login page exposed (no CVE)
+#
+# Interchange (Interchange Development Group, icdevgroup) is a Perl e-commerce application server. Its administration
+# interface (UI) is served at <catalog>/admin/login.html, by default under /shop.
+#
+# Detection (QoD 70, read-only): GET /shop/admin/login.html, /cgi-bin/admin/login.html or /admin/login.html must return
+# HTTP 200 with a page titled "Interchange: Log in to Administration". The version is read from the copyright line
+# "<version> &copy; <years> Interchange Development Group" when present. Control: a random absent path must not carry
+# the title (a server answering every path with it is not reported). At most four GET requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_interchange_web_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e5f38709-4f26-4fce-ad49-8774c50dd56b
+name: "Interchange administration login page exposed"
+description: |
+  The administration login page of an Interchange e-commerce server is reachable from the scanner. It identifies the
+  product and, when the footer shows it, its version, and exposes the administration interface to the network.
+
+  This check requests /shop/admin/login.html, /cgi-bin/admin/login.html and /admin/login.html and reports the product
+  when one of them is an HTTP 200 page titled "Interchange: Log in to Administration", while a request for a random
+  absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [interchange, icdevgroup, perl, ecommerce, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-0
+    action: http_request
+    method: GET
+    path: "/shop/admin/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p0
+
+  - id: probe-1
+    action: http_request
+    method: GET
+    path: "/cgi-bin/admin/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p1
+
+  - id: probe-2
+    action: http_request
+    method: GET
+    path: "/admin/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/admin/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = "";
+      let dir = "";
+      let dirs = ["/shop", "/cgi-bin", ""];
+      let bodies = [p0, p1, p2];
+      for i in 0..3 {
+        let r = bodies[i];
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        if hit == "" && r.status == 200 && ereg("<title>Interchange: Log in to Administration", b) {
+          hit = b;
+          dir = dirs[i];
+        }
+      }
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("([0-9.]+[-0-9]*) &copy; [0-9]{4}-[0-9]{4} Interchange Development Group", hit);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: hit != "" && ctl.status > 0 && !ereg("<title>Interchange: Log in to Administration", c), dir: dir, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Interchange administration login page exposed"
+        description: "{{v.dir}}/admin/login.html returned the Interchange administration login page, while a random absent path did not: an Interchange e-commerce server is reachable."
+        remediation: "Restrict access to the Interchange administration interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.dir}}/admin/login.html returned HTTP 200 with the Interchange administration login page (version: {{v.version}}); a random absent path did not"
+      stop: true

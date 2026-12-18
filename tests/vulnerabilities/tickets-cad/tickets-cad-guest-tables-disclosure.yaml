@@ -1,0 +1,180 @@
+# Tickets CAD guest account database table disclosure (no CVE)
+#
+# Tickets CAD ships a "guest" account with the password "guest". Once logged in with it, tables.php lists the tables
+# of the application's SQL database, to any user including the guest.
+#
+# Detection (QoD 70, read-only): under /tickets and the web root, GET <dir>/main.php must answer 200 with "Welcome to
+# Tickets" and set a session cookie; POSTing the guest login with that cookie must answer 302 towards
+# "main.php?log_in=1"; GET <dir>/tables.php with the session cookie must then list "Available 'tickets ' tables" with
+# the user table link. Two controls must hold: the same login with a random password must not be redirected, and
+# tables.php requested without the session must not return the listing, so servers that accept any login or
+# serve the listing to everyone are not reported. The guest login is the only change of state and only a read follows;
+# the table names are not copied into the finding.
+#
+# Source: Greenbone/OpenVAS NASL 2012/gb_tickets_54624.nasl (OID 1.3.6.1.4.1.25623.1.0.103530, GPL-2.0-only). No CVE
+# is assigned. Differences: the random-password and no-session controls are added; the reflected and stored XSS of
+# the advisory are not tested.
+uid: 335a11ff-b138-4c41-8b04-160acd7b0525
+name: "Tickets CAD guest account discloses database tables"
+description: |
+  Tickets CAD accepts the guest account with the password guest, and its tables.php page then lists the tables of
+  the application's SQL database to that user.
+
+  The test opens main.php under /tickets and the web root, logs in as guest with the password guest and requests
+  tables.php with the resulting session. The finding is reported when the login is redirected and the page lists the
+  database tables. A login with a random password must not be redirected, and tables.php requested without a session
+  must not return the listing, so servers that accept any login or show the listing to everyone are not reported.
+  The table names are not copied into the finding.
+cves: []
+severity: low
+category: default-credentials
+confidence_base: 0.30
+tags: [tickets-cad, default-credentials, information-disclosure, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://sourceforge.net/projects/openises/"
+  # Greenbone/OpenVAS NASL 2012/gb_tickets_54624.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ pw: "Nx" + rand_hex(10) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: dir
+      over: ["/tickets", ""]
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-tables
+    action: set_var
+    var_name: tables
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl-login
+    action: set_var
+    var_name: ctl_login
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl-tables
+    action: set_var
+    var_name: ctl_tables
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/main.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: session
+    action: script
+    code: |
+      let sc = "";
+      if page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "Welcome to Tickets") >= 0 && "set-cookie" in page.headers { sc = page.headers["set-cookie"]; }
+      let m = eregmatch("^([^;]+)", sc);
+      #{ cookie: if m.len() > 1 { m[1] } else { "" } }
+    store_as: sess
+
+  - id: login
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/main.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Cookie: "{{sess.cookie}}"
+    body: "frm_user=guest&frm_passwd=guest&frm_daynight=Day&frm_referer=http%3A%2F%2F{{target_host}}%2FDAC213%2Ftop.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'sess.cookie != ""'
+    store_as: login
+
+  - id: login-ok
+    action: script
+    code: |
+      let loc = if "location" in login.headers { login.headers["location"] } else { "" };
+      #{ ok: login.status == 302 && stridx(loc, "main.php?log_in=1") >= 0 }
+    store_as: lok
+
+  - id: tables
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/tables.php"
+    headers:
+      Cookie: "{{sess.cookie}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "lok.ok"
+    store_as: tables
+
+  - id: control-login
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/main.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Cookie: "{{sess.cookie}}"
+    body: "frm_user=guest&frm_passwd={{g.pw}}&frm_daynight=Day&frm_referer=http%3A%2F%2F{{target_host}}%2FDAC213%2Ftop.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "lok.ok"
+    store_as: ctl_login
+
+  - id: control-tables
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/tables.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "lok.ok"
+    store_as: ctl_tables
+
+  - id: check
+    action: script
+    code: |
+      let tb = if type_of(tables.body) == "string" { tables.body } else { "" };
+      let ctb = if type_of(ctl_tables.body) == "string" { ctl_tables.body } else { "" };
+      let cloc = if "location" in ctl_login.headers { ctl_login.headers["location"] } else { "" };
+      let listing = stridx(tb, "Available 'tickets ' tables") >= 0 && stridx(tb, "submit();\"> user") >= 0;
+      let ctl_listing = stridx(ctb, "Available 'tickets ' tables") >= 0;
+      let ctl_redirect = ctl_login.status == 302 && stridx(cloc, "main.php?log_in=1") >= 0;
+      #{ ok: lok.ok && tables.status == 200 && listing && ctl_login.status > 0 && !ctl_redirect && ctl_tables.status > 0 && !ctl_listing }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Tickets CAD guest account discloses database tables"
+        description: "{{dir}}/main.php on port {{port}} accepted the guest account with the password guest, and {{dir}}/tables.php then listed the tables of the SQL database. A login with a random password was refused and tables.php without a session did not show the listing."
+        remediation: "Remove or change the password of the guest account, restrict tables.php to administrators and upgrade Tickets CAD."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Login as guest on {{dir}}/main.php on port {{port}} was redirected and {{dir}}/tables.php returned the database table listing"
+      stop: true

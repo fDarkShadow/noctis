@@ -1,0 +1,10 @@
+---
+- name: "joostina-com-search-ordering-xss — Joostina com_search ordering reflected XSS"
+  hosts: joostina_com_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "joostina-com-search-ordering-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joostina/joostina-com-search-ordering-xss.yaml"
+  roles:
+    - common_docker

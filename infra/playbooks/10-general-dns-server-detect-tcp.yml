@@ -1,0 +1,10 @@
+---
+- name: "DNS server detection (TCP)"
+  hosts: dns_server_detect_tcp
+  gather_facts: false
+  vars:
+    cve_id: "dns-server-detect-tcp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dns-server-detect-tcp.yaml"
+  roles:
+    - common_docker

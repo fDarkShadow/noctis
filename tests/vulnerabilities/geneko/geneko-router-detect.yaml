@@ -1,0 +1,85 @@
+# Geneko router web interface detected (no CVE)
+#
+# The home page of a Geneko router is an image-map page (usemap="#zaglmap") using the ruter.css style sheet and naming Geneko or loading lib/gwr.js.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "usemap="#zaglmap"" and "ruter.css", plus the name "Geneko" or the script lib/gwr.js. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_geneko_router_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 7f2ea9f1-956c-4131-a55e-54b9f771edff
+name: "Geneko router web interface detected"
+description: |
+  The web interface of a Geneko router is reachable from the scanner, which exposes the device administration portal to this network.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "usemap="#zaglmap"" and "ruter.css" together with the name "Geneko" or the script lib/gwr.js, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["geneko", "router", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("usemap=\"#zaglmap\"") && b.contains("ruter.css") && (b.contains("Geneko") || b.contains("lib/gwr.js")) && ctl.status > 0 && !(c.contains("usemap=\"#zaglmap\"")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Geneko router web interface detected"
+        description: "/ returned the Geneko router page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the router web interface to the management network and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Geneko router markers; a random absent path did not"
+      stop: true

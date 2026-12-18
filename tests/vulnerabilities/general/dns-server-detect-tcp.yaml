@@ -1,0 +1,62 @@
+# DNS server detection over TCP (backlog #5740)
+#
+# Source NVT: OpenVAS/Greenbone dns_server_tcp.nasl (OID 1.3.6.1.4.1.25623.1.0.108018,
+# GPL-2.0-only). Same PTR query for 127.0.0.1 (txid 0xB84C, RD=1) with the 2-byte
+# TCP length prefix 0x0028 and the same test: the reply is longer than 5 bytes and
+# has the QR (response) bit set in the first flags byte (byte 4, after the length
+# and the id).
+#
+# Deviations from the NVT: it ran on the port of an unknown-service detection
+# (default 53/tcp); here the feed runs on the `domain` service. The follow-up
+# version.bind query only feeds the NVT's report text and is not sent.
+uid: 5cae50b9-b21e-492f-9c49-44c022136b51
+name: "DNS server detection (TCP)"
+description: |
+  Sends one length-prefixed DNS query over TCP (a recursive PTR question for
+  127.0.0.1) and checks that the answer is a DNS response: more than five bytes
+  long with the QR bit set in the flags. A listener that closes the connection
+  without a reply, or that echoes the query unchanged (QR bit clear), is not
+  reported. The check sends a single read-only query and changes nothing on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dns, domain, detection, service-detection, tcp]
+services: [domain]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1035"
+
+steps:
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "0028b84c010000010000000000000131013001300331323707696e2d61646472046172706100000c0001"
+    store_as: dns
+
+  - id: is-response
+    action: script
+    code: |
+      let h = "";
+      if type_of(dns.response_hex) == "string" { h = dns.response_hex; }
+      if h.len() >= 12 && (u8(substr(h, 8, 9)) & 128) != 0 { "yes" } else { "no" }
+    store_as: ok
+
+  - id: detected
+    action: match
+    condition: "dns.connected == true"
+    source: ok
+    pattern: "^yes$"
+    on_match:
+      stop: true
+      finding:
+        title: "DNS server detected (TCP)"
+        description: "A DNS server answers a standard query over TCP on this port."
+        remediation: "Make sure the DNS service is meant to be reachable from this network; restrict it to the clients that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DNS response (hex): {{dns.response_hex}}"

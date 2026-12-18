@@ -1,0 +1,75 @@
+# FTP server accepts a bad sequence of commands (backlog #5757)
+#
+# Source NVT: OpenVAS/Greenbone ftpd_bad_sequence.nasl
+# (GPL-2.0-only). Same probes: PASS before any USER, then
+# USER, then QUIT twice. The server is reported when the first PASS is answered
+# 230, or when both QUITs are answered 221 (the session stays open after QUIT).
+#
+# Deviation: the NVT used a random per-scan string as user and password; a fixed
+# throwaway string is used here. No real login is attempted.
+uid: 406164f0-b9be-4ae4-8f8c-33b7eaea31ee
+name: "FTP server accepts a bad sequence of commands"
+description: |
+  Connects to the FTP service, then sends PASS before any USER, then a USER, and
+  QUIT twice. A well-behaved server refuses the PASS (503), answers USER with
+  331 and closes the session after the first QUIT. The finding is raised when
+  the PASS is answered with 230 (logged in without a USER), or when the server
+  answers USER with 331 and then answers two QUIT commands with a final 221 line
+  each (the session stays open after QUIT), which shows a server that does not follow the FTP
+  command sequence. This kind of server is often a fake or proxy FTP service,
+  and the checks that rely on its answers are unreliable. The check uses a
+  throwaway string as credentials and changes nothing on the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [ftp, protocol-violation, broken-service, detection]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc959"
+
+steps:
+  - id: seq
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    commands:
+      - "PASS noctisfsq"
+      - "USER noctisfsq"
+      - "QUIT"
+      - "QUIT"
+    store_as: ftp
+
+  - id: verdict
+    action: script
+    code: |
+      let out = "";
+      if ftp.connected && type_of(ftp.banner) == "string" && ftp.responses.len() >= 1 && ftp.banner != ""
+         && !ereg("^[45][0-9][0-9][ -]", ftp.banner) && !ereg("^(?i)access denied", ftp.banner) {
+        let r = ftp.responses;
+        if ereg("^230[ -]", r[0]) {
+          out = "PASS sent before USER was answered: " + r[0];
+        } else if r.len() >= 4 && ereg("^331[ -]", r[1]) && ereg("^221 ", r[2]) && ereg("^221 ", r[3]) {
+          out = "QUIT was answered twice on the same session: " + r[2] + " / " + r[3];
+        }
+      }
+      out
+    store_as: broken
+
+  - id: report
+    action: match
+    condition: "type_of(broken) == \"string\" && broken != \"\""
+    source: broken
+    pattern: "."
+    on_match:
+      stop: true
+      finding:
+        title: "FTP server accepts a bad sequence of commands"
+        description: "The FTP service does not follow the FTP command sequence, which points to a fake, proxied or broken FTP server."
+        remediation: "Check what is listening on this port; replace a faulty FTP daemon, or remove the fake/proxy service."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{broken}}"

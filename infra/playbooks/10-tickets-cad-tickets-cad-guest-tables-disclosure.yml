@@ -1,0 +1,10 @@
+---
+- name: "tickets-cad-guest-tables-disclosure — Tickets CAD guest account discloses database tables"
+  hosts: tickets_cad_guest_tables_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "tickets-cad-guest-tables-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tickets-cad/tickets-cad-guest-tables-disclosure.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "egd-service — EGD running"
+  hosts: egd_service
+  gather_facts: false
+  vars:
+    cve_id: "egd-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/egd-service.yaml"
+  roles:
+    - common_docker

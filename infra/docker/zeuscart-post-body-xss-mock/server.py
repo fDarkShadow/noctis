@@ -3,6 +3,7 @@
 
 ZEUSCARTXSS_MODE:
   vuln     POST / echoes the decoded body unencoded in an input attribute
+  echo     reflects the decoded request line / body on every path (a generic echo server)
   patched  the body is HTML-encoded before it is echoed
 """
 import html
@@ -28,11 +29,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            return self._send(200, "<html><pre>GET %s</pre></html>" % unquote(self.path))
         self._send(200, "<html><input name=\"q\" value=\"\"></html>")
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length", "0") or 0)
         data = unquote(self.rfile.read(n).decode("latin-1"))
+        if MODE == "echo":
+            return self._send(200, "<html><pre>POST %s %s</pre></html>" % (unquote(self.path), data))
+        if self.path.rstrip("/") != "" and MODE != "echo":
+            return self._send(404, "Not found")
         if MODE != "vuln":
             data = html.escape(data)
         self._send(200, "<html><input name=\"q\" value=\"%s\"></html>" % data)

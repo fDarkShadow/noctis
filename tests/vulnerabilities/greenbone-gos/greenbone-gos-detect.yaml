@@ -1,0 +1,96 @@
+# Greenbone OS (GOS) / Greenbone Security Manager web interface detection — no CVE
+#
+# The Greenbone appliance web login page /login/login.html carries one of the product titles
+# "Greenbone Security Assistant" (with "Greenbone OS"), "Greenbone Security Manager" or "Greenbone Enterprise Appliance".
+#
+# Detection (QoD 70, read-only): GET /login/login.html must return HTTP 200 with
+#   - <title>Greenbone Security Assistant and the text "Greenbone OS", or
+#   - '"title">Greenbone Security Manager</span>' or <title>Greenbone Security Manager</title>, or
+#   - <title>Greenbone Enterprise Appliance</title>.
+# A random absent path must not carry any of these markers (a server answering every path with the page is not
+# reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NVT gb_greenbone_os_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request. The version lookup (page version div and /config.js) is not ported.
+uid: 3557f7e5-39a6-4ede-a4dc-982be1a4483f
+name: "Greenbone Security Manager / Greenbone OS web interface detected"
+description: |
+  The web interface of a Greenbone Security Manager appliance (Greenbone OS, GOS) is reachable from the scanner.
+  Its login page /login/login.html carries the Greenbone product title, which identifies the appliance and shows
+  that its management interface is exposed to this network.
+
+  The test requests /login/login.html and reports the appliance when the reply is HTTP 200 with one of the known
+  Greenbone Security Assistant, Security Manager or Enterprise Appliance titles, while a request for a random
+  absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [greenbone, gos, gsm, gsa, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let m = |b| (b.contains("<title>Greenbone Security Assistant") && b.contains("Greenbone OS"))
+        || b.contains("\"title\">Greenbone Security Manager</span>")
+        || b.contains("<title>Greenbone Security Manager</title>")
+        || b.contains("<title>Greenbone Enterprise Appliance</title>");
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && m.call(b) && ctl.status > 0 && !m.call(c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Greenbone Security Manager / Greenbone OS web interface detected"
+        description: "/login/login.html returned the Greenbone login page, while a random absent path did not: the appliance web interface is reachable."
+        remediation: "Restrict access to the Greenbone appliance web interface to the administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login/login.html returned HTTP 200 with a Greenbone product title on port {{port}}"
+      stop: true

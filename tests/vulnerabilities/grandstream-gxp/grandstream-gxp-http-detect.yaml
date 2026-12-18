@@ -1,0 +1,86 @@
+# Grandstream GXP IP phone web interface detection (no CVE)
+#
+# Detects a Grandstream GXP IP phone through the Server header of its web interface login page.
+#
+# Detection (QoD 70, read-only): GET /cgi-bin/login must answer with a Server header starting with Grandstream GXP (any status, as the login page may redirect). Control: a random absent path must
+# not answer with the same status and body as the login page (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_grandstream_gxp_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request.
+uid: 70b86546-bc3d-4034-bfcb-f352d1b55540
+name: "Grandstream GXP IP phone web interface detection"
+description: |
+  Detects Grandstream GXP IP phones from the Server header of the login page.
+
+  This check requests /cgi-bin/login and reports the product when its Server header names a Grandstream GXP model, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["grandstream", "gxp", "voip", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-bin/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let ch = if type_of(ctl.headers) == "map" && ctl.headers.contains("server") { ctl.headers["server"] } else { "" };
+      let m = eregmatch("Grandstream (GXP[^ ]+)( ([0-9.]+))?", h);
+      #{ model: if m.len() > 1 { m[1] } else { "unknown" }, fw: if m.len() > 3 && m[3] != "" { m[3] } else { "unknown" }, ok: r.status > 0 && m.len() > 1 && ctl.status > 0 && !(ch.contains("Grandstream GXP") && ctl.status == r.status && ctl.body == r.body) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Grandstream GXP IP phone web interface detection"
+        description: "/cgi-bin/login answered with a Grandstream GXP Server header, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/login answered with a Grandstream GXP Server header; a random absent path did not; model {{v.model}}, version {{v.fw}}"
+      stop: true

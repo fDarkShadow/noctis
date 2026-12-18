@@ -1,0 +1,93 @@
+# Echelon i.LON SmartServer web interface detection — no CVE
+#
+# The login page of an Echelon i.LON SmartServer (building-automation controller) names the product and carries the
+# login button element "loginbtn ".
+#
+# Detection (QoD 70, read-only): GET / (HTTP 200) whose body contains ">i.LON SmartServer" and "loginbtn ". Control: a
+# random absent path must not carry the markers (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_echelon_smartserver_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 22aeffcc-e68b-472e-b5ec-70d8afb274a9
+name: "Echelon i.LON SmartServer web interface detected"
+description: |
+  The web interface of an Echelon i.LON SmartServer building-automation controller is reachable from the scanner.
+  The login page names the product, which shows that the controller management interface is exposed to this network.
+
+  The test requests / and reports the device when the reply is HTTP 200 and carries ">i.LON SmartServer" together
+  with "loginbtn ", while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [echelon, ilon, smartserver, lonworks, building-automation, ics, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.echelon.com/products/ilon-smartserver"
+  # Greenbone/OpenVAS NASL gb_echelon_smartserver_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let titled = la.contains(">i.LON SmartServer");
+      let is_ilon = a.status == 200 && titled && la.contains("loginbtn ");
+      let ctl_clean = ctl.status > 0 && !ereg("i\\.LON SmartServer|loginbtn ", lc);
+      let m = eregmatch("i\\.LON SmartServer ([0-9])", la);
+      #{ ok: is_ilon && ctl_clean, model: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Echelon i.LON SmartServer web interface detected"
+        description: "The login page names an Echelon i.LON SmartServer, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the i.LON SmartServer web interface to the building-automation management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the Echelon i.LON SmartServer {{v.model}} login page on port {{port}}"
+      stop: true

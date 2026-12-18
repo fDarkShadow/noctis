@@ -1,0 +1,130 @@
+# GitLab web interface detection (no CVE)
+#
+# GitLab serves its sign-in page at /users/sign_in. The page, or the error page shown while the instance starts or is
+# unavailable, carries several GitLab-specific markers.
+#
+# Detection (QoD 70, read-only): GET /users/sign_in must answer HTTP 200, a redirect whose Location points to
+# /users/password, or HTTP 502. The reply is scored: content="GitLab", ">About GitLab<", gon.gitlab_url,
+# "<title>Sign in ... GitLab</title>" and a link to https://about.gitlab.com/ count 1 each; a "GitLab is not
+# responding / starting..." title line and a _gitlab_session cookie count 2 each. A score above 1 reports GitLab. The
+# edition is read from content="GitLab ... Edition" and the version from /api/v4/version when that endpoint is public.
+#
+# Ported from OpenVAS/Greenbone NASL gb_gitlab_http_detect.nasl (GPL-2.0-only).
+# The authenticated version lookup (personal access token) is not done: Noctis is black-box only.
+uid: 878d4b38-b8e8-4ef2-b46a-06ac268c0fd6
+name: "GitLab web interface detection"
+description: |
+  Detects the GitLab web interface from its sign-in page (or its start-up / unavailable error page).
+
+  This check requests /users/sign_in and reports GitLab when the reply is HTTP 200, a redirect to /users/password or
+  HTTP 502 and the page carries enough GitLab markers (product meta tag, About GitLab link, gon.gitlab_url script
+  variable, sign-in title, about.gitlab.com link, start-up title or the _gitlab_session cookie). It also reads the
+  edition and, when the API serves it without authentication, the version. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["gitlab", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-fl
+    action: set_var
+    var_name: fl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/users/sign_in"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  # A 302 to /users/password carries no marker in its own (empty) body, and only one Set-Cookie header is kept by the
+  # engine, so the redirect target is fetched as well and scored with the sign-in reply.
+  - id: redirect-path
+    action: script
+    store_as: rp
+    code: |
+      let l = if type_of(r.headers) == "map" && type_of(r.headers["location"]) == "string" { r.headers["location"] } else { "" };
+      let i = stridx(l, "/users/password");
+      #{ follow: r.status == 302 && i >= 0, path: if i >= 0 { substr(l, i, strlen(l)) } else { "/users/password/new" } }
+
+  - id: follow
+    action: http_request
+    method: GET
+    path: "{{rp.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rp.follow"
+    store_as: fl
+
+  - id: version
+    action: http_request
+    method: GET
+    path: "/api/v4/version"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200 || r.status == 302 || r.status == 502"
+    store_as: ver
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if fl.status == 200 && type_of(fl.body) == "string" { b += "\n" + fl.body; }
+      let loc = if type_of(r.headers) == "map" && type_of(r.headers["location"]) == "string" { r.headers["location"] } else { "" };
+      let ck = if type_of(r.headers) == "map" && type_of(r.headers["set-cookie"]) == "string" { r.headers["set-cookie"] } else { "" };
+      let gate = r.status == 200 || r.status == 502 || (r.status == 302 && stridx(loc, "/users/password") >= 0);
+      let score = 0;
+      if b.contains("content=\"GitLab\"") { score += 1; }
+      if b.contains(">About GitLab<") { score += 1; }
+      if ereg("gon\\.gitlab_url", b) { score += 1; }
+      if ereg("<title>Sign in [^ ]+ GitLab</title>", b) { score += 1; }
+      if b.contains("https://about.gitlab.com/") { score += 1; }
+      if ereg("(?m)^\\s*<title>GitLab is (not responding [^<]+|starting\\.\\.\\.)</title>", b) { score += 2; }
+      if ereg("(^|[\\s,;])_gitlab_session=[^;]+", ck) { score += 2; }
+      let edition = "unknown";
+      let m = eregmatch("content=\"GitLab ([^ ]+ Edition)\"", b);
+      if m.len() > 1 { edition = m[1]; }
+      let version = "unknown";
+      if ver.status == 200 && type_of(ver.body) == "string" {
+        let vm = eregmatch("\"version\"\\s*:\\s*\"([0-9][^\"]*)\"", ver.body);
+        if vm.len() > 1 { version = vm[1]; }
+      }
+      #{ ok: gate && score > 1, ev: "GET /users/sign_in returned HTTP " + r.status + " with GitLab markers (score " + score + "); edition " + edition + "; version " + version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "GitLab web interface detection"
+        description: "The sign-in page carries several GitLab-specific markers: a GitLab instance is reachable."
+        remediation: "Restrict access to the GitLab web interface to the networks that need it, disable open sign-up where it is not needed and keep the instance patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.ev}}"
+      stop: true

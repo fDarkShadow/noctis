@@ -1,0 +1,10 @@
+---
+- name: "MachForm detection"
+  hosts: machform_detect
+  gather_facts: false
+  vars:
+    cve_id: "machform-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/machform/machform-detect.yaml"
+  roles:
+    - common_docker

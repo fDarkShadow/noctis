@@ -3,6 +3,7 @@
 
 WEBATALL_MODE:
   vuln     /404.php?url=<value> echoes the value unencoded
+  echo     reflects the decoded request line / body on every path (a generic echo server)
   patched  the value is HTML-encoded
 """
 import html
@@ -29,6 +30,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = unquote(self.path)
+        if MODE == "echo":
+            return self._send(200, "<html><pre>GET %s</pre></html>" % path)
         pre = "/404.php?url="
         if path.startswith(pre):
             val = path[len(pre):]

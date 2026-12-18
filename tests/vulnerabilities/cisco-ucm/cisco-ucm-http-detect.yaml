@@ -1,0 +1,97 @@
+# Cisco Unified Communications Manager web interface exposed (no CVE)
+#
+# Cisco Unified Communications Manager (CUCM) serves its administration and user pages under /ccmadmin, /ccmuser,
+# /cmplatform and /cucm, each with a showHome.do landing page. A reachable page tells anyone on the network the product
+# and that the management console is open.
+#
+# Detection (QoD 70, read-only): GET /showHome.do under the web root, /cmplatform, /cucm, /ccmuser and /ccmadmin; a page
+# counts when it answers HTTP 200 and carries ">Cisco Unified" and "www.cisco.com". A random absent path is requested
+# first and must not carry the first marker (catch-all and echo servers are not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_unified_commu_manager_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 65d9aaa1-baa0-4911-ac6f-b8b1dceaa33f
+name: "Cisco Unified Communications Manager web interface exposed"
+description: |
+  The web interface of a Cisco Unified Communications Manager is reachable from the scanner. Its landing page
+  identifies the product to anyone on the network.
+
+  This check requests /showHome.do under the web root, /cmplatform, /cucm, /ccmuser and /ccmadmin and reports the
+  first page that answers HTTP 200 and contains the text ">Cisco Unified" and "www.cisco.com", while a request for a
+  random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cisco, ucm, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/showHome.do"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-probe
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /showHome.do
+        - path: /cmplatform/showHome.do
+        - path: /cucm/showHome.do
+        - path: /ccmuser/showHome.do
+        - path: /ccmadmin/showHome.do
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains(">Cisco Unified") && b.contains("www.cisco.com") && ctl.status > 0 && !c.contains(">Cisco Unified"), path: item.path }
+
+  - id: report
+    action: match
+    source: v.path
+    pattern: ".+"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Unified Communications Manager web interface exposed"
+        description: "A Cisco Unified Communications Manager landing page was served, while a random absent path was not: the management interface is reachable."
+        remediation: "Restrict access to the CUCM web interfaces to the administration and user networks that need it and keep the cluster patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.path}} returned HTTP 200 with the Cisco Unified markers; a random absent path did not"
+      stop: true

@@ -1,0 +1,93 @@
+# APC UPS / network management card web interface exposed — no CVE
+#
+# The logon page /logon.htm of an APC UPS network management card carries the page title "APC | Log On" or the
+# logo alt text "APC Website". Seeing it means the device web interface is reachable from the scanned network.
+#
+# Detection (QoD 70): GET /logon.htm must contain one of these markers. A control request for an absent page must not
+# contain them, so servers that answer every path with the same content are not reported. Two GET requests; nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL gb_apc_ups_http_detect.nasl (GPL-2.0-only).
+# Differences: the control request for an absent page is required, and the generic "http://www.apc.com" link marker
+# is not accepted on its own (any page linking to the vendor would match).
+uid: f1986076-9775-4a23-bbab-3f91769552ad
+name: "APC UPS web interface exposed"
+description: |
+  The web interface of an APC UPS or network management card is reachable: /logon.htm carries the page title
+  "APC | Log On" or the "APC Website" logo. The management interface of a power device should only be reachable
+  from administration networks.
+
+  The test requests /logon.htm and reports the device when the response contains one of those markers. A request
+  for an absent page must not contain them, so servers that answer every path with the same content are not
+  reported. Nothing is written on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [apc, ups, network-management-card, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.apc.com/"
+  # Greenbone/OpenVAS NASL gb_apc_ups_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/logon.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{g.nm}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'page.status > 0 && type_of(page.body) == "string" && (page.body.contains("<title>APC | Log On</title>") || page.body.contains("alt=\"APC Website\""))'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ hit: page.status > 0 && (pb.contains("<title>APC | Log On</title>") || pb.contains("alt=\"APC Website\"")) && ctl.status > 0 && !(cb.contains("<title>APC | Log On</title>") || cb.contains("alt=\"APC Website\"")) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "APC UPS web interface exposed"
+        description: "The logon page on port {{port}} carries the APC \"Log On\" title or logo, while an absent page does not."
+        remediation: "Restrict the web interface of the device to administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /logon.htm on port {{port}} carried the APC logon page marker"
+      stop: true

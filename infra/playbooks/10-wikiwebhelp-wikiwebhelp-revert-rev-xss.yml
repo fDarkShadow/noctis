@@ -1,0 +1,10 @@
+---
+- name: "Wiki Web Help revert.php rev cross-site scripting"
+  hosts: wikiwebhelp_revert_xss
+  gather_facts: false
+  vars:
+    cve_id: "wikiwebhelp-revert-rev-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wikiwebhelp/wikiwebhelp-revert-rev-xss.yaml"
+  roles:
+    - common_docker

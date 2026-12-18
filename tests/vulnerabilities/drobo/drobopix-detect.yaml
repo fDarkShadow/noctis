@@ -1,0 +1,112 @@
+# Drobo DroboPix web application exposed (no CVE)
+#
+# Drobo NAS devices can run the DroboPix web application (default port 8080), which serves /DroboPix/ and a JSON API
+# at /DroboPix/api/drobo.php describing the device. A reachable application tells anyone on the network the product,
+# the device model and the firmware version.
+#
+# Detection (QoD 70, read-only): GET /DroboPix/ must hold ">DroboApp</title>" and "webui.drobopix". A random absent
+# path must not carry the first marker (a server answering every path with the page is not reported). The model,
+# firmware version and ESA id are then read from /DroboPix/api/drobo.php when it is served.
+#
+# Ported from OpenVAS/Greenbone NASL gb_drobopix_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: bf59c980-4c62-4413-92b6-40a04c70e34f
+name: "Drobo DroboPix web application exposed"
+description: |
+  The Drobo DroboPix web application is reachable from the scanner. Its pages identify the product, and its JSON API
+  adds the device model and firmware version, to anyone on the network.
+
+  This check requests /DroboPix/ and reports the application when the reply is HTTP 200 and contains the page title
+  "DroboApp" and the "webui.drobopix" resource name, while a request for a random absent path does not. It then
+  reads /DroboPix/api/drobo.php and adds the model and firmware version to the evidence when present. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [drobo, drobopix, nas, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-api
+    action: set_var
+    var_name: api
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/DroboPix/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200'
+    store_as: ctl
+
+  - id: info
+    action: http_request
+    method: GET
+    path: "/DroboPix/api/drobo.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200'
+    store_as: api
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let a = if type_of(api.body) == "string" { api.body } else { "" };
+      let mm = eregmatch("\"mModel\":\"([^\"]+)", a);
+      let model = if type_of(mm) == "array" && mm.len() > 1 { mm[1] } else { "unknown" };
+      let vm = eregmatch("\"mVersion\":\"([^\"]+)", a);
+      let ver = if type_of(vm) == "array" && vm.len() > 1 { vm[1] } else { "unknown" };
+      #{ ok: r.status == 200 && b.contains(">DroboApp</title>") && b.contains("webui.drobopix") && ctl.status > 0 && !c.contains(">DroboApp</title>"), model: model, ver: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Drobo DroboPix web application exposed"
+        description: "The DroboPix application page was served, while a random absent path was not: the Drobo web application is reachable."
+        remediation: "Restrict access to the DroboPix web application to the networks that need it, or disable it, and keep the Drobo firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DroboPix at /DroboPix/, model {{v.model}}, firmware {{v.ver}}"
+      stop: true

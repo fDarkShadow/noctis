@@ -1,0 +1,63 @@
+# HTTPS service requires a client certificate
+#
+# A web server configured to demand a TLS client certificate answers a request without one with an error page.
+# nginx replies "400 No required SSL certificate was sent". This is informational: the service only serves
+# clients that hold a certificate it trusts, which also means other scanners see nothing but this error page.
+#
+# Detection (QoD 75, read-only): GET / must answer HTTP 400 with the "No required SSL certificate was sent"
+# title or centered message of nginx.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/gb_ssl_tls_client_cert_req_http.nasl (GPL-2.0-only).
+uid: a2318643-81c2-40e9-b216-dfd7d8df976b
+name: "HTTP service requires a TLS client certificate"
+description: |
+  The web service only answers clients that present a TLS client certificate. A request without one is refused
+  with an error page, so the content of the service can only be tested with a valid client certificate.
+
+  This check requests / and reports the service when the reply is HTTP 400 and the page states that no required
+  SSL certificate was sent (the nginx error page). The check is informational, nothing is written to the target.
+cves: []
+severity: low
+category: hardening
+confidence_base: 0.50
+tags: [tls, client-certificate, http, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2021/gb_ssl_tls_client_cert_req_http.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 400 && type_of(resp.body) == "string" && (stridx(resp.body, "<title>400 No required SSL certificate was sent</title>") >= 0 || stridx(resp.body, "<center>No required SSL certificate was sent</center>") >= 0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HTTP service requires a TLS client certificate"
+        description: "A request without a client certificate was answered with HTTP 400 and the page 'No required SSL certificate was sent': the service only serves clients that present a certificate it trusts."
+        remediation: "No fix needed when this is intended. Otherwise review the client certificate requirement of the web server."
+        confidence_delta: 0.25
+        qod: 75
+        evidence: "GET / returned HTTP 400 with the 'No required SSL certificate was sent' page"
+      stop: true

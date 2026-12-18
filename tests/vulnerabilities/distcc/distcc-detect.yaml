@@ -1,0 +1,62 @@
+# DistCC daemon detection — no CVE
+#
+# distccd (default TCP/3632) answers a compilation job with a "DONE00000001" header.
+# Detection (QoD 70): send the minimal job of the reference check — compiler "cc" with
+# a trivial main.c — and look for "DONE00000" in the reply.
+#
+# Ported from OpenVAS/Greenbone NVT distcc_detection.nasl (GPL-2.0-only). The job runs
+# only the whitelisted compiler name "cc" on a 27-byte empty program, so it is accepted by
+# restricted daemons too and nothing is written outside the compiler's scratch files.
+# Difference from the reference: it also runs on every port reported as distccd/distcc,
+# and the verdict is a fixed string (no reply content reaches the finding).
+uid: c8c1b6d2-1f49-4e05-a671-4982a1386fde
+name: "DistCC daemon exposed"
+description: |
+  A distcc daemon (distccd), the distributed C/C++ compilation service, is reachable from
+  the scanner. Any host allowed by its access list can submit compilation jobs to it, so it
+  should only be reachable from trusted build hosts.
+
+  The test submits a minimal compilation job (compiler "cc", an empty main function) and
+  reports the service when the reply starts a distcc job result ("DONE00000"). Nothing is
+  kept on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [distcc, distccd, detection, informational]
+services: [distccd, distcc]
+ports: [3632]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://distcc.github.io/"
+
+steps:
+  - id: submit-job
+    action: tcp_connect
+    port: "{{port}}"
+    send: "DIST00000001ARGC00000008ARGV00000002ccARGV00000002-gARGV00000003-O2ARGV00000005-WallARGV00000002-cARGV00000006main.cARGV00000002-oARGV00000006main.oDOTI0000001Bint main()\n{\n return(0);\n}\n"
+    timeout_secs: 10
+    store_as: resp
+
+  - id: evaluate
+    action: script
+    store_as: check
+    code: |
+      let hay = if resp.connected == true && type_of(resp.banner) == "string" { resp.banner } else { "" };
+      #{ detected: stridx(hay, "DONE00000") == 0 }
+
+  - id: report
+    action: match
+    source: check.detected
+    pattern: "^true$"
+    condition: "check.detected"
+    on_match:
+      finding:
+        title: "DistCC daemon exposed"
+        description: "The service answered a compilation job with a distcc job result: it is a distcc daemon."
+        remediation: "Restrict distccd to trusted build hosts with --allow and a firewall on TCP/3632, or stop it when it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service on {{port}} answered a distcc compilation job with a DONE00000 result header"
+      stop: true

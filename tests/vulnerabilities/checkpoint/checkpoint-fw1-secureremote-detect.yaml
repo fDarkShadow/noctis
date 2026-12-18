@@ -1,0 +1,91 @@
+# Check Point FireWall-1 SecureRemote (SecuRemote) service detection
+#
+# Backlog issue #5721. Source NVT: OpenVAS/Greenbone check_point_fw1_secureremote_detect.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.10617, GPL-2.0-only). Same 8-byte hello frame
+# (41 00 00 00 | 02 59 05 21) and same accepted answers (the 4-byte "A\0\0\0"
+# or the 5-byte "Q\0\0\0\0" / "Y\0\0\0\0"), then the same "securemote" info query
+# to extract the firewall / SmartCenter host names.
+#
+# Deviations from the NVT: it ran on the port set by a "fw1-topology" service
+# key; here the feed runs on the service name `fw1-topology` and on the four
+# well-known ports whatever nmap calls them (`ports:`). The answer must be one of
+# the exact reply forms, so an echo service (it returns all 8 bytes) is not reported.
+uid: 01f75825-4dd6-4c05-8068-0610c4a3f6b4
+name: "Check Point FireWall-1 SecureRemote (SecuRemote) service detection"
+description: |
+  Sends the 8-byte SecuRemote hello frame to the Check Point FireWall-1
+  SecureRemote / topology port and checks that the answer is exactly one of the
+  short acknowledgement frames a SecuRemote service returns ("A" followed by
+  three NUL bytes, or "Q" / "Y" followed by four NUL bytes). When it is, a second
+  read-only "securemote" query asks the service (on a new connection, as the SecuRemote client does) for its firewall and SmartCenter host names and
+  the finding lists the names found in the answer.
+  An echo service, a closed connection or any other reply is not reported. The
+  check sends two short read-only requests and changes nothing on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [checkpoint, firewall-1, securemote, detection, service-detection]
+services: [fw1-topology]
+ports: [256, 264, 18191, 18192]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.checkpoint.com/"
+
+steps:
+  - id: hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "4100000002590521"
+    store_as: hi
+
+  # the NVT reads 5 bytes: accept only "A\0\0\0" or "Q\0\0\0\0" / "Y\0\0\0\0"
+  - id: is-securemote
+    action: script
+    code: |
+      let h = "";
+      if type_of(hi.response_hex) == "string" { h = hi.response_hex; }
+      if ereg("^(41000000|5[19]00000000)$", h) { "yes" } else { "no" }
+    store_as: sm
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {responses: []}
+
+  - id: host-info
+    action: tcp_dialogue
+    condition: "sm == \"yes\""
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "51000000000000210000000b7365637572656d6f746500"
+    store_as: info
+
+  - id: names
+    action: script
+    condition: "sm == \"yes\""
+    code: |
+      let r = "";
+      if type_of(info.responses) == "array" && info.responses.len() > 0 { r = "" + info.responses[0]; }
+      let m = eregmatch("CN=([^,]*)\\s*,\\s*O=([a-zA-Z0-9._-]*)", r);
+      if m.len() >= 3 { "Firewall host: " + m[1] + ", SmartCenter host: " + m[2] } else { "host names not disclosed" }
+    store_as: nm
+
+  - id: detected
+    action: match
+    condition: "sm == \"yes\""
+    source: sm
+    pattern: "^yes$"
+    on_match:
+      stop: true
+      finding:
+        title: "Check Point FireWall-1 SecureRemote service detected"
+        description: "A Check Point FireWall-1 SecureRemote (SecuRemote) service answers the SecuRemote hello frame on this port."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SecuRemote hello answered with {{hi.response_hex}}; {{nm}}"
+        remediation: "Restrict the SecuRemote ports (TCP 256, 264, 18191, 18192) to the networks that need them."

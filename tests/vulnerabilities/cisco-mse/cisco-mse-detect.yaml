@@ -1,0 +1,109 @@
+# Cisco Mobility Services Engine (MSE / CMX) web interface detected (no CVE)
+#
+# The Cisco Mobility Services Engine / Connected Mobile Experiences web interface exposes a version API and a sign-in
+# page titled "Sign in - Cisco MSE".
+#
+# Detection (QoD 70, read-only): two paths are probed, both must be HTTP 200.
+#   1. GET /api/config/v1/version/image carrying "cmx_image_version" and "cmx_rpm_versions" (the version is read from
+#      "cisco_cmx_wips-<version>" when present);
+#   2. GET /mseui/ carrying "<title>Sign in - Cisco MSE</title>".
+# Control: a random absent path must carry neither set of markers (a server answering every path with the same page is
+# not reported). Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_mse_cmx_web_iface_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement, both NASL paths probed independently, and an absent-path control request.
+uid: 4235782f-24b0-4c53-96b8-7ac5b0db5f1d
+name: "Cisco Mobility Services Engine web interface detected"
+description: |
+  The web interface of a Cisco Mobility Services Engine (MSE / Connected Mobile Experiences) is reachable from the scanner, which exposes the location-services management portal to this network.
+
+  This check requests /api/config/v1/version/image (markers "cmx_image_version" and "cmx_rpm_versions", version read from "cisco_cmx_wips-<version>") and /mseui/ (marker "<title>Sign in - Cisco MSE</title>"), and reports the product when either reply is HTTP 200 with its markers while a request for a random absent path carries none of them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "mse", "cmx", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-api
+    action: set_var
+    var_name: api
+    var_value: {status: 0, body: ""}
+
+  - id: init-ui
+    action: set_var
+    var_name: ui
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-api
+    action: http_request
+    method: GET
+    path: "/api/config/v1/version/image"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: api
+
+  - id: probe-ui
+    action: http_request
+    method: GET
+    path: "/mseui/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ui
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(api.body) == "string" { api.body } else { "" };
+      let u = if type_of(ui.body) == "string" { ui.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !c.contains("cmx_image_version") && !c.contains("Sign in - Cisco MSE");
+      let api_ok = api.status == 200 && a.contains("cmx_image_version") && a.contains("cmx_rpm_versions");
+      let ui_ok = ui.status == 200 && u.contains("<title>Sign in - Cisco MSE</title>");
+      let m = if api_ok { eregmatch("cisco_cmx_wips-([^\"]+)", a) } else { [] };
+      let ver = if m.len() > 1 { m[1] } else { "" };
+      #{ ok: ctl_clean && (api_ok || ui_ok), version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco Mobility Services Engine web interface detected"
+        description: "The Cisco MSE version API or sign-in page answered with its markers, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the Cisco MSE web interface to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Cisco MSE markers found on /api/config/v1/version/image or /mseui/; a random absent path had none (version: {{v.version}})"
+      stop: true

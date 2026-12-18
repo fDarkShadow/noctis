@@ -1,0 +1,10 @@
+---
+- name: "netgear-wnr2000-detect — NETGEAR WNR2000 router web interface detection"
+  hosts: netgear_wnr2000_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "netgear-wnr2000-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-wnr2000/netgear-wnr2000-detect.yaml"
+  roles:
+    - common_docker

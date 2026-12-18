@@ -1,0 +1,71 @@
+# FTP server does not answer commands (backlog #5758)
+#
+# Source NVT: OpenVAS/Greenbone ftpd_no_cmd.nasl (GPL-2.0-only). Same probes: after a
+# usable greeting, HELP and "USER ftp" are sent; the server is reported when fewer
+# than two of the answers start with a valid reply code (1xx-5xx).
+#
+# Deviation: the NVT retried each command up to three times; here each command waits
+# up to 5 seconds for its reply on a single session.
+uid: 955b5908-fd33-4b9f-bd6a-6a19f6b6589b
+name: "FTP server does not answer commands"
+description: |
+  Connects to the FTP service, reads the greeting, then sends HELP and USER ftp.
+  A working FTP server answers both with a reply starting with a 3-digit code.
+  The finding is raised when the greeting is a normal one (not an error or access
+  denied) but fewer than two of the commands get such a reply, which shows a
+  service that accepts connections without really speaking FTP, or a broken
+  one. The check sends two harmless commands and changes nothing on the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [ftp, broken-service, detection]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc959"
+
+steps:
+  - id: cmds
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    commands:
+      - "HELP"
+      - "USER ftp"
+    store_as: ftp
+
+  - id: verdict
+    action: script
+    code: |
+      let out = "";
+      if ftp.connected && type_of(ftp.banner) == "string" && ftp.banner != ""
+         && !ereg("^[45][0-9][0-9][ -]", ftp.banner) && !ereg("^(?i)access denied", ftp.banner) {
+        let ok = 0;
+        let seen = "";
+        for r in ftp.responses {
+          let s = "" + r;
+          if ereg("^[1-5][0-9][0-9][ -]", s) { ok += 1; }
+          seen += (if seen == "" { "" } else { " | " }) + (if s == "" { "no response" } else { s });
+        }
+        if ok < 2 { out = "Only " + ok + " of 2 commands got a valid reply: " + seen; }
+      }
+      out
+    store_as: broken
+
+  - id: report
+    action: match
+    condition: "type_of(broken) == \"string\" && broken != \"\""
+    source: broken
+    pattern: "."
+    on_match:
+      stop: true
+      finding:
+        title: "FTP server does not answer commands"
+        description: "The FTP service sends a greeting but does not answer FTP commands with valid reply codes."
+        remediation: "Check what is listening on this port; repair the FTP daemon or remove the fake service."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{broken}}"

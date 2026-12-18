@@ -1,0 +1,117 @@
+# NetApp Data ONTAP web interface detected (no CVE)
+#
+# NetApp Data ONTAP (storage OS, HTTP management on port 80) identifies itself in the Server header
+# ("NetApp//<version>" or "Data ONTAP/<version>") and serves the OnCommand System Manager GUI under /sysmgr/.
+#
+# Detection (QoD 70, read-only), either branch is enough:
+#   1. GET / answers with a header line containing "NetApp/" or "Data ONTAP/" (the version is read from the Server
+#      header when it has the usual form);
+#   2. GET /sysmgr/SysMgr.html returns HTTP 200 with a "<meta sm_build_version" tag and a reference to
+#      "sysmgr/sysmgr.nocache.js". Control for this branch: a random absent path must not carry both markers, so a
+#      server answering every path with the page is not reported. Headers are global to the server, so branch 1 has no
+#      path control.
+# Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_netapp_data_ontap_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request on the System Manager branch.
+uid: b85b671a-f8ca-45a1-97e9-5b1ff7f985f3
+name: "NetApp Data ONTAP web interface detected"
+description: |
+  The web interface of a NetApp Data ONTAP storage system is reachable from the scanner, which exposes the management portal to this network.
+
+  This check requests / and reports the product when a response header names NetApp or Data ONTAP (the version of the Server header is added to the evidence). When the headers do not, it requests /sysmgr/SysMgr.html and reports the OnCommand System Manager page when it is HTTP 200 and carries the "sm_build_version" meta tag and the "sysmgr/sysmgr.nocache.js" script reference, while a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["netapp", "data-ontap", "storage", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: probe-sysmgr
+    action: http_request
+    method: GET
+    path: "/sysmgr/SysMgr.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hs = "";
+      if r0.status > 0 {
+        for k in r0.headers.keys() {
+          hs += k + ": " + r0.headers[k] + "\n";
+        }
+      }
+      let banner = ereg("(NetApp|Data ONTAP)/", hs);
+      let vm = eregmatch("(?i)server\\s*:\\s*(NetApp|Data ONTAP)//?([0-9P.]+)", hs);
+      let ver = if vm.len() > 2 { vm[2] } else { "unknown" };
+      let b1 = if type_of(r1.body) == "string" { r1.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let page = r1.status == 200 && b1.contains("<meta sm_build_version") && b1.contains("sysmgr/sysmgr.nocache.js");
+      let ctl_page = cb.contains("<meta sm_build_version") && cb.contains("sysmgr/sysmgr.nocache.js");
+      let sysmgr = page && ctl.status > 0 && !ctl_page;
+      #{ ok: banner || sysmgr, how: if banner { "Server header" } else { "System Manager page" }, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NetApp Data ONTAP web interface detected"
+        description: "The HTTP service identified itself as NetApp Data ONTAP in a response header, or served the OnCommand System Manager page while a random absent path did not: the storage management interface is reachable."
+        remediation: "Restrict access to the Data ONTAP web interface to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NetApp Data ONTAP identified by the {{v.how}} (version: {{v.version}})"
+      stop: true

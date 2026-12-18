@@ -1,0 +1,10 @@
+---
+- name: "3com-officeconnect-vpn-firewall-detect — 3Com OfficeConnect VPN Firewall web interface"
+  hosts: threecom_officeconnect_detect
+  gather_facts: false
+  vars:
+    cve_id: "3com-officeconnect-vpn-firewall-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/3com-officeconnect/3com-officeconnect-vpn-firewall-detect.yaml"
+  roles:
+    - common_docker

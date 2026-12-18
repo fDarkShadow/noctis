@@ -1,0 +1,10 @@
+---
+- name: "arkeia-arkeiad — Arkeia arkeiad on TCP 617"
+  hosts: arkeia_arkeiad
+  gather_facts: false
+  vars:
+    cve_id: "arkeia-arkeiad"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/arkeia-arkeiad.yaml"
+  roles:
+    - common_docker

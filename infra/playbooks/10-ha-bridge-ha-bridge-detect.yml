@@ -1,0 +1,10 @@
+---
+- name: "ha-bridge-detect — BWS Systems HA Bridge web interface exposed"
+  hosts: ha_bridge_detect
+  gather_facts: false
+  vars:
+    cve_id: "ha-bridge-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ha-bridge/ha-bridge-detect.yaml"
+  roles:
+    - common_docker

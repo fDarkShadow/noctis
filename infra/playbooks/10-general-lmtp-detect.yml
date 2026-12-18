@@ -1,0 +1,10 @@
+---
+- name: "lmtp-detect — LMTP service on TCP 24"
+  hosts: lmtp_detect
+  gather_facts: false
+  vars:
+    cve_id: "lmtp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/lmtp-detect.yaml"
+  roles:
+    - common_docker

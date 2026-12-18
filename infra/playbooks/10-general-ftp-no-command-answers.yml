@@ -1,0 +1,10 @@
+---
+- name: "FTP no command answers"
+  hosts: ftp_no_cmd
+  gather_facts: false
+  vars:
+    cve_id: "ftp-no-command-answers"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ftp-no-command-answers.yaml"
+  roles:
+    - common_docker
