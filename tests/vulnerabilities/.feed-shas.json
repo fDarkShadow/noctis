@@ -2937,6 +2937,7 @@
   "qnap-qts/CVE-2019-7195.yaml": "6852a27f61effcea5724f0f91fc5f82443c3e48d92ccc4a0205285d766c6694c",
   "qnap-qts/CVE-2023-47218.yaml": "96cb39c8523708370d58fece98e5a6da4f767e920a5d49f42f2edbe2b9d1ae77",
   "qnap-qts/qnap-cgi-heap-overflow-nas-201701-06.yaml": "699745d746d514152c42e732daca6c812eab838dd25a57d0c305d4f5fbf82a25",
+  "qnap-qts/qnap-nas-web-detect.yaml": "e2df25db8aad510ac170769488a16a36c7bed54c977a8bab3140af2b66218549",
   "qnap-qts/qnap-qts-qname-xss.yaml": "c16870b336803c7fa588b90665d3f78d6838a9b9d2036105d485378515d92d21",
   "qnap-qts/user-index-sid-xss.yaml": "3136eb4979bdb12b70ead25879e87f4ea0aa633c442391ef2dd05b2648776da6",
   "qnap-viostor/CVE-2013-0142.yaml": "936951d291496860e382e34f1637d8f7785a6ea97048d9d5f6c32a17e0566119",
