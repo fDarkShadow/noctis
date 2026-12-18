@@ -168,6 +168,7 @@ group "default" {
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arkoon-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
@@ -304,6 +305,7 @@ group "default" {
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
+    "bluecoat-proxysg-console-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -787,6 +789,8 @@ group "default" {
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
+    "echo-service-tcp-mock",
+    "echo-service-udp-mock",
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
@@ -5006,6 +5010,15 @@ target "arkeia-ava-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arkoon-mock" {
+  name       = "arkoon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkoon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkoon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "arris-2307-mock" {
   name       = "arris-2307-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6219,6 +6232,15 @@ target "bluadmin-sqli-mock" {
   context    = "../docker/bluadmin-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluecoat-proxysg-console-mock" {
+  name       = "bluecoat-proxysg-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluecoat-proxysg-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluecoat-proxysg-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10549,6 +10571,22 @@ target "ecava-integraxor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ecava-integraxor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echo-service-tcp-mock" {
+  name       = "echo-service-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echo-service-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echo-service-tcp-mock:${variant}"]
+}
+
+target "echo-service-udp-mock" {
+  name       = "echo-service-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echo-service-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echo-service-udp-mock:${variant}"]
 }
 
 target "eclime-mock" {

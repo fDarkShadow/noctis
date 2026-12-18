@@ -520,6 +520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arkoon-mock
+- arkoon/arkoon-appliance-detect
+
 ## arris-2307-mock
 - arris/arris-2307-unprotected-console
 
@@ -943,6 +946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bluadmin-sqli-mock
 - bluadmin/get-flash-info-ver-sqli
+
+## bluecoat-proxysg-console-mock
+- bluecoat/bluecoat-proxysg-console-detect
 
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
@@ -2422,6 +2428,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
+
+## echo-service-tcp-mock
+- general/echo-service-tcp
+
+## echo-service-udp-mock
+- general/echo-service-udp
 
 ## eclime-mock
 - eclime/CVE-2010-4851
