@@ -1850,6 +1850,7 @@ group "default" {
     "manageengine-admanager-plus-detect-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
+    "manageengine-assetexplorer-detect-mock",
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
@@ -1953,6 +1954,7 @@ group "default" {
     "mintboard-login-xss-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
+    "mitel-enterprise-manager-detect-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -20299,6 +20301,15 @@ target "manageengine-appmgr-schedule-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-assetexplorer-detect-mock" {
+  name       = "manageengine-assetexplorer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-assetexplorer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-assetexplorer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-eventlog-5103-mock" {
   name       = "manageengine-eventlog-5103-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21218,6 +21229,15 @@ target "mitel-awc-vcs-mock" {
   context    = "../docker/mitel-awc-vcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mitel-awc-vcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mitel-enterprise-manager-detect-mock" {
+  name       = "mitel-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitel-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitel-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
