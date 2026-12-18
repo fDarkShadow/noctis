@@ -16,7 +16,10 @@ Every token is 4 ASCII chars followed by an 8-hex-digit value.
            benign probe `echo <word>$((A*B))` and evaluates it the way sh would.
   patched: distcc 3.2rc1+ (compiler whitelist): `sh` is refused. Like a real
            distccd 3.4 (checked by hand), it logs "sh not in ... whitelist"
-           and closes the connection without sending any reply.
+           and closes the connection without sending any reply. The whitelisted
+           compiler `cc` still runs (used by the detection feed).
+  other:   not distcc: the port answers every connection with an SMTP greeting
+           (the detection feed must stay clean).
 """
 import os
 import re
@@ -24,7 +27,8 @@ import socket
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-VULN_MODE = os.environ.get("DISTCC_MODE", "patched") == "vuln"
+MODE = os.environ.get("DISTCC_MODE", "patched")
+VULN_MODE = MODE == "vuln"
 PORT = int(os.environ.get("DISTCC_PORT", "3632"))
 
 ECHO_ARITH = re.compile(r"^echo ([A-Za-z0-9_]*)\$\(\((\d+)\*(\d+)\)\)$")
@@ -72,6 +76,8 @@ def read_job(conn: socket.socket):
 def run_job(argv):
     """Return (status, stderr, stdout) for the job, or None to drop it."""
     if not VULN_MODE:
+        if argv and argv[0] == "cc":
+            return 0, b"", b""  # whitelisted compiler: the job runs
         return None  # compiler whitelist: job refused, connection closed
     if len(argv) >= 3 and argv[0] == "sh" and argv[1] == "-c":
         m = ECHO_ARITH.match(argv[2])
@@ -86,6 +92,10 @@ def run_job(argv):
 def handle(conn: socket.socket) -> None:
     try:
         conn.settimeout(10)
+        if MODE == "other":
+            # not distcc: a line service that answers anything with a text line
+            conn.sendall(b"220 mail ESMTP ready\r\n")
+            return
         argv = read_job(conn)
         result = run_job(argv)
         if result is None:
