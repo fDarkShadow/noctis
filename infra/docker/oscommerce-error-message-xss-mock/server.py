@@ -5,7 +5,7 @@ OSC_MODE:
   vuln     <OSC_DIR>/default.php writes the decoded error_message value unencoded
   patched  the values are HTML-encoded
   echo     every .php path writes error_message unencoded (control must suppress)
-OSC_DIR: forum directory (default: web root)
+OSC_DIR: installation directory (default: web root)
 """
 import html
 import os

@@ -18,7 +18,7 @@ description: |
   osCommerce writes the error_message parameter of its default.php into the output
   without encoding it, which allows reflected cross-site scripting.
 
-  This check requests the page with a error_message value that is a script element carrying a random token,
+  This check requests the page with an error_message value that is a script element carrying a random token,
   and reports the issue when the 200 reply contains the element unchanged. A control request to a page that does
   not exist must not echo it. Nothing is stored on the target.
 cves: []
@@ -94,7 +94,7 @@ steps:
     on_match:
       finding:
         title: "osCommerce error_message parameter cross-site scripting"
-        description: "A GET to default.php with a error_message value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        description: "A GET to default.php with an error_message value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
         remediation: "Update osCommerce to a release that encodes the parameter."
         confidence_delta: 0.45
         qod: 75
