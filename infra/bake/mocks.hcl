@@ -2458,6 +2458,7 @@ group "default" {
     "pcanywhere-data-tcp-mock",
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
+    "pcworx-tcp-detect-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
@@ -2469,6 +2470,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "peplink-balance-webadmin-mock",
     "perl-http-detect-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
@@ -2497,6 +2499,7 @@ group "default" {
     "php-coupon-script-mock",
     "php-fi-mock",
     "php-file-manager-backdoor-mock",
+    "php-file-manager-detect-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
     "php-fusion-1803-mock",
@@ -2598,6 +2601,7 @@ group "default" {
     "phpmyrecipes-viewrecipe-mock",
     "phpmyspace-mock",
     "phpmyvisites-mock",
+    "phpnagios-detect-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -25798,6 +25802,14 @@ target "pccs-mysqladm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pcworx-tcp-detect-mock" {
+  name       = "pcworx-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcworx-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcworx-tcp-detect-mock:${variant}"]
+}
+
 target "pdg-shopping-cart-mock" {
   name       = "pdg-shopping-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25894,6 +25906,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "peplink-balance-webadmin-mock" {
+  name       = "peplink-balance-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/peplink-balance-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/peplink-balance-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "perl-http-detect-mock" {
@@ -26145,6 +26166,15 @@ target "php-file-manager-backdoor-mock" {
   context    = "../docker/php-file-manager-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-file-manager-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-file-manager-detect-mock" {
+  name       = "php-file-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-file-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-file-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27053,6 +27083,15 @@ target "phpmyvisites-mock" {
   context    = "../docker/phpmyvisites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyvisites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpnagios-detect-mock" {
+  name       = "phpnagios-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnagios-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnagios-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
