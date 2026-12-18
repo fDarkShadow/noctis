@@ -1444,6 +1444,7 @@
   "httpdx/httpdx-1-5-space-character-file-disclosure.yaml": "0d70b67160172afd13df16de945e62960cd2f184ac10deefccd0229c7bc6fd8c",
   "httpdx/httpdx-ftp-multiple-buffer-overflow.yaml": "c9fa4513109328b7c8f1908a6c9f15f6e7c3af2271fa87ff0bde35f70e0fa874",
   "huawei-hg659/huawei-hg659-lib-traversal.yaml": "e24d082760ebb905520c33357e8453bc6042fb2116b3985c4c7229e24f06b9b2",
+  "huawei-ibmc/huawei-ibmc-detect.yaml": "33158167b733fdc71377a8eedf2aee12c88e3f5de6f5579e079d83c5b1d4a23a",
   "huawei-vrp/huawei-vrp-telnet-default-credentials.yaml": "17d034ac0eec55b81470a1b25c3a1449785500f9df7966f98b60100b973c08f8",
   "hudson/groovy-console-exposed.yaml": "6d7f3d4ef67d4e37708de8deabe1ea1c045b9944577aa0988be6f11ba92a092a",
   "hugegraph/CVE-2024-27348.yaml": "c45d7553d42004738661b2a6d3b4bcd05b5b7b2aa809644569d45515b9168ab7",
