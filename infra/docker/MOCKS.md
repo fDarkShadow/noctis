@@ -5156,6 +5156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
 
+## keycloak-http-detect-mock
+- keycloak/keycloak-http-detect
+
 ## kf-webserver-mock
 - kf-webserver/kf-webserver-percent00-directory-listing
 
@@ -5250,6 +5253,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
+
+## lantronix-detect-mock
+- lantronix/lantronix-detect
 
 ## lantronix-mock
 - lantronix/CVE-2018-12925
@@ -5495,6 +5501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loxone-default-login-mock
 - loxone/loxone-default-admin-login
+
+## loxone-detect-mock
+- loxone/loxone-miniserver-detect
 
 ## lucee-mock
 - lucee/CVE-2021-21307
