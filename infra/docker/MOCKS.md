@@ -556,6 +556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
 
+## asterisk-guest-mock
+- asterisk/asterisk-sip-guest-access
+
 ## astium-mock
 - astium/CVE-2013-10043
 

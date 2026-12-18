@@ -179,6 +179,7 @@ group "default" {
     "aspupload-mock",
     "assesi-cms-mock",
     "asterisk-2536-mock",
+    "asterisk-guest-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-1437-mock",
@@ -5047,6 +5048,14 @@ target "asterisk-2536-mock" {
   context    = "../docker/asterisk-2536-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asterisk-2536-mock:${variant}"]
+}
+
+target "asterisk-guest-mock" {
+  name       = "asterisk-guest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asterisk-guest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asterisk-guest-mock:${variant}"]
 }
 
 target "astium-mock" {
