@@ -1,0 +1,64 @@
+# Reservo Image Hosting detected — no CVE
+#
+# Reservo Image Hosting (PHP image hosting script) loads its front-end theme from themes/reservo/frontend, which appears in the home page of the web root.
+#
+# Detection (QoD 70): for the web root, GET / must answer 2xx with a reference to themes/reservo/frontend.
+#
+# Ported from OpenVAS/Greenbone NVT gb_reservo_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: a7627cce-252e-48f2-8c4a-a3c56ff581d8
+name: "Reservo Image Hosting detected"
+description: |
+  Reservo Image Hosting, a PHP image hosting web application, is reachable from the scanner. Its home page references the themes/reservo/frontend theme, which identifies the product and shows that the application is exposed to this network.
+
+  For the web root, the test sends one GET request for / and reports the product when the reply is a 2xx page
+  carrying a reference to themes/reservo/frontend. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["reservo", "php", "image-hosting", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: [""]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body.to_lower() } else { "" };
+      #{ hit: page.status >= 200 && page.status < 300 && b.contains("themes/reservo/frontend") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Reservo Image Hosting detected"
+        description: "{{dir}}/ returned the Reservo Image Hosting home page: the product is reachable."
+        remediation: "Restrict access to Reservo Image Hosting to the users who need it and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/ returned a reference to themes/reservo/frontend on port {{port}}"
+      stop: true
