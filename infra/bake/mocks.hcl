@@ -2756,6 +2756,7 @@ group "default" {
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
+    "qotd-detect-mock",
     "qotd-udp-detect-mock",
     "quagga-vty-mock",
     "quantum-mock",
@@ -2885,6 +2886,7 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
@@ -2895,6 +2897,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "scm-files-mock",
     "screenconnect-mock",
@@ -3039,6 +3042,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
@@ -3349,6 +3353,7 @@ group "default" {
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
@@ -28505,6 +28510,14 @@ target "qnap-viostor-0143-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qotd-detect-mock" {
+  name       = "qotd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qotd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qotd-detect-mock:${variant}"]
+}
+
 target "qotd-udp-detect-mock" {
   name       = "qotd-udp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29653,6 +29666,14 @@ target "sap-diag-detect-mock" {
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
+target "sap-message-server-detect-mock" {
+  name       = "sap-message-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-message-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-message-server-detect-mock:${variant}"]
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29739,6 +29760,15 @@ target "sawmill-users-cfg-mock" {
   context    = "../docker/sawmill-users-cfg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "schneider-modicon-m340-detect-mock" {
+  name       = "schneider-modicon-m340-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-modicon-m340-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-modicon-m340-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31024,6 +31054,15 @@ target "softbiz-classifieds-mock" {
   context    = "../docker/softbiz-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softnas-cloud-detect-mock" {
+  name       = "softnas-cloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softnas-cloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softnas-cloud-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33802,6 +33841,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "unraid-detect-mock" {
+  name       = "unraid-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unraid-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unraid-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "unraid-mock" {

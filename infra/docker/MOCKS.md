@@ -8472,6 +8472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
 
+## qotd-detect-mock
+- qotd/qotd-detect-tcp
+
 ## qotd-udp-detect-mock
 - general/qotd-udp-detect
 
@@ -8881,6 +8884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 
+## sap-message-server-detect-mock
+- sap-message-server/sap-message-server-detect
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
@@ -8911,6 +8917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sawmill-users-cfg-mock
 - sawmill/sawmill-users-cfg-disclosure
+
+## schneider-modicon-m340-detect-mock
+- schneider-modicon/modicon-m340-detect
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
@@ -9357,6 +9366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## softbiz-classifieds-mock
 - softbiz-classifieds/CVE-2008-6325
+
+## softnas-cloud-detect-mock
+- softnas/softnas-cloud-detect
 
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
@@ -10315,6 +10327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
+
+## unraid-detect-mock
+- unraid/unraid-detect
 
 ## unraid-mock
 - unraid/CVE-2020-5847

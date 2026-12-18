@@ -1,0 +1,10 @@
+---
+- name: "qotd-detect-tcp — Quote of the Day on TCP 17"
+  hosts: qotd_detect
+  gather_facts: false
+  vars:
+    cve_id: "qotd-detect-tcp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qotd/qotd-detect-tcp.yaml"
+  roles:
+    - common_docker
