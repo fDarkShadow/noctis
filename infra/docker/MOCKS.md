@@ -2267,6 +2267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dhcart-mock
 - dhcart/CVE-2008-6297
 
+## dialup-admin-detect-mock
+- dialup-admin/dialup-admin-detect
+
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
