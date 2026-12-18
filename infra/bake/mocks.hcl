@@ -2006,6 +2006,7 @@ group "default" {
     "moxa-awk-detect-mock",
     "moxa-awk-mock",
     "moxa-edr-810-mock",
+    "moxa-edr-detect-mock",
     "moxa-edr-mock",
     "moxa-iologik-detect-mock",
     "moxa-mxview-detect-mock",
@@ -21703,6 +21704,15 @@ target "moxa-edr-810-mock" {
   context    = "../docker/moxa-edr-810-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-810-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-detect-mock" {
+  name       = "moxa-edr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

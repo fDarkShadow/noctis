@@ -1,0 +1,10 @@
+---
+- name: "moxa-edr-detect — Moxa EDR industrial secure router web interface detection"
+  hosts: moxa_edr_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "moxa-edr-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-edr/moxa-edr-detect.yaml"
+  roles:
+    - common_docker
