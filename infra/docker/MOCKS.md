@@ -6136,6 +6136,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-awk-8725-mock
 - moxa-awk/CVE-2016-8725
 
+## moxa-awk-detect-mock
+- moxa-awk/moxa-awk-detect
+
 ## moxa-awk-mock
 - moxa-awk/CVE-2016-8722
 
