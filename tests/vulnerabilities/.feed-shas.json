@@ -304,7 +304,7 @@
   "balero-cms/balero-cms-admin-counter-cookie-xss.yaml": "e01ae39ce3d360fd94749909ce0fba02ef6b547441a624f63abd85a8eeb785c8",
   "barracuda-esg/CVE-2023-2868.yaml": "3f3b7f60d427f5ed0166b66e80331476a349b3bb34ed92876eb0213916cd247a",
   "barracuda/CVE-2010-20109.yaml": "2ec07c4c1fa0ce832691f460d99b949cabc16be985a78cdfa276e035ced0c113",
-  "barracuda/barracuda-waf-detect.yaml": "1580d4738d62ff79726ebcf4e92fb6334afef7311f0c5b75da34dd88756c0d46",
+  "barracuda/barracuda-waf-detect.yaml": "b265ffead99d2a4c53e49091761c645a3d33056e724b0b066cf897b9f8532545",
   "barracuda/barracuda-web-filter-detect.yaml": "e568b15f651d9312634c074cab34267aeb4ff9ae7dd8601a762c01340a5c8991",
   "basilic/basilic-diff-php-command-injection.yaml": "5a057b4ab508b972601df359c9812cb4ec3184ddd5fe5cffcdccc6333cbd0de4",
   "basilix/CVE-2001-1045.yaml": "fdebcf9d18e74c2a6225ed0e24c3514b3a87d0b4040178cf5dc1b20d6db736e3",

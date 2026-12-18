@@ -7,6 +7,7 @@ BARRACUDA_WAF_MODE
   vuln     the page carries the markers
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
+  vuln_alt the page uses the second layout (<span>Barracuda</span> + a=bws_product)
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -17,6 +18,8 @@ from mocklib import serve
 
 MODE = os.environ.get("BARRACUDA_WAF_MODE", "patched")
 PAGE = "<html><head><title>Barracuda Web Application Firewall - Login</title></head><body><span>Barracuda</span></body></html>"
+
+PAGE_ALT = '<html><head><title>Login</title></head><body><span>Barracuda</span><a href="/cgi-mod/index.cgi?a=bws_product">x</a></body></html>'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -38,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/cgi-mod/index.cgi":
             if MODE == "vuln":
                 return self._send(200, PAGE)
+            if MODE == "vuln_alt":
+                return self._send(200, PAGE_ALT)
             if MODE == "partial":
                 return self._send(200, "<html><head><title>Welcome</title></head></html>")
         self._send(404, "Not found")

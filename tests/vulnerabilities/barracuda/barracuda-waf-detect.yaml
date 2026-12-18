@@ -2,8 +2,9 @@
 #
 # The Barracuda Web Application Firewall serves a web interface at /cgi-mod/index.cgi whose page title names the product.
 #
-# Detection (QoD 70, read-only): GET /cgi-mod/index.cgi must return HTTP 200 with "<title>Barracuda Web Application Firewall". Control: a random absent path must
-# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# Detection (QoD 70, read-only): GET /cgi-mod/index.cgi must return HTTP 200 with "<title>Barracuda Web Application Firewall", or with both
+# "<span>Barracuda</span>" and "a=bws_product" (second page layout). Control: a random absent path must
+# not carry either marker set (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_barracuda_web_application_firewall_http_detect.nasl (GPL-2.0-only);
@@ -13,7 +14,7 @@ name: "Barracuda Web Application Firewall Detection"
 description: |
   Detects the Barracuda Web Application Firewall management web interface by its login page title.
 
-  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries "<title>Barracuda Web Application Firewall", while a request
+  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 and carries "<title>Barracuda Web Application Firewall" (or the "<span>Barracuda</span>" and "a=bws_product" markers of the second layout), while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
@@ -67,7 +68,9 @@ steps:
     code: |
       let b = if type_of(r.body) == "string" { r.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      #{ ok: r.status == 200 && b.contains("<title>Barracuda Web Application Firewall") && ctl.status > 0 && !(c.contains("<title>Barracuda Web Application Firewall")) }
+      let hit = b.contains("<title>Barracuda Web Application Firewall") || (b.contains("<span>Barracuda</span>") && b.contains("a=bws_product"));
+      let chit = c.contains("<title>Barracuda Web Application Firewall") || (c.contains("<span>Barracuda</span>") && c.contains("a=bws_product"));
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !chit }
 
   - id: report
     action: match
