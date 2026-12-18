@@ -1488,6 +1488,7 @@ group "default" {
     "jboss-invoker-mock",
     "jboss-mock",
     "jboss-on-3737-mock",
+    "jdwp-detect-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -17009,6 +17010,14 @@ target "jboss-on-3737-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jboss-on-3737-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jdwp-detect-mock" {
+  name       = "jdwp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jdwp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jdwp-detect-mock:${variant}"]
 }
 
 target "jenkins-0792-mock" {
