@@ -242,6 +242,7 @@ group "default" {
     "avocent-kvm-default-credentials-mock",
     "avotus-mm-mock",
     "avtech-avc787-login-mock",
+    "avtech-detect-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
     "avtech-verifycode-mock",
@@ -5710,6 +5711,15 @@ target "avtech-avc787-login-mock" {
   context    = "../docker/avtech-avc787-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-avc787-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-detect-mock" {
+  name       = "avtech-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

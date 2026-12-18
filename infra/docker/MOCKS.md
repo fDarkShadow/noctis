@@ -751,6 +751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
+## avtech-detect-mock
+- avtech/avtech-device-detect
+
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
 
