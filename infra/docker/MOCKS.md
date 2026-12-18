@@ -4231,6 +4231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icewarp-55507-mock
 - icewarp/webmail-pda-raw-phpinfo
 
+## icewarp-detect-mock
+- icewarp/icewarp-detect
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 

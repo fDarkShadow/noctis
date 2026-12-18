@@ -1501,6 +1501,7 @@
   "ibproarcade/CVE-2004-1430.yaml": "feebfc6d9d1138e50450409889ba3b88bef331eb2801bf24dfeb4081a4333f31",
   "ibsng/ibsng-show-multistr-xss.yaml": "233b73cc998dadc6021cfe88bf2ed7dfde4306e74ec8b597001387e2ea1af8d6",
   "icehrm/icehrm-login-key-xss.yaml": "42b9cfb41771938ef8a195fb26808cef01d7256d22c134bbd94e680165b9b9ea",
+  "icewarp/icewarp-detect.yaml": "90e36d3d257a16e85951c0f31e27f87f182f7db73308be42afae44a09065faf0",
   "icewarp/icewarp-webmail-xxe-file-disclosure.yaml": "a1a337f67f493cbbd17b9a026ad7ae30d3a2e506a40c0e16674d51299b8dfa68",
   "icewarp/webmail-info-disclosure.yaml": "7f105d8c353544b8c68bcde1c33b90ae63026678e31009c2024efd06291cfe8b",
   "icewarp/webmail-pda-raw-phpinfo.yaml": "a51fbb429103aa809f10ca716c1dab032e2973c0ab351ad61ed8326798bfea58",
