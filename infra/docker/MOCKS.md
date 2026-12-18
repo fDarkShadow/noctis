@@ -9390,6 +9390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snmpxdmid-mock
 - solaris/CVE-2001-0236
 
+## snom-http-mock
+- snom/snom-http-detect
+
 ## snort-report-mock
 - snort-report/CVE-2011-10017
 
