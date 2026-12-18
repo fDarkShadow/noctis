@@ -2601,6 +2601,7 @@ group "default" {
     "phpmyrecipes-viewrecipe-mock",
     "phpmyspace-mock",
     "phpmyvisites-mock",
+    "phpnagios-detect-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -27081,6 +27082,15 @@ target "phpmyvisites-mock" {
   context    = "../docker/phpmyvisites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyvisites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpnagios-detect-mock" {
+  name       = "phpnagios-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnagios-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnagios-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
