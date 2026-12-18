@@ -1417,6 +1417,7 @@ group "default" {
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
+    "indusoft-web-studio-detect-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -2984,6 +2985,7 @@ group "default" {
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
+    "simatic-scalance-http-detect-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
@@ -3327,6 +3329,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tridium-niagara-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -16567,6 +16570,15 @@ target "includer-mock" {
   context    = "../docker/includer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/includer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "indusoft-web-studio-detect-mock" {
+  name       = "indusoft-web-studio-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/indusoft-web-studio-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/indusoft-web-studio-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30554,6 +30566,15 @@ target "silverstripe-dev-build-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simatic-scalance-http-detect-mock" {
+  name       = "simatic-scalance-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simatic-scalance-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simatic-scalance-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-ads-manager-mock" {
   name       = "simple-ads-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33620,6 +33641,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tridium-niagara-detect-mock" {
+  name       = "tridium-niagara-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tridium-niagara-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

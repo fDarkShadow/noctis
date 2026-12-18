@@ -1,0 +1,107 @@
+# Siemens SIMATIC SCALANCE web interface detected (no CVE)
+#
+# Siemens SCALANCE network devices serve a web management interface that announces itself with a "Logon to SCALANCE" page title, a Digest authentication realm naming SCALANCE, or a main.mwp device description.
+#
+# Detection (QoD 70, read-only): GET / and GET /main.mwp?op=2 are requested. The device is reported when the
+# root page is titled "Logon to SCALANCE", when its WWW-Authenticate header carries a Digest realm starting with
+# "SCALANCE ", or when /main.mwp?op=2 holds deviceType="SCALANCE ..." while the root page says "The WEB Management
+# requires". Control: for the page branches a random absent path must not carry the title or that text (a server
+# answering every path alike is not reported); the Digest realm needs no control, a protected device sends it on
+# every path. Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_simatic_scalance_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request; the model is not extracted.
+uid: 015e3c77-c2f4-419c-8b45-c25ade414f68
+name: "Siemens SIMATIC SCALANCE web interface detected"
+description: |
+  Detects the web management interface of a Siemens SIMATIC SCALANCE network device.
+
+  This check requests the root page and /main.mwp?op=2 and reports the product when the root page is titled "Logon to SCALANCE", when the Digest authentication realm starts with "SCALANCE ", or when the main.mwp page describes a SCALANCE device while the root page mentions "The WEB Management requires". For the page branches, a request for a random absent path must not return the same page. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["siemens", "scalance", "simatic", "ics", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-dev
+    action: set_var
+    var_name: dev
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: device
+    action: http_request
+    method: GET
+    path: "/main.mwp?op=2"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: dev
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let d = if type_of(dev.body) == "string" { dev.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let h = if type_of(r.headers) == "map" && r.headers.contains("www-authenticate") { "" + r.headers["www-authenticate"] } else { "" };
+      let page = b.contains("<title>Logon to SCALANCE") || (d.contains("deviceType=\"SCALANCE ") && b.contains("The WEB Management requires"));
+      let realm = h.contains("Digest realm=\"SCALANCE ");
+      let chit = c.contains("<title>Logon to SCALANCE") || c.contains("The WEB Management requires");
+      #{ ok: r.status > 0 && (realm || (page && ctl.status > 0 && !chit)) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Siemens SIMATIC SCALANCE web interface detected"
+        description: "The web interface carried the SCALANCE logon page, Digest realm or device description, while a random absent path did not: the device web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / or /main.mwp?op=2 carried a SCALANCE marker; a random absent path did not (page branches)"
+      stop: true

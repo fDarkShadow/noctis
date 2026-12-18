@@ -4380,6 +4380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## indusoft-web-studio-detect-mock
+- schneider-indusoft/indusoft-web-studio-detect
+
 ## infoblox-netmri-detect-mock
 - infoblox-netmri/infoblox-netmri-detect
 
@@ -9187,6 +9190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstripe-dev-build-mock
 - silverstripe/dev-build-path-disclosure
 
+## simatic-scalance-http-detect-mock
+- siemens-scalance/simatic-scalance-http-detect
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
@@ -10241,6 +10247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
+
+## tridium-niagara-detect-mock
+- tridium-niagara/tridium-niagara-detect
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
