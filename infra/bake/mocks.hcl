@@ -1131,6 +1131,7 @@ group "default" {
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
     "gw-security-camera-default-mock",
+    "ha-bridge-detect-mock",
     "ha-bridge-mock",
     "habari-config-path-mock",
     "habari-mock",
@@ -13689,6 +13690,15 @@ target "gw-security-camera-default-mock" {
   context    = "../docker/gw-security-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gw-security-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ha-bridge-detect-mock" {
+  name       = "ha-bridge-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ha-bridge-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ha-bridge-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

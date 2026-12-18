@@ -1263,6 +1263,7 @@
   "guppy/CVE-2005-2853.yaml": "0050a3d89517d17d6c595b5e7ce6eed84829d28a66ee40e467a4f05698e7321a",
   "gw-security/gw-security-camera-default-credentials.yaml": "baf52c829a141de5429f32c5496bf6f0c8b0083a31b517068826c8bf3968c645",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
+  "ha-bridge/ha-bridge-detect.yaml": "6d25329518dd11d69ed9d1b74463028db43a3e34ce08a37385431b44588208fc",
   "habari/habari-config-php-path-disclosure.yaml": "950c37ac9f6e97c62d1b75debaaa61010f2916ef4e0f66dee62bf26bcb0dde54",
   "habari/habari-mult-vuln-2010.yaml": "9e6d356cd9e3d416a45c6ccc55f40ba3ef8727c788383d83951df79a7ef7dfe5",
   "hacker-defender/hacker-defender-backdoor.yaml": "01fba290ace1a278d8ca1e2be11e47186454afbb01aeabb29de642eb1bce976a",
