@@ -8416,6 +8416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## punbb-install-xss-mock
 - punbb/install-xss-version
 
+## puppet-enterprise-detect-mock
+- puppet-enterprise/puppet-enterprise-detect
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
