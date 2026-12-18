@@ -44,6 +44,7 @@
   "actualanalyzer/actualanalyzer-lite-ant-cookie-rce.yaml": "670f64b599d3e9872686a8e238c00c13d8e0a17ee63c5ac8a1f2e6a5e4e2b847",
   "acute-control-panel/CVE-2009-1247.yaml": "d7f23bbab75054e12aeefc8b54e8261eed9da65d6c51e29fa627a3bcbcb1f10f",
   "ad-manager-pro/ad-manager-pro-advertiser-xss.yaml": "73e1325078fee9c685aa14358308ea3bd4addc4c9bbfc126fb65f998a4c0a304",
+  "adaptbb/adaptbb-detect.yaml": "db4a2a0fab292a04ab04a7ce9ba8f9d5419ff8926eca89c7884f06d80462369b",
   "adaptbb/adaptbb-profile-box-code-injection.yaml": "63e1ac2a99925db9dd86a411d53f145b19773e1013fe44242a499b5386d4a843",
   "adaptcms/CVE-2009-0526.yaml": "766e8a82db0a5ab2f478516ec5ac7e9269c80eb55c14be7cd623b6926368b463",
   "adaptcms/CVE-2010-2618.yaml": "9bde3cb460a3a265ad3ec66daa595a8d351bd39d478645109091a55309b6e49e",

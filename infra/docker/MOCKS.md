@@ -140,6 +140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
+## adaptbb-detect-mock
+- adaptbb/adaptbb-detect
+
 ## adaptcms-mock
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
