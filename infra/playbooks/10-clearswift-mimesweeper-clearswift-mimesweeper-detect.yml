@@ -1,0 +1,10 @@
+---
+- name: "Clearswift MIMEsweeper manager console detection"
+  hosts: clearswift_mimesweeper
+  gather_facts: false
+  vars:
+    cve_id: "clearswift-mimesweeper-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clearswift-mimesweeper/clearswift-mimesweeper-detect.yaml"
+  roles:
+    - common_docker

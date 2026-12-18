@@ -452,6 +452,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "clearswift-mimesweeper-mock",
     "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -7550,6 +7551,15 @@ target "clearsite-mock" {
   context    = "../docker/clearsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clearsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clearswift-mimesweeper-mock" {
+  name       = "clearswift-mimesweeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearswift-mimesweeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearswift-mimesweeper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
