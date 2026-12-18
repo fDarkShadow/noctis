@@ -4598,6 +4598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jaow-add-ons-mock
 - jaow/jaow-add-ons-xss
 
+## jasig-cas-detect-mock
+- jasig-cas/jasig-cas-detect
+
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
