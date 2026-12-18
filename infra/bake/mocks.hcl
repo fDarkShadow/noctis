@@ -93,6 +93,7 @@ group "default" {
     "alienvault-ossim-tele-compress-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
+    "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
@@ -4283,6 +4284,15 @@ target "allegro-rompager-mock" {
   context    = "../docker/allegro-rompager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allegro-rompager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allocpsa-sessid-xss-mock" {
+  name       = "allocpsa-sessid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allocpsa-sessid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allocpsa-sessid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
