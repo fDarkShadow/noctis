@@ -1301,6 +1301,7 @@ group "default" {
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
+    "hp-printer-detect-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
@@ -1351,6 +1352,8 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-db2-das-detect-mock",
     "ibm-director-mock",
+    "ibm-endpoint-manager-mdm-detect-mock",
+    "ibm-flashsystem-detect-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
@@ -1359,6 +1362,8 @@ group "default" {
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
+    "ibm-security-network-protection-detect-mock",
+    "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-wcm-0714-mock",
@@ -15336,6 +15341,15 @@ target "hp-power-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-printer-detect-mock" {
+  name       = "hp-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-printer-pjl-mock" {
   name       = "hp-printer-pjl-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15782,6 +15796,24 @@ target "ibm-director-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-endpoint-manager-mdm-detect-mock" {
+  name       = "ibm-endpoint-manager-mdm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-endpoint-manager-mdm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-endpoint-manager-mdm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-flashsystem-detect-mock" {
+  name       = "ibm-flashsystem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-flashsystem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-flashsystem-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-gcm-default-credentials-mock" {
   name       = "ibm-gcm-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15851,6 +15883,24 @@ target "ibm-sametime-4747-mock" {
   context    = "../docker/ibm-sametime-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-security-network-protection-detect-mock" {
+  name       = "ibm-security-network-protection-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-security-network-protection-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-storwize-detect-mock" {
+  name       = "ibm-storwize-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-storwize-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-storwize-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
