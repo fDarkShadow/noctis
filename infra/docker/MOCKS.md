@@ -3972,6 +3972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jhttpd-traversal-mock
 - jhttpd/jhttpd-directory-traversal
 
+## jibble-web-server-mock
+- jibble-web-server/jibble-web-server-1-0
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 

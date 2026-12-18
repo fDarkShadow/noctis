@@ -1279,6 +1279,7 @@ group "default" {
     "jetty-webinf-mock",
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
+    "jibble-web-server-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -14896,6 +14897,15 @@ target "jhttpd-traversal-mock" {
   context    = "../docker/jhttpd-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jhttpd-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jibble-web-server-mock" {
+  name       = "jibble-web-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jibble-web-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jibble-web-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
