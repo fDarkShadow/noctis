@@ -2498,6 +2498,7 @@
   "opensso/sun-access-manager-opensso-apr11.yaml": "6b8f913e5054757d5ff86b60b2263a8cfdeeaa75fd2e8b9eca8f2893f3e6c403",
   "openstage-sip/openstage-sip-default-credentials.yaml": "8896908dcaaef901ad5da6523826385f1744cd0b8c9d90fa31341da2104e00c0",
   "opentaps/opentaps-default-credentials.yaml": "46193773265b6c478fc269c12b2b4f5bb5048befc0303dbf9b4beb2277db63ba",
+  "opentext-firstclass/firstclass-http-detect.yaml": "8ebde21c01470a65adc5e8614abd4c7306061e39459b22a1dbb1016c101a00a1",
   "openurgence-vaccin/CVE-2010-1466.yaml": "ca777451c05b9c53de6ac442668b6565cfee208da96f20c0b36583dd50b6635c",
   "openurgence-vaccin/CVE-2010-1467.yaml": "cfb45a069f20f15c6b4510d475242faa4c3572f822d9dd57f25a91f2295eac18",
   "openvpn/openvpn-as-detect.yaml": "7ba93872a57453b8501b21a8f26fe7c052167ead057ac1c37890db539f39e743",

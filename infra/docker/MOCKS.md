@@ -3328,6 +3328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 
+## firstclass-http-detect-mock
+- opentext-firstclass/firstclass-http-detect
+
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 
