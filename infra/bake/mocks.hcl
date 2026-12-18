@@ -624,6 +624,7 @@ group "default" {
     "db4web-mock",
     "db4web-relay-mock",
     "dbman-mock",
+    "dcerpc-epmapper-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
     "dd-wrt-info-live-mock",
@@ -9100,6 +9101,14 @@ target "dbman-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dbman-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dcerpc-epmapper-mock" {
+  name       = "dcerpc-epmapper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcerpc-epmapper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcerpc-epmapper-mock:${variant}"]
 }
 
 target "dcp-portal-2511-mock" {
