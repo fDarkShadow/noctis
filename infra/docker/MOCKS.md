@@ -5156,6 +5156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
 
+## kerberos-tcp-detect-mock
+- general/kerberos-kdc-detect-tcp
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 
@@ -5278,6 +5281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 
+## laravel-http-detect-mock
+- laravel/laravel-http-detect
+
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
@@ -5314,6 +5320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## libupnp-detect-mock
+- libupnp/libupnp-detect
 
 ## libupnp-mock
 - libupnp/CVE-2016-6255
@@ -5413,6 +5422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
+
+## live555-http-detect-mock
+- live555/live555-http-detect
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148
@@ -5586,6 +5598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
+
+## mako-detect-mock
+- mako-server/mako-server-detect
 
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce
