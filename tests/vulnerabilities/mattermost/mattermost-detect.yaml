@@ -1,0 +1,154 @@
+# Mattermost server web interface detected (no CVE)
+#
+# The Mattermost team-chat server serves its single-page application on / (or under /mattermost). The page carries the title
+# "Mattermost" with a "Mattermost" application-name meta tag, or one of the Mattermost no-JavaScript / cannot-connect messages.
+#
+# Detection (QoD 70, read-only): GET / and /mattermost/ must return HTTP 200 with one of those markers. The build number is
+# read from /api/v4/config/client?format=old (fallback /api/v3/users/initial_load) when disclosed and added to the evidence.
+# No absent-path control: Mattermost serves its application shell for unknown routes, so a control would hide real servers.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mattermost_server_http_detect.nasl (GPL-2.0-only);
+# improvement: the markers are only trusted on an HTTP 200 reply.
+uid: e14a9927-d15e-490f-a2f9-3e723597ed62
+name: "Mattermost server web interface detected"
+description: |
+  A Mattermost team-collaboration server is reachable from the scanner, which exposes the chat portal to this network.
+
+  This check requests / and /mattermost/ and reports the product when the reply is HTTP 200 and carries the Mattermost page title with its application-name tag, or one of the Mattermost no-JavaScript or connection-error messages. The build number is read from the client configuration API when the server discloses it. Only GET requests are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["mattermost", "chat", "collaboration", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: ""}
+
+  - id: probe-r0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: init-v40
+    action: set_var
+    var_name: v40
+    var_value: {status: 0, body: ""}
+
+  - id: probe-v40
+    action: http_request
+    method: GET
+    path: "/api/v4/config/client?format=old"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: v40
+
+  - id: init-v30
+    action: set_var
+    var_name: v30
+    var_value: {status: 0, body: ""}
+
+  - id: probe-v30
+    action: http_request
+    method: GET
+    path: "/api/v3/users/initial_load"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: v30
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: ""}
+
+  - id: probe-r1
+    action: http_request
+    method: GET
+    path: "/mattermost/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: init-v41
+    action: set_var
+    var_name: v41
+    var_value: {status: 0, body: ""}
+
+  - id: probe-v41
+    action: http_request
+    method: GET
+    path: "/mattermost/api/v4/config/client?format=old"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: v41
+
+  - id: init-v31
+    action: set_var
+    var_name: v31
+    var_value: {status: 0, body: ""}
+
+  - id: probe-v31
+    action: http_request
+    method: GET
+    path: "/mattermost/api/v3/users/initial_load"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: v31
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let hit0 = r0.status == 200 && ((b0.contains("<title>Mattermost</title>") && (b0.contains("content=Mattermost>") || b0.contains("content='Mattermost'>"))) || b0.contains("To use Mattermost, please enable JavaScript.") || b0.contains("<h2>Cannot connect to Mattermost</h2>") || b0.contains("re having trouble connecting to Mattermost. If refreshing this page (Ctrl+R or Command+R) does not work, please verify that your computer is connected to the internet."));
+      let bn0 = if type_of(v40.body) == "string" { v40.body } else { "" };
+      let bm0 = if type_of(v30.body) == "string" { v30.body } else { "" };
+      let m0 = eregmatch("\",\"BuildNumber\":\"([^\"]+)\",\"", bn0);
+      let n0 = eregmatch("\",\"BuildNumber\":\"([^\"]+)\",\"", bm0);
+      let ver0 = if m0.len() > 1 { m0[1] } else if n0.len() > 1 { n0[1] } else { "unknown" };
+      let b1 = if type_of(r1.body) == "string" { r1.body } else { "" };
+      let hit1 = r1.status == 200 && ((b1.contains("<title>Mattermost</title>") && (b1.contains("content=Mattermost>") || b1.contains("content='Mattermost'>"))) || b1.contains("To use Mattermost, please enable JavaScript.") || b1.contains("<h2>Cannot connect to Mattermost</h2>") || b1.contains("re having trouble connecting to Mattermost. If refreshing this page (Ctrl+R or Command+R) does not work, please verify that your computer is connected to the internet."));
+      let bn1 = if type_of(v41.body) == "string" { v41.body } else { "" };
+      let bm1 = if type_of(v31.body) == "string" { v31.body } else { "" };
+      let m1 = eregmatch("\",\"BuildNumber\":\"([^\"]+)\",\"", bn1);
+      let n1 = eregmatch("\",\"BuildNumber\":\"([^\"]+)\",\"", bm1);
+      let ver1 = if m1.len() > 1 { m1[1] } else if n1.len() > 1 { n1[1] } else { "unknown" };
+      let ok = hit0 || hit1;
+      let ver = if hit0 { ver0 } else { ver1 };
+      let where = if hit0 { "/" } else { "/mattermost/" };
+      #{ ok: ok, version: ver, where: where }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Mattermost server web interface detected"
+        description: "The Mattermost application page was served: a Mattermost server is reachable."
+        remediation: "Restrict access to the Mattermost server to the networks that need it and keep it on a supported release."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Mattermost page at {{v.where}}; build: {{v.version}}"
+      stop: true
