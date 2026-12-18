@@ -2810,6 +2810,7 @@ group "default" {
     "revsense-mock",
     "rezervi-mock",
     "rhinos-mock",
+    "riak-pb-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -28955,6 +28956,14 @@ target "rhinos-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rhinos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riak-pb-detect-mock" {
+  name       = "riak-pb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riak-pb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riak-pb-detect-mock:${variant}"]
 }
 
 target "riello-netman-204-mock" {
