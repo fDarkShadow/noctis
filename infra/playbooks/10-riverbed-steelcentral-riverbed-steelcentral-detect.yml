@@ -1,0 +1,10 @@
+---
+- name: "riverbed-steelcentral-detect — Riverbed SteelCentral web interface detection"
+  hosts: riverbed_detect
+  gather_facts: false
+  vars:
+    cve_id: "riverbed-steelcentral-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/riverbed-steelcentral/riverbed-steelcentral-detect.yaml"
+  roles:
+    - common_docker

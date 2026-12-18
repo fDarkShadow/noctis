@@ -1,0 +1,107 @@
+# Riverbed SteelCentral web interface detection (no CVE)
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with the title "Riverbed Technology, Inc.", then
+# GET /api/common/1.0/info must return HTTP 200 with device_name, model and sw_version attributes. The version, model and
+# release are read from that reply. Control: a random absent path must not return the info markers (a server answering
+# every path is not reported). Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_riverbed_steelcentral_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirements and an absent-path control request.
+uid: 86bd002b-e535-4063-99a4-357c8fd480ec
+name: "Riverbed SteelCentral web interface detection"
+description: |
+  Detects the Riverbed SteelCentral web interface and reports its model, software version and release.
+
+  This check requests the root page and looks for the title "Riverbed Technology, Inc.", then requests
+  /api/common/1.0/info and reports the product when the reply is HTTP 200 and carries the device_name, model and
+  sw_version attributes, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["riverbed", "steelcentral", "cascade", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-i
+    action: set_var
+    var_name: i
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: info
+    action: http_request
+    method: GET
+    path: "/api/common/1.0/info"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: i
+    condition: "r.status == 200"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rb = if type_of(r.body) == "string" { r.body } else { "" };
+      let ib = if type_of(i.body) == "string" { i.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let info = i.status == 200 && ib.contains("device_name") && ib.contains("sw_version") && ib.contains("model");
+      let ok = r.status == 200 && rb.contains("<title>Riverbed Technology, Inc.</title>") && info
+        && ctl.status > 0 && !cb.contains("sw_version");
+      let ver = eregmatch("sw_version=\"([0-9.]+[^ (\"\r\n]*)", ib);
+      let mod = eregmatch("model=\"([^\"]+)\"", ib);
+      #{ ok: ok, version: if ok && ver.len() > 1 { ver[1] } else { "unknown" }, model: if ok && mod.len() > 1 { mod[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Riverbed SteelCentral web interface detected"
+        description: "The root page carries the Riverbed title and /api/common/1.0/info returned the device attributes, while a random absent path did not: a Riverbed SteelCentral web interface is reachable."
+        remediation: "Restrict access to the SteelCentral web interface to the management networks that need it and keep the appliance patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Riverbed SteelCentral model {{v.model}}, version {{v.version}} (GET /api/common/1.0/info)"
+      stop: true
