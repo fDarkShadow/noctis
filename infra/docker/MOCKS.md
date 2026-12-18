@@ -5717,6 +5717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-eventlog-6038-mock
 - manageengine/eventlog-analyzer-agenthandler-table-disclosure
 
+## manageengine-firewall-analyzer-detect-mock
+- manageengine/manageengine-firewall-analyzer-detect
+
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
@@ -5737,6 +5740,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
+
+## manageengine-sdp-msp-detect-mock
+- manageengine/servicedesk-plus-msp-detect
 
 ## manageengine-secmgr-store-mock
 - manageengine/manageengine-security-manager-plus-store-traversal
@@ -5915,6 +5921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microfocus-obr-22502-mock
 - microfocus-obr/CVE-2021-22502
+
+## microfocus-smg-detect-mock
+- microfocus-smg/microfocus-smg-detect
 
 ## microsoft-exchange-owa-detect-mock
 - exchange/microsoft-exchange-owa-detect
@@ -6154,6 +6163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-awk-8725-mock
 - moxa-awk/CVE-2016-8725
 
+## moxa-awk-detect-mock
+- moxa-awk/moxa-awk-detect
+
 ## moxa-awk-mock
 - moxa-awk/CVE-2016-8722
 
@@ -6162,6 +6174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
+
+## moxa-iologik-detect-mock
+- moxa-iologik/moxa-iologik-detect
 
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
