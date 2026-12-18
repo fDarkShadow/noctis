@@ -761,6 +761,7 @@ group "default" {
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
     "dlink-dcs-9517-mock",
+    "dlink-dcs-detect-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
     "dlink-dir-session-cgi-mock",
@@ -10427,6 +10428,15 @@ target "dlink-dcs-9517-mock" {
   context    = "../docker/dlink-dcs-9517-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dcs-9517-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dcs-detect-mock" {
+  name       = "dlink-dcs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dcs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dcs-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
