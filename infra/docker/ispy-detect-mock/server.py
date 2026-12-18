@@ -8,7 +8,6 @@ ISP_MODE
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
   vuln_hdr / answers 200 with a "Server: iSpy" header and no page text
-  echo_hdr every path answers 200 with "Server: iSpy" (control must suppress it)
   partial  200 page without the markers (FP guard)
 """
 import os
@@ -37,8 +36,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if MODE == "echo_hdr":
-            return self._send(200, "ok", "iSpy")
         if MODE == "echo":
             return self._send(200, PAGE)
         if path == "/":

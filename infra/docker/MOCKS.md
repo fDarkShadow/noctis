@@ -4375,7 +4375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ingress-nginx/CVE-2025-1974
 
 ## inim-smartlan-detect-mock
-- inim-smartlan/inim-smartlan-detect
+- inim/inim-smartlan-detect
 
 ## inim-smartlan-mock
 - inim/inim-smartlan-http-default-credentials

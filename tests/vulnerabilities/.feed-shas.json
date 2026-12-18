@@ -1583,7 +1583,7 @@
   "iscripts-autohoster/CVE-2013-7190.yaml": "dd4f66c9fd5c370de0e2d6dd963e66807a2ecd7790c98cfbc27c68d379db0284",
   "ispcp/ispcp-net2ftp-skinsdir-lfi.yaml": "f212c023da6b9c52aae472d96647a5e6384b878183bd70e982e2ceeb7a5dd3a4",
   "ispworker/CVE-2007-5813.yaml": "1e319b87fbe67a7836032633a6b362abbb9810a00438f0addf0f05e8241b6f7e",
-  "ispy/ispy-detect.yaml": "8f406f7de8e3bcd2bb7d3d9c77e8d16a53782298f5e40b5cef6707010c4c30e9",
+  "ispy/ispy-detect.yaml": "d85b9edda408138b964be7134412bdba883776b49a9cde485918e62e951a2b3d",
   "ivanti-csa/CVE-2021-44529.yaml": "623ab0fb05895f9690622c7d86733710cd94c0345baecc80719933c533b0696c",
   "ivanti-csa/CVE-2024-8963.yaml": "f07c03d98ad3cc92f90419de0ee95dc73b5a0940a714bf16e343888583fabd17",
   "ivanti-epm/CVE-2024-29824.yaml": "c373c041c12e2a2993cb6d269e4913fc26befc65eeb3a9cc347613918d22b53f",
