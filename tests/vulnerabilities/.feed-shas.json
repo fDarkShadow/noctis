@@ -50,6 +50,7 @@
   "adaptbb/adaptbb-profile-box-code-injection.yaml": "63e1ac2a99925db9dd86a411d53f145b19773e1013fe44242a499b5386d4a843",
   "adaptcms/CVE-2009-0526.yaml": "766e8a82db0a5ab2f478516ec5ac7e9269c80eb55c14be7cd623b6926368b463",
   "adaptcms/CVE-2010-2618.yaml": "9bde3cb460a3a265ad3ec66daa595a8d351bd39d478645109091a55309b6e49e",
+  "adcon-a840/adcon-a840-telemetry-gateway-detect.yaml": "22dbac4ccff90ce65f8fb2bc68173cef620eaae41b9f6297b84a550a327b447b",
   "adcon-a840/adcon-a840-telnet-default-adv.yaml": "adc5090c4d9f0aa851864df151f542f538a996f3b313a31f712c765053dcac7a",
   "adcon-a840/adcon-a840-telnet-default-root.yaml": "c0a75deea0ef5c3f342a4acc28e4cc42c62b84b84f6c22550a94c848c3547431",
   "adh-web-server/adh-web-server-variable-cgi-config-disclosure.yaml": "5ba92997f166a8608912102d5313ca619631126851cb6d240721ce777773e567",
