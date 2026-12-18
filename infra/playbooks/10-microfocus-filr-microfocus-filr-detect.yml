@@ -1,0 +1,10 @@
+---
+- name: "microfocus-filr-detect — Micro Focus (Novell) Filr web interface detection"
+  hosts: filr_detect
+  gather_facts: false
+  vars:
+    cve_id: "microfocus-filr-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microfocus-filr/microfocus-filr-detect.yaml"
+  roles:
+    - common_docker
