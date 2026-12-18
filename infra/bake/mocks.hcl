@@ -1254,6 +1254,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hirschmann-webui-detect-mock",
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
@@ -1309,6 +1310,7 @@ group "default" {
     "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
     "hpe-moonshot-provision-manager-detect-mock",
+    "hpkp-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -14902,6 +14904,15 @@ target "hikvision-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hirschmann-webui-detect-mock" {
+  name       = "hirschmann-webui-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hirschmann-webui-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hirschmann-webui-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hisilicon-asic-traversal-mock" {
   name       = "hisilicon-asic-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15390,6 +15401,15 @@ target "hpe-moonshot-provision-manager-detect-mock" {
   context    = "../docker/hpe-moonshot-provision-manager-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hpe-moonshot-provision-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpkp-detect-mock" {
+  name       = "hpkp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
