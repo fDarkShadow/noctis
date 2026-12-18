@@ -1,0 +1,85 @@
+# Serimux SSH Console Switch web interface detection (no CVE)
+#
+# The Serimux SSH Console Switch (Network Technologies Inc.) serves its management login page at /nti/login.asp.
+#
+# Detection (QoD 70, read-only): GET /nti/login.asp must return HTTP 200 with ">SERIMUX-S-x Console Switch" and ">Welcome, please log in". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_serimux_ssh_console_switch_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 8a8ecdd2-1050-4cb1-9733-5728a0b08d99
+name: "Serimux SSH Console Switch web interface detection"
+description: |
+  Detects the web interface of the Serimux SSH Console Switch, whose login page is served at /nti/login.asp.
+
+  This check requests /nti/login.asp and reports the product when the reply is HTTP 200 and carries ">SERIMUX-S-x Console Switch" and ">Welcome, please log in", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["serimux", "console-switch", "nti", "detection", "http"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/nti/login.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains(">SERIMUX-S-x Console Switch") && b.contains(">Welcome, please log in") && ctl.status > 0 && !(c.contains(">SERIMUX-S-x Console Switch")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Serimux SSH Console Switch web interface detection"
+        description: "/nti/login.asp returned the Serimux console switch login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /nti/login.asp returned HTTP 200 with the Serimux console switch login markers; a random absent path did not"
+      stop: true

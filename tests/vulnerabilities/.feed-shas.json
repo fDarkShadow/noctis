@@ -3140,6 +3140,7 @@
   "serendipity/CVE-2004-2525.yaml": "63227cec58c5e031de09a3ba535821eaffd3024ca2e2e2adacbcf369a0f64dae",
   "serendipity/CVE-2010-1916.yaml": "e8fae81eccdc21bc06b8264956e5b10b72da1c5ff020b093b58008c7c2addcb4",
   "serendipity/CVE-2012-2762.yaml": "b68692e6cb18ca5520e2a2d49c26a5f0bde45fb51cec3f9294ff4e9902e27bb3",
+  "serimux/serimux-console-switch-detect.yaml": "61082e961dbe5ab3c9f33f03ad15a5cc1184f453e30c19ed5f6332465c25906d",
   "serimux/syslog-page-xss.yaml": "93ad348f0c97bd37f1d151f818520acac48936c4ea6473caf363289046cb893e",
   "serva32/serva32-backslash-traversal.yaml": "0f7a68b9460145614000f89387623425f7bbc621ef0d3a86197511e07de4f82b",
   "servicenow/CVE-2024-4879.yaml": "562835f9f4ec18f7e256480a79c4fd0d8e3fcfbb5ffd817f753e83de20b5cbad",

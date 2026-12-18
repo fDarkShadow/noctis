@@ -9044,6 +9044,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
 
+## serimux-console-switch-mock
+- serimux/serimux-console-switch-detect
+
 ## serimux-syslog-xss-mock
 - serimux/syslog-page-xss
 
