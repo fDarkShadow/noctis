@@ -1,0 +1,10 @@
+---
+- name: "skull-splitter-guestbook-html-injection-version — Skull-Splitter PHP Guestbook HTML injection (version)"
+  hosts: skull_splitter_guestbook_html_injection_version
+  gather_facts: false
+  vars:
+    cve_id: "skull-splitter-guestbook-html-injection-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/skull-splitter-guestbook/skull-splitter-guestbook-html-injection-version.yaml"
+  roles:
+    - common_docker
