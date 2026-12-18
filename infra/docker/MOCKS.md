@@ -5707,6 +5707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
+## nginx-error-page-mock
+- nginx/nginx-http-error-page-detect
+
 ## nisd-mock
 - solaris/CVE-1999-0008
 

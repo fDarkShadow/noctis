@@ -1,0 +1,104 @@
+# nginx detection from its HTTP error page (no CVE)
+#
+# nginx builds its own error pages as a small HTML document whose footer is "<hr><center>nginx</center>" (or
+# "nginx/<version>" when server_tokens is on). The page is recognisable even when a proxy or a hardened config strips
+# the Server header.
+#
+# Detection (QoD 70, read-only): GET /, /vt-test-non-existent.html and /vt-test/vt-test-non-existent.html in turn; the first
+# reply carrying the nginx error-page layout (title block, then the centred nginx footer) is reported, and the product
+# string from the footer goes into the finding. Nothing is sent but at most three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_nginx_http_error_page_detect.nasl (GPL-2.0-only).
+uid: cfa8f9ed-8c5e-4174-bd09-fa485880b99d
+name: "nginx web server detected from its HTTP error page"
+description: |
+  Detects an nginx web server from the layout of its built-in HTTP error pages, which stays visible when the Server
+  header is removed.
+
+  This check requests /, /vt-test-non-existent.html and /vt-test/vt-test-non-existent.html and reports the product when
+  one reply is an HTML page with a title block followed by a centred "nginx" footer (optionally with the version).
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nginx, detection, http, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: probe-missing
+    action: http_request
+    method: GET
+    path: "/vt-test-non-existent.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: probe-missing-dir
+    action: http_request
+    method: GET
+    path: "/vt-test/vt-test-non-existent.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let found = "";
+      for body in [a.body, b.body, c.body] {
+        if found == "" && type_of(body) == "string"
+           && ereg("<html>\\s*<head>\\s*<title>[^<]+</title>\\s*</head>\\s*<body", body)
+           && ereg("<hr>\\s*<center>nginx[^<]*</center>\\s*</body>\\s*</html>", body) {
+          let m = eregmatch("<hr>\\s*<center>(nginx[^<]*)</center>", body);
+          found = if m.len() > 1 { m[1] } else { "nginx" };
+        }
+      }
+      #{ ok: found != "", product: found }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "nginx web server detected from its HTTP error page"
+        description: "An HTTP reply carries the nginx error-page layout ({{v.product}}): the service is an nginx web server."
+        remediation: "Keep nginx patched, set server_tokens off to hide the version and restrict the service to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "nginx error-page footer found: {{v.product}}"
+      stop: true
