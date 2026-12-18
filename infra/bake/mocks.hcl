@@ -2267,6 +2267,7 @@ group "default" {
     "phpwind-goto-url-xss-mock",
     "phpx-mock",
     "phreebooks-language-lfi-mock",
+    "phreebooks-soap-db-lfi-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -23755,6 +23756,15 @@ target "phreebooks-language-lfi-mock" {
   context    = "../docker/phreebooks-language-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phreebooks-language-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreebooks-soap-db-lfi-mock" {
+  name       = "phreebooks-soap-db-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-soap-db-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-soap-db-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
