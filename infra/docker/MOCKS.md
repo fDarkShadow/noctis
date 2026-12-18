@@ -2974,6 +2974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
+## epmd-detect-mock
+- general/epmd-detect
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 

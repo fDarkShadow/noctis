@@ -1,0 +1,10 @@
+---
+- name: "epmd-detect — epmd on TCP 4369"
+  hosts: epmd_detect
+  gather_facts: false
+  vars:
+    cve_id: "epmd-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/epmd-detect.yaml"
+  roles:
+    - common_docker
