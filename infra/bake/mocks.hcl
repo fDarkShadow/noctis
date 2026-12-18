@@ -2177,6 +2177,7 @@ group "default" {
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
+    "nginx-error-page-mock",
     "nginx-http-detect-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
@@ -23262,6 +23263,15 @@ target "nfs-mock" {
   context    = "../docker/nfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nginx-error-page-mock" {
+  name       = "nginx-error-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-error-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-error-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
