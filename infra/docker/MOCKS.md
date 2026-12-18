@@ -7159,6 +7159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
 
+## plain-http-on-tls-mock
+- general/plain-http-on-tls-port
+
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 

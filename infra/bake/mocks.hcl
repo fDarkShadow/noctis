@@ -2321,6 +2321,7 @@ group "default" {
     "piwigo-mock",
     "piwik-backdoor-mock",
     "pixie-cms-mock",
+    "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
     "planex-mock",
     "plantvisor-mock",
@@ -24283,6 +24284,15 @@ target "pixie-cms-mock" {
   context    = "../docker/pixie-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pixie-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plain-http-on-tls-mock" {
+  name       = "plain-http-on-tls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plain-http-on-tls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plain-http-on-tls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
