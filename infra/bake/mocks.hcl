@@ -2248,6 +2248,7 @@ group "default" {
     "ofbiz-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
+    "offiria-detect-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
@@ -23887,6 +23888,15 @@ target "offiria-2689-mock" {
   context    = "../docker/offiria-2689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/offiria-2689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "offiria-detect-mock" {
+  name       = "offiria-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/offiria-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/offiria-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

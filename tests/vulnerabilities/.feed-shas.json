@@ -2412,6 +2412,7 @@
   "ofbiz/default-credentials.yaml": "38a511ebe4d964de2833cc26ca695f74b246986aa02b8de13d866ecfd62f473a",
   "officewatch/officewatch-directory-traversal.yaml": "962af18fb86283f5ed4e4ccde7424f7fdd0237bc6d2c8ccdec08a040ef23d17a",
   "offiria/CVE-2014-2689.yaml": "ae250ac4584d33ed25eeb2ff0ece8cb245e38f44df5cb9b2519ddf2eb4b6233e",
+  "offiria/offiria-detect.yaml": "f0668a697f558e732c18a7140e24c136374a88dab014034d36f7bc1fa7c9bd1f",
   "oim/CVE-2025-61757.yaml": "20fe6a250586c966efbdf1a5eae4f200ff3c10719718ab6985df1dc0366afcda",
   "ollance/ollance-member-login-cookie-sqli.yaml": "3e07831b7a04d2c515f85b9cda93213a84898c5a8383ba2ed13e16e8e742782a",
   "omni-secure/omni-secure-browsefiles-file-disclosure.yaml": "a775100bbd5a3e62c65191381e42eec5978cface56eca4ceca846db93eb12a19",

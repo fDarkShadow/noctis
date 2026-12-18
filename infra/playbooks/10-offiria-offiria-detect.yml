@@ -1,0 +1,10 @@
+---
+- name: "offiria-detect — Offiria enterprise social network detection"
+  hosts: offiria_detect
+  gather_facts: false
+  vars:
+    cve_id: "offiria-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/offiria/offiria-detect.yaml"
+  roles:
+    - common_docker
