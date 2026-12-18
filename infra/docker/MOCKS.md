@@ -8103,11 +8103,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpx-mock
 - phpx/CVE-2008-5000
 
+## phreebooks-detect-mock
+- phreebooks/phreebooks-detect
+
 ## phreebooks-language-lfi-mock
 - phreebooks/phreebooks-language-lfi
 
 ## phreebooks-soap-db-lfi-mock
 - phreebooks/phreebooks-soap-db-lfi
+
+## phreedom-erp-mock
+- phreedom/phreedom-erp-detect
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
@@ -8272,6 +8278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - posh/CVE-2014-2213
 - posh/CVE-2014-2214
 
+## postgresql-detect-mock
+- postgresql/postgresql-tcp-detect
+
 ## postgresql-trust-mock
 - general/postgres-trust-auth
 
@@ -8292,6 +8301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
+
+## pqi-air-pen-express-detect-mock
+- pqi-air-pen/pqi-air-pen-express-detect
 
 ## pqi-air-pen-mock
 - pqi-air-pen/pqi-air-pen-exportsettings-disclosure

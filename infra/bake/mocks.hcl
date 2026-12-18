@@ -2635,8 +2635,10 @@ group "default" {
     "phpwiki-pagename-xss-mock",
     "phpwind-goto-url-xss-mock",
     "phpx-mock",
+    "phreebooks-detect-mock",
     "phreebooks-language-lfi-mock",
     "phreebooks-soap-db-lfi-mock",
+    "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -2690,6 +2692,7 @@ group "default" {
     "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
+    "postgresql-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -2697,6 +2700,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pqi-air-pen-express-detect-mock",
     "pqi-air-pen-mock",
     "prado-functional-tests-mock",
     "pragmamx-2452-mock",
@@ -27395,6 +27399,15 @@ target "phpx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phreebooks-detect-mock" {
+  name       = "phreebooks-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phreebooks-language-lfi-mock" {
   name       = "phreebooks-language-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27410,6 +27423,15 @@ target "phreebooks-soap-db-lfi-mock" {
   context    = "../docker/phreebooks-soap-db-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phreebooks-soap-db-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreedom-erp-mock" {
+  name       = "phreedom-erp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreedom-erp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreedom-erp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27886,6 +27908,14 @@ target "postgres-mock" {
   tags       = ["noctis/postgres-mock:${variant}"]
 }
 
+target "postgresql-detect-mock" {
+  name       = "postgresql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-detect-mock:${variant}"]
+}
+
 target "postgresql-trust-mock" {
   name       = "postgresql-trust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27945,6 +27975,15 @@ target "pppblog-search-xss-mock" {
   context    = "../docker/pppblog-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pqi-air-pen-express-detect-mock" {
+  name       = "pqi-air-pen-express-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pqi-air-pen-express-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pqi-air-pen-express-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
