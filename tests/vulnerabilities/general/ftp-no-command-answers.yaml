@@ -44,13 +44,13 @@ steps:
       if ftp.connected && type_of(ftp.banner) == "string" && ftp.banner != ""
          && !ereg("^[45][0-9][0-9][ -]", ftp.banner) && !ereg("^(?i)access denied", ftp.banner) {
         let ok = 0;
-        let seen = [];
+        let seen = "";
         for r in ftp.responses {
           let s = "" + r;
           if ereg("^[1-5][0-9][0-9][ -]", s) { ok += 1; }
-          seen.push(if s == "" { "no response" } else { s });
+          seen += (if seen == "" { "" } else { " | " }) + (if s == "" { "no response" } else { s });
         }
-        if ok < 2 { out = "Only " + ok + " of 2 commands got a valid reply: " + seen.len() + " answers seen"; }
+        if ok < 2 { out = "Only " + ok + " of 2 commands got a valid reply: " + seen; }
       }
       out
     store_as: broken

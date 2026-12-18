@@ -14,7 +14,8 @@ description: |
   QUIT twice. A well-behaved server refuses the PASS (503), answers USER with
   331 and closes the session after the first QUIT. The finding is raised when
   the PASS is answered with 230 (logged in without a USER), or when the server
-  answers QUIT twice with 221, which shows a server that does not follow the FTP
+  answers USER with 331 and then answers two QUIT commands with a final 221 line
+  each (the session stays open after QUIT), which shows a server that does not follow the FTP
   command sequence. This kind of server is often a fake or proxy FTP service,
   and the checks that rely on its answers are unreliable. The check uses a
   throwaway string as credentials and changes nothing on the target.
@@ -46,12 +47,12 @@ steps:
     action: script
     code: |
       let out = "";
-      if ftp.connected && type_of(ftp.banner) == "string" && ftp.responses.len() >= 1
-         && !ereg("^[45][0-9][0-9] ", ftp.banner) && !ereg("^(?i)access denied", ftp.banner) {
+      if ftp.connected && type_of(ftp.banner) == "string" && ftp.responses.len() >= 1 && ftp.banner != ""
+         && !ereg("^[45][0-9][0-9][ -]", ftp.banner) && !ereg("^(?i)access denied", ftp.banner) {
         let r = ftp.responses;
         if ereg("^230[ -]", r[0]) {
           out = "PASS sent before USER was answered: " + r[0];
-        } else if r.len() >= 4 && ereg("^331[ -]", r[1]) && ereg("^221[ -]", r[2]) && ereg("^221[ -]", r[3]) {
+        } else if r.len() >= 4 && ereg("^331[ -]", r[1]) && ereg("^221 ", r[2]) && ereg("^221 ", r[3]) {
           out = "QUIT was answered twice on the same session: " + r[2] + " / " + r[3];
         }
       }
