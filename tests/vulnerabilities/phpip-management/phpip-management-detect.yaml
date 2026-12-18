@@ -1,0 +1,64 @@
+# phpIP Management detected — no CVE
+#
+# phpIP Management (PHP IP address management application) serves a login page titled "phpIP Management : Login" with a generator meta tag, usually in the web root or under /phpip.
+#
+# Detection (QoD 70): for each of the web root, /phpip, GET {dir}/login.php must answer 2xx with the phpIP Management login title or its generator meta tag.
+#
+# Ported from OpenVAS/Greenbone NVT gb_phpip_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: 7186edc8-f747-492f-add8-c1082032f876
+name: "phpIP Management detected"
+description: |
+  phpIP Management, a PHP IP address management web application, is reachable from the scanner. Its login page carries a phpIP Management title or generator tag, which identifies the product and shows that the application is exposed to this network.
+
+  For each of the web root and /phpip, the test sends one GET request for /login.php and reports the product when the reply is a 2xx page
+  carrying the phpIP Management login title or its generator meta tag. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["phpip", "php", "ipam", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/phpip"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body.to_lower() } else { "" };
+      #{ hit: page.status >= 200 && page.status < 300 && (b.contains("<title>phpip management : login</title>") || b.contains("<meta name=\"generator\" content=\"phpip management\">")) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "phpIP Management detected"
+        description: "{{dir}}/login.php returned the phpIP Management login page: the product is reachable."
+        remediation: "Restrict access to phpIP Management to the users who need it and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/login.php returned the phpIP Management login title or its generator meta tag on port {{port}}"
+      stop: true
