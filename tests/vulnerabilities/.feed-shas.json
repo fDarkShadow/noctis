@@ -2210,6 +2210,7 @@
   "oracle-reports/CVE-2012-3153.yaml": "aec9a63f480faf2719e0658ca8ab88f2352dbb2a89b91e9073b616d96bbfa9bb",
   "oracle-tnslsnr/oracle-tnslsnr-no-password.yaml": "b200c568700c2d9c064f9628e36a3e3cdef8a43a83ffcacafd297d89922f2598",
   "oracle-web-listener/CVE-2000-0169.yaml": "abb454fc451fe1cf6c25aedc079399cc1fdb809e5feb2423a104f9bab3e33455",
+  "oracle-web-listener/oracle-web-admin-server-detect.yaml": "6e281203bf88f36d7d33ea4cb15d7ff585062aef46fb4fa85c627b97275b9e25",
   "orange-livebox/CVE-2018-20377.yaml": "3a751751f1759be91680b39fb58afaf42b499f047c10dc497bcf1b504b7d8eb6",
   "orange-livebox/orange-livebox-default-credentials.yaml": "30a3701bc0badadee20517e3d0524b08aafa779e460ffc92199dd54824106877",
   "orangehrm/jobvacancy-recruitcode-xss.yaml": "c461fe3fd8bc6a19fa68da50dd33b02ce0983fbcc5daad4649c8ba519b3741b8",

@@ -6301,6 +6301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-tnslsnr-no-password-mock
 - oracle-tnslsnr/oracle-tnslsnr-no-password
 
+## oracle-web-admin-mock
+- oracle-web-listener/oracle-web-admin-server-detect
+
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 
