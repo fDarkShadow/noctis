@@ -79,8 +79,8 @@ steps:
     on_match:
       finding:
         title: "Basho Riak HTTP interface detection"
-        description: "/stats returned the Riak /stats page, while a random absent path did not: the product is reachable."
-        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        description: "/stats returned the Riak statistics document, while a random absent path did not: the Riak HTTP interface is reachable and discloses node information."
+        remediation: "Restrict access to the web interface to the networks that need it and keep Riak up to date."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET /stats returned HTTP 200 with a MochiWeb Server header and the Riak /stats markers; a random absent path did not"
