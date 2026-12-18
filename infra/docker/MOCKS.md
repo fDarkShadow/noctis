@@ -4098,6 +4098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iball-baton-default-mock
 - iball/iball-baton-default-credentials
 
+## iball-baton-detect-mock
+- iball/iball-baton-detect
+
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 

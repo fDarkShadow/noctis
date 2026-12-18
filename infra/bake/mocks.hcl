@@ -1324,6 +1324,7 @@ group "default" {
     "humax-hg100r-mock",
     "hybris-mock",
     "iball-baton-default-mock",
+    "iball-baton-detect-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
@@ -15516,6 +15517,15 @@ target "iball-baton-default-mock" {
   context    = "../docker/iball-baton-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iball-baton-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iball-baton-detect-mock" {
+  name       = "iball-baton-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iball-baton-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iball-baton-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
