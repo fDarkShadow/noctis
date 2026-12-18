@@ -294,6 +294,7 @@ group "default" {
     "barracuda-mock",
     "barracuda-waf-detect-mock",
     "barracuda-web-filter-detect-mock",
+    "bas-device-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -483,6 +484,7 @@ group "default" {
     "cisco-ios-ftp-mock",
     "cisco-ip-phone-detection-mock",
     "cisco-ise-mock",
+    "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
@@ -6221,6 +6223,15 @@ target "barracuda-web-filter-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bas-device-detect-mock" {
+  name       = "bas-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bas-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bas-device-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "basilic-diff-mock" {
   name       = "basilic-diff-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7907,6 +7918,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pi-health-monitor-mock" {
+  name       = "cisco-pi-health-monitor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pi-health-monitor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pi-health-monitor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
