@@ -18,6 +18,7 @@ group "default" {
     "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
     "aastra-telnet-mock",
+    "ab-ethernet-csp-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
     "acc-tigris-telnet-mock",
@@ -3690,6 +3691,14 @@ target "aastra-telnet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aastra-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ab-ethernet-csp-mock" {
+  name       = "ab-ethernet-csp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ab-ethernet-csp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ab-ethernet-csp-mock:${variant}"]
 }
 
 target "abantecart-limit-xss-mock" {
