@@ -1074,6 +1074,7 @@ group "default" {
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
+    "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -13407,6 +13408,15 @@ target "firestats-xss-mock" {
   context    = "../docker/firestats-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/firestats-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "firstclass-http-detect-mock" {
+  name       = "firstclass-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firstclass-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firstclass-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
