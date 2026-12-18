@@ -5324,6 +5324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## lexmark-printer-detect-mock
+- lexmark/lexmark-printer-detect
+
 ## lexmark-snf-13771-mock
 - lexmark-snf/CVE-2017-13771
 
@@ -5398,6 +5401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-default-admin-password-mock
 - linksys/linksys-default-admin-password
+
+## linksys-detect-mock
+- linksys/linksys-device-detect
 
 ## linksys-ea2700-applycgi-lfi-mock
 - linksys/linksys-ea2700-apply-cgi-file-read
@@ -5484,6 +5490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-filter-xss-mock
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
+## logitech-media-server-cli-detect-mock
+- logitech-media-server/logitech-media-server-cli-detect
+
 ## logitech-media-server-detect-mock
 - logitech-media-server/logitech-media-server-detect
 
@@ -5552,6 +5561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
+
+## lutron-detect-mock
+- lutron/lutron-detect
 
 ## lutron-quantum-7276-mock
 - lutron/CVE-2018-7276
@@ -5677,6 +5689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-8249-mock
 - manageengine/CVE-2015-8249
+
+## manageengine-admanager-plus-detect-mock
+- manageengine/manageengine-admanager-plus-detect
 
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
