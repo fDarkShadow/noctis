@@ -5,6 +5,7 @@ ARCSERVE_MODE:
   vuln     answers the "rxrGetServerVersion" request with a length-prefixed version line
   patched  closes the connection without a reply
   echo     sends the request back unchanged
+  banner   an unrelated service on the port: answers with an SSH banner that carries a version number
 ARCSERVE_PORT: listening port (default 1900)
 """
 import os
@@ -21,6 +22,8 @@ def handle(c):
         data = c.recv(4096)
         if MODE == "echo":
             c.sendall(data)
+        elif MODE == "banner":
+            c.sendall(b"SSH-2.0-OpenSSH_9.5.1\r\n")
         elif MODE == "vuln" and b"rxrGetServerVersion" in data:
             c.sendall(b"0000000007r11.5.2\n")
     except OSError:

@@ -7,16 +7,17 @@
 # three-part version number. The version is shown in the finding.
 #
 # Ported from OpenVAS/Greenbone NVT arcserve_backup_detect.nasl (GPL-2.0-only).
-# Improvement over the NASL: the reply must not be the request sent back, and the version is read from the
-# reply only, never from the request.
+# Improvement over the NASL: the reply must be a length-prefixed frame (ten digits, like the request) that holds the
+# version, so SSH, HTTP or FTP banners that carry a version number on the same port, and a reflector that echoes
+# the request, are not reported.
 uid: 32382b67-6d37-4f77-aba1-9515facd8ab3
 name: "CA ARCserve Backup for Laptops and Desktops detection"
 description: |
   The server of CA ARCserve Backup for Laptops and Desktops answers on TCP port 1900 to a version request and
   discloses its version number, which tells an attacker the exact release of the backup server.
 
-  This check sends the request rxrGetServerVersion and reports the service when the reply holds a dotted
-  three-part version number. The version is shown in the finding. Nothing is written to the target.
+  This check sends the request rxrGetServerVersion and reports the service when the reply is a length-prefixed
+  frame (ten digits, like the request) that holds a dotted three-part version number. The version is shown in the finding. Nothing is written to the target.
 cves: []
 severity: info
 category: exposure
@@ -48,7 +49,7 @@ steps:
     code: |
       let r = "";
       if type_of(ver.responses) == "array" && ver.responses.len() > 0 { r = "" + ver.responses[0]; }
-      let m = eregmatch("([0-9]+[.][0-9]+[.][0-9]+)", r);
+      let m = eregmatch("^[0-9]{10}r?([0-9]+[.][0-9]+[.][0-9]+)", r);
       #{ ok: m.len() > 1 && stridx(r, "rxrGetServerVersion") < 0, ver: if m.len() > 1 { m[1] } else { "" } }
 
   - id: report
