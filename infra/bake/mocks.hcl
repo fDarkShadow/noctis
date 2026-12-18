@@ -1856,6 +1856,7 @@ group "default" {
     "manageengine-eventlog-6038-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
+    "manageengine-opmanager-detect-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
@@ -20351,6 +20352,15 @@ target "manageengine-netflow-mock" {
   context    = "../docker/manageengine-netflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-netflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-opmanager-detect-mock" {
+  name       = "manageengine-opmanager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-opmanager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-opmanager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
