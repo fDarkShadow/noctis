@@ -1,0 +1,126 @@
+# Laravel Framework / Laravel Telescope detection (no CVE)
+#
+# Laravel is a PHP web application framework; Laravel Telescope is its debug assistant, whose dashboard should
+# never be reachable in production. The default welcome page, the login page, the Ignition error page and the
+# session cookie name carry stable markers.
+#
+# Detection (QoD 70, read-only): GET /telescope, /telescope/requests, /public/telescope, / and /login, under the
+# web root and under /laravel; a 200 reply carrying the Laravel markers (or the Telescope dashboard markers) is
+# reported, with the version when the page exposes it. Control: a random absent path must not match the same
+# markers (a server answering every path with the page is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_laravel_http_detect.nasl (GPL-2.0-only);
+# improvements: the Laravel markers are required on a 200 reply and an absent-path control request is added.
+uid: a0ce63f1-70e7-4c8d-b401-ef4dfc4f3a37
+name: "Laravel Framework / Telescope detection"
+description: |
+  Detects a reachable Laravel PHP application, and a reachable Laravel Telescope dashboard, from the markers of
+  their default pages.
+
+  This check requests /telescope, /telescope/requests, /public/telescope, / and /login under the web root and
+  under /laravel. A reply is reported when it is HTTP 200 and carries the Laravel welcome / Ignition markers, the
+  session cookie name, the Laravel documentation link or the Telescope dashboard markers, while a request for a
+  random absent path does not. The version is added to the evidence when the page exposes it. Nothing is written
+  or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [laravel, telescope, php, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - "/telescope"
+        - "/telescope/requests"
+        - "/public/telescope"
+        - "/"
+        - "/login"
+        - "/laravel/telescope"
+        - "/laravel/telescope/requests"
+        - "/laravel/public/telescope"
+        - "/laravel/"
+        - "/laravel/login"
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let classify = |x| {
+        let res = #{ laravel: false, telescope: false, version: "unknown" };
+        if x.status != 200 || type_of(x.body) != "string" { return res; }
+        let b = x.body;
+        let ck = if type_of(x.headers) == "map" && x.headers.contains("set-cookie") { x.headers["set-cookie"] } else { "" };
+        let all = b + "\n" + ck;
+        if b.contains("<strong>Laravel</strong> Telescope") && b.contains("<div id=\"telescope\" v-cloak>") {
+          res.telescope = true;
+        }
+        let a = b.contains("<title>Laravel</title>") || b.contains("laravelVersion") || b.contains("ignition.updateConfig");
+        let c = b.contains("<div class=\"title m-b-md\">") || b.contains("window.Laravel = {\"csrfToken\"}") || b.contains("\"routes\":") || b.contains("stroke-linecap");
+        if (a && c) || all.contains("laravel_session") || b.contains("href=\"https://laravel.com/docs\"") {
+          res.laravel = true;
+          let m = eregmatch("laravelVersion[^0-9]+([0-9.]+)", b);
+          if m.len() < 2 { m = eregmatch("Laravel v([0-9.]+)", b); }
+          if m.len() >= 2 { res.version = m[1]; }
+        }
+        res
+      };
+      let me = classify.call(r);
+      let cc = classify.call(ctl);
+      let ctl_hit = (me.laravel && cc.laravel) || (me.telescope && cc.telescope);
+      let what = if me.telescope { "Laravel Telescope dashboard" } else { "Laravel application" };
+      #{ ok: (me.laravel || me.telescope) && ctl.status > 0 && !ctl_hit, what: what, version: me.version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Laravel Framework / Telescope detection"
+        description: "{{item}} returned a {{v.what}} page, while a random absent path did not (version: {{v.version}})."
+        remediation: "Do not expose the Laravel Telescope dashboard in production, disable debug mode and keep the framework updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}} returned HTTP 200 with the {{v.what}} markers; version {{v.version}}"
+      stop: true
