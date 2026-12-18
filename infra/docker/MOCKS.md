@@ -1617,6 +1617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
 
+## clamav-detect-mock
+- clamav/clamav-clamd-detect
+
 ## clamav-scan-mock
 - clamav/clamav-scan-command-file-disclosure
 
