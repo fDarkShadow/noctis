@@ -1596,6 +1596,7 @@ group "default" {
     "mantisbt-4350-mock",
     "mantisbt-default-credentials-mock",
     "mantisbt-mock",
+    "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
@@ -17745,6 +17746,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manx-login-xss-mock" {
+  name       = "manx-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manx-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manx-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
