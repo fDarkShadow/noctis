@@ -3065,6 +3065,7 @@ group "default" {
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
+    "solarwinds-virtualization-manager-detect-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
     "sonexis-backup-mock",
@@ -31281,6 +31282,15 @@ target "solarwinds-storage-manager-upload-mock" {
   context    = "../docker/solarwinds-storage-manager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-virtualization-manager-detect-mock" {
+  name       = "solarwinds-virtualization-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-virtualization-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-virtualization-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
