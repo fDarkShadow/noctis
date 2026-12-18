@@ -1035,6 +1035,7 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "f5-bigip-detect-mock",
     "f5-bigiq-detect-mock",
     "f5-enterprise-manager-detect-mock",
     "facilcms-albums-mock",
@@ -1060,6 +1061,7 @@ group "default" {
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "finderview-api-callback-xss-mock",
+    "finderview-detect-mock",
     "finger-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
@@ -1110,6 +1112,7 @@ group "default" {
     "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
+    "freeswitch-http-detect-mock",
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
@@ -1141,6 +1144,7 @@ group "default" {
     "ganglia-3448-mock",
     "ganglia-6395-mock",
     "garrettcom-getsysteminformation-mock",
+    "garrettcom-switch-detect-mock",
     "gate-one-detect-mock",
     "gate-one-mock",
     "gcards-mock",
@@ -1152,6 +1156,7 @@ group "default" {
     "geeklog-1470-mock",
     "gemitel-mock",
     "geneko-confile-mock",
+    "geneko-router-detect-mock",
     "generic-http-dir-trav-mock",
     "generic-http-xss-mock",
     "genixcms-mock",
@@ -12919,6 +12924,15 @@ target "f3site-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "f5-bigip-detect-mock" {
+  name       = "f5-bigip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-bigip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-bigip-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "f5-bigiq-detect-mock" {
   name       = "f5-bigiq-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13140,6 +13154,15 @@ target "finderview-api-callback-xss-mock" {
   context    = "../docker/finderview-api-callback-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finderview-api-callback-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finderview-detect-mock" {
+  name       = "finderview-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finderview-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finderview-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13591,6 +13614,15 @@ target "freeswitch-19911-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeswitch-http-detect-mock" {
+  name       = "freeswitch-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freeswitch-mock" {
   name       = "freeswitch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13866,6 +13898,15 @@ target "garrettcom-getsysteminformation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "garrettcom-switch-detect-mock" {
+  name       = "garrettcom-switch-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/garrettcom-switch-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/garrettcom-switch-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gate-one-detect-mock" {
   name       = "gate-one-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13962,6 +14003,15 @@ target "geneko-confile-mock" {
   context    = "../docker/geneko-confile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geneko-confile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-router-detect-mock" {
+  name       = "geneko-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

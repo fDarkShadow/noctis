@@ -3174,6 +3174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## f5-bigip-detect-mock
+- bigip/f5-big-ip-http-detect
+
 ## f5-bigiq-detect-mock
 - bigiq/f5-bigiq-detect
 
@@ -3281,6 +3284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
+
+## finderview-detect-mock
+- finderview/finderview-detect
 
 ## finger-mock
 - general/CVE-1999-0197
@@ -3440,6 +3446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
+## freeswitch-http-detect-mock
+- freeswitch/freeswitch-http-detect
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
@@ -3537,6 +3546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## garrettcom-getsysteminformation-mock
 - garrettcom/garrettcom-getsysteminformation-auth-bypass
 
+## garrettcom-switch-detect-mock
+- garrettcom/garrettcom-switch-detect
+
 ## gate-one-detect-mock
 - gate-one/gate-one-detect
 
@@ -3569,6 +3581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geneko-confile-mock
 - geneko/confile-backup-disclosure
+
+## geneko-router-detect-mock
+- geneko/geneko-router-detect
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
