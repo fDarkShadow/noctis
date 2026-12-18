@@ -998,6 +998,7 @@ group "default" {
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
+    "fsp-service-mock",
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
@@ -2248,6 +2249,7 @@ group "default" {
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
+    "phpfinance-detect-mock",
     "phpgedview-rfi-mock",
     "phpgenealogie-mock",
     "phpgraphy-theme-xss-mock",
@@ -12459,6 +12461,14 @@ target "froxlor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/froxlor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fsp-service-mock" {
+  name       = "fsp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fsp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fsp-service-mock:${variant}"]
 }
 
 target "ftp-cleartext-login-mock" {
@@ -23644,6 +23654,15 @@ target "phpfaber-cms-mock" {
   context    = "../docker/phpfaber-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpfaber-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpfinance-detect-mock" {
+  name       = "phpfinance-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpfinance-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpfinance-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

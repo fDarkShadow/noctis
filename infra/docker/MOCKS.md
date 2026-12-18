@@ -3105,6 +3105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## froxlor-mock
 - froxlor/CVE-2015-5959
 
+## fsp-service-mock
+- general/fsp-service
+
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
 
@@ -6934,6 +6937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpfaber-cms-mock
 - phpfaber-cms/CVE-2009-4382
+
+## phpfinance-detect-mock
+- phpfinance/phpfinance-detect
 
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion
