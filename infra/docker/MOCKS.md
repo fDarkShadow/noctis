@@ -4371,6 +4371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## infoblox-netmri-detect-mock
+- infoblox-netmri/infoblox-netmri-detect
+
 ## infoblox-netmri-mock
 - infoblox-netmri/CVE-2014-3418
 
@@ -5116,6 +5119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kentico-mock
 - kentico/CVE-2025-2747
+
+## kerio-control-detect-mock
+- kerio-control/kerio-control-detect
 
 ## kerio-control-dologin-xss-mock
 - kerio-control/kerio-control-dologin-hash-xss
@@ -9408,6 +9414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telpho10-backup-mock
 - telpho10/backup-credentials-disclosure
+
+## telpho10-detect-mock
+- telpho10/telpho10-detect
 
 ## tematres-mock
 - tematres/tematres-xss-sqli
