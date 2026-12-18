@@ -2627,6 +2627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## domoticz-mock
 - domoticz/no-password
 
+## dorg-detect-mock
+- dorg/dorg-detect
+
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
@@ -2980,11 +2983,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
+## epmd-detect-mock
+- general/epmd-detect
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
 ## epractize-showimg-mock
 - epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
+
+## epson-printer-detection-mock
+- epson-printer/epson-printer-detection
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
@@ -3098,6 +3107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
+
+## expressjs-detect-mock
+- expressjs/expressjs-detect
 
 ## expressjs-devmode-mock
 - expressjs/expressjs-development-mode-stacktrace
@@ -3815,6 +3827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hisilicon-telnet-mock
 - hisilicon-encoder/CVE-2020-24218
+
+## hnap-detect-mock
+- hnap/hnap-detect
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
