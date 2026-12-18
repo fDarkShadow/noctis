@@ -1366,6 +1366,7 @@
   "hisilicon-asic/hisilicon-asic-webserver-path-traversal.yaml": "44f5a5f7e67ce951b1545e307500e81746c521d81d4ad9ae0111f312dbe99e93",
   "hisilicon-encoder/CVE-2020-24218.yaml": "484fc74556bad67abc6258bc66818b789824952035f894deb0011dadcf7735d7",
   "hisilicon-encoder/CVE-2020-24219.yaml": "da6f7089f22a3251b55ebe68c1a459459bffa400e9d7d6ba3ba9ad9a9d7187d1",
+  "hnap/hnap-detect.yaml": "930c523e614081b3f03e7e06c2cc04b413c7ba9654d6bf7ffa63354b0200d64d",
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
   "home-assistant/no-password.yaml": "5bc06d193969391c0430effa964e78cf8beb3883b2736400fed6610c1cd72b5a",
   "home-ftp-server/home-ftp-server-retr-traversal.yaml": "f30b9b8f9167aeeaa8d1cf29155dff3d136f6b2ff5296c61c74147fae0f9a14a",
