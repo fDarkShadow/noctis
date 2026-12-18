@@ -1108,6 +1108,7 @@ group "default" {
     "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
+    "freeswitch-event-socket-detect-mock",
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
@@ -13570,6 +13571,14 @@ target "freeswitch-19911-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freeswitch-19911-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freeswitch-event-socket-detect-mock" {
+  name       = "freeswitch-event-socket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-event-socket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-event-socket-detect-mock:${variant}"]
 }
 
 target "freeswitch-mock" {

@@ -3434,6 +3434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
+## freeswitch-event-socket-detect-mock
+- general/freeswitch-event-socket-detect
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
