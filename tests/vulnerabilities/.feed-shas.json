@@ -336,6 +336,7 @@
   "bigip/bigip-cookie-persistence.yaml": "bdaba06757c5c0a3ceb2097ce07d3eb06664b41a5f52337f8891a1b528e764ac",
   "bigip/bigip-default-credentials.yaml": "677b6b7619f929142ea903e57b4fba3bde0b3efc11c70764cb7ea8d8cf1a5268",
   "bigiq/bigiq-default-credentials.yaml": "e62781ea87b383af3b9861845bb3b35564c963e8faab9b419e31bf472ba35d6a",
+  "bigiq/f5-bigiq-detect.yaml": "7d3b37d25d2a745ee03f9f8d1c52013c51937bb1859d36b0ada075f65811cf85",
   "bigtree/CVE-2013-4879.yaml": "5cac9a8e128c7ccfb282dd97361ff19447e3d177e8f43c0d97e15687a9c253f3",
   "bisonftp/CVE-2015-7602.yaml": "2d11c489d090a533cdc2240db66319fa187b701a827188010b099f31e912d7fc",
   "bitdefender/CVE-2014-5350.yaml": "e746583c8fc8d0ecfa1c95990a108f252837953605351849ed5dc24906a810b8",
