@@ -2087,6 +2087,7 @@ group "default" {
     "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
+    "nas4free-detect-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-banner-overflow-mock",
@@ -2131,6 +2132,7 @@ group "default" {
     "netgear-wndap350-mock",
     "netgear-wnr1000-mock",
     "netgear-wnr1000v3-password-mock",
+    "netgear-wnr2000-detect-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
@@ -22443,6 +22445,15 @@ target "nas4free-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nas4free-detect-mock" {
+  name       = "nas4free-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nas4free-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nas4free-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nasdeluxe-ndl2400r-mock" {
   name       = "nasdeluxe-ndl2400r-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22833,6 +22844,15 @@ target "netgear-wnr1000v3-password-mock" {
   context    = "../docker/netgear-wnr1000v3-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnr1000v3-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-wnr2000-detect-mock" {
+  name       = "netgear-wnr2000-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-wnr2000-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-wnr2000-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
