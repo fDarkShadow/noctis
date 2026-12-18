@@ -2955,6 +2955,7 @@ group "default" {
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theserver-mock",
+    "thin-webserver-detect-mock",
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
@@ -30036,6 +30037,15 @@ target "theserver-mock" {
   context    = "../docker/theserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thin-webserver-detect-mock" {
+  name       = "thin-webserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thin-webserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thin-webserver-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
