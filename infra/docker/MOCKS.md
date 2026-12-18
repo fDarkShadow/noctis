@@ -5499,6 +5499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logitech-slimproto-detect-mock
 - logitech-media-server/logitech-slimproto-detect
 
+## logitech-slimproto-udp-mock
+- logitech-media-server/logitech-media-server-udp-detect
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
@@ -5719,6 +5722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-netflow-mock
 - manageengine/netflow-analyzer-file-download
+
+## manageengine-opmanager-detect-mock
+- manageengine/manageengine-opmanager-detect
 
 ## manageengine-sdp-2757-mock
 - manageengine/CVE-2011-2757

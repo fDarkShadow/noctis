@@ -4,7 +4,7 @@
 MEADMP_MODE
   vuln     the login page carries the markers
   patched  nothing answers (404)
-  echo     every path answers with the About page (honeypot; the control must suppress it)
+  echo     every path answers with the login page (honeypot; the control must suppress it)
   partial  200 page with the title only, without the hidden input and message marker (FP guard)
 """
 import os
