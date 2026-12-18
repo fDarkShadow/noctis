@@ -882,6 +882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backwpup-mock
 - wordpress/CVE-2011-4342
 
+## bacnet-device-mock
+- general/bacnet-device
+
 ## baconmap-mock
 - baconmap/CVE-2010-4800
 - baconmap/CVE-2010-4801
@@ -1037,6 +1040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blackstratus-logstorm-detect-mock
+- blackstratus/blackstratus-logstorm-detect
+
 ## blackstratus-logstorm-mock
 - blackstratus/logstorm-hardcoded-credentials
 
@@ -1126,6 +1132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## brewthology-mock
 - brewthology/brewthology-beerxml-sqli
+
+## brickcom-camera-detect-mock
+- brickcom/brickcom-camera-detect
 
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
@@ -1455,6 +1464,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-esa-detect-mock
 - cisco-esa/cisco-esa-detect
+
+## cisco-finesse-detect-mock
+- cisco-finesse/cisco-finesse-detect
+
+## cisco-fmc-detect-mock
+- cisco-fmc/cisco-fmc-detect
 
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497

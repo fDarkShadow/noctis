@@ -1,0 +1,61 @@
+# Brickcom network camera web interface detection (no CVE)
+#
+# Brickcom network cameras answer the web interface with a Basic authentication challenge whose realm starts with brickcom followed by the model.
+#
+# Detection (QoD 70, read-only): GET / must answer with a WWW-Authenticate Basic challenge whose realm starts with "brickcom". The device challenges every path,
+# so no absent-path control is used; a 200 reply is never reported. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_brickcom_network_camera_http_detect.nasl (GPL-2.0-only);
+# improvement: the challenge must be an HTTP 401 with an anchored Basic realm.
+uid: d8250f3c-ee1a-46a5-ba24-4cfb2530d9d8
+name: "Brickcom network camera web interface detection"
+description: |
+  Detects Brickcom network cameras by the realm of their HTTP Basic authentication challenge.
+
+  This check requests / and reports the product when the reply carries a WWW-Authenticate header with a Basic challenge (HTTP 401) whose realm starts with "brickcom". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["brickcom", "camera", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && type_of(r.headers["www-authenticate"]) == "string" { tolower(r.headers["www-authenticate"]) } else { "" };
+      #{ ok: r.status == 401 && ereg("^\\s*basic\\s+realm\\s*=\\s*[\"']?brickcom", h) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Brickcom network camera web interface detection"
+        description: "/ answered with a Brickcom Basic authentication realm: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / carried a WWW-Authenticate Basic realm starting with brickcom"
+      stop: true

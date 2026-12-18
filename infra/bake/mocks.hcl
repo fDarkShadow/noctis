@@ -284,6 +284,7 @@ group "default" {
     "backuppc-index-xss-mock",
     "backwpup-5208-mock",
     "backwpup-mock",
+    "bacnet-device-mock",
     "baconmap-mock",
     "bacula-web-mock",
     "balero-cms-mock",
@@ -335,6 +336,7 @@ group "default" {
     "blackboard-newsboard-mock",
     "blackcat-cms-cattranslate-msg-xss-mock",
     "blackjumbodog-ftp-mock",
+    "blackstratus-logstorm-detect-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
@@ -365,6 +367,7 @@ group "default" {
     "breakcalendar-version-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
+    "brickcom-camera-detect-mock",
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
@@ -471,6 +474,8 @@ group "default" {
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
+    "cisco-finesse-detect-mock",
+    "cisco-fmc-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
@@ -6126,6 +6131,14 @@ target "backwpup-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bacnet-device-mock" {
+  name       = "bacnet-device-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bacnet-device-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bacnet-device-mock:${variant}"]
+}
+
 target "baconmap-mock" {
   name       = "baconmap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6581,6 +6594,15 @@ target "blackjumbodog-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "blackstratus-logstorm-detect-mock" {
+  name       = "blackstratus-logstorm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackstratus-logstorm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackstratus-logstorm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "blackstratus-logstorm-mock" {
   name       = "blackstratus-logstorm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6848,6 +6870,15 @@ target "brewthology-mock" {
   context    = "../docker/brewthology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brewthology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brickcom-camera-detect-mock" {
+  name       = "brickcom-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brickcom-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brickcom-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7794,6 +7825,24 @@ target "cisco-esa-detect-mock" {
   context    = "../docker/cisco-esa-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-esa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-finesse-detect-mock" {
+  name       = "cisco-finesse-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-finesse-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-finesse-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-fmc-detect-mock" {
+  name       = "cisco-fmc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-fmc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-fmc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
