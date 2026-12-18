@@ -176,6 +176,7 @@ group "default" {
     "apoll-lostpass-mock",
     "apoll-mock",
     "apphp-microblog-mock",
+    "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
@@ -241,6 +242,7 @@ group "default" {
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
+    "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avcon6-mock",
     "avcon6-smp-detect-mock",
@@ -460,6 +462,7 @@ group "default" {
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-asyncos-default-credentials-mock",
+    "cisco-ata-detect-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
@@ -5155,6 +5158,15 @@ target "apphp-microblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apple-tv-airplay-detect-mock" {
+  name       = "apple-tv-airplay-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apple-tv-airplay-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apple-tv-airplay-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apple-tv-detect-mock" {
   name       = "apple-tv-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5730,6 +5742,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autonomic-controls-detect-mock" {
+  name       = "autonomic-controls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autonomic-controls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autonomic-controls-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7687,6 +7708,15 @@ target "cisco-asyncos-default-credentials-mock" {
   context    = "../docker/cisco-asyncos-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ata-detect-mock" {
+  name       = "cisco-ata-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ata-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ata-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
