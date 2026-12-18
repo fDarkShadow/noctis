@@ -7,6 +7,7 @@ group "default" {
     "11in1-mock",
     "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
+    "3com-officeconnect-mock",
     "4images-mock",
     "68kb-show-mock",
     "a-blog-mock",
@@ -3587,6 +3588,15 @@ target "3com-nbx-1977-mock" {
   context    = "../docker/3com-nbx-1977-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/3com-nbx-1977-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "3com-officeconnect-mock" {
+  name       = "3com-officeconnect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/3com-officeconnect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/3com-officeconnect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
