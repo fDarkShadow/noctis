@@ -589,6 +589,12 @@ pub async fn run_tcp_syn_ttl(step: &Step, def: &TestDef, ctx: &mut Context) -> R
         }
         Err(e) => {
             tracing::warn!(step = %step.id, host = %ctx.target_host, port, "tcp_syn_ttl error: {e}");
+            if let Some(key) = &step.store_as {
+                ctx.set(
+                    key.clone(),
+                    serde_json::json!({"state": "error", "hops": [], "src_port": 0, "duration_ms": 0}),
+                );
+            }
             handle_outcome(&step.on_failure, step, def, ctx, None)
         }
     }

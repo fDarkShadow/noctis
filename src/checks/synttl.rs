@@ -135,7 +135,11 @@ pub async fn syn_ttl_sweep(
         found.ok_or_else(|| NoctisError::Tcp(format!("no IPv4 address for {host}")))?
     };
     let src_ip = local_src_ip(dst_ip, port)?;
-    let src_port: u16 = 40000 + (std::process::id() as u16 % 20000);
+    // Unique per sweep so concurrent sweeps in one process do not read each other's hops.
+    static NEXT: std::sync::atomic::AtomicU16 = std::sync::atomic::AtomicU16::new(0);
+    let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let src_port: u16 =
+        40000 + ((std::process::id() as u16).wrapping_add(n.wrapping_mul(7)) % 20000);
     let budget = Duration::from_millis(timeout_ms.max(100));
 
     tokio::task::spawn_blocking(move || -> SynTtlResult {
@@ -162,30 +166,40 @@ pub async fn syn_ttl_sweep(
             Err(e) => return fail(classify(e)),
         };
 
+        let (mut sent, mut send_errors) = (0u32, 0u32);
         for ttl in ttl_min..=ttl_max {
             let mut buf = [0u8; TCP_HEADER_LEN];
             if build_syn(&mut buf, src_ip, dst_ip, src_port, port, ttl).is_none()
                 || tx.set_ttl(ttl).is_err()
             {
-                return fail("error");
+                send_errors += 1;
+                continue;
             }
             let syn = TcpPacket::new(&buf).unwrap();
             if tx.send_to(syn, IpAddr::V4(dst_ip)).is_err() {
-                return fail("error");
+                send_errors += 1;
+                continue;
             }
+            sent += 1;
             std::thread::sleep(Duration::from_millis(5));
         }
 
+        if sent == 0 && send_errors > 0 {
+            return fail("error");
+        }
+        // The collection window starts after the last SYN.
+        let deadline = Instant::now() + budget;
         let mut hops: Vec<Hop> = Vec::new();
         let mut iter = icmp_packet_iter(&mut rx);
         loop {
-            let remaining = budget.saturating_sub(start.elapsed());
+            let remaining = deadline.saturating_duration_since(Instant::now());
             if remaining.is_zero() {
                 break;
             }
             match iter.next_with_timeout(remaining) {
                 Ok(Some((pkt, IpAddr::V4(from)))) => {
-                    if pkt.get_icmp_type() == IcmpTypes::TimeExceeded {
+                    if pkt.get_icmp_type() == IcmpTypes::TimeExceeded && pkt.get_icmp_code().0 == 0
+                    {
                         let raw = pkt.packet();
                         if raw.len() > 8 {
                             if let Some(h) = parse_quote(&raw[8..], from, src_port, port) {
