@@ -7592,6 +7592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## perl-http-detect-mock
+- perl/perl-http-detect
+
 ## petite-annonce-moteur-prix-xss-mock
 - petite-annonce/petite-annonce-moteur-prix-xss
 
@@ -8307,6 +8310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prochatrooms-mock
 - prochatrooms/CVE-2008-6501
+
+## proconos-detect-mock
+- proconos/proconos-detect
 
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103

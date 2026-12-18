@@ -1,0 +1,59 @@
+# ProConOS PLC runtime service exposed (TCP 20547, no CVE)
+#
+# ProConOS (KW-Software/Phoenix Contact, also embedded in many OEM PLCs) answers an information request on TCP 20547
+# with a fixed-layout reply that names its ladder logic runtime, PLC type, project name, boot project and project
+# source.
+#
+# Detection (QoD 70, read-only): send the 10-byte information request cc 01 00 0b 40 02 00 00 47 ee and require a
+# reply of at least 106 bytes that starts with cc 01. The runtime version string of the reply is
+# added to the evidence. A reflector that echoes the request (10 bytes) or an unrelated service is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_proconos_tcp_detect.nasl (GPL-2.0-only).
+uid: 56c75b71-d0ec-4fe5-af30-d496a2ffbb6d
+name: "ProConOS PLC runtime service exposed"
+description: |
+  A ProConOS PLC runtime answers an information request on TCP 20547. The reply discloses the ladder logic runtime version, the PLC type and the loaded project names.
+
+  This check sends the ten-byte ProConOS information request and reports the service when the reply is at least 106 bytes long and starts with the bytes cc 01. Only that read-only request is sent; nothing is changed on the PLC.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [proconos, plc, scada, industrial, exposure, detection]
+services: [proconos]
+ports: [20547]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: info
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "cc01000b4002000047ee"
+    timeout_secs: 5
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let txt = if type_of(r.responses) == "array" && r.responses.len() > 0 { "" + r.responses[0] } else { "" };
+      let ok = h.len() >= 212 && substr(h, 0, 3) == "cc01";
+      let runs = eregmatch("([ -~]{4,})", txt);
+      #{ ok: ok, info: if runs.len() > 1 { runs[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ProConOS PLC runtime service exposed"
+        description: "The TCP service answered the ProConOS information request with a ProConOS reply: a PLC runtime is reachable and discloses its runtime version, PLC type and project names."
+        remediation: "Restrict TCP port 20547 of the PLC to the engineering workstations with a firewall; do not expose PLC runtimes to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ProConOS reply: {{v.info}}"
