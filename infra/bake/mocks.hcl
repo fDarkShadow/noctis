@@ -63,6 +63,7 @@ group "default" {
     "aenovo-db-mock",
     "afian-document-manager-mock",
     "aflog-mock",
+    "afp-dsi-mock",
     "afs-callback-mock",
     "agora-mock",
     "aihs-mock",
@@ -4064,6 +4065,14 @@ target "aflog-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aflog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "afp-dsi-mock" {
+  name       = "afp-dsi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afp-dsi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afp-dsi-mock:${variant}"]
 }
 
 target "afs-callback-mock" {

@@ -197,6 +197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aflog-mock
 - aflog/CVE-2008-4784
 
+## afp-dsi-mock
+- apple-afp/afp-dsi-getstatus-detection
+
 ## afs-callback-mock
 - afs/afs-client-version
 
