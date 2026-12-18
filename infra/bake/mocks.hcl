@@ -3322,6 +3322,7 @@ group "default" {
     "trac-tracd-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
+    "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
@@ -3573,6 +3574,7 @@ group "default" {
     "wikiwebhelp-revert-xss-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wikyblog-detect-mock",
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
@@ -33588,6 +33590,15 @@ target "trane-tracer-0870-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trane-tracer-sc-web-detect-mock" {
+  name       = "trane-tracer-sc-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trane-tracer-sc-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trane-tracer-sc-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "transform-fs-2577-mock" {
   name       = "transform-fs-2577-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35837,6 +35848,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikyblog-detect-mock" {
+  name       = "wikyblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikyblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikyblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
