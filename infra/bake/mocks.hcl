@@ -425,6 +425,7 @@ group "default" {
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
+    "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
     "cisco-pix-pfm-mock",
@@ -7313,6 +7314,15 @@ target "cisco-hyperflex-1498-mock" {
   context    = "../docker/cisco-hyperflex-1498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-hyperflex-1498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ids-dm-mock" {
+  name       = "cisco-ids-dm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ids-dm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ids-dm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
