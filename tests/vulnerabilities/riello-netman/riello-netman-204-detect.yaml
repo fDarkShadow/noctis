@@ -1,0 +1,97 @@
+# Riello UPS NetMan 204 web interface detection (no CVE)
+#
+# The Riello NetMan 204 network card of Riello UPS units serves a web interface whose pages carry NetMan 204 titles and cgi-bin/view.cgi, cgi-bin/login.cgi references.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 carrying at least two of five NetMan 204 markers (page title, cgi-bin/view|login.cgi link, the "not connected" / "correctly plugged in" / "reboot" messages). Control: a random absent path must
+# carry fewer than two (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_riello_ups_netman_204_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 830eede9-4541-4c54-ae88-36c3695e6cd8
+name: "Riello UPS NetMan 204 web interface detection"
+description: |
+  Detects the web interface of a Riello UPS NetMan 204 network card.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries at least two of the NetMan 204 page markers (title, login/view script links, status messages), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["riello", "netman", "ups", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ks = [];
+      for pg in [b, c] {
+        let k = 0;
+        if ereg("<title>\\s*Net[Mm]an 204( login)?</title>", pg) { k += 1; }
+        if ereg("cgi-bin/(view|login)\\.cgi", pg) { k += 1; }
+        if pg.contains("Your Netman 204 is probably not connected, off or on a different IP address.") { k += 1; }
+        if pg.contains("Control if your Netman 204 is correctly plugged in, turned on and the network is correctly configured.") { k += 1; }
+        if pg.contains("Are you sure to reboot Netman 204?") { k += 1; }
+        ks.push(k);
+      }
+      let n = ks[0];
+      let m = ks[1];
+      #{ ok: r.status == 200 && n > 1 && ctl.status > 0 && m < 2 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Riello UPS NetMan 204 web interface detection"
+        description: "/ returned the Riello NetMan 204 page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Riello NetMan 204 markers; a random absent path did not"
+      stop: true
