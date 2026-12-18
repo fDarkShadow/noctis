@@ -1450,6 +1450,7 @@ group "default" {
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipb-debug-mock",
+    "ipecs-cm-detect-mock",
     "ipecs-nms-detect-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
@@ -16676,6 +16677,15 @@ target "ipb-debug-mock" {
   context    = "../docker/ipb-debug-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipb-debug-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipecs-cm-detect-mock" {
+  name       = "ipecs-cm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipecs-cm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipecs-cm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
