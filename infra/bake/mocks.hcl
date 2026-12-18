@@ -1363,6 +1363,7 @@ group "default" {
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
+    "ibm-sametime-detect-mock",
     "ibm-security-network-protection-detect-mock",
     "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
@@ -15899,6 +15900,15 @@ target "ibm-sametime-4747-mock" {
   context    = "../docker/ibm-sametime-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-sametime-detect-mock" {
+  name       = "ibm-sametime-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-sametime-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-sametime-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
