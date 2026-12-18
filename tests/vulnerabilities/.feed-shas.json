@@ -723,6 +723,7 @@
   "dd-wrt/dd-wrt-info-live-disclosure.yaml": "87c36dbf604e8e7c6329b6c043226d06666547665a23393dd02208278166eaa7",
   "deepofix/CVE-2013-6796.yaml": "2a124f8ec51f93fe981bc79ff696b4e053540fab1b237150997981508a52ae62",
   "delegate/CVE-2005-0861.yaml": "bdc17da9c13435b6da34323547fd7680a00c84a4f33edb3c03ea91e590d63f8e",
+  "dell-avamar/dell-avamar-detection.yaml": "d18b35f4083b40d03348f66b94f20bb993db47b379e0b9c7c9f6defa26639283",
   "dell-drac/dell-drac-default-credentials.yaml": "c7b7fba2c8672ca64a5ca3211243d3fdc9ec888d03c499303464a4137a685ba0",
   "dell-drac/idrac-detect.yaml": "faab1180edc718fad9fa236fb46e6e1bb809133938e6f8d3a9dac622b59a8715",
   "dell-equallogic/CVE-2013-3304.yaml": "b9b51070403b9eb4bd988580e91ec085ce893fb9264c6084c5427ae15f9dd4ef",

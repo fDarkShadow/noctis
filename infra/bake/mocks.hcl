@@ -712,6 +712,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-avamar-detection-mock",
     "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
     "dell-foundation-services-service-tag-disclosure-mock",
@@ -9982,6 +9983,15 @@ target "delegate-mock" {
   context    = "../docker/delegate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/delegate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-avamar-detection-mock" {
+  name       = "dell-avamar-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-avamar-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-avamar-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
