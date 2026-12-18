@@ -1,0 +1,10 @@
+---
+- name: "Huawei VRP HTTP detection"
+  hosts: huawei_vrp_http_detect
+  gather_facts: false
+  vars:
+    cve_id: "huawei-vrp-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/huawei-vrp/huawei-vrp-http-detect.yaml"
+  roles:
+    - common_docker
