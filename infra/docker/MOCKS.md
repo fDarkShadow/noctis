@@ -295,6 +295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
+## alpha-asl26555-mock
+- alpha-networks/alpha-networks-asl26555-info-disclosure
+
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 

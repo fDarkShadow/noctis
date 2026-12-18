@@ -95,6 +95,7 @@ group "default" {
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
+    "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
@@ -4308,6 +4309,15 @@ target "allwebmenus-mock" {
   context    = "../docker/allwebmenus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allwebmenus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alpha-asl26555-mock" {
+  name       = "alpha-asl26555-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alpha-asl26555-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alpha-asl26555-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
