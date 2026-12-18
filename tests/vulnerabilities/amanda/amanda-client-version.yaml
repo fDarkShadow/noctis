@@ -4,7 +4,7 @@
 # protocol version ("Amanda 2.5"), which identifies the backup client and its protocol level to anyone on the network.
 #
 # Detection (QoD 70, non-intrusive: one UDP datagram asking for a random service name that does not exist):
-#   "Amanda 2.3 REQ HANDLE 000-65637373 SEQ 954568800\nSERVICE <random>\n" on UDP 10080 / 10081 must be answered with
+#   "Amanda 2.3 REQ HANDLE 000-65637373 SEQ 954568800\nSERVICE <random>\n" on a UDP port discovered as an amanda service (10080 / 10081 by default) must be answered with
 #   "Amanda <major>.<minor> ACK|NAK|REP ...". A server that echoes the request back (REQ) is discarded.
 #
 # Ported from OpenVAS/Greenbone NVT amanda_detect.nasl (GPL-2.0-only).
@@ -13,8 +13,8 @@ name: "Amanda backup client exposed (version disclosure)"
 description: |
   Detects an Amanda backup client (amandad) reachable over UDP and reads its protocol version.
 
-  The test sends one Amanda protocol REQ packet that asks for a randomly named service to UDP ports 10080 and 10081 (and
-  to any discovered amanda service) and reports the exposure when the reply is an Amanda ACK, NAK or REP packet; the
+  The test sends one Amanda protocol REQ packet that asks for a randomly named service to every UDP port discovered as an amanda
+  service (10080 and 10081 by default) and reports the exposure when the reply is an Amanda ACK, NAK or REP packet; the
   version found in the reply is part of the evidence. A server that merely echoes the request is not reported.
   Nothing is stored on the target and no backup is started.
 cves: []
@@ -23,7 +23,6 @@ category: exposure
 confidence_base: 0.30
 tags: [amanda, amandad, backup, udp, detection]
 services: [amanda]
-ports: [10080, 10081]
 author: noctis
 version: "1.0.0"
 
