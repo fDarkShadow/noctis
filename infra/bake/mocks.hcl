@@ -1375,6 +1375,7 @@ group "default" {
     "ibsng-show-multistr-xss-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
+    "icewarp-detect-mock",
     "icewarp-webmail-mock",
     "icewarp-xxe-mock",
     "icinga-2179-mock",
@@ -16010,6 +16011,15 @@ target "icewarp-55507-mock" {
   context    = "../docker/icewarp-55507-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icewarp-55507-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icewarp-detect-mock" {
+  name       = "icewarp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
