@@ -3005,6 +3005,7 @@
   "thttpd/CVE-2004-2628.yaml": "a3d8bc2633ff9a31748613b1072d7bb8cfbb564a28b65ff171b8e7ae167f8b82",
   "thttpd/thttpd-mini-httpd-log-escape.yaml": "ed451ee6ae478853acf9d8cdf65825d68b2e83426f625317204421fb3a75767b",
   "tiandy-ipcam/CVE-2017-15236.yaml": "6f8f237f420630418472ef638497301897fdc5e02b1bfd66ecf52d6cda1b3f38",
+  "tickets-cad/tickets-cad-guest-tables-disclosure.yaml": "4a2ed6b1ae2a457a609ddbf04fbe6b651891df7f6215c2b4b1273b848423d0e1",
   "tiger-dms/CVE-2009-1503.yaml": "055b2d174c293d6864859eefdfb58851d36433c31b39a53e52f40a0e7167fbab",
   "tikiwiki/CVE-2006-4602.yaml": "104ff36d2ebec09e24588ac4295cac2e25d19fd5ff50367b94866937e03e6899",
   "tikiwiki/CVE-2009-1204.yaml": "e292634b9af123cdc14a2b2d0f656fc6df8c6a14488062da0002b98663337890",

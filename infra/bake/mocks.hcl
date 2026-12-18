@@ -2802,6 +2802,7 @@ group "default" {
     "thttpd-4490-mock",
     "thttpd-mock",
     "tiandy-ipcam-mock",
+    "tickets-cad-guest-tables-mock",
     "tiger-dms-mock",
     "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
@@ -28517,6 +28518,15 @@ target "tiandy-ipcam-mock" {
   context    = "../docker/tiandy-ipcam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiandy-ipcam-mock:${variant}"]
+}
+
+target "tickets-cad-guest-tables-mock" {
+  name       = "tickets-cad-guest-tables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tickets-cad-guest-tables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tickets-cad-guest-tables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tiger-dms-mock" {
