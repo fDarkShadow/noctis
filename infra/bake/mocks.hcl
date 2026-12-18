@@ -2463,6 +2463,7 @@ group "default" {
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
+    "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
@@ -3208,6 +3209,7 @@ group "default" {
     "telpho10-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
+    "tenable-nessus-detect-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -25884,6 +25886,15 @@ target "pecio-cms-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pelco-sarix-detect-mock" {
+  name       = "pelco-sarix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pelco-sarix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pelco-sarix-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pelco-videoxpert-detect-mock" {
   name       = "pelco-videoxpert-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32533,6 +32544,15 @@ target "tembria-3684-mock" {
   context    = "../docker/tembria-3684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tembria-3684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenable-nessus-detect-mock" {
+  name       = "tenable-nessus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenable-nessus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenable-nessus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
