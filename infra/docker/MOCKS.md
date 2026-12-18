@@ -1258,6 +1258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cassandra-mock
 - general/cassandra-no-auth
 
+## cassandra-thrift-mock
+- general/cassandra-thrift
+
 ## cauposhop-mock
 - cauposhop/CVE-2011-4832
 

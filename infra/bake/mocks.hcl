@@ -406,6 +406,7 @@ group "default" {
     "cart32-mock",
     "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
+    "cassandra-thrift-mock",
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
@@ -7185,6 +7186,14 @@ target "cassandra-mock" {
   context    = "../docker/cassandra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cassandra-mock:${variant}"]
+}
+
+target "cassandra-thrift-mock" {
+  name       = "cassandra-thrift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cassandra-thrift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cassandra-thrift-mock:${variant}"]
 }
 
 target "cauposhop-mock" {
