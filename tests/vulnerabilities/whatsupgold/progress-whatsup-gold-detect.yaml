@@ -1,0 +1,85 @@
+# Progress WhatsUp Gold web console detection (no CVE)
+#
+# Progress (Ipswitch) WhatsUp Gold network monitoring serves its web console under /NmConsole/.
+#
+# Detection (QoD 70, read-only): GET /NmConsole/ must return HTTP 200 with "<title>WhatsUp Gold</title>" and "id="microloader"". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_progress_whatsup_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: f9f02684-9c78-45bf-a30e-53f2242137e6
+name: "Progress WhatsUp Gold web console detection"
+description: |
+  Detects the Progress WhatsUp Gold web console, which marks the host as a network monitoring server whose management interface is reachable.
+
+  This check requests /NmConsole/ and reports the product when the reply is HTTP 200 and carries "<title>WhatsUp Gold</title>" and "id="microloader"", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["whatsupgold", "progress", "ipswitch", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/NmConsole/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>WhatsUp Gold</title>") && b.contains("id=\"microloader\"") && ctl.status > 0 && !(c.contains("<title>WhatsUp Gold</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Progress WhatsUp Gold web console detection"
+        description: "/NmConsole/ returned the WhatsUp Gold console page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /NmConsole/ returned HTTP 200 with the WhatsUp Gold console markers; a random absent path did not"
+      stop: true
