@@ -163,6 +163,7 @@
   "arecont-vision/arecont-vision-nvr-default-credentials.yaml": "2a5550567c3c42ba6c2aa789825aee39cab99eefa7a0125344f614b79cf1435d",
   "arecont-vision/arecont-vision-nvr-no-admin.yaml": "2ba30b3fc556a1772965ad0c971537724a9a91ad78ba56cc01b27657dcdd2f1c",
   "argus-surveillance-dvr/CVE-2018-15745.yaml": "3595762fc9e5f6f94caf7307bf2b8fcf97a744a701c52b43469ae94cc88c1576",
+  "ariadne/ariadne-loader-system-xss.yaml": "f7167c42e894cffc46bd3871b00e904f3b225ab412e6e59e2cf52b4042ec1a8c",
   "arkeia/CVE-2014-2846.yaml": "7d929ad6ccdbe3fc7f259be4d9b73600a10e5a73d1383a241fc6c936902fc746",
   "arkeia/CVE-2015-7709.yaml": "17b65027132fa766f3f76555a6712c89f58b6b1d5ecc1d3c27e09df7e3aca797",
   "arkeia/arkeia-appliance-lang-cookie-traversal.yaml": "eb3230de4f899423ea3f1a03906ff794b9cf6c52f4d9636941c21f0027760c72",
