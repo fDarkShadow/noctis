@@ -17,8 +17,8 @@ description: |
   SecureRemote / topology port and checks that the answer is exactly one of the
   short acknowledgement frames a SecuRemote service returns ("A" followed by
   three NUL bytes, or "Q" / "Y" followed by four NUL bytes). When it is, a second
-  read-only "securemote" query asks the service for its certificate subject and
-  the finding lists the firewall and SmartCenter host names found in the answer.
+  read-only "securemote" query asks the service (on a new connection, as the SecuRemote client does) for its firewall and SmartCenter host names and
+  the finding lists the names found in the answer.
   An echo service, a closed connection or any other reply is not reported. The
   check sends two short read-only requests and changes nothing on the target.
 cves: []
