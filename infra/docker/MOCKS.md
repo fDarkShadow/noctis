@@ -8552,6 +8552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rails-3224-mock
 - rails/CVE-2015-3224
 
+## rails-detect-mock
+- rails/rails-detect
+
 ## rails-mock
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
@@ -8686,6 +8689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rhinos-mock
 - rhinos/rhinos-gradient-tam-traversal
 
+## riak-http-mock
+- riak/riak-http-detect
+
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
@@ -8694,6 +8700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ricoh-printer-detect-mock
 - ricoh-printer/ricoh-printer-detect
+
+## riello-netman-204-detect-mock
+- riello-netman/riello-netman-204-detect
 
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
@@ -8727,6 +8736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
+
+## rockwell-micrologix-http-detect-mock
+- rockwell-micrologix/rockwell-micrologix-http-detect
 
 ## rompager-rom0-mock
 - allegro-rompager/rompager-rom-0-config-disclosure

@@ -1,0 +1,107 @@
+# Ruby on Rails development-mode information pages detection (no CVE)
+#
+# A Rails application running in development mode serves framework pages: /rails/info/properties lists the Ruby and
+# Rails versions, /rails/info/routes lists the routes and unknown paths render the "Action Controller: Exception
+# caught" page.
+#
+# Detection (QoD 70, read-only): three GET requests; the product is reported when /rails/info/properties carries
+# ">Ruby version<" or ">Rails version<", /rails/info/routes carries "<title>Routes</title>", or a random absent path
+# carries "<title>Action Controller: Exception caught</title>". Nothing is sent but these GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ruby_rails_http_detect.nasl (GPL-2.0-only).
+uid: 59c1b790-c109-4feb-aa71-bdbc964b5634
+name: "Ruby on Rails development information pages detection"
+description: |
+  Detects a Ruby on Rails application that exposes its framework information pages (development mode).
+
+  This check requests /rails/info/properties, /rails/info/routes and a random absent path, and reports the product
+  when one reply carries the Rails marker of its page (Ruby/Rails version table, route table or the exception page
+  title). Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["rails", "ruby", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-rt
+    action: set_var
+    var_name: rt
+    var_value: {status: 0, body: ""}
+
+  - id: props
+    action: http_request
+    method: GET
+    path: "/rails/info/properties"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p
+
+  - id: absent
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: routes
+    action: http_request
+    method: GET
+    path: "/rails/info/routes"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: rt
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let pb = if type_of(p.body) == "string" { p.body } else { "" };
+      let ab = if type_of(a.body) == "string" { a.body } else { "" };
+      let rb = if type_of(rt.body) == "string" { rt.body } else { "" };
+      let props = pb.contains(">Ruby version<") || pb.contains(">Rails version<");
+      let exc = ab.contains("<title>Action Controller: Exception caught</title>");
+      let routes = rb.contains("<title>Routes</title>");
+      let via = if props { "/rails/info/properties" } else if routes { "/rails/info/routes" } else if exc { "an unknown path (exception page)" } else { "" };
+      #{ ok: props || exc || routes, via: via }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Ruby on Rails development information pages detection"
+        description: "The Ruby on Rails framework information page was served ({{v.via}}): the application exposes its development-mode pages."
+        remediation: "Run the application in production mode so that the /rails/info pages and the detailed exception pages are not served."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Rails marker found via {{v.via}}"
+      stop: true
