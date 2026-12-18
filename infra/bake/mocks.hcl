@@ -660,6 +660,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dahua-web-service-detect-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dameware-mini-remote-control-os-disclosure-mock",
@@ -9486,6 +9487,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-web-service-detect-mock" {
+  name       = "dahua-web-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-web-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-web-service-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
