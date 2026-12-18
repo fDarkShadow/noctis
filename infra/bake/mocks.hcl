@@ -1359,6 +1359,7 @@ group "default" {
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
+    "ibm-isim-detect-mock",
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
@@ -1422,8 +1423,10 @@ group "default" {
     "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
+    "intelbras-ncloud-detect-mock",
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
+    "intelbras-wrn-detect-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
@@ -1488,6 +1491,7 @@ group "default" {
     "jboss-invoker-mock",
     "jboss-mock",
     "jboss-on-3737-mock",
+    "jdwp-detect-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -2210,6 +2214,7 @@ group "default" {
     "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
+    "opennms-detect-mock",
     "opennms-mock",
     "openpresse-mock",
     "openpro-mock",
@@ -3342,6 +3347,7 @@ group "default" {
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
+    "websphere-http-detect-mock",
     "websphere-mock",
     "webspirs-mock",
     "websvn-1236-mock",
@@ -15861,6 +15867,15 @@ target "ibm-http-server-source-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-isim-detect-mock" {
+  name       = "ibm-isim-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-isim-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-isim-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-qradar-siem-detect-mock" {
   name       = "ibm-qradar-siem-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16422,6 +16437,15 @@ target "intel-amt-5689-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "intelbras-ncloud-detect-mock" {
+  name       = "intelbras-ncloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-ncloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-ncloud-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "intelbras-ncloud-mock" {
   name       = "intelbras-ncloud-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16437,6 +16461,15 @@ target "intelbras-ncloud300-telnet-mock" {
   context    = "../docker/intelbras-ncloud300-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-ncloud300-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-wrn-detect-mock" {
+  name       = "intelbras-wrn-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-wrn-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-wrn-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17007,6 +17040,14 @@ target "jboss-on-3737-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jboss-on-3737-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jdwp-detect-mock" {
+  name       = "jdwp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jdwp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jdwp-detect-mock:${variant}"]
 }
 
 target "jenkins-0792-mock" {
@@ -23469,6 +23510,15 @@ target "opennetadmin-log-poison-mock" {
   context    = "../docker/opennetadmin-log-poison-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennms-detect-mock" {
+  name       = "opennms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33599,6 +33649,15 @@ target "webshop-hun-mock" {
   context    = "../docker/webshop-hun-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webshop-hun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websphere-http-detect-mock" {
+  name       = "websphere-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websphere-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websphere-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

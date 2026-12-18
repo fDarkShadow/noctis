@@ -4203,6 +4203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-http-server-source-mock
 - ibm-http-server/ibm-http-server-slash-source-disclosure
 
+## ibm-isim-detect-mock
+- ibm-isim/ibm-security-identity-manager-detect
+
 ## ibm-qradar-siem-detect-mock
 - ibm-qradar/ibm-qradar-siem-detect
 
@@ -4395,11 +4398,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intel-amt-5689-mock
 - intel-amt/CVE-2017-5689
 
+## intelbras-ncloud-detect-mock
+- intelbras/intelbras-ncloud-detect
+
 ## intelbras-ncloud-mock
 - intelbras/CVE-2018-11094
 
 ## intelbras-ncloud300-telnet-mock
 - intelbras/intelbras-ncloud300-telnet-default-credentials
+
+## intelbras-wrn-detect-mock
+- intelbras/intelbras-wrn-detect
 
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
@@ -4600,6 +4609,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jboss-on-3737-mock
 - jboss-operations-network/CVE-2016-3737
+
+## jdwp-detect-mock
+- general/jdwp-detect
 
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
@@ -6806,6 +6818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennetadmin-log-poison-mock
 - opennetadmin/opennetadmin-add-module-log-code-execution
+
+## opennms-detect-mock
+- opennms/opennms-detect
 
 ## opennms-mock
 - opennms/CVE-2015-0975
@@ -10306,6 +10321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
+
+## websphere-http-detect-mock
+- websphere/ibm-websphere-http-detect
 
 ## websphere-mock
 - websphere/CVE-2015-7450
