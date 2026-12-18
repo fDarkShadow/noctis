@@ -5,6 +5,7 @@ HVD_MODE:
   vuln     /copyright/info.js with a Huawei Server header + manufacturer object; /view/login.html login page
   vuln_login  only /view/loginPro.html login page (second branch)
   patched  generic 404 for every path
+  echo_srv every path answers 200 with Server: AR9999 and the manufacturer script (control must suppress it)
   echo     every path answers 200 with the login markers (control request must suppress the finding)
 """
 import os
@@ -24,7 +25,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         server = "nginx"
         code, body = 404, "Not found"
-        if MODE == "echo":
+        if MODE == "echo_srv":
+            server = "AR9999"
+            code, body = 200, 'var COPYRIGHT = {\n manufacturer: "Huawei"\n};'
+        elif MODE == "echo":
             code, body = 200, LOGIN
         elif MODE == "vuln" and path == "/copyright/info.js":
             server = "HuaWei-AR2220"

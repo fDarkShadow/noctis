@@ -4,7 +4,7 @@
 # whose static files and login pages identify the product.
 #
 # Detection (QoD 70, read-only), three URLs tried in turn, the first match wins:
-#   /copyright/info.js     2xx, and either a "Server: HUAWEI/HuaWei/AR/WLAN..." header or a
+#   /copyright/info.js     2xx, and either a "Server: HUAWEI/HuaWei/AR<digit>/WLAN..." header or a
 #                          `var COPYRIGHT = { manufacturer: "Huawei"` object
 #   /view/loginPro.html    2xx, "Huawei" and "Log In to (WLAN|AR|Router) Web" in the body
 #   /view/login.html       same body markers
@@ -12,7 +12,8 @@
 # (body marker on the control) is not reported.
 #
 # Ported from OpenVAS/Greenbone NVT gb_huawei_vrp_network_device_http_detect.nasl (GPL-2.0-only).
-# Differences: HTTP 2xx is required on /copyright/info.js, and the absent-path control request.
+# Differences: HTTP 2xx is required on /copyright/info.js, the Server prefix AR must be followed by a digit, and an absent-path control
+# request (a Server header repeated on every path does not count).
 uid: 349deb30-59b2-4d50-b48a-9cebdbf3fc44
 name: "Huawei VRP network device web interface detected"
 description: |
@@ -45,7 +46,7 @@ steps:
   - id: init-ctl
     action: set_var
     var_name: ctl
-    var_value: {status: 0, body: ""}
+    var_value: {status: 0, headers: {}, body: ""}
 
   - id: control
     action: http_request
@@ -81,14 +82,15 @@ steps:
       let b = if type_of(page.body) == "string" { page.body } else { "" };
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let s = if type_of(page.headers) == "map" && "server" in page.headers { "" + page.headers["server"] } else { "" };
+      let cs = if type_of(ctl.headers) == "map" && "server" in ctl.headers { "" + ctl.headers["server"] } else { "" };
       let ok2xx = page.status >= 200 && page.status < 300;
       let login_re = "Log In to (WLAN|AR|Router) Web";
       let hit = false;
       let how = "";
       if url == "/copyright/info.js" {
-        if ok2xx && ereg("^(HUAWEI|HuaWei|AR|WLAN)", s) {
+        if ok2xx && ereg("^(HUAWEI|HuaWei|AR[0-9]|WLAN)", s) && !ereg("^(HUAWEI|HuaWei|AR[0-9]|WLAN)", cs) {
           hit = true; how = "Server: " + s;
-        } else if ok2xx && ereg("var COPYRIGHT[ ]*=[ \t\r\n]*[{][ \t\r\n]*manufacturer[ ]*:[ ]*\"Huawei\"", b) {
+        } else if ok2xx && ereg("var COPYRIGHT[ ]*=[ \t\r\n]*[{][ \t\r\n]*manufacturer[ ]*:[ ]*\"Huawei\"", b) && !cb.contains("manufacturer") {
           hit = true; how = "COPYRIGHT manufacturer Huawei";
         }
       } else if ok2xx && b.contains("Huawei") && ereg(login_re, b) && !ereg(login_re, cb) {
