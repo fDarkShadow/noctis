@@ -3041,6 +3041,7 @@ group "default" {
     "telnet-ftp-server-6240-mock",
     "telnet-mock",
     "telpho10-backup-mock",
+    "telpho10-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "terramaster-13329-mock",
@@ -30900,6 +30901,15 @@ target "telpho10-backup-mock" {
   context    = "../docker/telpho10-backup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telpho10-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telpho10-detect-mock" {
+  name       = "telpho10-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telpho10-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telpho10-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
