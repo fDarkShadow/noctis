@@ -1,0 +1,10 @@
+---
+- name: "microfocus-filr-admin-detect — Micro Focus (Novell) Filr appliance administration interface detection"
+  hosts: filradmin_detect
+  gather_facts: false
+  vars:
+    cve_id: "microfocus-filr-admin-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microfocus-filr/microfocus-filr-admin-detect.yaml"
+  roles:
+    - common_docker

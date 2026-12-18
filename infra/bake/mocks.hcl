@@ -1726,6 +1726,7 @@ group "default" {
     "lexmark-mock",
     "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
+    "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
     "libupnp-detect-mock",
@@ -1751,6 +1752,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-default-admin-password-mock",
+    "linksys-detect-mock",
     "linksys-ea2700-applycgi-lfi-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
@@ -1781,6 +1783,7 @@ group "default" {
     "loganalyzer-filter-xss-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
+    "logitech-slimproto-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1802,6 +1805,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "luxcal-sqli-mock",
@@ -1868,6 +1872,7 @@ group "default" {
     "mantisbt-mock",
     "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
+    "master-ip-camera-detect-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
@@ -1909,6 +1914,7 @@ group "default" {
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
+    "microfocus-filr-admin-detect-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
@@ -19182,6 +19188,15 @@ target "lexmark-mve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lexmark-printer-detect-mock" {
+  name       = "lexmark-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lexmark-snf-13771-mock" {
   name       = "lexmark-snf-13771-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19404,6 +19419,15 @@ target "linksys-default-admin-password-mock" {
   context    = "../docker/linksys-default-admin-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-default-admin-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-detect-mock" {
+  name       = "linksys-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19672,6 +19696,14 @@ target "logitech-media-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logitech-slimproto-detect-mock" {
+  name       = "logitech-slimproto-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-detect-mock:${variant}"]
+}
+
 target "logrhythm-netmon-mock" {
   name       = "logrhythm-netmon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19858,6 +19890,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lutron-detect-mock" {
+  name       = "lutron-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lutron-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lutron-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20454,6 +20495,15 @@ target "march-networks-visionweb-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "master-ip-camera-detect-mock" {
+  name       = "master-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/master-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/master-ip-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mathopd-1050-mock" {
   name       = "mathopd-1050-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20817,6 +20867,15 @@ target "micollab-mock" {
   context    = "../docker/micollab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/micollab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-filr-admin-detect-mock" {
+  name       = "microfocus-filr-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-filr-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-filr-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

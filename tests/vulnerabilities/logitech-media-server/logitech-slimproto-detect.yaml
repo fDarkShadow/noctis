@@ -1,0 +1,66 @@
+# Logitech SqueezeCenter / Media Server SlimProto service detected (no CVE)
+#
+# Logitech Media Server (formerly SqueezeCenter / SlimServer) serves the SlimProto protocol for its players on TCP 3483.
+#
+# Detection (QoD 70, read-only): send a SlimProto HELO frame (device 6, revision 1, MAC 00:00:00:00:00:00, which the
+# server accepts for any value); the reply must be a 2-byte length followed by exactly that many bytes starting with
+# "vers", the server version. A reply that is not length-framed or does not start with "vers" is not reported.
+# Nothing is sent but the one HELO frame.
+#
+# Ported from OpenVAS/Greenbone NASL gb_logitech_media_server_tcp_detect.nasl (GPL-2.0-only); improvement: the frame
+# length must match the data received.
+uid: e145cf15-01f9-4c7d-8956-300270cece6f
+name: "Logitech Media Server (SqueezeCenter) SlimProto service detected"
+description: |
+  A Logitech SqueezeCenter / Media Server answers on its SlimProto TCP port (3483 by default), which reveals the media server and its version on this network.
+
+  This check sends a SlimProto HELO frame and reports the service when the reply is a length-prefixed frame (2-byte big-endian length matching the data received) whose content starts with "vers" followed by the server version. Nothing is written or changed on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [logitech, squeezecenter, media-server, slimproto, detection, informational]
+services: [slimproto, squeezecenter, slim-devices]
+ports: [3483]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://github.com/Logitech/slimserver"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false}
+
+  - id: helo
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "48454c4f00000013060130303a30303a30303a30303a30303a3030"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.connected == true && type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let framed = h.len() >= 12 && ereg("^[0-9a-f]+$", h) && (u16be(substr(h, 0, 3)) * 2 + 4) == h.len();
+      let ok = framed && ereg("^[0-9a-f]{4}76657273", h);
+      let m = if ok { eregmatch("vers([0-9.]+)", "" + r.response) } else { [] };
+      #{ ok: ok, version: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "Logitech Media Server (SqueezeCenter) SlimProto service detected"
+        description: "The TCP service answered a SlimProto HELO frame with a version frame, so a Logitech SqueezeCenter / Media Server is reachable from the network."
+        remediation: "Restrict access to the SlimProto port (3483) to the players on trusted networks and keep Logitech Media Server up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SlimProto vers reply received (version: {{v.version}})"

@@ -1,0 +1,10 @@
+---
+- name: "master-ip-camera-detect — Master IP Camera web interface detection"
+  hosts: masterip_detect
+  gather_facts: false
+  vars:
+    cve_id: "master-ip-camera-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/master-ip-camera/master-ip-camera-detect.yaml"
+  roles:
+    - common_docker
