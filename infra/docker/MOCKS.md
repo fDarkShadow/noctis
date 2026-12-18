@@ -1568,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-smi-detect-mock
 - cisco-smart-install/smi-detect
 
+## cisco-telepresence-server-detect-mock
+- cisco-telepresence/cisco-telepresence-server-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
@@ -2085,6 +2088,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
+## cyclades-detect-mock
+- cyclades/cyclades-detect
+
 ## cyclope-help-lfi-mock
 - cyclope/cyclope-help-lfi
 
@@ -2217,6 +2223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
+
+## dell-powerprotect-detect-mock
+- dell-powerprotect/dell-powerprotect-dd-detect
 
 ## delta-ups-daemon-exposed-mock
 - delta-ups/delta-ups-daemon-exposed

@@ -508,6 +508,7 @@ group "default" {
     "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
     "cisco-smi-detect-mock",
+    "cisco-telepresence-server-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
     "cisco-ucs-director-detect-mock",
@@ -678,6 +679,7 @@ group "default" {
     "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclades-detect-mock",
     "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
@@ -722,6 +724,7 @@ group "default" {
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
+    "dell-powerprotect-detect-mock",
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
     "demium-cms-lfi-mock",
@@ -8162,6 +8165,15 @@ target "cisco-smi-detect-mock" {
   tags       = ["noctis/cisco-smi-detect-mock:${variant}"]
 }
 
+target "cisco-telepresence-server-detect-mock" {
+  name       = "cisco-telepresence-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-telepresence-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-telepresence-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-ucm-pingexecute-mock" {
   name       = "cisco-ucm-pingexecute-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9685,6 +9697,15 @@ target "cyberstrong-eshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyclades-detect-mock" {
+  name       = "cyclades-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclades-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclades-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cyclope-help-lfi-mock" {
   name       = "cyclope-help-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10075,6 +10096,15 @@ target "dell-omsa-6272-mock" {
   context    = "../docker/dell-omsa-6272-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-omsa-6272-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-powerprotect-detect-mock" {
+  name       = "dell-powerprotect-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-powerprotect-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-powerprotect-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
