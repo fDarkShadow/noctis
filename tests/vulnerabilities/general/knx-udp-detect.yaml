@@ -1,0 +1,71 @@
+# KNXnet/IP service exposed (UDP 3671)
+#
+# KNXnet/IP is the IP interface of KNX building automation (lighting, HVAC, blinds, access control). A KNXnet/IP
+# gateway answers a "description request" with its own identity (KNX address, serial number, MAC address and friendly
+# name). The protocol has no authentication in its classic form, so a gateway reachable from the network lets anyone on
+# it read and write building automation group addresses.
+#
+# Detection (QoD 70, read-only): send the 14-byte KNXnet/IP DESCRIPTION_REQUEST (06 10 02 03 00 0e + an empty IPv4/UDP
+# HPAI) to UDP 3671 and accept a reply of at least 60 bytes whose service type (bytes 2-3) is 0x0204 (DESCRIPTION_RESPONSE).
+# The KNX address, MAC address and friendly name of the device are reported. Nothing is written to the gateway.
+#
+# Ported from OpenVAS/Greenbone NASL gb_knx_detect.nasl (GPL-2.0-only).
+uid: bc6552d4-d727-4b3f-83fa-67bb0a4774b6
+name: "KNXnet/IP gateway exposed (UDP 3671)"
+description: |
+  A KNXnet/IP gateway answers on UDP port 3671. KNX is a building automation bus (lighting, heating, ventilation, access
+  control) and its IP interface has no authentication in its classic form, so exposing it lets anyone on the network
+  query and operate the installation.
+
+  This check sends one KNXnet/IP description request and reports the service when the reply is at least 60 bytes long
+  and carries the description response service type (0x0204). The device KNX address, MAC address and friendly name
+  contained in the reply are included in the finding. Nothing is written to the gateway.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [knx, knxnet-ip, building-automation, ics, udp, exposure]
+services: [knx]
+ports: [3671]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.knx.org/"
+# Source: OpenVAS/Greenbone NASL gb_knx_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: description-request
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "06100203000e0801000000000000"
+    timeout_secs: 5
+    store_as: knx
+
+  # Parse the reply: info.ok is true for a DESCRIPTION_RESPONSE (0204) of at least 60 bytes.
+  - id: parse
+    action: script
+    condition: "knx.responded == true && type_of(knx.response_hex) == \"string\""
+    store_as: info
+    code: |
+      let hex = tolower(knx.response_hex);
+      let ok = strlen(hex) >= 120 && substr(hex, 4, 7) == "0204";
+      let b10 = if ok { u8(substr(hex, 20, 21)) } else { 0 };
+      let b11 = if ok { u8(substr(hex, 22, 23)) } else { 0 };
+      let addr = if ok { "" + (b10 >> 4) + "." + (b10 & 15) + "." + b11 } else { "" };
+      let mac = if ok { substr(hex, 48, 59) } else { "" };
+      let name = if ok { ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(substr(hex, 60, strlen(hex) - 1)))) } else { "" };
+      #{ ok: ok, addr: addr, mac: mac, name: name }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "KNXnet/IP gateway exposed (UDP 3671)"
+        description: "The UDP service answered the KNXnet/IP description request with a description response, so a KNX gateway is reachable from the network without authentication."
+        remediation: "Firewall UDP port 3671 from untrusted networks, keep KNX installations on an isolated network and use KNX Secure where the devices support it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "KNX address: {{info.addr}}, MAC: {{info.mac}}, name: {{info.name}}"

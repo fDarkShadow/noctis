@@ -1,0 +1,10 @@
+---
+- name: "mattermost-detect — Mattermost server web interface detected"
+  hosts: mmdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "mattermost-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mattermost/mattermost-detect.yaml"
+  roles:
+    - common_docker

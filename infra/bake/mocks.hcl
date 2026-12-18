@@ -1684,6 +1684,7 @@ group "default" {
     "kiwix-1032-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
+    "knx-detect-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
@@ -1707,9 +1708,11 @@ group "default" {
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
+    "lantronix-config-tcp-mock",
     "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
+    "lantronix-udp-detect-mock",
     "lantronix-webmanager-noauth-mock",
     "laravel-http-detect-mock",
     "laravel-mock",
@@ -1719,6 +1722,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "lexmark-fingerd-detect-mock",
     "lexmark-mock",
     "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
@@ -1775,6 +1779,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
+    "logitech-media-server-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1860,6 +1865,7 @@ group "default" {
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "mattermost-detect-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
@@ -18801,6 +18807,14 @@ target "knowledge-builder-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "knx-detect-mock" {
+  name       = "knx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/knx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/knx-detect-mock:${variant}"]
+}
+
 target "kodak-insite-1427-mock" {
   name       = "kodak-insite-1427-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19007,6 +19021,14 @@ target "lanproxy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lantronix-config-tcp-mock" {
+  name       = "lantronix-config-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-config-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-config-tcp-mock:${variant}"]
+}
+
 target "lantronix-detect-mock" {
   name       = "lantronix-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19032,6 +19054,14 @@ target "lantronix-telnet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lantronix-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-udp-detect-mock" {
+  name       = "lantronix-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-udp-detect-mock:${variant}"]
 }
 
 target "lantronix-webmanager-noauth-mock" {
@@ -19110,6 +19140,14 @@ target "leaguemanager-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leaguemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lexmark-fingerd-detect-mock" {
+  name       = "lexmark-fingerd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-fingerd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-fingerd-detect-mock:${variant}"]
 }
 
 target "lexmark-mock" {
@@ -19609,6 +19647,15 @@ target "loganalyzer-filter-xss-mock" {
   context    = "../docker/loganalyzer-filter-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loganalyzer-filter-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logitech-media-server-detect-mock" {
+  name       = "logitech-media-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-media-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-media-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20373,6 +20420,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mattermost-detect-mock" {
+  name       = "mattermost-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mattermost-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mattermost-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

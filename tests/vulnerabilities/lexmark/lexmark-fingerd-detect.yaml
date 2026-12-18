@@ -1,0 +1,61 @@
+# Lexmark printer finger service exposed (no CVE)
+#
+# Lexmark network printers can run a finger daemon (TCP 79) that answers an empty finger query with a short
+# description of the printer: a "Printer Type: Lexmark <model>" line followed by status information. A reachable
+# finger service tells anyone on the network which printer model it is.
+#
+# Detection (QoD 70, read-only): send an empty line (CR LF) and require "Printer Type: Lexmark" in the reply. The
+# model is read from "Lexmark <model>". Nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lexmark_printer_fingerd_detect.nasl (GPL-2.0-only).
+uid: 5a29f4d7-5bce-463b-99d7-bf28357b2670
+name: "Lexmark printer finger service exposed"
+description: |
+  A finger daemon on the printer port answers an anonymous query with a "Printer Type: Lexmark" line, which shows that
+  a Lexmark network printer exposes its model and status to the network.
+
+  This check sends a single empty finger request (CR LF) and reports the issue when the reply contains
+  "Printer Type: Lexmark". The model is reported when present. Nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [lexmark, printer, finger, exposure, detection]
+services: [finger]
+ports: [79]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL gb_lexmark_printer_fingerd_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: [""]
+    line_ending: "\r\n"
+    timeout_secs: 5
+    store_as: fg
+
+  - id: model
+    action: script
+    condition: "fg.connected == true && type_of(fg.transcript) == \"string\""
+    store_as: m
+    code: |
+      let t = fg.transcript;
+      let mm = eregmatch("Lexmark ([0-9A-Za-z]+)", t);
+      #{ model: if type_of(mm) == "array" && mm.len() > 1 { mm[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: fg.transcript
+    pattern: 'Printer Type: Lexmark'
+    condition: "fg.connected == true && type_of(fg.transcript) == \"string\""
+    on_match:
+      finding:
+        title: "Lexmark printer finger service exposed"
+        description: "The finger service answered an empty query with a \"Printer Type: Lexmark\" line: a Lexmark network printer is reachable and discloses its model."
+        remediation: "Disable the finger service on the printer or restrict TCP port 79 to administration hosts with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Lexmark model: {{m.model}}; reply to an empty finger query: {{fg.transcript}}"

@@ -5195,6 +5195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## knowledge-builder-mock
 - knowledge-builder/knowledge-builder-index-rfi
 
+## knx-detect-mock
+- general/knx-udp-detect
+
 ## kodak-insite-1427-mock
 - kodak-insite/CVE-2011-1427
 
@@ -5266,6 +5269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
 
+## lantronix-config-tcp-mock
+- lantronix/lantronix-config-tcp-detect
+
 ## lantronix-detect-mock
 - lantronix/lantronix-detect
 
@@ -5274,6 +5280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lantronix-telnet-mock
 - lantronix/CVE-2018-14018
+
+## lantronix-udp-detect-mock
+- lantronix/lantronix-remote-config-udp-detect
 
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
@@ -5302,6 +5311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
+
+## lexmark-fingerd-detect-mock
+- lexmark/lexmark-fingerd-detect
 
 ## lexmark-mock
 - lexmark/CVE-2021-44736
@@ -5471,6 +5483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loganalyzer-filter-xss-mock
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
+
+## logitech-media-server-detect-mock
+- logitech-media-server/logitech-media-server-detect
 
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
@@ -5728,6 +5743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
+
+## mattermost-detect-mock
+- mattermost/mattermost-detect
 
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
