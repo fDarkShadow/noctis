@@ -6033,6 +6033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mod-rootme-mock
 - apache-httpd/mod-rootme-backdoor
 
+## modbus-detect-mock
+- general/modbus-detect
+
 ## modicon-m340-web-mock
 - schneider-modicon/modicon-m340-default-web-credentials
 
