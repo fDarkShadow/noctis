@@ -1,0 +1,111 @@
+# Ariadne loader.php path reflected cross-site scripting (no CVE)
+#
+# Ariadne 2.7.6 and possibly other versions write the path after /loader.php/system/ into the page
+# without escaping it.
+#
+# Detection (QoD 75, non-intrusive: GET requests), under /ariadne, /cms and the web root:
+#   the directory index must answer 200 and link to /loader.php/system/. A request for
+#   loader.php/system/ followed by a quote and an inert element with a random name (no script) must
+#   return that element unescaped together with the "Ariadne is free software" notice. A control request
+#   with the same tail on an absent script must not return it, so servers that echo every request
+#   are not reported. Nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_ariadne_50879.nasl (OID 1.3.6.1.4.1.25623.1.0.103353, GPL-2.0-only).
+# No CVE is assigned. Differences: a random inert element instead of an img/onerror payload, and the
+# absent-script control is required.
+uid: cfc48a63-1b82-475b-93a9-9023bfd9590a
+name: "Ariadne loader.php path reflected cross-site scripting"
+description: |
+  Ariadne writes the path that follows loader.php/system/ into the response without escaping it, so markup
+  in the URL is interpreted by the browser of whoever opens the link.
+
+  The test checks that the directory index answers 200 and links to loader.php/system/, then requests that
+  path followed by a quote and an inert element with a random name. It reports the finding when the page
+  carries the "Ariadne is free software" notice and returns the element unescaped. The same tail sent to an
+  absent script must not be reflected, so servers that echo every request are not reported. No script is
+  sent and nothing is written.
+cves: []
+severity: low
+cvss: 2.6
+category: xss
+confidence_base: 0.30
+tags: [ariadne, cms, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.ariadne-cms.org/"
+  # Greenbone/OpenVAS NASL 2011/gb_ariadne_50879.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/ariadne", "/cms", ""]
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: idx
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: page
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/loader.php/system/\"><{{g.tok}}> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: 'idx.status == 200 && stridx(idx.body, "/loader.php/system/") >= 0'
+    store_as: page
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{g.tok}}.php/system/\"><{{g.tok}}> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: 'page.connected && stridx(page.banner, "\"><" + g.tok + ">") >= 0'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let mark = "\"><" + g.tok + ">";
+      let pb = if type_of(page.banner) == "string" { page.banner } else { "" };
+      let cb = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: idx.status == 200 && stridx(pb, mark) >= 0 && stridx(pb, "Ariadne is free software") >= 0 && ctl.connected && stridx(cb, "<" + g.tok + ">") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ariadne loader.php path reflected cross-site scripting"
+        description: "{{dir}}/loader.php/system/ on port {{port}} returned an element appended to the path unescaped, while an absent script did not reflect it."
+        remediation: "Upgrade Ariadne to a release newer than 2.7.6 that escapes the loader.php path."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/loader.php/system/ on port {{port}} reflected an inert element of the path unescaped"
+      stop: true

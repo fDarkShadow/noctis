@@ -159,6 +159,7 @@ group "default" {
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
+    "ariadne-loader-xss-mock",
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -1459,6 +1460,7 @@ group "default" {
     "kyocera-1026-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
+    "lam-selfservicesaveok-xss-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -4886,6 +4888,15 @@ target "argus-dvr-mock" {
   context    = "../docker/argus-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/argus-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ariadne-loader-xss-mock" {
+  name       = "ariadne-loader-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ariadne-loader-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ariadne-loader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16526,6 +16537,15 @@ target "labwiki-xss-mock" {
   context    = "../docker/labwiki-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/labwiki-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lam-selfservicesaveok-xss-mock" {
+  name       = "lam-selfservicesaveok-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lam-selfservicesaveok-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

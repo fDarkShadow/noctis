@@ -1,0 +1,10 @@
+---
+- name: "ariadne-loader-system-xss — Ariadne loader.php path reflected XSS"
+  hosts: ariadne_loader_system_xss
+  gather_facts: false
+  vars:
+    cve_id: "ariadne-loader-system-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ariadne/ariadne-loader-system-xss.yaml"
+  roles:
+    - common_docker
