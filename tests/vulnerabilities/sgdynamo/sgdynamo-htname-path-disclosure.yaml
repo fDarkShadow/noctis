@@ -1,0 +1,97 @@
+# Sgdynamo sgdynamo.exe physical path disclosure (no CVE)
+#
+# sgdynamo.exe (Sgdynamo Web Server CGI) answers a request carrying HTNAME=sgdynamo.exe with an error page that names
+# the absolute Windows path of the executable, which discloses the physical layout of the site.
+#
+# Detection (QoD 70, read-only), per candidate directory (web root, /cgi-bin, /scripts):
+#   1. GET <dir>/sgdynamo.exe?HTNAME=sgdynamo.exe answers 200 and the page contains a Windows drive path ending in
+#      sgdynamo.exe (for example C:\\Inetpub\\scripts\\sgdynamo.exe).
+#   2. Control: the same query on a random absent .exe of the same directory must not return such a path, so a server
+#      printing the same page everywhere is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/sgdynamo_path.nasl (GPL-2.0-only);
+# improvements: a control request on an absent executable.
+uid: bdb81b57-a512-4df0-91d8-d2e3709fb6c0
+name: "Sgdynamo sgdynamo.exe physical path disclosure"
+description: |
+  The sgdynamo.exe CGI of Sgdynamo answers a request carrying HTNAME=sgdynamo.exe with a page that contains the
+  absolute Windows path of the executable on the server.
+
+  Under the usual locations (web root, /cgi-bin, /scripts), this check requests sgdynamo.exe with that parameter
+  and reports the issue when the 200 reply contains a drive path ending in sgdynamo.exe. The same query on a random
+  absent executable of the directory must not return such a path. Only the reply text is matched; nothing is
+  written to the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sgdynamo, cgi, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ re: "[A-Za-z]:\\\\[^\\r\\n]*sgdynamo\\.exe", ctl: "/" + m + ".exe" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/cgi-bin", "/scripts"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/sgdynamo.exe?HTNAME=sgdynamo.exe"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}{{q.ctl}}?HTNAME=sgdynamo.exe"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && ereg(q.re, resp.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: resp.status == 200 && ereg(q.re, b) && ctl.status > 0 && !ereg(q.re, c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sgdynamo sgdynamo.exe physical path disclosure"
+        description: "Requesting sgdynamo.exe with HTNAME=sgdynamo.exe returned a page naming the absolute Windows path of the executable, while the same query on an absent executable did not: the CGI discloses the server's physical file system path."
+        remediation: "Upgrade or remove Sgdynamo, and configure the web server so CGI error pages do not include file system paths."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{adir}}/sgdynamo.exe?HTNAME=sgdynamo.exe returned a page naming a Windows drive path ending in sgdynamo.exe; the absent-executable control did not"
+      stop: true
