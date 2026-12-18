@@ -1,0 +1,72 @@
+# Logitech SqueezeCenter / Media Server discovery service exposed (UDP 3483)
+#
+# Logitech SqueezeCenter / Logitech Media Server (Squeezebox server) answers a UDP discovery datagram on port 3483 with
+# its server name, its JSON-RPC port, its version and its UUID. Anyone able to reach the port learns that a media
+# server runs there, which version it is and how to reach its web and JSON interfaces.
+#
+# Detection (QoD 70, read-only): send the discovery request "eIPAD\0NAME\0JSON\0VERS\0UUID\0" to UDP 3483 and require a
+# reply that starts with "ENAME" and carries the JSON, VERS and UUID tags in that order. The server version found after
+# the VERS tag is reported as evidence. Nothing is written to the server.
+#
+# Ported from OpenVAS/Greenbone NASL gb_logitech_media_server_udp_detect.nasl (GPL-2.0-only).
+uid: 4d655646-ae0e-4813-a161-0a29b3f0b5cd
+name: "Logitech Media Server discovery service exposed (UDP 3483)"
+description: |
+  A Logitech SqueezeCenter / Logitech Media Server answers the Squeezebox UDP discovery protocol on port 3483. The
+  reply names the server and discloses its JSON-RPC port, its version and its UUID.
+
+  This check sends one discovery datagram asking for the NAME, JSON, VERS and UUID tags and reports the service when the
+  reply starts with ENAME and carries the JSON, VERS and UUID tags in that order. The version found in the reply is
+  included in the finding. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [logitech, squeezecenter, media-server, udp, exposure, detection]
+services: [slim-devices, squeezecenter]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://lyrion.org/"
+# Source: OpenVAS/Greenbone NASL gb_logitech_media_server_udp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: discover
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "6549504144004e414d45004a534f4e0056455253005555494400"
+    timeout_secs: 5
+    store_as: disc
+
+  - id: parse
+    action: script
+    condition: "disc.responded == true && type_of(disc.response_hex) == \"string\""
+    store_as: info
+    code: |
+      let h = tolower(disc.response_hex);
+      let j = h.index_of("4a534f4e");
+      let v = h.index_of("56455253");
+      let u = h.index_of("55554944");
+      let ok = h.sub_string(0, 10) == "454e414d45" && j > 10 && v > j && u > v && j % 2 == 0 && v % 2 == 0 && u % 2 == 0;
+      let ver = "unknown";
+      if ok {
+        let n = parse_int(h.sub_string(v + 8, 2), 16);
+        if n > 0 && n < 32 && v + 10 + n * 2 <= u {
+          ver = ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(h.sub_string(v + 10, n * 2))));
+        }
+      }
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "Logitech Media Server discovery service exposed (UDP 3483)"
+        description: "The UDP service answered the Squeezebox discovery request with the server name, JSON port, version and UUID, so a Logitech SqueezeCenter / Media Server is reachable from the network."
+        remediation: "Firewall UDP/TCP 3483 and the server's web ports from untrusted networks and keep the media server updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Logitech Media Server version: {{info.version}}"

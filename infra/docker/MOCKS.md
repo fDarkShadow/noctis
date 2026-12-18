@@ -5487,6 +5487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logitech-media-server-detect-mock
 - logitech-media-server/logitech-media-server-detect
 
+## logitech-slimproto-udp-mock
+- logitech-media-server/logitech-media-server-udp-detect
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 

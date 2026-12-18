@@ -1780,6 +1780,7 @@ group "default" {
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
     "logitech-media-server-detect-mock",
+    "logitech-slimproto-udp-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -19660,6 +19661,14 @@ target "logitech-media-server-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logitech-media-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logitech-slimproto-udp-mock" {
+  name       = "logitech-slimproto-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-udp-mock:${variant}"]
 }
 
 target "logrhythm-netmon-mock" {
