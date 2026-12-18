@@ -3880,6 +3880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
 
+## hirschmann-webui-detect-mock
+- hirschmann/hirschmann-webui-detect
+
 ## hisilicon-asic-traversal-mock
 - hisilicon-asic/hisilicon-asic-webserver-path-traversal
 

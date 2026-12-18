@@ -1,0 +1,10 @@
+---
+- name: "hirschmann-webui-detect — Hirschmann device web interface detection"
+  hosts: hirsch_detect
+  gather_facts: false
+  vars:
+    cve_id: "hirschmann-webui-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hirschmann/hirschmann-webui-detect.yaml"
+  roles:
+    - common_docker

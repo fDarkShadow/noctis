@@ -1385,6 +1385,7 @@
   "hikvision/CVE-2017-7921.yaml": "fcfee4dbe294dc0270ee504a55552bc6f001231bf5f86d6f04ea67703401ddc2",
   "hikvision/CVE-2021-36260.yaml": "6893c167c1e7847a918aceeaa5eed4870413100dc5e7882b95911ac69b21cb7c",
   "hikvision/hikvision-default-credentials.yaml": "4a776ef48be3e04a74246e6b20ca0e599186ab01d8f82ddc72d95b7ada95370e",
+  "hirschmann/hirschmann-webui-detect.yaml": "a18e4a0a40060dbdcc3028b0352b4db7636ffdb91f428af1632cf909e4b70b7b",
   "hisilicon-asic/hisilicon-asic-webserver-path-traversal.yaml": "44f5a5f7e67ce951b1545e307500e81746c521d81d4ad9ae0111f312dbe99e93",
   "hisilicon-encoder/CVE-2020-24218.yaml": "484fc74556bad67abc6258bc66818b789824952035f894deb0011dadcf7735d7",
   "hisilicon-encoder/CVE-2020-24219.yaml": "da6f7089f22a3251b55ebe68c1a459459bffa400e9d7d6ba3ba9ad9a9d7187d1",
