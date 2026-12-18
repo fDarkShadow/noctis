@@ -1,0 +1,10 @@
+---
+- name: "dnp3-detection — DNP3 service detection"
+  hosts: dnp3_detect
+  gather_facts: false
+  vars:
+    cve_id: "dnp3-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dnp3/dnp3-detection.yaml"
+  roles:
+    - common_docker

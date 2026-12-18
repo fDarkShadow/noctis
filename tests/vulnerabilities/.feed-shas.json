@@ -839,6 +839,7 @@
   "dnalims/dnalims-detect.yaml": "60ced358973795988251ae163fac404da187ddfb3121bd3f681c5bade76e6d96",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "d4ee065f78578da9cf3856ac96b8433064d1cd9d21396d9556ee11c425e98f3c",
   "dnet-live-stats/CVE-2010-4858.yaml": "c07a7a50c5866bee9fa1d005d9971b008eaeaa242afe213a07d329be0e5dacc5",
+  "dnp3/dnp3-detection.yaml": "208538935aee5094ab6082ea20871d4c15ebe85b1a0beb6d5031c25bf0d38caa",
   "docebo/CVE-2006-2576.yaml": "39b7998218d556eccb83660e046a10f490d422c7e453fecb57426b0163022173",
   "docmgr/docmgr-history-xss.yaml": "063c365ff60cf64a34d2c37098315f2fe4c1122f11fbce2f12c6dc2dcbd37305",
   "docuform-mercury/docuform-mercury-f-state-xss.yaml": "4fc3c40d5bb9bb5d00a4a1cf6ecf2d7955be91093ce5fb6b5fa076793de3c4c3",

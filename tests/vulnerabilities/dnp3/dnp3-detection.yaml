@@ -1,0 +1,67 @@
+# DNP3 (Distributed Network Protocol) outstation detection (no CVE)
+#
+# A DNP3 outstation (TCP 20000) answers a data link "request link status" frame addressed to it with a link status
+# frame (function 11) or a "not supported" frame (function 15). The address of the outstation is not known in
+# advance, so the same request is sent for destination addresses 0 to 21, as the original check does.
+#
+# Detection (QoD 70, read-only): one TCP connection, the 22 request-link-status frames written back to back; a reply
+# that starts with the DNP3 start bytes (0x05 0x64) and carries a link status or not-supported function is
+# reported. A peer that echoes the request back is not reported (its control byte is the request's, 0xC9). Nothing is
+# changed on the outstation: link status requests carry no application data.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dnp3_detect.nasl (GPL-2.0-only); the reply handling is not part of the
+# excerpt in the issue, so the reply check is derived from the DNP3 data link layer (IEEE 1815).
+uid: 32f8cd86-fd9e-4a28-8d9b-ecea2df79420
+name: "DNP3 service detection"
+description: |
+  Detects a DNP3 (Distributed Network Protocol) outstation, a protocol used by SCADA devices in utilities and process
+  automation.
+
+  This check sends 22 data link "request link status" frames (destination addresses 0 to 21) on one
+  connection and reports the service when the reply is a DNP3 data link frame (start bytes 0x05 0x64) with a link
+  status or "not supported" function. A peer that only echoes the request is not reported. Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dnp3, scada, ics, detection]
+services: [dnp3, dnp]
+ports: [20000]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-d
+    action: set_var
+    var_name: d
+    var_value: {connected: false, response_hex: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    send_hex: "056405c900000000364c056405c901000000de8e056405c9020000009f84056405c9030000007746056405c9040000001d90056405c905000000f552056405c906000000b458056405c9070000005c9a056405c90800000019b9056405c909000000f17b056405c90a000000b071056405c90b00000058b3056405c90c0000003265056405c90d000000daa7056405c90e0000009bad056405c90f000000736f056405c91000000011eb056405c911000000f929056405c912000000b823056405c91300000050e1056405c9140000003a37056405c915000000d2f5"
+    timeout_secs: 5
+    store_as: d
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(d.response_hex) == "string" { d.response_hex } else { "" };
+      #{ ok: strlen(h) >= 20 && ereg("^0564[0-9a-f]{2}[0-9a-f][bf]", h), len: strlen(h) / 2 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DNP3 service detection"
+        description: "The port answered a DNP3 data link request with a link status frame: a DNP3 outstation is reachable."
+        remediation: "Restrict the DNP3 port (TCP 20000) to the control network with a firewall; DNP3 data link frames carry no authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DNP3 data link reply of {{v.len}} bytes on port {{port}}"
+      stop: true
