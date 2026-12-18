@@ -2177,6 +2177,7 @@ group "default" {
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
+    "nginx-error-page-mock",
     "nginx-http-detect-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
@@ -2318,6 +2319,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
+    "openssl-http-detect-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
     "openstage-sip-default-credentials-mock",
@@ -2326,6 +2328,7 @@ group "default" {
     "openvas-administrator-mock",
     "openvpn-as-detect-mock",
     "openvpn-tcp-detect-mock",
+    "openvpn-udp-detect-mock",
     "openwebmail-0445-mock",
     "openwebmail-mock",
     "openwebmail-userstat-command-exec-mock",
@@ -2348,6 +2351,7 @@ group "default" {
     "oracle-9ias-soap-mock",
     "oracle-9ias-xsql-0126-mock",
     "oracle-9ias-xsql-mock",
+    "oracle-application-testing-suite-detect-mock",
     "oracle-ats-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
@@ -2356,6 +2360,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
+    "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
     "oracle-opera-mock",
@@ -2392,6 +2397,7 @@ group "default" {
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossec-authd-detect-mock",
     "ossec-wui-searchid-mock",
     "ossim-download-mock",
     "osticket-14396-mock",
@@ -3437,6 +3443,7 @@ group "default" {
     "weblogic-2725-mock",
     "weblogic-4852-mock",
     "weblogic-encoded-listing-mock",
+    "weblogic-http-detect-mock",
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
@@ -23266,6 +23273,15 @@ target "nfs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginx-error-page-mock" {
+  name       = "nginx-error-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-error-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-error-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nginx-http-detect-mock" {
   name       = "nginx-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24529,6 +24545,15 @@ target "openssl-heartbleed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openssl-http-detect-mock" {
+  name       = "openssl-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openssl-padding-oracle-mock" {
   name       = "openssl-padding-oracle-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24598,6 +24623,14 @@ target "openvpn-tcp-detect-mock" {
   context    = "../docker/openvpn-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvpn-tcp-detect-mock:${variant}"]
+}
+
+target "openvpn-udp-detect-mock" {
+  name       = "openvpn-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvpn-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvpn-udp-detect-mock:${variant}"]
 }
 
 target "openwebmail-0445-mock" {
@@ -24798,6 +24831,15 @@ target "oracle-9ias-xsql-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-application-testing-suite-detect-mock" {
+  name       = "oracle-application-testing-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-application-testing-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-application-testing-suite-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-ats-mock" {
   name       = "oracle-ats-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24867,6 +24909,15 @@ target "oracle-jsp-mock" {
   context    = "../docker/oracle-jsp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-jsp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-micros-pos-detect-mock" {
+  name       = "oracle-micros-pos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-micros-pos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-micros-pos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25192,6 +25243,14 @@ target "oscss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossec-authd-detect-mock" {
+  name       = "ossec-authd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossec-authd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossec-authd-detect-mock:${variant}"]
 }
 
 target "ossec-wui-searchid-mock" {
@@ -34538,6 +34597,15 @@ target "weblogic-encoded-listing-mock" {
   context    = "../docker/weblogic-encoded-listing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-encoded-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-http-detect-mock" {
+  name       = "weblogic-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,60 @@
+# OSSEC/Wazuh ossec-authd service without authentication (TCP 1515, no CVE)
+#
+# ossec-authd (OSSEC) and the Wazuh authd daemon enrol new agents on the manager. When it runs without a password
+# (the OSSEC default), any client that sends "OSSEC A:'<agent name>'" gets a registration reply: either the new agent's
+# key line "OSSEC K:'<id> <name> <ip> <key>'", or the error "ERROR: Unable to add agent." when the registration fails.
+#
+# Detection (QoD 70, intrusive: the request asks the manager to enrol an agent): send the enrolment line with a random
+# agent name and require a reply line that matches "OSSEC K:'...'" or contains "ERROR: Unable to add agent.". A
+# password-protected authd answers with a different error and a reflector echoes the request, neither is reported. The
+# key in the reply is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ossec-authd_detect.nasl (GPL-2.0-only).
+uid: 3c6f1d35-84b3-4bcc-893b-291314ba2565
+name: "OSSEC/Wazuh ossec-authd agent enrolment without authentication"
+description: |
+  The ossec-authd (OSSEC) or authd (Wazuh) agent enrolment service answers a registration request without asking for a password. Anyone who can reach the port can register a rogue agent and receive its key.
+
+  This check sends the enrolment line with a random agent name and reports the service when the reply is an agent key line or the "Unable to add agent" error. The key itself is not recorded. The request asks the manager to enrol an agent, so the check is marked intrusive.
+cves: []
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [ossec, wazuh, authd, exposure, detection, intrusive]
+services: [ossec-authd]
+ports: [1515]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: enrol
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: ["OSSEC A:'noctis-{{oob_token}}'"]
+    line_ending: "\n"
+    timeout_secs: 5
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.responses) == "array" && r.responses.len() > 0 { "" + r.responses[0] } else { "" };
+      let key = ereg("^OSSEC K:'.+'", b);
+      let err = b.contains("ERROR: Unable to add agent.");
+      #{ ok: key || err, kind: if key { "agent key issued" } else { "agent could not be added" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OSSEC/Wazuh ossec-authd agent enrolment without authentication"
+        description: "The agent enrolment service answered an unauthenticated registration request. Any client that can reach the port can register an agent on the manager and obtain its key."
+        remediation: "Enable password authentication for ossec-authd/authd (use_password), restrict TCP port 1515 to the hosts that enrol agents, and remove agents registered by unknown clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ossec-authd answered the enrolment request ({{v.kind}})"
