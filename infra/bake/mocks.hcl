@@ -402,6 +402,7 @@ group "default" {
     "chargen-0639-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
+    "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
@@ -7108,6 +7109,15 @@ target "checkpoint-securemote-mock" {
   context    = "../docker/checkpoint-securemote-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
+}
+
+target "checkpoint-secureplatform-mock" {
+  name       = "checkpoint-secureplatform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-secureplatform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-secureplatform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "checkpoint-web-admin-mock" {
