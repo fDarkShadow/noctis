@@ -1449,6 +1449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ace-detect-mock
 - cisco-ace/cisco-ace-detect
 
+## cisco-apic-detect-mock
+- cisco-apic/cisco-apic-detect
+
 ## cisco-apic-em-detect-mock
 - cisco-apic-em/cisco-apic-em-detect
 
@@ -1515,6 +1518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
+
+## cisco-mse-detect-mock
+- cisco-mse/cisco-mse-detect
 
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
