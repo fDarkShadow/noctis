@@ -6,7 +6,7 @@
 #
 # Detection (QoD 70, read-only): send a Hello message with this host's opc.tcp endpoint URL and the standard buffer
 # sizes, and require a reply whose first four bytes are "ACKF" or "ERRF" followed by a plausible little-endian message
-# size (8 to 65536). A server that echoes the request back (it starts with "HELF") is not reported.
+# size (16 to 65536). A server that echoes the request back (it starts with "HELF") is not reported.
 #
 # Ported from OpenVAS/Greenbone NASL gb_opc_ua_tcp_detect.nasl (GPL-2.0-only).
 uid: 6955316e-1048-44f0-bfeb-9432fdcbe95a
@@ -20,7 +20,7 @@ category: exposure
 severity: info
 confidence_base: 0.30
 tags: [opc-ua, opcua, scada, industrial, exposure, detection]
-services: [opc-ua, opcua, unknown]
+services: [opc-ua, opcua, opcua-tcp, unknown]
 ports: [4840]
 author: noctis
 version: "1.0.0"
@@ -50,7 +50,7 @@ steps:
       let ok = false;
       if h.len() >= 16 && (substr(h, 0, 7) == "41434b46" || substr(h, 0, 7) == "45525246") {
         let n = u32le(substr(h, 8, 15));
-        ok = n >= 8 && n <= 65536;
+        ok = n >= 16 && n <= 65536;
       }
       #{ ok: ok, kind: if h.len() >= 8 { substr(h, 0, 7) } else { "" } }
 
