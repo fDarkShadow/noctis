@@ -9738,6 +9738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## surgemail-3201-mock
 - surgemail/CVE-2010-3201
 
+## surgemail-web-interface-detect-mock
+- surgemail/surgemail-web-interface-detect
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 

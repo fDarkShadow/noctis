@@ -3164,6 +3164,7 @@ group "default" {
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
+    "surgemail-web-interface-detect-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -32164,6 +32165,15 @@ target "surgemail-3201-mock" {
   context    = "../docker/surgemail-3201-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surgemail-3201-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgemail-web-interface-detect-mock" {
+  name       = "surgemail-web-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-web-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-web-interface-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
