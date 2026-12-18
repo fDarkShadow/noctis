@@ -1008,7 +1008,7 @@
   "exchange/CVE-2005-0420.yaml": "a444a6179e1009438943f5591b591a2d6a5b37ce34818e1ecb2719bf3ff87bfd",
   "exchange/CVE-2021-26855.yaml": "e986f255c76801a866086b7072772681154619c60f88ddda1199bc17b7bf2619",
   "exchange/CVE-2021-34473.yaml": "d50fdf9e2464a0ba2b6cadd85880a12d55bf21dfe58bdcf26822e49bbd389fc8",
-  "exchange/outlook-web-app-detect.yaml": "8ede7df66cf7792ad3e2b8accce7cc128361c4309cacedb90d66924effff9154",
+  "exchange/outlook-web-app-detect.yaml": "33efb253f2472af6f24ece23e4c993d7a6747a46dfcb56772028bf32547aa7b2",
   "exhibit-engine/CVE-2006-7184.yaml": "87742937fb367828bd1f89e88544d299ac559637e49a1002cfe93907f5d67191",
   "exodus/exodus-android-spyware.yaml": "cb81bf9e480ca0ed53dc171abdfacd8b094c100992013281bb0b8cfe517c846d",
   "exophpdesk/CVE-2011-3736.yaml": "4739f41953a16309f03885eb988710768cfc787e22029299bcf1452b282dc2f5",

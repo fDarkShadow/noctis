@@ -14,7 +14,7 @@ name: "Microsoft Exchange Outlook Web App login page detected"
 description: |
   The sign-in page of Microsoft Exchange Outlook Web App (Outlook Web Access) is reachable from the scanner, which exposes the webmail portal to this network.
 
-  This check requests /owa/auth/logon.aspx and (following one redirect) and reports the product when the reply is HTTP 200 and carries at least two Outlook Web App page patterns (title, sign-in header, OwaPage comment, themes link...) or an X-OWA-Version header, while a request for a random absent path carries neither. Nothing is written or changed on the target.
+  This check requests /owa/auth/logon.aspx (following one redirect) and reports the product when the reply is HTTP 200 and carries at least two Outlook Web App page patterns (title, sign-in header, OwaPage comment, themes link...) or an X-OWA-Version header, while a request for a random absent path carries neither. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
