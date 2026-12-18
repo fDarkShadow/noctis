@@ -1770,6 +1770,7 @@ group "default" {
     "livezilla-7033-mock",
     "livezilla-mock",
     "lm-starmail-mock",
+    "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
     "log1-cms-mock",
@@ -1778,6 +1779,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
+    "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
     "logrhythm-netmon-mock",
@@ -1798,6 +1800,7 @@ group "default" {
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
     "loxone-detect-mock",
+    "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -1841,6 +1844,7 @@ group "default" {
     "manageengine-5377-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
+    "manageengine-admanager-plus-detect-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
     "manageengine-eventlog-5103-mock",
@@ -19573,6 +19577,14 @@ target "lm-starmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lmtp-detect-mock" {
+  name       = "lmtp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmtp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmtp-detect-mock:${variant}"]
+}
+
 target "loadmaster-mock" {
   name       = "loadmaster-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19642,6 +19654,14 @@ target "loganalyzer-filter-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loganalyzer-filter-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logitech-media-server-cli-detect-mock" {
+  name       = "logitech-media-server-cli-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-media-server-cli-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-media-server-cli-detect-mock:${variant}"]
 }
 
 target "logitech-media-server-detect-mock" {
@@ -19820,6 +19840,15 @@ target "loxone-detect-mock" {
   context    = "../docker/loxone-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lucee-http-detect-mock" {
+  name       = "lucee-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lucee-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lucee-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20207,6 +20236,15 @@ target "manageengine-8249-mock" {
   context    = "../docker/manageengine-8249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-8249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-admanager-plus-detect-mock" {
+  name       = "manageengine-admanager-plus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-admanager-plus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-admanager-plus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

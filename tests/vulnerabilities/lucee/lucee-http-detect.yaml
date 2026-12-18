@@ -1,0 +1,128 @@
+# Lucee CFML server detection (no CVE)
+#
+# Lucee is an open-source CFML (ColdFusion Markup Language) application server. Its default welcome page, its
+# error pages, its Server/Web administrator login pages and its response headers carry stable markers.
+#
+# Detection (QoD 70, read-only): GET /, /index.cfm, /lucee/admin/server.cfm, /lucee/admin/web.cfm and
+# /lucee/templates/error/error.cfm; a marker page (welcome text or Lucee version header on a 200, a Lucee error
+# page on a 404, an administrator login page, the lucee-err template) is reported, with the version when exposed.
+# Control: a random absent path must not carry the same markers (a server answering every path with the page is
+# not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lucee_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request is added.
+uid: 9e7d7c2b-91b3-4a5f-96ad-6b1041b4206a
+name: "Lucee CFML server detection"
+description: |
+  Detects a reachable Lucee CFML application server from its default pages and response headers.
+
+  This check requests /, /index.cfm, /lucee/admin/server.cfm, /lucee/admin/web.cfm and
+  /lucee/templates/error/error.cfm. It reports the product when one of them carries the Lucee welcome text, the
+  Lucee version header or cookie, a Lucee error page, an administrator login page or the lucee-err error
+  template, while a request for a random absent path does not carry the same markers. The version is added to the
+  evidence when exposed. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [lucee, cfml, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.cfm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - "/"
+        - "/index.cfm"
+        - "/lucee/admin/server.cfm"
+        - "/lucee/admin/web.cfm"
+        - "/lucee/templates/error/error.cfm"
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let classify = |x| {
+        let res = #{ hit: false, version: "unknown" };
+        if type_of(x.body) != "string" { return res; }
+        let b = x.body;
+        let h = if type_of(x.headers) == "map" { x.headers } else { #{} };
+        let hv = |k| { if h.contains(k) { h[k] } else { "" } };
+        let ck = hv.call("set-cookie");
+        let srv = hv.call("x-cb-server");
+        let idg = hv.call("x-idg-appserver");
+        let ver = hv.call("x-lucee-version");
+        let err = ereg("class=\"label\">Lucee [0-9.]+[^<]* Error [^<]+</td>", b);
+        if x.status == 200 && (b.contains("You are now successfully running Lucee") || ver != "" ||
+            ereg("^LUCEE", toupper(srv)) || ereg("^LUCEE", toupper(idg)) || ck.contains("CF_CLIENT_")) {
+          res.hit = true;
+        }
+        if x.status == 404 && err { res.hit = true; }
+        if b.contains("<title>Lucee Server Administrator") || b.contains("Lucee Server Administrator</title>") {
+          if b.contains("LuceeForms") || b.contains("lucee.org") { res.hit = true; }
+        }
+        if b.contains("lucee-err") { res.hit = true; }
+        if res.hit {
+          if ver != "" { res.version = ver; }
+          else {
+            let m = eregmatch("Lucee ([0-9][0-9.]+)", b);
+            if m.len() >= 2 { res.version = m[1]; }
+          }
+        }
+        res
+      };
+      let me = classify.call(r);
+      let cc = classify.call(ctl);
+      #{ ok: me.hit && ctl.status > 0 && !cc.hit, version: me.version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lucee CFML server detection"
+        description: "{{item}} carried Lucee markers, while a random absent path did not (version: {{v.version}})."
+        remediation: "Restrict access to the Lucee administrator to trusted networks and keep the server updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}} carried the Lucee markers; version {{v.version}}"
+      stop: true

@@ -5457,6 +5457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lm-starmail/CVE-2009-4992
 - lm-starmail/CVE-2009-4993
 
+## lmtp-detect-mock
+- general/lmtp-detect
+
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
@@ -5480,6 +5483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loganalyzer-filter-xss-mock
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
+
+## logitech-media-server-cli-detect-mock
+- logitech-media-server/logitech-media-server-cli-detect
 
 ## logitech-media-server-detect-mock
 - logitech-media-server/logitech-media-server-detect
@@ -5540,6 +5546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loxone-detect-mock
 - loxone/loxone-miniserver-detect
+
+## lucee-http-detect-mock
+- lucee/lucee-http-detect
 
 ## lucee-mock
 - lucee/CVE-2021-21307
@@ -5671,6 +5680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-8249-mock
 - manageengine/CVE-2015-8249
+
+## manageengine-admanager-plus-detect-mock
+- manageengine/manageengine-admanager-plus-detect
 
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
