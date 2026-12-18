@@ -6541,6 +6541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-wnr1000v3-password-mock
 - netgear-wnr1000/wnr1000v3-password-disclosure
 
+## netgear-wnr2000-detect-mock
+- netgear-wnr2000/netgear-wnr2000-detect
+
 ## netiq-access-manager-mock
 - netiq-access-manager/CVE-2014-5216
 - netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple

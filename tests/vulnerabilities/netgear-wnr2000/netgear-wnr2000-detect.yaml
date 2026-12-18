@@ -1,0 +1,71 @@
+# NETGEAR WNR2000 router web interface detected (no CVE)
+#
+# The web interface of a NETGEAR WNR2000 wireless router protects itself with HTTP Basic authentication and names the
+# device in the authentication realm.
+#
+# Detection (QoD 70, read-only): GET / and read the WWW-Authenticate header: it must carry the Basic realm
+# "NETGEAR wnr2000" (case-insensitive). The realm is a device-specific string, so no absent-path control is used
+# (the real router asks for credentials on every path). One GET request is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_netgear_wnr2000_router_detect.nasl (GPL-2.0-only);
+# improvement: the realm is read from the parsed response header instead of a raw banner grep.
+uid: 2a1e510c-af56-488a-9468-de6e05f76b7f
+name: "NETGEAR WNR2000 router web interface detected"
+description: |
+  The web interface of a NETGEAR WNR2000 wireless router is reachable from the scanner, which exposes the device
+  administration portal to this network.
+
+  This check requests / and reports the device when the WWW-Authenticate header of the reply announces the Basic
+  authentication realm "NETGEAR wnr2000". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [netgear, wnr2000, router, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.netgear.com/"
+  # Greenbone/OpenVAS NASL gb_netgear_wnr2000_router_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if r.status > 0 && type_of(r.headers) == "map" && "www-authenticate" in r.headers {
+        h = "" + r.headers["www-authenticate"];
+      }
+      #{ ok: ereg("(?i)Basic realm=\"NETGEAR wnr2000", h), realm: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NETGEAR WNR2000 router web interface detected"
+        description: "The WWW-Authenticate header of the reply to / announces the NETGEAR wnr2000 realm: the router web interface is reachable."
+        remediation: "Restrict access to the router web interface to the local network, do not expose it to the Internet and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned WWW-Authenticate: {{v.realm}}"
+      stop: true
