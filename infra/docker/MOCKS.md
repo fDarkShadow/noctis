@@ -69,6 +69,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
+## achievo-detect-mock
+- achievo/achievo-detect
+
 ## achievo-xss-mock
 - achievo/login-query-string-xss
 

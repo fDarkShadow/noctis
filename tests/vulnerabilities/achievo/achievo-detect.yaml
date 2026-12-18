@@ -1,0 +1,71 @@
+# Achievo detection — no CVE
+#
+# Achievo (PHP project management application) serves a login page titled "Achievo" from
+# index.php, usually in the web root or under /achievo (or /cms).
+#
+# Detection (QoD 70): for each of the web root, /achievo and /cms, GET {dir}/index.php must
+# answer 2xx with "<title>Achievo</title>" and the word "login" in the body.
+#
+# Ported from OpenVAS/Greenbone NVT gb_achievo_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the status code is checked.
+uid: a2e23206-a2d4-4a01-994f-c9c5e88f4da1
+name: "Achievo application detected"
+description: |
+  Achievo, a PHP project management web application, is reachable from the scanner. Its
+  index.php serves a login page titled "Achievo", which identifies the product and shows that
+  the application is exposed to this network.
+
+  For the web root, /achievo and /cms the test sends one GET request for index.php and reports
+  the application when the reply is a 2xx page carrying the Achievo title and a login form
+  marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [achievo, php, project-management, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.achievo.org/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/achievo", "/cms"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ hit: page.status >= 200 && page.status < 300 && b.contains("<title>Achievo</title>") && b.contains("login") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Achievo application detected"
+        description: "{{dir}}/index.php returned the Achievo login page: the Achievo application is reachable."
+        remediation: "Restrict access to the Achievo application to the users who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned a page titled Achievo with a login form on port {{port}}"
+      stop: true
