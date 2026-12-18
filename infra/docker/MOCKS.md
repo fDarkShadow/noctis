@@ -3467,6 +3467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
+## freeswitch-event-socket-detect-mock
+- general/freeswitch-event-socket-detect
+
 ## freeswitch-http-detect-mock
 - freeswitch/freeswitch-http-detect
 
@@ -3907,6 +3910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homeseer-hs2-mock
 - homeseer/CVE-2011-4836
 
+## honeywell-ip-camera-detect-mock
+- honeywell-ip-camera/honeywell-ip-camera-detect
+
 ## honeywell-ipcam-mock
 - honeywell-ip-camera/check-cgi-lfi
 
@@ -4121,6 +4127,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iball-baton-default-mock
 - iball/iball-baton-default-credentials
+
+## iball-baton-detect-mock
+- iball/iball-baton-detect
 
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
