@@ -310,6 +310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alya-cgi-backdoor-mock
 - rootkit-backdoors/alya-cgi-backdoor
 
+## amanda-udp-mock
+- amanda/amanda-client-version
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
