@@ -1667,6 +1667,7 @@ group "default" {
     "kentico-10068-mock",
     "kentico-mock",
     "kerberos-detect-mock",
+    "kerberos-tcp-detect-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
@@ -18634,6 +18635,14 @@ target "kerberos-detect-mock" {
   context    = "../docker/kerberos-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerberos-detect-mock:${variant}"]
+}
+
+target "kerberos-tcp-detect-mock" {
+  name       = "kerberos-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-tcp-detect-mock:${variant}"]
 }
 
 target "kerio-control-detect-mock" {
