@@ -8890,12 +8890,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-management-console-detect-mock
 - sap-netweaver/sap-management-console-detect
 
+## sap-maxdb-detect-mock
+- sap-maxdb/sap-maxdb-detect
+
 ## sap-message-server-detect-mock
 - sap-message-server/sap-message-server-detect
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
+
+## sap-rfc-interface-detect-mock
+- sap-netweaver/sap-rfc-interface-detect
 
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
@@ -9302,6 +9308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartwares-home-easy-detect-mock
+- smartweares/smartwares-home-easy-detect
+
 ## smartweares-home-easy-data-dat-disclosure-mock
 - smartweares/smartweares-home-easy-data-dat-disclosure
 
@@ -9411,6 +9420,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-aventail-mock
 - sonicwall-aventail/CVE-2011-5262
+
+## sonicwall-email-security-detect-mock
+- sonicwall-email-security/sonicwall-email-security-detect
 
 ## sonicwall-gms-0332-mock
 - sonicwall-gms/CVE-2014-0332
@@ -9904,6 +9916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telpho10-detect-mock
 - telpho10/telpho10-detect
 
+## teltonika-router-detect-mock
+- teltonika/teltonika-router-detect
+
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
@@ -10349,6 +10364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
+
+## untangle-ng-firewall-detect-mock
+- untangle/untangle-ng-firewall-detect
 
 ## upb-2217-mock
 - upb/CVE-2015-2217

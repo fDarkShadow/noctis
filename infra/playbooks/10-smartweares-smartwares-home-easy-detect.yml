@@ -1,0 +1,10 @@
+---
+- name: "smartwares-home-easy-detect — Smartwares HOME easy web interface detection"
+  hosts: swhe_detect
+  gather_facts: false
+  vars:
+    cve_id: "smartwares-home-easy-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smartweares/smartwares-home-easy-detect.yaml"
+  roles:
+    - common_docker

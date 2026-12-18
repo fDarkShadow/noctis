@@ -2888,8 +2888,10 @@ group "default" {
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
     "sap-management-console-detect-mock",
+    "sap-maxdb-detect-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
+    "sap-rfc-interface-detect-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
@@ -3022,6 +3024,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartwares-home-easy-detect-mock",
     "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
@@ -3057,6 +3060,7 @@ group "default" {
     "sollae-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
+    "sonicwall-email-security-detect-mock",
     "sonicwall-gms-0332-mock",
     "sonicwall-gms-mock",
     "sonicwall-gms-xxe-mock",
@@ -3215,6 +3219,7 @@ group "default" {
     "telnet-mock",
     "telpho10-backup-mock",
     "telpho10-detect-mock",
+    "teltonika-router-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "tenable-nessus-detect-mock",
@@ -3360,6 +3365,7 @@ group "default" {
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "untangle-ng-firewall-detect-mock",
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
@@ -29687,6 +29693,14 @@ target "sap-management-console-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sap-maxdb-detect-mock" {
+  name       = "sap-maxdb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-maxdb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-maxdb-detect-mock:${variant}"]
+}
+
 target "sap-message-server-detect-mock" {
   name       = "sap-message-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29701,6 +29715,15 @@ target "sap-netweaver-mock" {
   context    = "../docker/sap-netweaver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-netweaver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-rfc-interface-detect-mock" {
+  name       = "sap-rfc-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-rfc-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-rfc-interface-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30885,6 +30908,15 @@ target "smartertrack-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smartwares-home-easy-detect-mock" {
+  name       = "smartwares-home-easy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartwares-home-easy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartwares-home-easy-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smartweares-home-easy-data-dat-disclosure-mock" {
   name       = "smartweares-home-easy-data-dat-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31192,6 +31224,15 @@ target "sonicwall-aventail-mock" {
   context    = "../docker/sonicwall-aventail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-aventail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-email-security-detect-mock" {
+  name       = "sonicwall-email-security-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-email-security-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-email-security-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32607,6 +32648,15 @@ target "telpho10-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teltonika-router-detect-mock" {
+  name       = "teltonika-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teltonika-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teltonika-router-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tematres-mock" {
   name       = "tematres-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33906,6 +33956,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "untangle-ng-firewall-detect-mock" {
+  name       = "untangle-ng-firewall-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/untangle-ng-firewall-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/untangle-ng-firewall-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
