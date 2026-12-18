@@ -4661,6 +4661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-8103-mock
 - jenkins/CVE-2015-8103
 
+## jenkins-autodiscovery-udp-mock
+- jenkins/jenkins-autodiscovery-udp-detect
+
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 

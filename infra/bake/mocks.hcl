@@ -1508,6 +1508,7 @@ group "default" {
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
+    "jenkins-autodiscovery-udp-mock",
     "jenkins-cli-mock",
     "jenkins-default-credentials-mock",
     "jenkins-mock",
@@ -17207,6 +17208,14 @@ target "jenkins-8103-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-8103-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-autodiscovery-udp-mock" {
+  name       = "jenkins-autodiscovery-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-autodiscovery-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-autodiscovery-udp-mock:${variant}"]
 }
 
 target "jenkins-cli-mock" {

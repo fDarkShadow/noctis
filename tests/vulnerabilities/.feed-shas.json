@@ -1640,6 +1640,7 @@
   "jenkins/CVE-2018-1000068.yaml": "e5450965f64666a49403bd41ee0707263bf3e2a9f18196d7258bea3f75d9c9ca",
   "jenkins/CVE-2018-1000861.yaml": "064d9ae75ef8be9cda5b2bfe14aba938f86f0114023ac723ab8863615c4068b1",
   "jenkins/CVE-2024-23897.yaml": "5ea4bd0b181530ed2f591491ddfaaa75d3ed2b4b0c1adad34d4671aa4605fcec",
+  "jenkins/jenkins-autodiscovery-udp-detect.yaml": "743eb820d90fbe3940eaa013b3a32a34bacc5182b7fca669b26efc5c4b96a1c2",
   "jenkins/jenkins-default-credentials.yaml": "d82a8f113a654ff2d6195cd79947100adc12798b4e05d17d7eab54c24a3630f3",
   "jenkins/jenkins-script-console-exposed.yaml": "64331f4bb747a07eb8b7facab968fd1f0af3eae508fa09fbf9431342aeb7ae3c",
   "jetspeed/CVE-2016-0712.yaml": "a05bf33084aee41bd9893048d9a1cc317b04b5a4ec4a9d5a6f980c81b23ba1e8",
