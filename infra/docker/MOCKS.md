@@ -8683,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
+## ricoh-printer-detect-mock
+- ricoh-printer/ricoh-printer-detect
+
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
