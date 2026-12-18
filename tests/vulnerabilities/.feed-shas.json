@@ -1206,6 +1206,7 @@
   "general/elasticsearch-unauth.yaml": "fb26dc55e1d3807ca126a1d1204f7502fe19a9d5401bd32ef3e1635770689e64",
   "general/epmd-detect.yaml": "277af2c2084c2afee1402a62bded2a3df876af4948d9aed1e109ce38a6913ed9",
   "general/etcd-unauth.yaml": "123610c13ea58d980ecf5c840fd46d8ef5234b3bc5a22649b684b3faa60e0c16",
+  "general/expect-ct-detect.yaml": "352685da92caf37c8a39f91524d0e990fc47785566beceb5cdaea02cf733abb1",
   "general/exposed-paths.yaml": "0f174e64569838f37c4969eb74bdec0e0e2f97a48d438e14b49211f1d358d6ba",
   "general/famd-service.yaml": "2f5655201c1b4e9ec7c5f8264382eb3e714864cd706209b14ab5aa42a76506db",
   "general/finger-exposed.yaml": "9b920ba8a36081ca8c954971c489b97b04cca4a1acc0a5a0e146d9e761b5a604",
