@@ -197,6 +197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aflog-mock
 - aflog/CVE-2008-4784
 
+## afp-dsi-mock
+- apple-afp/afp-dsi-getstatus-detection
+
 ## afs-callback-mock
 - afs/afs-client-version
 
@@ -1247,6 +1250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-securemote-mock
 - checkpoint/CVE-2001-1303
 
+## checkpoint-web-admin-mock
+- checkpoint/checkpoint-open-web-admin
+
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
@@ -1409,6 +1415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clearsite-mock
 - clearsite/CVE-2009-3306
+
+## clearswift-mimesweeper-mock
+- clearswift-mimesweeper/clearswift-mimesweeper-detect
 
 ## cleartext-login-mock
 - general/http-cleartext-credentials-submit
@@ -1802,6 +1811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
+
+## cvs-pserver-mock
+- general/cvs-pserver
 
 ## cvsweb-detect-mock
 - viewcvs/cvsweb-detection
