@@ -18,7 +18,7 @@ def handle(c):
     try:
         c.settimeout(5)
         data = c.recv(256)
-        if MODE == "vuln" and data.strip() == b"VERSION":
+        if MODE == "vuln" and data in (b"VERSION\n", b"nVERSION\n"):
             c.sendall(b"ClamAV 0.103.8/26953/Fri Dec 15 08:30:02 2023\n")
         elif MODE == "other" and data:
             c.sendall(b"ERROR: unknown command\n")
