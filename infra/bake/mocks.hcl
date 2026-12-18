@@ -2761,6 +2761,7 @@ group "default" {
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
+    "seagate-blackarmor-detect-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
     "seagate-nas-default-credentials-mock",
@@ -28420,6 +28421,15 @@ target "scrutinizer-mock" {
   context    = "../docker/scrutinizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scrutinizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-blackarmor-detect-mock" {
+  name       = "seagate-blackarmor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-blackarmor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-blackarmor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
