@@ -1,0 +1,10 @@
+---
+- name: "rip-routing-table-exposed — RIP routing table on UDP"
+  hosts: rip_table
+  gather_facts: false
+  vars:
+    cve_id: "rip-routing-table-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/rip-routing-table-exposed.yaml"
+  roles:
+    - common_docker

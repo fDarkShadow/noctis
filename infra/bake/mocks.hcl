@@ -1449,6 +1449,7 @@ group "default" {
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipb-debug-mock",
+    "ipecs-nms-detect-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
@@ -2678,6 +2679,7 @@ group "default" {
     "rezervi-mock",
     "rhinos-mock",
     "riello-netman-204-mock",
+    "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -16664,6 +16666,15 @@ target "ipb-debug-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipecs-nms-detect-mock" {
+  name       = "ipecs-nms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipecs-nms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipecs-nms-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ipmi-mock" {
   name       = "ipmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27657,6 +27668,14 @@ target "riello-netman-204-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riello-netman-204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rip-table-mock" {
+  name       = "rip-table-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rip-table-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rip-table-mock:${variant}"]
 }
 
 target "rips-scanner-mock" {

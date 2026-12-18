@@ -4476,6 +4476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipb-debug-mock
 - invision-power-board/ipb-sql-debug-disclosure
 
+## ipecs-nms-detect-mock
+- ipecs-nms/ipecs-nms-detect
+
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
@@ -8256,6 +8259,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
+
+## rip-table-mock
+- general/rip-routing-table-exposed
 
 ## rips-scanner-mock
 - rips/CVE-2025-34126
