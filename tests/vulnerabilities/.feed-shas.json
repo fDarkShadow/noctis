@@ -2640,6 +2640,7 @@
   "pentaho/CVE-2022-43939.yaml": "98f5b67b70fe181a77a8d57db298bb43d4bcc893eab769d30fdb2081f9483640",
   "peoplesoft/CVE-2026-35273.yaml": "5055ed256a0f8c22eb5bed25c1a4d9eaec103932a29fae49a0bc9129052f5718",
   "peplink-balance/CVE-2017-8835.yaml": "9ee5eee108699ba7571a23bd6ba4f3400280182b807913caa82e50ab76a6de6c",
+  "perl/perl-http-detect.yaml": "1a1d3d26c438bfedddd0a104f9699eecb003b665d1e3f2481382cb7ee63b5f78",
   "petite-annonce/petite-annonce-moteur-prix-xss.yaml": "fdc9aed88fbd36fd47740355ab8776db6d8602d657a9773c72056096f2905fa4",
   "pfile/CVE-2012-1211.yaml": "4d036330112f4ddb1ea4a17a2911a30a5d19cf92dc5ff107d34ea62d0f2d0c38",
   "pfsense/default-admin-credentials.yaml": "5604405b388e667dd31e0200b61e010d8fbfb6e9222314d16f1d91ef02b44928",
