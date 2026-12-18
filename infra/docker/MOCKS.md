@@ -5809,6 +5809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novaboard-nova-lang-mock
 - novaboard/novaboard-nova-lang-lfi
 
+## novatel-mifi-config-sav-mock
+- novatel-mifi/mifi-2352-config-xml-sav
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
