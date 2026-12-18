@@ -2655,6 +2655,7 @@ group "default" {
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
+    "planex-csw50hd-detect-mock",
     "planex-mock",
     "plantvisor-mock",
     "platform-cgi-mock",
@@ -27566,6 +27567,15 @@ target "planet-ip-camera-mock" {
   context    = "../docker/planet-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/planet-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planex-csw50hd-detect-mock" {
+  name       = "planex-csw50hd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planex-csw50hd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planex-csw50hd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
