@@ -1489,6 +1489,7 @@ group "default" {
     "jboss-invoker-mock",
     "jboss-mock",
     "jboss-on-3737-mock",
+    "jdwp-detect-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -2211,6 +2212,7 @@ group "default" {
     "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
+    "opennms-detect-mock",
     "opennms-mock",
     "openpresse-mock",
     "openpro-mock",
@@ -17019,6 +17021,14 @@ target "jboss-on-3737-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jdwp-detect-mock" {
+  name       = "jdwp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jdwp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jdwp-detect-mock:${variant}"]
+}
+
 target "jenkins-0792-mock" {
   name       = "jenkins-0792-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23479,6 +23489,15 @@ target "opennetadmin-log-poison-mock" {
   context    = "../docker/opennetadmin-log-poison-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennms-detect-mock" {
+  name       = "opennms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
