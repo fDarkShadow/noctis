@@ -1672,6 +1672,7 @@ group "default" {
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "keycloak-http-detect-mock",
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
@@ -1703,6 +1704,7 @@ group "default" {
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
+    "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
@@ -1783,6 +1785,7 @@ group "default" {
     "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
+    "loxone-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -2999,6 +3002,7 @@ group "default" {
     "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
+    "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "supermicro-ipmi-psblock-mock",
@@ -18684,6 +18688,15 @@ target "kerio-winroute-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "keycloak-http-detect-mock" {
+  name       = "keycloak-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keycloak-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keycloak-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kf-webserver-mock" {
   name       = "kf-webserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18958,6 +18971,15 @@ target "lanproxy-mock" {
   context    = "../docker/lanproxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lanproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-detect-mock" {
+  name       = "lantronix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19671,6 +19693,15 @@ target "loxone-default-login-mock" {
   context    = "../docker/loxone-default-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-default-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "loxone-detect-mock" {
+  name       = "loxone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30551,6 +30582,15 @@ target "sunftp-mock" {
   context    = "../docker/sunftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunny-webbox-detect-mock" {
+  name       = "sunny-webbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunny-webbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunny-webbox-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
