@@ -190,6 +190,7 @@ group "default" {
     "argus-dvr-mock",
     "ariadne-loader-xss-mock",
     "arkeia-appliance-58348-mock",
+    "arkeia-arkeiad-detect-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arkoon-mock",
@@ -5275,6 +5276,14 @@ target "arkeia-appliance-58348-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkeia-appliance-58348-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arkeia-arkeiad-detect-mock" {
+  name       = "arkeia-arkeiad-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkeia-arkeiad-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkeia-arkeiad-detect-mock:${variant}"]
 }
 
 target "arkeia-arkeiad-mock" {
