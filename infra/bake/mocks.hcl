@@ -2750,6 +2750,7 @@ group "default" {
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
+    "qnap-nas-web-detect-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
@@ -28461,6 +28462,15 @@ target "qnap-cgi-heap-mock" {
   context    = "../docker/qnap-cgi-heap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-cgi-heap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-nas-web-detect-mock" {
+  name       = "qnap-nas-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-nas-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-nas-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
