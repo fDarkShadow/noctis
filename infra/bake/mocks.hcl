@@ -804,6 +804,7 @@ group "default" {
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
+    "dlink-dwr-detection-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
     "dlink-nas-sharing-mock",
@@ -1048,6 +1049,7 @@ group "default" {
     "finderview-api-callback-xss-mock",
     "finger-mock",
     "firebird-4330-mock",
+    "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
     "fishcart-mock",
     "fitnesse-mock",
@@ -10839,6 +10841,15 @@ target "dlink-dsr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dwr-detection-mock" {
+  name       = "dlink-dwr-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dwr-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dwr-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dwr-mock" {
   name       = "dlink-dwr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13016,6 +13027,15 @@ target "firebird-4330-mock" {
   context    = "../docker/firebird-4330-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/firebird-4330-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "firemon-immediate-insight-detect-mock" {
+  name       = "firemon-immediate-insight-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firemon-immediate-insight-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firemon-immediate-insight-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
