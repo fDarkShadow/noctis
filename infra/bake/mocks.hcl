@@ -2819,6 +2819,7 @@ group "default" {
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
     "tls-crime-mock",
+    "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
@@ -28666,6 +28667,15 @@ target "tls-crime-mock" {
   context    = "../docker/tls-crime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-crime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-dh-weak-group-mock" {
+  name       = "tls-dh-weak-group-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-dh-weak-group-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-dh-weak-group-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
