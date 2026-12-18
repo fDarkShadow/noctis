@@ -161,6 +161,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "apache-wicket-detect-mock",
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
@@ -282,6 +283,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "barracuda-waf-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -411,6 +413,7 @@ group "default" {
     "cart32-mock",
     "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
+    "cassandra-thrift-mock",
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
@@ -547,6 +550,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
+    "communigate-detect-mock",
     "community-cms-mock",
     "community-server-tagselector-mock",
     "commvault-mock",
@@ -5001,6 +5005,15 @@ target "apache-tiles-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-wicket-detect-mock" {
+  name       = "apache-wicket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-wicket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-wicket-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apc-nmc-telnet-mock" {
   name       = "apc-nmc-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6080,6 +6093,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barracuda-waf-detect-mock" {
+  name       = "barracuda-waf-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-waf-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-waf-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7236,6 +7258,14 @@ target "cassandra-mock" {
   context    = "../docker/cassandra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cassandra-mock:${variant}"]
+}
+
+target "cassandra-thrift-mock" {
+  name       = "cassandra-thrift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cassandra-thrift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cassandra-thrift-mock:${variant}"]
 }
 
 target "cauposhop-mock" {
@@ -8451,6 +8481,15 @@ target "comicshout-mock" {
   context    = "../docker/comicshout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comicshout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "communigate-detect-mock" {
+  name       = "communigate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/communigate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/communigate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
