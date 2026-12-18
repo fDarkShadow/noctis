@@ -1,0 +1,10 @@
+---
+- name: "netjukebox message.php skin cross-site scripting"
+  hosts: netjukebox_message_xss
+  gather_facts: false
+  vars:
+    cve_id: "netjukebox-message-skin-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netjukebox/netjukebox-message-skin-xss.yaml"
+  roles:
+    - common_docker
