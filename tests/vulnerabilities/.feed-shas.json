@@ -1141,6 +1141,7 @@
   "ganglia/CVE-2013-0275.yaml": "99a29d36bca0d5f7a0f493c5f0fcd4779a98260478b82c78df190c88f9272c42",
   "ganglia/CVE-2013-6395.yaml": "bd7f935b0ee2e1356abf53f627db1c518d650b335363d48ee66ddb2b30eebf6f",
   "garrettcom/garrettcom-getsysteminformation-auth-bypass.yaml": "eb6e938dbc84111642663a9b9cda142ead7ab36aeb202b4990df9d95d7f298e5",
+  "garrettcom/garrettcom-switch-detect.yaml": "8e4b0add0548c7c961e4d60137ba19161be8504d39dab2c1099c534dc8f1c294",
   "gate-one/CVE-2020-35736.yaml": "01f53e430ac916b80221a3f07246e70e319c7566a431a28832af0e834209fa44",
   "gcards/CVE-2006-1346.yaml": "c262f3e77edec241829afa6e43246e498f877d3baf9d86e8ed4383f480529685",
   "gdl/gdl-download-id-sqli.yaml": "6dfc729dc2a6095523317c38e1595765619efd0520da29e6c615619f6df9e451",
