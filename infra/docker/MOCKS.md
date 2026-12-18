@@ -860,6 +860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-5902-mock
 - bigip/CVE-2020-5902
 
+## bigip-cookie-mock
+- bigip/bigip-cookie-persistence
+
 ## bigip-default-credentials-mock
 - bigip/bigip-default-credentials
 
@@ -5818,6 +5821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novaboard-nova-lang-mock
 - novaboard/novaboard-nova-lang-lfi
 
+## novatel-mifi-config-sav-mock
+- novatel-mifi/mifi-2352-config-xml-sav
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
@@ -7031,6 +7037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwebsite-fckeditor-xss-mock
 - phpwebsite/phpwebsite-fckeditor-custom-xss
 
+## phpwebsite-userpage-xss-mock
+- phpwebsite/phpwebsite-userpage-pageid-xss
+
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
 - phpwebthings/CVE-2009-2081
@@ -7503,6 +7512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## regresshion-mock
 - regresshion/CVE-2024-6387
+
+## remotelyanywhere-xss-mock
+- remotelyanywhere/remotelyanywhere-default-html-reason-xss
 
 ## remotenc-4202-mock
 - remotenc/remotenc-backdoor-detection
