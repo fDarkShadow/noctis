@@ -2281,6 +2281,7 @@ group "default" {
     "phpweblog-mock",
     "phpwebsite-49354-mock",
     "phpwebsite-fckeditor-xss-mock",
+    "phpwebsite-userpage-xss-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
@@ -23907,6 +23908,15 @@ target "phpwebsite-fckeditor-xss-mock" {
   context    = "../docker/phpwebsite-fckeditor-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebsite-fckeditor-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-userpage-xss-mock" {
+  name       = "phpwebsite-userpage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-userpage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-userpage-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

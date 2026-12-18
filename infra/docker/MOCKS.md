@@ -7034,6 +7034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwebsite-fckeditor-xss-mock
 - phpwebsite/phpwebsite-fckeditor-custom-xss
 
+## phpwebsite-userpage-xss-mock
+- phpwebsite/phpwebsite-userpage-pageid-xss
+
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
 - phpwebthings/CVE-2009-2081
