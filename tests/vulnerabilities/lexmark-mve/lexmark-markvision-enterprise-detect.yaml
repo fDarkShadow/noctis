@@ -70,7 +70,7 @@ steps:
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let ok0 = r0.status == 200 && b.contains("<title>About Information</title>") && b.contains("MarkVision");
       let ctl_clean = ctl.status > 0 && !cb.contains("MarkVision");
-      let m = eregmatch("<p>MarkVision[ A-Za-z]+([^<]+)</p>", b);
+      let m = eregmatch("<p>MarkVision[ A-Za-z]*[ ]([0-9][^<]*)</p>", b);
       let ver = if m.len() > 1 { m[1] } else { "unknown" };
       #{ ok: ctl_clean && ok0, version: ver }
 
