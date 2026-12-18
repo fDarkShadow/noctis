@@ -4664,6 +4664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-8103-mock
 - jenkins/CVE-2015-8103
 
+## jenkins-autodiscovery-udp-mock
+- jenkins/jenkins-autodiscovery-udp-detect
+
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 
@@ -5063,6 +5066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
 
+## jquery-detect-mock
+- jquery/jquery-detect
+
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
@@ -5149,6 +5155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
+
+## kerberos-tcp-detect-mock
+- general/kerberos-kdc-detect-tcp
 
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
@@ -5308,6 +5317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## libupnp-detect-mock
+- libupnp/libupnp-detect
 
 ## libupnp-mock
 - libupnp/CVE-2016-6255
