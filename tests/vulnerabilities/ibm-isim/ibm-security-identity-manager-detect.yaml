@@ -1,0 +1,118 @@
+# IBM Security Identity Manager web interface detection (no CVE)
+#
+# The IBM Security Identity Manager (formerly Tivoli Identity Manager) self-service login page is served at
+# /itim/self/jsp/logon/login.jsp and, on newer releases, at /login.
+#
+# Detection (QoD 70, read-only): GET /itim/self/jsp/logon/login.jsp, then GET /login, then a random absent path.
+# Either login page must return HTTP 200 and carry the product title / logo markers; the absent path must not
+# carry them (a server that answers every path with the same page is not reported). Version: "IBM Security
+# Identity Manager vX.Y" in the page or the cacheBust value of /login, shown in the evidence when found.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ibm_security_identity_manager_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 5544c5e4-fed8-423e-85be-83304a8a1958
+name: "IBM Security Identity Manager web interface detection"
+description: |
+  Detects the web interface of IBM Security Identity Manager from its login page and reports the version when the
+  page shows it.
+
+  This check requests /itim/self/jsp/logon/login.jsp and /login and reports the product when one of them is HTTP
+  200 and carries the IBM Security Identity Manager title or logo markers, while a request for a random absent
+  path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ibm, identity-manager, itim, detection, webui]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-itim
+    action: http_request
+    method: GET
+    path: "/itim/self/jsp/logon/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe-login
+    action: http_request
+    method: GET
+    path: "/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b1 = if type_of(r1.body) == "string" { r1.body } else { "" };
+      let b2 = if type_of(r2.body) == "string" { r2.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = |b| { b.contains("<title>IBM Security Identity Manager</title>") || b.contains("alt=\"IBM Security Identity Manager") || b.contains("title=\"IBM Security Identity Manager") };
+      let ok1 = r1.status == 200 && hit.call(b1);
+      let ok2 = r2.status == 200 && hit.call(b2);
+      let cm = hit.call(c);
+      let ver = "unknown";
+      for b in [b1, b2] {
+        let m = eregmatch("IBM Security Identity Manager v([0-9.]+)", b);
+        if ver == "unknown" && m.len() > 1 { ver = m[1]; }
+      }
+      if ver == "unknown" {
+        let m = eregmatch("cacheBust: \"([0-9.]+)\"", b2);
+        if m.len() > 1 { ver = m[1]; }
+      }
+      #{ ok: (ok1 || ok2) && ctl.status > 0 && !cm, version: ver, url: if ok1 { "/itim/self/jsp/logon/login.jsp" } else { "/login" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IBM Security Identity Manager web interface detection"
+        description: "The IBM Security Identity Manager login page was served, while a random absent path did not carry it: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.url}} returned HTTP 200 with the IBM Security Identity Manager markers (version {{v.version}}); a random absent path did not"
+      stop: true
