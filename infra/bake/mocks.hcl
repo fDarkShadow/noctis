@@ -1713,6 +1713,7 @@ group "default" {
     "lead-capture-0932-mock",
     "leaguemanager-mock",
     "lexmark-mock",
+    "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
@@ -19043,6 +19044,15 @@ target "lexmark-mock" {
   context    = "../docker/lexmark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mock:${variant}"]
+}
+
+target "lexmark-mve-detect-mock" {
+  name       = "lexmark-mve-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-mve-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-mve-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "lexmark-mve-mock" {
