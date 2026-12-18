@@ -5278,6 +5278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-telnet-mock
 - lantronix/CVE-2018-14018
 
+## lantronix-udp-detect-mock
+- lantronix/lantronix-remote-config-udp-detect
+
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 

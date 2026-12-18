@@ -1,0 +1,60 @@
+# Lantronix remote configuration protocol detection (UDP 30718)
+#
+# Lantronix serial device servers (XPort, UDS, Premier Wave, ...) answer on UDP 30718 with their configuration when sent
+# the 4-byte command 00 00 00 F8 ("get configuration"): the reply is exactly 124 bytes and starts with 00 00 00 F9. The
+# probe sends that command and reports the service when the reply has exactly that size and prefix. The configuration
+# reply also carries the telnet password and network settings of the device: none of it is read, stored or reported.
+#
+# Ported from OpenVAS/Greenbone NVT gb_lantronix_mgm_udp_detect.nasl (GPL-2.0-only); improvements: nothing from the
+# configuration reply (password, addresses) is read, and the second "query" command of the NVT (device type, MAC) is
+# not sent.
+uid: f1b3decd-81a9-433d-a714-43900e34e448
+name: "Lantronix remote configuration protocol detected (UDP)"
+description: |
+  A service on a UDP port answers the Lantronix remote configuration protocol: the host is a Lantronix serial device
+  server (or a product embedding one). This protocol is unauthenticated: anyone who can reach UDP port 30718 can read the
+  device configuration, which includes the telnet password, and on some firmware change it, so knowing which hosts expose
+  it is part of an exposure review.
+
+  The check sends the 4-byte "get configuration" command and reports the service when the reply is exactly 124 bytes
+  long and starts with 00 00 00 F9. Nothing is written to the device and no part of the configuration reply is stored.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [lantronix, serial-device-server, udp, detection, exposure]
+services: [lantronix, unknown]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.lantronix.com/products/"
+# Source: OpenVAS/Greenbone NASL gb_lantronix_mgm_udp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: getconf
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 3
+    send_hex: "000000f8"
+    store_as: c
+
+  - id: conf-ok
+    action: script
+    store_as: ok
+    code: |
+      let h = if type_of(c.response_hex) == "string" { tolower(c.response_hex) } else { "" };
+      #{ yes: if strlen(h) == 248 && substr(h, 0, 7) == "000000f9" { "yes" } else { "no" } }
+
+  - id: report
+    action: match
+    condition: 'ok.yes == "yes"'
+    source: ok.yes
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "Lantronix remote configuration protocol detected (UDP)"
+        description: "The UDP service answered the Lantronix 'get configuration' command with a 124-byte reply starting with 00 00 00 F9, so a Lantronix device server exposes its unauthenticated remote configuration protocol on this port."
+        remediation: "Block UDP port 30718 at the network boundary, disable the remote configuration (setup) service in the device security settings and set a strong device password."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "124-byte Lantronix configuration reply (prefix 000000f9) to the get-configuration command"
