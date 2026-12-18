@@ -902,6 +902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-web-filter-detect-mock
 - barracuda/barracuda-web-filter-detect
 
+## bas-device-detect-mock
+- ba-systems/bas-device-detect
+
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
 

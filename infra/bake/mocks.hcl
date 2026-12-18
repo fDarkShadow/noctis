@@ -290,6 +290,7 @@ group "default" {
     "barracuda-mock",
     "barracuda-waf-detect-mock",
     "barracuda-web-filter-detect-mock",
+    "bas-device-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -6172,6 +6173,15 @@ target "barracuda-web-filter-detect-mock" {
   context    = "../docker/barracuda-web-filter-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-web-filter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bas-device-detect-mock" {
+  name       = "bas-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bas-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bas-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
