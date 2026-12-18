@@ -2770,6 +2770,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -28599,6 +28600,15 @@ target "rabbitmq-9494-mock" {
   context    = "../docker/rabbitmq-9494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-9494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rabbitmq-http-detect-mock" {
+  name       = "rabbitmq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
