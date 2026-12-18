@@ -1233,6 +1233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
 
+## cambium-cnpilot-detect-mock
+- cambium-cnpilot/cambium-cnpilot-detect
+
 ## cambium-nss-sensitive-files-disclosure-mock
 - cambium-nss/cambium-nss-sensitive-files-disclosure
 

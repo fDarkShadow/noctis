@@ -412,6 +412,7 @@
   "calendarix/CVE-2005-1865.yaml": "9d6a911e4facffc9f9e1c063989a3c3d18b79e78332afefe11e00574e42bf116",
   "calendarix/calendarix-cal-login-xss.yaml": "70a9cab663ce3bffda6f589a3ede26f15ea6b6c82a8e5da114050039c64864a0",
   "calibre/calibre-static-traversal.yaml": "f0b582094e449a953bc6c98f26c1e17f20b12880a393874ee8897b79fb304bd8",
+  "cambium-cnpilot/cambium-cnpilot-detect.yaml": "22def14f4dd06cf67ae54c322a7bfac86b213ce7d4fdf5ab323474b982719c1a",
   "cambium-nss/cambium-nss-sensitive-files-disclosure.yaml": "e68566eb5312623c436a1deb66af13ad99f77a59d0f26b0b974d08eccde0c9a1",
   "campaign-enterprise/campaign-enterprise-user-edit.yaml": "b7f54ab33bb2b9cb5aa37a70c855bbdffae9a38be1eec8365cc6ee661853689e",
   "campsite/CVE-2009-2181.yaml": "756e0a398ce2513d2977270dc18db4580cec681def3969d1a522398f6a32552f",
