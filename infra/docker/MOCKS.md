@@ -8566,6 +8566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reddoxx-traversal-mock
 - reddoxx/reddoxx-download-file-read
 
+## reddoxx-web-detect-mock
+- reddoxx/reddoxx-web-detect
+
 ## redis-mock
 - general/redis-unauthenticated
 - redis/CVE-2016-8339

@@ -2784,6 +2784,7 @@ group "default" {
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
+    "reddoxx-web-detect-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -28721,6 +28722,15 @@ target "reddoxx-traversal-mock" {
   context    = "../docker/reddoxx-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-web-detect-mock" {
+  name       = "reddoxx-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
