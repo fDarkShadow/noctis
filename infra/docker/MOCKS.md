@@ -4906,6 +4906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
+## machform-detect-mock
+- machform/machform-detect
+
 ## machform-mock
 - machform/CVE-2018-6410
 
