@@ -1,0 +1,10 @@
+---
+- name: "dasan-gpon-ont-detect — Dasan Networks GPON ONT web interface detected"
+  hosts: dgont_detect
+  gather_facts: false
+  vars:
+    cve_id: "dasan-gpon-ont-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dasan-gpon/dasan-gpon-ont-detect.yaml"
+  roles:
+    - common_docker
