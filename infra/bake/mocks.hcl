@@ -2824,6 +2824,7 @@ group "default" {
     "riak-pb-detect-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
+    "riello-netman-204-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -29096,6 +29097,15 @@ target "ricoh-printer-detect-mock" {
   context    = "../docker/ricoh-printer-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ricoh-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riello-netman-204-detect-mock" {
+  name       = "riello-netman-204-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

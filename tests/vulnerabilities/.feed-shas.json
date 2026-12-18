@@ -3024,6 +3024,7 @@
   "ricoh-iwb/ricoh-iwb-detect.yaml": "4bc8fcf9eb906b9f51ff88f78a307352fbf47d01d92a8d4483539ae1274fc7c8",
   "ricoh-printer/ricoh-printer-detect.yaml": "6e3b66dbd810e50ee36e3ff4c7a3ce78a2febcfdcfc4838f56480634b4e11efb",
   "riello-netman/netman-204-default-credentials.yaml": "cdf6328d329c9c7a9a5ea77e5bf20b5ea830d4c72001968092a3639ddd9a799d",
+  "riello-netman/riello-netman-204-detect.yaml": "4d1802ab0a9ce5cfb9b671e1245f6f018132cd764675b3e24079bcf9d187a49c",
   "rips/CVE-2025-34126.yaml": "6932b8399aed1f6abfbf5c7657c091f563fbb901b5d4692ad9bd255dd9a890ec",
   "risearch/CVE-2004-2061.yaml": "c348fda5b397e2e3657d416d9a52b07b4bde5770828b163f300dd15c3bab37d2",
   "ritsblog/ritsblog-login-sqli.yaml": "84b335538d424686d213c54475539211b277dca23e6dce94aeff4cc5c6c830c7",
