@@ -4014,6 +4014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-power-manager-mock
 - hp-power-manager/hp-power-manager-default-credentials
 
+## hp-printer-detect-mock
+- hp-printers/hp-printer-http-detect
+
 ## hp-printer-pjl-mock
 - hp-printers/CVE-2017-2741
 
