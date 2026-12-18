@@ -153,6 +153,7 @@ group "default" {
     "apprain-mock",
     "appserv-appservlang-mock",
     "appweb-3008-mock",
+    "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
     "areca-raid-default-credentials-mock",
@@ -1784,6 +1785,7 @@ group "default" {
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
+    "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
     "nanocms-pagesdata-mock",
@@ -1944,6 +1946,7 @@ group "default" {
     "onecms-mock",
     "onehttpd-mock",
     "oneorzero-0886-mock",
+    "oneorzero-51549-mock",
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
@@ -2258,6 +2261,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpshop-cart-mock",
     "phpshop-mock",
+    "phpshop-page-query-xss-mock",
     "phpsound-8954-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
@@ -2273,6 +2277,7 @@ group "default" {
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
+    "phpwebsite-fckeditor-xss-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
@@ -3067,6 +3072,7 @@ group "default" {
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
+    "webgrind-index-xss-mock",
     "webgrind-mock",
     "webgui-search-xss-mock",
     "webid-4873-mock",
@@ -3364,6 +3370,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-cds-mock",
+    "xampp-perlinfo-xss-mock",
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
@@ -4838,6 +4845,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appweb-ejs-xss-mock" {
+  name       = "appweb-ejs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appweb-ejs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appweb-ejs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19442,6 +19458,15 @@ target "nakid-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nakid-kcfinder-xss-mock" {
+  name       = "nakid-kcfinder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nakid-kcfinder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nakid-kcfinder-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nakivo-mock" {
   name       = "nakivo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20869,6 +20894,15 @@ target "oneorzero-0886-mock" {
   context    = "../docker/oneorzero-0886-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oneorzero-0886-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oneorzero-51549-mock" {
+  name       = "oneorzero-51549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oneorzero-51549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oneorzero-51549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23693,6 +23727,15 @@ target "phpshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpshop-page-query-xss-mock" {
+  name       = "phpshop-page-query-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpshop-page-query-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpshop-page-query-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpsound-8954-mock" {
   name       = "phpsound-8954-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23824,6 +23867,15 @@ target "phpwebsite-49354-mock" {
   context    = "../docker/phpwebsite-49354-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-fckeditor-xss-mock" {
+  name       = "phpwebsite-fckeditor-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-fckeditor-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-fckeditor-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30924,6 +30976,15 @@ target "webfileexplorer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webgrind-index-xss-mock" {
+  name       = "webgrind-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgrind-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgrind-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webgrind-mock" {
   name       = "webgrind-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33590,6 +33651,15 @@ target "xampp-cds-mock" {
   context    = "../docker/xampp-cds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-cds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-perlinfo-xss-mock" {
+  name       = "xampp-perlinfo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-perlinfo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-perlinfo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

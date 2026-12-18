@@ -475,6 +475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
+## appweb-ejs-xss-mock
+- mbedthis-appweb/appweb-ejs-path-xss
+
 ## aproxengine-include-mock
 - aproxengine/aproxengine-v6-vulnerable-release
 
@@ -5507,6 +5510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
 
+## nakid-kcfinder-xss-mock
+- nakid-cms/nakid-cms-kcfinder-browse-xss
+
 ## nakivo-mock
 - nakivo/CVE-2024-48248
 
@@ -5994,6 +6000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
+
+## oneorzero-51549-mock
+- oneorzero/index-path-xss
 
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
@@ -6964,6 +6973,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpshop-mock
 - phpshop/CVE-2009-4570
 
+## phpshop-page-query-xss-mock
+- phpshop/phpshop-page-query-xss
+
 ## phpsound-8954-mock
 - phpsound/CVE-2014-8954
 
@@ -7009,6 +7021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwebsite-49354-mock
 - phpwebsite/phpwebsite-publisher-artid-sqli
+
+## phpwebsite-fckeditor-xss-mock
+- phpwebsite/phpwebsite-fckeditor-custom-xss
 
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
@@ -9476,6 +9491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
+## webgrind-index-xss-mock
+- webgrind/webgrind-index-datafile-xss
+
 ## webgrind-mock
 - webgrind/CVE-2018-12909
 
@@ -10372,6 +10390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-cds-mock
 - xampp/xampp-cds-xss
+
+## xampp-perlinfo-xss-mock
+- xampp/xampp-perlinfo-path-xss
 
 ## xampp-phonebook-mock
 - xampp/xampp-phonebook-xss
