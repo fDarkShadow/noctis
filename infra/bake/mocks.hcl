@@ -972,6 +972,7 @@ group "default" {
     "enigma2-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
+    "epmd-detect-mock",
     "epmm-mock",
     "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
@@ -12350,6 +12351,14 @@ target "episodex-guestbook-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/episodex-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "epmd-detect-mock" {
+  name       = "epmd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epmd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epmd-detect-mock:${variant}"]
 }
 
 target "epmm-mock" {
