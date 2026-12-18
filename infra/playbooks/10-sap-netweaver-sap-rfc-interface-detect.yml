@@ -1,0 +1,10 @@
+---
+- name: "sap-rfc-interface-detect — SAP RFC SOAP interface"
+  hosts: saprfc_detect
+  gather_facts: false
+  vars:
+    cve_id: "sap-rfc-interface-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-netweaver/sap-rfc-interface-detect.yaml"
+  roles:
+    - common_docker
