@@ -1778,6 +1778,7 @@ group "default" {
     "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
+    "loxone-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -19622,6 +19623,15 @@ target "loxone-default-login-mock" {
   context    = "../docker/loxone-default-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-default-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "loxone-detect-mock" {
+  name       = "loxone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
