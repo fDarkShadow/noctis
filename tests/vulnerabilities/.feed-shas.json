@@ -3361,6 +3361,7 @@
   "support-incident-tracker/sit-portal-kb-start-sqli.yaml": "3503200aea0a67c4add82c70512cde2c990b8f7d76e8ac6e0ad45594e1f0ad2f",
   "surgeldap/CVE-2004-2253.yaml": "b46b6e6181ba59dcef87bb011ff9d59e1397fb75f9afffd7802e72f4b30a5970",
   "surgemail/CVE-2010-3201.yaml": "30c7aa0580191ec177800d40c03f03b3dda3abaa4a690f17500a6fc2dc1eb4b6",
+  "surgemail/surgemail-web-interface-detect.yaml": "1f061161c7e52ce7ff910e42c513d1eece8c932e0983ea6043c3aaf338111357",
   "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
   "swdesk/swdesk-signin-php-injection.yaml": "23022cd1b375e84f64810163928ead675c6ceafbe5383a939cdae5ea6565bd53",
   "sybase-asa/sybase-asa-udp-ping-disclosure.yaml": "e12859c9aa23ab1b7426858f57b5c0ae1a1e073d48e789fe5f1090a00440bec8",
