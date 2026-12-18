@@ -21,6 +21,7 @@ category: exposure
 confidence_base: 0.30
 tags: ["manageengine", "opmanager", "monitoring", "detection", "informational"]
 services: [http, https]
+ports: [8060]
 author: noctis
 version: "1.0.0"
 
