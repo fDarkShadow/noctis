@@ -4522,6 +4522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipmux-2l-telnet-mock
 - ipmux-2l/default-telnet-credentials
 
+## ipp-detect-mock
+- ipp/ipp-detect
+
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
 
@@ -4663,6 +4666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
+
+## jenkins-cli-tcp-detect-mock
+- jenkins/jenkins-cli-tcp-detect
 
 ## jenkins-default-credentials-mock
 - jenkins/jenkins-default-credentials

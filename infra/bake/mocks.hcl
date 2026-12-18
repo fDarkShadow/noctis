@@ -1464,6 +1464,7 @@ group "default" {
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
+    "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -1509,6 +1510,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
+    "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
@@ -16822,6 +16824,15 @@ target "ipmux-2l-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipp-detect-mock" {
+  name       = "ipp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17219,6 +17230,14 @@ target "jenkins-cli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-cli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-cli-tcp-detect-mock" {
+  name       = "jenkins-cli-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-cli-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-cli-tcp-detect-mock:${variant}"]
 }
 
 target "jenkins-default-credentials-mock" {
