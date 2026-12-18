@@ -2843,6 +2843,7 @@ group "default" {
     "ruubikcms-image-mock",
     "s3-bucket-listing-mock",
     "s40-cms-xss-mock",
+    "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-accesscontroller-approot-lfi-mock",
@@ -29253,6 +29254,15 @@ target "s40-cms-xss-mock" {
   context    = "../docker/s40-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/s40-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "safenet-sas-owa-agent-detect-mock" {
+  name       = "safenet-sas-owa-agent-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/safenet-sas-owa-agent-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/safenet-sas-owa-agent-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

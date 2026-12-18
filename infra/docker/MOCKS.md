@@ -8753,6 +8753,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
+## safenet-sas-owa-agent-detect-mock
+- safenet-sas/safenet-sas-owa-agent-detect
+
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
