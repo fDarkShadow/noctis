@@ -193,6 +193,7 @@ group "default" {
     "artmedic-links-mock",
     "asaancart-mock",
     "asbru-cms-mock",
+    "asbru-detect-mock",
     "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
@@ -5271,6 +5272,15 @@ target "asbru-cms-mock" {
   context    = "../docker/asbru-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asbru-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asbru-detect-mock" {
+  name       = "asbru-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asbru-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asbru-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
