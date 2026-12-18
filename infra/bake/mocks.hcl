@@ -213,6 +213,7 @@ group "default" {
     "av-arcade-mock",
     "avcon6-mock",
     "avenger-news-system-mock",
+    "aventail-asap-mock",
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
@@ -5400,6 +5401,15 @@ target "avenger-news-system-mock" {
   context    = "../docker/avenger-news-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avenger-news-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aventail-asap-mock" {
+  name       = "aventail-asap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aventail-asap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aventail-asap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
