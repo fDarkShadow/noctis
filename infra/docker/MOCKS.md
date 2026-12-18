@@ -7166,6 +7166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
 
+## openvpn-tcp-detect-mock
+- openvpn/openvpn-tcp-detect
+
 ## openvpn-udp-detect-mock
 - openvpn/openvpn-udp-detect
 

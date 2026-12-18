@@ -2506,6 +2506,7 @@
   "openurgence-vaccin/CVE-2010-1466.yaml": "ca777451c05b9c53de6ac442668b6565cfee208da96f20c0b36583dd50b6635c",
   "openurgence-vaccin/CVE-2010-1467.yaml": "cfb45a069f20f15c6b4510d475242faa4c3572f822d9dd57f25a91f2295eac18",
   "openvpn/openvpn-as-detect.yaml": "7ba93872a57453b8501b21a8f26fe7c052167ead057ac1c37890db539f39e743",
+  "openvpn/openvpn-tcp-detect.yaml": "0497691fccab46126d4ea5300eabb175dea7b57eab0cbeaf06098c9aed0ba232",
   "openvpn/openvpn-udp-detect.yaml": "b2d21af638498ebda0e335f7b8f506be549f8218923d31f5b6bab145db21e9f0",
   "openwebmail/CVE-2004-2284.yaml": "e923a548da7813294440ed41af84835fcd00f476831f3a2ef23e22649b435a92",
   "openwebmail/CVE-2005-0445.yaml": "4fb0090d58cf90a07e8098f5ac80e1ae17d636d54df9cecc0c21545c24c96b1f",
