@@ -2902,6 +2902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
+## emc-esrs-detect-mock
+- emc-esrs/emc-esrs-detect
+
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
 
