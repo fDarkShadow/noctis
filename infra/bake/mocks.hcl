@@ -1770,6 +1770,7 @@ group "default" {
     "livezilla-7033-mock",
     "livezilla-mock",
     "lm-starmail-mock",
+    "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
     "log1-cms-mock",
@@ -19571,6 +19572,14 @@ target "lm-starmail-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lm-starmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lmtp-detect-mock" {
+  name       = "lmtp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmtp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmtp-detect-mock:${variant}"]
 }
 
 target "loadmaster-mock" {
