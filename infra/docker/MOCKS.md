@@ -6222,6 +6222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## mssql-tcp-detect-mock
+- mssql/mssql-tcp-listener-detect
+
 ## multicms-lng-lfi-mock
 - multicms/multicms-lng-local-file-inclusion
 
