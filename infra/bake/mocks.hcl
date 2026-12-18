@@ -2879,6 +2879,7 @@ group "default" {
     "samsung-syncthru-mock",
     "sandbox-admin-lfi-mock",
     "sangoma-nsc-mock",
+    "sangoma-sbc-detect-mock",
     "santafox-mock",
     "sanyo-camera-mock",
     "sap-configservlet-mock",
@@ -29589,6 +29590,15 @@ target "sangoma-nsc-mock" {
   context    = "../docker/sangoma-nsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sangoma-nsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sangoma-sbc-detect-mock" {
+  name       = "sangoma-sbc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sangoma-sbc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sangoma-sbc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
