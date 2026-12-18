@@ -1045,6 +1045,7 @@
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
   "general/bgp-service.yaml": "b83fb1fde3d3b715107e4129d2403ccb0ad8fdf60543644667ca29649325b7be",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
+  "general/cheops-ng-agent.yaml": "d9faa9033aa22a67dd671993f42d012ae4c7b0ce3481b921b380e2e45b259354",
   "general/cloudflare-cdn-cgi-trace.yaml": "e02210c6492fe05b1a8774d57ddab310ce73da0dc318d05306942e017193b889",
   "general/consul-no-acl.yaml": "4c3c9a897a6e5e3b4abeba24d68e0cda9c28ad1152b1da0fed5093740b362b7c",
   "general/couchdb-unauth.yaml": "20f288a1b2601fba7eb1f57ccc71e94603b71f2dd478d386c9d675ec755f87c0",

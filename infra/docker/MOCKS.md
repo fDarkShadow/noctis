@@ -1241,6 +1241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-securemote-mock
 - checkpoint/CVE-2001-1303
 
+## cheops-ng-mock
+- general/cheops-ng-agent
+
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
