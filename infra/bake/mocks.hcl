@@ -3058,6 +3058,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
+    "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
     "solarwinds-srm-mock",
@@ -3164,6 +3165,7 @@ group "default" {
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
+    "surgemail-web-interface-detect-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -31219,6 +31221,15 @@ target "softperfect-bandwidth-manager-54182-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-fsm-detect-mock" {
+  name       = "solarwinds-fsm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-fsm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-fsm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-fsm-mock" {
   name       = "solarwinds-fsm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32165,6 +32176,15 @@ target "surgemail-3201-mock" {
   context    = "../docker/surgemail-3201-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surgemail-3201-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgemail-web-interface-detect-mock" {
+  name       = "surgemail-web-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-web-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-web-interface-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
