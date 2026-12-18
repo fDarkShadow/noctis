@@ -8452,6 +8452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-cgi-heap-mock
 - qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
 
+## qnap-nas-web-detect-mock
+- qnap-qts/qnap-nas-web-detect
+
 ## qnap-photostation-7195-mock
 - qnap-qts/CVE-2019-7195
 
@@ -8887,12 +8890,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 
+## sap-maxdb-detect-mock
+- sap-maxdb/sap-maxdb-detect
+
 ## sap-message-server-detect-mock
 - sap-message-server/sap-message-server-detect
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
+
+## sap-rfc-interface-detect-mock
+- sap-netweaver/sap-rfc-interface-detect
 
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
@@ -9136,6 +9145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
+## siemens-simatic-cp-detect-mock
+- siemens-simatic/simatic-cp-detect
+
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 
@@ -9302,6 +9314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartwares-home-easy-detect-mock
+- smartweares/smartwares-home-easy-detect
+
 ## smartweares-home-easy-data-dat-disclosure-mock
 - smartweares/smartweares-home-easy-data-dat-disclosure
 
@@ -9390,6 +9405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
+
+## solarwinds-lem-web-detect-mock
+- solarwinds-lem/solarwinds-lem-web-detect
 
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
@@ -9907,6 +9925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telpho10-detect-mock
 - telpho10/telpho10-detect
 
+## teltonika-router-detect-mock
+- teltonika/teltonika-router-detect
+
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
@@ -10352,6 +10373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
+
+## untangle-ng-firewall-detect-mock
+- untangle/untangle-ng-firewall-detect
 
 ## upb-2217-mock
 - upb/CVE-2015-2217
