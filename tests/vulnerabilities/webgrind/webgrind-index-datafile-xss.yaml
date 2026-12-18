@@ -9,7 +9,7 @@
 uid: ba1f52e8-3f5a-4184-8eb4-b08b5ef09ef8
 name: "webgrind index.php dataFile cross-site scripting"
 description: |
-  The index.php page of webgrind prints its dataFile parameter without escaping it. Under the web root and /webgrind and /grind the
+  The index.php page of webgrind prints its dataFile parameter without escaping it. Under the web root, /webgrind and /grind the
   check requests index.php with dataFile set to an inert, per-run HTML tag and reports the flaw when a webgrind page
   returns the tag as markup. A control request through a folder that does not exist must not reflect the tag. Nothing is
   stored on the target.
