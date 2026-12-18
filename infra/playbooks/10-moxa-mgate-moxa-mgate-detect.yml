@@ -1,0 +1,10 @@
+---
+- name: "moxa-mgate-detect — Moxa MGate gateway web console detection"
+  hosts: moxa_mgate_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "moxa-mgate-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-mgate/moxa-mgate-detect.yaml"
+  roles:
+    - common_docker
