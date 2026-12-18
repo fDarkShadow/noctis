@@ -664,6 +664,7 @@ group "default" {
     "dell-equallogic-mock",
     "dell-foundation-services-service-tag-disclosure-mock",
     "dell-foundation-services-wmi-mock",
+    "dell-idrac-detect-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
@@ -9495,6 +9496,15 @@ target "dell-foundation-services-wmi-mock" {
   context    = "../docker/dell-foundation-services-wmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-foundation-services-wmi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-idrac-detect-mock" {
+  name       = "dell-idrac-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-idrac-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-idrac-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
