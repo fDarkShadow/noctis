@@ -1,0 +1,102 @@
+# robots.txt / robot.txt present on the web server (no CVE)
+#
+# robots.txt asks search engines to skip paths. Being public by design it protects nothing, and its Disallow lines
+# often list the administrative or private locations of the site, which is a reconnaissance aid.
+#
+# Detection (QoD 70, read-only): GET /robots.txt and /robot.txt must return HTTP 200 with a text/plain content type
+# and a body with robots directives (User-agent, Disallow, Allow, Noindex, Host, Sitemap or Crawl-delay) at the start
+# of a line. Control: a random absent .txt file must not return such a body (a server answering every path with a
+# robots-like file is not reported). Only the file name is recorded, never the listed paths.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/webserver_robot.nasl (GPL-2.0-only);
+# improvements: an absent-file control request.
+uid: e9c62d09-8ec2-4b1a-a7eb-c69ba10d34d1
+name: "robots.txt file present on the web server"
+description: |
+  The web server serves a robots.txt (or robot.txt) file. The file is public by design and cannot protect the paths it
+  lists; its Disallow entries often reveal administrative or private locations.
+
+  This check requests /robots.txt and /robot.txt and reports the file when the reply is HTTP 200 with a text/plain
+  content type and a body that holds robots directives at the start of a line, while a request for a random absent
+  .txt file does not. Only the file name is recorded, never the listed paths.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [robots-txt, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - {file: robots.txt}
+        - {file: robot.txt}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/{{item.file}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: resp
+
+  - id: shape
+    action: script
+    store_as: s
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let ct = if type_of(resp.headers["content-type"]) == "string" { resp.headers["content-type"] } else { "" };
+      #{ ok: resp.status == 200 && ereg("text/plain", tolower(ct)) && ereg("(?mi)^\\s*(disallow|allow|user-agent|noindex|host|sitemap|crawl-delay)\\s*:", b) }
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "s.ok"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: s.ok && ctl.status > 0 && !ereg("(?mi)^\\s*(disallow|allow|user-agent|noindex|host|sitemap|crawl-delay)\\s*:", c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "{{item.file}} present on the web server"
+        description: "A request for /{{item.file}} returned a robots file, while a request for a random absent .txt file did not: the file lists paths the site asks crawlers to skip, which often reveals private locations."
+        remediation: "Do not list sensitive paths in robots.txt; protect them with authentication instead."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /{{item.file}} returned HTTP 200 text/plain with robots directives (contents not recorded); the absent-file control did not"
+      stop: true

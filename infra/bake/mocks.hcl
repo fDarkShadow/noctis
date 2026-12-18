@@ -2463,6 +2463,7 @@ group "default" {
     "risearch-mock",
     "ritsblog-login-sqli-mock",
     "rm-safetynet-snpfiltered-xss-mock",
+    "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -25539,6 +25540,15 @@ target "rm-safetynet-snpfiltered-xss-mock" {
   context    = "../docker/rm-safetynet-snpfiltered-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rm-safetynet-snpfiltered-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "robots-txt-mock" {
+  name       = "robots-txt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/robots-txt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/robots-txt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
