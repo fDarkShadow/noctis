@@ -505,6 +505,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
+    "cisco-smi-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
     "cisco-ucs-mock",
@@ -8126,6 +8127,14 @@ target "cisco-smart-install-mock" {
   context    = "../docker/cisco-smart-install-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-smart-install-mock:${variant}"]
+}
+
+target "cisco-smi-detect-mock" {
+  name       = "cisco-smi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-smi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-smi-detect-mock:${variant}"]
 }
 
 target "cisco-ucm-pingexecute-mock" {
