@@ -9409,6 +9409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-aventail-mock
 - sonicwall-aventail/CVE-2011-5262
 
+## sonicwall-email-security-detect-mock
+- sonicwall-email-security/sonicwall-email-security-detect
+
 ## sonicwall-gms-0332-mock
 - sonicwall-gms/CVE-2014-0332
 
