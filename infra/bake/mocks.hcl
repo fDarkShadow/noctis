@@ -3504,6 +3504,7 @@ group "default" {
     "webcookbook-xss-mock",
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
+    "webedition-detect-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
     "weberp-pathprefix-lfi-mock",
@@ -35216,6 +35217,15 @@ target "webdiscount-eshop-mock" {
   context    = "../docker/webdiscount-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webdiscount-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webedition-detect-mock" {
+  name       = "webedition-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

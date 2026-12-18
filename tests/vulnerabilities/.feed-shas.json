@@ -3722,6 +3722,7 @@
   "webdiscount-eshop/CVE-2001-1014.yaml": "37d9390aed3c6a8da0b81751daf344cc00128a91c04cf1f787692758beae0a37",
   "webedition/CVE-2009-1222.yaml": "736efda8ea0af18c569f2a9c36671653d9d99d6414f55370625e91143786a8f9",
   "webedition/openbrowser-xss.yaml": "6848bff52f403cece6e9289c7e937ae1f00c6388fac1953664505e85c22f7b9d",
+  "webedition/webedition-detect.yaml": "e6b34669821acb64685f1b5652de5de7d025147089cc1dec387ce0fc09c813b2",
   "weberp/weberp-accountsections-xss.yaml": "4341c255418fba7b80c31ab63bda0860425cc319f71d99c42e1fffbaaa30d7f6",
   "weberp/weberp-pathprefix-lfi.yaml": "8987f33ced634fb777620b00abfb46f8899b7198f334acd22f969b4b3265c74b",
   "webfileexplorer/CVE-2009-1323.yaml": "3f91615283690995ec5a23b3154768515817a33c84c377d92862774a272e4ea1",
