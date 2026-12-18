@@ -2888,6 +2888,7 @@ group "default" {
     "sap-diag-detect-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
+    "sap-rfc-interface-detect-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
@@ -29677,6 +29678,15 @@ target "sap-netweaver-mock" {
   context    = "../docker/sap-netweaver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-netweaver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-rfc-interface-detect-mock" {
+  name       = "sap-rfc-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-rfc-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-rfc-interface-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

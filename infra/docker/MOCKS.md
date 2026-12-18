@@ -8891,6 +8891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
 
+## sap-rfc-interface-detect-mock
+- sap-netweaver/sap-rfc-interface-detect
+
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
