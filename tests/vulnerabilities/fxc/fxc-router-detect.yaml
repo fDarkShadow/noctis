@@ -1,0 +1,90 @@
+# FXC router web interface detected (no CVE)
+#
+# The FXC router web interface serves a login page built on an fxc_login_table posting to /cgi-bin/login.apply, or an 'Access Edge Series' login page referencing fig/fxc.ico or js/login.js.
+#
+# Detection (QoD 70, read-only): GET / must be HTTP 200 with one of these marker sets:
+#   1. "fxc_login_table" and "/cgi-bin/login.apply", or
+#   2. "<title>Access Edge Series</title>" together with "fig/fxc.ico" or "js/login.js";
+# Control: a random absent path must carry none of the marker sets (a server answering every path with the same page
+# is not reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_fxc_router_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement, both NASL marker sets, and an absent-path control request.
+uid: c081bc2d-0b49-497f-9517-eff94d42838d
+name: "FXC router web interface detected"
+description: |
+  The web interface of an FXC router is reachable from the scanner and identifies itself on its start page.
+
+  This check requests / and reports the product when a reply is HTTP 200 and carries the product markers, while a request for a random absent path carries none of them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["fxc", "router", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p0
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b0 = if type_of(p0.body) == "string" { p0.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let clean = ctl.status > 0 && !c.contains("fxc_login_table") && !c.contains("<title>Access Edge Series</title>");
+      let ok0 = p0.status == 200 && b0.contains("fxc_login_table") && b0.contains("/cgi-bin/login.apply");
+      let ver = "unknown";
+      let edge = p0.status == 200 && b0.contains("<title>Access Edge Series</title>") && (b0.contains("fig/fxc.ico") || b0.contains("js/login.js"));
+      #{ ok: clean && (ok0 || edge), version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "FXC router web interface detected"
+        description: "The FXC router start page answered with its product markers, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the FXC router web interface to the management network and keep the firmware updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Product markers found on /; a random absent path had none"
+      stop: true

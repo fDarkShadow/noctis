@@ -2983,6 +2983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enigma2-mock
 - enigma2/CVE-2012-1024
 
+## enip-detect-mock
+- general/enip-detect
+
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
 
@@ -3185,6 +3188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-enterprise-manager-detect-mock
 - f5-enterprise-manager/f5-enterprise-manager-detect
+
+## f5-linerate-detection-mock
+- f5-linerate/f5-linerate-detection
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
@@ -3524,6 +3530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
+
+## fxc-router-detect-mock
+- fxc/fxc-router-detect
 
 ## galilery-index-d-traversal-mock
 - galilery/galilery-index-d-traversal
