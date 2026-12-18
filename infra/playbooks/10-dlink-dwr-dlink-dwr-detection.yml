@@ -1,0 +1,10 @@
+---
+- name: "dlink-dwr-detection — D-Link DWR router web interface detection"
+  hosts: dwr_detect
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dwr-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dwr/dlink-dwr-detection.yaml"
+  roles:
+    - common_docker

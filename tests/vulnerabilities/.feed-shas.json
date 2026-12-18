@@ -815,6 +815,7 @@
   "dlink-dsr/dlink-dsr-default-credentials.yaml": "48caa2245cebdbcc8ad7fa4fe1b819ca5ff1fe6b63226b75ce227308a3fb60ed",
   "dlink-dsr/dlink-dsr-http-detect.yaml": "5e15ed2af817e241b8dda4fa0c518e23233601c7ea7e047efbc96cbc52b66662",
   "dlink-dwr/CVE-2018-19300.yaml": "d46c205eff39d7040bece4bb042a3ed18d48613d27b64602cb695aea5905b67f",
+  "dlink-dwr/dlink-dwr-detection.yaml": "91e5b70fb5b8562ef0cbf09adc09f4e9cb2052b6fff50c08521c16d71c4a69ce",
   "dlink-exportsettings/CVE-2018-17786.yaml": "24f049b61d373149a34355b182e63d46f28a114d72274e80fa3f1ebf73f6b4d2",
   "dlink-routers/CVE-2013-6026.yaml": "7219b5b1c07ca6b22473e1f91a363ce93b2d1c3dd96838cf9a8fb3633c9ee47e",
   "dlink-routers/CVE-2013-7051.yaml": "beabe14fd1bca591efa8d9a7448a422f00dd1b611ee8369ece3c51aa3363c255",
