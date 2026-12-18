@@ -3,7 +3,7 @@
 # Detects a Grandstream GXP IP phone through the Server header of its web interface login page.
 #
 # Detection (QoD 70, read-only): GET /cgi-bin/login must answer with a Server header starting with Grandstream GXP (any status, as the login page may redirect). Control: a random absent path must
-# not carry that header (a server answering every path with the page is not reported). Nothing is sent but two
+# not answer with the same status and body as the login page (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_grandstream_gxp_http_detect.nasl (GPL-2.0-only);
@@ -68,7 +68,7 @@ steps:
       let h = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
       let ch = if type_of(ctl.headers) == "map" && ctl.headers.contains("server") { ctl.headers["server"] } else { "" };
       let m = eregmatch("Grandstream (GXP[^ ]+)( ([0-9.]+))?", h);
-      #{ model: if m.len() > 1 { m[1] } else { "unknown" }, fw: if m.len() > 3 && m[3] != "" { m[3] } else { "unknown" }, ok: r.status > 0 && h.contains("Grandstream GXP") && ctl.status > 0 && !ch.contains("Grandstream GXP") }
+      #{ model: if m.len() > 1 { m[1] } else { "unknown" }, fw: if m.len() > 3 && m[3] != "" { m[3] } else { "unknown" }, ok: r.status > 0 && m.len() > 1 && ctl.status > 0 && !(ch.contains("Grandstream GXP") && ctl.status == r.status && ctl.body == r.body) }
 
   - id: report
     action: match

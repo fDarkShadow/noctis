@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        self._gx = MODE in ("vuln", "echo") and (MODE == "echo" or path == "/cgi-bin/login")
+        self._gx = MODE in ("vuln", "echo")
         if MODE == "echo":
             return self._send(200, PAGE)
         if path == "/cgi-bin/login":
