@@ -1685,6 +1685,7 @@ group "default" {
     "metabase-mock",
     "metacart-mock",
     "metadot-session-sqli-mock",
+    "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -18603,6 +18604,15 @@ target "metadot-session-sqli-mock" {
   context    = "../docker/metadot-session-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metadot-session-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meteocontrol-weblog-detect-mock" {
+  name       = "meteocontrol-weblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meteocontrol-weblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meteocontrol-weblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
