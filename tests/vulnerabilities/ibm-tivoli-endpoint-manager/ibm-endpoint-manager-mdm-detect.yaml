@@ -1,0 +1,81 @@
+# IBM Endpoint Manager Mobile Device Management detected (no CVE)
+#
+# The MDM component of IBM Endpoint Manager (BigFix) is a Jetty based web application whose root page is the
+# "Mobile Device Enrollment" page and which sets an _mdm_session cookie.
+#
+# Detection (QoD 70, read-only): GET / (raw, HTTP/1.0) must answer with the text ">Mobile Device Enrollment<",
+# a "Set-Cookie" carrying "_mdm_session=" and a "Server: Jetty" header. Control: a random absent path must not
+# carry the enrollment text. Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NVT gb_ibm_endpoint_manager_mdm_installed.nasl (GPL-2.0-only).
+# Difference: the absent-path control request. The raw socket is used so that every Set-Cookie header is visible.
+uid: 09d6db5e-3162-4f52-a894-35c8b0c9d1b9
+name: "IBM Endpoint Manager Mobile Device Management detected"
+description: |
+  The Mobile Device Management component of IBM Endpoint Manager is reachable from the scanner. Its root page is the
+  "Mobile Device Enrollment" page served by Jetty with an _mdm_session cookie, which identifies the product and shows
+  that the enrollment interface is exposed to this network.
+
+  The test requests / and reports the product when the reply carries the enrollment text, the _mdm_session cookie
+  and a Jetty Server header, while a request for a random absent path does not carry the enrollment text. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ibm, endpoint-manager, bigfix, mdm, jetty, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /{{rnd.name}}.html HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: r.connected && ctl.connected && b.starts_with("HTTP/1.") && b.contains(">Mobile Device Enrollment<") && b.contains("_mdm_session=") && b.contains("Server: Jetty") && !c.contains(">Mobile Device Enrollment<") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IBM Endpoint Manager Mobile Device Management detected"
+        description: "GET / returned the Mobile Device Enrollment page with an _mdm_session cookie from Jetty: IBM Endpoint Manager MDM is reachable."
+        remediation: "Restrict access to the MDM enrollment interface to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / on port {{port}} returned the Mobile Device Enrollment page, an _mdm_session cookie and a Jetty Server header; a random absent path did not"
+      stop: true
