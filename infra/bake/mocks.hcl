@@ -2345,6 +2345,7 @@ group "default" {
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
+    "punbb-install-xss-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -24429,6 +24430,15 @@ target "pulse-secure-mock" {
   context    = "../docker/pulse-secure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pulse-secure-mock:${variant}"]
+}
+
+target "punbb-install-xss-mock" {
+  name       = "punbb-install-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/punbb-install-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/punbb-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pwsphp-mock" {
