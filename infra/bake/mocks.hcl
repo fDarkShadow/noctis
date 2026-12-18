@@ -483,6 +483,7 @@ group "default" {
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ip-phone-detection-mock",
+    "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
@@ -669,6 +670,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dahua-web-service-detect-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dameware-mini-remote-control-os-disclosure-mock",
@@ -7912,6 +7914,15 @@ target "cisco-ip-phone-detection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-ise-detect-mock" {
+  name       = "cisco-ise-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ise-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ise-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-ise-mock" {
   name       = "cisco-ise-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9575,6 +9586,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-web-service-detect-mock" {
+  name       = "dahua-web-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-web-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-web-service-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

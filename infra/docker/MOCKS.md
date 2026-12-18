@@ -1492,6 +1492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ip-phone-detection-mock
 - cisco-ip-phone/cisco-ip-phone-detection
 
+## cisco-ise-detect-mock
+- cisco-ise/cisco-ise-login-detect
+
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
@@ -2058,6 +2061,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-mock
 - dahua/CVE-2021-33044
+
+## dahua-web-service-detect-mock
+- dahua/dahua-web-service-detect
 
 ## dalim-es-password-jsp-mock
 - dalim-es/dalim-es-password-jsp-file-read
