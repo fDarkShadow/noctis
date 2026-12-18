@@ -518,6 +518,7 @@ group "default" {
     "cisco-vsm-mock",
     "cisco-vsm-root-creds-mock",
     "cisco-wsa-default-credentials-mock",
+    "cisco-wsa-detect-mock",
     "cisco-wsma-mock",
     "citrix-ica-browser-mock",
     "citrix-ica-server-mock",
@@ -8247,6 +8248,15 @@ target "cisco-wsa-default-credentials-mock" {
   context    = "../docker/cisco-wsa-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsa-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-wsa-detect-mock" {
+  name       = "cisco-wsa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-wsa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-wsa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
