@@ -2821,6 +2821,7 @@ group "default" {
     "revsense-mock",
     "rezervi-mock",
     "rhinos-mock",
+    "riak-http-mock",
     "riak-pb-detect-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
@@ -29073,6 +29074,15 @@ target "rhinos-mock" {
   context    = "../docker/rhinos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rhinos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riak-http-mock" {
+  name       = "riak-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riak-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riak-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
