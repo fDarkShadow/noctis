@@ -3177,6 +3177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f5-bigiq-detect-mock
 - bigiq/f5-bigiq-detect
 
+## f5-enterprise-manager-detect-mock
+- f5-enterprise-manager/f5-enterprise-manager-detect
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
@@ -3436,6 +3439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
+
+## freeswitch-http-detect-mock
+- freeswitch/freeswitch-http-detect
 
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492

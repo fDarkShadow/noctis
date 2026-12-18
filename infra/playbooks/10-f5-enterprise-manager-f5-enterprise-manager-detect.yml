@@ -1,0 +1,10 @@
+---
+- name: "f5-enterprise-manager-detect — F5 Enterprise Manager Configuration Utility detected"
+  hosts: f5emd_detect
+  gather_facts: false
+  vars:
+    cve_id: "f5-enterprise-manager-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/f5-enterprise-manager/f5-enterprise-manager-detect.yaml"
+  roles:
+    - common_docker
