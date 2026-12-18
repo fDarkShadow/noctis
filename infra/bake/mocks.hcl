@@ -148,6 +148,7 @@ group "default" {
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
+    "apc-ups-http-detect-mock",
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -4852,6 +4853,15 @@ target "apc-powerchute-xss-mock" {
   context    = "../docker/apc-powerchute-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-powerchute-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-ups-http-detect-mock" {
+  name       = "apc-ups-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-ups-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-ups-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

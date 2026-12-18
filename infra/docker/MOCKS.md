@@ -459,6 +459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-powerchute-xss-mock
 - apc/powerchute-security-applet-referrer-xss
 
+## apc-ups-http-detect-mock
+- apc/apc-ups-http-detect
+
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 

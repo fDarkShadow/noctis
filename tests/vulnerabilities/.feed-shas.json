@@ -154,6 +154,7 @@
   "apache-tiles/CVE-2009-1275.yaml": "4f15574bd41d5c6e2e023166012e9406b9b0f97cb8109d001b4886ff11e1c47e",
   "apc-nmc/apc-nmc-telnet-default-credentials.yaml": "a0c2e52f6c5d2098cbac4cc8bff7aecb47c9f5d49f56744ec9dbcd84c8d048c1",
   "apc/apc-powerchute-contexthelp-response-splitting.yaml": "4057ab2a0818a89aac63ff0341fd36ac14345f6086b4b9faf72d0142627debbb",
+  "apc/apc-ups-http-detect.yaml": "7a998a4bffddd307fdec8ea3a4d4a926ece546ade6b6a4b9432992c4733a826d",
   "apc/apc-web-default-credentials.yaml": "db95e4e2c6fc1c019d9c766c6e36aac8e0beb3b07c75b169f92dd45631f5e3c8",
   "apc/powerchute-security-applet-referrer-xss.yaml": "da0e770f10bb8fa037a2a8507ba679e32f91ad6f5d90926fc51c06e41f744692",
   "apexis/apexis-tutk-account-disclosure.yaml": "6db34798d0a635fca1bdfa6cf4369274aa6a51081fb816e016985fc3cda05b02",
