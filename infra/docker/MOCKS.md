@@ -1549,6 +1549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
 
+## cisco-small-business-router-detect-mock
+- cisco-rv/cisco-small-business-router-detect
+
 ## cisco-smart-install-mock
 - cisco-smart-install/CVE-2018-0171
 - cisco-smart-install/smart-install-protocol-misuse

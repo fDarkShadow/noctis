@@ -502,6 +502,7 @@ group "default" {
     "cisco-prime-lms-mock",
     "cisco-pvc-mock",
     "cisco-rv-mock",
+    "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
@@ -8095,6 +8096,15 @@ target "cisco-rv-mock" {
   context    = "../docker/cisco-rv-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-rv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-small-business-router-detect-mock" {
+  name       = "cisco-small-business-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-small-business-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-small-business-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
