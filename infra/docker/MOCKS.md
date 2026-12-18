@@ -890,6 +890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-waf-detect-mock
 - barracuda/barracuda-waf-detect
 
+## barracuda-web-filter-detect-mock
+- barracuda/barracuda-web-filter-detect
+
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
 
@@ -1348,6 +1351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## checkpoint-fw1-webauth-mock
 - checkpoint/checkpoint-fw1-web-auth
+
+## checkpoint-gaia-portal-detect-mock
+- checkpoint/checkpoint-gaia-portal-detect
 
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919

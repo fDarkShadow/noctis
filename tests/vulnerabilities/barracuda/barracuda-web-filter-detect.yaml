@@ -1,0 +1,86 @@
+# Barracuda Web Filter web interface detection (no CVE)
+#
+# The Barracuda Web Filter administration interface answers with a BarracudaHTTP Server header and a login page titled Web Filter: Welcome on /cgi-mod/index.cgi.
+#
+# Detection (QoD 70, read-only): GET /cgi-mod/index.cgi must return HTTP 200 with a BarracudaHTTP Server header and "Web Filter: Welcome". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_barracuda_web_filter_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: b9317652-d009-47ea-ab58-9e18109f5517
+name: "Barracuda Web Filter web interface detection"
+description: |
+  Detects the Barracuda Web Filter administration web interface.
+
+  This check requests /cgi-mod/index.cgi and reports the product when the reply is HTTP 200 with a BarracudaHTTP Server header and carries "Web Filter: Welcome", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["barracuda", "web-filter", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-mod/index.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let srv = if type_of(r.headers) == "map" && type_of(r.headers["server"]) == "string" { r.headers["server"] } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && srv.contains("BarracudaHTTP") && b.contains("Web Filter: Welcome") && ctl.status > 0 && !(c.contains("Web Filter: Welcome")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Barracuda Web Filter web interface detection"
+        description: "/cgi-mod/index.cgi returned the Barracuda Web Filter page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-mod/index.cgi returned HTTP 200 with the Barracuda Web Filter markers; a random absent path did not"
+      stop: true
