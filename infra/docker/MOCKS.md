@@ -1420,6 +1420,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-dpc2420-config-disclosure-mock
 - cisco-dpc2420/cisco-dpc2420-config-disclosure
 
+## cisco-esa-detect-mock
+- cisco-esa/cisco-esa-detect
+
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497
 
