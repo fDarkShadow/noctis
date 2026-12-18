@@ -4182,6 +4182,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
+## ibm-endpoint-manager-mdm-detect-mock
+- ibm-tivoli-endpoint-manager/ibm-endpoint-manager-mdm-detect
+
+## ibm-flashsystem-detect-mock
+- ibm-flashsystem/ibm-flashsystem-detect
+
 ## ibm-gcm-default-credentials-mock
 - ibm-gcm/default-credentials
 
@@ -4205,6 +4211,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-sametime-4747-mock
 - ibm-sametime/CVE-2014-4747
+
+## ibm-security-network-protection-detect-mock
+- ibm-network-protection/ibm-security-network-protection-detect
+
+## ibm-storwize-detect-mock
+- ibm-storwize/ibm-storwize-detect
 
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
@@ -4457,6 +4469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipb-debug-mock
 - invision-power-board/ipb-sql-debug-disclosure
+
+## ipecs-nms-detect-mock
+- ipecs-nms/ipecs-nms-detect
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
@@ -8238,6 +8253,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
+
+## rip-table-mock
+- general/rip-routing-table-exposed
 
 ## rips-scanner-mock
 - rips/CVE-2025-34126

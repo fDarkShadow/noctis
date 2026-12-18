@@ -1352,6 +1352,8 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-db2-das-detect-mock",
     "ibm-director-mock",
+    "ibm-endpoint-manager-mdm-detect-mock",
+    "ibm-flashsystem-detect-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
@@ -1360,6 +1362,8 @@ group "default" {
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
+    "ibm-security-network-protection-detect-mock",
+    "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-wcm-0714-mock",
@@ -1443,6 +1447,7 @@ group "default" {
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipb-debug-mock",
+    "ipecs-nms-detect-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
@@ -2672,6 +2677,7 @@ group "default" {
     "rezervi-mock",
     "rhinos-mock",
     "riello-netman-204-mock",
+    "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -15792,6 +15798,24 @@ target "ibm-director-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-endpoint-manager-mdm-detect-mock" {
+  name       = "ibm-endpoint-manager-mdm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-endpoint-manager-mdm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-endpoint-manager-mdm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-flashsystem-detect-mock" {
+  name       = "ibm-flashsystem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-flashsystem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-flashsystem-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-gcm-default-credentials-mock" {
   name       = "ibm-gcm-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15861,6 +15885,24 @@ target "ibm-sametime-4747-mock" {
   context    = "../docker/ibm-sametime-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-security-network-protection-detect-mock" {
+  name       = "ibm-security-network-protection-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-security-network-protection-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-storwize-detect-mock" {
+  name       = "ibm-storwize-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-storwize-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-storwize-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16602,6 +16644,15 @@ target "ipb-debug-mock" {
   context    = "../docker/ipb-debug-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipb-debug-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipecs-nms-detect-mock" {
+  name       = "ipecs-nms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipecs-nms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipecs-nms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27598,6 +27649,14 @@ target "riello-netman-204-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riello-netman-204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rip-table-mock" {
+  name       = "rip-table-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rip-table-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rip-table-mock:${variant}"]
 }
 
 target "rips-scanner-mock" {
