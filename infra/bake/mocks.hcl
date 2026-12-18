@@ -1301,6 +1301,7 @@ group "default" {
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
+    "hp-printer-detect-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
@@ -1349,6 +1350,7 @@ group "default" {
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
+    "ibm-db2-das-detect-mock",
     "ibm-director-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-detect-mock",
@@ -1395,6 +1397,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
@@ -15334,6 +15337,15 @@ target "hp-power-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-printer-detect-mock" {
+  name       = "hp-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-printer-pjl-mock" {
   name       = "hp-printer-pjl-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15763,6 +15775,14 @@ target "ibm-clearquest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-db2-das-detect-mock" {
+  name       = "ibm-db2-das-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-db2-das-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-db2-das-detect-mock:${variant}"]
+}
+
 target "ibm-director-mock" {
   name       = "ibm-director-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16173,6 +16193,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ikiwiki-detect-mock" {
+  name       = "ikiwiki-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ikiwiki-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ikiwiki-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ileys-sqli-mock" {
