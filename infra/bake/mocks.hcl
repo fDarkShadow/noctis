@@ -364,6 +364,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "bookreview-mock",
+    "boonex-dolphin-detect-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
@@ -373,6 +374,7 @@ group "default" {
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
+    "broadwin-webaccess-detect-mock",
     "brocade-fabricos-detect-mock",
     "brother-1056-mock",
     "brother-48050-mock",
@@ -466,6 +468,7 @@ group "default" {
     "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-apic-detect-mock",
+    "cisco-apic-em-detect-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-asyncos-default-credentials-mock",
@@ -483,6 +486,7 @@ group "default" {
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
+    "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
@@ -669,6 +673,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dahua-web-service-detect-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dameware-mini-remote-control-os-disclosure-mock",
@@ -6849,6 +6854,15 @@ target "bookreview-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "boonex-dolphin-detect-mock" {
+  name       = "boonex-dolphin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boonex-dolphin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boonex-dolphin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brainkeeper-corp-search-xss-mock" {
   name       = "brainkeeper-corp-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6927,6 +6941,15 @@ target "broadlight-gateway-getconf-mock" {
   context    = "../docker/broadlight-gateway-getconf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "broadwin-webaccess-detect-mock" {
+  name       = "broadwin-webaccess-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/broadwin-webaccess-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/broadwin-webaccess-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7759,6 +7782,15 @@ target "cisco-apic-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-apic-em-detect-mock" {
+  name       = "cisco-apic-em-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-apic-em-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-apic-em-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-asa-3398-mock" {
   name       = "cisco-asa-3398-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7909,6 +7941,15 @@ target "cisco-ios-ftp-mock" {
   context    = "../docker/cisco-ios-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ios-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ise-detect-mock" {
+  name       = "cisco-ise-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ise-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ise-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9575,6 +9616,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-web-service-detect-mock" {
+  name       = "dahua-web-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-web-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-web-service-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

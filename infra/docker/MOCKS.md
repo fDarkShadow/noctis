@@ -1124,6 +1124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## boonex-dolphin-detect-mock
+- boonex-dolphin/boonex-dolphin-detect
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 
@@ -1150,6 +1153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## broadlight-gateway-getconf-mock
 - broadlight-gateway/broadlight-gateway-getconf
+
+## broadwin-webaccess-detect-mock
+- advantech/broadwin-webaccess-detect
 
 ## brocade-fabricos-detect-mock
 - brocade-fabricos/brocade-fabricos-detect
@@ -1440,6 +1446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-apic-detect-mock
 - cisco-apic/cisco-apic-detect
 
+## cisco-apic-em-detect-mock
+- cisco-apic-em/cisco-apic-em-detect
+
 ## cisco-asa-3398-mock
 - cisco-asa/CVE-2014-3398
 
@@ -1491,6 +1500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
+
+## cisco-ise-detect-mock
+- cisco-ise/cisco-ise-login-detect
 
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
@@ -2058,6 +2070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-mock
 - dahua/CVE-2021-33044
+
+## dahua-web-service-detect-mock
+- dahua/dahua-web-service-detect
 
 ## dalim-es-password-jsp-mock
 - dalim-es/dalim-es-password-jsp-file-read
