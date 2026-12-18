@@ -87,6 +87,7 @@ group "default" {
     "ajaxportal-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
+    "akips-detect-mock",
     "akips-login-mock",
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
@@ -219,6 +220,7 @@ group "default" {
     "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-acontent-lfi-mock",
+    "atutor-detect-mock",
     "atutor-mock",
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
@@ -4320,6 +4322,15 @@ target "aker-6037-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "akips-detect-mock" {
+  name       = "akips-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "akips-login-mock" {
   name       = "akips-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5495,6 +5506,15 @@ target "atutor-acontent-lfi-mock" {
   context    = "../docker/atutor-acontent-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-detect-mock" {
+  name       = "atutor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
