@@ -2965,6 +2965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-mr-detect-mock
 - emc-mr/emc-mr-detect
 
+## emc-networker-detect-mock
+- emc-networker/emc-networker-portmapper-detect
+
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
 
@@ -2976,6 +2979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
+
+## enip-detect-mock
+- general/enip-detect
 
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
@@ -3522,6 +3528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
 
+## fxc-router-detect-mock
+- fxc/fxc-router-detect
+
 ## galilery-index-d-traversal-mock
 - galilery/galilery-index-d-traversal
 
@@ -3581,6 +3590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geneko-confile-mock
 - geneko/confile-backup-disclosure
+
+## geneko-router-detect-mock
+- geneko/geneko-router-detect
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
