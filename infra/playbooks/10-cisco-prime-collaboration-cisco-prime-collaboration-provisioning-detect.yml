@@ -1,0 +1,10 @@
+---
+- name: "cisco-prime-collaboration-provisioning-detect — Cisco Prime Collaboration Provisioning detection"
+  hosts: cpcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-prime-collaboration-provisioning-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect.yaml"
+  roles:
+    - common_docker
