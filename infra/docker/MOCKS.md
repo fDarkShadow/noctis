@@ -11038,6 +11038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
 
+## wondercms-detect-mock
+- wondercms/wondercms-detect
+
 ## wondercms-page-lfi-mock
 - wondercms/wondercms-page-lfi
 
