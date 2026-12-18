@@ -2523,6 +2523,7 @@ group "default" {
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
+    "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
@@ -26069,6 +26070,15 @@ target "searchblox-3597-mock" {
   context    = "../docker/searchblox-3597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "security-txt-mock" {
+  name       = "security-txt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/security-txt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/security-txt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
