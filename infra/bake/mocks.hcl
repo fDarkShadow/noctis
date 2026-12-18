@@ -276,6 +276,7 @@ group "default" {
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
+    "bigip-cookie-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
     "bigiq-default-credentials-mock",
@@ -1886,6 +1887,7 @@ group "default" {
     "notftp-mock",
     "noticeboardpro-version-mock",
     "novaboard-nova-lang-mock",
+    "novatel-mifi-config-sav-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -2280,6 +2282,7 @@ group "default" {
     "phpweblog-mock",
     "phpwebsite-49354-mock",
     "phpwebsite-fckeditor-xss-mock",
+    "phpwebsite-userpage-xss-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
@@ -5946,6 +5949,15 @@ target "bigip-5902-mock" {
   context    = "../docker/bigip-5902-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-5902-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigip-cookie-mock" {
+  name       = "bigip-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigip-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigip-cookie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20361,6 +20373,15 @@ target "novaboard-nova-lang-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novatel-mifi-config-sav-mock" {
+  name       = "novatel-mifi-config-sav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novatel-mifi-config-sav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novatel-mifi-config-sav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-file-reporter-mock" {
   name       = "novell-file-reporter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23896,6 +23917,15 @@ target "phpwebsite-fckeditor-xss-mock" {
   context    = "../docker/phpwebsite-fckeditor-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebsite-fckeditor-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-userpage-xss-mock" {
+  name       = "phpwebsite-userpage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-userpage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-userpage-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
