@@ -677,6 +677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atutor-acontent-lfi-mock
 - atutor-acontent/atutor-acontent-lti-local-file-inclusion
 
+## atutor-detect-mock
+- atutor/atutor-detect
+
 ## atutor-mock
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws

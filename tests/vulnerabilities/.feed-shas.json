@@ -231,6 +231,7 @@
   "atutor/CVE-2005-2649.yaml": "3f1bbb09b973c2ad3fc76bdfd6107b71a0c35bc021a826b853877e36050e8287",
   "atutor/CVE-2005-2954.yaml": "22450ab4588a7f625afce254c8de3bf90391a88f6a25b2fdc996545b8b19bcce",
   "atutor/CVE-2012-6528.yaml": "f7231174507ab5b811ba2a51f7d15de612465b8c690bd47b6aa6001e0301273b",
+  "atutor/atutor-detect.yaml": "0031090c9d2ff5272dae0961b3bfccdfead75e42f3fcd4e847fef9c154b99e86",
   "atutor/atutor-multiple-flaws.yaml": "7867a3beabe26886965de0b372879371a35411efc8ba1727c67f57ca7b5a5212",
   "atutor/atutor-social-index-public-xss.yaml": "cffdff1fb4a8aa9989f57615be83e25ff69668bfdac786630cd611f6fc5ec54a",
   "audemat/fmb80-telnet-default-credentials.yaml": "47378a255a01cdebb8cbf8d374f46294d05305ff2a698f62c9e92e5aa0da70cb",

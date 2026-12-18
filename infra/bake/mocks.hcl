@@ -218,6 +218,7 @@ group "default" {
     "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-acontent-lfi-mock",
+    "atutor-detect-mock",
     "atutor-mock",
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
@@ -5486,6 +5487,15 @@ target "atutor-acontent-lfi-mock" {
   context    = "../docker/atutor-acontent-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-detect-mock" {
+  name       = "atutor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
