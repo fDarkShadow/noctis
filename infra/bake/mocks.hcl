@@ -562,6 +562,7 @@ group "default" {
     "cobalt-raq-mock",
     "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
+    "codesys-detect-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
     "codoforum-hybridauth-mock",
@@ -8639,6 +8640,14 @@ target "codemeter-help-traversal-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codemeter-help-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codesys-detect-mock" {
+  name       = "codesys-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codesys-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codesys-detect-mock:${variant}"]
 }
 
 target "codesys-mock" {
