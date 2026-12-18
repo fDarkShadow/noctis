@@ -2065,6 +2065,7 @@ group "default" {
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
+    "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "mysqldumper-sql-php-mock",
@@ -2111,6 +2112,7 @@ group "default" {
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
+    "netgear-dgnd3700-detect-mock",
     "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
@@ -22242,6 +22244,15 @@ target "myserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mysql-enterprise-monitor-detect-mock" {
+  name       = "mysql-enterprise-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-enterprise-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-enterprise-monitor-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mysql-mock" {
   name       = "mysql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22650,6 +22661,15 @@ target "netgear-dgn2200-detect-mock" {
   context    = "../docker/netgear-dgn2200-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-dgnd3700-detect-mock" {
+  name       = "netgear-dgnd3700-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgnd3700-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgnd3700-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

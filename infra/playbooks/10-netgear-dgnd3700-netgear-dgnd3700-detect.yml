@@ -1,0 +1,10 @@
+---
+- name: "netgear-dgnd3700-detect — NETGEAR DGND3700 Router Detection (HTTP)"
+  hosts: ngg_detect
+  gather_facts: false
+  vars:
+    cve_id: "netgear-dgnd3700-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-dgnd3700/netgear-dgnd3700-detect.yaml"
+  roles:
+    - common_docker
