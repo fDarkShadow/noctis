@@ -3282,6 +3282,7 @@
   "sonicwall-sslvpn/CVE-2024-53704.yaml": "8101b749ff35a8b83fcc287116311fcd0799acfc8f3d686acbf2d4e83dfb395c",
   "sonos/sonos-status-topology-disclosure.yaml": "41e8a89dd2e17f180dcea62873ad4e016482b4d0b75e72030f300170f51c1d4b",
   "sony/network-camera-default-credentials.yaml": "7fc5129977b210dd3b15633e4bb3f80d1888c1a14840179fa019ca24b049600a",
+  "sony/sony-snc-http-detect.yaml": "f7d65b20876b7bfdf5c66c8b50cc1c95a990f41ff4c5c394a8a27cc317edbf57",
   "sophos-utm/CVE-2016-2046.yaml": "c9e8a54f80c76e24eb9a6a4e163be43e794bbde763cec80d5da76f0dbbaa1dc9",
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",
   "sophos-utm/sophos-utm-blocked-page-url-xss.yaml": "4c0e701d137af08e079197c4b6e97bc241dd994711ec2da280bcb85ffa605b48",

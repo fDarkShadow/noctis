@@ -9481,6 +9481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
 
+## sony-snc-http-detect-mock
+- sony/sony-snc-http-detect
+
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
 
