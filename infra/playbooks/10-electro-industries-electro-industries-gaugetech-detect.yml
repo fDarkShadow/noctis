@@ -1,0 +1,10 @@
+---
+- name: "electro-industries-gaugetech-detect — Electro Industries GaugeTech Total Web Solutions web interface detection"
+  hosts: eigt_detect
+  gather_facts: false
+  vars:
+    cve_id: "electro-industries-gaugetech-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/electro-industries/electro-industries-gaugetech-detect.yaml"
+  roles:
+    - common_docker
