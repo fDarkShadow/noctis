@@ -5693,6 +5693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-appmgr-schedule-mock
 - manageengine/applications-manager-maintenance-schedule-disclosure
 
+## manageengine-assetexplorer-detect-mock
+- manageengine/manageengine-assetexplorer-detect
+
 ## manageengine-eventlog-5103-mock
 - manageengine/CVE-2014-5103
 
