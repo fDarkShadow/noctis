@@ -42,6 +42,7 @@ group "default" {
     "activemq-1879-mock",
     "activemq-3088-mock",
     "activemq-6092-mock",
+    "activemq-http-detect-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-queuebrowse-xss-mock",
@@ -3926,6 +3927,15 @@ target "activemq-6092-mock" {
   context    = "../docker/activemq-6092-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-6092-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-http-detect-mock" {
+  name       = "activemq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
