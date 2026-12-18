@@ -2079,6 +2079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
+## cyclades-detect-mock
+- cyclades/cyclades-detect
+
 ## cyclope-help-lfi-mock
 - cyclope/cyclope-help-lfi
 
