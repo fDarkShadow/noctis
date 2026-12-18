@@ -1569,6 +1569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
 
+## composer-files-mock
+- composer/composer-files-exposed
+
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
 
@@ -3485,6 +3488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-web-jetadmin-1857-mock
 - hp-web-jetadmin/CVE-2004-1857
+
+## hpkp-hsts-on-http-mock
+- general/hpkp-hsts-on-http
 
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
@@ -6300,6 +6306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-tnslsnr-no-password-mock
 - oracle-tnslsnr/oracle-tnslsnr-no-password
+
+## oracle-web-admin-mock
+- oracle-web-listener/oracle-web-admin-server-detect
 
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169

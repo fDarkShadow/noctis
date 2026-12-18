@@ -507,6 +507,7 @@ group "default" {
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
+    "composer-files-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
     "confluence-26084-mock",
@@ -1123,6 +1124,7 @@ group "default" {
     "hp-smh-4111-mock",
     "hp-smh-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-2010-mock",
@@ -2041,6 +2043,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-tnslsnr-no-password-mock",
+    "oracle-web-admin-mock",
     "oracle-web-listener-mock",
     "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
@@ -8026,6 +8029,15 @@ target "comparison-engine-power-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "composer-files-mock" {
+  name       = "composer-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/composer-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/composer-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "conceptronic-nas-mock" {
   name       = "conceptronic-nas-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13541,6 +13553,15 @@ target "hp-web-jetadmin-1857-mock" {
   context    = "../docker/hp-web-jetadmin-1857-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-web-jetadmin-1857-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpkp-hsts-on-http-mock" {
+  name       = "hpkp-hsts-on-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpkp-hsts-on-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpkp-hsts-on-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21756,6 +21777,15 @@ target "oracle-tnslsnr-no-password-mock" {
   context    = "../docker/oracle-tnslsnr-no-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-tnslsnr-no-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-web-admin-mock" {
+  name       = "oracle-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
