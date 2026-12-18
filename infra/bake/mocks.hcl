@@ -2857,6 +2857,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
+    "threecx-phone-system-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -29070,6 +29071,15 @@ target "thomson-twg-mock" {
   context    = "../docker/thomson-twg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thomson-twg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "threecx-phone-system-mock" {
+  name       = "threecx-phone-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/threecx-phone-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/threecx-phone-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,88 @@
+# 3CX Phone System Management Console detection — no CVE
+#
+# The 3CX Phone System web interface serves a login page whose title is
+# "3CX Phone System Management Console". The version, when published, is read from
+# /public/app.js ("version","x.y.z").
+#
+# Detection (QoD 70): GET / must return a 2xx page containing the management console title.
+#
+# Ported from OpenVAS/Greenbone NVT gb_3cx_phone_system_http_detect.nasl (GPL-2.0-only).
+# Differences: the page is fetched from / (the URL fragment of /#/login is never sent to the
+# server), the legacy /webclient version lookup is dropped, and the feed also runs on port 5001.
+uid: f4062b4f-89cb-48c6-bfe3-5c681ce774bc
+name: "3CX Phone System management console exposed"
+description: |
+  The web management console of a 3CX Phone System is reachable from the scanner. The login
+  page carries the title "3CX Phone System Management Console", which identifies the product
+  and shows that the PBX administration interface is open to this network.
+
+  The test sends one GET request for / and, when the title is present, one GET request for
+  /public/app.js to read the product version. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [3cx, phone-system, pbx, voip, detection, informational]
+services: [http, https]
+ports: [5001]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.3cx.com/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-js
+    action: set_var
+    var_name: js
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: version
+    action: http_request
+    method: GET
+    path: "/public/app.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status >= 200 && r.status < 300 && type_of(r.body) == \"string\" && r.body.contains(\"<title>3CX Phone System Management Console</title>\")"
+    store_as: js
+
+  - id: verdict
+    action: script
+    code: |
+      let body = if type_of(r.body) == "string" { r.body } else { "" };
+      let jsb = if js.status == 200 && type_of(js.body) == "string" { js.body } else { "" };
+      let m = eregmatch("\"version\",\"([0-9.]+)", jsb);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ hit: r.status >= 200 && r.status < 300 && body.contains("<title>3CX Phone System Management Console</title>"), version: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "3CX Phone System management console exposed"
+        description: "The login page carries the 3CX Phone System Management Console title: the 3CX web management interface is reachable."
+        remediation: "Restrict access to the 3CX management console to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the 3CX Phone System Management Console page, version: {{res.version}}"
+      stop: true

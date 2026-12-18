@@ -8826,6 +8826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thomson-twg-mock
 - thomson-twg/thomson-twg850-gatewaysettings
 
+## threecx-phone-system-mock
+- 3cx/3cx-phone-system-detect
+
 ## thttpd-2628-mock
 - thttpd/CVE-2004-2628
 
