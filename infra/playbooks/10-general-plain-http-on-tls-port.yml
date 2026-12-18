@@ -1,0 +1,10 @@
+---
+- name: "plain-http-on-tls-port — plain HTTP request sent to a TLS-enabled port"
+  hosts: plain_http_on_tls_port
+  gather_facts: false
+  vars:
+    cve_id: "plain-http-on-tls-port"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/plain-http-on-tls-port.yaml"
+  roles:
+    - common_docker
