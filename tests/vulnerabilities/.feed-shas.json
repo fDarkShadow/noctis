@@ -1253,6 +1253,7 @@
   "general/ldap-anonymous-bind.yaml": "c86d4ef1849ce1b07b3176662165c0b7490ed518ce2e16a2083d57bb8239ee89",
   "general/ldap-ntds-info.yaml": "2b9834294fa78f99f12ddd8de57038469868ebb5dff96169a8a2df3ffb784b94",
   "general/ldap-null-base.yaml": "73d428e8df8c46e5bf48a49b02927a5d415866a04ed9d92090384ec455b7c7d0",
+  "general/lmtp-detect.yaml": "01734705da4b01b591b219db30276ab6bf12cf1f661636af4d63d68aa137d0d0",
   "general/memcached-tcp-exposed.yaml": "35aa6a798ab53dc33358d6693f9c6db47f70e9a6df8623b680d3175a4f1ec607",
   "general/memcached-udp-exposed.yaml": "1748bfa4eb3679ccafdf505e4585087bc5624d34e219603d6a5077c6587b1524",
   "general/mongodb-unauth.yaml": "2ea4e944ba5b62cd84b98f8bbb76494587338b94db5f44699513c24841e1546f",

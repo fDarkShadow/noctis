@@ -5448,6 +5448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lm-starmail/CVE-2009-4992
 - lm-starmail/CVE-2009-4993
 
+## lmtp-detect-mock
+- general/lmtp-detect
+
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
