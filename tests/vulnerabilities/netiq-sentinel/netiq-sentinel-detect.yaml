@@ -1,0 +1,85 @@
+# NetIQ Sentinel web interface detected (no CVE)
+#
+# NetIQ Sentinel (security information and event management, default port 8443) serves its login page at /sentinel/views/logon.html.
+#
+# Detection (QoD 70, read-only): GET /sentinel/views/logon.html must return HTTP 200 with "<title>NetIQ Sentinel Login". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_netiq_sentinel_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: b85bee39-d03e-4974-9936-de07dc7bcf11
+name: "NetIQ Sentinel web interface detected"
+description: |
+  A NetIQ Sentinel web interface is reachable from the scanner, which reveals the SIEM product on this network.
+
+  This check requests /sentinel/views/logon.html and reports the product when the reply is HTTP 200 and carries "<title>NetIQ Sentinel Login", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["netiq", "sentinel", "siem", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/sentinel/views/logon.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>NetIQ Sentinel Login") && ctl.status > 0 && !(c.contains("<title>NetIQ Sentinel Login")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NetIQ Sentinel web interface detected"
+        description: "/sentinel/views/logon.html returned the NetIQ Sentinel login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /sentinel/views/logon.html returned HTTP 200 with the NetIQ Sentinel login markers; a random absent path did not"
+      stop: true
