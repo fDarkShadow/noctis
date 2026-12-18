@@ -543,6 +543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apphp-microblog-mock
 - apphp-microblog/apphp-microblog-index-php-injection
 
+## apple-tv-airplay-detect-mock
+- apple-tv/apple-tv-airplay-detect
+
 ## apple-tv-detect-mock
 - apple-tv/apple-tv-detect
 
@@ -1425,6 +1428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-asyncos-default-credentials-mock
 - cisco-esa/cisco-esa-default-credentials
+
+## cisco-ata-detect-mock
+- cisco-ata/cisco-ata-detect
 
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
@@ -3523,6 +3529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
+
+## ha-bridge-detect-mock
+- ha-bridge/ha-bridge-detect
 
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923

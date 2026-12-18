@@ -176,6 +176,7 @@ group "default" {
     "apoll-lostpass-mock",
     "apoll-mock",
     "apphp-microblog-mock",
+    "apple-tv-airplay-detect-mock",
     "apple-tv-detect-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
@@ -461,6 +462,7 @@ group "default" {
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-asyncos-default-credentials-mock",
+    "cisco-ata-detect-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
@@ -1136,6 +1138,7 @@ group "default" {
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
     "gw-security-camera-default-mock",
+    "ha-bridge-detect-mock",
     "ha-bridge-mock",
     "habari-config-path-mock",
     "habari-mock",
@@ -5156,6 +5159,15 @@ target "apphp-microblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apple-tv-airplay-detect-mock" {
+  name       = "apple-tv-airplay-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apple-tv-airplay-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apple-tv-airplay-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apple-tv-detect-mock" {
   name       = "apple-tv-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7698,6 +7710,15 @@ target "cisco-asyncos-default-credentials-mock" {
   context    = "../docker/cisco-asyncos-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ata-detect-mock" {
+  name       = "cisco-ata-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ata-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ata-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13739,6 +13760,15 @@ target "gw-security-camera-default-mock" {
   context    = "../docker/gw-security-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gw-security-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ha-bridge-detect-mock" {
+  name       = "ha-bridge-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ha-bridge-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ha-bridge-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
