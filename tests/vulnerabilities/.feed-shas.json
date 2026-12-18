@@ -1999,6 +1999,7 @@
   "manageengine/manageengine-admanager-plus-detect.yaml": "ac9955429ed59a8be95c47dcca63794d69a2c5cfdcc4b59f3f4591d32b39a833",
   "manageengine/manageengine-assetexplorer-detect.yaml": "d85d6d21e7a9c6e8ff2535859650ad0fa8ba5fd36134f6281b3652efafd322ce",
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "3c4cbfd0209c2d470bef3a4f68c505b6db3db577555d0097bccae751166d84d9",
+  "manageengine/manageengine-firewall-analyzer-detect.yaml": "e6517039d6aa90e17504877cac380116546df0b288fc473c4942ab5819cd7b72",
   "manageengine/manageengine-opmanager-detect.yaml": "d0ca0aacd03afbe6b94f3b71e6692a0cc688d64922c3ffa6706cafd0bb4a945b",
   "manageengine/manageengine-sdp-filedownload-traversal.yaml": "1cc8cd86aa3da44659436ac2b78873c9ee74193c3891a23d583b66b187156a9e",
   "manageengine/manageengine-security-manager-plus-store-traversal.yaml": "640df2c71085eecffdf66df9dc483c6211d56ffabec89c32f18c22fba9f4945c",

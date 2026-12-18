@@ -1856,6 +1856,7 @@ group "default" {
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
+    "manageengine-firewall-analyzer-detect-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-opmanager-detect-mock",
@@ -20357,6 +20358,15 @@ target "manageengine-eventlog-6038-mock" {
   context    = "../docker/manageengine-eventlog-6038-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-eventlog-6038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-firewall-analyzer-detect-mock" {
+  name       = "manageengine-firewall-analyzer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-firewall-analyzer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-firewall-analyzer-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
