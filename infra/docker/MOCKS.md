@@ -6837,6 +6837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nubuilder-report-lfi-mock
 - nubuilder/nubuilder-report-local-file-inclusion
 
+## nucom-device-detect-mock
+- nucom/nucom-device-detect
+
 ## nucom-mock
 - nucom/CVE-2018-8755
 
@@ -6984,6 +6987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## open-xchange-app-suite-detect-mock
+- open-xchange/open-xchange-app-suite-detect
 
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss

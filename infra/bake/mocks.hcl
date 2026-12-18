@@ -2224,6 +2224,7 @@ group "default" {
     "ntpsec-mock",
     "nubuilder-mock",
     "nubuilder-report-lfi-mock",
+    "nucom-device-detect-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -2272,6 +2273,7 @@ group "default" {
     "open-ftpd-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
+    "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
@@ -23680,6 +23682,15 @@ target "nubuilder-report-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nucom-device-detect-mock" {
+  name       = "nucom-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nucom-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nucom-device-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nucom-mock" {
   name       = "nucom-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24108,6 +24119,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-xchange-app-suite-detect-mock" {
+  name       = "open-xchange-app-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-app-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-app-suite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

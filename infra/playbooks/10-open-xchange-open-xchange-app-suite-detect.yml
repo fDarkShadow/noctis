@@ -1,0 +1,10 @@
+---
+- name: "open-xchange-app-suite-detect — Open-Xchange App Suite web interface detection"
+  hosts: oxas_detect
+  gather_facts: false
+  vars:
+    cve_id: "open-xchange-app-suite-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/open-xchange/open-xchange-app-suite-detect.yaml"
+  roles:
+    - common_docker
