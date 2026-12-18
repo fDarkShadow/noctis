@@ -1,0 +1,85 @@
+# Moxa EDR industrial secure router web interface detection (no CVE)
+#
+# Fingerprints the web login page of Moxa EDR industrial secure routers.
+#
+# Detection (QoD 70, read-only): GET /Login.asp must return HTTP 200 with "<TITLE>Moxa EDR</TITLE>". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_moxa_edr_devices_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 41e6ea59-e241-4109-8b40-ded3b264175a
+name: "Moxa EDR industrial secure router web interface detection"
+description: |
+  Detects the web interface of a Moxa EDR industrial secure router from its login page.
+
+  This check requests /Login.asp and reports the product when the reply is HTTP 200 and carries "<TITLE>Moxa EDR</TITLE>", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["moxa", "edr", "router", "ics", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Login.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<TITLE>Moxa EDR</TITLE>") && ctl.status > 0 && !(c.contains("<TITLE>Moxa EDR</TITLE>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Moxa EDR industrial secure router web interface detection"
+        description: "/Login.asp returned the Moxa EDR login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Login.asp returned HTTP 200 with the Moxa EDR login markers; a random absent path did not"
+      stop: true

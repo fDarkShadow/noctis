@@ -5925,6 +5925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microfocus-smg-detect-mock
 - microfocus-smg/microfocus-smg-detect
 
+## microsoft-exchange-owa-detect-mock
+- exchange/microsoft-exchange-owa-detect
+
 ## microsoft-httpsys-1635-mock
 - microsoft-httpsys/CVE-2015-1635
 
@@ -5984,6 +5987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
+
+## mikrotik-routeros-http-detect-mock
+- mikrotik/mikrotik-routeros-http-detect
 
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
@@ -6171,6 +6177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-edr-810-mock
 - moxa-edr/CVE-2016-8346
+
+## moxa-edr-detect-mock
+- moxa-edr/moxa-edr-detect
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
@@ -6475,6 +6484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
+
+## netgear-dgn2200-detect-mock
+- netgear-dgn2200/netgear-dgn2200-detect
 
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery

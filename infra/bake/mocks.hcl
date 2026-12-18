@@ -1925,6 +1925,7 @@ group "default" {
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
     "microfocus-smg-detect-mock",
+    "microsoft-exchange-owa-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -1945,6 +1946,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
+    "mikrotik-routeros-http-detect-mock",
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
@@ -2006,6 +2008,7 @@ group "default" {
     "moxa-awk-detect-mock",
     "moxa-awk-mock",
     "moxa-edr-810-mock",
+    "moxa-edr-detect-mock",
     "moxa-edr-mock",
     "moxa-iologik-detect-mock",
     "moxa-mxview-detect-mock",
@@ -2105,6 +2108,7 @@ group "default" {
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-dgn2200-detect-mock",
     "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
@@ -20982,6 +20986,15 @@ target "microfocus-smg-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-exchange-owa-detect-mock" {
+  name       = "microsoft-exchange-owa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-exchange-owa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-exchange-owa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-httpsys-1635-mock" {
   name       = "microsoft-httpsys-1635-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21159,6 +21172,15 @@ target "miele-pst10-mock" {
   context    = "../docker/miele-pst10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miele-pst10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mikrotik-routeros-http-detect-mock" {
+  name       = "mikrotik-routeros-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-routeros-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-routeros-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21704,6 +21726,15 @@ target "moxa-edr-810-mock" {
   context    = "../docker/moxa-edr-810-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-810-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-detect-mock" {
+  name       = "moxa-edr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22589,6 +22620,15 @@ target "netgear-dgn2200-currentsetting-mock" {
   context    = "../docker/netgear-dgn2200-currentsetting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-currentsetting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-dgn2200-detect-mock" {
+  name       = "netgear-dgn2200-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgn2200-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgn2200-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
