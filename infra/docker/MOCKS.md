@@ -935,6 +935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluadmin-sqli-mock
 - bluadmin/get-flash-info-ver-sqli
 
+## bluecoat-proxysg-console-mock
+- bluecoat/bluecoat-proxysg-console-detect
+
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
 

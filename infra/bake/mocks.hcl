@@ -301,6 +301,7 @@ group "default" {
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
+    "bluecoat-proxysg-console-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -6189,6 +6190,15 @@ target "bluadmin-sqli-mock" {
   context    = "../docker/bluadmin-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluecoat-proxysg-console-mock" {
+  name       = "bluecoat-proxysg-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluecoat-proxysg-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluecoat-proxysg-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
