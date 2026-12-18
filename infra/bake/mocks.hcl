@@ -1221,6 +1221,7 @@ group "default" {
     "graylog-detect-mock",
     "green-packet-router-mock",
     "greenbone-gos-25047-mock",
+    "greenbone-gos-detect-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
@@ -14598,6 +14599,15 @@ target "greenbone-gos-25047-mock" {
   context    = "../docker/greenbone-gos-25047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-gos-25047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenbone-gos-detect-mock" {
+  name       = "greenbone-gos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
