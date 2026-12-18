@@ -315,6 +315,7 @@
   "beward/CVE-2025-34042.yaml": "f7f501e4562eaf612bd24cbbecd0c0d7356463d89cee2599d9b545d8cf02b815",
   "beward/beward-cgi-view-image-unauthenticated.yaml": "31a3e3709f3b06111b4c5a180be8494df085cbb444a5c417e437d5f128462360",
   "beward/beward-ip-camera-default-credentials.yaml": "c99a4fb325b9d853e29e64aea9acbcc591e368a1cfc9c5bf311458e72e2ad90e",
+  "beward/beward-ip-camera-detect.yaml": "77e2c232e6e3d217e515df3d8a22a90ed5d4b14c7169e9a06d0e7f26435acde6",
   "beward/beward-ip-camera-file-disclosure.yaml": "b43764ef2455a79f1e3c3fb34d3f89a1b9d5a002d3a9d75327f7963d108546bb",
   "beyondtrust/CVE-2024-12356.yaml": "01129046ee5b0abce56d5a672106347f86eac35bc384af38a11ee056fa520644",
   "bigace-cms/bigace-cms-404-url-xss.yaml": "486471ef3440c9f498d4505a00e197035e2e247132b179eba00d45d10f607c44",
