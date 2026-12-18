@@ -1,0 +1,10 @@
+---
+- name: "softnas-cloud-detect — SoftNAS Cloud web interface detection"
+  hosts: softnas_det_detect
+  gather_facts: false
+  vars:
+    cve_id: "softnas-cloud-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/softnas/softnas-cloud-detect.yaml"
+  roles:
+    - common_docker

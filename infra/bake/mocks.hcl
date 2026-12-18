@@ -3038,6 +3038,7 @@ group "default" {
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
+    "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
@@ -3347,6 +3348,7 @@ group "default" {
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
@@ -31016,6 +31018,15 @@ target "softbiz-classifieds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "softnas-cloud-detect-mock" {
+  name       = "softnas-cloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softnas-cloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softnas-cloud-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "softperfect-bandwidth-manager-54182-mock" {
   name       = "softperfect-bandwidth-manager-54182-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33782,6 +33793,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "unraid-detect-mock" {
+  name       = "unraid-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unraid-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unraid-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "unraid-mock" {

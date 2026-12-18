@@ -9355,6 +9355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softbiz-classifieds-mock
 - softbiz-classifieds/CVE-2008-6325
 
+## softnas-cloud-detect-mock
+- softnas/softnas-cloud-detect
+
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
 
@@ -10309,6 +10312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
+
+## unraid-detect-mock
+- unraid/unraid-detect
 
 ## unraid-mock
 - unraid/CVE-2020-5847
