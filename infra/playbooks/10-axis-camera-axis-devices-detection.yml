@@ -1,0 +1,10 @@
+---
+- name: "axis-devices-detection — Axis network device web interface detection"
+  hosts: axisdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "axis-devices-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/axis-camera/axis-devices-detection.yaml"
+  roles:
+    - common_docker

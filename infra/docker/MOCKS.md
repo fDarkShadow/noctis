@@ -848,6 +848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis-devices-default-credentials-mock
 - axis-camera/axis-devices-default-credentials
 
+## axis-devices-detection-mock
+- axis-camera/axis-devices-detection
+
 ## axis2-mock
 - axis2/CVE-2010-0219
 
@@ -882,6 +885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backwpup-mock
 - wordpress/CVE-2011-4342
 
+## bacnet-device-mock
+- general/bacnet-device
+
 ## baconmap-mock
 - baconmap/CVE-2010-4800
 - baconmap/CVE-2010-4801
@@ -907,6 +913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-web-filter-detect-mock
 - barracuda/barracuda-web-filter-detect
+
+## bas-device-detect-mock
+- ba-systems/bas-device-detect
 
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
@@ -1036,6 +1045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
+
+## blackstratus-logstorm-detect-mock
+- blackstratus/blackstratus-logstorm-detect
 
 ## blackstratus-logstorm-mock
 - blackstratus/logstorm-hardcoded-credentials
@@ -1479,6 +1491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
+
+## cisco-pi-health-monitor-mock
+- cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
 ## cisco-pix-pfm-mock
 - cisco-pix-pfm/CVE-1999-0158

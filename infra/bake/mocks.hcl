@@ -273,6 +273,7 @@ group "default" {
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
     "axis-devices-default-credentials-mock",
+    "axis-devices-detection-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
@@ -284,6 +285,7 @@ group "default" {
     "backuppc-index-xss-mock",
     "backwpup-5208-mock",
     "backwpup-mock",
+    "bacnet-device-mock",
     "baconmap-mock",
     "bacula-web-mock",
     "balero-cms-mock",
@@ -292,6 +294,7 @@ group "default" {
     "barracuda-mock",
     "barracuda-waf-detect-mock",
     "barracuda-web-filter-detect-mock",
+    "bas-device-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -335,6 +338,7 @@ group "default" {
     "blackboard-newsboard-mock",
     "blackcat-cms-cattranslate-msg-xss-mock",
     "blackjumbodog-ftp-mock",
+    "blackstratus-logstorm-detect-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
@@ -479,6 +483,7 @@ group "default" {
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
+    "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
@@ -6030,6 +6035,15 @@ target "axis-devices-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis-devices-detection-mock" {
+  name       = "axis-devices-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-devices-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-devices-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis2-mock" {
   name       = "axis2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6128,6 +6142,14 @@ target "backwpup-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bacnet-device-mock" {
+  name       = "bacnet-device-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bacnet-device-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bacnet-device-mock:${variant}"]
+}
+
 target "baconmap-mock" {
   name       = "baconmap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6197,6 +6219,15 @@ target "barracuda-web-filter-detect-mock" {
   context    = "../docker/barracuda-web-filter-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-web-filter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bas-device-detect-mock" {
+  name       = "bas-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bas-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bas-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6580,6 +6611,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackstratus-logstorm-detect-mock" {
+  name       = "blackstratus-logstorm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackstratus-logstorm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackstratus-logstorm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7868,6 +7908,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pi-health-monitor-mock" {
+  name       = "cisco-pi-health-monitor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pi-health-monitor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pi-health-monitor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
