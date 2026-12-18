@@ -74,6 +74,8 @@ pub async fn probe(
     let start = std::time::Instant::now();
     let budget = Duration::from_secs(timeout_secs.max(1));
 
+    // 0 means "any port", same as no option.
+    let source_port = source_port.filter(|p| *p != 0);
     let sock = match source_port {
         Some(sp) => match UdpSocket::bind(("0.0.0.0", sp)).await {
             Ok(s) => s,
@@ -88,17 +90,30 @@ pub async fn probe(
         None => bind_ephemeral().await?,
     };
     let local_port = sock.local_addr().map(|a| a.port()).unwrap_or(0);
-    sock.connect((host, port))
+    let target = tokio::net::lookup_host((host, port))
         .await
-        .map_err(|e| NoctisError::Tcp(format!("udp connect {host}:{port}: {e}")))?;
+        .map_err(|e| NoctisError::Tcp(format!("udp resolve {host}:{port}: {e}")))?
+        .find(|a| a.is_ipv4())
+        .ok_or_else(|| NoctisError::Tcp(format!("udp resolve {host}:{port}: no IPv4 address")))?;
 
-    sock.send(payload)
+    sock.send_to(payload, target)
         .await
         .map_err(|e| NoctisError::Tcp(format!("udp send: {e}")))?;
 
+    // Unconnected socket: a reply from the target IP on any port is accepted
+    // (DHCP servers answer from 67 to our fixed port; others may differ).
     let mut buf = vec![0u8; 4096];
-    let result = match timeout(budget, sock.recv(&mut buf)).await {
-        Ok(Ok(n)) if n > 0 => {
+    let recv = async {
+        loop {
+            match sock.recv_from(&mut buf).await {
+                Ok((n, peer)) if peer.ip() == target.ip() => return n,
+                Ok(_) => continue,
+                Err(_) => return 0,
+            }
+        }
+    };
+    let result = match timeout(budget, recv).await {
+        Ok(n) if n > 0 => {
             let n = n.min(MAX_REPLY_BYTES);
             let bytes = &buf[..n];
             UdpResult {
