@@ -2968,6 +2968,7 @@
   "rails/CVE-2013-0156.yaml": "2b2711d5f9bda36b61436ef559e01c72c58d8c83d83d0644d747ad61ede7e0be",
   "rails/CVE-2015-3224.yaml": "ab6511c75072a634f973c522026d0df44b7223299edb8733f5ad79862a4213cc",
   "rails/CVE-2019-5418.yaml": "53689c5789a7f50830cc203ea7864f6a1e4fd4320e949cbcedf09930325907b8",
+  "rails/rails-detect.yaml": "714f6e214d106bc9bfb05d7ae008594bce2d143122cf531122924a4e88a23768",
   "rainloop/rainloop-admin-default-credentials.yaml": "65fb54a1d1d35fa18b37394c10b8411fcb9e4dd0da6781ee04b82fb9a0375d78",
   "raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion.yaml": "b790a75dc74902760f988b2a72d115ff16de6cd0d35e3d913035351a24c13491",
   "raritan-poweriq/CVE-2014-9095.yaml": "8cfce3adade27c066a530b243e36f3f4ae430106a77331ecc9b01f2b211ba410",

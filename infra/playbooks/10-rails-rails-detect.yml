@@ -1,0 +1,10 @@
+---
+- name: "rails-detect — Ruby on Rails development information pages detection"
+  hosts: rails_detect
+  gather_facts: false
+  vars:
+    cve_id: "rails-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rails/rails-detect.yaml"
+  roles:
+    - common_docker

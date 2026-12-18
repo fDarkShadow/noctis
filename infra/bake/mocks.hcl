@@ -2780,6 +2780,7 @@ group "default" {
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
+    "rails-detect-mock",
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
@@ -28703,6 +28704,15 @@ target "rails-3224-mock" {
   context    = "../docker/rails-3224-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rails-3224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rails-detect-mock" {
+  name       = "rails-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rails-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rails-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
