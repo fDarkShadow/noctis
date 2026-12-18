@@ -4,7 +4,7 @@
 HPKD_MODE:
   vuln     Public-Key-Pins: pin-sha256 x2; max-age=5184000; includeSubDomains
   patched  no Public-Key-Pins header
-  zero     Public-Key-Pins: max-age=0 (HSTS disabled, must stay clean)
+  zero     Public-Key-Pins: max-age=0 (pins cleared, must stay clean)
   nomax    Public-Key-Pins: pin-sha256 without max-age (must stay clean)
   nopin    Public-Key-Pins: max-age only, no pin-sha256 (must stay clean)
   report   Public-Key-Pins-Report-Only with pins (testing header, must stay clean)
