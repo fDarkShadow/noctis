@@ -179,6 +179,7 @@ group "default" {
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
+    "argosoft-detect-mock",
     "argus-dvr-mock",
     "ariadne-loader-xss-mock",
     "arkeia-appliance-58348-mock",
@@ -5148,6 +5149,15 @@ target "arecont-vision-nvr-mock" {
   context    = "../docker/arecont-vision-nvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arecont-vision-nvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "argosoft-detect-mock" {
+  name       = "argosoft-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/argosoft-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/argosoft-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
