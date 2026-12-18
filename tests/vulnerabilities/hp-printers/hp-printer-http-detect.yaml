@@ -61,12 +61,12 @@ steps:
     loop:
       var: item
       over:
-        - {path: "/", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|ENVY|Photosmart|Color LaserJet)[^<]*?)\\s*</title>"}
-        - {path: "/hp/device/this.LCDispatcher", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|ENVY|Photosmart|Color LaserJet)[^<]*?)\\s*</title>"}
+        - {path: "/", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
+        - {path: "/hp/device/this.LCDispatcher", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
         - {path: "/hp/device/InternalPages/Index?id=UsagePage", want: "(?is)<title>\\s*([^<]*\\bHP\\b[^<]*)</title>.*Usage Page"}
         - {path: "/DevMgmt/ProductConfigDyn.xml", want: "(?i)<(?:\\w+:)?MakeAndModel>\\s*(HP[^<]*?)\\s*</(?:\\w+:)?MakeAndModel>"}
         - {path: "/DevMgmt/DiscoveryTree.xml", want: "(?i)xmlns:\\w+=\"http://www\\.hp\\.com/schemas/imaging/con/ledm/[^\"]*\"()"}
-        - {path: "/info_configuration.html?tab=Home&menu=DevInfo", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|ENVY|Photosmart|Color LaserJet)[^<]*?)\\s*</title>"}
+        - {path: "/info_configuration.html?tab=Home&menu=DevInfo", want: "(?i)<title>\\s*([^<]*\\bHP\\b[^<]*(?:LaserJet|OfficeJet|DeskJet|PageWide|ScanJet|DesignJet|Photosmart)[^<]*?)\\s*</title>"}
 
   - id: probe
     action: http_request
