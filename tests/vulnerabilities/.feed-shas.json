@@ -2664,6 +2664,7 @@
   "php-coupon-script/php-coupon-script-viewbus-sqli.yaml": "2091036646a92e589519c6053535d07c71af1c9ccd6598bf132727423e25f3bd",
   "php-fi/mlog-mylog-file-read.yaml": "91d33917ffbcf965efd6a75f2314364df689b8f448e31020797096035628cbd8",
   "php-file-manager/backdoor-account.yaml": "c9a505cbae05a73e17e16d6f2c661bb88b00954cd20d7734b92c8e26039ac811",
+  "php-file-manager/php-file-manager-detect.yaml": "6afda422803de0350a1fe453d45f1c0da9c7f2d9337ba492fe01f6862d947986",
   "php-fpm/CVE-2019-11043.yaml": "0ff0faad456b5ea7d905f4a6374f5f35096beaf919c3c67a8b51e9939f0d45e4",
   "php-fusion/CVE-2009-4889.yaml": "b4c4696b58e12337a3cb8a32036a71d65b1732351ea9e1d6a1264665a017d6b9",
   "php-fusion/CVE-2011-0512.yaml": "1e0a990fb7454cc8c22712271c7ea03e06be11e7280b689db4dacf07139342e3",
