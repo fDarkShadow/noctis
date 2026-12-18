@@ -508,6 +508,7 @@ group "default" {
     "cisco-smi-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
+    "cisco-ucs-director-detect-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
     "cisco-vg248-telnet-mock",
@@ -8152,6 +8153,15 @@ target "cisco-ucs-central-detection-mock" {
   context    = "../docker/cisco-ucs-central-detection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucs-central-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ucs-director-detect-mock" {
+  name       = "cisco-ucs-director-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ucs-director-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ucs-director-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
