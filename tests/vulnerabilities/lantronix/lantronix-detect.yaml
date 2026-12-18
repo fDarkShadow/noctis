@@ -1,0 +1,148 @@
+# Lantronix device web interface exposed (no CVE)
+#
+# Lantronix serial-to-Ethernet device servers (UDS, XPort, ThinWeb Manager...) expose a web manager. Depending on the
+# model its home page is the "Lantronix Web Manager" / "Lantronix WEB-Manager" page, a frameset with LTX_navi.html, a
+# redirect to secure/ltx_conf.htm, or an HTTP 403 page titled "Lantronix - Authentication for ...".
+#
+# Detection (QoD 70, read-only): GET / must answer either HTTP 403 with the title "Lantronix - Authentication for", or
+# HTTP 200 with one of the Lantronix page markers (the markers are ignored when a random absent path carries them
+# too). For the "Web Manager" page the firmware version is read from /summary.html and the device type from
+# /navigation.html, and added to the evidence. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lantronix_device_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control for the HTTP 200 page markers.
+uid: 4c2e9b17-6d83-4f0a-b5e1-8a73d2c06f94
+name: "Lantronix device web interface exposed"
+description: |
+  The web manager of a Lantronix device server is reachable from the network.
+
+  This check requests / and reports the device when the reply is an HTTP 403 page titled "Lantronix - Authentication
+  for", or an HTTP 200 page carrying a Lantronix marker (the "Lantronix Web Manager" or "Lantronix WEB-Manager" title,
+  the ltx_conf.htm redirect, or the LTX_navi.html frame) that a random absent path does not carry. For the "Web
+  Manager" page it also reads /summary.html and /navigation.html to add the firmware version and device type to the
+  evidence. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [lantronix, device-server, serial, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-sum
+    action: set_var
+    var_name: sm
+    var_value: {status: 0, body: ""}
+
+  - id: init-nav
+    action: set_var
+    var_name: nav
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: summary
+    action: http_request
+    method: GET
+    path: "/summary.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200 && r.body.contains(\"<title>Lantronix Web Manager</title>\")"
+    store_as: sm
+
+  - id: navigation
+    action: http_request
+    method: GET
+    path: "/navigation.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200 && r.body.contains(\"<title>Lantronix Web Manager</title>\")"
+    store_as: nav
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let marks = ["<meta http-equiv=\"refresh\" content=\"1; URL=secure/ltx_conf.htm\">",
+                   "var sTargetURL = \"secure/ltx_conf.htm\";",
+                   "<title>Lantronix WEB-Manager</title>",
+                   "<title>Lantronix Web Manager</title>",
+                   "<frame name=\"navframe\" target=\"mainframe\" src=\"LTX_navi.html\" scrolling=no>"];
+      let hit = false;
+      let chit = false;
+      for m in marks {
+        if b.contains(m) { hit = true; }
+        if c.contains(m) { chit = true; }
+      }
+      let auth = r.status == 403 && b.contains("<TITLE>Lantronix - Authentication for ");
+      let page = r.status == 200 && hit && ctl.status > 0 && !chit;
+      let ver = "unknown";
+      let sb = if type_of(sm.body) == "string" { sm.body } else { "" };
+      if sm.status == 200 && sb.contains("<b>SERVER CONFIGURATION:</b>") {
+        let m = eregmatch("Version [VB]([0-9.]+)", sb);
+        if m.len() > 1 { ver = m[1]; }
+      }
+      let typ = "unknown";
+      let nb = if type_of(nav.body) == "string" { nav.body } else { "" };
+      if nav.status == 200 && nb.contains("<TITLE>Lantronix ThinWeb Manager") {
+        let t = eregmatch("><b>([^<]+)</b></font><br><br>", nb);
+        if t.len() > 1 { typ = t[1]; }
+      }
+      #{ ok: auth || page, version: ver, type: typ }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lantronix device web interface exposed"
+        description: "/ answers with a Lantronix web manager page (authentication page or home page markers): a Lantronix device server web interface is reachable."
+        remediation: "Restrict the Lantronix web manager to the management networks, set an administrator password and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / is served by a Lantronix web manager; version: {{v.version}}, type: {{v.type}}"
+      stop: true

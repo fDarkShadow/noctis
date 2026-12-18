@@ -1464,6 +1464,7 @@ group "default" {
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
+    "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -1671,6 +1672,7 @@ group "default" {
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "keycloak-http-detect-mock",
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
@@ -1702,6 +1704,7 @@ group "default" {
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
+    "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
@@ -1713,6 +1716,7 @@ group "default" {
     "lead-capture-0932-mock",
     "leaguemanager-mock",
     "lexmark-mock",
+    "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
@@ -1781,6 +1785,7 @@ group "default" {
     "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
+    "loxone-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -16823,6 +16828,15 @@ target "ipmux-2l-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipp-detect-mock" {
+  name       = "ipp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18672,6 +18686,15 @@ target "kerio-winroute-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "keycloak-http-detect-mock" {
+  name       = "keycloak-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keycloak-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keycloak-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kf-webserver-mock" {
   name       = "kf-webserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18949,6 +18972,15 @@ target "lanproxy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lantronix-detect-mock" {
+  name       = "lantronix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lantronix-mock" {
   name       = "lantronix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19042,6 +19074,15 @@ target "lexmark-mock" {
   context    = "../docker/lexmark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mock:${variant}"]
+}
+
+target "lexmark-mve-detect-mock" {
+  name       = "lexmark-mve-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-mve-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-mve-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "lexmark-mve-mock" {
@@ -19650,6 +19691,15 @@ target "loxone-default-login-mock" {
   context    = "../docker/loxone-default-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-default-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "loxone-detect-mock" {
+  name       = "loxone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loxone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loxone-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
