@@ -2353,6 +2353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir-detect-mock
+- dlink-dir/dlink-dir-detect
+
 ## dlink-dir-session-cgi-mock
 - dlink-routers/dlink-dir-default-credentials
 
