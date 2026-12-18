@@ -7541,6 +7541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
 
+## pcworx-tcp-detect-mock
+- general/pcworx-tcp-detect
+
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
