@@ -1,0 +1,112 @@
+# F5 BIG-IP HTTP detection — no CVE
+#
+# F5 BIG-IP appliances serve the Configuration Utility (TMUI) over HTTPS. The root page carries a "BIG-IP" title, an
+# "F5 Networks" notice and a link to /tmui/; on some releases only /tmui/login.jsp carries the title and the
+# "Configuration Utility" caption.
+#
+# Detection (QoD 70, read-only): GET / with HTTP 200 carrying "<title>BIG-IP", "F5 Networks" and "/tmui/"; otherwise
+# GET /tmui/login.jsp with HTTP 200 carrying "<title>BIG-IP" and "Configuration Utility". Control: a random absent
+# path must not carry the BIG-IP title (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_f5_big_ip_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: ec2064d9-d801-4026-b138-c4414278e4d7
+name: "F5 BIG-IP Configuration Utility detected"
+description: |
+  The management web interface (Configuration Utility) of an F5 BIG-IP appliance is reachable from the scanner. The
+  login page identifies the product, which shows that the appliance management plane is exposed to this network.
+
+  The test requests / and reports the product when the reply is HTTP 200 with the BIG-IP title, the F5 Networks
+  notice and a /tmui/ link. When that page does not match it requests /tmui/login.jsp and requires the BIG-IP title
+  and the Configuration Utility caption. A request for a random absent path must not carry the BIG-IP title. Nothing
+  is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [f5, big-ip, tmui, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.f5.com/products/big-ip-services"
+  # Greenbone/OpenVAS NASL gb_f5_big_ip_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/tmui/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let ll = if type_of(l.body) == "string" { l.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let is_a = a.status == 200 && la.contains("<title>BIG-IP") && la.contains("F5 Networks") && la.contains("/tmui/");
+      let is_l = l.status == 200 && ll.contains("<title>BIG-IP") && ll.contains("Configuration Utility");
+      let ctl_clean = ctl.status > 0 && !lc.contains("<title>BIG-IP");
+      #{ ok: (is_a || is_l) && ctl_clean, via: if is_a { "/" } else { "/tmui/login.jsp" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "F5 BIG-IP Configuration Utility detected"
+        description: "The login page of an F5 BIG-IP Configuration Utility answered with its title, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the BIG-IP Configuration Utility to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned the F5 BIG-IP Configuration Utility page on port {{port}}"
+      stop: true

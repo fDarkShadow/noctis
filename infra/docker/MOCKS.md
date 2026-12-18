@@ -2965,6 +2965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-mr-detect-mock
 - emc-mr/emc-mr-detect
 
+## emc-networker-detect-mock
+- emc-networker/emc-networker-portmapper-detect
+
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006
 
@@ -2976,6 +2979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
+
+## enip-detect-mock
+- general/enip-detect
 
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
@@ -3171,8 +3177,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## f5-bigip-detect-mock
+- bigip/f5-big-ip-http-detect
+
 ## f5-bigiq-detect-mock
 - bigiq/f5-bigiq-detect
+
+## f5-enterprise-manager-detect-mock
+- f5-enterprise-manager/f5-enterprise-manager-detect
+
+## f5-linerate-detection-mock
+- f5-linerate/f5-linerate-detection
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
@@ -3275,6 +3290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
+
+## finderview-detect-mock
+- finderview/finderview-detect
 
 ## finger-mock
 - general/CVE-1999-0197
@@ -3437,6 +3455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freeswitch-event-socket-detect-mock
 - general/freeswitch-event-socket-detect
 
+## freeswitch-http-detect-mock
+- freeswitch/freeswitch-http-detect
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
@@ -3510,6 +3531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
 
+## fxc-router-detect-mock
+- fxc/fxc-router-detect
+
 ## galilery-index-d-traversal-mock
 - galilery/galilery-index-d-traversal
 
@@ -3533,6 +3557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## garrettcom-getsysteminformation-mock
 - garrettcom/garrettcom-getsysteminformation-auth-bypass
+
+## garrettcom-switch-detect-mock
+- garrettcom/garrettcom-switch-detect
 
 ## gate-one-detect-mock
 - gate-one/gate-one-detect
@@ -3566,6 +3593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geneko-confile-mock
 - geneko/confile-backup-disclosure
+
+## geneko-router-detect-mock
+- geneko/geneko-router-detect
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal

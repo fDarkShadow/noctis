@@ -1,0 +1,10 @@
+---
+- name: "f5-linerate-detection — F5 LineRate / LROS web interface detection"
+  hosts: lrate_detect
+  gather_facts: false
+  vars:
+    cve_id: "f5-linerate-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/f5-linerate/f5-linerate-detection.yaml"
+  roles:
+    - common_docker

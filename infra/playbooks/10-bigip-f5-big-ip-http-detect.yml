@@ -1,0 +1,10 @@
+---
+- name: "f5-big-ip-http-detect — F5 BIG-IP HTTP detection"
+  hosts: f5bd_detect
+  gather_facts: false
+  vars:
+    cve_id: "f5-big-ip-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bigip/f5-big-ip-http-detect.yaml"
+  roles:
+    - common_docker
