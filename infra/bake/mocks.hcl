@@ -1783,6 +1783,7 @@ group "default" {
     "loganalyzer-filter-xss-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
+    "logitech-slimproto-detect-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1849,6 +1850,7 @@ group "default" {
     "manageengine-admanager-plus-detect-mock",
     "manageengine-applications-manager-mock",
     "manageengine-appmgr-schedule-mock",
+    "manageengine-assetexplorer-detect-mock",
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
@@ -1914,6 +1916,7 @@ group "default" {
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
+    "microfocus-filr-admin-detect-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
@@ -1951,6 +1954,7 @@ group "default" {
     "mintboard-login-xss-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
+    "mitel-enterprise-manager-detect-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -19695,6 +19699,14 @@ target "logitech-media-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logitech-slimproto-detect-mock" {
+  name       = "logitech-slimproto-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-detect-mock:${variant}"]
+}
+
 target "logrhythm-netmon-mock" {
   name       = "logrhythm-netmon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20289,6 +20301,15 @@ target "manageengine-appmgr-schedule-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-assetexplorer-detect-mock" {
+  name       = "manageengine-assetexplorer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-assetexplorer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-assetexplorer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-eventlog-5103-mock" {
   name       = "manageengine-eventlog-5103-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20870,6 +20891,15 @@ target "micollab-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microfocus-filr-admin-detect-mock" {
+  name       = "microfocus-filr-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-filr-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-filr-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microfocus-obr-22502-mock" {
   name       = "microfocus-obr-22502-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21199,6 +21229,15 @@ target "mitel-awc-vcs-mock" {
   context    = "../docker/mitel-awc-vcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mitel-awc-vcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mitel-enterprise-manager-detect-mock" {
+  name       = "mitel-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitel-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitel-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
