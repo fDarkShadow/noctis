@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 3com-nbx-1977-mock
 - 3com-nbx/CVE-2004-1977
 
+## 3com-officeconnect-mock
+- 3com-officeconnect/3com-officeconnect-vpn-firewall-detect
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
