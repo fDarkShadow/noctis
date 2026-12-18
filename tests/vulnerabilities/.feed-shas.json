@@ -1202,6 +1202,7 @@
   "general/dns-server-detect-tcp.yaml": "c16aa43ae16a125c0ec8f7d922c054a6d6bb403729da63b62d9e91413ca12a5c",
   "general/dns-server-detect-udp.yaml": "101e62005b7879d3a7f12a77caf785c413208ef1e1b3fb1327e0080520782e25",
   "general/docker-api-exposed.yaml": "1af53bb1d041e0fb14e478b729903b298c4189a71c91c1b8058d128a8aab4553",
+  "general/dtls-detect.yaml": "837ef14fc0fc756fbfd80f0777839285d41f83b68c3f393e42b0f96e200d2101",
   "general/echo-service-tcp.yaml": "dd2d9b9f3bd80d30b32c7218fa20529418bfb31ed29f1998ea8e6378e13e5a02",
   "general/echo-service-udp.yaml": "baa3893309b66ab80e1cbb1c0ce1d00293359c51d9e41cef8c724d3b17da69d7",
   "general/egd-service.yaml": "28a665f9354ffbb6d8be2e7bc55e43606bdff7631256bf171a01809ae002b394",
