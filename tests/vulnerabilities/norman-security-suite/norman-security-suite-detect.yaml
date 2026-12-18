@@ -1,0 +1,61 @@
+# Norman Security Suite (Njeeves.exe) service detection — no CVE
+#
+# The Njeeves.exe component of Norman Security Suite runs a small HTTP service (default TCP 2868) that
+# identifies itself with a "Server: Norman Security ..." response header.
+#
+# Detection (QoD 70, read-only): GET / and read the Server header; it must start with "Norman Security"
+# (case-insensitive) and the reply must be a real HTTP response. Control: a reply whose Server header
+# is something else, even if its body mentions Norman, is not reported. Also run on TCP 2868, whatever
+# service name the port scan gave it.
+#
+# Ported from OpenVAS/Greenbone NASL gb_norman_security_suite_detect.nasl (GPL-2.0-only);
+# improvement: the header is anchored on the Server field rather than matched anywhere in the headers.
+uid: 4445bd2d-dda4-4b69-8e6c-209aa8d5e3d2
+name: "Norman Security Suite service detection"
+description: |
+  Detects the HTTP service of Norman Security Suite (Njeeves.exe) from its Server response header.
+
+  This check requests / and reports the product when the Server header of the reply starts with
+  "Norman Security". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [norman, norman-security-suite, njeeves, detection]
+services: [http, https]
+ports: [2868]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if type_of(page.headers) == "map" && "server" in page.headers { page.headers["server"] } else { "" };
+      #{ ok: ereg("(?i)^Norman Security", s), server: s }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Norman Security Suite service detected"
+        description: "The Server header of the reply on this port names Norman Security: the Norman Security Suite (Njeeves.exe) service is running here."
+        remediation: "Restrict access to the Norman Security Suite service to the hosts that need it and keep the product updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned Server: {{v.server}} on port {{port}}"
+      stop: true
