@@ -1,0 +1,10 @@
+---
+- name: "intelbras-wrn-detect — Intelbras Roteador Wireless N WRN web interface detection"
+  hosts: ibwrn_detect
+  gather_facts: false
+  vars:
+    cve_id: "intelbras-wrn-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intelbras/intelbras-wrn-detect.yaml"
+  roles:
+    - common_docker

@@ -1421,8 +1421,10 @@ group "default" {
     "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
+    "intelbras-ncloud-detect-mock",
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
+    "intelbras-wrn-detect-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
@@ -16410,6 +16412,15 @@ target "intel-amt-5689-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "intelbras-ncloud-detect-mock" {
+  name       = "intelbras-ncloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-ncloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-ncloud-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "intelbras-ncloud-mock" {
   name       = "intelbras-ncloud-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16425,6 +16436,15 @@ target "intelbras-ncloud300-telnet-mock" {
   context    = "../docker/intelbras-ncloud300-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-ncloud300-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-wrn-detect-mock" {
+  name       = "intelbras-wrn-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-wrn-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-wrn-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
