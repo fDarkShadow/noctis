@@ -2535,6 +2535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dnp3-detect-mock
+- general/dnp3-detect
+
 ## dns-axfr-mock
 - general/CVE-1999-0532
 
@@ -3123,6 +3126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eyesofnetwork-9465-mock
 - eyesofnetwork/CVE-2020-9465
 
+## eyesofnetwork-detect-mock
+- eyesofnetwork/eyesofnetwork-detect
+
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
 
@@ -3506,6 +3512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## garrettcom-getsysteminformation-mock
 - garrettcom/garrettcom-getsysteminformation-auth-bypass
+
+## gate-one-detect-mock
+- gate-one/gate-one-detect
 
 ## gate-one-mock
 - gate-one/CVE-2020-35736

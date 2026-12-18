@@ -826,6 +826,7 @@ group "default" {
     "dnalims-detect-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
+    "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
     "dns-mock",
@@ -1018,6 +1019,7 @@ group "default" {
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
+    "eyesofnetwork-detect-mock",
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
@@ -1131,6 +1133,7 @@ group "default" {
     "ganglia-3448-mock",
     "ganglia-6395-mock",
     "garrettcom-getsysteminformation-mock",
+    "gate-one-detect-mock",
     "gate-one-mock",
     "gcards-mock",
     "gdl-download-mock",
@@ -11043,6 +11046,14 @@ target "dnet-live-stats-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dnp3-detect-mock" {
+  name       = "dnp3-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnp3-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnp3-detect-mock:${variant}"]
+}
+
 target "dns-axfr-mock" {
   name       = "dns-axfr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12757,6 +12768,15 @@ target "eyesofnetwork-9465-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "eyesofnetwork-detect-mock" {
+  name       = "eyesofnetwork-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyesofnetwork-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyesofnetwork-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eyesofnetwork-mock" {
   name       = "eyesofnetwork-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13764,6 +13784,15 @@ target "garrettcom-getsysteminformation-mock" {
   context    = "../docker/garrettcom-getsysteminformation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/garrettcom-getsysteminformation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gate-one-detect-mock" {
+  name       = "gate-one-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-one-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-one-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
