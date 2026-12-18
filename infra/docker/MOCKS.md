@@ -8870,6 +8870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## sato-printer-http-detect-mock
+- sato-printers/sato-printer-http-detect
+
 ## sato-printers-default-credentials-mock
 - sato-printers/sato-printers-default-credentials
 
