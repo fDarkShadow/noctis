@@ -1,0 +1,111 @@
+# Siemens SIMATIC S7 controller (ISO-on-TCP, port 102) detection (no CVE)
+#
+# Siemens SIMATIC S7 controllers accept ISO-on-TCP (RFC 1006 / COTP) connections on TCP 102 and answer S7comm requests
+# from any client that can reach the port. The port should only be reachable from the engineering and HMI stations.
+#
+# Detection (QoD 70, read-only): open a connection, send a COTP connection request (TSAP 0100 -> 0102), an S7comm
+# "setup communication" frame and an S7comm "read SZL 0x001c" (component identification) request. The controller is
+# reported when the COTP reply is a connection confirm, the setup reply is an S7comm acknowledgement and the SZL reply
+# carries the copyright entry "Original Siemens Equipment". Nothing is written or changed on the controller.
+#
+# Ported from OpenVAS/Greenbone NASL gb_siemens_simatic_s7_cotp_detect.nasl (GPL-2.0-only).
+# Difference: the controller must also return the "Original Siemens Equipment" identification entry, so a bare
+# ISO-on-TCP responder (or a reflector) is not reported as a SIMATIC.
+uid: 75bba248-fc8f-4c38-ac42-a8f628e66ce4
+name: "Siemens SIMATIC S7 controller (ISO-on-TCP) detection"
+description: |
+  Detects a Siemens SIMATIC S7 programmable controller answering ISO-on-TCP on TCP port 102.
+
+  The test opens one connection and sends a COTP connection request, an S7comm setup-communication frame and an S7comm
+  read of the component identification list (SZL 0x001c). The controller is reported when the connection request is
+  confirmed, the setup frame is acknowledged and the identification list contains the entry "Original Siemens
+  Equipment". Only read requests are sent; nothing is written to the controller.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [siemens, simatic, s7, plc, scada, iso-tsap, detect]
+services: [iso-tsap]
+ports: [102]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc1006"
+  - "OpenVAS/Greenbone NASL gb_siemens_simatic_s7_cotp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: s7
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-cr
+    action: set_var
+    var_name: cr
+    var_value: {responded: false, response_hex: ""}
+
+  - id: connect
+    action: tcp_send
+    handle: s7
+    send_hex: "0300001611e00000000100c0010ac1020100c2020102"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: cr
+
+  - id: init-setup
+    action: set_var
+    var_name: setup
+    var_value: {responded: false, response_hex: ""}
+
+  - id: setup-comm
+    action: tcp_send
+    handle: s7
+    send_hex: "0300001902f08032010000000000080000f0000001000101e0"
+    condition: "cr.responded == true && type_of(cr.response_hex) == \"string\" && ereg(\"^0300[0-9a-f]{4}11d0\", cr.response_hex)"
+    timeout_secs: 5
+    store_as: setup
+
+  - id: init-szl
+    action: set_var
+    var_name: szl
+    var_value: {responded: false, response_hex: ""}
+
+  - id: read-szl
+    action: tcp_send
+    handle: s7
+    send_hex: "0300002102f080320700000000000800080001120411440100ff090004001c0000"
+    condition: "setup.responded == true && type_of(setup.response_hex) == \"string\" && ereg(\"^0300[0-9a-f]{4}02f0803203\", setup.response_hex)"
+    timeout_secs: 5
+    store_as: szl
+
+  - id: close
+    action: tcp_close
+    handle: s7
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(szl.response_hex) == "string" { szl.response_hex } else { "" };
+      szl.responded == true && ereg("^0300[0-9a-f]{4}02f0803207", h) && stridx(h, "4f726967696e616c205369656d656e732045717569706d656e74") >= 0
+
+  - id: report
+    action: match
+    source: szl.response_hex
+    pattern: "^0300"
+    condition: "v"
+    on_match:
+      finding:
+        title: "Siemens SIMATIC S7 controller (ISO-on-TCP) detection"
+        description: "The port confirmed an ISO-on-TCP connection, acknowledged an S7comm setup frame and returned the 'Original Siemens Equipment' identification entry: a Siemens SIMATIC S7 controller is reachable."
+        remediation: "Restrict TCP port 102 to the engineering and HMI stations that need it, with a firewall or the controller's access protection."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "S7comm identification reply on port {{port}} carries the Siemens copyright entry"
