@@ -57,7 +57,7 @@ steps:
       finding:
         title: "Niagara Fox service exposed"
         description: "The TCP service answered the Fox hello request with a Niagara Fox reply: a Tridium Niagara station is reachable and discloses its host, application and operating system properties."
-        remediation: "Restrict TCP port 1911 of the Niagara station to trusted hosts with a firewall, or use the encrypted Fox service (port 4911) only from management networks."
+        remediation: "Restrict TCP port 1911 of the Niagara station to trusted hosts with a firewall."
         confidence_delta: 0.40
         qod: 70
         evidence: "Niagara Fox station: app {{v.app}} {{v.version}}, host {{v.host}}"
