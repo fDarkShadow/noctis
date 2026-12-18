@@ -1066,6 +1066,7 @@ group "default" {
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finger-mock",
+    "fins-tcp-detect-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
@@ -13203,6 +13204,14 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fins-tcp-detect-mock" {
+  name       = "fins-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fins-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fins-tcp-detect-mock:${variant}"]
 }
 
 target "firebird-4330-mock" {
