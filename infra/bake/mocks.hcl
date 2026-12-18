@@ -240,6 +240,7 @@ group "default" {
     "authenex-asas-mock",
     "av-arcade-mock",
     "avcon6-mock",
+    "avcon6-smp-detect-mock",
     "avenger-news-system-mock",
     "aventail-asap-mock",
     "aviatrix-mock",
@@ -5706,6 +5707,15 @@ target "avcon6-mock" {
   context    = "../docker/avcon6-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avcon6-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avcon6-smp-detect-mock" {
+  name       = "avcon6-smp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avcon6-smp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avcon6-smp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
