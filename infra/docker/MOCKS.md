@@ -6771,6 +6771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
 
+## novell-ncp-detect-mock
+- novell-netware/netware-core-protocol-detect
+
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
 
