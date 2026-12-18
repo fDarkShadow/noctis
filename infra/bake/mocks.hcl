@@ -548,6 +548,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
+    "communigate-detect-mock",
     "community-cms-mock",
     "community-server-tagselector-mock",
     "commvault-mock",
@@ -8460,6 +8461,15 @@ target "comicshout-mock" {
   context    = "../docker/comicshout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comicshout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "communigate-detect-mock" {
+  name       = "communigate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/communigate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/communigate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
