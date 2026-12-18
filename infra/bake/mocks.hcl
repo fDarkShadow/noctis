@@ -402,6 +402,7 @@ group "default" {
     "chamilo-mock",
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
+    "checkpoint-fw1-webauth-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -7117,6 +7118,15 @@ target "checkpoint-fw1-detect-mock" {
   context    = "../docker/checkpoint-fw1-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-fw1-detect-mock:${variant}"]
+}
+
+target "checkpoint-fw1-webauth-mock" {
+  name       = "checkpoint-fw1-webauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-fw1-webauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-fw1-webauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "checkpoint-mock" {

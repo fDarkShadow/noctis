@@ -1247,6 +1247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
 
+## checkpoint-fw1-webauth-mock
+- checkpoint/checkpoint-fw1-web-auth
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
