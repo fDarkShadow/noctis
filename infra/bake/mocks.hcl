@@ -1715,6 +1715,7 @@ group "default" {
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
+    "lexmark-fingerd-detect-mock",
     "lexmark-mock",
     "lexmark-mve-detect-mock",
     "lexmark-mve-mock",
@@ -19068,6 +19069,14 @@ target "leaguemanager-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leaguemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lexmark-fingerd-detect-mock" {
+  name       = "lexmark-fingerd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-fingerd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-fingerd-detect-mock:${variant}"]
 }
 
 target "lexmark-mock" {

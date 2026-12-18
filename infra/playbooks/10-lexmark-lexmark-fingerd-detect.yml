@@ -1,0 +1,10 @@
+---
+- name: "lexmark-fingerd-detect — Lexmark printer finger service"
+  hosts: lexmark_fingerd_detect
+  gather_facts: false
+  vars:
+    cve_id: "lexmark-fingerd-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lexmark/lexmark-fingerd-detect.yaml"
+  roles:
+    - common_docker
