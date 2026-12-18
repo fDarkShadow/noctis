@@ -3153,6 +3153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## f5-bigiq-detect-mock
+- bigiq/f5-bigiq-detect
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
