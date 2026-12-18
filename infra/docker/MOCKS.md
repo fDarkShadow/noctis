@@ -8296,6 +8296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgresql-detect-mock
 - postgresql/postgresql-tcp-detect
 
+## postgresql-ssl-detect-mock
+- postgresql/postgresql-ssl-support
+
 ## postgresql-trust-mock
 - general/postgres-trust-auth
 
@@ -9093,6 +9096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sharp-mx-m850-mock
 - sharp-mx/mx-m850-default-password
+
+## sharp-printer-http-detect-mock
+- sharp-mx/sharp-printer-http-detect
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271

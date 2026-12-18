@@ -2698,6 +2698,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-detect-mock",
+    "postgresql-ssl-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -2953,6 +2954,7 @@ group "default" {
     "sharebar-mock",
     "sharepoint-0817-mock",
     "sharp-mx-m850-mock",
+    "sharp-printer-http-detect-mock",
     "shellshock-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
@@ -27999,6 +28001,14 @@ target "postgresql-detect-mock" {
   tags       = ["noctis/postgresql-detect-mock:${variant}"]
 }
 
+target "postgresql-ssl-detect-mock" {
+  name       = "postgresql-ssl-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-ssl-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-ssl-detect-mock:${variant}"]
+}
+
 target "postgresql-trust-mock" {
   name       = "postgresql-trust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30263,6 +30273,15 @@ target "sharp-mx-m850-mock" {
   context    = "../docker/sharp-mx-m850-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharp-mx-m850-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharp-printer-http-detect-mock" {
+  name       = "sharp-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharp-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharp-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
