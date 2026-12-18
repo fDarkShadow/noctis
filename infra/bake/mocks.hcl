@@ -2106,6 +2106,7 @@ group "default" {
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-dgn2200-detect-mock",
     "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
@@ -22599,6 +22600,15 @@ target "netgear-dgn2200-currentsetting-mock" {
   context    = "../docker/netgear-dgn2200-currentsetting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-currentsetting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-dgn2200-detect-mock" {
+  name       = "netgear-dgn2200-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgn2200-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgn2200-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

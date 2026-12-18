@@ -2259,6 +2259,7 @@
   "netex-hyperip/hyperip-detect.yaml": "347114e26f8397485880904e803c5dd59ea33a82eec16bb7f657c3ff2cd19283",
   "netgain/netgain-download-do-file-disclosure.yaml": "9756cd18b34fdc77cec00503cf4ee28a75c29061690562c415db0b4c889e71f6",
   "netgear-dgn2200/netgear-dgn2200-currentsetting-exposure.yaml": "6279002411a2f8dd73ff51bfb0fb92822ac4efde3530a3145973ff2d42b3bb78",
+  "netgear-dgn2200/netgear-dgn2200-detect.yaml": "aaabf6ef2fecf1521496aac49840650810350c3800e862e68bbfd8b693f36efb",
   "netgear-dgnd3700/netgear-dgnd3700-password-recovery.yaml": "c8670b8e73ed07e8414d74618081f73abe4e2b1642cc945962036afebd5e452e",
   "netgear-prosafe/CVE-2013-4775.yaml": "0e11123b45df9cdde8e9bf910e4d910b44041ee8e3a038d78c4a3c017aa57264",
   "netgear-prosafe/netgear-gs108e-default-password.yaml": "64ca37e0c842e1ae20c02cba76d5fe700cc100113c9169a0992ec26960d57ab5",

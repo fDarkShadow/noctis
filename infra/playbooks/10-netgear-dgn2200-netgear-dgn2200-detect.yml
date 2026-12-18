@@ -1,0 +1,10 @@
+---
+- name: "netgear-dgn2200-detect — NETGEAR DGN2200 Router Detection (HTTP)"
+  hosts: ngd_detect
+  gather_facts: false
+  vars:
+    cve_id: "netgear-dgn2200-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-dgn2200/netgear-dgn2200-detect.yaml"
+  roles:
+    - common_docker
