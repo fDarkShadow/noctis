@@ -1,0 +1,87 @@
+# DSX communication device web interface detected (no CVE)
+#
+# The embedded web server of a DSX Access Systems communication device answers an unauthenticated request for its home
+# page with an HTTP 401 challenge that carries the vendor name, or the generic NetBurner "Your Authentication failed" page.
+#
+# Detection (QoD 70, read-only): GET /INDEX.HTM must return HTTP 401 and either
+#   1. "<strong>DSX Access Systems, Inc.</strong>", or
+#   2. "<H1>Your Authentication failed<BR></H1>" together with the NetBurner logo served by GET /netburner-logo.gif
+#      (HTTP 200, GIF image).
+# No absent-path control: a device that protects its whole site answers 401 on every path, so such a control would hide
+# real devices; a catch-all that answers 200 is already rejected by the 401 requirement. Nothing is sent but two GET
+# requests and no credentials.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dsx_comm_devices_detect.nasl (GPL-2.0-only);
+# improvements: the logo is recognised by its GIF signature and image content type (the engine cannot hash binary bodies).
+uid: cb2d46b7-b0c7-4e9a-881e-6c5a81e805e6
+name: "DSX communication device web interface detected"
+description: |
+  The web interface of a DSX Access Systems communication device (access-control controller on a NetBurner board) is reachable from the scanner and answers unauthenticated requests with an HTTP 401 challenge identifying the product.
+
+  This check requests /INDEX.HTM without credentials and reports the device when the reply is HTTP 401 and carries the vendor name, or carries the "Your Authentication failed" page while /netburner-logo.gif serves a GIF image. No credentials are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["dsx", "netburner", "access-control", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+
+  - id: init-logo
+    action: set_var
+    var_name: logo
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-index
+    action: http_request
+    method: GET
+    path: "/INDEX.HTM"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: idx
+
+  - id: probe-logo
+    action: http_request
+    method: GET
+    path: "/netburner-logo.gif"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: logo
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(idx.body) == "string" { idx.body } else { "" };
+      let g = if type_of(logo.body) == "string" { logo.body } else { "" };
+      let named = idx.status == 401 && b.contains("<strong>DSX Access Systems, Inc.</strong>");
+      let ct = if type_of(logo.headers["content-type"]) == "string" { logo.headers["content-type"] } else { "" };
+      let gif = logo.status == 200 && g.starts_with("GIF8") && ct.contains("image/gif");
+      let generic = idx.status == 401 && b.contains("<H1>Your Authentication failed<BR></H1>") && gif;
+      #{ ok: named || generic }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DSX communication device web interface detected"
+        description: "/INDEX.HTM answered HTTP 401 with the DSX device markers: the device is reachable."
+        remediation: "Restrict access to the DSX communication device web interface to the access-control management network and change any default credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /INDEX.HTM returned HTTP 401 with the DSX markers"
+      stop: true

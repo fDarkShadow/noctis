@@ -856,6 +856,7 @@ group "default" {
     "dolphin-mock",
     "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
+    "dorg-detect-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
@@ -894,6 +895,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
+    "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -952,6 +954,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "electro-industries-gaugetech-detect-mock",
     "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
@@ -969,8 +972,10 @@ group "default" {
     "enigma2-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
+    "epmd-detect-mock",
     "epmm-mock",
     "epractize-showimg-mock",
+    "epson-printer-detection-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
@@ -1008,6 +1013,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "expressjs-detect-mock",
     "expressjs-devmode-mock",
     "extcalendar-mock",
     "extent-rbs-mock",
@@ -1028,6 +1034,8 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "f5-bigiq-detect-mock",
+    "f5-enterprise-manager-detect-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -1230,6 +1238,7 @@ group "default" {
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
+    "hnap-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
     "home-folder-ssh-mock",
@@ -11310,6 +11319,15 @@ target "domoticz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dorg-detect-mock" {
+  name       = "dorg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dorg-results-mock" {
   name       = "dorg-results-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11646,6 +11664,15 @@ target "dscribe-register-xss-mock" {
   context    = "../docker/dscribe-register-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsx-communication-device-detect-mock" {
+  name       = "dsx-communication-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsx-communication-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsx-communication-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12168,6 +12195,15 @@ target "electro-industries-12921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "electro-industries-gaugetech-detect-mock" {
+  name       = "electro-industries-gaugetech-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/electro-industries-gaugetech-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/electro-industries-gaugetech-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elemata-cms-sqli-mock" {
   name       = "elemata-cms-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12321,6 +12357,14 @@ target "episodex-guestbook-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "epmd-detect-mock" {
+  name       = "epmd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epmd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epmd-detect-mock:${variant}"]
+}
+
 target "epmm-mock" {
   name       = "epmm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12336,6 +12380,15 @@ target "epractize-showimg-mock" {
   context    = "../docker/epractize-showimg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epractize-showimg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "epson-printer-detection-mock" {
+  name       = "epson-printer-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epson-printer-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epson-printer-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12669,6 +12722,15 @@ target "expressionengine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "expressjs-detect-mock" {
+  name       = "expressjs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expressjs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expressjs-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "expressjs-devmode-mock" {
   name       = "expressjs-devmode-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12846,6 +12908,24 @@ target "f3site-mock" {
   context    = "../docker/f3site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f3site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-bigiq-detect-mock" {
+  name       = "f5-bigiq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-bigiq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-bigiq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-enterprise-manager-detect-mock" {
+  name       = "f5-enterprise-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-enterprise-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-enterprise-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14653,6 +14733,15 @@ target "hisilicon-telnet-mock" {
   context    = "../docker/hisilicon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hnap-detect-mock" {
+  name       = "hnap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hnap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hnap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

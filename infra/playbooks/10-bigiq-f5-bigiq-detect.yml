@@ -1,0 +1,10 @@
+---
+- name: "f5-bigiq-detect — F5 BIG-IQ web interface detected"
+  hosts: bigiqd_detect
+  gather_facts: false
+  vars:
+    cve_id: "f5-bigiq-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bigiq/f5-bigiq-detect.yaml"
+  roles:
+    - common_docker

@@ -2627,6 +2627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## domoticz-mock
 - domoticz/no-password
 
+## dorg-detect-mock
+- dorg/dorg-detect
+
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
@@ -2740,6 +2743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dscribe-register-xss-mock
 - digital-scribe/register-xss
+
+## dsx-communication-device-detect-mock
+- dsx/dsx-communication-device-detect
 
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
@@ -2923,6 +2929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## electro-industries-12921-mock
 - electro-industries/CVE-2018-12921
 
+## electro-industries-gaugetech-detect-mock
+- electro-industries/electro-industries-gaugetech-detect
+
 ## elemata-cms-sqli-mock
 - elemata/elemata-cms-id-sql-injection
 
@@ -2974,11 +2983,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
+## epmd-detect-mock
+- general/epmd-detect
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
 ## epractize-showimg-mock
 - epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
+
+## epson-printer-detection-mock
+- epson-printer/epson-printer-detection
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
@@ -3093,6 +3108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
 
+## expressjs-detect-mock
+- expressjs/expressjs-detect
+
 ## expressjs-devmode-mock
 - expressjs/expressjs-development-mode-stacktrace
 
@@ -3152,6 +3170,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f3site-mock
 - f3site/CVE-2009-4435
+
+## f5-bigiq-detect-mock
+- bigiq/f5-bigiq-detect
+
+## f5-enterprise-manager-detect-mock
+- f5-enterprise-manager/f5-enterprise-manager-detect
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
@@ -3806,6 +3830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hisilicon-telnet-mock
 - hisilicon-encoder/CVE-2020-24218
+
+## hnap-detect-mock
+- hnap/hnap-detect
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
