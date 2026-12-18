@@ -2215,6 +2215,7 @@
   "myre/myre-agent-url-sqli.yaml": "0b0c2fd5bb02537d7a4f2513ff9ed0bee53887ddc302ee1a56f6b0c7cddf9039",
   "myserver/CVE-2004-2516.yaml": "e9206b4956a08661711b36567afdc64281b29b636fb021f1ea6a760c9397db7b",
   "myserver/myserver-dirlist-xss.yaml": "ccfed1970d5f6f8aa8b226ce7c57983315a147a87ef208236fbf69513389e85b",
+  "mysql-enterprise-monitor/mysql-enterprise-monitor-detect.yaml": "e26e6cc38ff75b61203f60d1a445ea5feff7959049b391f94f274415b33dd340",
   "mysql/CVE-2012-2122.yaml": "0733722b0eb805ddbf63303859ebfa067d3633a3d8dac4c06b3a380aa3ef6b9b",
   "mysql/CVE-2017-3599.yaml": "70583b9480b7f59d7b0eb6c3acb64ed68e7dcfe6d2ade8b1942a798f52254f06",
   "mysqldumper/CVE-2012-4253.yaml": "9c1c6d708ec0b9060b0c3346231d208e20bef8ee2ebf0c937d4575299c853531",

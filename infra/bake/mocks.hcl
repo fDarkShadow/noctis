@@ -2065,6 +2065,7 @@ group "default" {
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
+    "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "mysqldumper-sql-php-mock",
@@ -22238,6 +22239,15 @@ target "myserver-mock" {
   context    = "../docker/myserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mysql-enterprise-monitor-detect-mock" {
+  name       = "mysql-enterprise-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-enterprise-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-enterprise-monitor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
