@@ -2296,6 +2296,7 @@
   "netiq-access-manager/CVE-2014-5216.yaml": "c07800702bf7ba0fc3319bc9f974b4b611a34c032efe249027e52c4fb86e5aa3",
   "netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple.yaml": "e80b403a795f499b1b98788910a30141f92d2e2ffa45c40e908fa4220ee70df5",
   "netiq-pum/CVE-2012-5932.yaml": "10eca79464146e4999c967eb3039f75b8bf77c6e11edf5ed8f73f74707be6678",
+  "netiq-sentinel/netiq-sentinel-detect.yaml": "dcb3e20d36374de8fdc037cd69530c35915d42014484c5181629fae423349654",
   "netis/CVE-2025-34117.yaml": "03d5a07b022d569e001a58c3875d470df49aaf40d7c595ae522ac8b57da9db41",
   "netis/netis-http-detect.yaml": "cda852e12635ec9080d0dd9f66fce76247be73c83eb90bfd09b7e0a54bab7722",
   "netis/netis-router-no-auth.yaml": "93c6d3deea095f4cb5c51c0c7a89e791d33b0b05e189bb02d3b7bedf6f0fd47b",

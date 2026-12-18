@@ -2138,6 +2138,7 @@ group "default" {
     "netgear-wnr2000-detect-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
+    "netiq-sentinel-detect-mock",
     "netis-backdoor-mock",
     "netis-http-detect-mock",
     "netis-noauth-mock",
@@ -22903,6 +22904,15 @@ target "netiq-pum-mock" {
   context    = "../docker/netiq-pum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netiq-pum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netiq-sentinel-detect-mock" {
+  name       = "netiq-sentinel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-sentinel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-sentinel-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

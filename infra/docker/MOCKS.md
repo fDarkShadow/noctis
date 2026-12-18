@@ -6578,6 +6578,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932
 
+## netiq-sentinel-detect-mock
+- netiq-sentinel/netiq-sentinel-detect
+
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
 
