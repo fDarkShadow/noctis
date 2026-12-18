@@ -4407,6 +4407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
 
+## keycloak-http-detect-mock
+- keycloak/keycloak-http-detect
+
 ## kf-webserver-mock
 - kf-webserver/kf-webserver-percent00-directory-listing
 
