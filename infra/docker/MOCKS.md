@@ -1522,6 +1522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-mse-detect-mock
 - cisco-mse/cisco-mse-detect
 
+## cisco-nam-detect-mock
+- cisco-nam/cisco-nam-detect
+
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
