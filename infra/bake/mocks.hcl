@@ -1972,6 +1972,7 @@ group "default" {
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-mock",
+    "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
     "moxa-nport-noauth-mock",
@@ -21370,6 +21371,15 @@ target "moxa-edr-mock" {
   context    = "../docker/moxa-edr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-mxview-detect-mock" {
+  name       = "moxa-mxview-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mxview-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mxview-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
