@@ -1,0 +1,10 @@
+---
+- name: "option-cloudgate-detect — Option CloudGate web interface"
+  hosts: option_cloudgate_detect
+  gather_facts: false
+  vars:
+    cve_id: "option-cloudgate-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/option-cloudgate/option-cloudgate-detect.yaml"
+  roles:
+    - common_docker

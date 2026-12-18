@@ -6783,6 +6783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
 
+## novell-ncp-detect-mock
+- novell-netware/netware-core-protocol-detect
+
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
 
@@ -6914,6 +6917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## offiria-2689-mock
 - offiria/CVE-2014-2689
+
+## offiria-detect-mock
+- offiria/offiria-detect
 
 ## oim-mock
 - oim/CVE-2025-61757
@@ -7160,6 +7166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opmanager-mock
 - manageengine/CVE-2015-7765
+
+## option-cloudgate-detect-mock
+- option-cloudgate/option-cloudgate-detect
 
 ## option-cloudgate-mock
 - option-cloudgate/option-cloudgate-partials-exposure

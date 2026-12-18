@@ -2206,6 +2206,7 @@ group "default" {
     "novell-groupwise-mock",
     "novell-ldap-rootdse-mock",
     "novell-ncp-connection-mock",
+    "novell-ncp-detect-mock",
     "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
     "novell-netware-1580-mock",
@@ -2249,6 +2250,7 @@ group "default" {
     "ofbiz-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
+    "offiria-detect-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
@@ -2326,6 +2328,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "option-cloudgate-detect-mock",
     "option-cloudgate-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
@@ -23515,6 +23518,14 @@ target "novell-ncp-connection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novell-ncp-detect-mock" {
+  name       = "novell-ncp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-ncp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-ncp-detect-mock:${variant}"]
+}
+
 target "novell-netbasic-1417-mock" {
   name       = "novell-netbasic-1417-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23897,6 +23908,15 @@ target "offiria-2689-mock" {
   context    = "../docker/offiria-2689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/offiria-2689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "offiria-detect-mock" {
+  name       = "offiria-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/offiria-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/offiria-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24590,6 +24610,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "option-cloudgate-detect-mock" {
+  name       = "option-cloudgate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/option-cloudgate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/option-cloudgate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

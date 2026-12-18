@@ -1,0 +1,89 @@
+# Option CloudGate web interface detected (no CVE)
+#
+# Option CloudGate is a cellular IoT gateway. Its web interface serves a login page titled "CloudGate" that loads
+# js/cg.js and carries a "Powered by Cloudgate" footer; newer firmware serves a replacement UI that sets the page title
+# to "CloudGate" from script and refers to api/replacementui.
+#
+# Detection (QoD 70, read-only): GET / ; HTTP 200 with either all of "<title>CloudGate</title>", "Powered by Cloudgate"
+# and "js/cg.js", or both of 'document.title = "CloudGate"' and "api/replacementui". Control: a random absent path
+# must not carry "CloudGate" (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_option_cloudgate_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 2c7ca466-d8c5-482c-a96b-0d6d2455d8f2
+name: "Option CloudGate web interface detected"
+description: |
+  The web interface of an Option CloudGate cellular IoT gateway is reachable from the scanner, which reveals the gateway on this network.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries the CloudGate login page markers (title, footer and js/cg.js) or the markers of the replacement UI, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["option", "cloudgate", "iot", "gateway", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let old = b.contains("<title>CloudGate</title>") && b.contains("Powered by Cloudgate") && b.contains("js/cg.js");
+      let new_ui = b.contains("document.title = \"CloudGate\"") && b.contains("api/replacementui");
+      #{ ok: r.status == 200 && (old || new_ui) && ctl.status > 0 && !c.contains("CloudGate") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Option CloudGate web interface detected"
+        description: "/ returned the Option CloudGate web interface page, while a random absent path did not: the gateway is reachable."
+        remediation: "Restrict access to the CloudGate web interface to the management network and keep the gateway firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the CloudGate page markers; a random absent path did not"
+      stop: true
