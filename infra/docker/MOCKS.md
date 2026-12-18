@@ -7574,6 +7574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
 
+## pelco-sarix-detect-mock
+- pelco-sarix/pelco-sarix-detect
+
 ## pelco-videoxpert-detect-mock
 - pelco-videoxpert/pelco-videoxpert-detect
 
@@ -8885,6 +8888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
+## sap-webgui-detect-mock
+- sap-netweaver/sap-webgui-detect
+
 ## sapid-get-tree-root-path-lfi-mock
 - sapid/sapid-get-tree-root-path-lfi
 
@@ -9879,6 +9885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tembria-3684-mock
 - tembria/CVE-2011-3684
+
+## tenable-nessus-detect-mock
+- nessus/tenable-nessus-detect
 
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
