@@ -8135,6 +8135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
 
+## pjl-printer-detect-mock
+- general/pjl-printer-detect
+
 ## plain-http-on-tls-mock
 - general/plain-http-on-tls-port
 
