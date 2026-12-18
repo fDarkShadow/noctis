@@ -1951,6 +1951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
 
+## crestron-airmedia-detection-mock
+- crestron-airmedia/crestron-airmedia-detection
+
 ## crestron-airmedia-mock
 - crestron-airmedia/CVE-2016-5639
 
