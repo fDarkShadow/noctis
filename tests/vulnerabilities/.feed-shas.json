@@ -2982,6 +2982,7 @@
   "redaxscript/CVE-2015-1518.yaml": "2ddeda13faf71e9acbf5eab40274825af4ade966d442e48ae67f11438bd9f242",
   "redaxscript/redaxscript-language-lfi.yaml": "0f9b4b8023eed08c6e8e4a6d027e64e599a6b1a5be188acb91c4a3d1665e11f5",
   "reddoxx/reddoxx-download-file-read.yaml": "2d354937c311d923c4abe54fa68395d934322cbdbe64d709ffad23f449892010",
+  "reddoxx/reddoxx-web-detect.yaml": "03cda522c42ae9a32550fbcf5fbe1f44ee0ac0193d42af26ee05e1881bf53b3d",
   "redis/CVE-2016-8339.yaml": "db4b3ed63d960e92275a1417eaeed81089119489e952de9d2709ac049388b7ff",
   "redis/CVE-2022-0543.yaml": "4bb3a8eb6d3162f000207fd40b90c3d6a929acf17e27db7a8c1a72be69312606",
   "redis/redis-wannamine-compromise.yaml": "cfc121b95ace1d784c12e682c63469ef7a86cf91cb9848ede329da7edfb5ec05",
