@@ -4203,6 +4203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-http-server-source-mock
 - ibm-http-server/ibm-http-server-slash-source-disclosure
 
+## ibm-isim-detect-mock
+- ibm-isim/ibm-security-identity-manager-detect
+
 ## ibm-qradar-siem-detect-mock
 - ibm-qradar/ibm-qradar-siem-detect
 
