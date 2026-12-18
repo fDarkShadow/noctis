@@ -3185,6 +3185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
+## fritz-wlan-repeater-mock
+- fritz-wlan-repeater/fritz-wlan-repeater-detect
+
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
