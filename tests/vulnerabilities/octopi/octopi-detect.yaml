@@ -1,0 +1,88 @@
+# OctoPi (OctoPrint on Raspberry Pi) web interface detected (no CVE)
+#
+# OctoPi, the Raspberry Pi distribution for OctoPrint 3D-printer control, serves the OctoPrint interface on / (often behind a Basic-auth realm named OctoPi).
+#
+# Detection (QoD 70, read-only): GET / is positive when the response carries the header
+# WWW-Authenticate: Basic realm="OctoPi" (or "OctoPi Interface"), or when it is HTTP 200 with "OctoPrint</title>" and
+# "plugin_octopi_support_version" while a random absent path does not carry the plugin marker (a server answering every
+# path with the page is not reported). The realm branch has no absent-path control: the OctoPi reverse proxy sets that
+# header on every path. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_octopi_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 42596d63-3f72-4980-9651-45917dc97439
+name: "OctoPi (OctoPrint on Raspberry Pi) web interface detected"
+description: |
+  The web interface of an OctoPi (OctoPrint) 3D-printer controller is reachable from the scanner, which exposes the printer control portal to this network.
+
+  This check requests / and reports the product when the reply carries a WWW-Authenticate Basic realm named OctoPi, or is HTTP 200 with the "OctoPrint</title>" and "plugin_octopi_support_version" markers while a request for a random absent path does not carry the plugin marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["octopi", "octoprint", "3d-printer", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let auth = type_of(r.headers) == "map" && r.headers.contains("www-authenticate") && ereg("^Basic realm=\"OctoPi( Interface)?\"", r.headers["www-authenticate"]);
+      let page = r.status == 200 && b.contains("OctoPrint</title>") && b.contains("plugin_octopi_support_version") && ctl.status > 0 && !c.contains("plugin_octopi_support_version");
+      #{ ok: auth || page }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OctoPi (OctoPrint on Raspberry Pi) web interface detected"
+        description: "/ returned the OctoPi page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the OctoPi web interface to trusted networks and require authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the OctoPi Basic-auth realm or the OctoPrint page with the OctoPi plugin marker"
+      stop: true

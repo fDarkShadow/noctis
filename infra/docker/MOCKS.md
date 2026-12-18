@@ -6220,6 +6220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mpc-hc-webserver-mock
 - mpc-hc/mpc-hc-webserver-browser-path-xss
 
+## mqtt-detect-mock
+- general/mqtt-detect
+
 ## mqtt-mock
 - general/mqtt-anonymous
 
@@ -6443,6 +6446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ncftpd-site-symlink-mock
 - ncftpd/ncftpd-site-symlink-file-read
 
+## ndmp-detect-mock
+- ndmp/ndmp-detect
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
@@ -6460,6 +6466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
+
+## netapp-ontap-detect-mock
+- netapp/netapp-data-ontap-detect
 
 ## netart-car-portal-login-mock
 - netart-car-portal/login-sqli
@@ -6524,6 +6533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-n300-bypass-mock
 - netgear-routers/n300-brs-auth-bypass
 
+## netgear-prosafe-detect-mock
+- netgear-prosafe/netgear-prosafe-detect
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
@@ -6565,6 +6577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932
+
+## netiq-sentinel-detect-mock
+- netiq-sentinel/netiq-sentinel-detect
 
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
@@ -6780,6 +6795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-zam-mock
 - novell-zenworks-asset-management/CVE-2012-4933
 
+## novell-zenworks-control-center-detect-mock
+- novell-zenworks/novell-zenworks-control-center-detect
+
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779
 
@@ -6863,6 +6881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
+
+## octopi-detect-mock
+- octopi/octopi-detect
 
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
@@ -7105,6 +7126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-administrator-mock
 - greenbone/CVE-2013-6766
+
+## openvpn-as-detect-mock
+- openvpn/openvpn-as-detect
 
 ## openwebmail-0445-mock
 - openwebmail/CVE-2005-0445

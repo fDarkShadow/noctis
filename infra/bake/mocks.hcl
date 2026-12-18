@@ -2022,6 +2022,7 @@ group "default" {
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
     "mpc-hc-webserver-mock",
+    "mqtt-detect-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -2094,12 +2095,14 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "ncftpd-site-symlink-mock",
+    "ndmp-detect-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
+    "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
@@ -2121,6 +2124,7 @@ group "default" {
     "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
     "netgear-n300-bypass-mock",
+    "netgear-prosafe-detect-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -2134,6 +2138,7 @@ group "default" {
     "netgear-wnr2000-detect-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
+    "netiq-sentinel-detect-mock",
     "netis-backdoor-mock",
     "netis-http-detect-mock",
     "netis-noauth-mock",
@@ -2205,6 +2210,7 @@ group "default" {
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
+    "novell-zenworks-control-center-detect-mock",
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
@@ -2232,6 +2238,7 @@ group "default" {
     "ocportal-mock",
     "ocs-inventory-mock",
     "octavocms-4331-mock",
+    "octopi-detect-mock",
     "odbc-tools-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
@@ -2308,6 +2315,7 @@ group "default" {
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openvpn-as-detect-mock",
     "openwebmail-0445-mock",
     "openwebmail-mock",
     "openwebmail-userstat-command-exec-mock",
@@ -21865,6 +21873,14 @@ target "mpc-hc-webserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mqtt-detect-mock" {
+  name       = "mqtt-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mqtt-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mqtt-detect-mock:${variant}"]
+}
+
 target "mqtt-mock" {
   name       = "mqtt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22508,6 +22524,14 @@ target "ncftpd-site-symlink-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ndmp-detect-mock" {
+  name       = "ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ndmp-detect-mock:${variant}"]
+}
+
 target "nec-aterm-mock" {
   name       = "nec-aterm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22559,6 +22583,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netapp-ontap-detect-mock" {
+  name       = "netapp-ontap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netapp-ontap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netapp-ontap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22750,6 +22783,15 @@ target "netgear-n300-bypass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-prosafe-detect-mock" {
+  name       = "netgear-prosafe-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-prosafe-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-prosafe-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-prosafe-mock" {
   name       = "netgear-prosafe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22863,6 +22905,15 @@ target "netiq-pum-mock" {
   context    = "../docker/netiq-pum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netiq-pum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netiq-sentinel-detect-mock" {
+  name       = "netiq-sentinel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-sentinel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-sentinel-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23498,6 +23549,15 @@ target "novell-zam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novell-zenworks-control-center-detect-mock" {
+  name       = "novell-zenworks-control-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-zenworks-control-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-zenworks-control-center-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-zenworks-mock" {
   name       = "novell-zenworks-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23736,6 +23796,15 @@ target "octavocms-4331-mock" {
   context    = "../docker/octavocms-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/octavocms-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "octopi-detect-mock" {
+  name       = "octopi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octopi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octopi-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24420,6 +24489,15 @@ target "openvas-administrator-mock" {
   context    = "../docker/openvas-administrator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-administrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvpn-as-detect-mock" {
+  name       = "openvpn-as-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvpn-as-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvpn-as-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

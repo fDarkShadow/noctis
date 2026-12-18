@@ -1,0 +1,63 @@
+# OpenVPN Access Server web interface detected (no CVE)
+#
+# The web interface of OpenVPN Access Server (admin and client portal, port 443 or 943) announces itself in the
+# Server response header as "OpenVPN-AS".
+#
+# Detection (QoD 70, read-only): GET / ; the Server response header must start with "OpenVPN-AS", whatever the
+# status code. A header-only banner check has no meaningful absent-path control (the banner is the same on every
+# reply). Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvpn_access_server_http_detect.nasl (GPL-2.0-only).
+uid: e5a4960e-2cb4-46e8-85c7-8f0fec069611
+name: "OpenVPN Access Server web interface detected"
+description: |
+  The web interface of an OpenVPN Access Server is reachable from the scanner, which reveals the VPN gateway and its admin or client portal on this network.
+
+  This check requests / and reports the product when the Server response header starts with "OpenVPN-AS". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["openvpn", "access-server", "vpn", "detection", "informational"]
+services: [http, https]
+ports: [943]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let srv = if r0.status > 0 && r0.headers.contains("server") { "" + r0.headers["server"] } else { "" };
+      #{ ok: ereg("^OpenVPN-AS", srv), server: srv }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OpenVPN Access Server web interface detected"
+        description: "The Server header of the HTTP service names OpenVPN-AS: an OpenVPN Access Server web interface is reachable."
+        remediation: "Restrict access to the OpenVPN Access Server web interface (admin portal) to trusted networks and keep the server up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{v.server}}"
+      stop: true
