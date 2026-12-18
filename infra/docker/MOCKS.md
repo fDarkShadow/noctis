@@ -4012,6 +4012,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hserver-mock
 - hserver/CVE-2012-5100
 
+## hsts-detect-mock
+- general/hsts-detect
+
 ## htdig-2010-mock
 - htdig/CVE-2002-2010
 
