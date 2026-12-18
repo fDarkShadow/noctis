@@ -1797,6 +1797,7 @@ group "default" {
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
     "loxone-detect-mock",
+    "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
@@ -19811,6 +19812,15 @@ target "loxone-detect-mock" {
   context    = "../docker/loxone-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loxone-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lucee-http-detect-mock" {
+  name       = "lucee-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lucee-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lucee-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5538,6 +5538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loxone-detect-mock
 - loxone/loxone-miniserver-detect
 
+## lucee-http-detect-mock
+- lucee/lucee-http-detect
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
