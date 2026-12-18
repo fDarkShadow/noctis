@@ -1,0 +1,10 @@
+---
+- name: "progress-whatsup-gold-detect — Progress WhatsUp Gold web console detection"
+  hosts: whatsupdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "progress-whatsup-gold-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/whatsupgold/progress-whatsup-gold-detect.yaml"
+  roles:
+    - common_docker

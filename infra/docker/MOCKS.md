@@ -8523,6 +8523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-amqp-detect-mock
 - rabbitmq/rabbitmq-amqp-detect
 
+## rabbitmq-http-detect-mock
+- rabbitmq/rabbitmq-http-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -8680,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
+## ricoh-printer-detect-mock
+- ricoh-printer/ricoh-printer-detect
+
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
@@ -8822,6 +8828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-srn-mock
 - samsung-srn/CVE-2015-8279
+
+## samsung-syncthru-detect-mock
+- samsung-syncthru/samsung-syncthru-detect
 
 ## samsung-syncthru-mock
 - samsung-syncthru/CVE-2018-14904
@@ -10796,6 +10805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wepresent-wipg-mock
 - wepresent-wipg/wepresent-wipg-login-cgi-file-read
+
+## whatsup-gold-detect-mock
+- whatsupgold/progress-whatsup-gold-detect
 
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
