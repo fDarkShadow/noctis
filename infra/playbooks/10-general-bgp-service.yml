@@ -1,0 +1,10 @@
+---
+- name: "bgp-service — BGP service running"
+  hosts: bgp_service
+  gather_facts: false
+  vars:
+    cve_id: "bgp-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/bgp-service.yaml"
+  roles:
+    - common_docker

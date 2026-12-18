@@ -274,6 +274,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bgp-service-mock",
     "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
@@ -5950,6 +5951,14 @@ target "beyondtrust-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beyondtrust-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bgp-service-mock" {
+  name       = "bgp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bgp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bgp-service-mock:${variant}"]
 }
 
 target "bigace-cms-404-url-xss-mock" {
