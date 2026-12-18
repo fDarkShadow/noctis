@@ -2319,6 +2319,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
+    "openssl-http-detect-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
     "openstage-sip-default-credentials-mock",
@@ -24536,6 +24537,15 @@ target "openssl-heartbleed-mock" {
   context    = "../docker/openssl-heartbleed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openssl-heartbleed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openssl-http-detect-mock" {
+  name       = "openssl-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
