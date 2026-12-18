@@ -1,0 +1,86 @@
+# IBM QRadar SIEM console login page detected (no CVE)
+#
+# The IBM QRadar SIEM console serves a login page at /console/logon.jsp.
+#
+# Detection (QoD 70, read-only): GET /console/logon.jsp must return HTTP 200 carrying (">IBM QRadar" or "<title>Login Page</title>") and ("Login To QRadar" or "Your local QRadar password has expired"). Control: a random absent path must not carry the marker, so a server answering every path with the page is not reported. Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ibm_qradar_siem_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: c35249d4-bc6c-4382-9d21-1eb5076c7272
+name: "IBM QRadar SIEM console login page detected"
+description: |
+  The web console of an IBM QRadar SIEM is reachable from the scanner, which exposes the security-monitoring login to this network.
+
+  This check requests /console/logon.jsp and reports the product when the reply is HTTP 200 with the QRadar login markers, while a request for a random absent path does not carry them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ibm", "qradar", "siem", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/console/logon.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s0 = r0.status;
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let h0 = if r0.headers.contains("www-authenticate") { "" + r0.headers["www-authenticate"] } else { "" };
+      let ok0 = s0 == 200 && (b0.contains(">IBM QRadar") || b0.contains("<title>Login Page</title>")) && (b0.contains("Login To QRadar") || b0.contains("Your local QRadar password has expired"));
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !cb.contains("Login To QRadar");
+      #{ ok: ctl_clean && (ok0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IBM QRadar SIEM console login page detected"
+        description: "/console/logon.jsp returned the IBM QRadar login page, while a random absent path did not: the QRadar console is reachable."
+        remediation: "Restrict access to the QRadar console to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /console/logon.jsp returned the QRadar login page; a random absent path did not"
+      stop: true
