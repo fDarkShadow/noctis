@@ -2229,6 +2229,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dns-mock
 - general/dns-open-resolver
 
+## dns-server-detect-mock
+- general/dns-server-detect-tcp
+- general/dns-server-detect-udp
+
 ## doc-browsable-mock
 - general/CVE-1999-0678
 

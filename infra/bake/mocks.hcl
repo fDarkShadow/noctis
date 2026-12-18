@@ -724,6 +724,7 @@ group "default" {
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
     "dns-mock",
+    "dns-server-detect-mock",
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
@@ -9996,6 +9997,14 @@ target "dns-mock" {
   context    = "../docker/dns-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-mock:${variant}"]
+}
+
+target "dns-server-detect-mock" {
+  name       = "dns-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-server-detect-mock:${variant}"]
 }
 
 target "doc-browsable-mock" {
