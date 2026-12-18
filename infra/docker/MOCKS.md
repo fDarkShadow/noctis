@@ -1739,6 +1739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
+## codesys-detect-mock
+- codesys/codesys-tcp-detect
+
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
@@ -2152,6 +2155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-grant-cookie-mock
 - dasan-gpon/auth-bypass-grant-cookie
 
+## dasan-gpon-ont-detect-mock
+- dasan-gpon/dasan-gpon-ont-detect
+
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
@@ -2221,6 +2227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-laser-mfp-15748-mock
 - dell-laser-mfp/CVE-2018-15748
 
+## dell-omnm-detection-mock
+- dell-omnm/dell-omnm-detection
+
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 
@@ -2260,6 +2269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dhcart-mock
 - dhcart/CVE-2008-6297
+
+## dialup-admin-detect-mock
+- dialup-admin/dialup-admin-detect
 
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
@@ -2486,6 +2498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dmxready-sdl-mock
 - dmxready/dmxready-secure-document-library-itemid-sqli
+
+## dnalims-detect-mock
+- dnalims/dnalims-detect
 
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
@@ -2744,6 +2759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## echelon-ilon-detect-mock
 - echelon-ilon/echelon-ilon-detect
+
+## echelon-smartserver-detect-mock
+- echelon-ilon/echelon-smartserver-detect
 
 ## echo-service-tcp-mock
 - general/echo-service-tcp
