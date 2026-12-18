@@ -1,5 +1,5 @@
 ---
-- name: "allocPSA login.php sessID cross-site scripting cross-site scripting"
+- name: "allocPSA login.php sessID cross-site scripting"
   hosts: allocpsa_xss
   gather_facts: false
   vars:
