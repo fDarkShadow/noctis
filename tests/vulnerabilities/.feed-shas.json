@@ -1064,6 +1064,7 @@
   "general/cvs-pserver.yaml": "06a8bf0547cb10f1aad900708cc12b5ce37a59bb822f0e8e71565a1c881270d1",
   "general/dangerous-cgi-scripts.yaml": "c93d653da68eac818c0a829ebffca58d53477a9c61870cef27bf8390b3fde777",
   "general/dcerpc-endpoint-mapper.yaml": "ee202e84bb47fabd59b7157c725a55529ee8a63e83fcf4c33b29100ade01beb5",
+  "general/direct-connect-hub.yaml": "f159aa59d1034d2ad8f46d9146ea56062fe48688a93b0ec27adaf0d30a48d05b",
   "general/directory-listing.yaml": "855e865758f80a15801b3b923ebcd5b8cd3c1d456be98556ab5e9f8309ccce7d",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",
   "general/dns-open-resolver.yaml": "403e3e42722f99784d627946a4004d0011e6482ac0c88fe8e1c17aacff80e00c",
