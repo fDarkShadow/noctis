@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitweaver-mock
 - bitweaver/bitweaver-boards-rss-traversal-write
 
+## bitweaver-register-xss-mock
+- bitweaver/bitweaver-register-path-xss
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 

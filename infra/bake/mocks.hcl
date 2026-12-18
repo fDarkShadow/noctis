@@ -279,6 +279,7 @@ group "default" {
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
     "bitweaver-mock",
+    "bitweaver-register-xss-mock",
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
@@ -5946,6 +5947,15 @@ target "bitweaver-mock" {
   context    = "../docker/bitweaver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bitweaver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitweaver-register-xss-mock" {
+  name       = "bitweaver-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitweaver-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitweaver-register-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
