@@ -83,6 +83,7 @@ group "default" {
     "ajaxportal-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
+    "akips-detect-mock",
     "akips-login-mock",
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
@@ -4277,6 +4278,15 @@ target "aker-6037-mock" {
   context    = "../docker/aker-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aker-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "akips-detect-mock" {
+  name       = "akips-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/akips-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/akips-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
