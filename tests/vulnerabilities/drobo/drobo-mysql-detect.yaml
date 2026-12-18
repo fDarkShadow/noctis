@@ -1,0 +1,107 @@
+# Drobo MySQL DroboApp web interface detection (no CVE)
+#
+# Detects the MySQL DroboApp web interface served by Drobo NAS devices under /mysql/.
+#
+# Detection (QoD 70, read-only): GET /mysql/ must return HTTP 200 with the DroboApp title marker, the /DroboAppsService.js script and the Start button marker. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Read-only extra: GET /mysql/api/drobo.php is read for the model and firmware ("mModel" / "mVersion"), as the
+# NASL does; they only enrich the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_drobomysql_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 8e32850d-bb61-49da-bf55-1adbaa977870
+name: "Drobo MySQL DroboApp web interface detection"
+description: |
+  Detects the MySQL DroboApp web interface of Drobo NAS devices.
+
+  This check requests /mysql/ and reports the product when the reply is HTTP 200 and carries the DroboApp title marker, the /DroboAppsService.js script and the Start button marker, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["drobo", "nas", "mysql", "detection", "iot"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/mysql/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: info
+    action: http_request
+    method: GET
+    path: "/mysql/api/drobo.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: info
+    condition: "r.status == 200"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(info.body) == "string" { info.body } else { "" };
+      let m = eregmatch("\"mModel\":\"([^\"]+)", ib);
+      let ver = eregmatch("\"mVersion\":\"([^\"]+)", ib);
+      #{ model: if m.len() > 1 { m[1] } else { "unknown" }, fw: if ver.len() > 1 { ver[1] } else { "unknown" }, ok: r.status == 200 && b.contains("appname\">DroboApp") && b.contains("/DroboAppsService.js") && b.contains("></span> Start") && ctl.status > 0 && !(c.contains("appname\">DroboApp")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Drobo MySQL DroboApp web interface detection"
+        description: "/mysql/ returned the Drobo MySQL DroboApp page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /mysql/ returned HTTP 200 with the Drobo MySQL DroboApp markers; a random absent path did not; model {{v.model}}, firmware {{v.fw}}"
+      stop: true
