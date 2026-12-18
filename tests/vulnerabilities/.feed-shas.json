@@ -345,6 +345,7 @@
   "blackboard-newsboard/CVE-2004-1582.yaml": "8e806a868880ccaa50bea90380bc34bb69ee2929f37dad469eb5439f64c3862c",
   "blackcat-cms/blackcat-cms-cattranslate-msg-xss.yaml": "989ced30e5d66caad1615806e3b415042d528ea28566924efb900ffec27233c9",
   "blackjumbodog/CVE-2004-1439.yaml": "986bdf0c431234bfa4985c9da598affe00c4dd14d1f63c0bc2cc77a2324cd420",
+  "blackstratus/blackstratus-logstorm-detect.yaml": "6b60dc42700d9fe73355d99939ed6b6e66cdbaea79167b055ea3be06ee41d76a",
   "blackstratus/logstorm-hardcoded-credentials.yaml": "2d34516054f4045fe88e329f5ac820c10249999cb6924c771ef63f482c1e47a7",
   "blindblog/blindblog-comment-id-sqli.yaml": "f9aa983ffbac76dc3c980e44d69e1fd5c3863b9783cc0eb2920d3b3a538554fd",
   "blob-blog/CVE-2009-3594.yaml": "dedda656f2d3ce18768a2dc44fca36b6bd31b2c7e5bb2c4427c382b88e95fa1b",
