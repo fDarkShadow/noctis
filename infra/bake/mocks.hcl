@@ -2268,6 +2268,7 @@ group "default" {
     "phpwind-goto-url-xss-mock",
     "phpx-mock",
     "phreebooks-language-lfi-mock",
+    "phreebooks-soap-db-lfi-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -2277,6 +2278,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
+    "pithcms-lfi-mock",
     "pivot-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
@@ -23767,6 +23769,15 @@ target "phreebooks-language-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phreebooks-soap-db-lfi-mock" {
+  name       = "phreebooks-soap-db-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-soap-db-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-soap-db-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phux-download-manager-mock" {
   name       = "phux-download-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23845,6 +23856,15 @@ target "pirelli-age-mb-telnet-mock" {
   context    = "../docker/pirelli-age-mb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pithcms-lfi-mock" {
+  name       = "pithcms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pithcms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pithcms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

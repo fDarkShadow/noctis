@@ -6997,6 +6997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phreebooks-language-lfi-mock
 - phreebooks/phreebooks-language-lfi
 
+## phreebooks-soap-db-lfi-mock
+- phreebooks/phreebooks-soap-db-lfi
+
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
@@ -7023,6 +7026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
+
+## pithcms-lfi-mock
+- pithcms/pithcms-oldnews-reader-lang-lfi
 
 ## pivot-mock
 - pivot/pivot-module-db-rfi
