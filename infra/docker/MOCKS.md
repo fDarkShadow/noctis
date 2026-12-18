@@ -5492,6 +5492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
 
+## nakid-kcfinder-xss-mock
+- nakid-cms/nakid-cms-kcfinder-browse-xss
+
 ## nakivo-mock
 - nakivo/CVE-2024-48248
 
