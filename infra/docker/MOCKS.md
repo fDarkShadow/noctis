@@ -1568,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-smi-detect-mock
 - cisco-smart-install/smi-detect
 
+## cisco-telepresence-server-detect-mock
+- cisco-telepresence/cisco-telepresence-server-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
@@ -1598,6 +1601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-wsa-default-credentials-mock
 - cisco-wsa/default-credentials
+
+## cisco-wsa-detect-mock
+- cisco-wsa/cisco-wsa-detect
 
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
@@ -2188,6 +2194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-avamar-detection-mock
+- dell-avamar/dell-avamar-detection
+
 ## dell-drac-default-credentials-mock
 - dell-drac/dell-drac-default-credentials
 
@@ -2211,6 +2220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
+
+## dell-powerprotect-detect-mock
+- dell-powerprotect/dell-powerprotect-dd-detect
 
 ## delta-ups-daemon-exposed-mock
 - delta-ups/delta-ups-daemon-exposed
