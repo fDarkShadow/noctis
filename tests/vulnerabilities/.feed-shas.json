@@ -291,6 +291,7 @@
   "b2epms/post-msg-phone-sqli.yaml": "95afdebbe80d294b1c2fcae3206bc901b8b035a043e7b1d6d2d50baccc593da3",
   "b2evolution/b2evolution-title-sqli.yaml": "ab77242ff9b708273738327c414fa4dba48f83983bfeccd6d8740a6ea14d9293",
   "ba-systems/CVE-2017-17974.yaml": "a80a44043f4a1a86c0e2cff3365c3c7e1ec722c272f5e5dd1e5317e054696664",
+  "ba-systems/bas-device-detect.yaml": "8c54f9c2956aec0c90916e16f72e448c53e5aca9b95a4c2fdf6ccd5b2c4790d9",
   "babygekko/CVE-2012-5699.yaml": "f1b0282c86c0d751e771a5c66f19dffc5f10b3c55491302af53ad02c629d76c4",
   "babygekko/CVE-2012-5700.yaml": "702d59df5f1f24ee4669f2063f263760241ee216b6153de2c44490520fa0af50",
   "backupbuddy/CVE-2013-2741.yaml": "486fc894af8fca2364ecfbc8335e44517f6f6fa238398da83d319a17180a9042",
