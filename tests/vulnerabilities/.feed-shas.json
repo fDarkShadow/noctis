@@ -1434,6 +1434,7 @@
   "hp-ux/CVE-2001-0248.yaml": "1e7d9348fbe0d24edef440c95c51a29c8812f0fd214f7ca93d7d659486b1191f",
   "hp-web-jetadmin/CVE-2004-1857.yaml": "ce4b961e33cd3fcd93ae84a5947d2782fbc992d7746c2e8fd3a2c438c6ffedf8",
   "hp-web-jetadmin/hp-web-jetadmin-vulnerable-release.yaml": "a4656610029b50c3eadcd10783b1b90314d2aa35611e0cce3a61be03c9283426",
+  "hpe-moonshot/hpe-moonshot-provision-manager-detect.yaml": "e818570d13ba3e8a432b7fd0fe4d94b59c6eb9959ff848213925aafdd2f73dc7",
   "hserver/CVE-2012-5100.yaml": "625531eb751494ec627385e3f01ac03d218472fcf7642525fcd7888b8554fd29",
   "htdig/CVE-2000-1191.yaml": "2e60dac1d2e48563089d03c4c70a8e06b2fa3c9721d6eb57eaba2ea687083075",
   "htdig/CVE-2002-2010.yaml": "580ee631f8950e98340f81183b273b687faaa4ed202edad2f90d036af3cad039",
