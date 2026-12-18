@@ -8635,6 +8635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
 
+## reservo-detect-mock
+- reservo/reservo-detect
+
 ## resin-0281-mock
 - resin/CVE-2004-0281
 

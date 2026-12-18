@@ -2804,6 +2804,7 @@ group "default" {
     "reos-jobs-lang-lfi-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
+    "reservo-detect-mock",
     "resin-0281-mock",
     "resin-0399-mock",
     "resin-2032-mock",
@@ -28904,6 +28905,15 @@ target "reservo-5705-mock" {
   context    = "../docker/reservo-5705-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reservo-5705-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reservo-detect-mock" {
+  name       = "reservo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reservo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reservo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
