@@ -1,0 +1,136 @@
+# Pi-hole DNS detection (no CVE)
+#
+# Pi-hole's FTL resolver answers a CHAOS-class TXT query for "version.FTL" with its version string
+# ("v5.2.1"); other resolvers do not answer that name.
+#
+# Detection (QoD 70, read-only): send the query "version.FTL" (class CH, type TXT) over UDP, and over TCP when the
+# UDP query gets no answer. A DNS response (QR bit set) with at least one answer whose data holds a version string
+# "v<major>.<minor>" is reported. Control: the same query for "version.<random label>" must not return such a
+# string, so a resolver answering every name with the same text is not reported. Only DNS queries are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_pi-hole_dns_detect.nasl (GPL-2.0-only);
+# improvements: the QR/answer-count check on the reply and a random-name control query.
+uid: b27ccdb1-2476-410c-8e65-f8868a0dffda
+name: "Pi-hole DNS server detection"
+description: |
+  Detects a Pi-hole ad-blocking DNS resolver from its answer to the CHAOS TXT query version.FTL, which returns the
+  FTL version string.
+
+  This check sends that query over UDP (and over TCP when UDP gets no answer) and reports the resolver when the reply
+  is a DNS response with an answer holding a version string, while the same query for a random name does not. Only
+  DNS queries are sent; nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [pi-hole, pihole, dns, ftl, detect]
+services: [domain]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build
+    action: script
+    store_as: q
+    code: |
+      let hdr = "000a01000001000000000000";
+      let tail = "00" + "00100003";
+      let n1 = "07" + hexstr("version") + "03" + hexstr("FTL") + tail;
+      let n2 = "07" + hexstr("version") + "06" + hexstr(rand_hex(3)) + tail;
+      #{ udp: hdr + n1, tcp: p16be((hdr + n1).len() / 2) + hdr + n1, cudp: hdr + n2, ctcp: p16be((hdr + n2).len() / 2) + hdr + n2 }
+
+  - id: init-u
+    action: set_var
+    var_name: u
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-t
+    action: set_var
+    var_name: t
+    var_value: {connected: false, response_hex: ""}
+
+  - id: init-cu
+    action: set_var
+    var_name: cu
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-ct
+    action: set_var
+    var_name: ct
+    var_value: {connected: false, response_hex: ""}
+
+  - id: probe-udp
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{q.udp}}"
+    timeout_secs: 4
+    store_as: u
+
+  - id: probe-tcp
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{q.tcp}}"
+    timeout_secs: 4
+    store_as: t
+    condition: "!u.responded"
+
+  - id: control-udp
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{q.cudp}}"
+    timeout_secs: 4
+    store_as: cu
+    condition: "u.responded"
+
+  - id: control-tcp
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{q.ctcp}}"
+    timeout_secs: 4
+    store_as: ct
+    condition: "!u.responded && t.connected"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ver = "^(..)*76(3.)+2e(3.)+";
+      let hs = [u.response_hex, cu.response_hex, t.response_hex, ct.response_hex];
+      let offs = [0, 0, 4, 4];
+      let flag = [false, false, false, false];
+      for i in 0..4 {
+        let h = hs[i];
+        let o = offs[i];
+        if type_of(h) == "string" && h.len() >= 24 + o {
+          if (u8(substr(h, 4 + o, 5 + o)) & 128) != 0 && u16be(substr(h, 12 + o, 15 + o)) >= 1 && ereg(ver, substr(h, 24 + o)) {
+            flag[i] = true;
+          }
+        }
+      }
+      let ok = false;
+      let via = "";
+      if u.responded && flag[0] {
+        ok = cu.responded && !flag[1];
+        via = "UDP";
+      } else if !u.responded && t.connected && flag[2] {
+        ok = ct.connected && type_of(ct.response_hex) == "string" && ct.response_hex.len() >= 12 && !flag[3];
+        via = "TCP";
+      }
+      #{ ok: ok, via: via }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Pi-hole DNS server detection"
+        description: "The DNS service answers the version.FTL query over {{v.via}} with a version string, as a Pi-hole resolver does."
+        remediation: "Restrict the resolver to the clients that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DNS reply to the CHAOS TXT query version.FTL (over {{v.via}}) carries a version string; the same query for a random name does not"
+      stop: true

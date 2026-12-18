@@ -8103,6 +8103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
 
+## pihole-dns-detect-mock
+- pi-hole/pihole-dns-detect
+
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
 
