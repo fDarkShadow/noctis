@@ -1,0 +1,10 @@
+---
+- name: "mailenable-http-detect — MailEnable web interface detection"
+  hosts: mailenable_detect
+  gather_facts: false
+  vars:
+    cve_id: "mailenable-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mailenable/mailenable-http-detect.yaml"
+  roles:
+    - common_docker

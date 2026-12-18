@@ -1,0 +1,146 @@
+# MailEnable web interface detection (no CVE)
+#
+# The MailEnable webmail login page (Mondo/lang/sys/login.aspx) and the MailEnable HTTP server banner identify a
+# reachable MailEnable mail server; exposing it aids fingerprinting.
+#
+# Detection (QoD 70, read-only): GET /Mondo/lang/sys/login.aspx (also under /mewebmail, /mail and /webmail) must
+# return HTTP 200 with a "<title>MailEnable" page holding the "login_panel" element, while a random absent path under
+# the same directory does not carry that title. Otherwise GET / must carry a Server header starting with
+# "MailEnable-HTTP". Nothing is sent but read-only GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mailenable_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: afd6efb0-d942-4995-8141-4a07e5ef171d
+name: "MailEnable web interface detection"
+description: |
+  Detects a MailEnable mail server through its web interface.
+
+  This check requests the webmail login page /Mondo/lang/sys/login.aspx (also under /mewebmail, /mail and /webmail)
+  and reports the product when the reply is HTTP 200 and holds a MailEnable page title and the login panel, while a
+  request for a random absent path in the same directory does not. When no login page is found, the Server header
+  of the response to / is checked for the MailEnable-HTTP banner. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["mailenable", "mail", "webmail", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: false
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/mewebmail", "/mail", "/webmail"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/Mondo/lang/sys/login.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/Mondo/lang/sys/{{rnd.name}}.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>MailEnable") && b.contains("login_panel") && ctl.status > 0 && !c.contains("<title>MailEnable") }
+
+  - id: mark
+    action: set_var
+    var_name: found
+    var_value: true
+    condition: "v.ok"
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MailEnable web interface detection"
+        description: "The MailEnable webmail login page was served at {{dir}}/Mondo/lang/sys/login.aspx, while a random absent path was not: the product is reachable."
+        remediation: "Restrict access to the webmail interface to the networks that need it and keep MailEnable up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/Mondo/lang/sys/login.aspx returned HTTP 200 with a MailEnable title and the login panel; a random absent path did not"
+      stop: true
+
+  # No login page found: fall back to the HTTP server banner.
+  - id: init-h
+    action: set_var
+    var_name: h
+    var_value: {status: 0, headers: {}}
+    condition: "!found"
+    loop:
+      var: pass
+      over: ["once"]
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "!found"
+    store_as: h
+
+  - id: verdict-banner
+    action: script
+    store_as: hv
+    code: |
+      let s = if h.status > 0 && type_of(h.headers) == "map" && h.headers.contains("server") { h.headers["server"] } else { "" };
+      #{ ok: s.starts_with("MailEnable-HTTP"), server: s }
+
+  - id: report-banner
+    action: match
+    source: hv.ok
+    pattern: "^true$"
+    condition: "!found && hv.ok"
+    on_match:
+      finding:
+        title: "MailEnable web interface detection"
+        description: "The Server header of the response to / names the MailEnable HTTP server: the product is reachable."
+        remediation: "Restrict access to the webmail interface to the networks that need it and keep MailEnable up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header of the response to /: {{hv.server}}"
+      stop: true
