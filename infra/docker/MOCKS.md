@@ -3743,6 +3743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grafana-mock
 - grafana/CVE-2021-43798
 
+## grandstream-gxp-http-detect-mock
+- grandstream-gxp/grandstream-gxp-http-detect
+
 ## grandstream-gxp-mock
 - grandstream-gxp/grandstream-gxp-default-credentials
 
@@ -3760,6 +3763,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## graylog-default-credentials-mock
 - graylog/graylog-default-credentials
+
+## graylog-detect-mock
+- graylog/graylog-rest-api-detect
+- graylog/graylog-web-detect
 
 ## green-packet-router-mock
 - green-packet/green-packet-router-ping-command-injection
