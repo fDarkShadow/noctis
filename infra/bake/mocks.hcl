@@ -1940,6 +1940,7 @@ group "default" {
     "onecms-mock",
     "onehttpd-mock",
     "oneorzero-0886-mock",
+    "oneorzero-51549-mock",
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
@@ -20827,6 +20828,15 @@ target "oneorzero-0886-mock" {
   context    = "../docker/oneorzero-0886-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oneorzero-0886-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oneorzero-51549-mock" {
+  name       = "oneorzero-51549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oneorzero-51549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oneorzero-51549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
