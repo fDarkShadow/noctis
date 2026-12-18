@@ -1398,6 +1398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-server-mock
 - general/citrix-ica-server-detect
 
+## citrix-netscaler-detect-mock
+- netscaler/citrix-netscaler-detect
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 

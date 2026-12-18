@@ -1,0 +1,10 @@
+---
+- name: "citrix-netscaler-detect — Citrix NetScaler Gateway web interface exposed"
+  hosts: citrix_netscaler_detect
+  gather_facts: false
+  vars:
+    cve_id: "citrix-netscaler-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netscaler/citrix-netscaler-detect.yaml"
+  roles:
+    - common_docker
