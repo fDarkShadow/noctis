@@ -1321,6 +1321,7 @@ group "default" {
     "http-cookie-secure-attribute-mock",
     "http-php-backup-files-mock",
     "http-put-delete-mock",
+    "http-security-headers-inventory-mock",
     "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
@@ -15498,6 +15499,15 @@ target "http-put-delete-mock" {
   context    = "../docker/http-put-delete-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-put-delete-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-security-headers-inventory-mock" {
+  name       = "http-security-headers-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-security-headers-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-security-headers-inventory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
