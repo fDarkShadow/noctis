@@ -1,0 +1,98 @@
+# net2ftp — reflected XSS through the errormessage parameter of index.php (login_small state)
+#
+# index.php of net2ftp prints the errormessage parameter of the login_small state into its page without encoding, so a
+# script element in it is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests), under the web root, /net2ftp and /ftp:
+#   1. GET <dir>/index.php?state=login_small&errormessage=<script>noctis<random></script> must answer 200, be a net2ftp
+#      page and contain the script element verbatim.
+#   2. Control: the same query sent to a random .php script of the same folder must NOT be reflected, so servers that
+#      echo the query string of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/net2ftp_34440.nasl (GPL-2.0-only).
+# Improvements over the NVT: a random token instead of document.cookie, several install folders without a prior
+# detection step, a net2ftp product check and the control request.
+uid: 4e5265ea-7562-49e1-a051-ab32ccf97727
+name: "net2ftp errormessage parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the errormessage parameter of net2ftp's index.php (login_small
+  state).
+
+  For the web root, /net2ftp and /ftp, the test requests index.php with an errormessage value that is a script element
+  carrying a random token, and reports the vulnerability when the reply is a 200 that is a net2ftp page and contains
+  the element unescaped. A control request sends the same query to a random .php script of the same folder; a server
+  that reflects it as well is only echoing the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [net2ftp, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>" + m + "</script>", enc: "%3Cscript%3E" + m + "%3C/script%3E", ctl: "noctis" + rand_hex(8) + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/net2ftp", "/ftp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?state=login_small&errormessage={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{sc.ctl}}?state=login_small&errormessage={{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(tolower(resp.body), "net2ftp") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "net2ftp errormessage parameter reflected XSS"
+        description: "A request to {{dir}}/index.php with a script element in the errormessage parameter returned the element unescaped on a net2ftp page (the same query sent to a random script was not reflected): the errormessage parameter is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Update net2ftp to a release that encodes the errormessage parameter, or restrict access to the installation."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?state=login_small&errormessage={{sc.enc}} returned the script element unescaped on a net2ftp page; the same query on a random .php script did not"
+      stop: true

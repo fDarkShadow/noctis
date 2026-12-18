@@ -1,0 +1,10 @@
+---
+- name: "login-small-errormessage-xss — net2ftp index.php errormessage reflected cross-site scripting"
+  hosts: n2f_xss
+  gather_facts: false
+  vars:
+    cve_id: "login-small-errormessage-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/net2ftp/login-small-errormessage-xss.yaml"
+  roles:
+    - common_docker

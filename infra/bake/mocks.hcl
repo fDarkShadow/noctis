@@ -93,6 +93,7 @@ group "default" {
     "alienvault-ossim-tele-compress-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
+    "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
     "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
@@ -180,6 +181,7 @@ group "default" {
     "aspupload-mock",
     "assesi-cms-mock",
     "asterisk-2536-mock",
+    "asterisk-guest-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-1437-mock",
@@ -599,6 +601,7 @@ group "default" {
     "dbman-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
+    "dd-wrt-info-live-mock",
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
@@ -1279,6 +1282,7 @@ group "default" {
     "jetty-webinf-mock",
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
+    "jibble-web-server-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -1787,6 +1791,7 @@ group "default" {
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
+    "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
@@ -2272,6 +2277,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
+    "pithcms-lfi-mock",
     "pivot-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
@@ -2575,6 +2581,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "siteframe-search-xss-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
@@ -2806,6 +2813,7 @@ group "default" {
     "thttpd-4490-mock",
     "thttpd-mock",
     "tiandy-ipcam-mock",
+    "tickets-cad-guest-tables-mock",
     "tiger-dms-mock",
     "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
@@ -2825,6 +2833,7 @@ group "default" {
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
     "tls-crime-mock",
+    "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
@@ -4280,6 +4289,15 @@ target "allegro-rompager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "allocpsa-sessid-xss-mock" {
+  name       = "allocpsa-sessid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allocpsa-sessid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allocpsa-sessid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "allwebmenus-mock" {
   name       = "allwebmenus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5056,6 +5074,14 @@ target "asterisk-2536-mock" {
   context    = "../docker/asterisk-2536-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asterisk-2536-mock:${variant}"]
+}
+
+target "asterisk-guest-mock" {
+  name       = "asterisk-guest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asterisk-guest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asterisk-guest-mock:${variant}"]
 }
 
 target "astium-mock" {
@@ -8810,6 +8836,15 @@ target "dcshop-mock" {
   context    = "../docker/dcshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dcshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dd-wrt-info-live-mock" {
+  name       = "dd-wrt-info-live-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dd-wrt-info-live-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dd-wrt-info-live-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14899,6 +14934,15 @@ target "jhttpd-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jibble-web-server-mock" {
+  name       = "jibble-web-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jibble-web-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jibble-web-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jira-8442-mock" {
   name       = "jira-8442-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19446,6 +19490,15 @@ target "nessus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "net2ftp-errormessage-xss-mock" {
+  name       = "net2ftp-errormessage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net2ftp-errormessage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net2ftp-errormessage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "net2ftp-mock" {
   name       = "net2ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23796,6 +23849,15 @@ target "pirelli-age-mb-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pithcms-lfi-mock" {
+  name       = "pithcms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pithcms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pithcms-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pivot-mock" {
   name       = "pivot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26498,6 +26560,15 @@ target "siteengine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siteframe-search-xss-mock" {
+  name       = "siteframe-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteframe-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteframe-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitemagic-smtpl-traversal-mock" {
   name       = "sitemagic-smtpl-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28560,6 +28631,15 @@ target "tiandy-ipcam-mock" {
   tags       = ["noctis/tiandy-ipcam-mock:${variant}"]
 }
 
+target "tickets-cad-guest-tables-mock" {
+  name       = "tickets-cad-guest-tables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tickets-cad-guest-tables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tickets-cad-guest-tables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tiger-dms-mock" {
   name       = "tiger-dms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28728,6 +28808,15 @@ target "tls-crime-mock" {
   context    = "../docker/tls-crime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-crime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-dh-weak-group-mock" {
+  name       = "tls-dh-weak-group-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-dh-weak-group-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-dh-weak-group-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

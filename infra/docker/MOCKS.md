@@ -289,6 +289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allocpsa-sessid-xss-mock
+- allocpsa/allocpsa-login-sessid-xss
+
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
@@ -558,6 +561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
+
+## asterisk-guest-mock
+- asterisk/asterisk-sip-guest-access
 
 ## astium-mock
 - astium/CVE-2013-10043
@@ -1848,6 +1854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dcshop-mock
 - dcshop/CVE-2001-0821
+
+## dd-wrt-info-live-mock
+- dd-wrt/dd-wrt-info-live-disclosure
 
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
@@ -3972,6 +3981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jhttpd-traversal-mock
 - jhttpd/jhttpd-directory-traversal
 
+## jibble-web-server-mock
+- jibble-web-server/jibble-web-server-1-0
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 
@@ -5517,6 +5529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## net2ftp-errormessage-xss-mock
+- net2ftp/login-small-errormessage-xss
+
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
@@ -7009,6 +7024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
 
+## pithcms-lfi-mock
+- pithcms/pithcms-oldnews-reader-lang-lfi
+
 ## pivot-mock
 - pivot/pivot-module-db-rfi
 
@@ -7956,6 +7974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteengine-mock
 - siteengine/CVE-2010-4357
 
+## siteframe-search-xss-mock
+- siteframe/siteframe-search-xss
+
 ## sitemagic-smtpl-traversal-mock
 - sitemagic-cms/sitemagic-smtpl-traversal
 
@@ -8672,6 +8693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiandy-ipcam-mock
 - tiandy-ipcam/CVE-2017-15236
 
+## tickets-cad-guest-tables-mock
+- tickets-cad/tickets-cad-guest-tables-disclosure
+
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
@@ -8728,6 +8752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tls-crime-mock
 - general/tls-crime
+
+## tls-dh-weak-group-mock
+- general/tls-dh-weak-group
 
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
