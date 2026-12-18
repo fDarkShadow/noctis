@@ -864,6 +864,7 @@ group "default" {
     "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-ajaxfbs-mock",
+    "dotnetnuke-detect-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
@@ -922,6 +923,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edutrac-mock",
+    "efi-fiery-detect-mock",
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-crossword-xss-mock",
@@ -956,6 +958,7 @@ group "default" {
     "emby-win-traversal-mock",
     "emc-cta-mock",
     "emc-esrs-detect-mock",
+    "emc-mr-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
@@ -11371,6 +11374,15 @@ target "dotnetnuke-ajaxfbs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotnetnuke-detect-mock" {
+  name       = "dotnetnuke-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotnetnuke-mock" {
   name       = "dotnetnuke-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11888,6 +11900,15 @@ target "edutrac-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "efi-fiery-detect-mock" {
+  name       = "efi-fiery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efi-fiery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efi-fiery-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "efront-1003-mock" {
   name       = "efront-1003-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12190,6 +12211,15 @@ target "emc-esrs-detect-mock" {
   context    = "../docker/emc-esrs-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-esrs-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emc-mr-detect-mock" {
+  name       = "emc-mr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-mr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-mr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
