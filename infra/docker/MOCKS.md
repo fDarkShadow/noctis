@@ -4510,6 +4510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipmux-2l-telnet-mock
 - ipmux-2l/default-telnet-credentials
 
+## ipp-detect-mock
+- ipp/ipp-detect
+
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
 
