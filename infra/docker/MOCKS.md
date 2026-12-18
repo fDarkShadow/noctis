@@ -1739,6 +1739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
+## codesys-detect-mock
+- codesys/codesys-tcp-detect
+
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
@@ -2495,6 +2498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dmxready-sdl-mock
 - dmxready/dmxready-secure-document-library-itemid-sqli
+
+## dnalims-detect-mock
+- dnalims/dnalims-detect
 
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
