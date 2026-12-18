@@ -1967,6 +1967,7 @@ group "default" {
     "mobileiron-mock",
     "mobotix-webcam-mock",
     "mod-rootme-mock",
+    "modbus-detect-mock",
     "modicon-m340-web-mock",
     "modula-9003-mock",
     "modx-4883-mock",
@@ -2005,6 +2006,7 @@ group "default" {
     "moxa-awk-detect-mock",
     "moxa-awk-mock",
     "moxa-edr-810-mock",
+    "moxa-edr-detect-mock",
     "moxa-edr-mock",
     "moxa-iologik-detect-mock",
     "moxa-mxview-detect-mock",
@@ -21358,6 +21360,14 @@ target "mod-rootme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modbus-detect-mock" {
+  name       = "modbus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modbus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modbus-detect-mock:${variant}"]
+}
+
 target "modicon-m340-web-mock" {
   name       = "modicon-m340-web-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21695,6 +21705,15 @@ target "moxa-edr-810-mock" {
   context    = "../docker/moxa-edr-810-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-810-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-detect-mock" {
+  name       = "moxa-edr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

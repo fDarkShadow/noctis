@@ -1,0 +1,132 @@
+# Modbus/TCP service exposed (TCP 502)
+#
+# Modbus/TCP is the unauthenticated industrial protocol used by PLCs, RTUs, drives and gateways. Any host that can reach
+# TCP 502 can read, and with the write function codes change, the device's registers and coils.
+#
+# Detection (QoD 70, read-only): send the Modbus "Read Device Identification" request (function 0x2B, MEI type 0x0E,
+# basic category) with unit id 0, then 1, then 2 until one answers. The service is reported when the reply is either
+# a complete Read Device Identification response (valid MBAP header, function 0x2B, MEI 0x0E, at least one object) or
+# the 9-byte Modbus exception (function 0xAB) for that function. The vendor / product / revision objects of the
+# response are reported as evidence. Only this one read-only request is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_modbus_detect.nasl (GPL-2.0-only);
+# improvements: the MBAP protocol id and length fields are validated, so a service that echoes the request is not reported.
+uid: 5c287ca7-f2d3-4c4d-a9dc-54c75e08ea61
+name: "Modbus/TCP service exposed (TCP 502)"
+description: |
+  A Modbus/TCP service answers on a network port. Modbus has no authentication, so a PLC, RTU or gateway reachable
+  from the network can be read and, with the write function codes, changed by anyone.
+
+  This check sends a read-only Read Device Identification request (unit ids 0, 1 and 2 in turn) and reports the service
+  when the reply is a well-formed Read Device Identification response or the Modbus exception for that function. The
+  device identification objects found in the reply (for example vendor and product code) are included in the finding.
+  Nothing is written to the device.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [modbus, ics, scada, plc, exposure, detection]
+services: [mbap, modbus]
+ports: [502]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://modbus.org/specs.php"
+# Source: OpenVAS/Greenbone NASL gb_modbus_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: mb
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: unit0
+    action: tcp_send
+    handle: mb
+    condition: "conn.connected == true"
+    send_hex: "000000000005002b0e0100"
+    timeout_secs: 2
+    store_as: r0
+
+  - id: unit1
+    action: tcp_send
+    handle: mb
+    condition: "conn.connected == true && r0.responded == false"
+    send_hex: "000000000005012b0e0100"
+    timeout_secs: 2
+    store_as: r1
+
+  - id: unit2
+    action: tcp_send
+    handle: mb
+    condition: "conn.connected == true && r0.responded == false && r1.responded == false"
+    send_hex: "000000000005022b0e0100"
+    timeout_secs: 2
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: mb
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true"
+    store_as: info
+    code: |
+      let h = "";
+      if type_of(r0.response_hex) == "string" { h = tolower(r0.response_hex); }
+      else if type_of(r1.response_hex) == "string" { h = tolower(r1.response_hex); }
+      else if type_of(r2.response_hex) == "string" { h = tolower(r2.response_hex); }
+      let n = h.len() / 2;
+      let hdr_ok = n >= 9 && h.sub_string(4, 4) == "0000" && parse_int(h.sub_string(8, 4), 16) == n - 6;
+      let exc = hdr_ok && n == 9 && h.sub_string(14, 2) == "ab";
+      let full = false;
+      let objs = "";
+      if hdr_ok && n >= 17 && h.sub_string(14, 4) == "2b0e" {
+        let cnt = parse_int(h.sub_string(26, 2), 16);
+        let pos = 14;
+        let i = 0;
+        let good = cnt > 0;
+        while i < cnt && good {
+          if (pos + 2) * 2 > h.len() { good = false; }
+          else {
+            let id = parse_int(h.sub_string(pos * 2, 2), 16);
+            let l = parse_int(h.sub_string(pos * 2 + 2, 2), 16);
+            if (pos + 2 + l) * 2 > h.len() { good = false; }
+            else {
+              let v = ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(h.sub_string(pos * 2 + 4, l * 2))));
+              if id <= 2 { objs += (if objs == "" { "" } else { ", " }) + "object " + id.to_string() + ": " + v; }
+              pos += 2 + l;
+            }
+          }
+          i += 1;
+        }
+        full = good;
+      }
+      #{ ok: exc || full, kind: (if full { "device identification" } else { "exception" }), objects: objs }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "Modbus/TCP service exposed (TCP 502)"
+        description: "The TCP service answered a Modbus Read Device Identification request with a valid Modbus reply, so a Modbus/TCP device is reachable from the network without authentication."
+        remediation: "Restrict TCP 502 to the engineering stations and SCADA servers that need it, and do not expose industrial devices to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Modbus reply: {{info.kind}} {{info.objects}}"
