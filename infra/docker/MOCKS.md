@@ -7592,6 +7592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## peplink-balance-webadmin-mock
+- peplink-balance/peplink-balance-webadmin-detect
+
 ## perl-http-detect-mock
 - perl/perl-http-detect
 

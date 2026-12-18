@@ -2469,6 +2469,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "peplink-balance-webadmin-mock",
     "perl-http-detect-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
@@ -24191,6 +24192,7 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openbb-board-fid-xss-mock" {
@@ -25892,6 +25894,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "peplink-balance-webadmin-mock" {
+  name       = "peplink-balance-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/peplink-balance-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/peplink-balance-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "perl-http-detect-mock" {
