@@ -3579,6 +3579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geneko-confile-mock
 - geneko/confile-backup-disclosure
 
+## geneko-router-detect-mock
+- geneko/geneko-router-detect
+
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
