@@ -1119,6 +1119,7 @@ group "default" {
     "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
+    "freeswitch-event-socket-detect-mock",
     "freeswitch-http-detect-mock",
     "freeswitch-mock",
     "freeway-3739-mock",
@@ -1242,6 +1243,7 @@ group "default" {
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
+    "hcl-domino-detect-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
@@ -1263,6 +1265,7 @@ group "default" {
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
@@ -1302,6 +1305,7 @@ group "default" {
     "hp-sitescope-mock",
     "hp-smh-4111-mock",
     "hp-smh-mock",
+    "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
     "hpe-moonshot-provision-manager-detect-mock",
     "hpkp-hsts-on-http-mock",
@@ -13692,6 +13696,14 @@ target "freeswitch-19911-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeswitch-event-socket-detect-mock" {
+  name       = "freeswitch-event-socket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-event-socket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-event-socket-detect-mock:${variant}"]
+}
+
 target "freeswitch-http-detect-mock" {
   name       = "freeswitch-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14791,6 +14803,15 @@ target "hastymail-4542-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hcl-domino-detect-mock" {
+  name       = "hcl-domino-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hcl-domino-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hcl-domino-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "helpcenterlive-mock" {
   name       = "helpcenterlive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14977,6 +14998,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "honeywell-ip-camera-detect-mock" {
+  name       = "honeywell-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/honeywell-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/honeywell-ip-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15324,6 +15354,15 @@ target "hp-smh-mock" {
   context    = "../docker/hp-smh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-smh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-van-sdn-controller-detect-mock" {
+  name       = "hp-van-sdn-controller-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-van-sdn-controller-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-van-sdn-controller-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
