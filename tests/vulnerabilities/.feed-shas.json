@@ -2005,6 +2005,7 @@
   "netwin-webnews/CVE-2002-0290.yaml": "e803bf9e50ccb6d05eafbd6103d954af87cf28df3f6c1dd0898feb74a886cc88",
   "network-query-tool/CVE-2004-1964.yaml": "75e7a1cc9f82374f502915f8bf68d1359ba1ce65ab13f26255b4e2949d0d666c",
   "newscoop/CVE-2012-1935.yaml": "00740518881f2ed5894dda401d19605618b877a1e6f78e947cf2f1c2ee455913",
+  "newsportal/newsportal-post-newsgroups-xss.yaml": "eaf7f36fe2c2dbcdf25602262ca0860b7b4aa791120533b141735e37f6c8213c",
   "nextjs/CVE-2025-29927.yaml": "a2c2aadefb56db5b89d39943f5006c3ba011148ac833910d4a6e27ffd085c641",
   "nexxt/nexxt-router-cookie-auth-bypass.yaml": "e4116ce38ef7bf9e4f83f1ffe7e439466e7b67cdf48f239bc4c1b5a9e45c418f",
   "nforum/CVE-2009-0882.yaml": "9500b925cb1db0b3f7796725d847a47e06286b68e201f1fd1af4e1832075bef7",
