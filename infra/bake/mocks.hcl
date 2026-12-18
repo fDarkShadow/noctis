@@ -2738,6 +2738,7 @@ group "default" {
     "pulse-cms-mock",
     "pulse-secure-mock",
     "punbb-install-xss-mock",
+    "puppet-enterprise-detect-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -2779,6 +2780,7 @@ group "default" {
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
+    "rails-detect-mock",
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
@@ -2819,9 +2821,11 @@ group "default" {
     "revsense-mock",
     "rezervi-mock",
     "rhinos-mock",
+    "riak-http-mock",
     "riak-pb-detect-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
+    "riello-netman-204-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -2833,6 +2837,7 @@ group "default" {
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
+    "rockwell-micrologix-http-detect-mock",
     "rompager-rom0-mock",
     "room-juice-display-xss-mock",
     "roundcube-12641-mock",
@@ -28331,6 +28336,15 @@ target "punbb-install-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "puppet-enterprise-detect-mock" {
+  name       = "puppet-enterprise-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/puppet-enterprise-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/puppet-enterprise-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pwsphp-mock" {
   name       = "pwsphp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28697,6 +28711,15 @@ target "rails-3224-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rails-detect-mock" {
+  name       = "rails-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rails-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rails-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rails-mock" {
   name       = "rails-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29054,6 +29077,15 @@ target "rhinos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "riak-http-mock" {
+  name       = "riak-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riak-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riak-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "riak-pb-detect-mock" {
   name       = "riak-pb-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29077,6 +29109,15 @@ target "ricoh-printer-detect-mock" {
   context    = "../docker/ricoh-printer-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ricoh-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riello-netman-204-detect-mock" {
+  name       = "riello-netman-204-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29174,6 +29215,15 @@ target "rockmongo-mock" {
   context    = "../docker/rockmongo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockwell-micrologix-http-detect-mock" {
+  name       = "rockwell-micrologix-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockwell-micrologix-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockwell-micrologix-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
