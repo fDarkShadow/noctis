@@ -10785,6 +10785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
 
+## xaraya-detect-mock
+- xaraya/xaraya-detect
+
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
 
