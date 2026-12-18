@@ -273,6 +273,7 @@ group "default" {
     "axis-camera-mock",
     "axis-commerce-search-xss-mock",
     "axis-devices-default-credentials-mock",
+    "axis-devices-detection-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
@@ -293,6 +294,7 @@ group "default" {
     "barracuda-mock",
     "barracuda-waf-detect-mock",
     "barracuda-web-filter-detect-mock",
+    "bas-device-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -6033,6 +6035,15 @@ target "axis-devices-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis-devices-detection-mock" {
+  name       = "axis-devices-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-devices-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-devices-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis2-mock" {
   name       = "axis2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6208,6 +6219,15 @@ target "barracuda-web-filter-detect-mock" {
   context    = "../docker/barracuda-web-filter-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-web-filter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bas-device-detect-mock" {
+  name       = "bas-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bas-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bas-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

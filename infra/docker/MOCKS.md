@@ -848,6 +848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis-devices-default-credentials-mock
 - axis-camera/axis-devices-default-credentials
 
+## axis-devices-detection-mock
+- axis-camera/axis-devices-detection
+
 ## axis2-mock
 - axis2/CVE-2010-0219
 
@@ -910,6 +913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-web-filter-detect-mock
 - barracuda/barracuda-web-filter-detect
+
+## bas-device-detect-mock
+- ba-systems/bas-device-detect
 
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
