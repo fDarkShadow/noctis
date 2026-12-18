@@ -8308,6 +8308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prochatrooms-mock
 - prochatrooms/CVE-2008-6501
 
+## proconos-detect-mock
+- proconos/proconos-detect
+
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103
 
