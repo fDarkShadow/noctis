@@ -2218,6 +2218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 
+## dell-powerprotect-detect-mock
+- dell-powerprotect/dell-powerprotect-dd-detect
+
 ## delta-ups-daemon-exposed-mock
 - delta-ups/delta-ups-daemon-exposed
 
