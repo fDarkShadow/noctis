@@ -3774,6 +3774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 
+## greenbone-gos-detect-mock
+- greenbone-gos/greenbone-gos-detect
+
 ## greenbone-gsa-creds-mock
 - greenbone/gsa-default-credentials
 
