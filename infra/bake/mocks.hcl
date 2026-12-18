@@ -1665,6 +1665,7 @@ group "default" {
     "keene-kspx-xss-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-detect-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
@@ -18615,6 +18616,14 @@ target "kentico-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kentico-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerberos-detect-mock" {
+  name       = "kerberos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-detect-mock:${variant}"]
 }
 
 target "kerio-control-detect-mock" {

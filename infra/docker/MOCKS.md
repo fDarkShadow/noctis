@@ -5138,6 +5138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerberos-detect-mock
+- general/kerberos-kdc-detect-udp
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 

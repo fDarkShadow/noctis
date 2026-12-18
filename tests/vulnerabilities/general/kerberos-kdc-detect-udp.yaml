@@ -1,0 +1,76 @@
+# Kerberos KDC detection (UDP 88)
+#
+# A Kerberos KDC answers an AS-REQ (RFC 4120) with an AS-REP or, for an unknown principal or a missing pre-authentication,
+# a KRB-ERROR. The probe sends an AS-REQ for the made-up principal noctis@NOCTIS without pre-authentication data (the KDC
+# has nothing to authenticate, so it rejects it with KDC_ERR_C_PRINCIPAL_UNKNOWN / KDC_ERR_PREAUTH_REQUIRED or, on a
+# misconfigured realm, a similar error) and reports the service when the reply is a well-formed Kerberos v5 message: a
+# KRB-ERROR (APPLICATION 30) or AS-REP (APPLICATION 11) whose DER length covers exactly the datagram and whose first
+# fields are pvno 5 and the matching message type. No credentials are sent and no ticket is requested for a real account.
+#
+# Ported from OpenVAS/Greenbone NVT gb_kerberos_detect_udp.nasl (GPL-2.0-only); improvements: the reply is validated
+# structurally (DER length, pvno, message type) instead of being scanned byte by byte for a realm and server time.
+uid: 8bf8534d-74a0-4e93-a9a5-c9e3cdbadf6f
+name: "Kerberos KDC detected (UDP)"
+description: |
+  A service on a UDP port answers Kerberos version 5 requests: the host is a Kerberos key distribution center (KDC),
+  typically an Active Directory domain controller or an MIT / Heimdal KDC. An exposed KDC lets anyone enumerate valid
+  principals and request AS-REP material for accounts without pre-authentication, so knowing which hosts run one is part
+  of an exposure review.
+
+  The check sends an AS-REQ for a made-up principal without pre-authentication data and reports the service when the
+  reply is a Kerberos v5 KRB-ERROR or AS-REP message whose length is consistent. No credentials are used and no ticket
+  is issued.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [kerberos, kdc, udp, detection, exposure]
+services: [kerberos-sec, kerberos, kerberos5, krb5, kdc]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc4120"
+# Source: OpenVAS/Greenbone NASL gb_kerberos_detect_udp.nasl (GPL-2.0-only)
+
+steps:
+  - id: as-req
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 4
+    send_hex: "6a7d307ba103020105a20302010aa46f306da00703050050800010a1133011a003020101a10a30081b066e6f63746973a2081b064e4f43544953a31b3019a003020102a11230101b066b72627467741b064e4f43544953a511180f32303337303931333032343830355aa70602044e6f6374a80b3009020112020111020117"
+    store_as: r
+
+  # Reply: tag (7e KRB-ERROR / 6b AS-REP), DER length (short, 81 xx or 82 xx xx), SEQUENCE, [0] pvno 5, [1] msg-type.
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let n = strlen(h) / 2;
+      let hdr = 0;
+      let len = 0;
+      if n >= 12 {
+        let b = u8(substr(h, 2, 3));
+        if b < 128 { hdr = 2; len = b; }
+        else if b == 129 { hdr = 3; len = u8(substr(h, 4, 5)); }
+        else if b == 130 { hdr = 4; len = u16be(substr(h, 4, 7)); }
+      }
+      let kind = if ereg("^7e", h) { "krb-error" } else if ereg("^6b", h) { "as-rep" } else { "" };
+      let mt = if kind == "krb-error" { "a10302011e" } else { "a10302010b" };
+      let ok = kind != "" && hdr > 0 && len + hdr == n && n >= 12
+        && ereg("^30(..|81..|82....)a003020105" + mt, substr(h, hdr * 2, strlen(h) - 1));
+      #{ ok: if ok { "yes" } else { "no" }, kind: kind }
+
+  - id: report
+    action: match
+    condition: 'v.ok == "yes"'
+    source: v.ok
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "Kerberos KDC detected (UDP)"
+        description: "The UDP service answered a Kerberos AS-REQ with a well-formed Kerberos v5 message, so a Kerberos key distribution center is running on this port."
+        remediation: "Expose the KDC only to the clients that need it (filter UDP/TCP port 88 at the network boundary), require pre-authentication for every account and monitor AS-REQ failures."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Kerberos v5 {{v.kind}} reply to an AS-REQ for the principal noctis@NOCTIS"
