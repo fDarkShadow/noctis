@@ -1,0 +1,145 @@
+# SAP MaxDB database server detected (no CVE)
+#
+# SAP MaxDB (formerly SAP DB) listens on TCP 7210 with its x_server protocol. A client that opens a session with the
+# database manager program name "pdbmsrv" gets the program name back in the reply, and the follow-up dbm_version request
+# returns a text block with the server version.
+#
+# Detection (QoD 70, read-only): send the session request and require "pdbmsrv" in a reply that differs from the request
+# (an echoing service is not reported), then send the dbm_version request and require "VERSION" in its reply. Nothing is
+# executed or changed on the server: no login is attempted.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sap_maxdb_detect.nasl (GPL-2.0-only); same two requests as the original. Improvement:
+# a reply that merely repeats the request bytes is rejected (echo honeypots).
+uid: 7db6dd43-f917-4e3c-af10-3f2b80400b9e
+name: "SAP MaxDB database server detected"
+description: |
+  A SAP MaxDB database server is reachable on this TCP port. MaxDB answers its x_server session protocol to any client before authentication, and the version query returns the server version and build.
+
+  This check opens the connection, sends the database manager session request and the dbm_version request, and reports the service when the replies carry the "pdbmsrv" program name and a VERSION line with a version number, which is added to the evidence. No login is attempted and nothing is changed on the server.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [sap, maxdb, sapdb, database, detection, exposure, informational]
+services: [sapdb, maxdb]
+ports: [7210]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: init-a-late
+    action: set_var
+    var_name: a_late
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: init-b-late
+    action: set_var
+    var_name: b_late
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: open
+    action: tcp_open
+    handle: maxdb
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: conn
+
+  # x_server session request naming the database manager program (pdbmsrv).
+  - id: session
+    action: tcp_send
+    handle: maxdb
+    condition: "conn.connected == true"
+    send_hex: "5a000000035b000001000000ffffffff000004005a000000000242000409000000400000d03f00000040000070000000000700000004000000020000000300000749333433320004501c2a035201037201097064626d73727600"
+    timeout_secs: 5
+    store_as: a
+
+  - id: wait-a
+    action: sleep
+    duration_ms: 1500
+    condition: "conn.connected == true && a.responded == false"
+
+  - id: read-a
+    action: tcp_send
+    handle: maxdb
+    send: ""
+    timeout_secs: 3
+    condition: "conn.connected == true && a.responded == false"
+    store_as: a_late
+
+  - id: check-a
+    action: script
+    store_as: s1
+    code: |
+      let h = "";
+      if type_of(a.response_hex) == "string" { h += a.response_hex; }
+      if type_of(a_late.response_hex) == "string" { h += a_late.response_hex; }
+      h = tolower(h);
+      #{ ok: strlen(h) > 0 && stridx(h, "7064626d737276") >= 0 && stridx(h, "5a000000035b000001000000ffffffff000004005a000000000242000409000000400000d03f00000040000070000000000700000004000000020000000300000749333433320004501c2a035201037201097064626d73727600") < 0 }
+
+  # dbm_version request.
+  - id: version
+    action: tcp_send
+    handle: maxdb
+    condition: "s1.ok == true"
+    send_hex: "28000000033f000001000000c00b0000000004002800000064626d5f76657273696f6e2020202020"
+    timeout_secs: 5
+    store_as: b
+
+  - id: wait-b
+    action: sleep
+    duration_ms: 1500
+    condition: "s1.ok == true && b.responded == false"
+
+  - id: read-b
+    action: tcp_send
+    handle: maxdb
+    send: ""
+    timeout_secs: 3
+    condition: "s1.ok == true && b.responded == false"
+    store_as: b_late
+
+  - id: close
+    action: tcp_close
+    handle: maxdb
+
+  - id: verdict
+    action: script
+    condition: "s1.ok == true"
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(b.response_hex) == "string" { h += b.response_hex; }
+      if type_of(b_late.response_hex) == "string" { h += b_late.response_hex; }
+      h = tolower(h);
+      let t = "";
+      if type_of(b.response) == "string" { t += b.response; }
+      if type_of(b_late.response) == "string" { t += b_late.response; }
+      let m = eregmatch("VERSION +=+ *([0-9][0-9.]*)", t);
+      let ver = "unknown";
+      if type_of(m) == "array" && m.len() > 1 { ver = m[1]; }
+      let ok = stridx(h, "56455253494f4e") >= 0 && stridx(h, "6462645f76657273696f6e") < 0 && ver != "unknown";
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "s1.ok == true && v.ok"
+    on_match:
+      finding:
+        title: "SAP MaxDB database server detected"
+        description: "The TCP service answered the MaxDB x_server session request with the pdbmsrv program name and the dbm_version request with a VERSION line, so a SAP MaxDB database server is reachable without authentication."
+        remediation: "Restrict the MaxDB x_server port (7210) to the hosts that administer the database with a firewall, and keep MaxDB up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "MaxDB x_server answered the pdbmsrv session and dbm_version requests; version {{v.version}}"

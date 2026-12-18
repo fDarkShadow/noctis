@@ -8887,6 +8887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 
+## sap-maxdb-detect-mock
+- sap-maxdb/sap-maxdb-detect
+
 ## sap-message-server-detect-mock
 - sap-message-server/sap-message-server-detect
 

@@ -2887,6 +2887,7 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-maxdb-detect-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-rfc-interface-detect-mock",
@@ -29680,6 +29681,14 @@ target "sap-diag-detect-mock" {
   context    = "../docker/sap-diag-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
+}
+
+target "sap-maxdb-detect-mock" {
+  name       = "sap-maxdb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-maxdb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-maxdb-detect-mock:${variant}"]
 }
 
 target "sap-message-server-detect-mock" {
