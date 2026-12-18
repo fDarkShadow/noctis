@@ -782,6 +782,8 @@ group "default" {
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
+    "echo-service-tcp-mock",
+    "echo-service-udp-mock",
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
@@ -10499,6 +10501,22 @@ target "ecava-integraxor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ecava-integraxor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echo-service-tcp-mock" {
+  name       = "echo-service-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echo-service-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echo-service-tcp-mock:${variant}"]
+}
+
+target "echo-service-udp-mock" {
+  name       = "echo-service-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echo-service-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echo-service-udp-mock:${variant}"]
 }
 
 target "eclime-mock" {
