@@ -1,0 +1,10 @@
+---
+- name: "dlink-dap-detection — D-Link DAP/DHP access point web interface detection"
+  hosts: dap_detect
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dap-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dap/dlink-dap-detection.yaml"
+  roles:
+    - common_docker
