@@ -8863,6 +8863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
+## sangoma-sbc-detect-mock
+- sangoma-nsc/sangoma-sbc-detect
+
 ## santafox-mock
 - santafox/CVE-2010-3463
 
@@ -8871,6 +8874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
+
+## sap-diag-detect-mock
+- sap-diag/sap-diag-detect
 
 ## sap-management-console-detect-mock
 - sap-netweaver/sap-management-console-detect
@@ -8887,6 +8893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
+
+## sato-printer-http-detect-mock
+- sato-printers/sato-printer-http-detect
 
 ## sato-printers-default-credentials-mock
 - sato-printers/sato-printers-default-credentials
