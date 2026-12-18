@@ -373,6 +373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-3948-mock
 - amcrest/CVE-2019-3948
 
+## amcrest-detect-mock
+- amcrest/amcrest-ip-camera-detect
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -558,6 +561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arecont-vision-nvr-mock
 - arecont-vision/arecont-vision-nvr-no-admin
+
+## argosoft-detect-mock
+- argosoft-mail-server/argosoft-http-detect
 
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
@@ -1058,6 +1064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boltwire-2651-mock
 - boltwire/CVE-2013-2651
 
+## bonita-bpm-detect-mock
+- bonita/bonita-bpm-detect
+
 ## bonita-mock
 - bonita/CVE-2015-3897
 
@@ -1093,6 +1102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## broadlight-gateway-getconf-mock
 - broadlight-gateway/broadlight-gateway-getconf
+
+## brocade-fabricos-detect-mock
+- brocade-fabricos/brocade-fabricos-detect
 
 ## brother-1056-mock
 - brother/CVE-2015-1056
@@ -6335,6 +6347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
+
+## openmeetings-services-detect-mock
+- openmeetings/openmeetings-services-detect
 
 ## openmrs-mock
 - openmrs/CVE-2014-8071

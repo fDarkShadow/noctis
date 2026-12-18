@@ -1,0 +1,90 @@
+# Apache OpenMeetings web services list exposed — no CVE
+#
+# Apache OpenMeetings exposes the CXF service list page at /services/services, listing its SOAP and REST web services.
+#
+# Detection (QoD 70): GET /services/services must return all of these markers: "/services/services", "Service list". A control request for an absent
+# page must not return them, so servers that answer every path with the same content are not reported.
+# Two GET requests; nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL gb_apache_openmeetings_services_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.112074, GPL-2.0-only).
+# Difference: the control request for an absent page is required.
+uid: e4e941c5-4890-47f1-bb71-a0b7e4137585
+name: "Apache OpenMeetings web services list exposed"
+description: |
+  The CXF service list of Apache OpenMeetings is reachable at /services/services without authentication and lists the SOAP and REST web services of the server.
+
+  The test requests /services/services and reports the product when the response contains all of these markers: "/services/services", "Service list".
+  A request for an absent page must not return them, so servers that answer every path with the same
+  content are not reported. Nothing is written on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [openmeetings, apache, cxf, web-services, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://openmeetings.apache.org/"
+  # Greenbone/OpenVAS NASL gb_apache_openmeetings_services_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ nm: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/services/services"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{g.nm}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: 'page.status > 0 && type_of(page.body) == "string" && page.body.contains("/services/services") && page.body.contains("Service list")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ hit: page.status > 0 && (pb.contains("/services/services") && pb.contains("Service list")) && ctl.status > 0 && !cb.contains("/services/services") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Apache OpenMeetings web services list exposed"
+        description: "The page /services/services on port {{port}} identifies Apache OpenMeetings service list, while an absent page does not."
+        remediation: "Block /services/services from untrusted networks or disable the service listing of the web services."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /services/services on port {{port}} returned the Apache OpenMeetings service list page markers"
+      stop: true

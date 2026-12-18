@@ -121,6 +121,7 @@ group "default" {
     "amanda-udp-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
+    "amcrest-detect-mock",
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
@@ -181,6 +182,7 @@ group "default" {
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
+    "argosoft-detect-mock",
     "argus-dvr-mock",
     "ariadne-loader-xss-mock",
     "arkeia-appliance-58348-mock",
@@ -342,6 +344,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "boltwire-2651-mock",
+    "bonita-bpm-detect-mock",
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
@@ -354,6 +357,7 @@ group "default" {
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
+    "brocade-fabricos-detect-mock",
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
@@ -2054,6 +2058,7 @@ group "default" {
     "openmairie-openregistrecil-mock",
     "openmediavault-default-credentials-mock",
     "openmeetings-mock",
+    "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
     "opennms-mock",
@@ -4639,6 +4644,15 @@ target "amcrest-3948-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "amcrest-detect-mock" {
+  name       = "amcrest-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "amcrest-mock" {
   name       = "amcrest-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5172,6 +5186,15 @@ target "arecont-vision-nvr-mock" {
   context    = "../docker/arecont-vision-nvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arecont-vision-nvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "argosoft-detect-mock" {
+  name       = "argosoft-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/argosoft-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/argosoft-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6614,6 +6637,15 @@ target "boltwire-2651-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bonita-bpm-detect-mock" {
+  name       = "bonita-bpm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bonita-bpm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bonita-bpm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bonita-mock" {
   name       = "bonita-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6719,6 +6751,15 @@ target "broadlight-gateway-getconf-mock" {
   context    = "../docker/broadlight-gateway-getconf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brocade-fabricos-detect-mock" {
+  name       = "brocade-fabricos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brocade-fabricos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brocade-fabricos-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21925,6 +21966,15 @@ target "openmeetings-mock" {
   context    = "../docker/openmeetings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmeetings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmeetings-services-detect-mock" {
+  name       = "openmeetings-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmeetings-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmeetings-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
