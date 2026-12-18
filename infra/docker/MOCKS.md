@@ -8726,6 +8726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-crime-mock
 - general/tls-crime
 
+## tls-dh-weak-group-mock
+- general/tls-dh-weak-group
+
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
