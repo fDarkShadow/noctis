@@ -2738,6 +2738,7 @@ group "default" {
     "pulse-cms-mock",
     "pulse-secure-mock",
     "punbb-install-xss-mock",
+    "puppet-enterprise-detect-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -28327,6 +28328,15 @@ target "punbb-install-xss-mock" {
   context    = "../docker/punbb-install-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/punbb-install-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "puppet-enterprise-detect-mock" {
+  name       = "puppet-enterprise-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/puppet-enterprise-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/puppet-enterprise-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
