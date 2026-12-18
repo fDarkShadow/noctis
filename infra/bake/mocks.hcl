@@ -2965,6 +2965,7 @@ group "default" {
     "siemens-ip-camera-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
+    "siemens-simatic-s7-http-detect-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
@@ -30368,6 +30369,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-simatic-s7-http-detect-mock" {
+  name       = "siemens-simatic-s7-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-simatic-s7-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-simatic-s7-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
