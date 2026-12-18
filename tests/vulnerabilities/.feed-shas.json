@@ -162,6 +162,7 @@
   "apache-solr/CVE-2015-8796.yaml": "8485fd296065e127130adab869fb9049cba96638e688224d11fba96d0b5ccb99",
   "apache-tika/CVE-2015-3271.yaml": "e07f42d266d3554805056d6eb56776a56e27b807f8e38733d07fd21ff4d13ce7",
   "apache-tiles/CVE-2009-1275.yaml": "4f15574bd41d5c6e2e023166012e9406b9b0f97cb8109d001b4886ff11e1c47e",
+  "apache-wicket/apache-wicket-detect.yaml": "de97d49f57ec7d4fbe969080030760e01476764e87db8399567cf937c1822222",
   "apc-nmc/apc-nmc-telnet-default-credentials.yaml": "a0c2e52f6c5d2098cbac4cc8bff7aecb47c9f5d49f56744ec9dbcd84c8d048c1",
   "apc/apc-powerchute-contexthelp-response-splitting.yaml": "4057ab2a0818a89aac63ff0341fd36ac14345f6086b4b9faf72d0142627debbb",
   "apc/apc-ups-http-detect.yaml": "7a998a4bffddd307fdec8ea3a4d4a926ece546ade6b6a4b9432992c4733a826d",

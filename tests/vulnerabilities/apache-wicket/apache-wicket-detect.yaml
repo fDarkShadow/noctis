@@ -1,0 +1,97 @@
+# Apache Wicket web application exposed (no CVE)
+#
+# Apache Wicket example applications and Wicket-based pages announce themselves with a Wicket Examples title and an optional Wicket version in the page footer.
+#
+# Detection (QoD 70, read-only): GET <dir>/index.html (dir: root, /wicket-examples, /wicket/wicket-examples, /apache-wicket) must return HTTP 200 with
+# "<title>Wicket Examples</title>" or the "Wicket Version:" footer span. Control: a random absent path must
+# not carry any marker (a server answering every path with the page is not reported). Nothing is sent but GET
+# requests (at most five): one control, then one probe per directory.
+#
+# Ported from OpenVAS/Greenbone NASL gb_apache_wicket_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: bb98f35f-f298-4613-ba0e-223e9ef9260b
+name: "Apache Wicket web application exposed"
+description: |
+  An Apache Wicket web application (the Wicket examples) is reachable from the scanner, which identifies the framework and, when shown, its version to anyone on the network.
+
+  This check requests index.html at the root and under /wicket-examples, /wicket/wicket-examples and /apache-wicket, and reports the product when a reply is HTTP 200 and carries the Wicket Examples title or the Wicket version footer (the version is quoted when the page shows it), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["apache-wicket", "wicket", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-probe
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /index.html
+        - path: /wicket-examples/index.html
+        - path: /wicket/wicket-examples/index.html
+        - path: /apache-wicket/index.html
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let re = `<title>Wicket Examples</title>|class="version">\s*Wicket Version:`;
+      let m = eregmatch(re, b);
+      let ver = eregmatch(`class="version">\s*Wicket Version:.*>([0-9.A-Z-]+)</span>`, b);
+      let vs = if type_of(ver) == "array" && ver.len() > 1 { ver[1] } else { "unknown" };
+      #{ ok: r.status == 200 && type_of(m) == "array" && m.len() > 0 && ctl.status > 0 && !ereg(re, c), version: vs }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache Wicket web application exposed"
+        description: "{{item.path}} returned an Apache Wicket page, while a random absent path did not: the framework application is reachable."
+        remediation: "Remove the Wicket example applications from production servers and restrict access to the web application to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.path}} returned HTTP 200 with a Wicket marker (version: {{v.version}}); a random absent path did not"
+      stop: true
