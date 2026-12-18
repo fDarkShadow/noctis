@@ -2698,6 +2698,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-detect-mock",
+    "postgresql-ssl-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -27990,6 +27991,14 @@ target "postgresql-detect-mock" {
   context    = "../docker/postgresql-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgresql-detect-mock:${variant}"]
+}
+
+target "postgresql-ssl-detect-mock" {
+  name       = "postgresql-ssl-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-ssl-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-ssl-detect-mock:${variant}"]
 }
 
 target "postgresql-trust-mock" {
