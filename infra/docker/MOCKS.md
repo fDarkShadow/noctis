@@ -3947,6 +3947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-ggw-detect-mock
+- hp-printers/hp-ggw-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
