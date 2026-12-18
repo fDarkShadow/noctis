@@ -1,0 +1,91 @@
+# phpWebSite userpage page_id reflected cross-site scripting (no CVE, BID 49176)
+#
+# phpWebSite writes the "page_id" parameter of mod.php?mod=userpage into the page without escaping it.
+#
+# Detection (QoD 75, non-intrusive: GET requests), under the web root, /phpwebsite and /phpws:
+#   page_id carries an inert element with a random name (no script). The page must return it unescaped. A control
+#   request for an absent script in the same directory with the same parameter must not return it, so servers
+#   that echo every request are not reported. Nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_phpwebsite_49176.nasl (OID 1.3.6.1.4.1.25623.1.0.103212, GPL-2.0-only).
+# No CVE is assigned. Differences: a random inert element instead of a script element, the install directory
+# is probed from a list instead of taken from a prior detection, and the absent-script control is required.
+uid: 87fe32b1-b413-4408-9a8d-304e0ea332f3
+name: "phpWebSite userpage page_id reflected cross-site scripting"
+description: |
+  phpWebSite writes the page_id parameter of its userpage module into the response without escaping it, so
+  markup in the parameter is interpreted by the browser of whoever opens the link.
+
+  The test requests mod.php?mod=userpage under the web root, /phpwebsite and /phpws with page_id set to an
+  inert element with a random name, and reports the finding when the page returns that element unescaped.
+  The same parameter sent to an absent script in the directory must not be reflected, so servers that echo
+  every request are not reported. No script is sent and nothing is written.
+cves: []
+severity: low
+cvss: 2.6
+category: xss
+confidence_base: 0.30
+tags: [phpwebsite, cms, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://phpwebsite.appstate.edu/"
+  # Greenbone/OpenVAS NASL 2011/gb_phpwebsite_49176.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/phpwebsite", "/phpws"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: page
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/mod.php?mod=userpage&page_id=1<{{g.tok}}> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: page
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{g.tok}}.php?mod=userpage&page_id=1<{{g.tok}}> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: 'page.connected && stridx(page.banner, "<" + g.tok + ">") >= 0'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let mark = "<" + g.tok + ">";
+      let pb = if type_of(page.banner) == "string" { page.banner } else { "" };
+      let cb = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: page.connected && stridx(pb, "HTTP/1") == 0 && stridx(pb, mark) >= 0 && ctl.connected && stridx(cb, mark) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "phpWebSite userpage page_id reflected cross-site scripting"
+        description: "{{dir}}/mod.php?mod=userpage on port {{port}} returned an element sent in the page_id parameter unescaped, while an absent script did not reflect it."
+        remediation: "Apply the vendor update for phpWebSite or filter the page_id parameter of the userpage module."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/mod.php?mod=userpage on port {{port}} reflected an inert element of the page_id parameter unescaped"
+      stop: true
