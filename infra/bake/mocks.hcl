@@ -971,6 +971,7 @@ group "default" {
     "emule-mock",
     "energine-mock",
     "enigma2-mock",
+    "enip-detect-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -1137,6 +1138,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
+    "fxc-router-detect-mock",
     "galilery-index-d-traversal-mock",
     "gallarific-1326-mock",
     "gallery-mock",
@@ -12353,6 +12355,14 @@ target "enigma2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "enip-detect-mock" {
+  name       = "enip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enip-detect-mock:${variant}"]
+}
+
 target "eocms-index-theme-lfi-mock" {
   name       = "eocms-index-theme-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13833,6 +13843,15 @@ target "fxc-router-default-mock" {
   context    = "../docker/fxc-router-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fxc-router-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fxc-router-detect-mock" {
+  name       = "fxc-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fxc-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fxc-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
