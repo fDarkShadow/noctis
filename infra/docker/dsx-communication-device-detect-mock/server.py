@@ -9,7 +9,8 @@ DSX_DETECT_MODE
   netburner  generic "Your Authentication failed" 401 page + NetBurner logo GIF
   nologo   generic 401 page but no logo (must not be reported)
   patched  nothing served (404)
-  echo     every path answers the DSX 401 page (control must suppress it)
+  echo     every path answers 200 with the DSX page (the 401 requirement rejects it)
+  all401   every path answers the DSX 401 page (a whole-site realm: must be reported)
   partial  401 without markers (FP guard)
 """
 import os
@@ -43,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if MODE == "echo":
+            return self._send(200, DSX)
+        if MODE == "all401":
             return self._send(401, DSX)
         if path == "/INDEX.HTM":
             if MODE == "vuln":
