@@ -7499,6 +7499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## panos-gp-mock
 - panos/CVE-2026-0257
 
+## panos-http-detect-mock
+- panos/panos-http-detect
+
 ## panos-mock
 - panos/CVE-2024-3400
 

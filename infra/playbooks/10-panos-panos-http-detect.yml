@@ -1,0 +1,10 @@
+---
+- name: "panos-http-detect — Palo Alto PAN-OS device HTTP detection"
+  hosts: panos_detect
+  gather_facts: false
+  vars:
+    cve_id: "panos-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/panos/panos-http-detect.yaml"
+  roles:
+    - common_docker
