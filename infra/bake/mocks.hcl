@@ -747,6 +747,7 @@ group "default" {
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
+    "digitalisierungsbox-detect-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -760,6 +761,7 @@ group "default" {
     "diy-cms-mock",
     "dl-stats-mock",
     "dlguard-5115-mock",
+    "dlink-dap-detection-mock",
     "dlink-dap1320-mock",
     "dlink-dap1522-mock",
     "dlink-dap2020-mock",
@@ -914,6 +916,7 @@ group "default" {
     "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
+    "edirectory-dhost-detect-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edutrac-mock",
@@ -10318,6 +10321,15 @@ target "digital-watchdog-spectrum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "digitalisierungsbox-detect-mock" {
+  name       = "digitalisierungsbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digitalisierungsbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digitalisierungsbox-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "direct-connect-hub-mock" {
   name       = "direct-connect-hub-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10431,6 +10443,15 @@ target "dlguard-5115-mock" {
   context    = "../docker/dlguard-5115-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlguard-5115-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dap-detection-mock" {
+  name       = "dlink-dap-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11807,6 +11828,15 @@ target "edimax-router-mock" {
   context    = "../docker/edimax-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edimax-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edirectory-dhost-detect-mock" {
+  name       = "edirectory-dhost-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edirectory-dhost-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edirectory-dhost-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

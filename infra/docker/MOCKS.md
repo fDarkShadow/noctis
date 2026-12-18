@@ -2294,6 +2294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
 
+## digitalisierungsbox-detect-mock
+- digitalisierungsbox/digitalisierungsbox-detect
+
 ## direct-connect-hub-mock
 - general/direct-connect-hub
 
@@ -2334,6 +2337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlguard-5115-mock
 - dlguard/CVE-2011-5115
+
+## dlink-dap-detection-mock
+- dlink-dap/dlink-dap-detection
 
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
@@ -2805,6 +2811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edimax-router-mock
 - edimax/CVE-2004-1791
+
+## edirectory-dhost-detect-mock
+- novell-edirectory/edirectory-dhost-detect
 
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868
