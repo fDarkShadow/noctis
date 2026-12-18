@@ -1,0 +1,10 @@
+---
+- name: "huawei-ibmc-detect — Huawei iBMC web interface detection"
+  hosts: hibd_detect
+  gather_facts: false
+  vars:
+    cve_id: "huawei-ibmc-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/huawei-ibmc/huawei-ibmc-detect.yaml"
+  roles:
+    - common_docker
