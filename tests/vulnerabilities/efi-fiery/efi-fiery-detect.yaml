@@ -1,0 +1,120 @@
+# EFI Fiery WebTools detection — no CVE
+#
+# EFI Fiery print servers (digital front ends for production printers) expose the WebTools web interface. Current
+# releases serve it at /wt4/home (title "WebTools", footer logo id-footer-efi-logo); older ones at
+# /wt2parser.cgi?home_en (title "Webtools", an EFI copyright footer and a link to wt2parser.cgi?status_en.htm).
+#
+# Detection (QoD 70, read-only): GET /wt4/home with HTTP 200 carrying "<title>WebTools" and "id-footer-efi-logo";
+# otherwise GET /wt2parser.cgi?home_en with HTTP 200 carrying "<title>Webtools", the EFI copyright footer and
+# "wt2parser.cgi?status_en.htm". The printer name is extracted when shown. Control: a random absent path must not carry
+# the markers (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_efi_fiery_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirement and an absent-path control request.
+uid: 37804ccb-6506-40c0-a8d6-3bf5081db5af
+name: "EFI Fiery WebTools interface detected"
+description: |
+  The WebTools web interface of an EFI Fiery print server is reachable from the scanner. The page identifies the
+  product and the printer name, which shows that the print controller management interface is exposed to this network.
+
+  The test requests /wt4/home and reports the product when the reply is HTTP 200 with the WebTools title and the EFI
+  footer logo. When that page is absent it requests the legacy /wt2parser.cgi?home_en page and requires the legacy
+  title, the EFI copyright footer and the status page link. A request for a random absent path must not carry the
+  markers. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [efi, fiery, webtools, printer, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.fiery.com/"
+  # Greenbone/OpenVAS NASL gb_efi_fiery_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: wt4
+    action: http_request
+    method: GET
+    path: "/wt4/home"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: legacy
+    action: http_request
+    method: GET
+    path: "/wt2parser.cgi?home_en"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let la = if type_of(a.body) == "string" { a.body } else { "" };
+      let ll = if type_of(l.body) == "string" { l.body } else { "" };
+      let lc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let is_a = a.status == 200 && la.contains("<title>WebTools") && la.contains("id-footer-efi-logo");
+      let is_l = l.status == 200 && ll.contains("<title>Webtools") && ll.contains("<span class=\"footertext\">&copy; EFI") && ll.contains("wt2parser.cgi?status_en.htm");
+      let ctl_clean = ctl.status > 0 && !ereg("(?i)<title>WebTools|id-footer-efi-logo|wt2parser\\.cgi", lc);
+      let src = if is_a { la } else { ll };
+      let m = eregmatch("<td class=\"printer-name\">([^<]+)", src);
+      let n = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
+      if n == "" {
+        let m2 = eregmatch("\"version-name\">([^<]+)<", src);
+        if type_of(m2) == "array" && m2.len() > 1 { n = m2[1]; }
+      }
+      #{ ok: (is_a || is_l) && ctl_clean, via: if is_a { "/wt4/home" } else { "/wt2parser.cgi?home_en" }, name: if n == "" { "unknown" } else { n } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EFI Fiery WebTools interface detected"
+        description: "The WebTools page of an EFI Fiery print server answered with its title and EFI footer, while a random absent path did not: the management interface is reachable."
+        remediation: "Restrict access to the Fiery WebTools interface to the print management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.via}} returned the EFI Fiery WebTools page (printer {{v.name}}) on port {{port}}"
+      stop: true
