@@ -1509,6 +1509,7 @@ group "default" {
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
+    "jenkins-autodiscovery-udp-mock",
     "jenkins-cli-mock",
     "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
@@ -1640,6 +1641,7 @@ group "default" {
     "joomla-zimbcomment-mock",
     "joostina-search-xss-mock",
     "jpgraph-mock",
+    "jquery-detect-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
     "jrun-1544-mock",
@@ -1650,6 +1652,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
+    "junos-space-detect-mock",
     "junos-web-login-mock",
     "jupyter-mock",
     "justaddcommerce-rtm-log-mock",
@@ -1668,6 +1671,7 @@ group "default" {
     "kentico-10068-mock",
     "kentico-mock",
     "kerberos-detect-mock",
+    "kerberos-tcp-detect-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
@@ -1707,6 +1711,7 @@ group "default" {
     "lantronix-mock",
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
+    "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
@@ -1720,6 +1725,7 @@ group "default" {
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
+    "libupnp-detect-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-detect-mock",
@@ -1753,6 +1759,7 @@ group "default" {
     "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
+    "live555-http-detect-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
@@ -1810,6 +1817,7 @@ group "default" {
     "mailreader-mock",
     "mailspect-login-xss-mock",
     "majordomo2-mock",
+    "mako-detect-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
@@ -17228,6 +17236,14 @@ target "jenkins-8103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jenkins-autodiscovery-udp-mock" {
+  name       = "jenkins-autodiscovery-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-autodiscovery-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-autodiscovery-udp-mock:${variant}"]
+}
+
 target "jenkins-cli-mock" {
   name       = "jenkins-cli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18403,6 +18419,15 @@ target "jpgraph-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jquery-detect-mock" {
+  name       = "jquery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jquery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jquery-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jquery-file-upload-mock" {
   name       = "jquery-file-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18489,6 +18514,15 @@ target "junos-space-default-credentials-mock" {
   context    = "../docker/junos-space-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/junos-space-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "junos-space-detect-mock" {
+  name       = "junos-space-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-space-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-space-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18650,6 +18684,14 @@ target "kerberos-detect-mock" {
   context    = "../docker/kerberos-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerberos-detect-mock:${variant}"]
+}
+
+target "kerberos-tcp-detect-mock" {
+  name       = "kerberos-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-tcp-detect-mock:${variant}"]
 }
 
 target "kerio-control-detect-mock" {
@@ -19001,6 +19043,15 @@ target "lantronix-webmanager-noauth-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "laravel-http-detect-mock" {
+  name       = "laravel-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laravel-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laravel-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "laravel-mock" {
   name       = "laravel-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19111,6 +19162,15 @@ target "lg-smart-ip-default-credentials-mock" {
   context    = "../docker/lg-smart-ip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "libupnp-detect-mock" {
+  name       = "libupnp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/libupnp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/libupnp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19407,6 +19467,15 @@ target "littlephpgallery-mock" {
   context    = "../docker/littlephpgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/littlephpgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "live555-http-detect-mock" {
+  name       = "live555-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/live555-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/live555-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19918,6 +19987,15 @@ target "majordomo2-mock" {
   context    = "../docker/majordomo2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/majordomo2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mako-detect-mock" {
+  name       = "mako-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mako-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mako-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

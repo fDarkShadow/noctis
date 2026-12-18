@@ -4664,6 +4664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-8103-mock
 - jenkins/CVE-2015-8103
 
+## jenkins-autodiscovery-udp-mock
+- jenkins/jenkins-autodiscovery-udp-detect
+
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
 
@@ -5063,6 +5066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
 
+## jquery-detect-mock
+- jquery/jquery-detect
+
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
@@ -5092,6 +5098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
+
+## junos-space-detect-mock
+- juniper-junos/junos-space-detect
 
 ## junos-web-login-mock
 - juniper-junos/junos-web-login-xss
@@ -5146,6 +5155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
+
+## kerberos-tcp-detect-mock
+- general/kerberos-kdc-detect-tcp
 
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
@@ -5266,6 +5278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 
+## laravel-http-detect-mock
+- laravel/laravel-http-detect
+
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
@@ -5305,6 +5320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## libupnp-detect-mock
+- libupnp/libupnp-detect
 
 ## libupnp-mock
 - libupnp/CVE-2016-6255
@@ -5404,6 +5422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
+
+## live555-http-detect-mock
+- live555/live555-http-detect
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148
@@ -5577,6 +5598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
+
+## mako-detect-mock
+- mako-server/mako-server-detect
 
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce

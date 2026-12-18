@@ -1,0 +1,85 @@
+# Juniper Junos Space login page exposed (no CVE)
+#
+# Detects the Juniper Junos Space network management platform from the login page of its web interface (/mainui/).
+#
+# Detection (QoD 70, read-only): GET /mainui/ must return HTTP 200 with "Junos Space Login</title>" and "j_username". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_juniper_junos_space_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 7150811d-6d1a-459d-81e7-146b8963889f
+name: "Juniper Junos Space login page exposed"
+description: |
+  Detects a Juniper Junos Space management server by its web login page.
+
+  This check requests /mainui/ and reports the product when the reply is HTTP 200 and carries "Junos Space Login</title>" and "j_username", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["juniper", "junos-space", "management", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/mainui/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Junos Space Login</title>") && b.contains("j_username") && ctl.status > 0 && !(c.contains("Junos Space Login</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Juniper Junos Space login page exposed"
+        description: "/mainui/ returned the Junos Space login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /mainui/ returned HTTP 200 with the Junos Space login markers; a random absent path did not"
+      stop: true

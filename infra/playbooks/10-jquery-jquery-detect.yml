@@ -1,0 +1,10 @@
+---
+- name: "jquery-detect — jQuery library detection"
+  hosts: jquery_detect
+  gather_facts: false
+  vars:
+    cve_id: "jquery-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jquery/jquery-detect.yaml"
+  roles:
+    - common_docker
