@@ -4020,6 +4020,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-saniq-hydra-mock
 - hp-saniq/CVE-2012-2986
 
+## hp-sim-detect-mock
+- hp-sim/hp-systems-insight-manager-detect
+
 ## hp-sim-mock
 - hp-sim/CVE-2010-3286
 

@@ -1,0 +1,65 @@
+# HP / HPE Systems Insight Manager web interface detected (no CVE)
+#
+# The HP / HPE Systems Insight Manager (SIM) web interface (default port 50000) serves a sign-in page that names the product.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 carrying either <title>HP(E) Systems Insight Manager with a signInTitle heading of the same name, the server-certificate hint of the sign-in page, or the Smart Card sign-in heading. Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hp_hpe_systems_insight_manager_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement; the NASL default port 50000 is scanned in addition to the discovered web services.
+uid: 04580939-9e8a-45ee-a852-ae7245e8a9c2
+name: "HP / HPE Systems Insight Manager web interface detected"
+description: |
+  The web interface of HP / HPE Systems Insight Manager is reachable from the scanner, which exposes the management console to this network.
+
+  This check requests / (also on port 50000) and reports the product when the reply is HTTP 200 with the Systems Insight Manager sign-in title and heading, the server-certificate hint, or the Smart Card sign-in heading. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["hp", "hpe", "systems-insight-manager", "sim", "detection", "informational"]
+services: [http, https]
+ports: [50000]
+author: noctis
+version: "1.0.0"
+
+steps:
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s0 = r0.status;
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let h0 = if r0.headers.contains("www-authenticate") { "" + r0.headers["www-authenticate"] } else { "" };
+      let ok0 = s0 == 200 && ((ereg(`<title>HPE? Systems? Insight Manager`, b0) && ereg(`signInTitle"><h[0-9]>HPE? Systems? Insight Manager`, b0)) || ereg(`<li>Obtain an exported HPE? Systems? Insight Manager server certificate file from the administrator\.</li>`, b0) || ereg(`<h[0-9]>Please insert your Smart Card and login to HPE? Systems? Insight Manager\.</h[0-9]></td>`, b0));
+      #{ ok: ok0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HP / HPE Systems Insight Manager web interface detected"
+        description: "The sign-in page of HP / HPE Systems Insight Manager was served: the management console is reachable."
+        remediation: "Restrict access to the Systems Insight Manager console to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the HP / HPE Systems Insight Manager sign-in page"
+      stop: true
