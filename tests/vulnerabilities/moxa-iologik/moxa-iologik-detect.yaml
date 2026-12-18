@@ -72,8 +72,8 @@ steps:
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let echoed = ctl.status == 200 && cb == b;
       let ok = r.status > 0 && ctl.status > 0 && tolower(h).contains("iologik web server") && !echoed;
-      let mo = eregmatch("Model Name</TD>.*(E[0-9]{4})</TD>", b);
-      let ver = eregmatch("Firmware Version</TD>.*V([0-9.]+)( Build([0-9]+))?", b);
+      let mo = eregmatch("(?s)Model Name</TD>.*(E[0-9]{4})</TD>", b);
+      let ver = eregmatch("(?s)Firmware Version</TD>.*V([0-9.]+)( Build([0-9]+))?", b);
       let model = if type_of(mo) == "array" && mo.len() > 1 { mo[1] } else { "unknown" };
       let version = if type_of(ver) == "array" && ver.len() > 1 { ver[1] } else { "unknown" };
       #{ ok: ok, model: model, version: version }
