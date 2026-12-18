@@ -1,0 +1,10 @@
+---
+- name: "appweb-ejs-path-xss — Embedthis Appweb Ejscript XSS"
+  hosts: appweb_grp
+  gather_facts: false
+  vars:
+    cve_id: "appweb-ejs-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mbedthis-appweb/appweb-ejs-path-xss.yaml"
+  roles:
+    - common_docker
