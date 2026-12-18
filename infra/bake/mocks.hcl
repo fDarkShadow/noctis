@@ -2012,6 +2012,7 @@ group "default" {
     "moxa-edr-mock",
     "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
+    "moxa-mgate-detect-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -2064,6 +2065,7 @@ group "default" {
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
+    "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "mysqldumper-sql-php-mock",
@@ -2110,6 +2112,7 @@ group "default" {
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
+    "netgear-dgnd3700-detect-mock",
     "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
@@ -21768,6 +21771,15 @@ target "moxa-iologik-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moxa-mgate-detect-mock" {
+  name       = "moxa-mgate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mgate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mgate-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moxa-mxview-detect-mock" {
   name       = "moxa-mxview-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22232,6 +22244,15 @@ target "myserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mysql-enterprise-monitor-detect-mock" {
+  name       = "mysql-enterprise-monitor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-enterprise-monitor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-enterprise-monitor-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mysql-mock" {
   name       = "mysql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22640,6 +22661,15 @@ target "netgear-dgn2200-detect-mock" {
   context    = "../docker/netgear-dgn2200-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-dgnd3700-detect-mock" {
+  name       = "netgear-dgnd3700-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgnd3700-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgnd3700-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

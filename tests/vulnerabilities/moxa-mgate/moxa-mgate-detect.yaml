@@ -1,0 +1,85 @@
+# Moxa MGate gateway web console detection (no CVE)
+#
+# Fingerprints the web console overview page of Moxa MGate protocol gateways.
+#
+# Detection (QoD 70, read-only): GET /Overview.html must return HTTP 200 with either the "Welcome to MGate ... web console" banner plus the Overview title, or the "&nbsp;MGate&nbsp;" label. Control: a random absent path must
+# not mention MGate (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_moxa_mgate_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 58185ffe-1d7d-4322-8a3e-761c52886b72
+name: "Moxa MGate gateway web console detection"
+description: |
+  Detects the web console of a Moxa MGate industrial protocol gateway from its overview page.
+
+  This check requests /Overview.html and reports the product when the reply is HTTP 200 and carries either the MGate welcome banner with the Overview title or the MGate label, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["moxa", "mgate", "gateway", "ics", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Overview.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (ereg(">Welcome to MGate.*web console", b) && b.contains("<title>Overview</title>") || b.contains("&nbsp;MGate&nbsp;")) && ctl.status > 0 && !c.contains("MGate") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Moxa MGate gateway web console detection"
+        description: "/Overview.html returned the Moxa MGate overview page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Overview.html returned HTTP 200 with the Moxa MGate overview markers; a random absent path did not"
+      stop: true

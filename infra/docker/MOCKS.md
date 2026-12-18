@@ -6190,6 +6190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-iologik-detect-mock
 - moxa-iologik/moxa-iologik-detect
 
+## moxa-mgate-detect-mock
+- moxa-mgate/moxa-mgate-detect
+
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
 
@@ -6349,6 +6352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myserver-mock
 - myserver/myserver-dirlist-xss
 
+## mysql-enterprise-monitor-detect-mock
+- mysql-enterprise-monitor/mysql-enterprise-monitor-detect
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599
@@ -6490,6 +6496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgn2200-detect-mock
 - netgear-dgn2200/netgear-dgn2200-detect
+
+## netgear-dgnd3700-detect-mock
+- netgear-dgnd3700/netgear-dgnd3700-detect
 
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
