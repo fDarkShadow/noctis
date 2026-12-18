@@ -2353,6 +2353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-9517-mock
 - dlink-dcs/CVE-2014-9517
 
+## dlink-dcs-detect-mock
+- dlink-dcs/dlink-dcs-detect
+
 ## dlink-dcs-getconfig-mock
 - dlink-dcs/dlink-dcs-getconfig-auth-bypass
 
@@ -2432,6 +2435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl-15656-mock
 - dlink-dsl/CVE-2019-15656
+
+## dlink-dsl-detect-mock
+- dlink-dsl/dlink-dsl-detect
 
 ## dlink-dsl-password-cgi-auth-bypass-mock
 - dlink-dsl/dlink-dsl-password-cgi-auth-bypass
@@ -2785,6 +2791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ecoder-edit-mode-xss-mock
 - ecoder/ecoder-edit-mode-xss
 
+## edgecore-es3526xa-detect-mock
+- edgecore/edgecore-es3526xa-detect
+
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
 
@@ -2901,6 +2910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
+
+## emc-esrs-detect-mock
+- emc-esrs/emc-esrs-detect
 
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006

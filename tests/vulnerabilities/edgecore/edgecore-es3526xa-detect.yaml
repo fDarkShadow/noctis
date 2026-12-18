@@ -1,0 +1,70 @@
+# EdgeCore ES3526XA switch web manager detection — no CVE
+#
+# The web manager of an EdgeCore ES3526XA managed switch (SMC6128L2 firmware family) protects its root page with HTTP
+# Basic authentication and announces the realm "SMC6128L2" in the WWW-Authenticate header.
+#
+# Detection (QoD 70, read-only): GET / returns HTTP 401 with a WWW-Authenticate header naming Basic realm
+# "SMC6128L2" (case-insensitive). The realm string is device-specific, so a generic server that challenges every path
+# does not match. Nothing but one GET request is sent and no credentials are tried.
+#
+# Ported from OpenVAS/Greenbone NASL gb_edgecore_ES3526XA_manager_remote_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 401 requirement and parsing of the real header instead of the raw banner.
+uid: 5d0cc5ad-4cb2-4383-a93d-8c8f467b877b
+name: "EdgeCore ES3526XA web manager detected"
+description: |
+  The web manager of an EdgeCore ES3526XA managed switch is reachable from the scanner. The device challenges the
+  root page with HTTP Basic authentication under the realm "SMC6128L2", which identifies the switch management
+  interface and shows it is exposed to this network.
+
+  The test requests / and reports the switch when the reply is HTTP 401 and its WWW-Authenticate header names
+  Basic realm "SMC6128L2". No credentials are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [edgecore, es3526xa, smc, switch, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.edge-core.com/"
+  # Greenbone/OpenVAS NASL gb_edgecore_ES3526XA_manager_remote_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let auth = "";
+      if type_of(a.headers) == "map" && a.headers.contains("www-authenticate") { auth = "" + a.headers["www-authenticate"]; }
+      #{ ok: a.status == 401 && ereg("(?i)Basic realm=\"?SMC6128L2", auth), auth: auth }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EdgeCore ES3526XA web manager detected"
+        description: "The root page answered HTTP 401 with the Basic realm SMC6128L2, which identifies the EdgeCore ES3526XA web manager."
+        remediation: "Restrict access to the switch web manager to the management network and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 401 with WWW-Authenticate: {{v.auth}} on port {{port}}"
+      stop: true

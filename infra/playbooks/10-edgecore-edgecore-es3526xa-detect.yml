@@ -1,0 +1,10 @@
+---
+- name: "edgecore-es3526xa-detect — EdgeCore ES3526XA web manager detection"
+  hosts: egxd_detect
+  gather_facts: false
+  vars:
+    cve_id: "edgecore-es3526xa-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/edgecore/edgecore-es3526xa-detect.yaml"
+  roles:
+    - common_docker
