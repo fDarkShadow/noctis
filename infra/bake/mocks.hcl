@@ -3050,6 +3050,7 @@ group "default" {
     "snitz-forums-xff-mock",
     "snmp-mock",
     "snmpxdmid-mock",
+    "snom-http-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
@@ -3064,6 +3065,7 @@ group "default" {
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
+    "solarwinds-virtualization-manager-detect-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
     "sonexis-backup-mock",
@@ -3334,6 +3336,7 @@ group "default" {
     "tribiq-2727-mock",
     "tribisur-mock",
     "tridium-niagara-detect-mock",
+    "trihedral-vtscada-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -31149,6 +31152,15 @@ target "snmpxdmid-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "snom-http-mock" {
+  name       = "snom-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snom-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snom-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "snort-report-mock" {
   name       = "snort-report-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31272,6 +31284,15 @@ target "solarwinds-storage-manager-upload-mock" {
   context    = "../docker/solarwinds-storage-manager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-virtualization-manager-detect-mock" {
+  name       = "solarwinds-virtualization-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-virtualization-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-virtualization-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33690,6 +33711,15 @@ target "tridium-niagara-detect-mock" {
   context    = "../docker/tridium-niagara-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trihedral-vtscada-detect-mock" {
+  name       = "trihedral-vtscada-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trihedral-vtscada-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trihedral-vtscada-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
