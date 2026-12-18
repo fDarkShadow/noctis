@@ -872,6 +872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-mock
 - barracuda/CVE-2010-20109
 
+## barracuda-waf-detect-mock
+- barracuda/barracuda-waf-detect
+
 ## basilic-diff-mock
 - basilic/basilic-diff-php-command-injection
 

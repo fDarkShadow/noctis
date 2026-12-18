@@ -280,6 +280,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "barracuda-waf-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -6059,6 +6060,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barracuda-waf-detect-mock" {
+  name       = "barracuda-waf-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-waf-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-waf-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
