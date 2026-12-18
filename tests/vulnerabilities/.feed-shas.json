@@ -1257,6 +1257,7 @@
   "general/lmtp-detect.yaml": "01734705da4b01b591b219db30276ab6bf12cf1f661636af4d63d68aa137d0d0",
   "general/memcached-tcp-exposed.yaml": "35aa6a798ab53dc33358d6693f9c6db47f70e9a6df8623b680d3175a4f1ec607",
   "general/memcached-udp-exposed.yaml": "1748bfa4eb3679ccafdf505e4585087bc5624d34e219603d6a5077c6587b1524",
+  "general/modbus-detect.yaml": "28ac9ae0107d82e673c7a085511521e57ebca6e4c66f29b19ee39dd5690a6984",
   "general/mongodb-unauth.yaml": "2ea4e944ba5b62cd84b98f8bbb76494587338b94db5f44699513c24841e1546f",
   "general/mqtt-anonymous.yaml": "d53a634bab5effa82c02b49540fe7ed69e229af6bfe14b91fddc9f234820dc2c",
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
