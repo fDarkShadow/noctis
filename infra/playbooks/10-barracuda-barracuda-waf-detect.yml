@@ -1,0 +1,10 @@
+---
+- name: "barracuda-waf-detect — Barracuda Web Application Firewall Detection"
+  hosts: barracuda_waf_detect
+  gather_facts: false
+  vars:
+    cve_id: "barracuda-waf-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/barracuda/barracuda-waf-detect.yaml"
+  roles:
+    - common_docker
