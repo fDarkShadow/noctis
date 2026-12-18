@@ -1060,6 +1060,7 @@ group "default" {
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "finderview-api-callback-xss-mock",
+    "finderview-detect-mock",
     "finger-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
@@ -13142,6 +13143,15 @@ target "finderview-api-callback-xss-mock" {
   context    = "../docker/finderview-api-callback-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finderview-api-callback-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finderview-detect-mock" {
+  name       = "finderview-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finderview-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finderview-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

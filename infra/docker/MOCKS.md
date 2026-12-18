@@ -3282,6 +3282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
+## finderview-detect-mock
+- finderview/finderview-detect
+
 ## finger-mock
 - general/CVE-1999-0197
 - general/CVE-1999-0259
