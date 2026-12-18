@@ -1430,6 +1430,7 @@ group "default" {
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
+    "interchange-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
     "interscan-emanager-mock",
@@ -16497,6 +16498,15 @@ target "interactive-story-mock" {
   context    = "../docker/interactive-story-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interactive-story-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interchange-detect-mock" {
+  name       = "interchange-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interchange-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interchange-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
