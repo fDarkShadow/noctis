@@ -1489,6 +1489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
 
+## cisco-ise-detect-mock
+- cisco-ise/cisco-ise-login-detect
+
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
