@@ -1,0 +1,10 @@
+---
+- name: "hnap-detect — Home Network Administration Protocol (HNAP) detection"
+  hosts: hnap_detect
+  gather_facts: false
+  vars:
+    cve_id: "hnap-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hnap/hnap-detect.yaml"
+  roles:
+    - common_docker

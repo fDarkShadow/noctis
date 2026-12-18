@@ -3804,6 +3804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hisilicon-telnet-mock
 - hisilicon-encoder/CVE-2020-24218
 
+## hnap-detect-mock
+- hnap/hnap-detect
+
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 

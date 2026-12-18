@@ -1229,6 +1229,7 @@ group "default" {
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
+    "hnap-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
     "home-folder-ssh-mock",
@@ -14643,6 +14644,15 @@ target "hisilicon-telnet-mock" {
   context    = "../docker/hisilicon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hnap-detect-mock" {
+  name       = "hnap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hnap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hnap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
