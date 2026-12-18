@@ -2707,6 +2707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fckeditor-spellchecker-xss-mock
 - fckeditor/spellchecker-textinputs-xss
 
+## fckeditor-uploadtest-mock
+- fckeditor/uploadtest-html-exposed
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -6286,6 +6289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-categories-mock
 - oscommerce/oscommerce-categories-login-bypass
 
+## oscommerce-error-message-xss-mock
+- oscommerce/oscommerce-default-error-message-xss
+
 ## oscommerce-malware-mock
 - oscommerce/osc-injected-malware
 
@@ -7964,6 +7970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## skalinks-mock
 - skalinks/CVE-2009-0451
+
+## skull-splitter-guestbook-mock
+- skull-splitter-guestbook/skull-splitter-guestbook-html-injection-version
 
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
