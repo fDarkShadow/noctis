@@ -1,0 +1,91 @@
+# Tridium Niagara web interface detection (no CVE)
+#
+# The pre-login page of the Tridium Niagara web server loads the Niagara login script and key image, and the server identifies itself in its Server header.
+#
+# Detection (QoD 70, read-only): GET /prelogin must return HTTP 200 with either a Server header naming the Niagara Web Server or both the "login/loginN4.js" and "login/keys.png" references. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tridium_niagara_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 5f19cda7-bc5e-4030-aafc-5024cf9f43d2
+name: "Tridium Niagara web interface detection"
+description: |
+  Detects the web interface of a Tridium Niagara building automation controller.
+
+  This check requests /prelogin and reports the product when the reply is HTTP 200 and carries "login/loginN4.js" and "login/keys.png", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tridium", "niagara", "building-automation", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/prelogin"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hs = if type_of(r.headers) == "map" && "server" in r.headers { "" + r.headers["server"] } else { "" };
+      let hc = if type_of(ctl.headers) == "map" && "server" in ctl.headers { "" + ctl.headers["server"] } else { "" };
+      let ks = [];
+      for pair in [[b, hs], [c, hc]] {
+        ks.push(pair[1].contains("Niagara Web Server/") || (pair[0].contains("login/loginN4.js") && pair[0].contains("login/keys.png")));
+      }
+      #{ ok: r.status == 200 && ks[0] && ctl.status > 0 && !ks[1] }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Tridium Niagara web interface detection"
+        description: "/prelogin returned the Tridium Niagara pre-login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /prelogin returned HTTP 200 with the Tridium Niagara pre-login markers; a random absent path did not"
+      stop: true

@@ -10212,6 +10212,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
+## tridium-niagara-detect-mock
+- tridium-niagara/tridium-niagara-detect
+
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
 

@@ -3522,6 +3522,7 @@
   "trendnet/tv-ip-ptcmd-rce.yaml": "226376d4da31f0ace972ac5957ab1598ade5884d5e382b4022b8426ea8dd5ebd",
   "tribiq/CVE-2011-2727.yaml": "193636698426092a03df1c134cec435292c45b2a173aebb112aba54778bc1df6",
   "tribisur/CVE-2010-0958.yaml": "87392f5c2058dfc34c46f4da40b31a1a013a3f9a1cb7bdabb906ee15c4b0b5d6",
+  "tridium-niagara/tridium-niagara-detect.yaml": "4cb68b633d19a4620f8770a8fa4d28a9091ebe36bc9b29e76a1b7b0ec8784d6c",
   "tripwire-webpages/tripwire-webpages-detect.yaml": "811766575aaf84b0df8d15c74bd7466cfc83a5b69295d32cfd9f6560a6dd3145",
   "trombinoscope/CVE-2012-4282.yaml": "9a92d6873c613e77d4f1a457eee9a033bc4cfd59b73a112cc24ba2d92802b0b0",
   "truc/CVE-2010-1095.yaml": "b5402a791bbaaf6d5a58aec72897f8cffab348cbec5dfa3d7b6bfcdabce634cc",
