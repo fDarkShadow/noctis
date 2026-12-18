@@ -1496,6 +1496,7 @@ group "default" {
     "jaow-add-ons-mock",
     "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
+    "java-rmi-detect-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -17228,6 +17229,14 @@ target "jasig-cas-openid-username-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jasig-cas-openid-username-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "java-rmi-detect-mock" {
+  name       = "java-rmi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/java-rmi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/java-rmi-detect-mock:${variant}"]
 }
 
 target "java-rmi-mock" {
