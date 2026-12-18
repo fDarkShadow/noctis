@@ -1,0 +1,107 @@
+# EGD (Entropy Gathering Daemon) exposed
+#
+# An EGD socket served over TCP (default port 8000) hands random bytes to any client that connects. Reachable from the
+# network it lets a remote party drain the host's entropy pool, and it is a legacy service that is rarely needed.
+#
+# Detection (QoD 70, read-only): two short connections, as the EGD protocol defines. Command 0x00 (get entropy count)
+# must be answered with exactly 4 bytes; command 0x01 with length 7 (read up to 7 bytes, non-blocking) must be answered
+# with a length byte n <= 7 followed by exactly n bytes. Any other reply shape is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT egd_detect.nasl (GPL-2.0-only).
+# Improvement over the NVT: it only checks that the reply to the read is n+1 bytes long for any n; this feed also
+# requires n <= 7 (the number of bytes asked for), which an arbitrary service echoing data does not satisfy.
+uid: df60bb2d-89d9-44c8-b7bc-5c07819240cc
+name: "EGD (Entropy Gathering Daemon) running"
+description: |
+  Detects an Entropy Gathering Daemon (EGD) listening on a TCP port, by default 8000.
+
+  The test opens a connection and sends the single byte 0x00 (entropy count request), which EGD answers with a 4-byte
+  big-endian number. It then opens a second connection and sends 0x01 0x07 (read up to 7 bytes without blocking), which
+  EGD answers with a length byte n (at most 7) followed by exactly n bytes of random data. The service is reported only
+  when both replies have that exact shape. The random bytes are not stored or reported.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [egd, entropy, exposure, legacy]
+services: [egd]
+ports: [8000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.lothar.com/tech/crypto/"
+  - "OpenVAS/Greenbone NASL egd_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: count
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init2
+    action: set_var
+    var_name: rd
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open-count
+    action: tcp_open
+    port: "{{port}}"
+    handle: egd1
+    tls: false
+    timeout_secs: 5
+    store_as: c1
+
+  - id: ask-count
+    action: tcp_send
+    handle: egd1
+    send_hex: "00"
+    condition: "c1.connected == true"
+    timeout_secs: 5
+    store_as: count
+
+  - id: close-count
+    action: tcp_close
+    handle: egd1
+
+  - id: open-read
+    action: tcp_open
+    port: "{{port}}"
+    handle: egd2
+    tls: false
+    timeout_secs: 5
+    store_as: c2
+    condition: "count.responded == true && strlen(count.response_hex) == 8"
+
+  - id: ask-read
+    action: tcp_send
+    handle: egd2
+    send_hex: "0107"
+    condition: "count.responded == true && strlen(count.response_hex) == 8 && c2.connected == true"
+    timeout_secs: 5
+    store_as: rd
+
+  - id: close-read
+    action: tcp_close
+    handle: egd2
+
+  - id: verdict
+    action: script
+    store_as: ok
+    code: |
+      let h = if type_of(rd.response_hex) == "string" { rd.response_hex } else { "" };
+      let n = if strlen(h) >= 2 { u8(substr(h, 0, 1)) } else { 255 };
+      rd.responded == true && n <= 7 && strlen(h) == 2 * (n + 1)
+
+  - id: finding
+    action: match
+    source: count.response_hex
+    pattern: "^[0-9a-f]{8}$"
+    condition: "ok"
+    on_match:
+      finding:
+        title: "EGD (Entropy Gathering Daemon) running"
+        description: "The port answered the EGD entropy-count and entropy-read commands with correctly framed replies: an Entropy Gathering Daemon is reachable and hands out random bytes to any client."
+        remediation: "Do not expose EGD on the network: bind it to a local socket or restrict TCP port 8000 to trusted hosts, or use the kernel random device instead."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "EGD entropy count reply on port {{port}}: {{count.response_hex}}, read reply length {{rd.length}} byte(s)"

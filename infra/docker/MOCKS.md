@@ -1924,6 +1924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dbman-mock
 - dbman/CVE-2000-0381
 
+## dcerpc-epmapper-mock
+- general/dcerpc-endpoint-mapper
+
 ## dcp-portal-2511-mock
 - dcp-portal/CVE-2004-2511
 
@@ -2524,6 +2527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
+
+## egd-mock
+- general/egd-service
 
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
