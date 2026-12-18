@@ -4380,6 +4380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## infoblox-netmri-mock
 - infoblox-netmri/CVE-2014-3418
 
+## informix-detect-mock
+- informix/ibm-informix-detect
+
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
@@ -4412,6 +4415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## intel-amt-5689-mock
 - intel-amt/CVE-2017-5689
+
+## intel-me-detect-mock
+- intel-me/intel-me-detect
 
 ## intelbras-ncloud-detect-mock
 - intelbras/intelbras-ncloud-detect
@@ -5132,6 +5138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerberos-detect-mock
+- general/kerberos-kdc-detect-udp
+
 ## kerio-control-detect-mock
 - kerio-control/kerio-control-detect
 
@@ -5287,6 +5296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## liebert-intellislot-mock
 - liebert-intellislot/CVE-2018-12922
+
+## liferay-detect-mock
+- liferay/liferay-detect
 
 ## liferay-mock
 - liferay/CVE-2020-7961
@@ -8501,6 +8513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## scrutinizer-mock
 - scrutinizer/CVE-2012-2962
 - scrutinizer/scrutinizer-uploader-file-upload
+
+## seagate-blackarmor-detect-mock
+- seagate-blackarmor/seagate-blackarmor-detect
 
 ## seagate-blackarmor-mock
 - seagate-blackarmor/localjob-session-rce

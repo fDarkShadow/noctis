@@ -1,0 +1,65 @@
+# IBM Informix Dynamic Server detection (TCP 9088)
+#
+# An Informix database server answers the SQLI connection request of a client (a "sqlexec" login frame) with a
+# framed reply that repeats the client format flag "IEEEI" and names the server library "lsrvinfx". Nothing in the
+# request authenticates: the frame carries a dummy user name and the server rejects the login.
+#
+# Detection (QoD 70, read-only): send the login frame of the NASL (dummy user "VTTESTT") and require a reply whose
+# first big-endian 16-bit word equals the reply length and which contains "IEEEI" and "lsrvinfx". Also tried on the
+# usual Informix ports 9088, 1526 and 1530 whatever the discovered service name.
+#
+# Ported from OpenVAS/Greenbone NASL gb_informix_detect.nasl (GPL-2.0-only); the NASL retries the request up to three
+# times when nothing comes back, this feed waits for the reply once (10 s).
+uid: 1a0e13bf-5137-44d1-b179-f73341ab0b39
+name: "IBM Informix database server detection"
+description: |
+  An IBM Informix Dynamic Server database listener is reachable on this TCP port. Informix answers the SQLI login
+  frame of any client before authentication, which discloses the product to anyone who can reach the port.
+
+  This check sends the connection frame of a client with a dummy user name and reports the service when the framed
+  reply has a matching length word and contains the "IEEEI" format flag and the "lsrvinfx" server library name.
+  The login is rejected; nothing is written to the database.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [informix, ibm, database, detection, exposure]
+services: [informix]
+ports: [9088, 1526, 1530]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.ibm.com/products/informix"
+
+steps:
+  - id: hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "7371415941425051414173716c657865632056545445535454202d705654544553545420392e33353020204141412342303030303030202d6456545445535454202d664945454549204442504154483d2f2f565454455354542044424d4f4e45593d242e20434c49454e545f4c4f43414c453d656e5f55532e383835392d312053494e474c454c4556454c3d6e6f204c4b4e4f544946593d796573204c4f434b444f574e3d6e6f204e4f4445464441433d6e6f20434c4e545f50414d5f43415041424c453d31203a4147304141414139623234414141414141414141414141396332396a64474e77414141414141414241414142504141414141414141414141633346735a58686c59774141414141414141567a635778704141414c414141414177414a62586c7a5a584a325a5849414147734141414141414142536a5141414141414142577470636d4541414177765a4756324c334230637938784d6741414379396f6232316c4c323170625755414148514143414141412e67414141426b4148383d00"
+    store_as: ifx
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ifx.response_hex) == "string" { ifx.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      let a = stridx(h, "4945454549");
+      let b = stridx(h, "6c737276696e6678");
+      #{ ok: n > 8 && u16be(substr(h, 0, 3)) == n && a >= 0 && a % 2 == 0 && b >= 0 && b % 2 == 0, hex: h }
+
+  - id: report
+    action: match
+    source: v.hex
+    pattern: "^[0-9a-f]+$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IBM Informix database server detection"
+        description: "The TCP service answered an Informix SQLI connection frame with a length-prefixed reply that contains the IEEEI format flag and the lsrvinfx server name, so an IBM Informix database server is reachable."
+        remediation: "Restrict the Informix listener ports to the application servers and administrators that need them with a firewall and require encrypted, authenticated connections."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Informix SQLI reply (hex): {{v.hex}}"
