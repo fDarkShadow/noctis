@@ -1818,6 +1818,7 @@ group "default" {
     "magnolia-4621-mock",
     "maian-gallery-mock",
     "mailenable-0389-mock",
+    "mailenable-http-detect-mock",
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
@@ -19998,6 +19999,15 @@ target "mailenable-0389-mock" {
   context    = "../docker/mailenable-0389-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailenable-0389-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailenable-http-detect-mock" {
+  name       = "mailenable-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailenable-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailenable-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

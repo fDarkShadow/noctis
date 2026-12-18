@@ -5602,6 +5602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
 
+## mailenable-http-detect-mock
+- mailenable/mailenable-http-detect
+
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 

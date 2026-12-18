@@ -1954,6 +1954,7 @@
   "magnolia/CVE-2013-4621.yaml": "57681f4407c2b62f0c76b7f28d1d7d575615abd37820e982a5cb570467ba8928",
   "maian-gallery/maian-gallery-search-type-sqli.yaml": "b89eb85e44b0e243efba33104cf0c7518ddb97c8bf143263020daf06e2bcb39b",
   "mailenable/CVE-2012-0389.yaml": "09945c1ed1a872d80525b4717d875f1bec22bfc10a0cc1be3d89c1a5404a812f",
+  "mailenable/mailenable-http-detect.yaml": "047bfeecf752f132415bf6a7055da3cef66efe9d30788a309d7139919978cf6f",
   "mailgust/CVE-2005-3063.yaml": "ba2630ec3da8f1d3fc841f776cba54f257300c0c159afc16ce1dd2db5a21aa7a",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
   "mailspect/mailspect-login-cgi-xss.yaml": "16fc42700a935522f4a6b1857efb3aacc787691c353a06b5693a2161ecf8e02e",
