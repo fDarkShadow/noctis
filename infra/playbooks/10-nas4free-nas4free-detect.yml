@@ -1,0 +1,10 @@
+---
+- name: "nas4free-detect — NAS4Free web interface detected"
+  hosts: nas4d_detect
+  gather_facts: false
+  vars:
+    cve_id: "nas4free-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nas4free/nas4free-detect.yaml"
+  roles:
+    - common_docker

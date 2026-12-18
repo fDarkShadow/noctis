@@ -2232,6 +2232,7 @@
   "nanocms/nanocms-pagesdata-password-hash-disclosure.yaml": "a3e2e9c09081c99b17b7a57185fbb61280d1db199753bff1e375fa636402c036",
   "narcissus/CVE-2012-10033.yaml": "2fd4b70eeec531970b3c81901c4f1c9d69895c8cf0c93a8611aec9dd213ea6ae",
   "nas4free/nas4free-default-credentials.yaml": "c04a48e812085fc8d6dc76f429136bfefe81f8dcf06567cc20f8f80e0e14cfbe",
+  "nas4free/nas4free-detect.yaml": "1c8998d5e2e0e7343b73ed200a80560d29c457ecdea9c21fc5f58a8616948e30",
   "nasdeluxe/nasdeluxe-ndl2400r-rce.yaml": "cb7f0225857f4ee4396e126cfecb62bb24aedd262ee0ed3cbb5a64604c242feb",
   "natterchat/CVE-2008-7047.yaml": "98c62b458e8586d8686112af782752c794b89e66c5f7b9a6e9d5b23317661937",
   "natterchat/CVE-2008-7049.yaml": "0e151ff53e2c3d0951fcb3edddc649f5ec228078fade5aac566b9ab2e4921b98",

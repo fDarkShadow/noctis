@@ -1,0 +1,85 @@
+# NAS4Free web interface detected (no CVE)
+#
+# NAS4Free (network storage appliance, PHP web GUI) serves its login page at /login.php.
+#
+# Detection (QoD 70, read-only): GET /login.php must return HTTP 200 with "The NAS4Free Project" and "title="www.nas4free.org"" and "username" and "password". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_nas4free_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 94db1ef9-7e89-4670-b15b-79e4ee86b728
+name: "NAS4Free web interface detected"
+description: |
+  A NAS4Free web interface is reachable from the scanner, which reveals the storage appliance on this network.
+
+  This check requests /login.php and reports the product when the reply is HTTP 200 and carries "The NAS4Free Project" and "title="www.nas4free.org"" and "username" and "password", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["nas4free", "nas", "storage", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("The NAS4Free Project") && b.contains("title=\"www.nas4free.org\"") && b.contains("username") && b.contains("password") && ctl.status > 0 && !(c.contains("The NAS4Free Project")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NAS4Free web interface detected"
+        description: "/login.php returned the NAS4Free login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login.php returned HTTP 200 with the NAS4Free login markers; a random absent path did not"
+      stop: true
