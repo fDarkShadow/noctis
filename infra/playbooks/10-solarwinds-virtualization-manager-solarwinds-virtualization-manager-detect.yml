@@ -1,0 +1,10 @@
+---
+- name: "solarwinds-virtualization-manager-detect — SolarWinds Virtualization Manager web interface detection"
+  hosts: swvmd_detect
+  gather_facts: false
+  vars:
+    cve_id: "solarwinds-virtualization-manager-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solarwinds-virtualization-manager/solarwinds-virtualization-manager-detect.yaml"
+  roles:
+    - common_docker
