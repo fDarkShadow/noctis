@@ -1003,6 +1003,7 @@ group "default" {
     "exhibit-engine-mock",
     "exodus-spyware-mock",
     "exophpdesk-mock",
+    "expect-ct-detect-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -1039,6 +1040,7 @@ group "default" {
     "f5-bigip-detect-mock",
     "f5-bigiq-detect-mock",
     "f5-enterprise-manager-detect-mock",
+    "f5-linerate-detection-mock",
     "facilcms-albums-mock",
     "famd-mock",
     "family-connections-mock",
@@ -1064,6 +1066,7 @@ group "default" {
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finger-mock",
+    "fins-tcp-detect-mock",
     "fins-udp-detect-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
@@ -1247,6 +1250,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "hnap-detect-mock",
+    "home-assistant-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
     "home-folder-ssh-mock",
@@ -12638,6 +12642,15 @@ target "exophpdesk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "expect-ct-detect-mock" {
+  name       = "expect-ct-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expect-ct-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expect-ct-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "expedition-5910-mock" {
   name       = "expedition-5910-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12962,6 +12975,15 @@ target "f5-enterprise-manager-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "f5-linerate-detection-mock" {
+  name       = "f5-linerate-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-linerate-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-linerate-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "facilcms-albums-mock" {
   name       = "facilcms-albums-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13183,6 +13205,14 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fins-tcp-detect-mock" {
+  name       = "fins-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fins-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fins-tcp-detect-mock:${variant}"]
 }
 
 target "fins-udp-detect-mock" {
@@ -14819,6 +14849,15 @@ target "hnap-detect-mock" {
   context    = "../docker/hnap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hnap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-assistant-detect-mock" {
+  name       = "home-assistant-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

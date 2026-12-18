@@ -1,0 +1,74 @@
+# Expect-CT response header detection — no CVE
+#
+# The Expect-CT header asked browsers to enforce or report Certificate Transparency for a host. Checking which web
+# servers still send it shows which deployments carry this deprecated policy, and with which max-age and enforce mode.
+#
+# Detection (QoD 70, read-only): GET / over TLS and read the response header block. The header counts when it is present
+# with a max-age greater than zero (max-age=0 turns the policy off, a value without max-age is invalid). The max-age and
+# the enforce directive are reported. Header names appearing only in the body do not count. Plain HTTP services are out
+# of scope, browsers only honour the header over HTTPS.
+#
+# Ported from OpenVAS/Greenbone NASL gb_expect-ct_detect.nasl (GPL-2.0-only);
+# improvements: the header is read from the response header map, not the body.
+uid: 73cf34e4-6aec-4e90-abd5-dff7ee0b9ea7
+name: "Expect-CT header enabled"
+description: |
+  The HTTPS service sends an Expect-CT response header with a positive max-age, so it still asks browsers to apply a
+  Certificate Transparency policy. The header is deprecated, current browsers ignore it.
+
+  This check requests the root page over TLS and reads the Expect-CT response header. It reports the service when the
+  header carries a max-age greater than zero and states the max-age and whether enforce mode is requested. A header
+  with max-age=0, a header without max-age, a header name that only appears in the body and plain HTTP services are
+  not reported. Nothing is written to the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [https, headers, expect-ct, certificate-transparency, detection, informational]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Expect-CT"
+  # Greenbone/OpenVAS NASL gb_expect-ct_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && r.headers.contains("expect-ct") { r.headers["expect-ct"] } else { "" };
+      let hl = tolower(h);
+      let ma = eregmatch("max-age=\"?([0-9]+)", hl);
+      let age = if type_of(ma) == "array" && ma.len() > 1 { int(ma[1]) } else { 0 };
+      #{ ok: r.status >= 200 && r.status < 400 && age > 0, age: age, enforce: hl.contains("enforce") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Expect-CT header enabled"
+        description: "The HTTPS service sends an Expect-CT header with a positive max-age. The header is deprecated and ignored by current browsers."
+        remediation: "Remove the Expect-CT header; Certificate Transparency is enforced by browsers without it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Expect-CT header on port {{port}}: max-age={{v.age}}, enforce={{v.enforce}}"
+      stop: true
