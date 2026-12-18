@@ -2868,7 +2868,7 @@
   "posh/CVE-2014-2213.yaml": "b91a02af5908d1c690cee450c32701f0618d274e7898a0a9e95c73d88fa59b61",
   "posh/CVE-2014-2214.yaml": "503bcec7ef95c75ed666fa5e53d94ed2e68305b6fb8b27582cb2e2306f2f672c",
   "posh/posh-login-message-xss.yaml": "6154c8040937e3861f9a4ede39597fa505db33b6fc4e05828450193983d23c0d",
-  "postgresql/postgresql-tcp-detect.yaml": "2bdc3173589a5c44e2a54213abdf84057a185189917333e09dd9a4201881b357",
+  "postgresql/postgresql-tcp-detect.yaml": "0b873ddc77996c1317adb676bf95749a09beec7fcc8169d21c017ee38d46bfb8",
   "postgresql/postgresql-weak-password.yaml": "fbf96aab89a6f9f880ca26344101b3b9a0dfcd28affd52932a4d426d93b66236",
   "power-phlogger/CVE-2009-4253.yaml": "8baefe5dda15bf2046227df07f9fde8de924250035baeae8258adb128419760a",
   "powerportal/CVE-2004-0662.yaml": "7596bf3099e395fc04ee64ae598cf4a6fbc06fe8f98983f94c661710518156b0",

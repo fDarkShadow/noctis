@@ -4,6 +4,7 @@
 PGD_MODE:
   vuln     answers the StartupMessage with an AuthenticationMD5Password request (type R, code 5, 4-byte salt)
   fatal    answers with a FATAL ErrorResponse (28000, no pg_hba.conf entry)
+  badfatal FATAL error response without an SQLSTATE field (must not be reported)
   badlen   authentication request whose length word does not match the frame (must not be reported)
   badcode  R message with an unknown authentication code (must not be reported)
   echo     sends the startup message back unchanged (honeypot)
@@ -23,8 +24,8 @@ def auth(code=5, extra=b"\x01\x02\x03\x04", lie=0):
     return b"R" + (len(body) + 4 + lie).to_bytes(4, "big") + body
 
 
-def fatal():
-    body = b"SFATAL\x00VFATAL\x00C28000\x00Mno pg_hba.conf entry for host\x00Fauth.c\x00\x00"
+def fatal(sqlstate=True):
+    body = b"SFATAL\x00VFATAL\x00" + (b"C28000\x00" if sqlstate else b"") + b"Mno pg_hba.conf entry for host\x00Fauth.c\x00\x00"
     return b"E" + (len(body) + 4).to_bytes(4, "big") + body
 
 
@@ -38,6 +39,8 @@ def handle(c):
             c.sendall(auth())
         elif MODE == "fatal":
             c.sendall(fatal())
+        elif MODE == "badfatal":
+            c.sendall(fatal(False))
         elif MODE == "badlen":
             c.sendall(auth(lie=40))
         elif MODE == "badcode":

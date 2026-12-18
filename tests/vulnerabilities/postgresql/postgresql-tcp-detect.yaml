@@ -52,14 +52,34 @@ steps:
         let len = u32be(substr(h, 2, 9));
         if t == "52" && len >= 8 && len <= n - 1 {
           let code = u32be(substr(h, 10, 17));
-          if code == 0 || code == 2 || code == 3 || code == 5 || code == 7 || code == 8 || code == 9 || code == 10 {
+          let fixed = code == 0 || code == 2 || code == 3 || code == 7;
+          if (fixed && len == 8) || (code == 5 && len == 12) || ((code == 8 || code == 9 || code == 10 || code == 11 || code == 12) && len > 8) {
             ok = true;
             kind = "authentication request " + code.to_string();
           }
         } else if t == "45" && len == n - 1 && len >= 20 {
-          let body = substr(h, 10, strlen(h) - 1);
-          if stridx(body, "53464154414c00") >= 0 {
-            ok = stridx(body, "43") >= 0 && substr(h, strlen(h) - 2, strlen(h) - 1) == "00";
+          // walk the fields: <type byte> <NUL-terminated value> ... <0x00>
+          let pos = 10;
+          let end = strlen(h);
+          let sev = "";
+          let code = "";
+          let fine = true;
+          while pos < end && fine {
+            let ft = substr(h, pos, pos + 1);
+            if ft == "00" { break; }
+            pos += 2;
+            let val = "";
+            while pos < end && substr(h, pos, pos + 1) != "00" {
+              val += substr(h, pos, pos + 1);
+              pos += 2;
+            }
+            if pos >= end { fine = false; } else { pos += 2; }
+            if ft == "53" { sev = val; }
+            if ft == "43" { code = val; }
+          }
+          // the closing NUL must be the last byte of the message
+          if fine && pos + 2 == end && sev == "464154414c" && strlen(code) == 10 {
+            ok = true;
             kind = "FATAL error response";
           }
         }
