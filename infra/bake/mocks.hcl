@@ -1060,12 +1060,14 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
     "finger-mock",
+    "fins-tcp-detect-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
@@ -13153,6 +13155,15 @@ target "file-read-honeypot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "file-replication-pro-detect-mock" {
+  name       = "file-replication-pro-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/file-replication-pro-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/file-replication-pro-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "file-replication-pro-lfi-mock" {
   name       = "file-replication-pro-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13204,6 +13215,14 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fins-tcp-detect-mock" {
+  name       = "fins-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fins-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fins-tcp-detect-mock:${variant}"]
 }
 
 target "firebird-4330-mock" {
