@@ -2022,6 +2022,7 @@ group "default" {
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
     "mpc-hc-webserver-mock",
+    "mqtt-detect-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -2094,6 +2095,7 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "ncftpd-site-symlink-mock",
+    "ndmp-detect-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -2121,6 +2123,7 @@ group "default" {
     "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
     "netgear-n300-bypass-mock",
+    "netgear-prosafe-detect-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -21866,6 +21869,14 @@ target "mpc-hc-webserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mqtt-detect-mock" {
+  name       = "mqtt-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mqtt-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mqtt-detect-mock:${variant}"]
+}
+
 target "mqtt-mock" {
   name       = "mqtt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22509,6 +22520,14 @@ target "ncftpd-site-symlink-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ndmp-detect-mock" {
+  name       = "ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ndmp-detect-mock:${variant}"]
+}
+
 target "nec-aterm-mock" {
   name       = "nec-aterm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22748,6 +22767,15 @@ target "netgear-n300-bypass-mock" {
   context    = "../docker/netgear-n300-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-n300-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-prosafe-detect-mock" {
+  name       = "netgear-prosafe-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-prosafe-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-prosafe-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

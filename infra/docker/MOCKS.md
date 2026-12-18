@@ -6220,6 +6220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mpc-hc-webserver-mock
 - mpc-hc/mpc-hc-webserver-browser-path-xss
 
+## mqtt-detect-mock
+- general/mqtt-detect
+
 ## mqtt-mock
 - general/mqtt-anonymous
 
@@ -6443,6 +6446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ncftpd-site-symlink-mock
 - ncftpd/ncftpd-site-symlink-file-read
 
+## ndmp-detect-mock
+- ndmp/ndmp-detect
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
@@ -6523,6 +6529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-n300-bypass-mock
 - netgear-routers/n300-brs-auth-bypass
+
+## netgear-prosafe-detect-mock
+- netgear-prosafe/netgear-prosafe-detect
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775

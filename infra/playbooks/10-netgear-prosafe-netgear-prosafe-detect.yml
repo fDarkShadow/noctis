@@ -1,0 +1,10 @@
+---
+- name: "netgear-prosafe-detect — NETGEAR ProSAFE Devices Detection (HTTP)"
+  hosts: ngp_detect
+  gather_facts: false
+  vars:
+    cve_id: "netgear-prosafe-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-prosafe/netgear-prosafe-detect.yaml"
+  roles:
+    - common_docker

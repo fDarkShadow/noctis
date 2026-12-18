@@ -1,0 +1,102 @@
+# MQTT broker detection (no CVE)
+#
+# An MQTT broker answers a CONNECT packet with a 4-byte CONNACK (0x20 0x02 <flags> <return code>), whether it
+# accepts the client or refuses it. When the return code is 0 (anonymous clients accepted) the broker is also asked
+# for its version through the $SYS/broker/version topic.
+#
+# Detection (QoD 70): send an MQTT 3.1.1 CONNECT (client id "noctis", no credentials, keep-alive 1 s); the reply must
+# be exactly a CONNACK. With return code 0 a SUBSCRIBE to $SYS/broker/version follows, and a version found in the
+# published payload is added to the finding. Nothing is published and the socket is closed afterwards.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mqtt_detect.nasl (GPL-2.0-only): same CONNECT frame and CONNACK checks,
+# plus the $SYS/broker/version subscription when anonymous access is accepted.
+uid: 3d1f6a58-9c74-4e2b-8a0d-5b7e2c91f6a3
+name: "MQTT broker detection"
+description: |
+  Detects an MQTT broker from its answer to a CONNECT packet.
+
+  The check sends an MQTT 3.1.1 CONNECT with no credentials and reports the service when the reply is a CONNACK
+  packet (accepting or refusing the client). When the broker accepts the anonymous client, the check subscribes to
+  $SYS/broker/version and records the version the broker publishes. No message is published and no topic is
+  changed.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mqtt, broker, detection, iot]
+services: [mqtt]
+ports: [1883]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ack
+    action: set_var
+    var_name: ack
+    var_value: {response_hex: ""}
+
+  - id: init-sub
+    action: set_var
+    var_name: sub
+    var_value: {response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: mqtt
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  # MQTT 3.1.1 CONNECT, clean session, keep-alive 1, client id "noctis", no credentials.
+  - id: connect
+    action: tcp_send
+    handle: mqtt
+    condition: "conn.connected == true"
+    send_hex: "101200044d5154540402000100066e6f63746973"
+    timeout_secs: 5
+    store_as: ack
+
+  - id: connack
+    action: script
+    store_as: ca
+    code: |
+      let h = if type_of(ack.response_hex) == "string" { tolower(ack.response_hex) } else { "" };
+      let ok = ereg("^2002[0-9a-f]{4}$", h);
+      #{ ok: ok, rc: if ok { substr(h, 6, 7) } else { "" } }
+
+  # SUBSCRIBE to $SYS/broker/version, QoS 0 (only when the broker accepted the anonymous client).
+  - id: subscribe
+    action: tcp_send
+    handle: mqtt
+    condition: 'ca.ok && ca.rc == "00"'
+    send_hex: "821800010013245359532f62726f6b65722f76657273696f6e00"
+    timeout_secs: 5
+    store_as: sub
+
+  - id: version
+    action: script
+    store_as: vv
+    code: |
+      let h = if type_of(sub.response_hex) == "string" { sub.response_hex } else { "" };
+      let t = if strlen(h) > 0 { ereg_replace("[^ -~]", " ", base64_decode(base64_encode_hex(h))) } else { "" };
+      let m = eregmatch("broker/version.*[^0-9.]([0-9]+[.][0-9]+[0-9.]*)", t);
+      #{ ver: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: ca.ok
+    pattern: "^true$"
+    condition: "ca.ok"
+    on_match:
+      finding:
+        title: "MQTT broker detected"
+        description: "The service answered an MQTT CONNECT with a CONNACK packet (return code {{ca.rc}}); broker version: {{vv.ver}}."
+        remediation: "Expose the broker only to the clients that need it, require authentication and TLS, and keep the broker software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "CONNACK return code {{ca.rc}}, $SYS/broker/version: {{vv.ver}}"
+      stop: true
+
+  - id: close
+    action: tcp_close
+    handle: mqtt

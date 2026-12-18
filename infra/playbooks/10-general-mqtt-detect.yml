@@ -1,0 +1,10 @@
+---
+- name: "mqtt-detect — MQTT broker detection"
+  hosts: mqtt_detect
+  gather_facts: false
+  vars:
+    cve_id: "mqtt-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/mqtt-detect.yaml"
+  roles:
+    - common_docker
