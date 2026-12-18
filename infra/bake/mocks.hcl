@@ -1650,6 +1650,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
+    "junos-space-detect-mock",
     "junos-web-login-mock",
     "jupyter-mock",
     "justaddcommerce-rtm-log-mock",
@@ -18483,6 +18484,15 @@ target "junos-space-default-credentials-mock" {
   context    = "../docker/junos-space-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/junos-space-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "junos-space-detect-mock" {
+  name       = "junos-space-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-space-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-space-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
