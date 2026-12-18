@@ -2624,6 +2624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dreambox-4714-mock
 - dreambox/CVE-2015-4714
 
+## drobo-droboaccess-detect-mock
+- drobo/drobo-droboaccess-detect
+
 ## drobo-droboaccess-mock
 - drobo/CVE-2018-14699
 

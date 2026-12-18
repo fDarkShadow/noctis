@@ -855,6 +855,7 @@ group "default" {
     "draytek-8515-mock",
     "drb-mock",
     "dreambox-4714-mock",
+    "drobo-droboaccess-detect-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drobo-mysql-mock",
@@ -11263,6 +11264,15 @@ target "dreambox-4714-mock" {
   context    = "../docker/dreambox-4714-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dreambox-4714-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drobo-droboaccess-detect-mock" {
+  name       = "drobo-droboaccess-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-droboaccess-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-droboaccess-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
