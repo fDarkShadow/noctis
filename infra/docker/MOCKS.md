@@ -1547,6 +1547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
+## cisco-ucs-central-detection-mock
+- cisco-ucs/cisco-ucs-central-detection
+
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
 

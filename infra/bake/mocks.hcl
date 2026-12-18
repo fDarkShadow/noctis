@@ -501,6 +501,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucm-pingexecute-mock",
+    "cisco-ucs-central-detection-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
     "cisco-vg248-telnet-mock",
@@ -8080,6 +8081,15 @@ target "cisco-ucm-pingexecute-mock" {
   context    = "../docker/cisco-ucm-pingexecute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucm-pingexecute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ucs-central-detection-mock" {
+  name       = "cisco-ucs-central-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ucs-central-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ucs-central-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
