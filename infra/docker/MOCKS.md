@@ -1377,6 +1377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-browser-mock
 - citrix-ica-browser/citrix-published-applications-enumeration
 
+## citrix-netscaler-detect-mock
+- netscaler/citrix-netscaler-detect
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 
