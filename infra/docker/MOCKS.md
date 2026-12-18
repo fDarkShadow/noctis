@@ -218,6 +218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aeromail-detect-mock
 - aeromail/aeromail-detect
 
+## aerospike-xdr-mock
+- general/aerospike-xdr
+
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
 
