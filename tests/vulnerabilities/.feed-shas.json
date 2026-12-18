@@ -2006,6 +2006,7 @@
   "manageengine/netflow-analyzer-file-download.yaml": "a3ac51b80a4405456f4077e63efe7de22f90871dd06b3a5fffefed4c633cf4c9",
   "manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration.yaml": "7222bbde8e45cb35f265b67ec79338ee8497ed63d1b73d89656e96b15331f929",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",
+  "manageengine/servicedesk-plus-msp-detect.yaml": "234005181de3dea689cc716441c06627062c2fe8d61bbe8d4a5e4dc5bff98284",
   "manageupsnet/manageupsnet-ftp-default-credentials.yaml": "4906691508a750ee07101147785a0f45435cc20ee2b4ba6800e26223d6249bf0",
   "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "f261d76d08712f1eb0c31324e3ec7a0c12920f13c4061269d3401bb0d79a2315",
   "mango-automation/mango-automation-login-username-xss.yaml": "b645b6a3551452890273f6f652fef25c63d4b4bfb051973a7984e6887c01d31b",
