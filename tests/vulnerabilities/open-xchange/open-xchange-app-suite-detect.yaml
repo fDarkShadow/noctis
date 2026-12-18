@@ -1,0 +1,110 @@
+# Open-Xchange (OX) App Suite web interface detection — no CVE
+#
+# The OX App Suite web client is served below /appsuite: the sign-in page carries the "window.ox" bootstrap
+# and the "io-ox-copyright" footer, and the UI stylesheet is shipped under /appsuite/apps/io.ox/help.
+#
+# Detection (QoD 70, read-only): GET /appsuite/apps/io.ox/help/style.less must answer 200 with a body, and
+# GET /appsuite/signin must answer 200 with "window.ox" and "io-ox-copyright". The version is read from the
+# script reference "v=<version>-<revision>" when present. Control: a random absent path below /appsuite must
+# not carry "io-ox-copyright" (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_open-xchange_ox_app_suite_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP 200 requirements and an absent-path control request.
+uid: 3052781f-3d15-40a2-b884-50f1f7afe545
+name: "Open-Xchange App Suite web interface detection"
+description: |
+  Detects the web client of Open-Xchange (OX) App Suite from its sign-in page and a stylesheet shipped
+  with the UI.
+
+  This check requests /appsuite/apps/io.ox/help/style.less and /appsuite/signin and reports the product
+  when both answer HTTP 200, the sign-in page carries "window.ox" and "io-ox-copyright", and a random
+  absent path below /appsuite does not. The version is reported when the page shows one. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [open-xchange, ox, app-suite, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-css
+    action: set_var
+    var_name: css
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: stylesheet
+    action: http_request
+    method: GET
+    path: "/appsuite/apps/io.ox/help/style.less"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: css
+
+  - id: signin
+    action: http_request
+    method: GET
+    path: "/appsuite/signin"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/appsuite/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if type_of(css.body) == "string" { css.body } else { "" };
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok = css.status == 200 && s.len() > 0 && r.status == 200 && b.contains("window.ox")
+        && b.contains("io-ox-copyright") && ctl.status > 0 && !c.contains("io-ox-copyright");
+      let m = eregmatch("script src=\"v=([^-]+)-([0-9]+)", b);
+      let ver = if ok && type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Open-Xchange App Suite web interface detected"
+        description: "/appsuite/signin returned the Open-Xchange App Suite sign-in page and its UI stylesheet is served, while a random absent path did not: the web client is reachable."
+        remediation: "Restrict access to the App Suite web client to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /appsuite/signin returned the OX App Suite page (version {{v.version}}) on port {{port}}"
+      stop: true

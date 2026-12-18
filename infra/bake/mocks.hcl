@@ -2267,6 +2267,7 @@ group "default" {
     "open-ftpd-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
+    "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
@@ -24057,6 +24058,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-xchange-app-suite-detect-mock" {
+  name       = "open-xchange-app-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-app-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-app-suite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
