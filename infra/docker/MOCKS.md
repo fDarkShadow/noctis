@@ -1522,6 +1522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-mse-detect-mock
 - cisco-mse/cisco-mse-detect
 
+## cisco-nam-detect-mock
+- cisco-nam/cisco-nam-detect
+
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
@@ -2188,6 +2191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-avamar-detection-mock
+- dell-avamar/dell-avamar-detection
+
 ## dell-drac-default-credentials-mock
 - dell-drac/dell-drac-default-credentials
 
@@ -2720,6 +2726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
+
+## echelon-ilon-detect-mock
+- echelon-ilon/echelon-ilon-detect
 
 ## echo-service-tcp-mock
 - general/echo-service-tcp
