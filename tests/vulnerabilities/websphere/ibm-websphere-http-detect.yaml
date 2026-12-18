@@ -1,0 +1,112 @@
+# IBM WebSphere Application Server / WebSphere Liberty HTTP detection (no CVE)
+#
+# The root page of IBM WebSphere Application Server (traditional) and WebSphere Liberty carries the product in its
+# title or welcome heading and, on some installs, in a WASRemoteRuntimeVersion attribute; the HTTP transport also
+# announces "Server: WebSphere Application Server/<version>".
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with a WASRemoteRuntimeVersion="<version>" attribute, the
+# 'title">Welcome to the WebSphere Application Server' heading, a "<title>WebSphere Application Server" title or a
+# "<title>WebSphere Liberty" title; or the Server header must start with "WebSphere Application Server/". Control:
+# a random absent path must not carry the same body marker (a server answering every path with the page is not
+# reported). Nothing is sent but two GET requests; the version is read from the same page when present.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ibm_websphere_http_detect.nasl (GPL-2.0-only); all four detection branches
+# are probed (the NASL's tail, which only sets knowledge-base items, is truncated in the issue);
+# improvements: an HTTP 200 requirement on the body branches and an absent-path control request.
+uid: c50beef9-29b3-4e8a-9907-86e7af982aca
+name: "IBM WebSphere Application Server / Liberty HTTP detection"
+description: |
+  Detects an IBM WebSphere Application Server (traditional or Liberty profile) from its root page or its Server
+  header, and reports the version when the page carries it.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries a WebSphere runtime-version
+  attribute, welcome heading or title, or when the Server header names WebSphere Application Server, while a request
+  for a random absent path does not carry the same marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ibm", "websphere", "liberty", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let marker = "(?i)(WASRemoteRuntimeVersion|title\">Welcome to the WebSphere Application Server|<title>WebSphere (Application Server|Liberty))";
+      let ok = false;
+      let ver = "unknown";
+      let how = "";
+      if r.status == 200 && ereg(marker, b) && ctl.status > 0 && !ereg(marker, cb) {
+        ok = true; how = "page";
+        let m = eregmatch("WASRemoteRuntimeVersion=\"([^\"]+)\"", b);
+        if m.len() > 1 { ver = m[1]; } else {
+          let m2 = eregmatch("WebSphere (?:Application Server V|Liberty )([0-9.]+)", b);
+          if m2.len() > 1 { ver = m2[1]; }
+        }
+      }
+      if !ok && r.status > 0 {
+        let sv = if "server" in r.headers { r.headers["server"] } else { "" };
+        if type_of(sv) == "string" && ereg("^WebSphere Application Server/", sv) {
+          ok = true; how = "Server header";
+          let m3 = eregmatch("WebSphere Application Server/([0-9.]+)", sv);
+          if m3.len() > 1 { ver = m3[1]; }
+        }
+      }
+      #{ ok: ok, ver: ver, how: how }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IBM WebSphere Application Server / Liberty HTTP detection"
+        description: "The root page (or the Server header) identifies an IBM WebSphere Application Server or WebSphere Liberty, while a random absent path does not carry the same marker."
+        remediation: "Restrict access to the application server and its welcome page to the networks that need it, remove the default welcome content and keep the server patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / identified WebSphere via the {{v.how}}; version {{v.ver}}"
+      stop: true
