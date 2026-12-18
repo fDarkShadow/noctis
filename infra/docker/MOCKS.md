@@ -2687,6 +2687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drobo-drobopix-mock
 - drobo/drobopix-demo-rce
 
+## drobo-mysql-detect-mock
+- drobo/drobo-mysql-detect
+
 ## drobo-mysql-mock
 - drobo/CVE-2018-14703
 
