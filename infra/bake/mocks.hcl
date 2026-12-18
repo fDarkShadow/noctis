@@ -907,6 +907,7 @@ group "default" {
     "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
+    "edirectory-dhost-detect-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edutrac-mock",
@@ -11737,6 +11738,15 @@ target "edimax-router-mock" {
   context    = "../docker/edimax-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edimax-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edirectory-dhost-detect-mock" {
+  name       = "edirectory-dhost-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edirectory-dhost-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edirectory-dhost-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
