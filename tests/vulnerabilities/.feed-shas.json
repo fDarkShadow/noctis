@@ -3250,6 +3250,7 @@
   "sonexis/sonexis-conferencemanager-backup-settings-exposure.yaml": "91ccf73484e7a8706effe1dbfef5f68d424503ebf13ad8b9c5461bd1d4cb8f86",
   "sonicwall-aventail/CVE-2011-5262.yaml": "9dbb25e37e96ddc1a3cd8a589766e2884ed0798b7f1dbc1a0970cce0419015aa",
   "sonicwall-aventail/aventail-asap-console-detect.yaml": "d09ffb832c4242c94e04480cf4f347c7dde5749b7ce69b9e20380ff2fd7b8f97",
+  "sonicwall-email-security/sonicwall-email-security-detect.yaml": "a0d4d036723f36145636d583af10eff70b3f7aa153dbbebd5e1339e9e51499de",
   "sonicwall-gms/CVE-2011-5169.yaml": "1fab4f34681e6f5fee85042e824daff189002b79a17e23c468d884263036778b",
   "sonicwall-gms/CVE-2014-0332.yaml": "b0962c56d29aed29ce67c2ced90831f391ee37390313404d9c91cb7c02023d11",
   "sonicwall-gms/gms-appliance-auth-bypass-upload.yaml": "b73528d16a9c308a78223e45f2e0bca81ea43dde3af38cda8134a9153b91ae45",

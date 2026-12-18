@@ -3048,6 +3048,7 @@ group "default" {
     "sollae-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
+    "sonicwall-email-security-detect-mock",
     "sonicwall-gms-0332-mock",
     "sonicwall-gms-mock",
     "sonicwall-gms-xxe-mock",
@@ -31104,6 +31105,15 @@ target "sonicwall-aventail-mock" {
   context    = "../docker/sonicwall-aventail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-aventail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-email-security-detect-mock" {
+  name       = "sonicwall-email-security-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-email-security-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-email-security-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
