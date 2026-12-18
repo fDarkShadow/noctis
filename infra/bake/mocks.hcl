@@ -1671,6 +1671,7 @@ group "default" {
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "keycloak-http-detect-mock",
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
@@ -18672,6 +18673,15 @@ target "kerio-winroute-mock" {
   context    = "../docker/kerio-winroute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "keycloak-http-detect-mock" {
+  name       = "keycloak-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keycloak-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keycloak-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
