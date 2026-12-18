@@ -248,6 +248,7 @@ group "default" {
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
+    "avm-fritzbox-web-detect-mock",
     "avocent-kvm-default-credentials-mock",
     "avotus-mm-mock",
     "avtech-avc787-login-mock",
@@ -5791,6 +5792,15 @@ target "avirt-gateway-mock" {
   context    = "../docker/avirt-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avirt-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avm-fritzbox-web-detect-mock" {
+  name       = "avm-fritzbox-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avm-fritzbox-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avm-fritzbox-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
