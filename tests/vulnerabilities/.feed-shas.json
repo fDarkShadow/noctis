@@ -501,6 +501,7 @@
   "cisco-ids/cisco-ids-device-manager-detection.yaml": "139a91788ec3916d69ac4d1b539f6da553ca9de644f2517b22000f6b74e8c909",
   "cisco-ios/CVE-2007-2586.yaml": "fc3802ed9f66c55ac0b8272263430b4294f780ab4e975a75ad2590be178f1b81",
   "cisco-ios/synful-knock-implant.yaml": "290dbe96f55d85f11c05efe8fd3594ec378a4aae5101f8eb7c9a2d92aa831da7",
+  "cisco-ip-phone/cisco-ip-phone-detection.yaml": "b704507cfdd4406f447c1d23231cfddf0bbe2cb7bad2f1ee539d725aedb4720e",
   "cisco-ise/CVE-2025-20281.yaml": "a700359538822a39f806f418f4612fa534929c6b7667c3cd544b1000c139e054",
   "cisco-ise/cisco-ise-login-detect.yaml": "0e8f769d0ffac9dab5573d082be20705423ef954d2640cdd603bb18daad21d11",
   "cisco-pix-pfm/CVE-1999-0158.yaml": "1f9de53f24e190552355687ffd58378f440ea55608b552bb4824d72691581ef6",
