@@ -2914,6 +2914,7 @@ group "default" {
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
     "sendcard-mock",
+    "sendio-http-detect-mock",
     "sendmail-mock",
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
@@ -29904,6 +29905,15 @@ target "sendcard-mock" {
   context    = "../docker/sendcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sendio-http-detect-mock" {
+  name       = "sendio-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sendio-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sendio-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
