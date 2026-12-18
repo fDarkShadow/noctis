@@ -2400,6 +2400,7 @@
   "ocportal/CVE-2012-1471.yaml": "f900d750da2669754ec26a54b9ee5a95b3dab37587fc7c8a4fce60f18fb3dfaf",
   "ocs-inventory/CVE-2009-2166.yaml": "e3e9c06ee4f8569867d8fb123119cab4dc08e446b54172d8afe83750f577a160",
   "octavocms/CVE-2014-4331.yaml": "7315e0b0cddee457e8522f5c36f9a6adadbeef18945cf0e3f80fb2d13bcc444c",
+  "octopi/octopi-detect.yaml": "fdf2db2a68477ed7b7a3eb391ac6cb3c10c9882bcd2ec0f49d0509022e13d0a9",
   "odbc-tools/odbc-tools-test-cgi-exposure.yaml": "c2c2edf2a264d4e59a51acb591490b90704d352a0ae0efc7c045d5012b995a14",
   "ofbiz/CVE-2010-0432.yaml": "292d36d6df72c520b943df45de412f652082bb64939d38bb08477f7c034dc156",
   "ofbiz/CVE-2024-32113.yaml": "356db4fdf2f3347854e0581f8ccfc99af120388fc8f51cc83e4d6d9e397ca5d1",
