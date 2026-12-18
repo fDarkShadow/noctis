@@ -2564,6 +2564,7 @@
   "oscommerce/oscommerce-uninstall-module-lfi.yaml": "12d2e4702c90df5e7e1104fd77cc170ccb054d5b40cf2ac27e20ecfe885297c7",
   "oscommerce/unprotected-admin.yaml": "53b98f918561ee318a4d09c5b4df6f2ce33c45916347adaaf0ec115e682da758",
   "oscss/CVE-2011-4713.yaml": "80a07d807ab2b296f8c9bbb3b721d5dee53847870ebbc326f00b667c4c97b16c",
+  "ossec-authd/ossec-authd-detect.yaml": "3deb5186b81b9df90ad7f5792fb54fbd07f80d92691a84336d187659a28aac25",
   "ossec-wui/ossec-wui-searchid-xss.yaml": "5043f5e3fa7989c0b32415a89c6dc1d463434547fd7bf913e1af889d9ea37f59",
   "osticket/CVE-2004-0613.yaml": "d0b814433fe34646cf25460b52555eb85ed1ce063aa65b6ede1fdefcd03fe156",
   "osticket/CVE-2004-0614.yaml": "2de786824ac3f3a23b7203ef36c9863c42d152b0a7f1b7c3e219730cbcd66df7",
