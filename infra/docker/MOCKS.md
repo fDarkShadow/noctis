@@ -3510,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-php-backup-files-mock
+- general/http-php-backup-files
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
