@@ -5904,6 +5904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microfocus-filr-admin-detect-mock
 - microfocus-filr/microfocus-filr-admin-detect
 
+## microfocus-filr-detect-mock
+- microfocus-filr/microfocus-filr-detect
+
 ## microfocus-obr-22502-mock
 - microfocus-obr/CVE-2021-22502
 
