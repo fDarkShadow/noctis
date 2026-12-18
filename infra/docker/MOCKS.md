@@ -4023,6 +4023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-power-manager-mock
 - hp-power-manager/hp-power-manager-default-credentials
 
+## hp-printer-detect-mock
+- hp-printers/hp-printer-http-detect
+
 ## hp-printer-pjl-mock
 - hp-printers/CVE-2017-2741
 
@@ -4097,6 +4100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
+## http-security-headers-inventory-mock
+- general/http-security-headers-inventory
+
 ## http-trace-mock
 - general/http-trace-enabled
 
@@ -4170,8 +4176,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-clearquest-mock
 - ibm-clearquest/CVE-2012-0744
 
+## ibm-db2-das-detect-mock
+- ibm-db2/ibm-db2-das-detect
+
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
+
+## ibm-endpoint-manager-mdm-detect-mock
+- ibm-tivoli-endpoint-manager/ibm-endpoint-manager-mdm-detect
+
+## ibm-flashsystem-detect-mock
+- ibm-flashsystem/ibm-flashsystem-detect
 
 ## ibm-gcm-default-credentials-mock
 - ibm-gcm/default-credentials
@@ -4196,6 +4211,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-sametime-4747-mock
 - ibm-sametime/CVE-2014-4747
+
+## ibm-security-network-protection-detect-mock
+- ibm-network-protection/ibm-security-network-protection-detect
+
+## ibm-storwize-detect-mock
+- ibm-storwize/ibm-storwize-detect
 
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
@@ -4307,6 +4328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
+
+## ikiwiki-detect-mock
+- ikiwiki/ikiwiki-detect
 
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli

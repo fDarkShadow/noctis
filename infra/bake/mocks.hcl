@@ -1301,6 +1301,7 @@ group "default" {
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
+    "hp-printer-detect-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
@@ -1325,6 +1326,7 @@ group "default" {
     "http-cookie-secure-attribute-mock",
     "http-php-backup-files-mock",
     "http-put-delete-mock",
+    "http-security-headers-inventory-mock",
     "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
@@ -1348,7 +1350,10 @@ group "default" {
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
+    "ibm-db2-das-detect-mock",
     "ibm-director-mock",
+    "ibm-endpoint-manager-mdm-detect-mock",
+    "ibm-flashsystem-detect-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
@@ -1357,6 +1362,8 @@ group "default" {
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
+    "ibm-security-network-protection-detect-mock",
+    "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-wcm-0714-mock",
@@ -1393,6 +1400,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
@@ -15333,6 +15341,15 @@ target "hp-power-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-printer-detect-mock" {
+  name       = "hp-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-printer-pjl-mock" {
   name       = "hp-printer-pjl-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15547,6 +15564,15 @@ target "http-put-delete-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-security-headers-inventory-mock" {
+  name       = "http-security-headers-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-security-headers-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-security-headers-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-trace-mock" {
   name       = "http-trace-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15753,12 +15779,38 @@ target "ibm-clearquest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-db2-das-detect-mock" {
+  name       = "ibm-db2-das-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-db2-das-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-db2-das-detect-mock:${variant}"]
+}
+
 target "ibm-director-mock" {
   name       = "ibm-director-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/ibm-director-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-director-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-endpoint-manager-mdm-detect-mock" {
+  name       = "ibm-endpoint-manager-mdm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-endpoint-manager-mdm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-endpoint-manager-mdm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-flashsystem-detect-mock" {
+  name       = "ibm-flashsystem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-flashsystem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-flashsystem-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15831,6 +15883,24 @@ target "ibm-sametime-4747-mock" {
   context    = "../docker/ibm-sametime-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-security-network-protection-detect-mock" {
+  name       = "ibm-security-network-protection-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-security-network-protection-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-storwize-detect-mock" {
+  name       = "ibm-storwize-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-storwize-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-storwize-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16154,6 +16224,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ikiwiki-detect-mock" {
+  name       = "ikiwiki-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ikiwiki-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ikiwiki-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ileys-sqli-mock" {
