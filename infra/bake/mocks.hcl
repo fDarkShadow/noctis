@@ -373,6 +373,7 @@ group "default" {
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
+    "brother-detect-mock",
     "brother-mock",
     "brother-telnet-mock",
     "brotli-decoder-mock",
@@ -6922,6 +6923,15 @@ target "brother-debut-mock" {
   context    = "../docker/brother-debut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-debut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-detect-mock" {
+  name       = "brother-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
