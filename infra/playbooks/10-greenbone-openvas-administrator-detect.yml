@@ -1,0 +1,10 @@
+---
+- name: "openvas-administrator-detect — OpenVAS Administrator (OAP) service detected"
+  hosts: oapd_detect
+  gather_facts: false
+  vars:
+    cve_id: "openvas-administrator-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/greenbone/openvas-administrator-detect.yaml"
+  roles:
+    - common_docker
