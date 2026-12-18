@@ -1,0 +1,88 @@
+# Raritan Power IQ detection (no CVE)
+#
+# Power IQ (Raritan's data-center power management web application) lists its licensed features as JSON at
+# /license/records, which includes the entry "feature":"Power IQ". An unauthenticated GET is redirected to the login page
+# on current builds; the same listing is then returned to the AJAX form POST the web interface itself sends.
+#
+# Detection (QoD 70, read-only): GET /license/records; when it answers a 302 redirect, POST "sort=id&dir=ASC" with
+# "X-Requested-With: XMLHttpRequest" to the same path (the request the interface uses to list its license records). The
+# product is reported when an HTTP 200 reply carries "feature":"Power IQ". Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_raritan_poweriq_detect.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 is required on the reply that carries the marker.
+uid: 7b3b6a1b-1f47-484d-8b9e-96eb2286519d
+name: "Raritan Power IQ detected"
+description: |
+  Detects Raritan Power IQ from its license record listing.
+
+  This check requests /license/records and, when the server answers with a redirect, repeats the request as the AJAX form
+  POST used by the web interface to list license records. The product is reported when an HTTP 200 reply carries the
+  "Power IQ" license feature. The request only reads the license listing; nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [raritan, poweriq, dcim, detection, http, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {status: 0, body: ""}
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: probe-get
+    action: http_request
+    method: GET
+    path: "/license/records"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: g
+
+  - id: probe-post
+    action: http_request
+    method: POST
+    path: "/license/records"
+    port: "{{port}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      X-Requested-With: "XMLHttpRequest"
+    body: "sort=id&dir=ASC"
+    condition: "g.status == 302"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let m = "\"feature\":\"Power IQ\"";
+      let hit1 = g.status == 200 && type_of(g.body) == "string" && g.body.contains(m);
+      let hit2 = p.status == 200 && type_of(p.body) == "string" && p.body.contains(m);
+      #{ ok: hit1 || hit2 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Raritan Power IQ detected"
+        description: "/license/records lists the Power IQ license feature: the service is Raritan Power IQ."
+        remediation: "Restrict access to the Power IQ web interface to the management network and keep the product updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "/license/records returned HTTP 200 with the \"Power IQ\" license feature"
+      stop: true
