@@ -6849,6 +6849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
 
+## octopi-detect-mock
+- octopi/octopi-detect
+
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
 

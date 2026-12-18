@@ -2227,6 +2227,7 @@ group "default" {
     "ocportal-mock",
     "ocs-inventory-mock",
     "octavocms-4331-mock",
+    "octopi-detect-mock",
     "odbc-tools-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
@@ -23686,6 +23687,15 @@ target "octavocms-4331-mock" {
   context    = "../docker/octavocms-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/octavocms-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "octopi-detect-mock" {
+  name       = "octopi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octopi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octopi-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
