@@ -1,0 +1,109 @@
+# Express web framework detected (no CVE)
+#
+# Express (Node.js) applications announce themselves in the X-Powered-By header, in the default welcome page and in
+# the default 404 page, which leaks the stack of the framework. Knowing that Express is in use helps an attacker pick
+# framework-specific attacks.
+#
+# Detection (QoD 70, read-only): GET / and count the signals: an X-Powered-By header starting with Express (2 points),
+# an Express <title> or <h1> (1 point), the "Welcome to Express" paragraph (1 point). With fewer than 2 points the
+# 404 pages of /, /vt-test-non-existent.html and /vt-test/vt-test-non-existent.html are added: "NotFoundError: Not
+# Found" (1 point) and an express stack line under node_modules (1 point). Two points report the framework.
+#
+# Ported from OpenVAS/Greenbone NASL gb_expressjs_http_detect.nasl (GPL-2.0-only), all branches (root page,
+# default 404 pages).
+uid: 1e165ed7-6f78-40b5-8354-a47a6fd7652d
+name: "Express web framework detected"
+description: |
+  The web application behind this service runs the Express framework for Node.js. Express reveals itself through its
+  X-Powered-By header, its default welcome page and its default error page.
+
+  This check requests / and counts the signals found: an X-Powered-By: Express header (2 points), an Express title or
+  heading (1 point), the "Welcome to Express" text (1 point). When fewer than 2 points are found it also reads the
+  default 404 page of /, /vt-test-non-existent.html and /vt-test/vt-test-non-existent.html and adds one point for the
+  "NotFoundError: Not Found" text and one for a stack line naming node_modules/express. Two points report the
+  framework. Only GET requests are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [express, nodejs, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: score
+    action: script
+    store_as: s
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let xp = if r.status > 0 && "x-powered-by" in r.headers { r.headers["x-powered-by"] } else { "" };
+      let pts = 0;
+      let what = "";
+      if ereg("^Express", xp) { pts += 2; what += "X-Powered-By: " + xp + "; "; }
+      if ereg("<(title|h1)>Express[^<]*</(title|h1)>", b) { pts += 1; what += "Express title; "; }
+      if ereg("<p>Welcome to Express[^<]*</p>", b) { pts += 1; what += "Welcome to Express; "; }
+      #{ pts: pts, what: what }
+
+  - id: init-nf
+    action: set_var
+    var_name: nf
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /
+        - path: /vt-test-non-existent.html
+        - path: /vt-test/vt-test-non-existent.html
+
+  - id: notfound
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "s.pts < 2"
+    store_as: nf
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(nf.body) == "string" { nf.body } else { "" };
+      let pts = s.pts;
+      let what = s.what;
+      if nf.status == 404 && ereg("<pre>NotFoundError\\s*:\\s*Not Found", b) { pts += 1; what += "NotFoundError at " + item.path + "; "; }
+      if nf.status == 404 && ereg("at [^\r\n]*/node_modules/express/[^\r\n]+\\.js", b) { pts += 1; what += "express stack line at " + item.path + "; "; }
+      #{ ok: pts > 1, what: what }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Express web framework detected"
+        description: "The responses of this service carry the signs of the Express framework for Node.js."
+        remediation: "Remove the X-Powered-By header (app.disable('x-powered-by') or the helmet module), serve a custom 404 page and disable stack traces in production."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Express signals: {{v.what}}"
+      stop: true

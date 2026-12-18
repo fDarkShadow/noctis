@@ -1,0 +1,103 @@
+# Electro Industries GaugeTech Total Web Solutions web interface detection (no CVE)
+#
+# Detects the Total Web Solutions embedded web server of Electro Industries GaugeTech power meters.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with the Total Web Solutions title and an EIG Embedded Web Server Server header, then /voltage.htm must carry the GaugeTech footer text. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_electro_industries_gaugetech_total_web_solutions_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 12cb5086-c38f-4e02-8f58-7fc9efe7c7ac
+name: "Electro Industries GaugeTech Total Web Solutions web interface detection"
+description: |
+  Detects the Total Web Solutions embedded web interface of Electro Industries GaugeTech meters.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries the Total Web Solutions title with an EIG Embedded Web Server Server header, and /voltage.htm carries the GaugeTech footer text, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["electro-industries", "gaugetech", "power-meter", "detection", "scada"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-vp
+    action: set_var
+    var_name: vp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: voltage
+    action: http_request
+    method: GET
+    path: "/voltage.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: vp
+    condition: "r.status == 200"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let vb = if type_of(vp.body) == "string" { vp.body } else { "" };
+      let srv = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Total Web Solutions</title>") && srv.contains("EIG Embedded Web Server") && vb.contains("powered by Electro Industries GaugeTech") && ctl.status > 0 && !(c.contains("<title>Total Web Solutions</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Electro Industries GaugeTech Total Web Solutions web interface detection"
+        description: "/ returned the Total Web Solutions page from an EIG Embedded Web Server and /voltage.htm carries the GaugeTech footer, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Total Web Solutions markers; a random absent path did not"
+      stop: true
