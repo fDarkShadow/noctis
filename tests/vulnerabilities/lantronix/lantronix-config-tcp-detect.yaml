@@ -1,0 +1,101 @@
+# Lantronix remote configuration protocol exposed (TCP 30718)
+#
+# Lantronix serial-to-Ethernet device servers (UDS, XPort, XPico...) listen on TCP 30718 for a binary remote
+# configuration protocol. Without authentication a client can read the device configuration (IP address, gateway and,
+# on devices without "Enhanced Password", the telnet setup password) and, with other commands, rewrite it.
+#
+# Detection (QoD 70, read-only): send the 4-byte "get config" request 00 00 00 F8 and require a 124-byte reply that
+# starts with 00 00 00 F9; then send the "query" request 00 00 00 F6 to read the device type and MAC address. The device
+# IP, gateway, device type, MAC and whether a setup password is set are reported; the password value itself is never
+# put into the finding. Nothing is written to the device.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lantronix_mgm_tcp_detect.nasl (GPL-2.0-only).
+uid: d3ea62c2-e2aa-4fc2-b5b9-58a7505d4ab5
+name: "Lantronix remote configuration protocol exposed (TCP 30718)"
+description: |
+  A Lantronix device server answers its binary remote configuration protocol on TCP port 30718. The protocol has no
+  real authentication, so anyone who can reach the port can read the device configuration (network settings and, when
+  no Enhanced Password is enabled, the setup password) and change it.
+
+  This check sends the "get config" request and reports the device when the reply is exactly 124 bytes long and starts
+  with the 00 00 00 F9 response header. A second "query" request adds the device type and MAC address to the finding.
+  The setup password is only reported as set or not set. Nothing is written or changed on the device.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [lantronix, device-server, serial, ics, exposure]
+services: [lantronix]
+ports: [30718]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.lantronix.com/"
+# Source: OpenVAS/Greenbone NASL gb_lantronix_mgm_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: lcfg
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: getconf
+    action: tcp_send
+    handle: lcfg
+    condition: "conn.connected == true"
+    send_hex: "000000f8"
+    timeout_secs: 5
+    store_as: cfg
+
+  - id: query
+    action: tcp_send
+    handle: lcfg
+    condition: "conn.connected == true && type_of(cfg.response_hex) == \"string\" && cfg.response_hex.len() == 248"
+    send_hex: "000000f6"
+    timeout_secs: 5
+    store_as: qry
+
+  - id: close
+    action: tcp_close
+    handle: lcfg
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true && type_of(cfg.response_hex) == \"string\""
+    store_as: info
+    code: |
+      let h = tolower(cfg.response_hex);
+      let ok = h.len() == 248 && h.sub_string(0, 8) == "000000f9";
+      let b = |s, i| parse_int(s.sub_string(i * 2, 2), 16);
+      let ip = "";
+      let gw = "";
+      let pw = "";
+      let dtype = "";
+      let mac = "";
+      if ok {
+        ip = b.call(h, 4).to_string() + "." + b.call(h, 5).to_string() + "." + b.call(h, 6).to_string() + "." + b.call(h, 7).to_string();
+        gw = b.call(h, 16).to_string() + "." + b.call(h, 17).to_string() + "." + b.call(h, 18).to_string() + "." + b.call(h, 19).to_string();
+        pw = if h.sub_string(24, 8) == "00000000" { "not set" } else { "set" };
+        if type_of(qry) == "map" && type_of(qry.response_hex) == "string" && qry.response_hex.len() == 60 {
+          let q = tolower(qry.response_hex);
+          dtype = ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(q.sub_string(16, 8))));
+          mac = q.sub_string(48, 2) + ":" + q.sub_string(50, 2) + ":" + q.sub_string(52, 2) + ":" + q.sub_string(54, 2) + ":" + q.sub_string(56, 2) + ":" + q.sub_string(58, 2);
+        }
+      }
+      #{ ok: ok, ip: ip, gateway: gw, password: pw, device_type: dtype, mac: mac }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "Lantronix remote configuration protocol exposed (TCP 30718)"
+        description: "The TCP service answered the Lantronix remote configuration 'get config' request, so the device configuration can be read (and changed) from the network without authentication."
+        remediation: "Firewall TCP and UDP port 30718 from untrusted networks, enable the Enhanced Password and disable the remote configuration protocol where the firmware allows it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Lantronix device type: {{info.device_type}}, IP: {{info.ip}}, gateway: {{info.gateway}}, MAC: {{info.mac}}, setup password: {{info.password}}"

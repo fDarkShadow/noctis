@@ -1,0 +1,10 @@
+---
+- name: "lantronix-config-tcp-detect — Lantronix remote configuration protocol on TCP 30718"
+  hosts: lantronix_config_tcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "lantronix-config-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lantronix/lantronix-config-tcp-detect.yaml"
+  roles:
+    - common_docker

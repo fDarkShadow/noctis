@@ -1844,6 +1844,7 @@
   "lanproxy/CVE-2021-3019.yaml": "493b14f3008038965416fab4c73571cea933ea38c02481151660edb6c426da98",
   "lantronix/CVE-2018-12925.yaml": "a9f8c12a3869e09ff43574ad2105ad621cda942db36ac540bb70b113a624d77f",
   "lantronix/CVE-2018-14018.yaml": "6be6e3e1c39e68f5bdfa28db6952464c879ca6a2dae009b1ba95a86d961283a0",
+  "lantronix/lantronix-config-tcp-detect.yaml": "29d3e7ce4fc3ed9ca56151f63c5ad46bfd9db7b6d128fcc3e0317fca072f879c",
   "lantronix/lantronix-detect.yaml": "f7d1f21562ecee76a6eab61fbda1e714cbd82a73189b2b91ffda11efc0194e49",
   "lantronix/lantronix-webmanager-unprotected.yaml": "b2406c442f73a6d92926be5d1f8fc36d97ac94847b073f037acacc22c6c6b710",
   "laravel/CVE-2017-16894.yaml": "fa267b5bc514aac71dc15f544b4ef23ecdb79c1a499f95c31d67457641bcb0ca",

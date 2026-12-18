@@ -5266,6 +5266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
 
+## lantronix-config-tcp-mock
+- lantronix/lantronix-config-tcp-detect
+
 ## lantronix-detect-mock
 - lantronix/lantronix-detect
 
