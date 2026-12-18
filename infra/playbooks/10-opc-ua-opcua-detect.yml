@@ -1,0 +1,10 @@
+---
+- name: "opcua-detect — OPC UA service on TCP 4840"
+  hosts: opcua_detect
+  gather_facts: false
+  vars:
+    cve_id: "opcua-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opc-ua/opcua-detect.yaml"
+  roles:
+    - common_docker
