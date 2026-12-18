@@ -1417,6 +1417,7 @@ group "default" {
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
+    "indusoft-web-studio-detect-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -2937,6 +2938,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serimux-console-switch-mock",
     "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
     "servicenow-fileread-mock",
@@ -16569,6 +16571,15 @@ target "includer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "indusoft-web-studio-detect-mock" {
+  name       = "indusoft-web-studio-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/indusoft-web-studio-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/indusoft-web-studio-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "infoblox-netmri-detect-mock" {
   name       = "infoblox-netmri-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30131,6 +30142,15 @@ target "serendipity-research-sqli-mock" {
   context    = "../docker/serendipity-research-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serimux-console-switch-mock" {
+  name       = "serimux-console-switch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serimux-console-switch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serimux-console-switch-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,88 @@
+# Schneider Electric InduSoft Web Studio web interface exposed (no CVE)
+#
+# The InduSoft Web Studio (IWS) web server serves a start page whose script declares the product through the
+# ISSymbol1.ProductName object and a ProductVersion variable.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "ISSymbol1.ProductName" and "InduSoft Web Studio".
+# Control: a random absent path must not carry the first marker (a server answering every path with the page is not
+# reported). The version is read from ProductVersion and added to the evidence. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_schneider_indusoft_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: bd5e4f9c-6c54-493a-9982-eba9d5b1f971
+name: "Schneider Electric InduSoft Web Studio web interface exposed"
+description: |
+  The web server of Schneider Electric InduSoft Web Studio (IWS), an industrial HMI/SCADA runtime, is reachable. Its start page announces the product name and its version.
+
+  This check requests the root page and reports the product when the reply is HTTP 200 and carries the ISSymbol1.ProductName object and the text InduSoft Web Studio, while a request for a random absent path does not. The ProductVersion value is added to the evidence when present. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [schneider, indusoft, scada, hmi, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ok = r.status == 200 && b.contains("ISSymbol1.ProductName") && b.contains("InduSoft Web Studio")
+        && ctl.status > 0 && !c.contains("ISSymbol1.ProductName");
+      let ver = eregmatch("ProductVersion = \"([0-9.]+)", b);
+      #{ ok: ok, version: if ok && ver.len() > 1 { ver[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Schneider Electric InduSoft Web Studio web interface exposed"
+        description: "The root page declared the InduSoft Web Studio product, while a random absent path did not: the product's web server is reachable."
+        remediation: "Do not expose the InduSoft Web Studio web server to untrusted networks, restrict it with a firewall and keep the product updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "InduSoft Web Studio, version {{v.version}} (GET /)"
+      stop: true

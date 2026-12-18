@@ -4380,6 +4380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## indusoft-web-studio-detect-mock
+- schneider-indusoft/indusoft-web-studio-detect
+
 ## infoblox-netmri-detect-mock
 - infoblox-netmri/infoblox-netmri-detect
 
@@ -9043,6 +9046,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
+
+## serimux-console-switch-mock
+- serimux/serimux-console-switch-detect
 
 ## serimux-syslog-xss-mock
 - serimux/syslog-page-xss
