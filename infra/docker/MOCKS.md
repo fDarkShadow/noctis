@@ -4113,6 +4113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## huawei-vrp-telnet-mock
 - huawei-vrp/huawei-vrp-telnet-default-credentials
 
+## hudson-autodiscovery-detect-mock
+- hudson/hudson-autodiscovery-detect
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 

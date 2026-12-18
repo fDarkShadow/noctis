@@ -1,0 +1,10 @@
+---
+- name: "Hudson CI auto-discovery service detection (UDP)"
+  hosts: hudson_autodiscovery_detect
+  gather_facts: false
+  vars:
+    cve_id: "hudson-autodiscovery-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hudson/hudson-autodiscovery-detect.yaml"
+  roles:
+    - common_docker
