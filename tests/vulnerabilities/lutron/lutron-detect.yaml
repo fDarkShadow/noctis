@@ -1,0 +1,89 @@
+# Lutron device web interface exposed (no CVE)
+#
+# Lutron lighting-control devices (home and building controllers) serve a login page headed "LUTRON" with a login and
+# a password input.
+#
+# Detection (QoD 70, read-only): GET / must answer HTTP 200 with the heading <h1>LUTRON</h1> and the login form fields
+# name="login" and name="password"; a random absent path must not carry the heading (a server answering every path with
+# the page is not reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_lutron_devices_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement, a real check of the password field (the original tested a bare string) and an
+# absent-path control request.
+uid: 5a8d2f60-c1e9-4b37-a4d3-9f7e0b6c1a58
+name: "Lutron device web interface exposed"
+description: |
+  The web login page of a Lutron lighting-control device is reachable from the network.
+
+  This check requests / and reports the device when the reply is HTTP 200 and carries the "LUTRON" heading with a
+  login and a password field, while a request for a random absent path does not carry the heading. Nothing is written
+  or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [lutron, lighting-control, iot, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<h1>LUTRON</h1>") && b.contains("name=\"login\"") && b.contains("name=\"password\"")
+              && ctl.status > 0 && !c.contains("<h1>LUTRON</h1>") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lutron device web interface exposed"
+        description: "/ returned the Lutron login page, while a random absent path did not: a Lutron device web interface is reachable."
+        remediation: "Restrict the Lutron device web interface to the networks that need it, change the default credentials and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the LUTRON heading and a login form; a random absent path did not"
+      stop: true

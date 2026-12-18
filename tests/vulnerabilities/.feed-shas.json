@@ -1939,6 +1939,7 @@
   "lucee/lucee-http-detect.yaml": "df16ad64bd588e683c2f7d3684e7913f9272dd9ddca89053c9ef3eb1fe54bfe7",
   "lucent-vitalsuite/CVE-2002-0236.yaml": "108c5672e62f15d0b2ecc9c7c8d5ecdd1f916754f1ef4c9c5f5c920392c4f8b6",
   "lutron/CVE-2018-7276.yaml": "c9d8de9209b31abafea7b76d83266c69f16836d81e6034922885dac07948c236",
+  "lutron/lutron-detect.yaml": "6c047e05f129a6374105a5ea90d85f271085e1e4c9e369ec8411150bce103b73",
   "lutron/lutron-telnet-default-credentials.yaml": "26c80299d21b2e8cfac44a220987928a2c9cba0834d20b206eb23637783a6216",
   "luxcal/index-id-sqli.yaml": "82eb7fc454112f56583d9e478e336d7751312a3e538897f729fd8d20edc57861",
   "lyris-listmanager/CVE-2014-5188.yaml": "97ef64264e0006e88897b946e7e4fe8b9564e1ad097ea9ca013f9c665d7f19f8",
