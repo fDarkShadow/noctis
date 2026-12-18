@@ -7003,6 +7003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss
 
+## open-xchange-server-detect-mock
+- open-xchange/open-xchange-server-detect
+
 ## openbb-board-fid-xss-mock
 - openbb/openbb-board-fid-xss
 
@@ -7165,6 +7168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
+
+## openvpn-tcp-detect-mock
+- openvpn/openvpn-tcp-detect
 
 ## openvpn-udp-detect-mock
 - openvpn/openvpn-udp-detect
@@ -7496,6 +7502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## panos-gp-mock
 - panos/CVE-2026-0257
 
+## panos-http-detect-mock
+- panos/panos-http-detect
+
 ## panos-mock
 - panos/CVE-2024-3400
 
@@ -7561,6 +7570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
+
+## pelco-videoxpert-detect-mock
+- pelco-videoxpert/pelco-videoxpert-detect
 
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
@@ -8131,6 +8143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
+
+## pjl-printer-detect-mock
+- general/pjl-printer-detect
 
 ## plain-http-on-tls-mock
 - general/plain-http-on-tls-port

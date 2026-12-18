@@ -1,0 +1,125 @@
+# Palo Alto PAN-OS device HTTP detection (no CVE)
+#
+# The web interface of a Palo Alto Networks device announces "Server: PanWeb Server/" on its replies, and its login
+# page (/php/login.php) carries recognisable PAN-OS script and image names.
+#
+# Detection (QoD 70, read-only): GET / and read the Server header; a value starting with "PanWeb Server/" is
+# reported. Otherwise GET /php/login.php: a 200 page that carries one of the PAN-OS login-page marker sets
+# (title "Login" with window.Pan, panos-panos-*.js or the panw_new_logo image; Pan.base.cookie.set together with
+# the PAN_FORM_CONTENT comment; or js/Pan.js with a PAN logo / login-page image) is reported. Control for the page
+# branch: a random absent path must not carry the same markers, so a server answering every path with the page is
+# not reported. Nothing is sent but GET requests (three at most).
+#
+# Ported from OpenVAS/Greenbone NASL gb_paloalto_panos_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request on the page branch.
+uid: e0c63170-0578-432a-b793-6593f7c07330
+name: "Palo Alto PAN-OS device HTTP detection"
+description: |
+  Detects the web interface of a Palo Alto Networks PAN-OS device from the Server header of its HTTP replies or from
+  its login page.
+
+  This check requests / and reads the Server header. When the header does not name PanWeb Server, it requests
+  /php/login.php and looks for the PAN-OS login page markers, while a request for a random absent path does not
+  carry them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [paloalto, panos, firewall, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-login
+    action: http_request
+    method: GET
+    path: "/php/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+    condition: "r.status > 0 && !ereg(\"^PanWeb Server/\", if type_of(r.headers) == \"map\" && r.headers.contains(\"server\") { r.headers[\"server\"] } else { \"\" })"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/php/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+    condition: "c.status == 200"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let ok = false;
+      let via = "";
+      if ereg("^PanWeb Server/", s) {
+        ok = true;
+        via = "Server header";
+      } else if c.status == 200 && type_of(c.body) == "string" {
+        let b = c.body;
+        let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+        let page = (b.contains("<TITLE>Login</TITLE>") && (b.contains("window.Pan = window.Pan") || b.contains("src='js/lib/panos-panos-") || b.contains("\"/login/images/panw_new_logo_")))
+          || (b.contains("Pan.base.cookie.set") && b.contains("BEGIN PAN_FORM_CONTENT"))
+          || (b.contains("'js/Pan.js'></script>") && (b.contains("/login/images/logo-pan-") || b.contains("/images/login-page.gif")));
+        let cpage = (cb.contains("<TITLE>Login</TITLE>") && cb.contains("window.Pan = window.Pan"))
+          || cb.contains("BEGIN PAN_FORM_CONTENT") || cb.contains("'js/Pan.js'></script>");
+        if page && ctl.status > 0 && !cpage {
+          ok = true;
+          via = "login page";
+        }
+      }
+      #{ ok: ok, via: via }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Palo Alto PAN-OS device HTTP detection"
+        description: "The web server identifies as a Palo Alto Networks PAN-OS device through its {{v.via}}."
+        remediation: "Restrict access to the PAN-OS web interface to the management network and keep PAN-OS patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "PAN-OS web interface detected via the {{v.via}}"
+      stop: true
