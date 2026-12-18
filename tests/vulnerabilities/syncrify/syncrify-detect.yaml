@@ -1,0 +1,87 @@
+# Syncrify backup server web interface detection (no CVE)
+#
+# Syncrify (Synametrics Technologies) is a web-managed incremental backup server; its about page identifies the product and its version.
+#
+# Detection (QoD 70, read-only): GET /app?operation=about must return HTTP 200 with "Syncrify" and "Synametrics Technologies" and "Fast incremental backup". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Also runs on TCP 5800, the product default port.
+# Ported from OpenVAS/Greenbone NASL gb_syncrify_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 6a4fa505-dfbd-429e-aadd-65ba7d0d6631
+name: "Syncrify backup server web interface detection"
+description: |
+  Detects the Syncrify web interface from its about page.
+
+  This check requests /app?operation=about and reports the product when the reply is HTTP 200 and carries "Syncrify" and "Synametrics Technologies" and "Fast incremental backup", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["syncrify", "backup", "detection"]
+services: [http, https]
+ports: [5800]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/app?operation=about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Syncrify") && b.contains("Synametrics Technologies") && b.contains("Fast incremental backup") && ctl.status > 0 && !(c.contains("Syncrify")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Syncrify backup server web interface detection"
+        description: "/app?operation=about returned the Syncrify about page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /app?operation=about returned HTTP 200 with the Syncrify about markers; a random absent path did not"
+      stop: true

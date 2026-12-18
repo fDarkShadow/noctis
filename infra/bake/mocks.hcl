@@ -2974,6 +2974,7 @@ group "default" {
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
+    "siemens-simatic-hmi-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -2985,6 +2986,7 @@ group "default" {
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
+    "simatic-scalance-http-detect-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
@@ -3162,6 +3164,7 @@ group "default" {
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
+    "surgemail-web-interface-detect-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -3178,6 +3181,7 @@ group "default" {
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
     "synchrologic-email-accelerator-admin-exposed-mock",
+    "syncrify-detect-mock",
     "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
@@ -3327,6 +3331,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tridium-niagara-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -30466,6 +30471,15 @@ target "siemens-simatic-cp-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-simatic-hmi-detect-mock" {
+  name       = "siemens-simatic-hmi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-simatic-hmi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-simatic-hmi-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "siemens-simatic-s7-http-detect-mock" {
   name       = "siemens-simatic-s7-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30561,6 +30575,15 @@ target "silverstripe-dev-build-mock" {
   context    = "../docker/silverstripe-dev-build-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silverstripe-dev-build-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simatic-scalance-http-detect-mock" {
+  name       = "simatic-scalance-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simatic-scalance-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simatic-scalance-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32146,6 +32169,15 @@ target "surgemail-3201-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surgemail-web-interface-detect-mock" {
+  name       = "surgemail-web-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-web-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-web-interface-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "suse-sdbsearch-mock" {
   name       = "suse-sdbsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32285,6 +32317,15 @@ target "synchrologic-email-accelerator-admin-exposed-mock" {
   context    = "../docker/synchrologic-email-accelerator-admin-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synchrologic-email-accelerator-admin-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "syncrify-detect-mock" {
+  name       = "syncrify-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syncrify-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syncrify-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33621,6 +33662,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tridium-niagara-detect-mock" {
+  name       = "tridium-niagara-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tridium-niagara-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
