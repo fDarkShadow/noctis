@@ -2244,6 +2244,7 @@
   "panos/CVE-2024-3400.yaml": "fe2c5b4553034aef7fadfaf0c372cb07e58f4b2ce06540a442dcd338ef041ba7",
   "panos/CVE-2025-0108.yaml": "33afa6b0e2b617b7ac7dfece9e77a51ea88ca1e600041f5e0501c6adf51ba9ca",
   "panos/CVE-2026-0257.yaml": "a2c64dc62721526bf21bd24e4ae3828362bf1b38ceb2db96eaeca084f262aa92",
+  "panos/panos-http-detect.yaml": "1e850a9b99e089e4280a5a765415f3f90470ec27de25325fdade834cbfa6f953",
   "papercut/CVE-2023-27350.yaml": "75ca410b5c39ca2e5b51c069576bc85af86741fc5a4aa2e0abbb10de4628a674",
   "papercut/CVE-2023-27351.yaml": "cac94ae145e1ae33b0fa7cbb1f7e4409901a0f264036e1c2b98db655e272bcb0",
   "papoo/papoo-cms-index-path-xss.yaml": "27eb6410b2dab54abd47164f8691da22cc6879d3efb570db7fa54d90fabea924",

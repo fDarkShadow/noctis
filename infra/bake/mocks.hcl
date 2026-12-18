@@ -2081,6 +2081,7 @@ group "default" {
     "panos-15944-mock",
     "panos-3657-mock",
     "panos-gp-mock",
+    "panos-http-detect-mock",
     "panos-mock",
     "panos-ztp-mock",
     "papercut-27350-mock",
@@ -22072,6 +22073,15 @@ target "panos-gp-mock" {
   context    = "../docker/panos-gp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-gp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panos-http-detect-mock" {
+  name       = "panos-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
