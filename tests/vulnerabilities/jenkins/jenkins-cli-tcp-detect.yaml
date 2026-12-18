@@ -1,0 +1,95 @@
+# Jenkins CLI subsystem service detection (TCP 50000)
+#
+# Jenkins exposes its "CLI / remoting" subsystem on a dedicated TCP port (50000 by default, the "TCP port for inbound
+# agents"). When a client opens a connection and sends a protocol selection frame (a 16-bit big-endian length followed
+# by "Protocol:CLI-connect" or "Protocol:CLI2-connect"), the service answers with a remoting preamble that carries the
+# text "JENKINS REMOTING CAPACITY".
+#
+# Detection (QoD 70, read-only): send the CLI-connect frame; when the reply lacks the marker, send the CLI2-connect
+# frame on a new connection. The service is reported when a reply contains "JENKINS REMOTING CAPACITY". Nothing is
+# executed and no CLI command is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_jenkins_cli_tcp_detect.nasl (GPL-2.0-only); same two protocol frames, same marker.
+uid: abe5d4f0-efef-4389-8bf3-7a7654ae365a
+name: "Jenkins CLI subsystem service detected (TCP)"
+description: |
+  A Jenkins CLI / remoting subsystem service answers on a TCP port (50000 by default). The port is meant for inbound build
+  agents and CLI clients; exposing it to untrusted networks widens the attack surface of the Jenkins controller.
+
+  This check opens a connection, sends the "Protocol:CLI-connect" selection frame (then "Protocol:CLI2-connect" on a
+  new connection when the first one gets no matching reply) and reports the service when the reply carries the text
+  "JENKINS REMOTING CAPACITY". No CLI command is run and nothing is changed on the controller.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [jenkins, cli, remoting, detection]
+services: [jenkins-cli]
+ports: [50000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.jenkins.io/doc/book/security/"
+# Source: OpenVAS/Greenbone NASL gb_jenkins_cli_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {connected: false}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {connected: false}
+
+  - id: cli
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "001450726f746f636f6c3a434c492d636f6e6e656374"
+    store_as: a
+
+  - id: parse-a
+    action: script
+    store_as: ra
+    code: |
+      let h = if a.connected == true && type_of(a.response_hex) == "string" { tolower(a.response_hex) } else { "" };
+      #{ ok: h.contains("4a454e4b494e532052454d4f54494e47204341504143495459") }
+
+  - id: cli2
+    action: tcp_dialogue
+    condition: "ra.ok != true"
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "001550726f746f636f6c3a434c49322d636f6e6e656374"
+    store_as: b
+
+  - id: parse-b
+    action: script
+    store_as: rb
+    code: |
+      let h = if b.connected == true && type_of(b.response_hex) == "string" { tolower(b.response_hex) } else { "" };
+      #{ ok: h.contains("4a454e4b494e532052454d4f54494e47204341504143495459") }
+
+  - id: verdict
+    action: script
+    store_as: verdict
+    code: |
+      #{ ok: ra.ok == true || rb.ok == true, frame: if ra.ok == true { "CLI-connect" } else { "CLI2-connect" } }
+
+  - id: report
+    action: match
+    source: verdict.ok
+    pattern: "^true$"
+    condition: "verdict.ok == true"
+    on_match:
+      finding:
+        title: "Jenkins CLI subsystem service detected (TCP)"
+        description: "The TCP service answered the Jenkins {{verdict.frame}} protocol frame with a remoting preamble (JENKINS REMOTING CAPACITY), so the Jenkins CLI / agent port is reachable from the network."
+        remediation: "Restrict the Jenkins agent / CLI TCP port to the build agents that need it, or disable the port if no inbound agent uses it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Jenkins remoting preamble received after the {{verdict.frame}} frame"

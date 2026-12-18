@@ -1464,6 +1464,7 @@ group "default" {
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
+    "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -1510,6 +1511,7 @@ group "default" {
     "jenkins-8103-mock",
     "jenkins-autodiscovery-udp-mock",
     "jenkins-cli-mock",
+    "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
@@ -1666,6 +1668,7 @@ group "default" {
     "keene-kspx-xss-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-detect-mock",
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
@@ -2761,6 +2764,7 @@ group "default" {
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
+    "seagate-blackarmor-detect-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
     "seagate-nas-default-credentials-mock",
@@ -16820,6 +16824,15 @@ target "ipmux-2l-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipp-detect-mock" {
+  name       = "ipp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iq-invision-oidtable-mock" {
   name       = "iq-invision-oidtable-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17225,6 +17238,14 @@ target "jenkins-cli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-cli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-cli-tcp-detect-mock" {
+  name       = "jenkins-cli-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-cli-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-cli-tcp-detect-mock:${variant}"]
 }
 
 target "jenkins-default-credentials-mock" {
@@ -18624,6 +18645,14 @@ target "kentico-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kentico-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerberos-detect-mock" {
+  name       = "kerberos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-detect-mock:${variant}"]
 }
 
 target "kerio-control-detect-mock" {
@@ -28420,6 +28449,15 @@ target "scrutinizer-mock" {
   context    = "../docker/scrutinizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/scrutinizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-blackarmor-detect-mock" {
+  name       = "seagate-blackarmor-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-blackarmor-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-blackarmor-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
