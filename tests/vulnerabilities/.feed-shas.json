@@ -3016,6 +3016,7 @@
   "revsense/CVE-2008-6385.yaml": "835b27e79dd5281d153fa9826259d9b073a5eb0525907af5dbeab0a91a9e2b43",
   "rezervi/CVE-2010-0983.yaml": "b18854d0a039e4ba2d550b5a720f8271d9d794907482032925fce6a06179a937",
   "rhinos/rhinos-gradient-tam-traversal.yaml": "9135f9ab89fb20274788725fbfa144db06ee2fe5f7e1e70488562dc38cac58fd",
+  "riak/riak-pb-detect.yaml": "795d303ee84a62e7978ca264387cfa6a1cd64b72152920c54dd0962f450a5018",
   "rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed.yaml": "406e43dbc5b2642b7d63e79a36f317e7c23b20652098ee378e2e0c92c471a364",
   "riello-netman/netman-204-default-credentials.yaml": "cdf6328d329c9c7a9a5ea77e5bf20b5ea830d4c72001968092a3639ddd9a799d",
   "rips/CVE-2025-34126.yaml": "6932b8399aed1f6abfbf5c7657c091f563fbb901b5d4692ad9bd255dd9a890ec",

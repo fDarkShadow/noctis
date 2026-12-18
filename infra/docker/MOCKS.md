@@ -8677,6 +8677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rhinos-mock
 - rhinos/rhinos-gradient-tam-traversal
 
+## riak-pb-detect-mock
+- riak/riak-pb-detect
+
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
