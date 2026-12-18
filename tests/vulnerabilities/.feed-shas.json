@@ -2664,6 +2664,7 @@
   "php-support-tickets/php-support-tickets-page-code-injection.yaml": "08c456e465706190cc41b1d2cb36e5604e50a82ec8f18f92e6a2983aebb355aa",
   "php-topsites/php-topsites-admin-setup-exposure.yaml": "d66a460a9e23b73619773636ebb1d53872165d11bde38fd0778aec20b332edd6",
   "php-utility-belt/php-utility-belt-ajax-code-execution.yaml": "cbea9305d6c1282945fb52621348c28f81bdfb9cf43f03becdc9ad25b3e71de0",
+  "php-utility-belt/php-utility-belt-detect.yaml": "ccedc1ab7051a43c2e27d189d2a4073dff15ae586dbe8798e0606ec20cd3dc9f",
   "php-video-conference/php-video-conference-rtmp-login-lfi.yaml": "b86c25931343dcf21ef196c3fb26d5eb78195aa833733e0885303f0275142216",
   "php/CVE-2004-0594.yaml": "56a75108e8788ed99b5c603dd8d6dba48093c3e06d5bbee15ffb4e9031c6d794",
   "php/CVE-2018-17082.yaml": "7ce6458da83004d8721368c1336169b9e8850b029100eee2980c2445972e5039",

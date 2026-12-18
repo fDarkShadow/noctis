@@ -2493,6 +2493,7 @@ group "default" {
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
+    "php-utility-belt-detect-mock",
     "php-version-mock",
     "php-video-conference-mock",
     "php3-nonexistent-script-path-disclosure-mock",
@@ -26080,6 +26081,15 @@ target "php-utility-belt-ajax-code-execution-mock" {
   context    = "../docker/php-utility-belt-ajax-code-execution-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-utility-belt-ajax-code-execution-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-utility-belt-detect-mock" {
+  name       = "php-utility-belt-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-utility-belt-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-utility-belt-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

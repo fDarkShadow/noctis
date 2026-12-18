@@ -1,0 +1,10 @@
+---
+- name: "php-utility-belt-detect — PHP Utility Belt web interface detected"
+  hosts: pub_detect
+  gather_facts: false
+  vars:
+    cve_id: "php-utility-belt-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-utility-belt/php-utility-belt-detect.yaml"
+  roles:
+    - common_docker
