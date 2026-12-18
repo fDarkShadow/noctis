@@ -8523,6 +8523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-amqp-detect-mock
 - rabbitmq/rabbitmq-amqp-detect
 
+## rabbitmq-http-detect-mock
+- rabbitmq/rabbitmq-http-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 

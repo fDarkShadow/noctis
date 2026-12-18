@@ -2772,6 +2772,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
+    "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -28625,6 +28626,15 @@ target "rabbitmq-amqp-detect-mock" {
   context    = "../docker/rabbitmq-amqp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-amqp-detect-mock:${variant}"]
+}
+
+target "rabbitmq-http-detect-mock" {
+  name       = "rabbitmq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "rabbitwiki-title-xss-mock" {
