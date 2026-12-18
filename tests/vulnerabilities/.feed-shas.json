@@ -2820,6 +2820,7 @@
   "phpwiki/phpwiki-pagename-xss.yaml": "3dc26a81aad41cb3398f59d065ed5830f9a9ce8fd6d08546628d7c3dec13b84f",
   "phpwind/phpwind-goto-url-xss.yaml": "8fa7e22770e0cf6dc1619a4379e0a520b0cb937636f136661ff1a16fb6a7d0f2",
   "phpx/CVE-2008-5000.yaml": "2bc28e435f9d322cf7f8c2a320f6920148322ed289aae3358bf7756e3326e95b",
+  "phreebooks/phreebooks-detect.yaml": "bb4854553c7042493f891823d61fb54d2afce4d808f0deddcb6e37b36da14f3d",
   "phreebooks/phreebooks-language-lfi.yaml": "57d85d5b20bfe1c32d355635e4ec30897ca377f39529b82f9c9cc49d61e3a1f7",
   "phreebooks/phreebooks-soap-db-lfi.yaml": "89bb7b25d975a6929ac94e2d8aaf953f7acfb52119a64fbf44ab981b63ff146e",
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
