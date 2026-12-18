@@ -897,6 +897,7 @@ group "default" {
     "dscribe-register-xss-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
+    "dtls-detect-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
     "e-vision-cms-mock",
@@ -11701,6 +11702,14 @@ target "dsx-communication-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsx-communication-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dtls-detect-mock" {
+  name       = "dtls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dtls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dtls-detect-mock:${variant}"]
 }
 
 target "dynmedia-downloadfile-mock" {
