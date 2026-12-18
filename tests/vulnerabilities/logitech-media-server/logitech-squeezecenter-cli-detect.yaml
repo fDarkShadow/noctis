@@ -41,7 +41,7 @@ steps:
       let r = if type_of(ss.responses) == "array" && ss.responses.len() > 0 { "" + ss.responses[0] } else { "" };
       let keys = r.contains(" lastscan%3A") || r.contains(" version%3A") || r.contains(" uuid%3A") || r.contains("player%20count%3A");
       let totals = r.contains(" info%20total%20albums%3A") || r.contains(" info%20total%20artists%3A") || r.contains(" info%20total%20genres%3A") || r.contains(" info%20total%20songs%3A");
-      let m = eregmatch("version%3A([0-9.]+) ", r);
+      let m = eregmatch("version%3A([0-9.]+)", r);
       let ver = if m.len() > 1 { m[1] } else { "unknown" };
       #{ ok: ss.connected && ereg("^serverstatus[ \t]+", r) && keys && totals, version: ver }
 
