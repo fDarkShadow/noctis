@@ -1,0 +1,158 @@
+# Eyes Of Network (EON) web interface detection (no CVE)
+#
+# Eyes Of Network is a network monitoring distribution whose PHP web interface serves a login page branded EyesOfNetwork.
+#
+# Detection (QoD 70, read-only): GET /login.php must return HTTP 200 with one of the product markers (the page title, the
+# "Network and system Monitoring solution" tagline, the eyesofnetwork.com link or the AXIANS GPL2 footer). Control: a random
+# absent path must not carry any marker (a server answering every path with the page is not reported). The version is read,
+# when present, from the "# VERSION" header of /css/menu.css, else from /README.md ("EyesOfNetwork web interface x.y"),
+# and the eonapi version from /eonapi/getApiKey; they only enrich the finding.
+#
+# Ported from OpenVAS/Greenbone NASL gb_eyesofnetwork_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request and an HTTP 200 requirement on every version source.
+uid: 8a59ea56-3fbc-40ef-887c-7dcf9e1f5bcf
+name: "Eyes Of Network (EON) web interface detection"
+description: |
+  Detects the Eyes Of Network (EON) monitoring web interface by its login page.
+
+  This check requests /login.php and reports the product when the reply is HTTP 200 and carries one of the EyesOfNetwork markers, while a request for a random absent path does not. It also reads the product version from /css/menu.css or /README.md and the API version from /eonapi/getApiKey when they are served. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["eyesofnetwork", "eon", "monitoring", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-css
+    action: set_var
+    var_name: css
+    var_value: {status: 0, body: ""}
+
+  - id: init-readme
+    action: set_var
+    var_name: readme
+    var_value: {status: 0, body: ""}
+
+  - id: init-api
+    action: set_var
+    var_name: api
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: menu-css
+    action: http_request
+    method: GET
+    path: "/css/menu.css"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: css
+
+  - id: readme
+    action: http_request
+    method: GET
+    path: "/README.md"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: readme
+
+  - id: eonapi
+    action: http_request
+    method: GET
+    path: "/eonapi/getApiKey"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: api
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let marks = ["<title>EyesOfNetwork</title>", "> Network and system Monitoring solution <",
+                   "<a href=\"http://www.eyesofnetwork.com\" target=\"_blank\">EyesOfNetwork</a>",
+                   "product under GPL2 license, sponsored by AXIANS"];
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = false;
+      let ctl_hit = false;
+      for m in marks {
+        if b.contains(m) { hit = true; }
+        if c.contains(m) { ctl_hit = true; }
+      }
+      let version = "";
+      let src = "";
+      if css.status == 200 && type_of(css.body) == "string" {
+        let m = eregmatch("# VERSION ([0-9.]+)", css.body);
+        if m.len() > 1 { version = m[1]; src = "/css/menu.css"; }
+      }
+      if version == "" && readme.status == 200 && type_of(readme.body) == "string" {
+        let m = eregmatch("EyesOfNetwork web interface ([0-9.]+)", readme.body);
+        if m.len() > 1 { version = m[1]; src = "/README.md"; }
+      }
+      let apiv = "";
+      if api.status == 200 && type_of(api.body) == "string" {
+        let m = eregmatch("\"api_version\": \"([0-9.]+)\"", api.body);
+        if m.len() > 1 { apiv = m[1]; }
+      }
+      let ev = "GET /login.php returned HTTP 200 with an EyesOfNetwork marker; a random absent path did not";
+      if version != "" { ev += "; version " + version + " from " + src; }
+      if apiv != "" { ev += "; eonapi version " + apiv; }
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !ctl_hit, ev: ev }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Eyes Of Network (EON) web interface detection"
+        description: "/login.php returned the EyesOfNetwork login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.ev}}"
+      stop: true
