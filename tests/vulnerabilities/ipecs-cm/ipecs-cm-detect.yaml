@@ -83,7 +83,7 @@ steps:
     code: |
       let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
       let loc = if r0.headers.contains("location") { "" + r0.headers["location"] } else { "" };
-      let redirected = r0.status >= 300 && r0.status < 400 && (loc.contains("/ipecs-cm/admin/loginFrm.jsp") || b0.contains("/ipecs-cm/admin/loginFrm.jsp"));
+      let redirected = r0.status >= 300 && r0.status < 400 && (loc.contains("loginFrm.jsp") || b0.contains("/ipecs-cm/admin/loginFrm.jsp"));
       let s = if redirected { r1.status } else { r0.status };
       let b = if redirected { (if type_of(r1.body) == "string" { r1.body } else { "" }) } else { b0 };
       let pats = ["<title>iPECS-CM[^<]*</title>", "src=\"/ipecs-cm/admin/loginScript\\.jsp\">", "src=\"/ipecs-cm/images/progress\\.gif\"[^>]*>", "jumpto=\"jreRun\\.jsp\\?\"", "src=\"/ipecs-cm/images/error\\.gif\"[^>]*>", "src=\"/ipecs-cm/images/themes/default/icon/nexticon\\.gif\"[^>]*>"];
