@@ -801,6 +801,7 @@ group "default" {
     "dlink-dsl320b-config-mock",
     "dlink-dsl6850u-mock",
     "dlink-dsr-default-credentials-mock",
+    "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
     "dlink-dwr-detection-mock",
     "dlink-dwr-mock",
@@ -816,6 +817,7 @@ group "default" {
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
     "dlink-webproc-errorpage-mock",
+    "dlink-wifimanager-detect-mock",
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
@@ -10806,6 +10808,15 @@ target "dlink-dsr-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dsr-http-detect-mock" {
+  name       = "dlink-dsr-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dsr-mock" {
   name       = "dlink-dsr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10938,6 +10949,15 @@ target "dlink-webproc-errorpage-mock" {
   context    = "../docker/dlink-webproc-errorpage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-webproc-errorpage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-wifimanager-detect-mock" {
+  name       = "dlink-wifimanager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-wifimanager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-wifimanager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

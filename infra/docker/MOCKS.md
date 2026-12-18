@@ -2460,6 +2460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
 
+## dlink-dsr-http-detect-mock
+- dlink-dsr/dlink-dsr-http-detect
+
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
 
@@ -2504,6 +2507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-webproc-errorpage-mock
 - dlink-dsl/dlink-webproc-errorpage-file-disclosure
+
+## dlink-wifimanager-detect-mock
+- dlink-central-wifimanager/dlink-central-wifimanager-detect
 
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
