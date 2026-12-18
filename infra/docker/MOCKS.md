@@ -8692,6 +8692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
+## riverbed-steelcentral-mock
+- riverbed-steelcentral/riverbed-steelcentral-detect
+
 ## rlogin-detect-mock
 - rlogin/rlogin-detect
 
