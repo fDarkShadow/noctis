@@ -1,0 +1,10 @@
+---
+- name: "phpshop-page-query-xss — phpShop index page query string reflected cross-site scripting"
+  hosts: psx_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpshop-page-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpshop/phpshop-page-query-xss.yaml"
+  roles:
+    - common_docker
