@@ -2102,6 +2102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discloser-mock
 - discloser/CVE-2009-4719
 
+## discourse-detect-mock
+- discourse/discourse-detect
+
 ## discuz-mock
 - discuz/CVE-2005-2614
 

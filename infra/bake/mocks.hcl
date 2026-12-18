@@ -683,6 +683,7 @@ group "default" {
     "directory-php-mock",
     "dirphp-mock",
     "discloser-mock",
+    "discourse-detect-mock",
     "discuz-mock",
     "distcc-mock",
     "diy-cms-mock",
@@ -9656,6 +9657,15 @@ target "discloser-mock" {
   context    = "../docker/discloser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discloser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discourse-detect-mock" {
+  name       = "discourse-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discourse-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discourse-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
