@@ -1,0 +1,114 @@
+# SmarterMail web interface detected (no CVE)
+#
+# SmarterTools SmarterMail serves its web mail login at /Login.aspx on older releases and its single-page application at /interface/root on current ones, both before any authentication.
+#
+# Detection (QoD 70, read-only): GET /Login.aspx must return HTTP 200 with ">SmarterMail" (older releases), or GET
+# /interface/root must return HTTP 200 with the application marker ng-app="smartermail" or var stSystemHostname (current
+# releases). Control: a random absent path must carry none of these markers (a server answering every path with the
+# page is not reported). The version is read from the ">SmarterMail <edition> <version><" title or from stProductVersion
+# when the page shows it. Nothing is sent but three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2010/gb_smartermail_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request. The ASP.NET pre-check of the original
+# (http_can_host_asp) is not done: it only skips hosts that do not serve the page anyway.
+uid: 4def37ec-b27e-4c3e-9883-bd75e150272b
+name: "SmarterMail web interface detected"
+description: |
+  SmarterTools SmarterMail web interface is reachable on this HTTP port.
+
+  This check requests /Login.aspx (older releases) and /interface/root (current releases) and reports the product when one of them is HTTP 200 and carries the SmarterMail markers, while a request for a random absent path does not. The version is added to the evidence when the page shows it. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["smartermail", "smartertools", "webmail", "mail", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Login.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: probe-spa
+    action: http_request
+    method: GET
+    path: "/interface/root"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let b2 = if type_of(r2.body) == "string" { r2.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let c_has = c.contains(">SmarterMail") || c.contains("ng-app=\"smartermail\"") || c.contains("var stSystemHostname");
+      let hit1 = r.status == 200 && b.contains(">SmarterMail");
+      let hit2 = r2.status == 200 && (b2.contains("ng-app=\"smartermail\"") || b2.contains("var stSystemHostname"));
+      let ver = "unknown";
+      let src = if hit1 { b } else { b2 };
+      let m = eregmatch(">SmarterMail [a-zA-Z]+ ([0-9.]+)<", src);
+      if m.len() > 1 { ver = m[1]; }
+      else {
+        let m2 = eregmatch("stProductVersion\\s*=\\s*\"([0-9.]+)\"", src);
+        if m2.len() > 1 { ver = m2[1]; }
+      }
+      #{ ok: (hit1 || hit2) && ctl.status > 0 && !c_has, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SmarterMail web interface detected"
+        description: "The SmarterMail login page or web application was served, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the SmarterMail web interface to the networks that need it and keep the product updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SmarterMail web interface served (version: {{v.version}}); a random absent path did not"
+      stop: true
