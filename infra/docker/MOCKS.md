@@ -9430,6 +9430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-lem-web-detect-mock
 - solarwinds-lem/solarwinds-lem-web-detect
 
+## solarwinds-orion-npm-mock
+- solarwinds-orion-npm/solarwinds-orion-npm-detect
+
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
@@ -10117,6 +10120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
+## todoyu-detect-mock
+- todoyu/todoyu-detect
+
 ## todoyu-jscalendar-xss-mock
 - todoyu/jscalendar-test-xss
 
@@ -10735,6 +10741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-sharespace-config-mock
 - wd-sharespace/wd-sharespace-config-xml-disclosure
+
+## wd-sharespace-web-detect-mock
+- wd-sharespace/wd-sharespace-web-detect
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
