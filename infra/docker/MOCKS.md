@@ -8493,6 +8493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scrutinizer/CVE-2012-2962
 - scrutinizer/scrutinizer-uploader-file-upload
 
+## seagate-blackarmor-detect-mock
+- seagate-blackarmor/seagate-blackarmor-detect
+
 ## seagate-blackarmor-mock
 - seagate-blackarmor/localjob-session-rce
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
