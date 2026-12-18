@@ -1811,6 +1811,7 @@
   "logrhythm/logrhythm-netmon-forged-token-auth-bypass.yaml": "dfefbd3fce8ff0fea1a073528a8762ffee5ca55f0976b0d39a0a8a49d1b0cc14",
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
   "logsign/logsign-log-browser-command-injection.yaml": "88696b06452d093cec8e1325d2055f9110223a031d65d1bf61901a5d03cea074",
+  "logstash/logstash-detect.yaml": "59f6016059678cc7c29a8953501e493da08e9c681620c3ffef38935f28f2d1c6",
   "lokomedia/lokomedia-downlot-file-download.yaml": "f99126f47d7014e122f2c9803d142acc06df39c7271b69bf42cf475be873d408",
   "lotus-domino/CVE-2001-0009.yaml": "0cf5329f7552f81284c7e13aaea48bc1f1d090b689717fa916e00032927df9cb",
   "lotus-domino/CVE-2001-1567.yaml": "5da3ec07bf2b01ec655b39bd0ff155cca0411afe5b25734f36d62b6ef981f315",
