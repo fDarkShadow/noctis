@@ -1,0 +1,10 @@
+---
+- name: "nucom-device-detect — NuCom device web interface detection"
+  hosts: nucom_detect
+  gather_facts: false
+  vars:
+    cve_id: "nucom-device-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nucom/nucom-device-detect.yaml"
+  roles:
+    - common_docker

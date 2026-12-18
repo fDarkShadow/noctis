@@ -1074,6 +1074,7 @@ group "default" {
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
+    "firstclass-http-detect-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -2224,6 +2225,7 @@ group "default" {
     "ntpsec-mock",
     "nubuilder-mock",
     "nubuilder-report-lfi-mock",
+    "nucom-device-detect-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -2266,11 +2268,14 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "opac-kpwinsql-detect-mock",
     "opac-kpwinsql-zaznam-mock",
+    "opcua-detect-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
+    "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
@@ -2503,6 +2508,7 @@ group "default" {
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
+    "php-utility-belt-detect-mock",
     "php-version-mock",
     "php-video-conference-mock",
     "php3-nonexistent-script-path-disclosure-mock",
@@ -13415,6 +13421,15 @@ target "firestats-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "firstclass-http-detect-mock" {
+  name       = "firstclass-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firstclass-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firstclass-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fishcart-mock" {
   name       = "fishcart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23678,6 +23693,15 @@ target "nubuilder-report-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nucom-device-detect-mock" {
+  name       = "nucom-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nucom-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nucom-device-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nucom-mock" {
   name       = "nucom-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24056,6 +24080,15 @@ target "op5-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opac-kpwinsql-detect-mock" {
+  name       = "opac-kpwinsql-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opac-kpwinsql-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opac-kpwinsql-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opac-kpwinsql-zaznam-mock" {
   name       = "opac-kpwinsql-zaznam-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24063,6 +24096,14 @@ target "opac-kpwinsql-zaznam-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opac-kpwinsql-zaznam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opcua-detect-mock" {
+  name       = "opcua-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opcua-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opcua-detect-mock:${variant}"]
 }
 
 target "open-audit-list-xss-mock" {
@@ -24098,6 +24139,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-xchange-app-suite-detect-mock" {
+  name       = "open-xchange-app-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-app-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-app-suite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26178,6 +26228,15 @@ target "php-utility-belt-ajax-code-execution-mock" {
   context    = "../docker/php-utility-belt-ajax-code-execution-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-utility-belt-ajax-code-execution-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-utility-belt-detect-mock" {
+  name       = "php-utility-belt-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-utility-belt-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-utility-belt-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

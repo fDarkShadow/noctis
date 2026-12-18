@@ -1,0 +1,10 @@
+---
+- name: "opac-kpwinsql-detect — OPAC KpwinSQL web catalogue detection"
+  hosts: opac_detect
+  gather_facts: false
+  vars:
+    cve_id: "opac-kpwinsql-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opac-kpwinsql/opac-kpwinsql-detect.yaml"
+  roles:
+    - common_docker
