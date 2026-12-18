@@ -3467,6 +3467,7 @@ group "default" {
     "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
+    "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
     "wampserver-mock",
@@ -34884,6 +34885,15 @@ target "wago-758-mock" {
   context    = "../docker/wago-758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wago-plc-detect-mock" {
+  name       = "wago-plc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-plc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-plc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
