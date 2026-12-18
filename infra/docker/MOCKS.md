@@ -5765,6 +5765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
 
+## master-ip-camera-detect-mock
+- master-ip-camera/master-ip-camera-detect
+
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
 
