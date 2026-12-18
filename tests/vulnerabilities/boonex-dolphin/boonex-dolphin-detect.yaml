@@ -1,0 +1,108 @@
+# BoonEx Dolphin web interface exposed (no CVE)
+#
+# BoonEx Dolphin community software serves an administration login at /administration/profiles.php branded Dolphin / boonex, and a home page that loads Dolphin JavaScript helpers.
+#
+# Detection (QoD 70, read-only): GET /administration/profiles.php must return HTTP 200 with the Dolphin / boonex administration
+# login (title Login, admin_username and admin_password inputs), or GET /index.php must return HTTP 200 with a Dolphin
+# JavaScript helper (dolRSSFeed, BxDolVoting.js or dolTopMenu.js). Control: a random absent path must not carry the marker of the branch that matched
+# markers (a server answering every path with the page is not reported). Three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dolphin_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: dea65eff-194f-43d1-a7e9-e764f6ae0506
+name: "BoonEx Dolphin web interface exposed"
+description: |
+  A BoonEx Dolphin community-software installation is reachable from the scanner, which identifies the product to anyone on the network.
+
+  This check requests /administration/profiles.php and /index.php and reports the product when the first returns HTTP 200
+  with the Dolphin / boonex administration login, or the second returns HTTP 200 with a Dolphin JavaScript helper, while a
+  request for a random absent path carries neither. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["boonex", "dolphin", "community", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/administration/profiles.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-home
+    action: set_var
+    var_name: h
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: h
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hb = if type_of(h.body) == "string" { h.body } else { "" };
+      let hmark = |t| t.contains("dolRSSFeed();") || t.contains("BxDolVoting.js") || t.contains("dolTopMenu.js");
+      let admin_ok = r.status == 200 && b.contains("Dolphin") && b.contains("boonex") && b.contains("<title>Login</title>") && b.contains("id=\"admin_username\"") && b.contains("id=\"admin_password\"");
+      let home_ok = h.status == 200 && hmark.call(hb);
+      let ctl_admin = c.contains("id=\"admin_username\"");
+      let ctl_home = hmark.call(c);
+      #{ ok: ((admin_ok && !ctl_admin) || (home_ok && !ctl_home)) && ctl.status > 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "BoonEx Dolphin web interface exposed"
+        description: "The Dolphin administration login or a Dolphin JavaScript helper was served, while a random absent path did not: a BoonEx Dolphin installation is reachable."
+        remediation: "Restrict access to the Dolphin administration interface to trusted networks and keep Dolphin up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "/administration/profiles.php (login markers) or /index.php (Dolphin JavaScript helper) matched; a random absent path did not"
+      stop: true
