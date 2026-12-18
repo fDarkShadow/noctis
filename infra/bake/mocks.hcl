@@ -169,6 +169,7 @@ group "default" {
     "apoll-lostpass-mock",
     "apoll-mock",
     "apphp-microblog-mock",
+    "apple-tv-detect-mock",
     "apprain-mock",
     "appserv-appservlang-mock",
     "appweb-3008-mock",
@@ -5058,6 +5059,14 @@ target "apphp-microblog-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apphp-microblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apple-tv-detect-mock" {
+  name       = "apple-tv-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apple-tv-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apple-tv-detect-mock:${variant}"]
 }
 
 target "apprain-mock" {
