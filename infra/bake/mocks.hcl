@@ -1068,6 +1068,7 @@ group "default" {
     "finderview-detect-mock",
     "finger-mock",
     "fins-tcp-detect-mock",
+    "fins-udp-detect-mock",
     "firebird-4330-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
@@ -1236,6 +1237,7 @@ group "default" {
     "hacker-defender-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
+    "harmonic-nsg-9000-detect-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
@@ -1302,6 +1304,7 @@ group "default" {
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "hsts-detect-mock",
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
@@ -1317,6 +1320,7 @@ group "default" {
     "httpdx-mock",
     "https-cookie-secure-mock",
     "huawei-hg659-traversal-mock",
+    "huawei-ibmc-detect-mock",
     "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
@@ -13227,6 +13231,14 @@ target "fins-tcp-detect-mock" {
   tags       = ["noctis/fins-tcp-detect-mock:${variant}"]
 }
 
+target "fins-udp-detect-mock" {
+  name       = "fins-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fins-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fins-udp-detect-mock:${variant}"]
+}
+
 target "firebird-4330-mock" {
   name       = "firebird-4330-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14729,6 +14741,15 @@ target "ham3d-4302-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "harmonic-nsg-9000-detect-mock" {
+  name       = "harmonic-nsg-9000-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/harmonic-nsg-9000-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/harmonic-nsg-9000-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hassan-shopping-cart-mock" {
   name       = "hassan-shopping-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15320,6 +15341,15 @@ target "hserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hsts-detect-mock" {
+  name       = "hsts-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hsts-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hsts-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "htdig-2010-mock" {
   name       = "htdig-2010-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15452,6 +15482,15 @@ target "huawei-hg659-traversal-mock" {
   context    = "../docker/huawei-hg659-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/huawei-hg659-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-ibmc-detect-mock" {
+  name       = "huawei-ibmc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-ibmc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-ibmc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

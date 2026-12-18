@@ -1,0 +1,10 @@
+---
+- name: "harmonic-nsg-9000-detect — Harmonic NSG 9000 device web interface detected"
+  hosts: nsg9000_detect
+  gather_facts: false
+  vars:
+    cve_id: "harmonic-nsg-9000-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/harmonic-nsg/harmonic-nsg-9000-detect.yaml"
+  roles:
+    - common_docker
