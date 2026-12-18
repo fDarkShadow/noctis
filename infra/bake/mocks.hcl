@@ -937,6 +937,7 @@ group "default" {
     "emby-traversal-mock",
     "emby-win-traversal-mock",
     "emc-cta-mock",
+    "emc-esrs-detect-mock",
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
@@ -12001,6 +12002,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emc-esrs-detect-mock" {
+  name       = "emc-esrs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-esrs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-esrs-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
