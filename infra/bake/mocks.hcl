@@ -1713,6 +1713,7 @@ group "default" {
     "lg-smart-ip-default-credentials-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
+    "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
     "lightneasy-1937-mock",
@@ -19038,6 +19039,15 @@ target "liebert-intellislot-mock" {
   context    = "../docker/liebert-intellislot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liebert-intellislot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-detect-mock" {
+  name       = "liferay-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
