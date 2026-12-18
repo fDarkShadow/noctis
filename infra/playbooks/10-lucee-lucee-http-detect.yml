@@ -1,5 +1,5 @@
 ---
-- name: "lucee-http-detect — x"
+- name: "lucee-http-detect — Lucee CFML server detection"
   hosts: lucee_detect
   gather_facts: false
   vars:
