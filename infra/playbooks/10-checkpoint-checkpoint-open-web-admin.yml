@@ -1,0 +1,10 @@
+---
+- name: "checkpoint-open-web-admin — Check Point firewall web administration"
+  hosts: checkpoint_open_web_admin
+  gather_facts: false
+  vars:
+    cve_id: "checkpoint-open-web-admin"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/checkpoint/checkpoint-open-web-admin.yaml"
+  roles:
+    - common_docker
