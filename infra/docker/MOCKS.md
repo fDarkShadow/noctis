@@ -5306,6 +5306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## lexmark-fingerd-detect-mock
+- lexmark/lexmark-fingerd-detect
+
 ## lexmark-mock
 - lexmark/CVE-2021-44736
 
