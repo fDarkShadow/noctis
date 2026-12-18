@@ -9148,6 +9148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
+## siemens-s7-cotp-detect-mock
+- siemens-simatic/siemens-simatic-s7-cotp-detect
+
 ## siemens-scalance-login-mock
 - siemens-scalance/siemens-scalance-http-default-credentials
 
@@ -9492,6 +9495,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
+
+## sony-snc-http-detect-mock
+- sony/sony-snc-http-detect
 
 ## sophos-cyberoam-central-console-detect-mock
 - cyberoam-ccc/sophos-cyberoam-central-console-detect
@@ -10114,6 +10120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
+## todoyu-detect-mock
+- todoyu/todoyu-detect
+
 ## todoyu-jscalendar-xss-mock
 - todoyu/jscalendar-test-xss
 
@@ -10230,6 +10239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
 
+## trane-tracer-sc-web-detect-mock
+- trane-tracer/trane-tracer-sc-web-detect
+
 ## transform-fs-2577-mock
 - transform-foundation-server/CVE-2014-2577
 
@@ -10268,6 +10280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tridium-niagara-detect-mock
 - tridium-niagara/tridium-niagara-detect
+
+## trihedral-vtscada-detect-mock
+- trihedral-vtscada/trihedral-vtscada-detect
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
@@ -10676,6 +10691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-758-mock
 - wago/CVE-2012-3013
 
+## wago-plc-detect-mock
+- wago/wago-plc-detect
+
 ## wago-telnet-mock
 - wago/CVE-2012-4879
 
@@ -11000,6 +11018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
+
+## wikyblog-detect-mock
+- wikyblog/wikyblog-detect
 
 ## wili-cms-4475-mock
 - wili-cms/wili-cms-lfi-content-dir

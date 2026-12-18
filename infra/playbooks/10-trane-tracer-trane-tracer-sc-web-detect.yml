@@ -1,0 +1,10 @@
+---
+- name: "trane-tracer-sc-web-detect — Trane Tracer SC / SC+ web interface detection"
+  hosts: trs_detect
+  gather_facts: false
+  vars:
+    cve_id: "trane-tracer-sc-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trane-tracer/trane-tracer-sc-web-detect.yaml"
+  roles:
+    - common_docker

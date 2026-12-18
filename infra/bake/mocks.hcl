@@ -2971,6 +2971,7 @@ group "default" {
     "siemens-gigaset-sx762-detect-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-s7-cotp-detect-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
@@ -3084,6 +3085,7 @@ group "default" {
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
+    "sony-snc-http-detect-mock",
     "sophos-cyberoam-central-console-detect-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
@@ -3285,6 +3287,7 @@ group "default" {
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
+    "todoyu-detect-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
@@ -3323,6 +3326,7 @@ group "default" {
     "trac-tracd-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
+    "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
@@ -3336,6 +3340,7 @@ group "default" {
     "tribiq-2727-mock",
     "tribisur-mock",
     "tridium-niagara-detect-mock",
+    "trihedral-vtscada-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -3466,6 +3471,7 @@ group "default" {
     "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
+    "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
     "wampserver-mock",
@@ -3573,6 +3579,7 @@ group "default" {
     "wikiwebhelp-revert-xss-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wikyblog-detect-mock",
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
@@ -30447,6 +30454,14 @@ target "siemens-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-s7-cotp-detect-mock" {
+  name       = "siemens-s7-cotp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-s7-cotp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-s7-cotp-detect-mock:${variant}"]
+}
+
 target "siemens-scalance-login-mock" {
   name       = "siemens-scalance-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31454,6 +31469,15 @@ target "sony-network-camera-default-credentials-mock" {
   context    = "../docker/sony-network-camera-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-snc-http-detect-mock" {
+  name       = "sony-snc-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-snc-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-snc-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33254,6 +33278,15 @@ target "tls-sweet32-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "todoyu-detect-mock" {
+  name       = "todoyu-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/todoyu-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/todoyu-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "todoyu-jscalendar-xss-mock" {
   name       = "todoyu-jscalendar-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33596,6 +33629,15 @@ target "trane-tracer-0870-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trane-tracer-sc-web-detect-mock" {
+  name       = "trane-tracer-sc-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trane-tracer-sc-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trane-tracer-sc-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "transform-fs-2577-mock" {
   name       = "transform-fs-2577-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33710,6 +33752,15 @@ target "tridium-niagara-detect-mock" {
   context    = "../docker/tridium-niagara-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trihedral-vtscada-detect-mock" {
+  name       = "trihedral-vtscada-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trihedral-vtscada-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trihedral-vtscada-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34876,6 +34927,15 @@ target "wago-758-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wago-plc-detect-mock" {
+  name       = "wago-plc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-plc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-plc-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wago-telnet-mock" {
   name       = "wago-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35836,6 +35896,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikyblog-detect-mock" {
+  name       = "wikyblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikyblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikyblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
