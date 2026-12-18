@@ -2632,6 +2632,7 @@ group "default" {
     "phpx-mock",
     "phreebooks-language-lfi-mock",
     "phreebooks-soap-db-lfi-mock",
+    "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -27358,6 +27359,15 @@ target "phreebooks-soap-db-lfi-mock" {
   context    = "../docker/phreebooks-soap-db-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phreebooks-soap-db-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreedom-erp-mock" {
+  name       = "phreedom-erp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreedom-erp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreedom-erp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
