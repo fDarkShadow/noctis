@@ -2442,6 +2442,7 @@ group "default" {
     "refbase-mock",
     "register-plus-redux-xss-mock",
     "regresshion-mock",
+    "remotelyanywhere-mock",
     "remotelyanywhere-xss-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
@@ -2464,6 +2465,7 @@ group "default" {
     "risearch-mock",
     "ritsblog-login-sqli-mock",
     "rm-safetynet-snpfiltered-xss-mock",
+    "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
@@ -2529,6 +2531,7 @@ group "default" {
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
+    "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
@@ -25354,6 +25357,15 @@ target "regresshion-mock" {
   tags       = ["noctis/regresshion-mock:${variant}"]
 }
 
+target "remotelyanywhere-mock" {
+  name       = "remotelyanywhere-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remotelyanywhere-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remotelyanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "remotelyanywhere-xss-mock" {
   name       = "remotelyanywhere-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25549,6 +25561,15 @@ target "rm-safetynet-snpfiltered-xss-mock" {
   context    = "../docker/rm-safetynet-snpfiltered-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rm-safetynet-snpfiltered-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "robots-txt-mock" {
+  name       = "robots-txt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/robots-txt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/robots-txt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26130,6 +26151,15 @@ target "searchblox-3597-mock" {
   context    = "../docker/searchblox-3597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "security-txt-mock" {
+  name       = "security-txt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/security-txt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/security-txt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

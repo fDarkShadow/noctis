@@ -1,0 +1,10 @@
+---
+- name: "security.txt detection"
+  hosts: security_txt
+  gather_facts: false
+  vars:
+    cve_id: "security-txt-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/security-txt-detect.yaml"
+  roles:
+    - common_docker

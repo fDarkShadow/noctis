@@ -1,0 +1,10 @@
+---
+- name: "remotelyanywhere-http-detection — RemotelyAnywhere web interface detection"
+  hosts: ra_detect
+  gather_facts: false
+  vars:
+    cve_id: "remotelyanywhere-http-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/remotelyanywhere/remotelyanywhere-http-detection.yaml"
+  roles:
+    - common_docker
