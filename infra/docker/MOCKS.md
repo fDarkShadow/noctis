@@ -131,6 +131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-6092-mock
 - activemq/CVE-2012-6092
 
+## activemq-http-detect-mock
+- activemq/activemq-http-detect
+
 ## activemq-jolokia-mock
 - activemq/CVE-2026-34197
 
@@ -491,6 +494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
+
+## apache-wicket-detect-mock
+- apache-wicket/apache-wicket-detect
 
 ## apc-nmc-telnet-mock
 - apc-nmc/apc-nmc-telnet-default-credentials
@@ -1273,6 +1279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cassandra-mock
 - general/cassandra-no-auth
 
+## cassandra-thrift-mock
+- general/cassandra-thrift
+
 ## cauposhop-mock
 - cauposhop/CVE-2011-4832
 
@@ -1692,6 +1701,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
+## communigate-detect-mock
+- communigate-pro/communigate-pro-detect
+
 ## community-cms-mock
 - community-cms/CVE-2009-4794
 
@@ -1928,6 +1940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cwp-48703-mock
 - cwp/CVE-2025-48703
+
+## cwp-detect-mock
+- cwp/cwp-detect
 
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567

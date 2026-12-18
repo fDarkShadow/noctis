@@ -1,6 +1,6 @@
 ---
-- name: "barracuda-waf-detect — Barracuda Web Application Firewall web interface detection"
-  hosts: bwaf_detect
+- name: "barracuda-waf-detect — Barracuda Web Application Firewall Detection"
+  hosts: barracuda_waf_detect
   gather_facts: false
   vars:
     cve_id: "barracuda-waf-detect"

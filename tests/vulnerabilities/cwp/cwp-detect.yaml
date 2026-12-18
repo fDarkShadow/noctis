@@ -1,0 +1,98 @@
+# Control WebPanel / CentOS WebPanel (CWP) detection — no CVE
+#
+# CWP serves its user panel on 2082/2083 and its admin panel on 2030/2031 with a "cwpsrv"
+# web server. The user panel root and the admin login page (/login/index.php) carry fixed
+# titles, footer links and theme asset paths.
+#
+# Detection (QoD 70): GET / must answer with the "Server: cwpsrv" header, the "CWP | User"
+# title, the CWP footer link / "Powered by" text, or /login/cwp_theme/ assets; or GET
+# /login/index.php must answer with the cwpsrv header, the CWP footer link or the
+# "Login | CentOS/Control Web Panel" title.
+#
+# Ported from OpenVAS/Greenbone NVT gb_cwp_http_detect.nasl (GPL-2.0-only).
+# Differences: version extraction and the extra report details are not ported.
+uid: 0b8d7bf6-0d53-4482-b2f2-9783d1a58a6e
+name: "Control WebPanel (CWP) detected"
+description: |
+  Control WebPanel (formerly CentOS WebPanel), a web hosting control panel, is reachable from
+  the scanner. Its pages carry a cwpsrv server header, CWP titles, footer links or theme asset
+  paths, which identifies the product and shows that the panel is exposed to this network.
+
+  The test sends one GET request for / and one for /login/index.php and reports the panel when
+  either reply carries one of those markers. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cwp, centos-webpanel, control-webpanel, hosting, detection, informational]
+services: [http, https]
+ports: [2030, 2031, 2082, 2083]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://control-webpanel.com/"
+
+steps:
+  - id: init-pages
+    action: set_var
+    var_name: up
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-admin
+    action: set_var
+    var_name: ap
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe-user
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: up
+
+  - id: probe-admin
+    action: http_request
+    method: GET
+    path: "/login/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ap
+
+  - id: verdict
+    action: script
+    code: |
+      let ub = if type_of(up.body) == "string" { up.body } else { "" };
+      let ab = if type_of(ap.body) == "string" { ap.body } else { "" };
+      let us = if type_of(up.headers) == "map" && "server" in up.headers { up.headers["server"] } else { "" };
+      let as_ = if type_of(ap.headers) == "map" && "server" in ap.headers { ap.headers["server"] } else { "" };
+      let up_hit = up.status > 0 && (
+        us.contains("cwpsrv")
+        || ub.contains("<title>CWP | User</title>")
+        || eregmatch("<a href=\"https?://(www\\.)?(control|centos)-webpanel\\.com\" target=\"_blank\">CWP (CentOS|Control) Web ?Panel\\.</a>", ub).len() > 0
+        || eregmatch("[Pp]owered by.* (CentOS|Control)[- ]Web ?Panel", ub).len() > 0
+        || eregmatch("(src|href)=\"/login/cwp_theme/[^<]+/(img|js|css)/", ub).len() > 0);
+      let ap_hit = ap.status > 0 && (
+        as_.contains("cwpsrv")
+        || eregmatch("<a href=\"https?://(www\\.)?(centos|control)-webpanel\\.com\" target=\"_blank\">(CentOS|Control) Web ?Panel</a>", ab).len() > 0
+        || eregmatch("<title>Login \\| (CentOS|Control) Web ?Panel</title>", ab).len() > 0);
+      #{ hit: up_hit || ap_hit }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Control WebPanel (CWP) detected"
+        description: "Port {{port}} answered with Control WebPanel (CWP) markers: the hosting control panel is reachable."
+        remediation: "Restrict access to the CWP panel ports to administrators and keep CWP updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "CWP markers found on / or /login/index.php on port {{port}}"

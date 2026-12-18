@@ -42,6 +42,7 @@ group "default" {
     "activemq-1879-mock",
     "activemq-3088-mock",
     "activemq-6092-mock",
+    "activemq-http-detect-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-queuebrowse-xss-mock",
@@ -159,6 +160,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "apache-wicket-detect-mock",
     "apc-nmc-telnet-mock",
     "apc-powerchute-contexthelp-mock",
     "apc-powerchute-xss-mock",
@@ -411,6 +413,7 @@ group "default" {
     "cart32-mock",
     "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
+    "cassandra-thrift-mock",
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
@@ -548,6 +551,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
+    "communigate-detect-mock",
     "community-cms-mock",
     "community-server-tagselector-mock",
     "commvault-mock",
@@ -626,6 +630,7 @@ group "default" {
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
+    "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-help-lfi-mock",
@@ -3938,6 +3943,15 @@ target "activemq-6092-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "activemq-http-detect-mock" {
+  name       = "activemq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "activemq-jolokia-mock" {
   name       = "activemq-jolokia-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4980,6 +4994,15 @@ target "apache-tiles-mock" {
   context    = "../docker/apache-tiles-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-tiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-wicket-detect-mock" {
+  name       = "apache-wicket-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-wicket-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-wicket-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7238,6 +7261,14 @@ target "cassandra-mock" {
   tags       = ["noctis/cassandra-mock:${variant}"]
 }
 
+target "cassandra-thrift-mock" {
+  name       = "cassandra-thrift-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cassandra-thrift-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cassandra-thrift-mock:${variant}"]
+}
+
 target "cauposhop-mock" {
   name       = "cauposhop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8463,6 +8494,15 @@ target "comicshout-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "communigate-detect-mock" {
+  name       = "communigate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/communigate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/communigate-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "community-cms-mock" {
   name       = "community-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9158,6 +9198,15 @@ target "cwp-48703-mock" {
   context    = "../docker/cwp-48703-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cwp-48703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cwp-detect-mock" {
+  name       = "cwp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cwp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cwp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
