@@ -9,7 +9,7 @@
 uid: e8f7e608-415c-491c-9b2b-2d367a768860
 name: "phpLDAPadmin index.php server_id cross-site scripting"
 description: |
-  The index.php page of phpLDAPadmin prints its server_id parameter without escaping it. Under the web root, /phpldapadmin, /ldapadmin the
+  The index.php page of phpLDAPadmin prints its server_id parameter without escaping it. Under the web root, /phpldapadmin and /ldapadmin the
   check requests index.php with server_id set to an inert, per-run HTML tag and reports the flaw when a phpLDAPadmin page
   returns the tag as markup. A control request through a folder that does not exist must not reflect the tag. Nothing is
   stored on the target.
