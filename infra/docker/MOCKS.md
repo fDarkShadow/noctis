@@ -2420,6 +2420,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
 
+## echo-service-tcp-mock
+- general/echo-service-tcp
+
+## echo-service-udp-mock
+- general/echo-service-udp
+
 ## eclime-mock
 - eclime/CVE-2010-4851
 - eclime/CVE-2010-4852
