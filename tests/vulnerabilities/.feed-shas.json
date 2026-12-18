@@ -91,6 +91,7 @@
   "alcatel-omnipcx/CVE-2007-3010.yaml": "eca491739d27dd21276e99b775ceee5811cfb94bd46e8d21d30b7098c70db400",
   "alcatel-omniswitch/CVE-2002-1272.yaml": "51c35ff6f5b924db133ad6c7ed7649204a9d4f3a26ce086a089ba9ac123872e8",
   "alcatel-omnivista/CVE-2016-9796.yaml": "74bea09aec9c9fd23dc31e751d73082e798c10ca1ccef61e926257e192a32484",
+  "alcatel-omnivista/alcatel-omnivista-detect.yaml": "77ecbce1615de6a51689a866273e4a6f34f008cec8a34d45b36711e3d5fdbd61",
   "alcatel-speedtouch/CVE-2001-1424.yaml": "ecb6925dc43376679a62cee72fc136679acd68ae8eae896784ae67d5349d568e",
   "alchemy-eye/CVE-2001-0871.yaml": "b5257dc74532c60a4eee9fba0e71c1b55a074a53aba25f2b4ca36fedd738695b",
   "alefmentor/CVE-2009-4256.yaml": "837aa74f01f5b5114d90fe6a310ed91de74d23aabc599aabb4f14699cc4605b5",

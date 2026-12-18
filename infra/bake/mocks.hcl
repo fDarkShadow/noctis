@@ -88,6 +88,7 @@ group "default" {
     "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
+    "alcatel-omnivista-detect-mock",
     "alcatel-omnivista-mock",
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
@@ -4324,6 +4325,15 @@ target "alcatel-omniswitch-mock" {
   context    = "../docker/alcatel-omniswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omniswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alcatel-omnivista-detect-mock" {
+  name       = "alcatel-omnivista-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alcatel-omnivista-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alcatel-omnivista-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
