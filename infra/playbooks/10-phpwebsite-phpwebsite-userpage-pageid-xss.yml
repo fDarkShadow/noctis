@@ -1,0 +1,10 @@
+---
+- name: "phpwebsite-userpage-pageid-xss — phpWebSite userpage page_id reflected XSS"
+  hosts: phpwebsite_userpage_pageid_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpwebsite-userpage-pageid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpwebsite/phpwebsite-userpage-pageid-xss.yaml"
+  roles:
+    - common_docker
