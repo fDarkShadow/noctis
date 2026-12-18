@@ -7859,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 
+## phpip-management-detect-mock
+- phpip-management/phpip-management-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 
@@ -8120,6 +8123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
+
+## pihole-dns-detect-mock
+- pi-hole/pihole-dns-detect
 
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
@@ -8412,6 +8418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## python-http-detect-mock
+- python/python-http-detect
 
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss

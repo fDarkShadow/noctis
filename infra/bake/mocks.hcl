@@ -2555,6 +2555,7 @@ group "default" {
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpinfo-output-detect-mock",
+    "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
@@ -2641,6 +2642,7 @@ group "default" {
     "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pihole-dns-detect-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -2737,6 +2739,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "python-http-detect-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
@@ -26680,6 +26683,15 @@ target "phpinfo-output-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpip-management-detect-mock" {
+  name       = "phpip-management-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpip-management-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpip-management-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpip-management-mock" {
   name       = "phpip-management-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27451,6 +27463,14 @@ target "pie-register-7377-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-7377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pihole-dns-detect-mock" {
+  name       = "pihole-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
 }
 
 target "pineapp-4067-mock" {
@@ -28300,6 +28320,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "python-http-detect-mock" {
+  name       = "python-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/python-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/python-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
