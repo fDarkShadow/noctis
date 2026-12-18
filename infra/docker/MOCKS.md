@@ -3846,6 +3846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
 
+## hcl-domino-detect-mock
+- lotus-domino/hcl-domino-http-detect
+
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
@@ -4036,6 +4039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-smh-mock
 - hp-smh/CVE-2010-3003
+
+## hp-van-sdn-controller-detect-mock
+- hp-van-sdn/hp-van-sdn-controller-detect
 
 ## hp-web-jetadmin-1857-mock
 - hp-web-jetadmin/CVE-2004-1857
