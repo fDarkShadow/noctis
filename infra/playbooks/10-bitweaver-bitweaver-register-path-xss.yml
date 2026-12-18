@@ -1,0 +1,10 @@
+---
+- name: "bitweaver-register-path-xss — Bitweaver register.php path XSS"
+  hosts: bitweaver_register_xss
+  gather_facts: false
+  vars:
+    cve_id: "bitweaver-register-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bitweaver/bitweaver-register-path-xss.yaml"
+  roles:
+    - common_docker
