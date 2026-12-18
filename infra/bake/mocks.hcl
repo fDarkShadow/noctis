@@ -742,6 +742,7 @@ group "default" {
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
+    "digitalisierungsbox-detect-mock",
     "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -10257,6 +10258,15 @@ target "digital-watchdog-spectrum-mock" {
   context    = "../docker/digital-watchdog-spectrum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-watchdog-spectrum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digitalisierungsbox-detect-mock" {
+  name       = "digitalisierungsbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digitalisierungsbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digitalisierungsbox-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
