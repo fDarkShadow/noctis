@@ -1,0 +1,59 @@
+# Plain HTTP request sent to a TLS-enabled web server port
+#
+# A port detected as plain "http" that is really a TLS (https) listener answers a cleartext request with a
+# well-known complaint page. Scan results for such a port are incomplete unless it is scanned as https.
+#
+# Detection (QoD 70, category exposure, severity info):
+#   GET / HTTP/1.0 over a raw cleartext socket; the reply must carry one of the complaint texts
+#     "You're speaking plain HTTP to an SSL-enabled server"      (Apache httpd)
+#     "This web server is running in SSL mode"                   (Webmin / miniserv)
+#     "The plain HTTP request was sent to HTTPS port"            (nginx)
+#
+# Ported from OpenVAS/Greenbone NVT apache_SSL_complain.nasl (GPL-2.0-only).
+# Differences from the NVT: a single cleartext request on the matched http service instead of a re-read of
+# the stored banners, and the nginx complaint text was added to the Apache and Webmin ones.
+uid: 8d352214-a492-47fa-bccf-afd9791645c8
+name: "Plain HTTP request sent to a TLS-enabled web server port"
+description: |
+  Detects a port that was found to speak HTTP but actually expects TLS.
+
+  The test sends a cleartext GET / request and reports the finding when the reply is the complaint page of a
+  TLS-enabled server: Apache ("You're speaking plain HTTP to an SSL-enabled server"), Webmin ("This web server is
+  running in SSL mode") or nginx ("The plain HTTP request was sent to HTTPS port"). The port should be scanned
+  as https; HTTP-only findings on it are incomplete. Replies without one of these messages give no finding.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [http, tls, ssl, service-detection, exposure]
+services: [http]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {connected: false, banner: null}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: resp
+
+  - id: report
+    action: match
+    source: resp.banner
+    pattern: "(You're speaking plain HTTP to an SSL-enabled server|<pre>This web server is running in SSL mode|<p>This web server is running in SSL mode\\. Try the URL|The plain HTTP request was sent to HTTPS port)"
+    condition: 'resp.connected == true && type_of(resp.banner) == "string" && stridx(resp.banner, "HTTP/") == 0'
+    on_match:
+      finding:
+        title: "Plain HTTP request sent to a TLS-enabled web server port"
+        description: "A cleartext HTTP request got the complaint page of a TLS-enabled web server: the port speaks TLS, not plain HTTP, so it must be scanned as https."
+        remediation: "Scan the port as https. No fix is needed on the server; make sure clients and links use https:// for this port."
+        confidence_delta: 0.35
+        qod: 70
+        evidence: "Cleartext GET / on port {{port}} was answered with a TLS-required complaint page"
+      stop: true

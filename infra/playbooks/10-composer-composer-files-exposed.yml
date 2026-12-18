@@ -1,0 +1,10 @@
+---
+- name: "composer-files-exposed — Composer composer.json / composer.lock exposed over HTTP"
+  hosts: composer_files
+  gather_facts: false
+  vars:
+    cve_id: "composer-files-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/composer/composer-files-exposed.yaml"
+  roles:
+    - common_docker

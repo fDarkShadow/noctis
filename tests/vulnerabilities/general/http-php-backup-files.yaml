@@ -1,0 +1,160 @@
+# Backup copies of default PHP files served as source code
+#
+# Editors and administrators leave copies such as /wp-config.php.bak or /config.php~ in the web root. A web
+# server does not run them as PHP (the extension is unknown), so it returns the source code, with its database
+# credentials and keys, to anyone.
+#
+# Detection (QoD 70, read-only): GET each default PHP file of common web applications (index, wp-config,
+# configuration, config, config.inc, settings) with each of eleven backup extensions. A path is reported when the
+# reply is HTTP 200 and the body starts with a PHP open tag (<?php or <?=), while a request for a random missing
+# .php.bak file does not (a server answering every path with that body is not reported). The body is not copied
+# into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT gb_http_backup_file_scan.nasl (GPL-2.0-only), limited to the default PHP file
+# list: noctis has no crawler to supply the files found by spidering.
+uid: 3352a7c9-3660-4aff-88d5-fd7c15516088
+name: "Backup copies of PHP files expose source code"
+description: |
+  Backup copies of common PHP files (index.php, wp-config.php, configuration.php, config.php, config.inc.php,
+  settings.php) are served as plain text, which discloses the source code and the credentials it holds.
+
+  This check requests each of these files with the extensions .backup, .bak, .copy, .bkp, .old, .orig, .temp,
+  .tmp, ~, .swp and .save. A path is reported when the reply is HTTP 200 and the body starts with a PHP open
+  tag, while a request for a random missing .php.bak file does not, so servers that answer every path with the
+  same page report nothing. The file content is not stored in the finding. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [information-disclosure, backup-files, php, source-code]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL gb_http_backup_file_scan.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".php.bak" }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: ctl
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - '/index.php.backup'
+        - '/index.php.bak'
+        - '/index.php.copy'
+        - '/index.php.bkp'
+        - '/index.php.old'
+        - '/index.php.orig'
+        - '/index.php.temp'
+        - '/index.php.tmp'
+        - '/index.php~'
+        - '/index.php.swp'
+        - '/index.php.save'
+        - '/wp-config.php.backup'
+        - '/wp-config.php.bak'
+        - '/wp-config.php.copy'
+        - '/wp-config.php.bkp'
+        - '/wp-config.php.old'
+        - '/wp-config.php.orig'
+        - '/wp-config.php.temp'
+        - '/wp-config.php.tmp'
+        - '/wp-config.php~'
+        - '/wp-config.php.swp'
+        - '/wp-config.php.save'
+        - '/configuration.php.backup'
+        - '/configuration.php.bak'
+        - '/configuration.php.copy'
+        - '/configuration.php.bkp'
+        - '/configuration.php.old'
+        - '/configuration.php.orig'
+        - '/configuration.php.temp'
+        - '/configuration.php.tmp'
+        - '/configuration.php~'
+        - '/configuration.php.swp'
+        - '/configuration.php.save'
+        - '/config.php.backup'
+        - '/config.php.bak'
+        - '/config.php.copy'
+        - '/config.php.bkp'
+        - '/config.php.old'
+        - '/config.php.orig'
+        - '/config.php.temp'
+        - '/config.php.tmp'
+        - '/config.php~'
+        - '/config.php.swp'
+        - '/config.php.save'
+        - '/config.inc.php.backup'
+        - '/config.inc.php.bak'
+        - '/config.inc.php.copy'
+        - '/config.inc.php.bkp'
+        - '/config.inc.php.old'
+        - '/config.inc.php.orig'
+        - '/config.inc.php.temp'
+        - '/config.inc.php.tmp'
+        - '/config.inc.php~'
+        - '/config.inc.php.swp'
+        - '/config.inc.php.save'
+        - '/settings.php.backup'
+        - '/settings.php.bak'
+        - '/settings.php.copy'
+        - '/settings.php.bkp'
+        - '/settings.php.old'
+        - '/settings.php.orig'
+        - '/settings.php.temp'
+        - '/settings.php.tmp'
+        - '/settings.php~'
+        - '/settings.php.swp'
+        - '/settings.php.save'
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let php = |r| r.status == 200 && type_of(r.body) == "string" && ereg("^<\\?(php|=)", r.body);
+      php.call(resp) && ctl.status > 0 && !php.call(ctl)
+
+  - id: report
+    action: match
+    source: item
+    pattern: "^/"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "PHP source code exposed by backup copy: {{item}}"
+        description: "{{item}} answered HTTP 200 with PHP source code (the body starts with a PHP open tag), while a request for a random missing .php.bak file did not: a backup copy of a PHP file is served as plain text and discloses its code and credentials."
+        remediation: "Delete the backup copy from the web root and deny access to backup file extensions (.bak, .old, .orig, .save, .swp, ~) in the web server configuration. Change any credential the file holds."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}} returned HTTP 200 whose body starts with a PHP open tag (content not recorded)"

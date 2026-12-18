@@ -1,0 +1,10 @@
+---
+- name: "Discourse detection"
+  hosts: discourse_detect
+  gather_facts: false
+  vars:
+    cve_id: "discourse-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/discourse/discourse-detect.yaml"
+  roles:
+    - common_docker

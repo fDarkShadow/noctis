@@ -1,0 +1,10 @@
+---
+- name: "amanda-client-version — Amanda backup client version disclosure"
+  hosts: amanda_detect
+  gather_facts: false
+  vars:
+    cve_id: "amanda-client-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/amanda/amanda-client-version.yaml"
+  roles:
+    - common_docker

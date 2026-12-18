@@ -1,0 +1,10 @@
+---
+- name: "ab-ethernet-csp — Allen-Bradley Ethernet (CSP) on TCP 2222"
+  hosts: ab_ethernet_csp
+  gather_facts: false
+  vars:
+    cve_id: "ab-ethernet-csp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ab-ethernet-csp.yaml"
+  roles:
+    - common_docker

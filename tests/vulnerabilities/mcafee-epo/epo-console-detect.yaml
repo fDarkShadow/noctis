@@ -1,0 +1,107 @@
+# McAfee ePolicy Orchestrator (ePO) console detection (no CVE)
+#
+# The agent-handler of a McAfee ePO server accepts agent package uploads on /spipe/pkg. A reachable handler tells anyone
+# on the network that an ePO console manages this network.
+#
+# Detection (QoD 70, read-only): POST /spipe/pkg?Source=Agent_3.0.0 with the 5-byte body "xxxxx" (HTTP/1.0, sent
+# verbatim over a raw socket) must answer "202 OK" and the reply must end with the three bytes CR LF SPACE, which is how
+# the ePO handler terminates it. Control: the same POST on a random absent path must not answer "202 OK" (a server
+# accepting every request is not reported). The body is not a valid agent package, nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NASL ePO_console_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request.
+uid: 60adbbc8-a9e2-4fc8-a961-b28a4efd8619
+name: "McAfee ePolicy Orchestrator console exposed"
+description: |
+  The agent handler of a McAfee ePolicy Orchestrator (ePO) console is reachable from the scanner. It identifies the
+  endpoint-management server of the network to anyone who can connect.
+
+  This check posts a 5-byte dummy body to /spipe/pkg?Source=Agent_3.0.0 and reports the console when the reply says
+  "202 OK" and ends with the CR LF SPACE terminator of the ePO handler, while the same request on a random absent path
+  does not get that reply. The body is not a valid package, so nothing is stored on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [mcafee, epo, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open-probe
+    action: tcp_open
+    handle: sp
+    port: "{{port}}"
+    timeout_secs: 10
+
+  - id: probe
+    action: tcp_send
+    handle: sp
+    send: "POST /spipe/pkg?Source=Agent_3.0.0 HTTP/1.0\r\nContent-Length: 5\r\n\r\nxxxxx"
+    timeout_secs: 10
+    store_as: r
+
+  - id: close-probe
+    action: tcp_close
+    handle: sp
+
+  - id: open-control
+    action: tcp_open
+    handle: sc
+    port: "{{port}}"
+    timeout_secs: 10
+    condition: 'r.responded && type_of(r.response_hex) == "string" && r.response_hex.contains("323032204f4b")'
+
+  - id: control
+    action: tcp_send
+    handle: sc
+    send: "POST /{{rnd.name}}/pkg?Source=Agent_3.0.0 HTTP/1.0\r\nContent-Length: 5\r\n\r\nxxxxx"
+    timeout_secs: 10
+    condition: 'r.responded && type_of(r.response_hex) == "string" && r.response_hex.contains("323032204f4b")'
+    store_as: ctl
+
+  - id: close-control
+    action: tcp_close
+    handle: sc
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let c = if type_of(ctl.response_hex) == "string" { ctl.response_hex } else { "" };
+      let n = b.len();
+      let tail = if n >= 6 { b.sub_string(n - 6, 6) } else { "" };
+      #{ ok: b.contains("323032204f4b") && tail == "0d0a20" && ctl.responded && !c.contains("323032204f4b") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "McAfee ePolicy Orchestrator console exposed"
+        description: "POST /spipe/pkg answered 202 OK with the ePO handler terminator, while a random absent path did not: the agent handler of a McAfee ePolicy Orchestrator console is reachable."
+        remediation: "Restrict access to the ePO agent handler to managed hosts and administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /spipe/pkg?Source=Agent_3.0.0 answered 202 OK ending in CR LF SPACE; a random absent path did not"
+      stop: true

@@ -1,0 +1,124 @@
+# Brocade Fabric OS web interface detection (no CVE)
+#
+# The Web Tools interface of a Brocade Fabric OS SAN switch redirects / to switchExplorer.html and serves a Java applet
+# launcher (switchExplorer_installed.html, switchExplorer.html, LoginApplet.html) whose markup names the
+# com.brocade.web classes. A reachable interface tells anyone on the network that a storage-fabric switch is exposed.
+#
+# Detection (QoD 70, read-only): GET / must answer 302 and point at switchExplorer.html; then up to three GET requests
+# for the launcher pages, one of which must carry <application-desc main-class="com.brocade.web (installed page) or
+# CODE="com.brocade.web (the two other pages). No credentials, nothing written.
+#
+# Ported from OpenVAS/Greenbone NASL gb_brocade_fabricos_http_detect.nasl (GPL-2.0-only).
+uid: bfca44eb-aeed-4640-9499-a027ac99a317
+name: "Brocade Fabric OS web interface exposed"
+description: |
+  The Web Tools interface of a Brocade Fabric OS switch is reachable from the scanner. It identifies the storage
+  switch and its management applet to anyone on the network.
+
+  This check requests / and expects a 302 redirect to switchExplorer.html, then requests the three launcher pages and
+  reports the switch when one of them references the com.brocade.web applet classes. Nothing is written or changed on
+  the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [brocade, fabric-os, san, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: redirect
+    action: script
+    store_as: rd
+    code: |
+      let l = if type_of(r.headers) == "map" && "location" in r.headers { "" + r.headers["location"] } else { "" };
+      let bd = if type_of(r.body) == "string" { r.body } else { "" };
+      r.status == 302 && (l.contains("switchExplorer.html") || bd.contains("switchExplorer.html"))
+
+  - id: page-installed
+    action: http_request
+    method: GET
+    path: "/switchExplorer_installed.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rd"
+    store_as: a
+
+  - id: page-explorer
+    action: http_request
+    method: GET
+    path: "/switchExplorer.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rd"
+    store_as: b
+
+  - id: page-login
+    action: http_request
+    method: GET
+    path: "/LoginApplet.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rd"
+    store_as: c
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let x = if type_of(a.body) == "string" { a.body } else { "" };
+      let y = if type_of(b.body) == "string" { b.body } else { "" };
+      let z = if type_of(c.body) == "string" { c.body } else { "" };
+      rd && (x.contains("<application-desc main-class=\"com.brocade.web") || y.contains("CODE=\"com.brocade.web") || z.contains("CODE=\"com.brocade.web"))
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Brocade Fabric OS web interface exposed"
+        description: "/ redirected to switchExplorer.html and a launcher page references the com.brocade.web applet: a Brocade Fabric OS Web Tools interface is reachable on port {{port}}."
+        remediation: "Restrict access to the switch management interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / answered 302 to switchExplorer.html and a launcher page references the com.brocade.web classes"
+      stop: true

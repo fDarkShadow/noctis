@@ -1,0 +1,87 @@
+# CultBooking web interface exposed (no CVE)
+#
+# The CultBooking hotel booking application serves its login page at /login with the title CultBooking, or with a front-end build placeholder message when its scripts are disabled.
+#
+# Detection (QoD 70, read-only): GET /login must return HTTP 200 with the title "CultBooking" or the front-end placeholder "We're sorry but cultbooking-frontend". Control: a random absent path must
+# not carry either marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cultbooking_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 7e6bc63d-10c2-4c65-affe-5cd5cea471ff
+name: "CultBooking web interface exposed"
+description: |
+  The login page of a CultBooking hotel booking application is reachable from the scanner, which identifies the product to anyone on the network.
+
+  This check requests /login and reports the product when the reply is HTTP 200 and carries the title "CultBooking" or the front-end placeholder "We're sorry but cultbooking-frontend", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cultbooking", "hotel", "booking", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = b.contains("<title>CultBooking</title>") || b.contains("We're sorry but cultbooking-frontend");
+      let ctl_hit = c.contains("<title>CultBooking</title>") || c.contains("We're sorry but cultbooking-frontend");
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !ctl_hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "CultBooking web interface exposed"
+        description: "/login returned the CultBooking login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login returned HTTP 200 with the CultBooking login markers; a random absent path did not"
+      stop: true

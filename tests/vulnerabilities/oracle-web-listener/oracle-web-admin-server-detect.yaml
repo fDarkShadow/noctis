@@ -1,0 +1,77 @@
+# Oracle Web Administration Server (Oracle_Web_Listener) detection — no CVE
+#
+# The Oracle Web Administration Server (default port 8888) answers an
+# unauthenticated request for / with HTTP 401, a "Server: Oracle_Web_Listener"
+# header and a Basic authentication challenge. Whoever holds a valid username
+# and password can configure the Oracle database server through it.
+#
+# Detection (QoD 70): GET / must answer 401 with an Oracle_Web_Listener Server
+# header and a Basic WWW-Authenticate challenge. Nothing is sent but one GET.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/oracle_web_admin_server.nasl
+# (GPL-2.0-only). Difference: the reference reads the three markers in the raw
+# reply text; this feed checks the status line and the two headers separately,
+# and also runs on port 8888 whatever the detected service name.
+uid: 7f1ea89f-16c1-4628-ae2a-7c5fb20f6930
+name: "Oracle Web Administration Server exposed"
+description: |
+  The Oracle Web Administration Server, the web interface that configures an
+  Oracle database server, is reachable from the scanner. It answers an
+  unauthenticated request with an HTTP 401 status, a Server header naming
+  Oracle_Web_Listener and a Basic authentication challenge. Anyone who obtains
+  a valid username and password can then configure the database server, so the
+  interface should not be exposed to untrusted networks.
+
+  The test sends one GET request for / and reports the service when all three
+  markers are present. Nothing is written or changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [oracle, oracle-web-listener, web-administration, exposure, detection]
+services: [http, https]
+ports: [8888]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.oracle.com/database/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    code: |
+      let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+      let srv = if "server" in h { tolower(h["server"]) } else { "" };
+      let auth = if "www-authenticate" in h { tolower(h["www-authenticate"]) } else { "" };
+      #{ hit: r.status == 401 && srv.contains("oracle_web_listener") && auth.starts_with("basic") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Oracle Web Administration Server exposed"
+        description: "The service answered 401 with an Oracle_Web_Listener Server header and a Basic authentication challenge: it is the Oracle Web Administration Server."
+        remediation: "Restrict access to the Oracle Web Administration Server to trusted administration networks, or disable it when it is not used."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / answered 401 with an Oracle_Web_Listener Server header and a Basic WWW-Authenticate challenge"
+      stop: true

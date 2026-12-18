@@ -1,0 +1,10 @@
+---
+- name: "Ultimate PHP Board chat/send.php cross-site scripting"
+  hosts: upb_chat
+  gather_facts: false
+  vars:
+    cve_id: "upb-chat-send-css-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/upb/upb-chat-send-css-xss.yaml"
+  roles:
+    - common_docker

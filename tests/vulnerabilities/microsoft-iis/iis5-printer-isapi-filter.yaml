@@ -1,0 +1,84 @@
+# IIS 5 .printer ISAPI filter (Internet Printing Protocol) mapped on the web server
+#
+# Detection (QoD 70, category exposure):
+#   1. Control: GET /noctis<random>.txt must NOT contain the marker "Error in web printer install".
+#   2. GET /NULL.printer — an IIS 5 server with the IPP ISAPI filter mapped answers with the page
+#      "Error in web printer install".
+# A server that answers the marker on every path (the control request) is not reported; an unanswered
+# control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/iis5_isapi_printer.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control request.
+uid: 7cae6317-c8c6-4649-ae6a-513b8c82f47f
+name: "IIS 5 .printer ISAPI filter (Internet Printing) enabled"
+description: |
+  Detects a web server that has the Internet Printing Protocol ISAPI filter (the .printer script map of IIS 5)
+  enabled.
+
+  The test requests /NULL.printer and reports the finding when the reply contains "Error in web printer install",
+  the message of the printer extension when it is called without a valid printer. A control request for a random
+  .txt path must not return that message, which rules out servers that answer the same page everywhere. The
+  filter was the entry point of the 2001 IIS 5 printer buffer overflow and should not be exposed.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [iis, iis5, ipp, printer, isapi, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-023"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".txt" }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{q.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/NULL.printer"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "ctl.status > 0 && stridx(ctl.body, \"Error in web printer install\") < 0"
+    store_as: probe
+
+  - id: report
+    action: match
+    source: probe.body
+    pattern: "Error in web printer install"
+    condition: "probe.status > 0"
+    on_match:
+      finding:
+        title: "IIS 5 .printer ISAPI filter (Internet Printing) enabled"
+        description: "GET /NULL.printer returned the message of the Internet Printing ISAPI extension ('Error in web printer install'), which a random path did not: the .printer script map is enabled on this web server."
+        remediation: "Remove the .printer script mapping (or the Internet Printing component) from IIS if printing over HTTP is not needed, and apply MS01-023."
+        confidence_delta: 0.35
+        qod: 70
+        evidence: "GET /NULL.printer on port {{port}} answered 'Error in web printer install'"
+      stop: true

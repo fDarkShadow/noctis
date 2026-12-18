@@ -1,0 +1,10 @@
+---
+- name: "apc-ups-http-detect — APC UPS web interface"
+  hosts: apc_ups_http_detect
+  gather_facts: false
+  vars:
+    cve_id: "apc-ups-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apc/apc-ups-http-detect.yaml"
+  roles:
+    - common_docker

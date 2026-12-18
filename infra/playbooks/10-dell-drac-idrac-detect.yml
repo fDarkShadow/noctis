@@ -1,0 +1,10 @@
+---
+- name: "Dell iDRAC detection"
+  hosts: idrac_detect
+  gather_facts: false
+  vars:
+    cve_id: "idrac-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dell-drac/idrac-detect.yaml"
+  roles:
+    - common_docker

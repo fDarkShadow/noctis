@@ -1,0 +1,71 @@
+# CVS pserver (password-server) exposed
+#
+# A CVS server running in pserver mode listens on TCP 2401 and authenticates users against its own password file or the
+# system one. It is a legacy, cleartext-credential service that should not be reachable from untrusted networks.
+#
+# Detection (QoD 70, read-only): send two blank lines instead of the "BEGIN AUTH REQUEST" greeting and require the
+# server's own refusal "cvs [pserver aborted]: bad auth protocol start: ...". Silence or any other reply is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT cvs_detect.nasl (GPL-2.0-only).
+# Improvement over the NVT: it accepts any reply containing the substring "cvs"; this feed requires the exact
+# "cvs [pserver aborted]" prefix emitted by the CVS server, which an arbitrary banner containing "cvs" does not match.
+uid: 354e6042-ec59-41e5-8e1e-555d8bc795d1
+name: "CVS pserver running"
+description: |
+  Detects a CVS (Concurrent Versions System) server in pserver mode, by default on TCP 2401.
+
+  The test connects to the port and sends two blank lines, which is not a valid authentication request. A CVS pserver
+  answers with its own refusal beginning "cvs [pserver aborted]: bad auth protocol start", and the service is reported
+  only on that reply. No credentials are sent and no repository is accessed.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [cvs, pserver, exposure, legacy]
+services: [cvspserver, cvs]
+ports: [2401]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.gnu.org/software/trans-coreutils/manual/cvs/html_node/Password-authentication-server.html"
+  - "OpenVAS/Greenbone NASL cvs_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: cvs
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: cvs
+    send: "\r\n\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: cvs
+
+  - id: finding
+    action: match
+    source: reply.response
+    pattern: "^cvs \\[pserver aborted\\]"
+    condition: "reply.responded == true"
+    on_match:
+      finding:
+        title: "CVS pserver running"
+        description: "The port answered an invalid authentication request with the CVS server's own 'cvs [pserver aborted]' refusal: a CVS server in pserver mode is running and accepts cleartext logins."
+        remediation: "Disable the CVS pserver (or migrate to SSH or a modern VCS) and restrict TCP port 2401 to trusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "pserver reply on port {{port}}: {{reply.response}}"

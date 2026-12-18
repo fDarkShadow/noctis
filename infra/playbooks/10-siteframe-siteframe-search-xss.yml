@@ -1,0 +1,10 @@
+---
+- name: "siteframe-search-xss — Siteframe XSS"
+  hosts: sfr_grp
+  gather_facts: false
+  vars:
+    cve_id: "siteframe-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/siteframe/siteframe-search-xss.yaml"
+  roles:
+    - common_docker

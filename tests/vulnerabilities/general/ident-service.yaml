@@ -1,0 +1,85 @@
+# Ident (auth, RFC 1413) service exposed
+#
+# An ident daemon on TCP 113 tells any client which local user owns a given TCP connection. It is informational, but it
+# leaks account names of the host and is rarely needed any more.
+#
+# Detection (QoD 70, read-only): open a connection to the port, send the ident query "<server port>,<client source port>"
+# (the real ports of that very connection) and require an answer of the form
+# "<server port>, <client port> : USERID|ERROR : ..." that echoes the client source port (the server port is any number,
+# since a forward or NAT can change it). Silence, or any other reply, is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT auth_enabled.nasl (GPL-2.0-only).
+# Improvement over the NVT: the reply must have the RFC 1413 shape and echo the ports queried, instead of any text that
+# merely contains "ERROR".
+uid: b3752125-fb2e-4a39-8d63-ce21c89c1687
+name: "Ident (auth) service running"
+description: |
+  Detects an ident daemon (RFC 1413) listening on TCP 113.
+
+  The test connects to the port, sends the query made of the server port and the client source port of the connection,
+  and reports the service when the reply has the shape "<ports> : USERID : <system> : <user>" or
+  "<ports> : ERROR : <reason>" echoing the queried ports. Only that single query line is sent.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [ident, auth, exposure, legacy]
+services: [auth, ident]
+ports: [113]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1413"
+  - "OpenVAS/Greenbone NASL auth_enabled.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, local_port: 0}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: ident
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: ident
+    send: "{{port}},{{conn.local_port}}\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: ident
+
+  - id: report
+    action: script
+    store_as: verdict
+    code: |
+      let r = if type_of(reply.response) == "string" { reply.response } else { "" };
+      let q = "[0-9]+\\s*,\\s*" + conn.local_port.to_string();
+      reply.responded == true && conn.local_port > 0 && ereg("^\\s*" + q + "\\s*:\\s*(USERID|ERROR)\\s*:", r)
+
+  - id: finding
+    action: match
+    source: reply.response
+    pattern: "USERID|ERROR"
+    condition: "verdict"
+    on_match:
+      finding:
+        title: "Ident (auth) service running"
+        description: "The port answered an RFC 1413 ident query with a well-formed USERID or ERROR reply echoing the queried ports: an ident daemon is running and can disclose the local user owning a TCP connection."
+        remediation: "Disable the ident daemon if it is not needed, or restrict TCP port 113 to trusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ident reply on port {{port}}: {{reply.response}}"

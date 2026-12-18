@@ -1,0 +1,10 @@
+---
+- name: "pithcms-oldnews-reader-lang-lfi — PithCMS oldnews_reader.php lang local file inclusion"
+  hosts: pithcms_lfi
+  gather_facts: false
+  vars:
+    cve_id: "pithcms-oldnews-reader-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pithcms/pithcms-oldnews-reader-lang-lfi.yaml"
+  roles:
+    - common_docker

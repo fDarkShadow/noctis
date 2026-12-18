@@ -1,0 +1,92 @@
+# Aventail ASAP management console detection (no CVE)
+#
+# The management console of the Aventail ASAP SSL VPN appliance (default port 8443) serves its logon page at
+# /console/login.do, titled "ASAP Management Console Login". An exposed console lets anyone reach the appliance's
+# administrative logon.
+#
+# Detection (QoD 70, read-only): GET /console/login.do must return HTTP 200 with the <title> of the ASAP management
+# console logon page. Control: a random absent .do page must not return that title (a server answering every path
+# with the page is not reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL aventail_asap_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request.
+uid: 3b41e841-7abf-4fd5-9525-e272265c9985
+name: "Aventail ASAP management console exposed"
+description: |
+  The management console of an Aventail ASAP SSL VPN appliance is reachable from the scanner. Its logon page is
+  served without authentication, so the administrative interface of the appliance is exposed to the network.
+
+  This check requests /console/login.do and reports the console when the reply is HTTP 200 and carries the title
+  "ASAP Management Console Login", while a request for a random absent .do page does not. Nothing is written or
+  changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [aventail, asap, ssl-vpn, exposure, detection]
+services: [http, https]
+ports: [8443]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/console/login.do"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/console/{{rnd.name}}.do"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("<title>ASAP Management Console Login</title>")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "<title>ASAP Management Console Login</title>";
+      #{ ok: r.status == 200 && b.contains(t) && ctl.status > 0 && !c.contains(t) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Aventail ASAP management console exposed"
+        description: "/console/login.do returned the ASAP Management Console logon page, while a random absent page did not: the administrative console of an Aventail ASAP appliance is reachable."
+        remediation: "Restrict access to the ASAP management console to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /console/login.do returned HTTP 200 with the title ASAP Management Console Login; a random absent page did not"
+      stop: true

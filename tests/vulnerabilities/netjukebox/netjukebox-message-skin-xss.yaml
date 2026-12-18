@@ -1,0 +1,103 @@
+# netjukebox 5.25 — message.php skin parameter reflected cross-site scripting
+#
+# The message.php page of netjukebox prints its skin parameter into the page without escaping it.
+#
+# Detection (benign, nothing is stored): per location (web root, /netjukebox, /jukebox), message.php is requested with skin set to an inert random tag (an HTML tag with a per-run token instead of a script, so nothing can run); the page must answer 200, carry the product marker "Message has expired" and return the tag unescaped. A control request through a folder that does not exist must not reflect it, so a server that echoes every query value is not reported. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_netjukebox_47027.nasl (GPL-2.0-only).
+# No CVE is assigned to this issue.
+uid: 13dade96-c068-4aeb-b71f-d98e1d1a7a05
+name: "netjukebox message.php skin cross-site scripting"
+description: |
+  The message.php page of netjukebox prints its skin parameter without escaping it. Under the web root and /netjukebox and /jukebox the
+  check requests message.php with skin set to an inert, per-run HTML tag and reports the flaw when a netjukebox page
+  returns the tag as markup. A control request through a folder that does not exist must not reflect the tag. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [netjukebox, php, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/netjukebox", "/jukebox"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/message.php?skin=%3Cb%20id%3Dnoctis{{tok}}%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status == 200 && b.contains("<b id=noctis" + tok + ">") && b.contains("Message has expired") { "xss" } else { "" }
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/noctis-absent-{{tok}}/message.php?skin=%3Cb%20id%3Dnoctis{{tok}}%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit == "xss"'
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      b.contains("noctis" + tok)
+    condition: 'hit == "xss"'
+    store_as: ctrl_hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    condition: 'ctrl.status > 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "netjukebox message.php skin cross-site scripting"
+        description: "The skin parameter of {{dir}}/message.php is printed without escaping in a netjukebox page: an inert tag came back as markup, while a request through a folder that does not exist did not reflect it, so script can be injected the same way."
+        remediation: "Update netjukebox to a release that escapes the skin parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/message.php?skin=<b id=noctis{{tok}}> came back with the tag unescaped in the netjukebox page; the control request did not"
+      stop: true

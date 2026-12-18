@@ -1,0 +1,83 @@
+# HPKP / HSTS / Expect-CT headers sent over plain HTTP
+#
+# Strict-Transport-Security, Public-Key-Pins and Expect-CT are only honoured by browsers when received over HTTPS; sent
+# over plain HTTP they are ignored (and can be injected or stripped by a network attacker), which signals a
+# misconfigured web server or proxy.
+#
+# Detection (QoD 75, read-only): GET / over plain HTTP (HTTP/1.0, raw socket) and look for the three header names in
+# the response header block only (the body is never searched). Services that speak TLS are out of scope, the feed
+# targets plain `http` ports.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_hpkp_hsts_on_http.nasl (GPL-2.0-only).
+uid: 0cae04f8-891b-47e0-9011-3be2b0811410
+name: "HPKP / HSTS / Expect-CT headers sent via plain HTTP"
+description: |
+  Browsers ignore the HTTP Strict-Transport-Security, Public-Key-Pins (HPKP) and Expect-CT headers when they arrive
+  over an unencrypted connection, so a server that sends them over plain HTTP gains nothing from them and usually
+  has a misconfigured virtual host, proxy or TLS offloader.
+
+  This check requests the root page over plain HTTP and reads the response header block. It reports the issue when
+  at least one of the three headers is present and names the header(s) found. Header names appearing only in the
+  response body do not count. Nothing is written to the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [http, headers, hsts, hpkp, expect-ct, hardening]
+services: [http]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+  - "https://datatracker.ietf.org/doc/html/rfc6797#section-7.2"
+# Source: OpenVAS/Greenbone NASL 2017/gb_hpkp_hsts_on_http.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {connected: false, banner: ""}
+
+  - id: fetch
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if root.connected && type_of(root.banner) == "string" { root.banner } else { "" };
+      let found = [];
+      let started = false;
+      for raw in split(b, "\n") {
+        let l = ereg_replace("\r$", "", raw);
+        if !started {
+          if !ereg("^HTTP/1\\.[01] ", l) { break; }
+          started = true;
+          continue;
+        }
+        if l == "" { break; }
+        if ereg("^public-key-pins(-report-only)?[ \t]*:", l, true) { found.push("Public-Key-Pins"); }
+        if ereg("^strict-transport-security[ \t]*:", l, true) { found.push("Strict-Transport-Security"); }
+        if ereg("^expect-ct[ \t]*:", l, true) { found.push("Expect-CT"); }
+      }
+      let list = "";
+      for n in found { list = if list == "" { n } else { list + ", " + n }; }
+      #{ ok: found.len() > 0, names: list }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HPKP / HSTS / Expect-CT headers sent via plain HTTP"
+        description: "The plain HTTP service sends Public-Key-Pins, Strict-Transport-Security and/or Expect-CT headers. Browsers ignore these headers over unencrypted connections, so they have no effect and indicate a misconfigured server or proxy."
+        remediation: "Send these headers only in HTTPS responses and remove them from the plain HTTP virtual host (HPKP and Expect-CT are deprecated and can be dropped entirely)."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Headers on plain HTTP: {{v.names}}"

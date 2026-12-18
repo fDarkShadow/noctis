@@ -1,0 +1,10 @@
+---
+- name: "checkpoint-fw1-web-auth — Check Point FireWall-1 Client Authentication form"
+  hosts: checkpoint_fw1_web_auth
+  gather_facts: false
+  vars:
+    cve_id: "checkpoint-fw1-web-auth"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/checkpoint/checkpoint-fw1-web-auth.yaml"
+  roles:
+    - common_docker

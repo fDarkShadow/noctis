@@ -1,0 +1,10 @@
+---
+- name: "adobe-coldfusion-detect — Adobe ColdFusion Administrator login page exposed"
+  hosts: cfd_detect
+  gather_facts: false
+  vars:
+    cve_id: "adobe-coldfusion-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/coldfusion/adobe-coldfusion-detect.yaml"
+  roles:
+    - common_docker
