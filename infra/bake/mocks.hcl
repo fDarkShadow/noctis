@@ -483,6 +483,7 @@ group "default" {
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
+    "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
@@ -7907,6 +7908,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pi-health-monitor-mock" {
+  name       = "cisco-pi-health-monitor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pi-health-monitor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pi-health-monitor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
