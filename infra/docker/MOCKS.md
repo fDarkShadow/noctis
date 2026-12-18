@@ -10227,6 +10227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
 
+## trane-tracer-sc-web-detect-mock
+- trane-tracer/trane-tracer-sc-web-detect
+
 ## transform-fs-2577-mock
 - transform-foundation-server/CVE-2014-2577
 

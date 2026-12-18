@@ -1,0 +1,85 @@
+# Trane Tracer SC / SC+ web interface detection (no CVE)
+#
+# The Trane Tracer SC and SC+ building controllers serve a web UI whose entry page /hui/index.html is titled Tracer SC or Tracer SC+ and sets a TracerSC cookie-check script.
+#
+# Detection (QoD 70, read-only): GET /hui/index.html must return HTTP 200 with "<title>Tracer SC" and "setCookie("cookiecheck", "TracerSC". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_trane_tracer_sc_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: ea83e689-4a8c-4daa-a459-9e13fabadc62
+name: "Trane Tracer SC / SC+ web interface detection"
+description: |
+  Detects a Trane Tracer SC or Tracer SC+ building automation controller exposing its web interface.
+
+  This check requests /hui/index.html and reports the product when the reply is HTTP 200 and carries "<title>Tracer SC" and "setCookie("cookiecheck", "TracerSC", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["trane", "tracer", "bacnet", "building-automation", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/hui/index.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Tracer SC") && b.contains("setCookie(\"cookiecheck\", \"TracerSC") && ctl.status > 0 && !(c.contains("<title>Tracer SC")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Trane Tracer SC / SC+ web interface detection"
+        description: "/hui/index.html returned the Trane Tracer SC page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /hui/index.html returned HTTP 200 with the Trane Tracer SC markers; a random absent path did not"
+      stop: true

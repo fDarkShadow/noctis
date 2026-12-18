@@ -3527,6 +3527,7 @@
   "trac/CVE-2005-3980.yaml": "b0dde8a320af8a03e0f3cb0cfaec092931c02ec4a007de87e47d7046bf007569",
   "trac/trac-tracd-ticket-validation-bypass.yaml": "c903aafbe03f3c50920e34a5a1569498e90c835cb63d1c3c843fcc02c68551bf",
   "trane-tracer/CVE-2016-0870.yaml": "7e5106a340e01eb5b1182cca02bed5ad51a4c821c7e6e2c5bbf4bb4ce699f801",
+  "trane-tracer/trane-tracer-sc-web-detect.yaml": "d7f1e69e39ebd9cd099a8d837d776701bdead07253cbee3be1b2d5f4029fdf0e",
   "transform-foundation-server/CVE-2014-2577.yaml": "69b81843d752bc94f871b292f38b5b53b5032102872f9a726a80fd8ffaddc8d1",
   "traq/traq-admincp-plugin-code-injection.yaml": "c38a676c0cd94cbe26c09fdcc4be0caf277dffc56e9a36b1f4613d09e4239353",
   "trend-micro-iwsva/default-credentials.yaml": "771a49bd031dcf576bc07b9d9cebcd7413f74c91fa562fa030460eef716a5667",

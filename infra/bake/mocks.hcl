@@ -3322,6 +3322,7 @@ group "default" {
     "trac-tracd-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
+    "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
@@ -33584,6 +33585,15 @@ target "trane-tracer-0870-mock" {
   context    = "../docker/trane-tracer-0870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trane-tracer-0870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trane-tracer-sc-web-detect-mock" {
+  name       = "trane-tracer-sc-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trane-tracer-sc-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trane-tracer-sc-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
