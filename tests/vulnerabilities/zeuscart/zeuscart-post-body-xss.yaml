@@ -8,7 +8,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT 2010/gb_zeuscart_xss_vuln.nasl (GPL-2.0-only), request part only.
 # Improvement over the NASL: the expression carries a random token and the injected double quote must come back
-# unencoded, so a page that merely repeats the text of the request is not reported; the NASL's version-equals
+# unencoded, so a page that merely repeats the text of the request is not reported, and the same body posted to a random absent page must not be reflected (echo servers); the NASL's version-equals
 # branch is not ported (no banner for the version).
 uid: c7670d89-724f-4cc9-bd64-097556284cf3
 name: "ZeusCart request input cross-site scripting"
@@ -17,7 +17,7 @@ description: |
   cross-site scripting through an injected style expression.
 
   This check posts to the home page a value that closes the attribute and adds a style expression carrying a
-  random token, and reports the issue when the 200 reply contains the decoded injected text unchanged. Nothing
+  random token, and reports the issue when the 200 reply contains the decoded injected text unchanged. The same body posted to a random absent page must not be reflected. Nothing
   is stored on the target.
 cves: []
 severity: medium
@@ -34,7 +34,7 @@ steps:
     action: script
     store_as: sc
     code: |
-      #{ tok: "noctis" + rand_hex(6), len: "53" }
+      #{ tok: "noctis" + rand_hex(6), ctl: "nx" + rand_hex(6), len: "53" }
 
   - id: init-xss
     action: set_var
@@ -59,11 +59,34 @@ steps:
       let needle = "\" style=x:expression(alert(" + sc.tok + "))>";
       #{ ok: ereg("^HTTP/1\\.[01] 200", b) && stridx(b, needle) >= 0 }
 
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  # Control: the same body posted to a random absent page of the same directory must not be reflected, so an echo
+  # server that reflects every request is not reported (fail-closed: the control must answer).
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST {{dir}}/{{sc.ctl}}.php HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: {{sc.len}}\r\n\r\n%22%20style=x:expression(alert({{sc.tok}}))><"
+    condition: "v.ok"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict2
+    action: script
+    store_as: v2
+    code: |
+      let c = if ctl.connected && type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let needle = "\" style=x:expression(alert(" + sc.tok + "))>";
+      #{ ok: v.ok && ereg("^HTTP/1\\.[01] [0-9]{3}", c) && stridx(c, needle) < 0 }
+
   - id: report
     action: match
-    source: v.ok
+    source: v2.ok
     pattern: "^true$"
-    condition: "v.ok"
+    condition: "v2.ok"
     on_match:
       finding:
         title: "ZeusCart request input cross-site scripting"
