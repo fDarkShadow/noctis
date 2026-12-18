@@ -1723,6 +1723,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
+    "libupnp-detect-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-detect-mock",
@@ -19139,6 +19140,15 @@ target "lg-smart-ip-default-credentials-mock" {
   context    = "../docker/lg-smart-ip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "libupnp-detect-mock" {
+  name       = "libupnp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/libupnp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/libupnp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
