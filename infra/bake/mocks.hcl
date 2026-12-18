@@ -1403,6 +1403,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -16267,6 +16268,14 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ike-detect-mock" {
+  name       = "ike-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-detect-mock:${variant}"]
 }
 
 target "ikiwiki-detect-mock" {

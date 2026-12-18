@@ -1,0 +1,121 @@
+# IKE / ISAKMP service detection (UDP 500 and 4500)
+#
+# An IKE gateway answers an IKEv1 Main Mode request, accepted or rejected, with an ISAKMP datagram that echoes the
+# initiator cookie: either its chosen proposal or a Notification such as NO-PROPOSAL-CHOSEN; an IKEv2-only gateway
+# answers with an INVALID-MAJOR-VERSION notification. The probe sends a Main Mode SA payload with one proposal (one
+# datagram per proposal of a short list, the first answered one ends the test; on UDP 4500 the datagram carries the
+# 4-byte non-ESP marker). A reply counts only when it echoes our initiator cookie, carries ISAKMP version 1.0 or 2.0,
+# declares a length equal to the datagram length and is not an echo of the request. No Diffie-Hellman exchange is
+# started, no session is established and nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NVT gb_ike_isakmp_udp_detect.nasl (GPL-2.0-only); improvements: the reply is validated
+# (cookie echo, version, length, no echo) instead of being accepted when it parses, and a short proposal list replaces
+# the 10 s wait between the NVT's two transform lists.
+#
+# ISAKMP header (byte offsets; hex offset = byte x 2):
+#   0 initiator cookie | 8 responder cookie | 16 next payload | 17 version | 18 exchange type | 19 flags |
+#   20 message ID | 24 length | 28 first payload
+uid: 9d3f6a52-0c1b-4e7a-8a64-5b2c7e1f9d03
+name: "IKE / ISAKMP service detected (UDP)"
+description: |
+  A service on UDP port 500 or 4500 speaks the Internet Key Exchange (IKE / ISAKMP) protocol: the host is an IPsec VPN
+  gateway or an IKE-capable device. An exposed IKE endpoint is a target for pre-shared key cracking, proposal
+  enumeration and vendor fingerprinting, so knowing which hosts run one is part of an exposure review.
+
+  The check sends an IKEv1 Main Mode request with one proposal at a time (a few common encryption / hash / group
+  combinations) and reports the service when the reply is an ISAKMP datagram that echoes the initiator cookie, whether
+  it accepts the proposal or rejects it with a notification. No key exchange is started and no session is created.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [ike, isakmp, ipsec, vpn, udp, detection, exposure]
+services: [isakmp, ike, ipsec-nat-t, ipsec]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2409"
+  - "https://www.rfc-editor.org/rfc/rfc3947"
+# Source: OpenVAS/Greenbone NASL gb_ike_isakmp_udp_detect.nasl (GPL-2.0-only)
+
+steps:
+  # one proposal per iteration: [encryption (1 DES, 5 3DES, 7 AES), hash (1 MD5, 2 SHA-1), DH group, AES key bits]
+  - id: init-a
+    loop:
+      var: prop
+      over: ["3des-sha1-g2", "aes128-sha1-g2", "3des-md5-g2", "aes256-sha1-g14", "aes128-sha1-g5", "des-md5-g1"]
+    action: set_var
+    var_name: a
+    var_value: { responded: false }
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: { responded: false }
+
+  - id: build-request
+    action: script
+    store_as: q
+    code: |
+      let t = #{
+        "3des-sha1-g2": [5, 2, 2, 0], "aes128-sha1-g2": [7, 2, 2, 128], "3des-md5-g2": [5, 1, 2, 0],
+        "aes256-sha1-g14": [7, 2, 14, 256], "aes128-sha1-g5": [7, 2, 5, 128], "des-md5-g1": [1, 1, 1, 0]
+      };
+      let p = t[prop];
+      // transform attributes: encryption, hash, auth method 1 (PSK), group, life type seconds, life 28800
+      let attrs = p16be(0x8001) + p16be(p[0]) + p16be(0x8002) + p16be(p[1]) + p16be(0x8003) + p16be(1)
+        + p16be(0x8004) + p16be(p[2]) + p16be(0x800b) + p16be(1) + p16be(0x800c) + p16be(28800);
+      if p[3] > 0 { attrs += p16be(0x800e) + p16be(p[3]); }
+      let tr = "0000" + p16be(8 + strlen(attrs) / 2) + "0101" + "0000" + attrs;
+      let pr = "0000" + p16be(8 + strlen(tr) / 2) + "01" + "01" + "00" + "01" + tr;
+      let sa = "0000" + p16be(12 + strlen(pr) / 2) + "00000001" + "00000001" + pr;
+      let ispi = rand_hex(8);
+      let pkt = ispi + "0000000000000000" + "01" + "10" + "02" + "00" + "00000000" + p32be(28 + strlen(sa) / 2) + sa;
+      #{ ispi: ispi, pkt: pkt }
+
+  - id: probe
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 2
+    send_hex: "{{q.pkt}}"
+    store_as: a
+
+  # NAT-T port 4500 expects the non-ESP marker (4 zero bytes) in front of an IKE datagram.
+  - id: probe-natt
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 2
+    send_hex: "00000000{{q.pkt}}"
+    condition: "!a.responded"
+    store_as: b
+
+  - id: parse-reply
+    action: script
+    store_as: x
+    code: |
+      let ha = if type_of(a.response_hex) == "string" { tolower(a.response_hex) } else { "" };
+      let hb = if type_of(b.response_hex) == "string" { tolower(b.response_hex) } else { "" };
+      let h = if strlen(ha) > 0 { ha } else { hb };
+      if strlen(h) >= 8 && substr(h, 0, 7) == "00000000" && substr(h, 8, 23) == q.ispi { h = substr(h, 8, strlen(h) - 1); }
+      let req = q.pkt;
+      let ok = strlen(h) >= 56
+        && substr(h, 0, 15) == q.ispi
+        && (substr(h, 34, 35) == "10" || substr(h, 34, 35) == "20")
+        && u32be(substr(h, 48, 55)) == strlen(h) / 2
+        && h != req;
+      #{ ok: if ok { "yes" } else { "no" }, ver: if ok { substr(h, 34, 35) } else { "" }, ex: if ok { substr(h, 36, 37) } else { "" } }
+
+  - id: report
+    action: match
+    condition: "x.ok == \"yes\""
+    source: x.ok
+    pattern: "^yes$"
+    on_match:
+      stop: true
+      finding:
+        title: "IKE / ISAKMP service detected (UDP)"
+        description: "The UDP service answered an IKEv1 Main Mode request with an ISAKMP datagram that echoes the initiator cookie, so an IKE (IPsec VPN) service is running on this port."
+        remediation: "Expose IKE only to the VPN peers that need it: filter UDP ports 500 and 4500 to known peer addresses, prefer certificates or strong pre-shared keys and disable IKEv1 Aggressive Mode."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ISAKMP reply (version {{x.ver}}, exchange type {{x.ex}}) echoing the initiator cookie of the {{prop}} proposal"
