@@ -402,6 +402,7 @@ group "default" {
     "chamilo-mock",
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
+    "checkpoint-fw1-webauth-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -657,6 +658,7 @@ group "default" {
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
+    "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
     "directory-manager-mock",
@@ -911,6 +913,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "facilcms-albums-mock",
+    "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
@@ -7120,6 +7123,15 @@ target "checkpoint-fw1-detect-mock" {
   tags       = ["noctis/checkpoint-fw1-detect-mock:${variant}"]
 }
 
+target "checkpoint-fw1-webauth-mock" {
+  name       = "checkpoint-fw1-webauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-fw1-webauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-fw1-webauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "checkpoint-mock" {
   name       = "checkpoint-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9403,6 +9415,14 @@ target "digital-watchdog-spectrum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "direct-connect-hub-mock" {
+  name       = "direct-connect-hub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/direct-connect-hub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/direct-connect-hub-mock:${variant}"]
+}
+
 target "direct-news-mock" {
   name       = "direct-news-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11673,6 +11693,14 @@ target "facilcms-albums-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "famd-mock" {
+  name       = "famd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/famd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/famd-mock:${variant}"]
 }
 
 target "family-connections-mock" {

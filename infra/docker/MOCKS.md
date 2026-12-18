@@ -1247,6 +1247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
 
+## checkpoint-fw1-webauth-mock
+- checkpoint/checkpoint-fw1-web-auth
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
@@ -2023,6 +2026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
+
+## direct-connect-hub-mock
+- general/direct-connect-hub
 
 ## direct-news-mock
 - direct-news/CVE-2010-1342
@@ -2801,6 +2807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
+
+## famd-mock
+- general/famd-service
 
 ## family-connections-mock
 - family-connections/CVE-2011-5130

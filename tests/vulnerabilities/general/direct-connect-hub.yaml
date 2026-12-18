@@ -1,0 +1,52 @@
+# Direct Connect hub exposed
+#
+# A Direct Connect (NMDC) hub speaks first: it greets every client with a "$Lock <challenge> Pk=<hub>|" line.
+# Seeing it means a peer-to-peer file-sharing hub is reachable from the network.
+#
+# Detection (QoD 70, read-only): connect to the directconnect service (also tried on TCP 411 and 412 whatever
+# the discovered service name), read the greeting and look for a line starting with "$Lock ". The probe sends
+# "$quit|" like a polite client would.
+#
+# Ported from OpenVAS/Greenbone NVT directconnect_hub.nasl (GPL-2.0-only).
+uid: 5c1e8a44-3b0d-4f6b-9a27-6d2f4e91b7c3
+name: "Direct Connect hub exposed"
+description: |
+  A Direct Connect hub (NMDC protocol, TCP 411 by default) sends a "$Lock <challenge>|" line as soon as a client
+  connects. Its presence shows that a peer-to-peer file-sharing hub is running and reachable from the network.
+
+  This check connects, sends a harmless "$quit|" and reads the greeting, and reports the issue when it starts with
+  "$Lock ". Nothing else is sent and nothing is stored on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [direct-connect, nmdc, p2p, exposure]
+services: [directconnect]
+ports: [411, 412]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://en.wikipedia.org/wiki/Direct_Connect_(file-sharing)"
+# Source: OpenVAS/Greenbone NASL directconnect_hub.nasl (GPL-2.0-only)
+
+steps:
+  - id: greet
+    action: tcp_connect
+    port: "{{port}}"
+    send: "$quit|"
+    timeout_secs: 10
+    store_as: dc
+
+  - id: report
+    action: match
+    source: dc.banner
+    pattern: '^\$Lock .+'
+    condition: "dc.connected == true && type_of(dc.banner) == \"string\""
+    on_match:
+      finding:
+        title: "Direct Connect hub exposed"
+        description: "The TCP service greeted the client with a Direct Connect \"$Lock\" line, which shows that a Direct Connect hub is running and reachable."
+        remediation: "Firewall the hub port from untrusted networks, or stop the hub if file sharing is not intended."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP greeting: {{dc.banner}}"
