@@ -1032,6 +1032,7 @@ group "default" {
     "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
+    "fritz-wlan-repeater-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
@@ -12802,6 +12803,15 @@ target "freznoshop-mock" {
   context    = "../docker/freznoshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freznoshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fritz-wlan-repeater-mock" {
+  name       = "fritz-wlan-repeater-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fritz-wlan-repeater-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fritz-wlan-repeater-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
