@@ -1,5 +1,5 @@
 ---
-- name: "oracle-application-testing-suite-detect — x"
+- name: "oracle-application-testing-suite-detect — Oracle Application Testing Suite web interface detection"
   hosts: oats_detect
   gather_facts: false
   vars:
