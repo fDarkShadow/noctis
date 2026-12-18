@@ -9115,6 +9115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-climatix-4174-mock
 - siemens-climatix/CVE-2015-4174
 
+## siemens-gigaset-sx762-detect-mock
+- siemens-gigaset/siemens-gigaset-sx762-detect
+
 ## siemens-gigaset-sx762-mock
 - siemens-gigaset/siemens-gigaset-sx762-default-password
 
