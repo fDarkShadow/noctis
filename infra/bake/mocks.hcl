@@ -23,6 +23,7 @@ group "default" {
     "accellion-fta-mock",
     "acemanager-mock",
     "achecker-4501-mock",
+    "achievo-detect-mock",
     "achievo-xss-mock",
     "acidcat-cms-mock",
     "acontent-mock",
@@ -3722,6 +3723,15 @@ target "achecker-4501-mock" {
   context    = "../docker/achecker-4501-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/achecker-4501-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "achievo-detect-mock" {
+  name       = "achievo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achievo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achievo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
