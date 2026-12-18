@@ -1332,12 +1332,14 @@ group "default" {
     "https-cookie-secure-mock",
     "huawei-hg659-traversal-mock",
     "huawei-ibmc-detect-mock",
+    "huawei-vrp-http-detect-mock",
     "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
     "humax-hg100r-mock",
     "hybris-mock",
+    "hyperip-detect-mock",
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
@@ -15604,6 +15606,15 @@ target "huawei-ibmc-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "huawei-vrp-http-detect-mock" {
+  name       = "huawei-vrp-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-vrp-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-vrp-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "huawei-vrp-telnet-mock" {
   name       = "huawei-vrp-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15655,6 +15666,15 @@ target "hybris-mock" {
   context    = "../docker/hybris-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hybris-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hyperip-detect-mock" {
+  name       = "hyperip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hyperip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hyperip-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
