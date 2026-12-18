@@ -1362,6 +1362,8 @@ group "default" {
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
+    "ibm-security-network-protection-detect-mock",
+    "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
     "ibm-wcm-0714-mock",
@@ -15880,6 +15882,24 @@ target "ibm-sametime-4747-mock" {
   context    = "../docker/ibm-sametime-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-security-network-protection-detect-mock" {
+  name       = "ibm-security-network-protection-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-security-network-protection-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-storwize-detect-mock" {
+  name       = "ibm-storwize-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-storwize-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-storwize-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
