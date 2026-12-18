@@ -3064,6 +3064,7 @@ group "default" {
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
+    "solarwinds-orion-npm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -3086,6 +3087,7 @@ group "default" {
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
+    "sony-snc-http-detect-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
@@ -3286,6 +3288,7 @@ group "default" {
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
+    "todoyu-detect-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
@@ -3486,6 +3489,7 @@ group "default" {
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
+    "wd-sharespace-web-detect-mock",
     "web-at-all-404-url-xss-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
@@ -31280,6 +31284,15 @@ target "solarwinds-lem-web-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-orion-npm-mock" {
+  name       = "solarwinds-orion-npm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-orion-npm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-orion-npm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-srm-mock" {
   name       = "solarwinds-srm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31475,6 +31488,15 @@ target "sony-network-camera-default-credentials-mock" {
   context    = "../docker/sony-network-camera-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-snc-http-detect-mock" {
+  name       = "sony-snc-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-snc-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-snc-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33263,6 +33285,15 @@ target "tls-sweet32-mock" {
   context    = "../docker/tls-sweet32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-sweet32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "todoyu-detect-mock" {
+  name       = "todoyu-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/todoyu-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/todoyu-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35056,6 +35087,15 @@ target "wd-sharespace-config-mock" {
   context    = "../docker/wd-sharespace-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-sharespace-web-detect-mock" {
+  name       = "wd-sharespace-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
