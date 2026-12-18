@@ -8974,6 +8974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-utm-blocked-xss-mock
 - sophos-utm/sophos-utm-blocked-page-url-xss
 
+## sophos-web-appliance-detect-mock
+- sophos-web-appliance/sophos-web-appliance-detect
+
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
