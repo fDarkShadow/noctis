@@ -1496,6 +1496,7 @@ group "default" {
     "jaow-add-ons-mock",
     "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
+    "java-rmi-detect-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -2771,6 +2772,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
+    "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -2819,6 +2821,7 @@ group "default" {
     "rhinos-mock",
     "riak-pb-detect-mock",
     "ricoh-iwb-detect-mock",
+    "ricoh-printer-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -2866,6 +2869,7 @@ group "default" {
     "samsung-ipolis-default-credentials-mock",
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
+    "samsung-syncthru-detect-mock",
     "samsung-syncthru-mock",
     "sandbox-admin-lfi-mock",
     "sangoma-nsc-mock",
@@ -3504,6 +3508,7 @@ group "default" {
     "webwasher-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
+    "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -17231,6 +17236,14 @@ target "jasig-cas-openid-username-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "java-rmi-detect-mock" {
+  name       = "java-rmi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/java-rmi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/java-rmi-detect-mock:${variant}"]
+}
+
 target "java-rmi-mock" {
   name       = "java-rmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28619,6 +28632,15 @@ target "rabbitmq-amqp-detect-mock" {
   tags       = ["noctis/rabbitmq-amqp-detect-mock:${variant}"]
 }
 
+target "rabbitmq-http-detect-mock" {
+  name       = "rabbitmq-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rabbitwiki-title-xss-mock" {
   name       = "rabbitwiki-title-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29046,6 +29068,15 @@ target "ricoh-iwb-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ricoh-printer-detect-mock" {
+  name       = "ricoh-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricoh-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricoh-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "riello-netman-204-mock" {
   name       = "riello-netman-204-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29461,6 +29492,15 @@ target "samsung-srn-mock" {
   context    = "../docker/samsung-srn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-srn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-syncthru-detect-mock" {
+  name       = "samsung-syncthru-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-syncthru-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-syncthru-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35172,6 +35212,15 @@ target "wepresent-wipg-mock" {
   context    = "../docker/wepresent-wipg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wepresent-wipg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsup-gold-detect-mock" {
+  name       = "whatsup-gold-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsup-gold-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsup-gold-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

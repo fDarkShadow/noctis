@@ -1636,6 +1636,7 @@
   "jasig-cas/jasig-cas-detect.yaml": "403abaf82d22b551258945a962859997ca3c1485edc28516d919ab9888932797",
   "jasig-cas/jasig-cas-openid-username-xss.yaml": "4bd48743d53e3edac072e566a7343c59b82e81e88bf7aacf540e266360f18982",
   "java-rmi/CVE-2011-3556.yaml": "27694231d3d69a50cefa4c54c686e2e9a4e808692caf010c976752f1b0cbe97e",
+  "java-rmi/java-rmi-detect.yaml": "99b89992b0fc60b64de353631369f78b7525a897fd62130f3df12f099b26a3e2",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
   "jaws/CVE-2005-1800.yaml": "3c303af985efb99e82b6ad84b297efb6d88c8a366c6708f2b6cb0558574e21bc",
   "jaws/CVE-2005-2179.yaml": "b13d59e9d258946d72a06823c2e4bb743be9a79a16dcbf0e71a368828cdbdd22",
@@ -2955,6 +2956,7 @@
   "qwikiwiki/CVE-2005-0283.yaml": "c0fa6e494971cd876195dd9fd6d6acfdcdac47664ce45802142b112a46ac3d56",
   "rabbitmq/CVE-2014-9494.yaml": "8dc965f506063430f32a266b3d85dee516ad5147c36a749f14484883141d062d",
   "rabbitmq/rabbitmq-amqp-detect.yaml": "d31d467c32336c610fb2ff7daf20936a293ebb4be3858d849fae4fa4e8cd6957",
+  "rabbitmq/rabbitmq-http-detect.yaml": "703e803121c54c7eef04405fc86e4d17a6b131a575ae25b06763f8cbf63430e2",
   "rabbitwiki/rabbitwiki-title-xss.yaml": "c9d054d86540d0d952ae2df7b45c42c679b6cafddee1e4a6eb74fc610d37e813",
   "raidenftpd/CVE-2005-1480.yaml": "2c87d9cd56ca2696b6e32fb442f364ae902e36a70367424ba0b08fbf08e11219",
   "raidenftpd/raidenftpd-get-traversal.yaml": "3b8dd130b6ee743494df86a233796c7c035bd9c8d4bdbada542a151b4d736552",
@@ -3017,7 +3019,11 @@
   "rhinos/rhinos-gradient-tam-traversal.yaml": "9135f9ab89fb20274788725fbfa144db06ee2fe5f7e1e70488562dc38cac58fd",
   "riak/riak-pb-detect.yaml": "795d303ee84a62e7978ca264387cfa6a1cd64b72152920c54dd0962f450a5018",
   "rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed.yaml": "406e43dbc5b2642b7d63e79a36f317e7c23b20652098ee378e2e0c92c471a364",
+<<<<<<< HEAD
   "ricoh-iwb/ricoh-iwb-detect.yaml": "4bc8fcf9eb906b9f51ff88f78a307352fbf47d01d92a8d4483539ae1274fc7c8",
+=======
+  "ricoh-printer/ricoh-printer-detect.yaml": "6e3b66dbd810e50ee36e3ff4c7a3ce78a2febcfdcfc4838f56480634b4e11efb",
+>>>>>>> origin/main
   "riello-netman/netman-204-default-credentials.yaml": "cdf6328d329c9c7a9a5ea77e5bf20b5ea830d4c72001968092a3639ddd9a799d",
   "rips/CVE-2025-34126.yaml": "6932b8399aed1f6abfbf5c7657c091f563fbb901b5d4692ad9bd255dd9a890ec",
   "risearch/CVE-2004-2061.yaml": "c348fda5b397e2e3657d416d9a52b07b4bde5770828b163f300dd15c3bab37d2",
@@ -3064,6 +3070,7 @@
   "samsung-srn/CVE-2015-8279.yaml": "d7d1627113da1c15794654fbcc7f1152d7ee6781bd02ec4eee748b62a5bc886e",
   "samsung-syncthru/CVE-2018-14904.yaml": "81bf04d8a8a767e4762312649534756f0899fd20f7912b2e2333cb04cdc5a933",
   "samsung-syncthru/CVE-2018-14908.yaml": "ddeba6f6b0d6c32ad489ca877a6cc0cf2c54e8b4f1ee6259b8b20f3d5afd1e82",
+  "samsung-syncthru/samsung-syncthru-detect.yaml": "e2e4876caf28ca4f7beb2299193bfcf50663acdd5645aff1c820bfd58bbd2e03",
   "sandbox/sandbox-admin-lfi.yaml": "db8c9db16d9e8de4649936e071d3d246b054a52840771c225595d42455b62fab",
   "sangoma-nsc/CVE-2017-17430.yaml": "fd903518c9a90a57fa157ccdc33e38b4e314d6cb5d5b0a6f0136506aa1e96dbb",
   "santafox/CVE-2010-3463.yaml": "6168128533500252f825904b81f37e2659c91d2f0de3ce5f7226a3ca5d99a603",
@@ -3726,6 +3733,7 @@
   "whatsupgold/CVE-2006-2531.yaml": "e7cee1c554f75d8f90787686fcf66fd17c27aaa7247e68b6988e563160e1088a",
   "whatsupgold/CVE-2024-4885.yaml": "f05fe5a6e0666844bc5bf3a0ec8715b1fbbe7f70b0dbc1cddcd1f6cedd30e6f0",
   "whatsupgold/CVE-2024-6670.yaml": "63d524b255ba4f192102b5996e12d8cdc59a77a4f209a22c77f38f541cc476a5",
+  "whatsupgold/progress-whatsup-gold-detect.yaml": "b37432feaeada97e31825518618d6575415ffd9849b6d69fdc7009033487d744",
   "whd/CVE-2024-28986.yaml": "139cec0f26ca8b9dbe8421729445be5f7460a5d72c45710f796a9edb167e0f1f",
   "whd/CVE-2024-28987.yaml": "768b91d9d9f3fe779d07224d564d570cf98178b853e721b07cfa4dafabd87ee6",
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
