@@ -1,0 +1,10 @@
+---
+- name: "siemens-gigaset-sx762-detect — Siemens Gigaset SX762 web interface detection"
+  hosts: sxg_detect
+  gather_facts: false
+  vars:
+    cve_id: "siemens-gigaset-sx762-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/siemens-gigaset/siemens-gigaset-sx762-detect.yaml"
+  roles:
+    - common_docker

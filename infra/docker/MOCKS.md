@@ -9118,6 +9118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-climatix-4174-mock
 - siemens-climatix/CVE-2015-4174
 
+## siemens-gigaset-sx762-detect-mock
+- siemens-gigaset/siemens-gigaset-sx762-detect
+
 ## siemens-gigaset-sx762-mock
 - siemens-gigaset/siemens-gigaset-sx762-default-password
 
@@ -9129,6 +9132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
+
+## siemens-simatic-s7-http-detect-mock
+- siemens-simatic/siemens-simatic-s7-http-detect
 
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479
@@ -9369,6 +9375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## softbiz-classifieds-mock
 - softbiz-classifieds/CVE-2008-6325
+
+## softnas-cloud-detect-mock
+- softnas/softnas-cloud-detect
 
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
@@ -10324,6 +10333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
+
+## unraid-detect-mock
+- unraid/unraid-detect
 
 ## unraid-mock
 - unraid/CVE-2020-5847
