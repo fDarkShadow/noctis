@@ -4122,6 +4122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## huawei-ibmc-detect-mock
 - huawei-ibmc/huawei-ibmc-detect
 
+## huawei-vrp-http-detect-mock
+- huawei-vrp/huawei-vrp-http-detect
+
 ## huawei-vrp-telnet-mock
 - huawei-vrp/huawei-vrp-telnet-default-credentials
 

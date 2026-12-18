@@ -6,7 +6,8 @@ GET <dir>/?page=<module>/<page>   page footer names phpShop and prints the decod
 PSX_MODE:
   vuln     query string printed unencoded
   patched  query string HTML-escaped
-  echo     honeypot without the product name: every path prints the decoded query unencoded
+  echo     reflector without the product page: every path answers 200 and prints the raw request line plus the decoded
+           query unencoded (the request line carries "/phpshop/" when the feed probes that directory)
 PSX_DIR: application folder, default "" (web root); other paths answer 404 (echo answers everywhere).
 """
 import html
@@ -36,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         q = unquote(u.query)
         if MODE == "echo":
-            return self._send(200, "<html><body>%s</body></html>" % q)
+            return self._send(200, "<html><body><pre>%s\n%s</pre></body></html>" % (self.requestline, q))
         if u.path not in (DIR + "/", DIR + "/index.php"):
             return self._send(404, "<html><body><h1>Not Found</h1></body></html>")
         if MODE != "vuln":
