@@ -1,0 +1,85 @@
+# Cisco ATA Detection (no CVE)
+#
+# Cisco ATA analog telephone adapters serve a /DeviceInfo page that names the product and links to the configuration pages.
+#
+# Detection (QoD 70, read-only): GET /DeviceInfo must return HTTP 200 with "Change Configuration" and ">Cisco ATA". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_cisco_ata_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 42e72c00-8a38-4186-94d5-673c8662ee02
+name: "Cisco ATA Detection"
+description: |
+  Detects Cisco ATA analog telephone adapters by the device information page of their web interface.
+
+  This check requests /DeviceInfo and reports the product when the reply is HTTP 200 and carries "Change Configuration" and ">Cisco ATA", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["cisco", "ata", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/DeviceInfo"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Change Configuration") && b.contains(">Cisco ATA") && ctl.status > 0 && !(c.contains("Change Configuration")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco ATA Detection"
+        description: "/DeviceInfo returned the Cisco ATA device information page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /DeviceInfo returned HTTP 200 with the Cisco ATA device information markers; a random absent path did not"
+      stop: true
