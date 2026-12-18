@@ -1413,6 +1413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
+## clearswift-mimesweeper-mock
+- clearswift-mimesweeper/clearswift-mimesweeper-detect
+
 ## cleartext-login-mock
 - general/http-cleartext-credentials-submit
 
