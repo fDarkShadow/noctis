@@ -1873,6 +1873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-laser-mfp-15748-mock
 - dell-laser-mfp/CVE-2018-15748
 
+## dell-omnm-detection-mock
+- dell-omnm/dell-omnm-detection
+
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 

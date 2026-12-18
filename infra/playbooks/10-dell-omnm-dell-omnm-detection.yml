@@ -1,0 +1,10 @@
+---
+- name: "dell-omnm-detection — Dell OpenManage Network Manager (OMNM) web interface detection"
+  hosts: omnm_detect
+  gather_facts: false
+  vars:
+    cve_id: "dell-omnm-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dell-omnm/dell-omnm-detection.yaml"
+  roles:
+    - common_docker
