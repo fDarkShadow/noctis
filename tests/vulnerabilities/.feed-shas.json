@@ -105,6 +105,7 @@
   "alienvault-ossim/CVE-2013-5967.yaml": "d63dccbed9cbdd95d823ac65d71714b3335da4a717cf14d5f24848cdab092048",
   "alienvault-ossim/CVE-2016-7955.yaml": "9373ebed3e78bc5dbfaa16e60d715d246a00abdc92da7d6949bd1dc24e58e391",
   "alienvault-ossim/alienvault-ossim-fqdn-cmd-injection.yaml": "49b36aae9df17653e85b43f4ab4f225bbe42ea3728693849ac5961fed9305b76",
+  "alienvault-ossim/alienvault-ossim-web-detect.yaml": "0329a455075ee52053e51ae8d231ee9f4582ebfab8f87618f74597438aa4d4c9",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "alienvault-ossim/ossim-geoloc-date-from-sqli.yaml": "6f8ee254b3743ebe8e2ec558c31585680f736fe55ab6d9b11bddd3b1a1eb0e26",
   "alienvault-ossim/ossim-repository-download-traversal.yaml": "ff64f92a44567d524ca2843357778204235946feec4cf9d04780b6379cbf705f",
