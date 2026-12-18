@@ -2012,6 +2012,7 @@ group "default" {
     "moxa-edr-mock",
     "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
+    "moxa-mgate-detect-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -21764,6 +21765,15 @@ target "moxa-iologik-detect-mock" {
   context    = "../docker/moxa-iologik-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-iologik-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-mgate-detect-mock" {
+  name       = "moxa-mgate-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mgate-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mgate-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
