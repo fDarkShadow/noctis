@@ -3063,6 +3063,7 @@ group "default" {
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
+    "solarwinds-orion-npm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -3488,6 +3489,7 @@ group "default" {
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
+    "wd-sharespace-web-detect-mock",
     "web-at-all-404-url-xss-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
@@ -3592,6 +3594,7 @@ group "default" {
     "wodwebserver-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
+    "wondercms-detect-mock",
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -31274,6 +31277,15 @@ target "solarwinds-lem-web-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-orion-npm-mock" {
+  name       = "solarwinds-orion-npm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-orion-npm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-orion-npm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-srm-mock" {
   name       = "solarwinds-srm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35080,6 +35092,15 @@ target "wd-sharespace-config-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wd-sharespace-web-detect-mock" {
+  name       = "wd-sharespace-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-at-all-404-url-xss-mock" {
   name       = "web-at-all-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36011,6 +36032,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wondercms-detect-mock" {
+  name       = "wondercms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wondercms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wondercms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

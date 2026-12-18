@@ -1,0 +1,10 @@
+---
+- name: "wd-sharespace-web-detect — Western Digital ShareSpace web interface detection"
+  hosts: wss_detect
+  gather_facts: false
+  vars:
+    cve_id: "wd-sharespace-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wd-sharespace/wd-sharespace-web-detect.yaml"
+  roles:
+    - common_docker

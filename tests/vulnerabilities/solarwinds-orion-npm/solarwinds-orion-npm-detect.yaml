@@ -1,0 +1,87 @@
+# SolarWinds Orion Network Performance Monitor (NPM) web console detected (no CVE)
+#
+# The login page of the SolarWinds Orion web console is served at /Orion/Login.aspx (older releases: /Login.asp) and names
+# the platform and the NPM module. The version, when printed, follows the module name.
+#
+# Detection (QoD 70, read-only): GET /Orion/Login.aspx; when that path answers 404, GET /Login.asp. The page is reported
+# when it answers HTTP 200 and names the platform ("SolarWinds Platform", "SolarWinds Orion", "Orion Platform" or "SolarWinds.Net") and the
+# module ("NPM" or "Network Performance Monitor"). The version is taken from the text that follows the module name.
+#
+# Ported from OpenVAS/Greenbone NASL gb_solarwinds_orion_npm_http_detect.nasl (GPL-2.0-only); same two paths, markers and
+# version patterns as the original check.
+uid: 2686ea00-f099-4ed2-9233-8ebce305e4af
+name: "SolarWinds Orion Network Performance Monitor (NPM) web console detected"
+description: |
+  The web console of SolarWinds Orion Network Performance Monitor (NPM) is reachable on this port. The Orion console is the administration interface of the monitoring platform and holds credentials and topology data of the monitored network, so it should only be reachable from management networks.
+
+  This check requests the Orion login page (/Orion/Login.aspx, or /Login.asp when the first path answers 404) and reports the console when the page names the SolarWinds platform and the NPM module. The version, when the page prints it, is added to the evidence. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [solarwinds, orion, npm, network-monitoring, detection, exposure, informational]
+services: [http, https]
+ports: [8787]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: orion
+    action: http_request
+    method: GET
+    path: "/Orion/Login.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: legacy
+    action: http_request
+    method: GET
+    path: "/Login.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "a.status == 404"
+    store_as: b
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let page = "";
+      if a.status == 200 && type_of(a.body) == "string" { page = a.body; }
+      else if b.status == 200 && type_of(b.body) == "string" { page = b.body; }
+      let platform = page.contains("SolarWinds Platform") || page.contains("SolarWinds Orion") || page.contains("Orion Platform") || page.contains("SolarWinds.Net");
+      let module_ = ereg("(NPM|Network Performance Monitor)", page);
+      let ver = "unknown";
+      let m = eregmatch("(?i)(NPM|Network Performance Monitor|Network Performance Monitor Version) v?([0-9.]+[0-9])", page);
+      if type_of(m) == "array" && m.len() > 2 { ver = m[2]; }
+      #{ ok: platform && module_, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SolarWinds Orion Network Performance Monitor (NPM) web console detected"
+        description: "The Orion login page names the SolarWinds platform and the NPM module, so the Network Performance Monitor web console is reachable."
+        remediation: "Restrict the Orion web console to the management network and keep SolarWinds Orion up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Orion login page names the SolarWinds platform and the NPM module; version {{v.version}}"
+      stop: true
