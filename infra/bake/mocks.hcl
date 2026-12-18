@@ -952,6 +952,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "electro-industries-gaugetech-detect-mock",
     "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
@@ -12166,6 +12167,15 @@ target "electro-industries-12921-mock" {
   context    = "../docker/electro-industries-12921-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/electro-industries-12921-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "electro-industries-gaugetech-detect-mock" {
+  name       = "electro-industries-gaugetech-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/electro-industries-gaugetech-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/electro-industries-gaugetech-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

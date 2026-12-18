@@ -2923,6 +2923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## electro-industries-12921-mock
 - electro-industries/CVE-2018-12921
 
+## electro-industries-gaugetech-detect-mock
+- electro-industries/electro-industries-gaugetech-detect
+
 ## elemata-cms-sqli-mock
 - elemata/elemata-cms-id-sql-injection
 
