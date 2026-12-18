@@ -3730,6 +3730,7 @@
   "whatsupgold/CVE-2006-2531.yaml": "e7cee1c554f75d8f90787686fcf66fd17c27aaa7247e68b6988e563160e1088a",
   "whatsupgold/CVE-2024-4885.yaml": "f05fe5a6e0666844bc5bf3a0ec8715b1fbbe7f70b0dbc1cddcd1f6cedd30e6f0",
   "whatsupgold/CVE-2024-6670.yaml": "63d524b255ba4f192102b5996e12d8cdc59a77a4f209a22c77f38f541cc476a5",
+  "whatsupgold/progress-whatsup-gold-detect.yaml": "b37432feaeada97e31825518618d6575415ffd9849b6d69fdc7009033487d744",
   "whd/CVE-2024-28986.yaml": "139cec0f26ca8b9dbe8421729445be5f7460a5d72c45710f796a9edb167e0f1f",
   "whd/CVE-2024-28987.yaml": "768b91d9d9f3fe779d07224d564d570cf98178b853e721b07cfa4dafabd87ee6",
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
