@@ -1,0 +1,68 @@
+# IBM Db2 Administration Server (DAS) detection (UDP 523, no CVE)
+#
+# The Db2 Administration Server and the Db2 discovery service answer a "DB2GETADDR" datagram on UDP 523 with a
+# "DB2RETADDR" reply that carries the server's SQL release code (for example SQL09074 for Db2 9.7 fix pack 4).
+#
+# Detection (QoD 70, read-only): send "DB2GETADDR\0SQL08020\0" to the discovered UDP service and expect a reply that starts
+# with "DB2RETADDR" and carries "SQL" at byte offset 11. The version is derived from the digits that follow.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ibm_db2_das_detect.nasl (GPL-2.0-only).
+uid: 64dd4437-097f-4647-9ff0-89fa76cdd93c
+name: "IBM Db2 Administration Server detection (UDP 523)"
+description: |
+  Detects the IBM Db2 Administration Server (DAS) / discovery service, which answers on UDP port 523.
+
+  This check sends the Db2 discovery datagram "DB2GETADDR" and reports the service when the reply starts with
+  "DB2RETADDR" and carries the SQL release code at byte offset 11. The Db2 version is derived from that code and
+  included in the finding. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ibm, db2, das, database, udp, detection]
+services: [ibm-db2, db2-das]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: discover
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "444232474554414444520053514c303830323000"
+    timeout_secs: 5
+    store_as: das
+
+  - id: parse
+    action: script
+    condition: "das.responded == true && type_of(das.response_hex) == \"string\""
+    store_as: info
+    code: |
+      let hex = tolower(das.response_hex);
+      let ok = strlen(hex) >= 28 && substr(hex, 0, 19) == "44423252455441444452" && substr(hex, 22, 27) == "53514c";
+      let text = if ok { ereg_replace("[^ -~]", " ", base64_decode(base64_encode_hex(substr(hex, 22, 121)))) } else { "" };
+      let version = "unknown";
+      let m = eregmatch("([0-9]+)", text);
+      if ok && m.len() > 1 {
+        let p = eregmatch("^([0-9]{2})([0-9]{2})([0-9])", m[1]);
+        if p.len() == 4 {
+          let a = int(p[1]);
+          let b = int(p[2]);
+          version = if a == 9 || a == 10 { "" + a + "." + b + ".0." + p[3] } else { "" + a + "." + b + "." + p[3] };
+        }
+      }
+      #{ ok: ok, version: version }
+
+  - id: report
+    action: match
+    source: info.ok
+    pattern: "^true$"
+    condition: "info.ok == true"
+    on_match:
+      finding:
+        title: "IBM Db2 Administration Server detection (UDP 523)"
+        description: "The UDP service answered the Db2 discovery datagram with a DB2RETADDR reply: a Db2 Administration Server (or discovery service) is reachable."
+        remediation: "Firewall UDP 523 from untrusted networks and disable the Db2 Administration Server / discovery where it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DB2RETADDR reply received; Db2 version: {{info.version}}"
+      stop: true

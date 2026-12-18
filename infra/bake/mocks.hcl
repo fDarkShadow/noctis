@@ -1343,6 +1343,7 @@ group "default" {
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
+    "ibm-db2-das-detect-mock",
     "ibm-director-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-mock",
@@ -15700,6 +15701,14 @@ target "ibm-clearquest-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-clearquest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-db2-das-detect-mock" {
+  name       = "ibm-db2-das-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-db2-das-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-db2-das-detect-mock:${variant}"]
 }
 
 target "ibm-director-mock" {
