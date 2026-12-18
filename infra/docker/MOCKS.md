@@ -8296,6 +8296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgresql-detect-mock
 - postgresql/postgresql-tcp-detect
 
+## postgresql-ssl-detect-mock
+- postgresql/postgresql-ssl-support
+
 ## postgresql-trust-mock
 - general/postgres-trust-auth
 
