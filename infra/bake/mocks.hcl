@@ -2349,6 +2349,7 @@ group "default" {
     "oracle-9ias-soap-mock",
     "oracle-9ias-xsql-0126-mock",
     "oracle-9ias-xsql-mock",
+    "oracle-application-testing-suite-detect-mock",
     "oracle-ats-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
@@ -24808,6 +24809,15 @@ target "oracle-9ias-xsql-mock" {
   context    = "../docker/oracle-9ias-xsql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-xsql-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-application-testing-suite-detect-mock" {
+  name       = "oracle-application-testing-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-application-testing-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-application-testing-suite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
