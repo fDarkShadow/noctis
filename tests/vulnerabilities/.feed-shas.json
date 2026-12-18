@@ -2031,6 +2031,7 @@
   "notftp/CVE-2009-1407.yaml": "19359c7f797a224b4f27216fbce3fcd6040dad1920fad46a907f213ae5427e87",
   "noticeboardpro/noticeboardpro-1-0-vulnerable-release.yaml": "f2390ad51107aafa2a21cf67714a9fcd54bec83951f2e3cc464331aa7aa5de7b",
   "novaboard/novaboard-nova-lang-lfi.yaml": "a0189fc990042222cced3450051eb2c8898f03051c2ef004a2e71d99eeb4bca5",
+  "novatel-mifi/mifi-2352-config-xml-sav.yaml": "7b954e9b8c5b425b6cc84c76f8202e03579a3f976fcc420de5bfcde788fb0a24",
   "novell-file-reporter/nfragent-file-read.yaml": "a846bdad7cc426fba2d55fadd0dcfe385cf9d9adf40b6017181f68bfe30cbd8d",
   "novell-groupwise/CVE-1999-1005.yaml": "44816ac353931469409216cd1b4caa91880276f6f28c94024e41a28f4bfea95a",
   "novell-groupwise/CVE-2001-1195.yaml": "d9605d3d50a7238fb7810bd3997dc70049d4afead67a74483b2817ad6fcc3783",

@@ -1885,6 +1885,7 @@ group "default" {
     "notftp-mock",
     "noticeboardpro-version-mock",
     "novaboard-nova-lang-mock",
+    "novatel-mifi-config-sav-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -20348,6 +20349,15 @@ target "novaboard-nova-lang-mock" {
   context    = "../docker/novaboard-nova-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novaboard-nova-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novatel-mifi-config-sav-mock" {
+  name       = "novatel-mifi-config-sav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novatel-mifi-config-sav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novatel-mifi-config-sav-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
