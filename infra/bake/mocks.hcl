@@ -740,6 +740,7 @@ group "default" {
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
+    "dhcp-detect-mock",
     "dialup-admin-detect-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
@@ -10300,6 +10301,14 @@ target "dhcart-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dhcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dhcp-detect-mock" {
+  name       = "dhcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dhcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dhcp-detect-mock:${variant}"]
 }
 
 target "dialup-admin-detect-mock" {
