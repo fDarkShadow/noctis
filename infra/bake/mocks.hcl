@@ -3054,6 +3054,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
+    "solarwinds-lem-web-detect-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -31171,6 +31172,15 @@ target "solarwinds-fsm-mock" {
   context    = "../docker/solarwinds-fsm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-fsm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-lem-web-detect-mock" {
+  name       = "solarwinds-lem-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-lem-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-lem-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
