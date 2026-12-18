@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if MODE == "echo":
             return self._send(200, PAGE)
-        if path == "/index.php":
+        if path in ("/index.php", "/todoyu/index.php"):
             if MODE == "vuln":
                 return self._send(200, PAGE)
             if MODE == "partial":
