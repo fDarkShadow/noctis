@@ -1780,6 +1780,7 @@ group "default" {
     "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
+    "ndmp-detect-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -19374,6 +19375,14 @@ target "navis-webaccess-mock" {
   context    = "../docker/navis-webaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
+}
+
+target "ndmp-detect-mock" {
+  name       = "ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ndmp-detect-mock:${variant}"]
 }
 
 target "nec-aterm-mock" {

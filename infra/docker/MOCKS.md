@@ -5496,6 +5496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
+## ndmp-detect-mock
+- ndmp/ndmp-detect
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 

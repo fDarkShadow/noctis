@@ -1925,6 +1925,7 @@
   "navicopa/CVE-2009-4529.yaml": "5200f1d35eed311f6a37ec877009ebb1b955b21482046d6a41e0ece566cff455",
   "navicopa/navicopa-banner-overflow.yaml": "c660c880f1de35d5c4ab9dca4d62bb801b3b451a5a15ed71ddcedcf2b863bd84",
   "navis-webaccess/CVE-2016-5817.yaml": "a89a8a0f229bbefcdc488d07debc77f1eb199285020f7a917a139baea6d981a4",
+  "ndmp/ndmp-detect.yaml": "576cea372fa2555a9840c5a3d34cb7b7017113e69fa0186e171cab242ec00230",
   "nec-aterm/CVE-2017-12575.yaml": "642d41440ec469eee2d8b06c432aa56fda4907d54f1f66ddccfe57867bf48ccf",
   "nec-enterprise-server/nec-isp-backdoor-account.yaml": "c97a8c66d3a025f725789bc24dbafa4baa2843898a376095b2ee745a6beb549c",
   "neobill/neobill-install-language-cookie-lfi.yaml": "3bde09658e4e551014ba62b1693d24e87b909c4455bc93629b86e8ec51a405bc",
