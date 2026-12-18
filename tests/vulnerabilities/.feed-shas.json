@@ -97,6 +97,7 @@
   "allegro-rompager/CVE-2013-6786.yaml": "ac5c1a8556317f83ff4d97a1d03a3bf53c7607b9024580cef282b0622f3fd9c5",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
   "allegro-rompager/rompager-rom-0-config-disclosure.yaml": "081e861a1d55150ea5f25b3202098d615d5de81708b8dd6a96571198fc706bfc",
+  "alpha-networks/alpha-networks-asl26555-info-disclosure.yaml": "0184fdc54fddfa95dd2b8c082a4a6efa1b2b1f131d33fa4d55b14623a4ad6f08",
   "alstrasoft-askme/CVE-2008-2902.yaml": "a5bb8d07f83f9c7aa49eec6448331c9408ea45482feefc2fc44fc3d6a6f6fb77",
   "alt-n-webadmin/alt-n-webadmin-login-wdm-source-disclosure.yaml": "77f895b313725824a85d93ab0376825f34b4762363fc28e38ece4780d12e831f",
   "alt-n-webadmin/webadmin-dll-multiple-vulnerabilities.yaml": "db88f7ff4b1b0c3efaac2a69a9f729df3f6a2a5866350c0d3bd42236b4315a61",
