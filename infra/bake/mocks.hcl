@@ -1187,6 +1187,7 @@ group "default" {
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
+    "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
@@ -14072,6 +14073,15 @@ target "includer-mock" {
   context    = "../docker/includer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/includer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infoblox-netmri-detect-mock" {
+  name       = "infoblox-netmri-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoblox-netmri-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoblox-netmri-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
