@@ -1993,6 +1993,7 @@
   "march-networks/march-networks-visionweb-default-credentials.yaml": "09f79708b45a10f1f88329f87b1596f76e5a8463e6c8217fcbc9626918ee60f8",
   "mathopd/CVE-2012-1050.yaml": "6a22b1f1ed1b12977f93412cefabced7625d896453bc68a200f113cc700510a5",
   "matt-wright-guestbook/CVE-1999-1053.yaml": "80b3179d911778e8459724c36b429ec52db88041470dea4f27151b92465647db",
+  "mattermost/mattermost-detect.yaml": "dc886a1cdade96f37ba5d4c5f60842e50930ff27208d59bd9f8ba235c55b88f4",
   "maygion/CVE-2013-1604.yaml": "217c50927eda627743c52607f1f46fe9c8e30710c97034ac9177a5dcbbcfc488",
   "maygion/maygion-ipcamera-default-credentials.yaml": "280ea66bd4e0cabe5011f9e65b6f60a328e0de441959b4b34612ff5510b5dd44",
   "mbedthis-appweb/CVE-2007-3008.yaml": "47921dd6188590ea0aa3fc8177c86d5cc08e574c17f2a15a61f2c23b5a4e6b6d",
