@@ -1420,6 +1420,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudera-manager-config-mock
 - cloudera-manager/cloudera-manager-client-config-download
 
+## cloudflare-trace-mock
+- general/cloudflare-cdn-cgi-trace
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -3518,6 +3521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
+
+## http-php-backup-files-mock
+- general/http-php-backup-files
 
 ## http-put-delete-mock
 - http-methods/put-delete-enabled

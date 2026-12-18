@@ -1,0 +1,87 @@
+# Cloudflare /cdn-cgi/trace debug output exposed
+#
+# Hosts behind Cloudflare answer GET /cdn-cgi/trace with a plain-text list of connection details (visit_scheme, ip,
+# colo, loc, tls, ...). The endpoint is informational, but it confirms the host is fronted by Cloudflare and shows the
+# client address and edge location.
+#
+# Detection (QoD 70, read-only GET):
+#   1. Control: GET /<random>/cdn-cgi/trace must NOT look like a trace reply, so a server that answers every path with
+#      the same text is discarded; an unanswered control withholds the finding.
+#   2. GET /cdn-cgi/trace: a 200 reply with a text/plain content type and a "visit_scheme=" line is the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2020/cloudflare/gb_cdn-cgi_trace_accessible.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control, which discards servers that echo the same text for every path.
+uid: 095a9b9b-6127-4b33-a7ad-353135353060
+name: "Cloudflare /cdn-cgi/trace debug output accessible"
+description: |
+  Detects the Cloudflare /cdn-cgi/trace endpoint answering over HTTP or HTTPS.
+
+  The test requests a random path under /cdn-cgi/ as a control, then GET /cdn-cgi/trace. The finding is reported when the
+  endpoint answers 200 with a text/plain content type and a visit_scheme= line, while the control path does not. The
+  reply lists connection details such as the client address, the Cloudflare data centre and the TLS version. Only
+  read-only GET requests are sent.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cloudflare, cdn-cgi, trace, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2020/cloudflare/gb_cdn-cgi_trace_accessible.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.w}}/cdn-cgi/trace"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: ctl-check
+    action: script
+    store_as: ctl_ok
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      ctl.status > 0 && !ereg("(^|\n)visit_scheme=", b)
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cdn-cgi/trace"
+    condition: "ctl_ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: trace
+
+  - id: report
+    action: match
+    source: trace.body
+    pattern: "(^|\n)visit_scheme=.+"
+    condition: 'ctl_ok && trace.status == 200 && trace.headers.contains("content-type") && ereg("^text/plain", tolower(trace.headers["content-type"])) && ereg("(^|\n)(colo|fl|ip)=", trace.body)'
+    on_match:
+      finding:
+        title: "Cloudflare /cdn-cgi/trace debug output accessible"
+        description: "GET /cdn-cgi/trace answered 200 text/plain with a visit_scheme= line, while a random path under /cdn-cgi/ did not: the Cloudflare trace endpoint is reachable and lists connection details."
+        remediation: "Block /cdn-cgi/trace at the edge or in the web server if the information should not be exposed (for example with a Cloudflare WAF rule)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cdn-cgi/trace on port {{port}} returned a Cloudflare trace reply (visit_scheme= line); a random path did not"
+      stop: true

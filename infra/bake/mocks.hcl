@@ -458,6 +458,7 @@ group "default" {
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cloudera-manager-config-mock",
+    "cloudflare-trace-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -1134,6 +1135,7 @@ group "default" {
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
+    "http-php-backup-files-mock",
     "http-put-delete-mock",
     "http-trace-mock",
     "httpcombiner-mock",
@@ -7590,6 +7592,15 @@ target "cloudera-manager-config-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cloudflare-trace-mock" {
+  name       = "cloudflare-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudflare-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudflare-trace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cms-faethon-mock" {
   name       = "cms-faethon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13645,6 +13656,15 @@ target "http-cookie-secure-attribute-mock" {
   context    = "../docker/http-cookie-secure-attribute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-cookie-secure-attribute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-php-backup-files-mock" {
+  name       = "http-php-backup-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-php-backup-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-php-backup-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

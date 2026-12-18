@@ -1,0 +1,10 @@
+---
+- name: "http-php-backup-files — PHP backup file source disclosure"
+  hosts: http_php_backup_files
+  gather_facts: false
+  vars:
+    cve_id: "http-php-backup-files"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-php-backup-files.yaml"
+  roles:
+    - common_docker
