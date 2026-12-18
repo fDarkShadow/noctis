@@ -8180,6 +8180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
 
+## planex-csw50hd-detect-mock
+- planex/planex-csw50hd-detect
+
 ## planex-mock
 - planex/CVE-2017-12574
 

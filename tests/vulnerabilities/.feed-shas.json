@@ -2845,6 +2845,7 @@
   "pixie-cms/CVE-2009-1067.yaml": "9a1785ff24543fdf6b7f012335ed46805fed33221af866f0ea6ca4c46569aab0",
   "planet/planet-ip-camera-default-credentials.yaml": "a634e0f52c1dc380f5f943c7665f925c7dcd106ed469580039df139e55ce385d",
   "planex/CVE-2017-12574.yaml": "3963221b3ad50320a9a0d2be035caf7edfe3f86af8587245c1db2871c7ca40d0",
+  "planex/planex-csw50hd-detect.yaml": "d894d98e7017becb032b488a412052bca6af1d6752905e38662d0878a7eedc28",
   "plantvisor/CVE-2011-3487.yaml": "4d142d4c03c39a7740b46faae5b64e965a2e9ea6c49b9dc0d42a7529ad11836b",
   "platform-cgi/platform-cgi-file-disclosure.yaml": "9f527e8377630d54495e2a309ff1bbe440c005ddc04cea0b9f826fcfd97abfe3",
   "play-framework/play-framework-public-traversal.yaml": "966b3d4e4b7c2837e35b0c6bd4691a782a5674e37607096f7c3f8710ddddf725",
