@@ -1186,6 +1186,7 @@ group "default" {
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
+    "iis5-printer-mock",
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
@@ -14107,6 +14108,15 @@ target "iis-welcome-page-mock" {
   context    = "../docker/iis-welcome-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-welcome-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis5-printer-mock" {
+  name       = "iis5-printer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis5-printer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis5-printer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

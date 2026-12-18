@@ -1,0 +1,10 @@
+---
+- name: "iis5-printer-isapi-filter — IIS 5 .printer ISAPI filter enabled"
+  hosts: iis5_printer_isapi_filter
+  gather_facts: false
+  vars:
+    cve_id: "iis5-printer-isapi-filter"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis5-printer-isapi-filter.yaml"
+  roles:
+    - common_docker
