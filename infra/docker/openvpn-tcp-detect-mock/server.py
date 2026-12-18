@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""OpenVPN (TCP, port 1194) detection mock (no CVE).
+
+OVPN_MODE:
+  vuln     answers the framed hard-reset client packet with a hard-reset server reply acknowledging packet 0
+  v1       same with the V1 opcode (0x28)
+  badack   hard-reset reply that acknowledges nothing (must not be reported)
+  badlen   hard-reset reply whose length prefix does not match the frame (must not be reported)
+  echo     sends the request back unchanged (honeypot)
+  patched  accepts the connection and closes it without a reply
+  other    answers with an unrelated text greeting
+"""
+import os
+import socket
+import threading
+
+MODE = os.environ.get("OVPN_MODE", "patched")
+PORT = int(os.environ.get("OVPN_PORT", "1194"))
+
+
+def reply(op=0x40, ack=b"\x01\x00\x00\x00\x00", lie=0):
+    body = bytes([op]) + b"\xaa\xbb\xcc\xdd\x01\x02\x03\x04" + ack + b"\x11\x22\x33\x44\x55\x66\x77\x88\x00\x00\x00\x00"
+    return (len(body) + lie).to_bytes(2, "big") + body
+
+
+def handle(c):
+    try:
+        c.settimeout(5)
+        data = c.recv(2048)
+        if len(data) < 3 or data[2] != 0x38:
+            return
+        if MODE == "vuln":
+            c.sendall(reply())
+        elif MODE == "v1":
+            c.sendall(reply(op=0x28))
+        elif MODE == "badack":
+            c.sendall(reply(ack=b"\x00\x00\x00\x00\x00"))
+        elif MODE == "badlen":
+            c.sendall(reply(lie=5))
+        elif MODE == "echo":
+            c.sendall(data)
+        elif MODE == "other":
+            c.sendall(b"220 hello openvpn\r\n")
+    except OSError:
+        pass
+    finally:
+        c.close()
+
+
+def main():
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s.bind(("0.0.0.0", PORT))
+    s.listen(16)
+    while True:
+        c, _ = s.accept()
+        threading.Thread(target=handle, args=(c,), daemon=True).start()
+
+
+if __name__ == "__main__":
+    main()

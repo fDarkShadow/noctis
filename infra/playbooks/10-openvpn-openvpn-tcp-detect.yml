@@ -1,0 +1,9 @@
+- name: "openvpn-tcp-detect — OpenVPN server detected (TCP)"
+  hosts: ovpn_tcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "openvpn-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openvpn/openvpn-tcp-detect.yaml"
+  roles:
+    - common_docker

@@ -7145,6 +7145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
 
+## openvpn-tcp-detect-mock
+- openvpn/openvpn-tcp-detect
+
 ## openwebmail-0445-mock
 - openwebmail/CVE-2005-0445
 

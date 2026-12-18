@@ -1,0 +1,66 @@
+# OpenVPN server detected over TCP (no CVE)
+#
+# An OpenVPN server in TCP mode (default port 1194) answers the first packet of the OpenVPN control channel (a
+# "hard reset" from the client) with a hard-reset reply that acknowledges the client packet, before any
+# authentication.
+#
+# Detection (QoD 70, read-only): send the framed P_CONTROL_HARD_RESET_CLIENT_V2 packet (2-byte length, opcode byte
+# 0x38, 8-byte session id, empty ack list, packet id 0) and require a reply of at least 16 bytes whose length prefix
+# matches the bytes received, whose opcode is a hard-reset server packet (0x40, or 0x28 for the V1 form), and whose
+# ack list holds exactly one acknowledged packet id, 0. No certificate, key or credential is exchanged.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvpn_detect.nasl (GPL-2.0-only); the request and reply checks are the same
+# as in the original check, plus a length-prefix consistency check so an echo or a truncated frame is not reported.
+uid: 7c3f1e6a-52b4-4d0e-9a8b-3e1d6f2b7c41
+name: "OpenVPN server detected (TCP)"
+description: |
+  An OpenVPN server is listening on this TCP port. OpenVPN answers the first control-channel packet of any client before authentication, which reveals the VPN endpoint to anyone who can reach the port.
+
+  This check sends an OpenVPN control-channel hard-reset request and reports the service when the reply is a hard-reset response whose length prefix matches the received size and which acknowledges the request packet. No handshake is completed and no credential is sent.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [openvpn, vpn, tcp, detection, exposure, informational]
+services: [openvpn]
+ports: [1194]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://openvpn.net/community-resources/openvpn-protocol/"
+
+steps:
+  - id: hard-reset
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "000e3811223344556677880000000000"
+    store_as: ovpn
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ovpn.response_hex) == "string" { tolower(ovpn.response_hex) } else { "" };
+      let n = strlen(h) / 2;
+      let ok = false;
+      if n >= 16 && u16be(substr(h, 0, 3)) == n - 2 {
+        let op = substr(h, 4, 5);
+        ok = (op == "40" || op == "28") && substr(h, 22, 31) == "0100000000";
+      }
+      #{ ok: ok, opcode: if n >= 3 { substr(h, 4, 5) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OpenVPN server detected (TCP)"
+        description: "The TCP service answered an OpenVPN control-channel hard-reset request with a hard-reset reply that acknowledges the request, so an OpenVPN server is reachable."
+        remediation: "Restrict the OpenVPN port to the clients that need it with a firewall, and use tls-auth or tls-crypt so that unauthenticated packets are dropped."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OpenVPN hard-reset reply opcode byte (hex): {{v.opcode}}"
