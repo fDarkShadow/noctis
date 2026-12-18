@@ -3102,6 +3102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
 
+## expressjs-detect-mock
+- expressjs/expressjs-detect
+
 ## expressjs-devmode-mock
 - expressjs/expressjs-development-mode-stacktrace
 

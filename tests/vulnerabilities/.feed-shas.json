@@ -1019,6 +1019,7 @@
   "exponent-cms/CVE-2017-5879.yaml": "0a4bcab51204ddc9dce0e940f74de66c1e725f4d3f7f1b0ff31e90dffba94eef",
   "exponent-cms/exponent-cms-rss-module-file-inclusion.yaml": "408d33861d9cee6240f439399844110077f73b33066b31285476be89cae748a2",
   "expressionengine/CVE-2009-1070.yaml": "07ff830d89865ce8311849d6425593dbd749549ef6401920cc4c4ae9a7ce5de8",
+  "expressjs/expressjs-detect.yaml": "0dff8b90685ae6daaa178eb27e8ad705b0119444c59c29e0a58a181e32b255b2",
   "expressjs/expressjs-development-mode-stacktrace.yaml": "bcf1cb0e19dc0681fc7ca4f9a94e32e0a3e8771976cdab38d0e9237e8d08b67b",
   "extcalendar/extcalendar-admin-cookie-sqli-auth-bypass.yaml": "3d4eb1de699fbdbcd072f2a0acf280fc385b5f451c68f1cd59d7321e96d37902",
   "extent-rbs/CVE-2000-1036.yaml": "bf65eccbe415a03cee92ae9aa23b38d9e86aa368bf741ab75f2a59e977915288",
