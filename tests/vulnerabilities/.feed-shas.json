@@ -507,6 +507,7 @@
   "cisco-ise/CVE-2025-20281.yaml": "a700359538822a39f806f418f4612fa534929c6b7667c3cd544b1000c139e054",
   "cisco-ise/cisco-ise-login-detect.yaml": "2f38efe191d32f2faa090ffb329eee522e425644c31e4b2f163dd82e2066b2c8",
   "cisco-pix-pfm/CVE-1999-0158.yaml": "1f9de53f24e190552355687ffd58378f440ea55608b552bb4824d72691581ef6",
+  "cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect.yaml": "767d7971527c18bce428755f8191e5b65f5b60da4e4d923fa0fb51efd0e40ba0",
   "cisco-prime-infrastructure/CVE-2016-1289.yaml": "c6ead24637fd605059b2523c507536930d08bc492e327bc31039eccf9e561353",
   "cisco-prime-infrastructure/CVE-2016-1291.yaml": "f0d1548654aa214c23a905595196aa9fda9eef221d4ef86130d1802e4d3b5754",
   "cisco-prime-infrastructure/cisco-pi-health-monitor-detect.yaml": "983b2bbe228e663a29f3ca8e061b2efb0a477530e90ca5c7537b14146b5bf43a",
