@@ -1,0 +1,10 @@
+---
+- name: "manageengine-assetexplorer-detect — ManageEngine AssetExplorer web interface detected"
+  hosts: meae_detect
+  gather_facts: false
+  vars:
+    cve_id: "manageengine-assetexplorer-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/manageengine-assetexplorer-detect.yaml"
+  roles:
+    - common_docker
