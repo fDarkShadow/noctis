@@ -10594,6 +10594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-encoded-listing-mock
 - weblogic/encoded-path-directory-listing
 
+## weblogic-http-detect-mock
+- weblogic/weblogic-http-detect
+
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure
 
