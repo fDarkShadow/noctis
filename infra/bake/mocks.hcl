@@ -1352,6 +1352,8 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-db2-das-detect-mock",
     "ibm-director-mock",
+    "ibm-endpoint-manager-mdm-detect-mock",
+    "ibm-flashsystem-detect-mock",
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
@@ -15788,6 +15790,24 @@ target "ibm-director-mock" {
   context    = "../docker/ibm-director-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-director-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-endpoint-manager-mdm-detect-mock" {
+  name       = "ibm-endpoint-manager-mdm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-endpoint-manager-mdm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-endpoint-manager-mdm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-flashsystem-detect-mock" {
+  name       = "ibm-flashsystem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-flashsystem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-flashsystem-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
