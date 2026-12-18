@@ -1,0 +1,55 @@
+# Aerospike database info service exposed (TCP 3000)
+#
+# Aerospike nodes answer an unauthenticated "info" request on their service port (3000, also used by cross-datacenter
+# replication). The request "version" returns the product name, edition and build number, so any client on the network
+# learns what database runs there and can talk to the node.
+#
+# Detection (QoD 70, read-only): send an Aerospike info request for "version" (8-byte header 02 01 00 00 00 00 00 08
+# followed by "version\n") and look for a reply with the same header type and the text "Aerospike".
+#
+# Ported from OpenVAS/Greenbone NVT gb_aerospike_xdr_detect.nasl (GPL-2.0-only).
+uid: 4fffd328-dd77-41e9-8d0a-b77229c579eb
+name: "Aerospike database info service exposed (TCP 3000)"
+description: |
+  An Aerospike database node answers the info protocol on TCP port 3000 without authentication. The "version" request
+  discloses the product, its edition and its build number, which helps an attacker to choose attacks and shows that
+  the database port is reachable from the network.
+
+  This check sends one info request ("version") and reports the issue when the reply carries the Aerospike info
+  header and the word "Aerospike". Nothing is read from or written to the database.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [aerospike, database, nosql, exposure]
+services: [aerospike]
+ports: [3000]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://aerospike.com/docs/server/reference/info"
+# Source: OpenVAS/Greenbone NASL gb_aerospike_xdr_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: info-version
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "020100000000000876657273696f6e0a"
+    store_as: aero
+
+  - id: report
+    action: match
+    source: aero.response_hex
+    # info header 02 01 00 00 00 00 00 <len>, then a text that holds "Aerospike" (hex 4165726f7370696b65)
+    pattern: "^02010000000000[0-9a-f]{2}([0-9a-f]{2})*4165726f7370696b65"
+    condition: "aero.connected == true && type_of(aero.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Aerospike database info service exposed (TCP 3000)"
+        description: "The TCP service answered an Aerospike info request for the version with the info protocol header and an Aerospike version string, so an Aerospike database node is reachable without authentication."
+        remediation: "Restrict TCP 3000 (and the fabric, heartbeat and XDR ports) to the cluster and its application servers with a firewall, and enable Aerospike security."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP reply to the Aerospike info version request (hex): {{aero.response_hex}}"
