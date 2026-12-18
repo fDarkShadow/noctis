@@ -502,6 +502,7 @@
   "cisco-ios/synful-knock-implant.yaml": "290dbe96f55d85f11c05efe8fd3594ec378a4aae5101f8eb7c9a2d92aa831da7",
   "cisco-ise/CVE-2025-20281.yaml": "a700359538822a39f806f418f4612fa534929c6b7667c3cd544b1000c139e054",
   "cisco-ise/cisco-ise-login-detect.yaml": "0e8f769d0ffac9dab5573d082be20705423ef954d2640cdd603bb18daad21d11",
+  "cisco-mse/cisco-mse-detect.yaml": "98feee16c025c8cdc5b93c2b43d78b123ddd4233bf2a899a303b586a988a5247",
   "cisco-pix-pfm/CVE-1999-0158.yaml": "1f9de53f24e190552355687ffd58378f440ea55608b552bb4824d72691581ef6",
   "cisco-prime-infrastructure/CVE-2016-1289.yaml": "c6ead24637fd605059b2523c507536930d08bc492e327bc31039eccf9e561353",
   "cisco-prime-infrastructure/CVE-2016-1291.yaml": "f0d1548654aa214c23a905595196aa9fda9eef221d4ef86130d1802e4d3b5754",
