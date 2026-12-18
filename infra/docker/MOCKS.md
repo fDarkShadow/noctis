@@ -2700,6 +2700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
 
+## echelon-ilon-detect-mock
+- echelon-ilon/echelon-ilon-detect
+
 ## echo-service-tcp-mock
 - general/echo-service-tcp
 
