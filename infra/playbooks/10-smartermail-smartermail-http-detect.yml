@@ -1,0 +1,10 @@
+---
+- name: "smartermail-http-detect — SmarterMail web interface detected"
+  hosts: smdetect_detect
+  gather_facts: false
+  vars:
+    cve_id: "smartermail-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smartermail/smartermail-http-detect.yaml"
+  roles:
+    - common_docker

@@ -93,7 +93,7 @@
         "id": { "type": "string", "description": "Unique identifier within this feed." },
         "action": {
           "type": "string",
-          "enum": ["http_request", "tcp_connect", "tcp_dialogue", "tcp_open", "tcp_send", "tcp_starttls", "tcp_close", "tcp_syn", "udp_probe", "tls_check", "ssh_check", "ssh_exec", "snmp_get", "match", "script", "wait_oob", "set_var", "sleep"]
+          "enum": ["http_request", "tcp_connect", "tcp_dialogue", "tcp_open", "tcp_send", "tcp_starttls", "tcp_close", "tcp_syn", "tcp_syn_ttl", "udp_probe", "tls_check", "ssh_check", "ssh_exec", "snmp_get", "match", "script", "wait_oob", "set_var", "sleep"]
         },
         "condition": {
           "type": "string",
@@ -200,6 +200,26 @@
           "maximum": 65535,
           "default": 64240,
           "description": "tcp_syn only — TCP window advertised in the SYN (default 64240). The reply's TCP options are returned as options_hex."
+        },
+        "ttl_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 1,
+          "description": "tcp_syn_ttl only — first IP TTL of the sweep."
+        },
+        "ttl_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 30,
+          "description": "tcp_syn_ttl only — last IP TTL of the sweep (clamped to 64)."
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 3000,
+          "description": "tcp_syn_ttl only — how long to collect ICMP time-exceeded replies after the last SYN, in milliseconds."
         },
         "username": {
           "type": "string",

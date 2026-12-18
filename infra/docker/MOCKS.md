@@ -8416,6 +8416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## punbb-install-xss-mock
 - punbb/install-xss-version
 
+## puppet-enterprise-detect-mock
+- puppet-enterprise/puppet-enterprise-detect
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
@@ -8683,6 +8686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
+## ricoh-iwb-detect-mock
+- ricoh-iwb/ricoh-iwb-detect
+
 ## ricoh-printer-detect-mock
 - ricoh-printer/ricoh-printer-detect
 
@@ -8700,6 +8706,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## riverbed-steelcentral-mock
+- riverbed-steelcentral/riverbed-steelcentral-detect
 
 ## rlogin-detect-mock
 - rlogin/rlogin-detect
@@ -9226,6 +9235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
+
+## smartermail-http-detect-mock
+- smartermail/smartermail-http-detect
 
 ## smartermail-mock
 - smartermail/CVE-2026-23760

@@ -435,6 +435,14 @@ resp.options_hex string | null ← TCP options of the reply as hex (null when no
 ```
 `window: <u16>` on the step sets the SYN's TCP window (default 64240); the SYN carries no options.
 
+### `tcp_syn_ttl` — result fields (TTL-limited SYN sweep, **needs CAP_NET_RAW, not run in CI**)
+`ttl_min` (default 1) / `ttl_max` (default 30, clamped to 64) / `timeout_ms` (default 3000, reply collection after the last SYN).
+```
+resp.state     string          ← "ok" | "unprivileged" | "error" (on_failure unless "ok")
+resp.hops      [ {ttl, icmp_src, inner_dst} ]  ← one per ICMP time-exceeded quoting our SYN, sorted by ttl
+```
+`inner_dst` is the destination quoted in the ICMP payload: it differs from the scanned host when a router rewrites addresses (PAT/NAT).
+
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.
 Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `set_var`, not here.)

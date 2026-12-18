@@ -42,6 +42,7 @@ pub async fn execute_step(
         "tcp_starttls" => connect::run_tcp_starttls(step, def, ctx).await,
         "tcp_close" => connect::run_tcp_close(step, def, ctx).await,
         "tcp_syn" => connect::run_tcp_syn(step, def, ctx).await,
+        "tcp_syn_ttl" => connect::run_tcp_syn_ttl(step, def, ctx).await,
         "udp_probe" => connect::run_udp_probe(step, def, ctx).await,
         "match" => logic::run_match(step, def, ctx),
         "script" => logic::run_script(step, ctx),
