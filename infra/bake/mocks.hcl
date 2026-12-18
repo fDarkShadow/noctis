@@ -2820,6 +2820,7 @@ group "default" {
     "rezervi-mock",
     "rhinos-mock",
     "riak-pb-detect-mock",
+    "ricoh-printer-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
     "rips-scanner-mock",
@@ -3507,6 +3508,7 @@ group "default" {
     "webwasher-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
+    "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -29057,6 +29059,15 @@ target "riak-pb-detect-mock" {
   tags       = ["noctis/riak-pb-detect-mock:${variant}"]
 }
 
+target "ricoh-printer-detect-mock" {
+  name       = "ricoh-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricoh-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricoh-printer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "riello-netman-204-mock" {
   name       = "riello-netman-204-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35201,6 +35212,15 @@ target "wepresent-wipg-mock" {
   context    = "../docker/wepresent-wipg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wepresent-wipg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsup-gold-detect-mock" {
+  name       = "whatsup-gold-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsup-gold-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsup-gold-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
