@@ -2698,6 +2698,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-detect-mock",
+    "postgresql-ssl-detect-mock",
     "postgresql-trust-mock",
     "postgresql-weak-password-mock",
     "power-phlogger-mock",
@@ -3056,6 +3057,7 @@ group "default" {
     "sollae-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
+    "sonicwall-email-security-detect-mock",
     "sonicwall-gms-0332-mock",
     "sonicwall-gms-mock",
     "sonicwall-gms-xxe-mock",
@@ -28000,6 +28002,14 @@ target "postgresql-detect-mock" {
   tags       = ["noctis/postgresql-detect-mock:${variant}"]
 }
 
+target "postgresql-ssl-detect-mock" {
+  name       = "postgresql-ssl-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-ssl-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-ssl-detect-mock:${variant}"]
+}
+
 target "postgresql-trust-mock" {
   name       = "postgresql-trust-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31183,6 +31193,15 @@ target "sonicwall-aventail-mock" {
   context    = "../docker/sonicwall-aventail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-aventail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-email-security-detect-mock" {
+  name       = "sonicwall-email-security-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-email-security-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-email-security-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

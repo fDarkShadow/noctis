@@ -1,0 +1,10 @@
+---
+- name: "postgresql-ssl-support — PostgreSQL SSLRequest on TCP 5432"
+  hosts: pgssl_detect
+  gather_facts: false
+  vars:
+    cve_id: "postgresql-ssl-support"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/postgresql/postgresql-ssl-support.yaml"
+  roles:
+    - common_docker
