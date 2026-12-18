@@ -140,6 +140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
+## adaptbb-detect-mock
+- adaptbb/adaptbb-detect
+
 ## adaptcms-mock
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
@@ -660,6 +663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
+
+## aventail-asap-mock
+- sonicwall-aventail/aventail-asap-console-detect
 
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
@@ -6563,6 +6569,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pbboard-mock
 - pbboard/CVE-2014-9215
+
+## pcanywhere-data-tcp-mock
+- general/pcanywhere-data-tcp
+
+## pcanywhere-status-udp-mock
+- general/pcanywhere-status-udp
 
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707

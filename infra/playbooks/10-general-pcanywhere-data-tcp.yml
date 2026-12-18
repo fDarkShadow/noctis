@@ -1,0 +1,10 @@
+---
+- name: "pcanywhere-data-tcp — pcAnywhere data service on TCP 5631"
+  hosts: pcanywhere_data_tcp
+  gather_facts: false
+  vars:
+    cve_id: "pcanywhere-data-tcp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/pcanywhere-data-tcp.yaml"
+  roles:
+    - common_docker

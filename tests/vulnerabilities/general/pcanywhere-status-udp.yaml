@@ -1,0 +1,51 @@
+# Symantec pcAnywhere status service (UDP 5632) exposed
+#
+# The pcAnywhere host answers the two-byte datagram "ST" with "ST" on UDP 5632 (the status listener that announces a
+# remote-control service to the network). Its presence tells an attacker that a remote-control tool is installed and
+# listening, which is a high-value target for password guessing and the product's historical flaws.
+#
+# Detection (QoD 70, read-only): send "ST" to the discovered pcanywherestat UDP service and expect "ST" back.
+#
+# Ported from OpenVAS/Greenbone NVT PC_anywhere.nasl (GPL-2.0-only).
+uid: 828212f9-903a-47ac-80e8-12a606e034ab
+name: "pcAnywhere status service exposed (UDP 5632)"
+description: |
+  Symantec pcAnywhere runs a status listener on UDP port 5632 that echoes the two-byte probe "ST". Its presence
+  shows that a remote-control service is installed on the host and reachable from the network.
+
+  This check sends the two-byte datagram "ST" to the UDP service and reports the issue when the reply starts with
+  "ST". Nothing else is sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [pcanywhere, remote-control, udp, exposure]
+services: [pcanywherestat]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.broadcom.com/support/security-center"
+# Source: OpenVAS/Greenbone NASL PC_anywhere.nasl (GPL-2.0-only)
+
+steps:
+  - id: status-probe
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "5354"
+    timeout_secs: 5
+    store_as: st
+
+  - id: report
+    action: match
+    source: st.response_hex
+    # hex of "ST"
+    pattern: "^5354"
+    condition: "st.responded == true"
+    on_match:
+      finding:
+        title: "pcAnywhere status service exposed (UDP 5632)"
+        description: "The UDP service answered the pcAnywhere status probe \"ST\" with \"ST\", which shows that a pcAnywhere remote-control host is installed and reachable."
+        remediation: "Firewall UDP 5632 and TCP 5631 from untrusted networks, or remove pcAnywhere if remote control is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP reply to ST (hex): {{st.response_hex}}"

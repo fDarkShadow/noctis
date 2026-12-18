@@ -45,6 +45,7 @@ group "default" {
     "acute-control-panel-mock",
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
+    "adaptbb-detect-mock",
     "adaptcms-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
@@ -212,6 +213,7 @@ group "default" {
     "av-arcade-mock",
     "avcon6-mock",
     "avenger-news-system-mock",
+    "aventail-asap-mock",
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
@@ -2128,6 +2130,8 @@ group "default" {
     "paypal-merchant-sdk-6099-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
+    "pcanywhere-data-tcp-mock",
+    "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
@@ -3897,6 +3901,15 @@ target "adaptbb-box-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adaptbb-detect-mock" {
+  name       = "adaptbb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "adaptcms-mock" {
   name       = "adaptcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5389,6 +5402,15 @@ target "avenger-news-system-mock" {
   context    = "../docker/avenger-news-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avenger-news-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aventail-asap-mock" {
+  name       = "aventail-asap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aventail-asap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aventail-asap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22548,6 +22570,22 @@ target "pbboard-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pbboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pcanywhere-data-tcp-mock" {
+  name       = "pcanywhere-data-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-data-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-data-tcp-mock:${variant}"]
+}
+
+target "pcanywhere-status-udp-mock" {
+  name       = "pcanywhere-status-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-status-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-status-udp-mock:${variant}"]
 }
 
 target "pccs-mysqladm-mock" {

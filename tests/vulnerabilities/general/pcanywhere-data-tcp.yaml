@@ -1,0 +1,55 @@
+# Symantec pcAnywhere data service (TCP 5631 / 65301) exposed
+#
+# A pcAnywhere host answers four NUL bytes on its data port with a "Please press <Enter>..." greeting. Seeing it
+# means a remote-control service accepts connections from the network, a high-value target for password guessing
+# and the product's historical flaws.
+#
+# Detection (QoD 70, read-only): send four NUL bytes to the pcanywheredata service (also tried on TCP 5631 and 65301
+# whatever the discovered service name) and look for "Please press <" in the reply.
+#
+# Ported from OpenVAS/Greenbone NVT PC_anywhere_tcp.nasl (GPL-2.0-only).
+uid: 7fa2baff-7b96-4ce9-9122-5d7a8772c140
+name: "pcAnywhere data service exposed (TCP 5631)"
+description: |
+  Symantec pcAnywhere listens on TCP port 5631 (and sometimes 65301) and greets a client that sends four NUL bytes
+  with a "Please press <Enter>" prompt. Its presence shows that a remote-control service is installed and reachable
+  from the network.
+
+  This check sends four NUL bytes and reports the issue when the reply contains "Please press <". Nothing else is
+  sent and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [pcanywhere, remote-control, exposure]
+services: [pcanywheredata]
+ports: [5631, 65301]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.broadcom.com/support/security-center"
+# Source: OpenVAS/Greenbone NASL PC_anywhere_tcp.nasl (GPL-2.0-only)
+
+steps:
+  - id: greet
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "00000000"
+    store_as: pa
+
+  - id: report
+    action: match
+    source: pa.response_hex
+    # hex of "Please press <"
+    pattern: "506c65617365207072657373203c"
+    condition: "pa.connected == true && type_of(pa.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "pcAnywhere data service exposed (TCP 5631)"
+        description: "The TCP service answered four NUL bytes with a pcAnywhere \"Please press <Enter>\" prompt, which shows that a pcAnywhere remote-control host is installed and reachable."
+        remediation: "Firewall TCP 5631 / 65301 and UDP 5632 from untrusted networks, or remove pcAnywhere if remote control is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP reply to NUL probe (hex): {{pa.response_hex}}"
