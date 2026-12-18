@@ -7537,6 +7537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 
+## remotelyanywhere-mock
+- remotelyanywhere/remotelyanywhere-http-detection
+
 ## remotelyanywhere-xss-mock
 - remotelyanywhere/remotelyanywhere-default-html-reason-xss
 
@@ -7815,6 +7818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
+
+## security-txt-mock
+- general/security-txt-detect
 
 ## securitydbdata-xml-disclosure-mock
 - general/securitydbdata-xml-disclosure
