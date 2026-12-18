@@ -1,0 +1,10 @@
+---
+- name: "dahua-web-service-detect — Dahua device web service detection"
+  hosts: dahuadet_detect
+  gather_facts: false
+  vars:
+    cve_id: "dahua-web-service-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dahua/dahua-web-service-detect.yaml"
+  roles:
+    - common_docker
