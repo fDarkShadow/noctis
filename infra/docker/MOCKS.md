@@ -95,6 +95,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acti-camera-mock
 - acti/CVE-2017-3184
 
+## acti-devices-detect-mock
+- acti/acti-devices-detect
+
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 

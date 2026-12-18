@@ -30,6 +30,7 @@ group "default" {
     "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
+    "acti-devices-detect-mock",
     "activdesk-mock",
     "activehelper-livehelp-4513-mock",
     "activemq-0684-mock",
@@ -3793,6 +3794,15 @@ target "acti-camera-mock" {
   context    = "../docker/acti-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acti-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acti-devices-detect-mock" {
+  name       = "acti-devices-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acti-devices-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acti-devices-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
