@@ -471,6 +471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-9798-mock
 - apache-httpd/CVE-2017-9798
 
+## apache-httpd-detect-mock
+- apache-httpd/apache-httpd-detect
+
 ## apache-httpd-error-page-detect-mock
 - apache-httpd/apache-httpd-error-page-detect
 
@@ -1939,6 +1942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cucm-mock
 - cucm/CVE-2026-20230
+
+## cultbooking-detect-mock
+- cultbooking/cultbooking-detect
 
 ## cultbooking-lang-lfi-mock
 - cultbooking/cultbooking-lang-lfi
@@ -3529,6 +3535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
+
+## ha-bridge-detect-mock
+- ha-bridge/ha-bridge-detect
 
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923

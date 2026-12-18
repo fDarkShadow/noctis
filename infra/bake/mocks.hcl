@@ -153,6 +153,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-httpd-detect-mock",
     "apache-httpd-error-page-detect-mock",
     "apache-mod-negotiation-multiviews-disclosure-mock",
     "apache-mod-perl-status-exposed-mock",
@@ -630,6 +631,7 @@ group "default" {
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cultbooking-detect-mock",
     "cultbooking-lang-lfi-mock",
     "cuppa-cms-mock",
     "cups-1748-mock",
@@ -1138,6 +1140,7 @@ group "default" {
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
     "gw-security-camera-default-mock",
+    "ha-bridge-detect-mock",
     "ha-bridge-mock",
     "habari-config-path-mock",
     "habari-mock",
@@ -4948,6 +4951,15 @@ target "apache-httpd-9798-mock" {
   context    = "../docker/apache-httpd-9798-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-detect-mock" {
+  name       = "apache-httpd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9215,6 +9227,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cultbooking-detect-mock" {
+  name       = "cultbooking-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cultbooking-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cultbooking-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13759,6 +13780,15 @@ target "gw-security-camera-default-mock" {
   context    = "../docker/gw-security-camera-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gw-security-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ha-bridge-detect-mock" {
+  name       = "ha-bridge-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ha-bridge-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ha-bridge-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
