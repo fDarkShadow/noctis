@@ -1350,9 +1350,11 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-default-credentials-mock",
+    "ibm-gcm-detect-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
+    "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
     "ibm-security-network-protection-detect-mock",
@@ -15770,6 +15772,15 @@ target "ibm-gcm-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-gcm-detect-mock" {
+  name       = "ibm-gcm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-gcm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-gcm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-gcm-mock" {
   name       = "ibm-gcm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15794,6 +15805,15 @@ target "ibm-http-server-source-mock" {
   context    = "../docker/ibm-http-server-source-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-http-server-source-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-qradar-siem-detect-mock" {
+  name       = "ibm-qradar-siem-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-qradar-siem-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-qradar-siem-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

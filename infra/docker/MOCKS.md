@@ -4176,6 +4176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-gcm-default-credentials-mock
 - ibm-gcm/default-credentials
 
+## ibm-gcm-detect-mock
+- ibm-gcm/ibm-gcm-http-detect
+
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
 
@@ -4184,6 +4187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-http-server-source-mock
 - ibm-http-server/ibm-http-server-slash-source-disclosure
+
+## ibm-qradar-siem-detect-mock
+- ibm-qradar/ibm-qradar-siem-detect
 
 ## ibm-sametime-1106-mock
 - ibm-sametime/CVE-2011-1106
