@@ -1,0 +1,86 @@
+# Oracle MICROS POS (Simphony Mobile Web Server) detection (no CVE)
+#
+# Oracle MICROS Simphony (hospitality point-of-sale) exposes a mobile web server whose front page names the product and whose Server header is mCommerceMobileWebServer.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with a `Server: mCommerceMobileWebServer` header and a ">Simphony Mobile Web Server<" or ">MICROS Simphony<" page marker. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_oracle_micros_pos_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 13e8ae10-c18e-47f8-886c-76b32766d56e
+name: "Oracle MICROS POS (Simphony Mobile Web Server) detection"
+description: |
+  Detects an Oracle MICROS Simphony Mobile Web Server, the web front end of the Oracle MICROS POS system.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries a `Server: mCommerceMobileWebServer` header and a Simphony page marker, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["oracle", "micros", "simphony", "pos", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && h.contains("mCommerceMobileWebServer") && (b.contains(">Simphony Mobile Web Server<") || b.contains(">MICROS Simphony<")) && ctl.status > 0 && !c.contains("Simphony") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Oracle MICROS POS (Simphony Mobile Web Server) detection"
+        description: "/ returned the Oracle MICROS Simphony Mobile Web Server page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Oracle MICROS Simphony Mobile Web Server markers; a random absent path did not"
+      stop: true

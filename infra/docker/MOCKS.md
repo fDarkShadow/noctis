@@ -3328,6 +3328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 
+## firstclass-http-detect-mock
+- opentext-firstclass/firstclass-http-detect
+
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 
@@ -6693,6 +6696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
 
+## nginx-error-page-mock
+- nginx/nginx-http-error-page-detect
+
 ## nginx-http-detect-mock
 - nginx/nginx-http-detect
 
@@ -6969,6 +6975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## opac-kpwinsql-detect-mock
+- opac-kpwinsql/opac-kpwinsql-detect
+
 ## opac-kpwinsql-zaznam-mock
 - opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
 
@@ -7125,6 +7134,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openssl-http-detect-mock
+- openssl/openssl-http-detect
+
 ## openssl-padding-oracle-mock
 - openssl/CVE-2016-2107
 
@@ -7153,6 +7165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvpn-tcp-detect-mock
 - openvpn/openvpn-tcp-detect
+
+## openvpn-udp-detect-mock
+- openvpn/openvpn-udp-detect
 
 ## openwebmail-0445-mock
 - openwebmail/CVE-2005-0445
@@ -7221,6 +7236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-xsql-mock
 - oracle-9ias/CVE-2002-1631
 
+## oracle-application-testing-suite-detect-mock
+- oracle-ats/oracle-application-testing-suite-detect
+
 ## oracle-ats-mock
 - oracle-ats/oracle-ats-auth-bypass-upload
 
@@ -7244,6 +7262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
+
+## oracle-micros-pos-detect-mock
+- oracle-micros/oracle-micros-pos-detect
 
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
@@ -7352,6 +7373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscss-mock
 - oscss/CVE-2011-4713
+
+## ossec-authd-detect-mock
+- ossec-authd/ossec-authd-detect
 
 ## ossec-wui-searchid-mock
 - ossec-wui/ossec-wui-searchid-xss
@@ -10584,6 +10608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weblogic-encoded-listing-mock
 - weblogic/encoded-path-directory-listing
+
+## weblogic-http-detect-mock
+- weblogic/weblogic-http-detect
 
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure

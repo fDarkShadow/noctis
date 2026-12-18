@@ -1,0 +1,10 @@
+---
+- name: "nginx-http-error-page-detect — nginx detection from its HTTP error page"
+  hosts: nginxep_detect
+  gather_facts: false
+  vars:
+    cve_id: "nginx-http-error-page-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nginx/nginx-http-error-page-detect.yaml"
+  roles:
+    - common_docker

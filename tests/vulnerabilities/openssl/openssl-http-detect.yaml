@@ -1,0 +1,67 @@
+# OpenSSL detection over HTTP (no CVE)
+#
+# Web servers built on OpenSSL often list it in their Server header, e.g. "Server: Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips".
+#
+# Detection (QoD 70, read-only): GET / and read the Server header; a value that mentions OpenSSL is reported, with
+# the version when the header gives one ("OpenSSL/<version>"). Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openssl_http_detect.nasl (GPL-2.0-only);
+# the fallback to banners collected from server-info / server-status / perl-status / error pages is not ported.
+uid: aaaf7b95-9767-4dc4-bb3f-143fbfddc44b
+name: "OpenSSL detection (HTTP)"
+description: |
+  Detects the use of OpenSSL from the Server header of a web server's HTTP replies, and its version when the header
+  carries one.
+
+  This check requests / and reads the Server response header. A header that mentions OpenSSL is reported, with the
+  version taken from the OpenSSL/<version> token. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [openssl, webserver, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let found = ereg("(?i)OpenSSL", s);
+      let ver = "unknown";
+      let m = eregmatch("(?i)OpenSSL/([0-9.a-z]+)", s);
+      if m.len() >= 2 { ver = m[1]; }
+      #{ ok: found, version: ver, banner: s }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OpenSSL detection (HTTP)"
+        description: "The Server header of the web server mentions OpenSSL (version: {{v.version}})."
+        remediation: "Hide the module versions from the Server header (for example ServerTokens Prod on Apache) and keep OpenSSL updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{v.banner}}; version {{v.version}}"
+      stop: true
