@@ -197,6 +197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aflog-mock
 - aflog/CVE-2008-4784
 
+## afs-callback-mock
+- afs/afs-client-version
+
 ## agora-mock
 - agora/CVE-2001-1199
 
@@ -1996,6 +1999,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## distcc-mock
 - distcc/CVE-2004-2687
+- distcc/distcc-detect
 
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
@@ -3666,6 +3670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
+
+## ident-service-mock
+- general/ident-service
 
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi

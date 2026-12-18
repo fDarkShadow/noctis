@@ -63,6 +63,7 @@ group "default" {
     "aenovo-db-mock",
     "afian-document-manager-mock",
     "aflog-mock",
+    "afs-callback-mock",
     "agora-mock",
     "aihs-mock",
     "aiocp-mock",
@@ -1181,6 +1182,7 @@ group "default" {
     "icy-phoenix-xss-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
+    "ident-service-mock",
     "idoit-lang-mock",
     "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
@@ -4060,6 +4062,15 @@ target "aflog-mock" {
   context    = "../docker/aflog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aflog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "afs-callback-mock" {
+  name       = "afs-callback-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afs-callback-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afs-callback-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14079,6 +14090,14 @@ target "ident-bot-4207-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ident-bot-4207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ident-service-mock" {
+  name       = "ident-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ident-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ident-service-mock:${variant}"]
 }
 
 target "idoit-lang-mock" {
