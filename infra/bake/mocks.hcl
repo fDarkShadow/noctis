@@ -478,6 +478,7 @@ group "default" {
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
     "cisco-csm-default-creds-mock",
+    "cisco-csm-detect-mock",
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
@@ -7872,6 +7873,15 @@ target "cisco-csm-default-creds-mock" {
   context    = "../docker/cisco-csm-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-csm-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-csm-detect-mock" {
+  name       = "cisco-csm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-csm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-csm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
