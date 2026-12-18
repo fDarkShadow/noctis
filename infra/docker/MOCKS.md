@@ -3840,6 +3840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
 
+## hcl-domino-detect-mock
+- lotus-domino/hcl-domino-http-detect
+
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
