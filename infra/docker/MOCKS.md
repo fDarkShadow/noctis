@@ -4377,6 +4377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
+## ingate-siparator-detect-mock
+- ingate-siparator/ingate-siparator-detect
+
 ## ingreslock-mock
 - ingreslock/ingreslock-backdoor
 
