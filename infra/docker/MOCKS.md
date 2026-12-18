@@ -941,6 +941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beward-ip-camera-default-credentials-mock
 - beward/beward-ip-camera-default-credentials
 
+## beward-ip-camera-detect-mock
+- beward/beward-ip-camera-detect
+
 ## beward-mock
 - beward/CVE-2025-34042
 

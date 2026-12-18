@@ -303,6 +303,7 @@ group "default" {
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
     "beward-ip-camera-default-credentials-mock",
+    "beward-ip-camera-detect-mock",
     "beward-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
@@ -6273,6 +6274,15 @@ target "beward-ip-camera-default-credentials-mock" {
   context    = "../docker/beward-ip-camera-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-ip-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beward-ip-camera-detect-mock" {
+  name       = "beward-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beward-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beward-ip-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
