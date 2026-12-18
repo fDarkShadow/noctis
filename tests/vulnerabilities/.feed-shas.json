@@ -2288,6 +2288,7 @@
   "netgear-wndap350/CVE-2024-6646.yaml": "3cdd469fd97550dfddaadd0cce5ba0aa81be4036504870c016e9689bdf37e620",
   "netgear-wnr1000/CVE-2013-3316.yaml": "72531aa7feea1f461c7f395c9d03ae794e4c823845f793847fc6efbd6abe1f57",
   "netgear-wnr1000/wnr1000v3-password-disclosure.yaml": "fc8468823d18e0b164556d0ec5cc8aa0aa9928c71a58643f561e5d1f23ad1ce6",
+  "netgear-wnr2000/netgear-wnr2000-detect.yaml": "42a28806a49aeea892ab319067a3c9079de3084584157d48851ad5df09dcc0e2",
   "netiq-access-manager/CVE-2014-5216.yaml": "c07800702bf7ba0fc3319bc9f974b4b611a34c032efe249027e52c4fb86e5aa3",
   "netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple.yaml": "e80b403a795f499b1b98788910a30141f92d2e2ffa45c40e908fa4220ee70df5",
   "netiq-pum/CVE-2012-5932.yaml": "10eca79464146e4999c967eb3039f75b8bf77c6e11edf5ed8f73f74707be6678",
