@@ -1,0 +1,73 @@
+# Aastra OpenCom detection — no CVE
+#
+# Aastra OpenCom (telephone system) serves a web interface whose pages are titled "OpenCom <model>".
+#
+# Detection (QoD 70): GET /, /index.html and /home.asp?state=0; the first 2xx reply whose body carries
+# a "<title>OpenCom" title identifies the product, and the model is read from the title.
+#
+# Ported from OpenVAS/Greenbone NVT gb_aastra_opencom_detect.nasl (GPL-2.0-only).
+# Differences: the status code is checked and the title must open the title element.
+uid: 177196e5-654b-408f-955d-b75690e21840
+name: "Aastra OpenCom telephone system detected"
+description: |
+  An Aastra OpenCom telephone system web interface is reachable from the scanner. Its pages are
+  titled "OpenCom" followed by the model name, which identifies the product and shows that the
+  management interface is exposed to this network.
+
+  The test sends GET requests for /, /index.html and /home.asp?state=0 and reports the product
+  when a reply is a 2xx page whose title starts with OpenCom. The model is reported when the title
+  carries one. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [aastra, opencom, telephony, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.aastra.com/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: url
+      over: ["/", "/index.html", "/home.asp?state=0"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let hit = page.status >= 200 && page.status < 300 && tolower(b).contains("<title>opencom");
+      let m = eregmatch("(?i)<title>OpenCom ([^<]+)</title>", b);
+      let v = if hit && type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ hit: hit, model: v }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Aastra OpenCom telephone system detected"
+        description: "{{url}} returned a page titled OpenCom: the Aastra OpenCom web interface is reachable."
+        remediation: "Restrict access to the OpenCom web interface to the administrators who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{url}} returned a page titled OpenCom (model {{res.model}}) on port {{port}}"
+      stop: true
