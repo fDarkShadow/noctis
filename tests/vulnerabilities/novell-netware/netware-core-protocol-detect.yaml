@@ -1,0 +1,57 @@
+# NetWare Core Protocol (NCP) service detected (no CVE)
+#
+# A server speaking NCP over IP (Novell NetWare / Open Enterprise Server, default TCP port 524) answers the "Create a
+# service connection" request of an NCP client with a reply frame that starts with the "tNcP" signature.
+#
+# Detection (QoD 70, read-only): send the NCP-over-IP "Demand Transport" frame (signature DmdT, length 23, type 0x1111,
+# wildcard connection numbers) and require a reply whose hex starts with 744e6350 (tNcP), the length 0x00000010 and the
+# reply type 0x3333 followed by a zero sequence byte. Nothing is created on the server beyond the connection attempt
+# that the client protocol makes anyway.
+#
+# Ported from OpenVAS/Greenbone NASL gb_netware_core_protocol_detect.nasl (GPL-2.0-only);
+# the request and the reply prefix are the same as in the original check.
+uid: 172b6e1e-ed85-41da-a8a4-ee471baedf06
+name: "NetWare Core Protocol (NCP) service detected"
+description: |
+  A service speaking the NetWare Core Protocol (NCP over IP) is reachable on this TCP port, which exposes the Novell NetWare or Open Enterprise Server file and directory services to this network.
+
+  This check sends the NCP "Create a service connection" request (Demand Transport frame) and reports the service when the reply starts with the NCP over IP reply signature "tNcP", a length of 16 bytes and the 0x3333 reply type. No login is attempted.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ncp", "netware", "novell", "oes", "detection", "informational"]
+services: [ncp]
+ports: [524]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: ncp-hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "446d6454000000170000000100000000111100ff01ff04"
+    store_as: ncp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ncp.response_hex) == "string" { tolower(ncp.response_hex) } else { "" };
+      #{ ok: strlen(h) >= 22 && substr(h, 0, 21) == "744e635000000010333300", hex: h }
+
+  - id: report
+    action: match
+    source: v.hex
+    pattern: "^[0-9a-f]+$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NetWare Core Protocol (NCP) service detected"
+        description: "The TCP service answered an NCP over IP connection request with a tNcP reply frame, so a NetWare Core Protocol service is reachable."
+        remediation: "Restrict the NCP port (TCP 524) to the clients that need file and directory services with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NCP over IP reply (hex): {{v.hex}}"

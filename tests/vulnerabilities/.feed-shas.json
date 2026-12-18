@@ -2366,6 +2366,7 @@
   "novell-netware/CVE-2002-1417.yaml": "bdaf3e44d762de6309dce9b1ae9859d160dd9b509f24c12fa6d94df762d381cb",
   "novell-netware/CVE-2002-1436.yaml": "3e8635fe56d016beabdb3d7cf7c623705fb658b6010fdfbc89578e8d5c8df272",
   "novell-netware/CVE-2002-1634.yaml": "76d8702a09a81754ee3f659910e6fb2caad75d8334bfe58a91a3773b586af5de",
+  "novell-netware/netware-core-protocol-detect.yaml": "2833a954cca35bbdfa42cbc3d45108b96a40ff40ec88215a6d61bef177f1b67b",
   "novell-netware/netware-management-portal-exposed.yaml": "0a2c01832fa8424a3f93e055f7df6801e482695e0429975cfad6f7991e256ffd",
   "novell-netware/novell-ldap-search-disclosure.yaml": "17ead47df62011eea01b2f4d432d1e22a8c3a2db2b979d1d34ad8c1547d1b7c3",
   "novell-netware/novell-ncp-anonymous-connection.yaml": "28e86d6c09229bfb2e0dedf861331115d14363d72ec93eb07fc5a3fafec72edc",

@@ -2205,6 +2205,7 @@ group "default" {
     "novell-groupwise-mock",
     "novell-ldap-rootdse-mock",
     "novell-ncp-connection-mock",
+    "novell-ncp-detect-mock",
     "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
     "novell-netware-1580-mock",
@@ -23504,6 +23505,14 @@ target "novell-ncp-connection-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-ncp-connection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-ncp-detect-mock" {
+  name       = "novell-ncp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-ncp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-ncp-detect-mock:${variant}"]
 }
 
 target "novell-netbasic-1417-mock" {
