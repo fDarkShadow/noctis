@@ -494,6 +494,7 @@ group "default" {
     "cisco-ise-mock",
     "cisco-mse-detect-mock",
     "cisco-pi-health-monitor-mock",
+    "cisco-pis-http-detect-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-collaboration-detect-mock",
@@ -8024,6 +8025,15 @@ target "cisco-pi-health-monitor-mock" {
   context    = "../docker/cisco-pi-health-monitor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-pi-health-monitor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pis-http-detect-mock" {
+  name       = "cisco-pis-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pis-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pis-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
