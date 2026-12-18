@@ -1,0 +1,10 @@
+---
+- name: "lexmark-markvision-enterprise-detect — Lexmark MarkVision Enterprise web interface detected"
+  hosts: lexmark_mvd_detect
+  gather_facts: false
+  vars:
+    cve_id: "lexmark-markvision-enterprise-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lexmark-mve/lexmark-markvision-enterprise-detect.yaml"
+  roles:
+    - common_docker
