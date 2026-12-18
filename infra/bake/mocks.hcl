@@ -724,6 +724,7 @@ group "default" {
     "dell-idrac-detect-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
+    "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
     "dell-powerprotect-detect-mock",
     "delta-ups-daemon-exposed-mock",
@@ -10098,6 +10099,15 @@ target "dell-laser-mfp-15748-mock" {
   context    = "../docker/dell-laser-mfp-15748-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-laser-mfp-15748-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-omnm-detection-mock" {
+  name       = "dell-omnm-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-omnm-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-omnm-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
