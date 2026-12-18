@@ -2642,6 +2642,7 @@ group "default" {
     "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pihole-dns-detect-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -27461,6 +27462,14 @@ target "pie-register-7377-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-7377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pihole-dns-detect-mock" {
+  name       = "pihole-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
 }
 
 target "pineapp-4067-mock" {
