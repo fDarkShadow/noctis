@@ -716,6 +716,7 @@ group "default" {
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
+    "dell-powerprotect-detect-mock",
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
     "demium-cms-lfi-mock",
@@ -10014,6 +10015,15 @@ target "dell-omsa-6272-mock" {
   context    = "../docker/dell-omsa-6272-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-omsa-6272-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-powerprotect-detect-mock" {
+  name       = "dell-powerprotect-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-powerprotect-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-powerprotect-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
