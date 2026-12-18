@@ -661,6 +661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
 
+## aventail-asap-mock
+- sonicwall-aventail/aventail-asap-console-detect
+
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
