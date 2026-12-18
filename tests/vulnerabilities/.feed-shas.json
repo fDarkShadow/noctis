@@ -1062,6 +1062,7 @@
   "filecopa/filecopa-ftp-dir-traversal.yaml": "4571ff9d87eacece361aa4f3f1b65bc8410e4b0ff07deec85bd30cad2c7f3dd1",
   "filemaker/filemaker-pro-auth-password-disclosure.yaml": "6da16c45d09cfcc5c0be140bf1f9f15d840e807673441c13cf485107db0e460b",
   "finderview/finderview-api-callback-xss.yaml": "49902107b53757119a354c7d08c2caa1a4cd3a01aa922b14e6212ad47eb0068b",
+  "finderview/finderview-detect.yaml": "93b8cd67904098f8d0eced64e91c041930c315c758582a814824527dfdd12df4",
   "fingertec/fingertec-telnet-default-credentials.yaml": "d578b478db0c7d7fe18c227ce331fabb0bd5602f5d4eb5632dcb53287eabb00a",
   "firebird/firebird-default-credentials.yaml": "70298fc0b6b1cdc4028ac5259d78db689bf70aa6b31ea78b866a26f65d2b05e0",
   "firebird/firebird-detection.yaml": "dab93aa7f76babf454479bde15eafc9cd4167af264cda4fbea3062f7aa84d0c0",
