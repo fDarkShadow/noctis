@@ -1183,6 +1183,7 @@ group "default" {
     "github-enterprise-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
+    "gitlab-detect-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
     "gitlab-uninitialized-admin-mock",
@@ -14254,6 +14255,15 @@ target "gitlab-ci-mock" {
   context    = "../docker/gitlab-ci-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-ci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-detect-mock" {
+  name       = "gitlab-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
