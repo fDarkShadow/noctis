@@ -2276,6 +2276,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
+    "pithcms-lfi-mock",
     "pivot-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
@@ -23835,6 +23836,15 @@ target "pirelli-age-mb-telnet-mock" {
   context    = "../docker/pirelli-age-mb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pithcms-lfi-mock" {
+  name       = "pithcms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pithcms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pithcms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
