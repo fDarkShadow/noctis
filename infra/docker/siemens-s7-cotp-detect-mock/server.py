@@ -19,9 +19,14 @@ SETUP_ACK = bytes.fromhex("0300001b02f080320300000000000800000000f0000001000101e
 
 
 def szl(entry):
-    body = bytes.fromhex("ff09") + (len(entry) + 8).to_bytes(2, "big") + bytes.fromhex("001c0000") + entry
-    data = bytes.fromhex("02f080") + bytes.fromhex("3207000000000008") + len(body).to_bytes(2, "big") + bytes.fromhex("000112084183000100") + body
-    return b"\x03\x00" + (len(data) + 4).to_bytes(2, "big") + data
+    # one list record: index (2) + text padded to 32 bytes; list length 34, 1 record
+    rec = (4).to_bytes(2, "big") + entry.ljust(32, b"\x00")
+    szl_data = bytes.fromhex("001c0000") + (len(rec)).to_bytes(2, "big") + (1).to_bytes(2, "big") + rec
+    data = bytes.fromhex("ff09") + len(szl_data).to_bytes(2, "big") + szl_data
+    param = bytes.fromhex("000112081284010100000000")
+    s7 = bytes.fromhex("32070000000000") + bytes([len(param)]) + len(data).to_bytes(2, "big")
+    body = bytes.fromhex("02f080") + s7 + param + data
+    return b"\x03\x00" + (len(body) + 4).to_bytes(2, "big") + body
 
 
 def handle(c):
