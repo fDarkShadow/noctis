@@ -1052,6 +1052,7 @@
   "general/cloudflare-cdn-cgi-trace.yaml": "e02210c6492fe05b1a8774d57ddab310ce73da0dc318d05306942e017193b889",
   "general/consul-no-acl.yaml": "4c3c9a897a6e5e3b4abeba24d68e0cda9c28ad1152b1da0fed5093740b362b7c",
   "general/couchdb-unauth.yaml": "20f288a1b2601fba7eb1f57ccc71e94603b71f2dd478d386c9d675ec755f87c0",
+  "general/cvs-pserver.yaml": "06a8bf0547cb10f1aad900708cc12b5ce37a59bb822f0e8e71565a1c881270d1",
   "general/dangerous-cgi-scripts.yaml": "c93d653da68eac818c0a829ebffca58d53477a9c61870cef27bf8390b3fde777",
   "general/directory-listing.yaml": "855e865758f80a15801b3b923ebcd5b8cd3c1d456be98556ab5e9f8309ccce7d",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",

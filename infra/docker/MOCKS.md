@@ -1809,6 +1809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cvs-pserver-mock
+- general/cvs-pserver
+
 ## cvsweb-detect-mock
 - viewcvs/cvsweb-detection
 
