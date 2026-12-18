@@ -1817,6 +1817,7 @@ group "default" {
     "mailreader-mock",
     "mailspect-login-xss-mock",
     "majordomo2-mock",
+    "mako-detect-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
@@ -1859,6 +1860,7 @@ group "default" {
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "mattermost-detect-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
@@ -19989,6 +19991,15 @@ target "majordomo2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mako-detect-mock" {
+  name       = "mako-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mako-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mako-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mako-server-examples-mock" {
   name       = "mako-server-examples-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20363,6 +20374,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mattermost-detect-mock" {
+  name       = "mattermost-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mattermost-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mattermost-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

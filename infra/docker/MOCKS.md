@@ -5599,6 +5599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
+## mako-detect-mock
+- mako-server/mako-server-detect
+
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce
 
@@ -5725,6 +5728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
+
+## mattermost-detect-mock
+- mattermost/mattermost-detect
 
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
