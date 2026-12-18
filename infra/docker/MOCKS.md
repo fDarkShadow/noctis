@@ -5925,6 +5925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microfocus-smg-detect-mock
 - microfocus-smg/microfocus-smg-detect
 
+## microsoft-exchange-owa-detect-mock
+- exchange/microsoft-exchange-owa-detect
+
 ## microsoft-httpsys-1635-mock
 - microsoft-httpsys/CVE-2015-1635
 
@@ -5984,6 +5987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
+
+## mikrotik-routeros-http-detect-mock
+- mikrotik/mikrotik-routeros-http-detect
 
 ## mikrotik-winbox-detect-mock
 - mikrotik/mikrotik-routeros-winbox-detect
@@ -6053,6 +6059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mod-rootme-mock
 - apache-httpd/mod-rootme-backdoor
+
+## modbus-detect-mock
+- general/modbus-detect
 
 ## modicon-m340-web-mock
 - schneider-modicon/modicon-m340-default-web-credentials
@@ -6172,6 +6181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-edr-810-mock
 - moxa-edr/CVE-2016-8346
 
+## moxa-edr-detect-mock
+- moxa-edr/moxa-edr-detect
+
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
@@ -6212,6 +6224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
+
+## mssql-tcp-detect-mock
+- mssql/mssql-tcp-listener-detect
 
 ## multicms-lng-lfi-mock
 - multicms/multicms-lng-local-file-inclusion
@@ -6473,6 +6488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-dgn2200-detect-mock
+- netgear-dgn2200/netgear-dgn2200-detect
+
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
 
@@ -6632,6 +6650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nfs-mock
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
+
+## niagara-fox-detect-mock
+- niagara/niagara-fox-detect
 
 ## nisd-mock
 - solaris/CVE-1999-0008
