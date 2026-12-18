@@ -971,6 +971,7 @@ group "default" {
     "emule-mock",
     "energine-mock",
     "enigma2-mock",
+    "enip-detect-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -12351,6 +12352,14 @@ target "enigma2-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enigma2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enip-detect-mock" {
+  name       = "enip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enip-detect-mock:${variant}"]
 }
 
 target "eocms-index-theme-lfi-mock" {
