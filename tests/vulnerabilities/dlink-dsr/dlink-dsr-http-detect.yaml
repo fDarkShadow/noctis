@@ -1,0 +1,115 @@
+# D-Link DSR Unified Services Router web interface exposed (no CVE)
+#
+# D-Link DSR (Unified Services Router) devices serve their web interface at the root, which redirects with a meta
+# refresh to /scgi-bin/platform.cgi. The page title and product line name the device family and model.
+#
+# Detection (QoD 70, read-only): GET / must answer HTTP 200; when it carries the meta refresh to /scgi-bin/platform.cgi
+# that page is requested and must answer HTTP 200 as well. The final page must hold the title
+# "D-Link : Unified Services Router" and "DSR-". The model and firmware version are read from the page when shown.
+# Control: a random absent path must not carry the title (a server answering every path with it is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_dlink_dsr_http_detect.nasl (GPL-2.0-only);
+# improvement: the absent-path control request.
+uid: 20cc782b-b526-44fa-b23d-906091a4d126
+name: "D-Link DSR Unified Services Router web interface exposed"
+description: |
+  The web interface of a D-Link DSR Unified Services Router is reachable from the scanner. Its login page identifies
+  the product family, and often the model and firmware version, to anyone on the network.
+
+  This check requests / and, when the reply redirects with a meta refresh, /scgi-bin/platform.cgi. It reports the
+  device when the final page answers HTTP 200 with the title "D-Link : Unified Services Router" and a DSR- model
+  name, while a request for a random absent path does not. The model and firmware version are added to the evidence
+  when the page shows them. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [dlink, dsr, router, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: platform
+    action: http_request
+    method: GET
+    path: "/scgi-bin/platform.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("URL=/scgi-bin/platform.cgi\"")'
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rb = if type_of(r.body) == "string" { r.body } else { "" };
+      let via = r.status == 200 && rb.contains("URL=/scgi-bin/platform.cgi\"");
+      let pg = if via { p } else { r };
+      let b = if type_of(pg.body) == "string" { pg.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "D-Link\\s*:\\s*Unified Services Router\\s*</title>";
+      let mm = eregmatch("(>Product Page\\s*:\\s*|>Produktseite\\s*:\\s*|Unified Services Router\\s*-\\s*|>)DSR-([^< ]+)", b);
+      let model = if type_of(mm) == "array" && mm.len() > 2 { mm[2] } else { "unknown" };
+      let fm = eregmatch(">Firmware[ -]Version\\s*:\\s*([^<]+)<", b);
+      let fw = if type_of(fm) == "array" && fm.len() > 1 { fm[1] } else { "unknown" };
+      #{ ok: pg.status == 200 && ereg(t, b) && b.contains("DSR-") && ctl.status > 0 && !ereg(t, c), model: model, fw: fw }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "D-Link DSR Unified Services Router web interface exposed"
+        description: "The D-Link DSR login page was served, while a random absent path did not: the router web interface is reachable."
+        remediation: "Restrict access to the router web interface to the management network and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "D-Link DSR-{{v.model}} web interface, firmware version {{v.fw}}"
+      stop: true

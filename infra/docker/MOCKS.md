@@ -2445,6 +2445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials
 
+## dlink-dsr-http-detect-mock
+- dlink-dsr/dlink-dsr-http-detect
+
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
 
