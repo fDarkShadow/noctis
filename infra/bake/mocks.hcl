@@ -401,6 +401,7 @@ group "default" {
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "calibre-static-traversal-mock",
+    "cambium-cnpilot-detect-mock",
     "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
@@ -7159,6 +7160,15 @@ target "calibre-static-traversal-mock" {
   context    = "../docker/calibre-static-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calibre-static-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cambium-cnpilot-detect-mock" {
+  name       = "cambium-cnpilot-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cambium-cnpilot-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cambium-cnpilot-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
