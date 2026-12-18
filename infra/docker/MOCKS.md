@@ -8398,6 +8398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
 
+## python-http-detect-mock
+- python/python-http-detect
+
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
