@@ -86,5 +86,5 @@ steps:
         remediation: "Restrict access to the FXC router web interface to the management network and keep the firmware updated."
         confidence_delta: 0.40
         qod: 70
-        evidence: "Product markers found on /; a random absent path had none (version: {{v.version}})"
+        evidence: "Product markers found on /; a random absent path had none"
       stop: true
