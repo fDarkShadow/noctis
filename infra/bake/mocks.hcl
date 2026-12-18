@@ -52,6 +52,7 @@ group "default" {
     "adaptbb-box-injection-mock",
     "adaptbb-detect-mock",
     "adaptcms-mock",
+    "adb-mock",
     "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
     "adh-web-server-variable-cgi-mock",
@@ -68,6 +69,7 @@ group "default" {
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
+    "advantech-webaccess-detect-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
     "aerospike-xdr-mock",
@@ -81,6 +83,7 @@ group "default" {
     "airflow-13927-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
+    "airplay-info-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
     "ajaxplorer-display-doc-mock",
@@ -118,6 +121,7 @@ group "default" {
     "amanda-udp-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
+    "amcrest-detect-mock",
     "amcrest-mock",
     "ampache-login-xss-mock",
     "amqp-mock",
@@ -2049,6 +2053,7 @@ group "default" {
     "openmairie-openregistrecil-mock",
     "openmediavault-default-credentials-mock",
     "openmeetings-mock",
+    "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
     "opennms-mock",
@@ -4018,6 +4023,14 @@ target "adaptcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "adb-mock" {
+  name       = "adb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adb-mock:${variant}"]
+}
+
 target "adcon-a840-detect-mock" {
   name       = "adcon-a840-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4162,6 +4175,15 @@ target "advantech-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "advantech-webaccess-detect-mock" {
+  name       = "advantech-webaccess-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-webaccess-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-webaccess-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aenovo-db-mock" {
   name       = "aenovo-db-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4274,6 +4296,15 @@ target "airlive-mock" {
   context    = "../docker/airlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airplay-info-mock" {
+  name       = "airplay-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airplay-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airplay-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4605,6 +4636,15 @@ target "amcrest-3948-mock" {
   context    = "../docker/amcrest-3948-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-3948-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amcrest-detect-mock" {
+  name       = "amcrest-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21876,6 +21916,15 @@ target "openmeetings-mock" {
   context    = "../docker/openmeetings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmeetings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmeetings-services-detect-mock" {
+  name       = "openmeetings-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmeetings-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmeetings-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
