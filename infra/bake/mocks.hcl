@@ -2128,6 +2128,7 @@ group "default" {
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
+    "netis-http-detect-mock",
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
     "netmaster-modem-snmp-mock",
@@ -22800,6 +22801,15 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
+}
+
+target "netis-http-detect-mock" {
+  name       = "netis-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netis-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netis-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netis-noauth-mock" {
