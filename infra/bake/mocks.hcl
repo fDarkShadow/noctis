@@ -3198,6 +3198,7 @@ group "default" {
     "telpho10-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
+    "tenable-nessus-detect-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -32434,6 +32435,15 @@ target "tembria-3684-mock" {
   context    = "../docker/tembria-3684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tembria-3684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenable-nessus-detect-mock" {
+  name       = "tenable-nessus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenable-nessus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenable-nessus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -9853,6 +9853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tembria-3684-mock
 - tembria/CVE-2011-3684
 
+## tenable-nessus-detect-mock
+- nessus/tenable-nessus-detect
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
