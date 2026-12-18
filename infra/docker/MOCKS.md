@@ -2000,6 +2000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
 
+## direct-connect-hub-mock
+- general/direct-connect-hub
+
 ## direct-news-mock
 - direct-news/CVE-2010-1342
 

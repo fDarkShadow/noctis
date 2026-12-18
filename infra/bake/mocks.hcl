@@ -649,6 +649,7 @@ group "default" {
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
+    "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
     "directory-manager-mock",
@@ -9321,6 +9322,14 @@ target "digital-watchdog-spectrum-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-watchdog-spectrum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "direct-connect-hub-mock" {
+  name       = "direct-connect-hub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/direct-connect-hub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/direct-connect-hub-mock:${variant}"]
 }
 
 target "direct-news-mock" {

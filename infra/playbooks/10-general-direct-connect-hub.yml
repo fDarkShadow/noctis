@@ -1,0 +1,10 @@
+---
+- name: "direct-connect-hub — Direct Connect hub on TCP 411"
+  hosts: direct_connect_hub
+  gather_facts: false
+  vars:
+    cve_id: "direct-connect-hub"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/direct-connect-hub.yaml"
+  roles:
+    - common_docker
