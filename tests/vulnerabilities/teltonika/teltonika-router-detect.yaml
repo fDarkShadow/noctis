@@ -1,0 +1,85 @@
+# Teltonika router web interface detection (no CVE)
+#
+# Teltonika RUT routers serve their LuCI based login page unauthenticated on /cgi-bin/luci.
+#
+# Detection (QoD 70, read-only): GET /cgi-bin/luci must return HTTP 200 with "Teltonika solutions" and "luci-static/teltonikaExp/hints.js". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_teltonika_router_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3497142c-8a09-4987-b2e9-9874fa1c8239
+name: "Teltonika router web interface detection"
+description: |
+  Detects the web interface of Teltonika routers from the unauthenticated LuCI login page.
+
+  This check requests /cgi-bin/luci and reports the product when the reply is HTTP 200 and carries "Teltonika solutions" and "luci-static/teltonikaExp/hints.js", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["teltonika", "router", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-bin/luci"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("Teltonika solutions") && b.contains("luci-static/teltonikaExp/hints.js") && ctl.status > 0 && !(c.contains("Teltonika solutions")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Teltonika router web interface detection"
+        description: "/cgi-bin/luci returned the Teltonika router login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/luci returned HTTP 200 with the Teltonika router login markers; a random absent path did not"
+      stop: true

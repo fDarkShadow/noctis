@@ -9907,6 +9907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telpho10-detect-mock
 - telpho10/telpho10-detect
 
+## teltonika-router-detect-mock
+- teltonika/teltonika-router-detect
+
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
@@ -10352,6 +10355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
+
+## untangle-ng-firewall-detect-mock
+- untangle/untangle-ng-firewall-detect
 
 ## upb-2217-mock
 - upb/CVE-2015-2217
