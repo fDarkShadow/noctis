@@ -7983,6 +7983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyvisites-mock
 - phpmyvisites/CVE-2009-4763
 
+## phpnagios-detect-mock
+- phpnagios/phpnagios-detect
+
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 

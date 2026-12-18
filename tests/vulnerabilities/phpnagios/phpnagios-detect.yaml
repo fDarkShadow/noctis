@@ -1,0 +1,90 @@
+# phpNagios detection (no CVE)
+#
+# phpNagios is a PHP front end for Nagios. Its index page carries a <title>phpNagios</title> title or a "Nagios Version" label.
+#
+# Detection (QoD 70, read-only): under /, /phpNagios and /phpnagios, GET <dir>/index.php must return HTTP 200 with either marker.
+# Control: a random absent PHP file under the same directory must not carry the markers (a server answering every path with the
+# page is not reported). Only two GET requests per directory are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_phpnagios_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request per directory.
+uid: 29e5c60a-b27d-40bb-a696-e63e8d9e04b7
+name: "phpNagios detection"
+description: |
+  Detects a phpNagios installation (a PHP front end for Nagios) from its index page.
+
+  The check requests index.php under /, /phpNagios and /phpnagios and reports the product when the reply is HTTP 200 and
+  carries the phpNagios page title or the "Nagios Version" label, while a request for a random absent PHP file in the same directory does not.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [phpnagios, nagios, php, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/phpNagios", "/phpnagios"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/{{rnd.name}}.php"
+    port: "{{port}}"
+    condition: "home.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: home.status == 200 && (b.contains("<title>phpNagios</title>") || b.contains("<td>Nagios Version")) && ctl.status > 0 && !c.contains("phpNagios") && !c.contains("Nagios Version") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpNagios detected"
+        description: "{{adir}}/index.php returned the phpNagios page, while a random absent PHP file in the same directory did not: phpNagios is installed."
+        remediation: "Restrict access to the installation to the users who need it and keep phpNagios up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/index.php returned HTTP 200 with the phpNagios markers; a random absent PHP file did not"
+      stop: true
