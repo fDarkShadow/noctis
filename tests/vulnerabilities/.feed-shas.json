@@ -2361,6 +2361,7 @@
   "novell-zenworks-mobile/CVE-2013-1082.yaml": "42713692da7acb0bdd6b765739ed90a023c75a64b0fca01a70017d5c79c5cb12",
   "novell-zenworks-mobile/login-username-xss.yaml": "a5a7a9393622de30bc18ac2e1390861a76808d3b32749917275f1e4642c600c0",
   "novell-zenworks/CVE-2015-0779.yaml": "1985c7c80805585b28dd136dccee8a4cb322e2230d89c14e2d943117d1b129de",
+  "novell-zenworks/novell-zenworks-control-center-detect.yaml": "342707414a1cfac547e54346f759a5bf22af3a3bccf78b2753d1ba3ac3212b7b",
   "nph-publish/CVE-1999-1177.yaml": "716e7c3e3638260f694e8eceaca2c0e279c99088d6507bbb90c977d7425bcb66",
   "npm-v/npm-v-userlistinfo-password-leak.yaml": "d9a4ec0f6dc6c067cd3b1df6dd4c3a2ee3e6de45ba42638f28e01db4b877026e",
   "ntop/arbfile-xss.yaml": "ed4cd5f9b6f7f4e05522a66901bd20c5af4bf0803d5fca1ff6f502a1d3c5c1cb",

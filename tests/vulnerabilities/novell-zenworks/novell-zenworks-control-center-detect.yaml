@@ -1,0 +1,85 @@
+# Novell ZENworks Control Center web interface detection (no CVE)
+#
+# Novell (Micro Focus) ZENworks Control Center serves its login page at /zenworks/jsp/fw/internal/Login.jsp with a product-specific page title.
+#
+# Detection (QoD 70, read-only): GET /zenworks/jsp/fw/internal/Login.jsp must return HTTP 200 with "ZENworks Control Center". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_novell_zenworks_configuration_management_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 70057b85-9832-4d53-a044-6c79e679e06e
+name: "Novell ZENworks Control Center web interface detection"
+description: |
+  Detects the web interface of Novell ZENworks Control Center from its login page.
+
+  This check requests /zenworks/jsp/fw/internal/Login.jsp and reports the product when the reply is HTTP 200 and carries "ZENworks Control Center", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["novell", "zenworks", "zenworks-control-center", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/zenworks/jsp/fw/internal/Login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("ZENworks Control Center") && ctl.status > 0 && !(c.contains("ZENworks Control Center")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Novell ZENworks Control Center web interface detection"
+        description: "/zenworks/jsp/fw/internal/Login.jsp returned the ZENworks Control Center login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /zenworks/jsp/fw/internal/Login.jsp returned HTTP 200 with the ZENworks Control Center login markers; a random absent path did not"
+      stop: true

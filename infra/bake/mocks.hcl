@@ -2197,6 +2197,7 @@ group "default" {
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
+    "novell-zenworks-control-center-detect-mock",
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
@@ -23417,6 +23418,15 @@ target "novell-zam-mock" {
   context    = "../docker/novell-zam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-zam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-zenworks-control-center-detect-mock" {
+  name       = "novell-zenworks-control-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-zenworks-control-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-zenworks-control-center-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
