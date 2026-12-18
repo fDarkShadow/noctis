@@ -1116,6 +1116,7 @@
   "freephpblogsoftware/CVE-2010-1978.yaml": "356998d5ebecfcc21efc4e3d25cc4456ffaff754e8ffc9928f271f3cefc13a4b",
   "freeswitch/CVE-2018-19911.yaml": "730909f1f26f9789a545ba05ea51f706db94990cd04f48264f201f19a8b54eeb",
   "freeswitch/CVE-2019-19492.yaml": "472bf6530489c4d5d42378e05a18d7ef3e54f3ec0f78751cf0b776e19fefef87",
+  "freeswitch/freeswitch-http-detect.yaml": "7548301aa20da08eba64aad2b06642ec1a914a801aff74d09c0496696d711ca4",
   "freeway/CVE-2011-3739.yaml": "06af20bffca0864df7a04fcc9f3e13dcafa8164aefb2901752f1be1bae98413c",
   "freewebshop/CVE-2009-2338.yaml": "3e2abacb54c5b42ac20d8cbd655e5fd43336c4a1fc8afe2eb835d95db1b7ca08",
   "freewebshop/freewebshop-searchfor-xss.yaml": "3472d5d32c837900ffa14bfe48159803b6dfeb5f2e4d29bfbaaaa4c2481eb53f",
