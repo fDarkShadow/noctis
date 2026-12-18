@@ -8961,6 +8961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sendcard-mock
 - sendcard/CVE-2005-2404
 
+## sendio-http-detect-mock
+- sendio/sendio-http-detect
+
 ## sendmail-mock
 - sendmail/CVE-1999-0095
 - sendmail/CVE-1999-0145

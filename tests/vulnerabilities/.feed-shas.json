@@ -3111,6 +3111,7 @@
   "selena-sol-guestbook/CVE-1999-0237.yaml": "3c03af78ec9effaf6d15dcc5f5268ea5e396b20d0635bc8b3fdfc31d22f00476",
   "semantic-mediawiki/CVE-2012-1212.yaml": "9e57af3d30695d5835785b8c1e78691bd5a5912b28f58c34ee074466a2fa2cea",
   "sendcard/CVE-2005-2404.yaml": "fa3768fddb620387f154ee2519014cdf86a212cc4462b00eaed490787952a5fe",
+  "sendio/sendio-http-detect.yaml": "d22f7232f484404d245169734a317d61acd54fc43addedd8f35da116865046fd",
   "sendmail/CVE-1999-0095.yaml": "956731d9f8656ff4fd1163457b91eb21798a2fe8ee88915d189967c6099a709a",
   "sendmail/CVE-1999-0145.yaml": "e70ad8df757f64e97fcc644f412a21eecab8c2dad5c3fe72acd3069ab02d7971",
   "sendmail/CVE-2001-1075.yaml": "d78c146efdefc4e5e7cbdf973b319303c9a8a93f38aa62790d51908050121cc1",
