@@ -9418,6 +9418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
 
+## solarwinds-virtualization-manager-detect-mock
+- solarwinds-virtualization-manager/solarwinds-virtualization-manager-detect
+
 ## solgens-ecommerce-mock
 - solgens-ecommerce/solgens-ecommerce-pid-sqli
 
