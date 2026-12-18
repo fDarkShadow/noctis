@@ -3328,6 +3328,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "tridium-niagara-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -33630,6 +33631,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tridium-niagara-detect-mock" {
+  name       = "tridium-niagara-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tridium-niagara-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
