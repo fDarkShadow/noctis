@@ -2221,6 +2221,7 @@ group "default" {
     "phpmychat-mock",
     "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
+    "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
     "phpmyrealty-49250-mock",
@@ -23325,6 +23326,15 @@ target "phpmydirectory-mock" {
   context    = "../docker/phpmydirectory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmydirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyfaq-index-xss-mock" {
+  name       = "phpmyfaq-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-index-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

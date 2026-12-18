@@ -2392,6 +2392,7 @@
   "phpmychat/phpmychat-setup-disclosure.yaml": "25d34dfc29365cb8ae957617a6d36bc99a4407680ed5d0a492d4b989c26f9afe",
   "phpmydirectory/CVE-2012-5288.yaml": "ec23713906ee19157c7ef6f50b33dd0d84ff4a78a70e460734c609d20e15f02c",
   "phpmyfaq/CVE-2010-4558.yaml": "979ddaf7d1258714a42b5985826c0017c21af1401cec624f8cdc35902584e241",
+  "phpmyfaq/phpmyfaq-index-xss.yaml": "a6a82fcbfc2b58268c8bdab6091f02bf151b7acbb17aa72e55d1b288ae3601cb",
   "phpmygallery/phpmygallery-conf-file-disclosure.yaml": "557bda215b421e78ede2d95591231026825f72948e841578e7ace6f7cc291611",
   "phpmyrealty/CVE-2008-3861.yaml": "51bd01986a56b7e6334089f310c23ad347031fef51de50b783004224d0d5537e",
   "phpmyrealty/search-seed-sqli.yaml": "aa3a0f92c778bd91de081e4eb628d43fc753631fb486037586998965e09072a5",
