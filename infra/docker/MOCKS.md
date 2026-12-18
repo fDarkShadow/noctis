@@ -8813,6 +8813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinywebgallery-admin-mock
 - tinywebgallery/tinywebgallery-admin-xss-lfi
 
+## tls-client-cert-required-mock
+- general/tls-client-cert-required
+
 ## tls-crime-mock
 - general/tls-crime
 
