@@ -1,0 +1,10 @@
+---
+- name: "moxa-mxview-detect — Moxa MXview web interface detected"
+  hosts: mxdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "moxa-mxview-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-mxview/moxa-mxview-detect.yaml"
+  roles:
+    - common_docker
