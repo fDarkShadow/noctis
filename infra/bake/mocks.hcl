@@ -1403,6 +1403,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
+    "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -1434,6 +1435,7 @@ group "default" {
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
+    "interchange-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
     "interscan-emanager-mock",
@@ -1486,6 +1488,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "jaow-add-ons-mock",
+    "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
@@ -1496,6 +1499,7 @@ group "default" {
     "jboss-invoker-mock",
     "jboss-mock",
     "jboss-on-3737-mock",
+    "jboss-on-detect-mock",
     "jdwp-detect-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
@@ -16269,6 +16273,14 @@ target "ike-aggressive-mock" {
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
+target "ike-detect-mock" {
+  name       = "ike-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-detect-mock:${variant}"]
+}
+
 target "ikiwiki-detect-mock" {
   name       = "ikiwiki-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16541,6 +16553,15 @@ target "interactive-story-mock" {
   context    = "../docker/interactive-story-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interactive-story-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interchange-detect-mock" {
+  name       = "interchange-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interchange-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interchange-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17006,6 +17027,15 @@ target "jaow-add-ons-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jasig-cas-detect-mock" {
+  name       = "jasig-cas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jasig-cas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jasig-cas-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jasig-cas-openid-username-xss-mock" {
   name       = "jasig-cas-openid-username-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17092,6 +17122,15 @@ target "jboss-on-3737-mock" {
   context    = "../docker/jboss-on-3737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jboss-on-3737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jboss-on-detect-mock" {
+  name       = "jboss-on-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jboss-on-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jboss-on-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

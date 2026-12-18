@@ -4338,6 +4338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ike-detect-mock
+- general/ike-isakmp-detect
+
 ## ikiwiki-detect-mock
 - ikiwiki/ikiwiki-detect
 
@@ -4430,6 +4433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
+
+## interchange-detect-mock
+- interchange/interchange-detect
 
 ## interleave-xss-mock
 - interleave/basicstats-xss
@@ -4592,6 +4598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jaow-add-ons-mock
 - jaow/jaow-add-ons-xss
 
+## jasig-cas-detect-mock
+- jasig-cas/jasig-cas-detect
+
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
@@ -4624,6 +4633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jboss-on-3737-mock
 - jboss-operations-network/CVE-2016-3737
+
+## jboss-on-detect-mock
+- jboss-operations-network/jboss-on-detect
 
 ## jdwp-detect-mock
 - general/jdwp-detect
