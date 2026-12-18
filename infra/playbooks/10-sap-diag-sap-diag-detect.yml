@@ -1,0 +1,10 @@
+---
+- name: "sap-diag-detect — SAP DIAG dispatcher on TCP 3200"
+  hosts: sap_diag_detect
+  gather_facts: false
+  vars:
+    cve_id: "sap-diag-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-diag/sap-diag-detect.yaml"
+  roles:
+    - common_docker

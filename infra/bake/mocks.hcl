@@ -2883,10 +2883,12 @@ group "default" {
     "santafox-mock",
     "sanyo-camera-mock",
     "sap-configservlet-mock",
+    "sap-diag-detect-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "sapid-get-tree-root-path-lfi-mock",
     "saprouter-7093-mock",
+    "sato-printer-http-detect-mock",
     "sato-printers-default-credentials-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
@@ -2913,6 +2915,7 @@ group "default" {
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
     "sendcard-mock",
+    "sendio-http-detect-mock",
     "sendmail-mock",
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
@@ -29630,6 +29633,14 @@ target "sap-configservlet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sap-diag-detect-mock" {
+  name       = "sap-diag-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-diag-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-diag-detect-mock:${variant}"]
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29663,6 +29674,15 @@ target "saprouter-7093-mock" {
   context    = "../docker/saprouter-7093-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
+}
+
+target "sato-printer-http-detect-mock" {
+  name       = "sato-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sato-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sato-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sato-printers-default-credentials-mock" {
@@ -29895,6 +29915,15 @@ target "sendcard-mock" {
   context    = "../docker/sendcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sendio-http-detect-mock" {
+  name       = "sendio-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sendio-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sendio-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

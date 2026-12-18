@@ -1,0 +1,93 @@
+# SAP DIAG service exposed (TCP 3200, no CVE)
+#
+# DIAG is the protocol the SAP GUI uses to talk to an SAP application server (dispatcher, default TCP 32NN). The
+# message is framed by the SAP NI layer (4-byte big-endian length). A server answers a DIAG connect request with an
+# initialization reply that names the code page it uses.
+#
+# Detection (QoD 70, read-only): send one NI-framed DIAG initial connect request (266 bytes, no user logon, nothing is
+# executed) and read the reply. The reply must be NI-framed (length word consistent with the data received) and contain
+# the code-page name "UnicodeLittleUnmarked". The database name, host name and kernel version are read from the reply
+# items when present and added to the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sap_diag_service_detect.nasl (GPL-2.0-only); the request is the same as in the
+# original check. Improvement: the reply length word is validated against the data received.
+uid: 4306299f-ad37-4f0a-ad46-f1001e08abc0
+name: "SAP DIAG service exposed"
+description: |
+  A SAP DIAG service, the protocol SAP GUI clients use to reach an SAP application server dispatcher, is listening on this TCP port. The dispatcher answers a connect request before any logon.
+
+  This check sends a single DIAG initial connect request (no logon, no user data) and reports the service when the reply is a well-formed NI message that carries the code-page name UnicodeLittleUnmarked. The database name, host name and kernel version announced by the server are added to the evidence when present. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [sap, diag, sap-gui, dispatcher, exposure, detection]
+services: [sapdiag, unknown]
+ports: [3200]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {responded: false, response_hex: null}
+
+  - id: open
+    action: tcp_open
+    handle: diag
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: connect
+    action: tcp_send
+    handle: diag
+    condition: "conn.connected == true"
+    send_hex: "00000106ffffffff0a000000000000ffffffffffffffffffffffffffffffffffffff3e00000000ffffffffffff202020202020202020202020202020202020202020202020202020202020202020202020202020203132372e302e302e310000000000000000000000000000000020202020202020202020202020202020202020200000000000000000ffffffff00000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000100402000c000000c80000044c0000138910040b0020ff7ffe2ddab737d674087e1305971597eff23f8d0770ff0f0000000000000000"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: diag
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      let db = "unknown";
+      let cpu = "unknown";
+      let kern = "unknown";
+      if h.len() >= 16 {
+        let n = u32be(substr(h, 0, 7));
+        // NI length word: the reply must hold at least the bytes it announces
+        ok = n > 0 && n <= 65536 && h.len() >= 8 + 2 * n && stridx(h, "556e69636f64654c6974746c65556e6d61726b6564") >= 0;
+      }
+      if ok {
+        // items: 10 06 <sid> <len16> <value>; DBNAME sid 02, CPUNAME sid 03, KERNEL_VERSION sid 29
+        let t = if type_of(r.response) == "string" { r.response } else { "" };
+        let m = eregmatch("\\x10\\x06\\x02\\x00[\\x01-\\x3f]([\\x20-\\x7e]+)", t);
+        if m.len() > 1 { db = m[1]; }
+        m = eregmatch("\\x10\\x06\\x03\\x00[\\x01-\\x3f]([\\x20-\\x7e]+)", t);
+        if m.len() > 1 { cpu = m[1]; }
+        m = eregmatch("\\x10\\x06\\x29\\x00[\\x01-\\x3f]([\\x20-\\x7e]+)", t);
+        if m.len() > 1 { kern = m[1]; }
+      }
+      #{ ok: ok, db: db, cpu: cpu, kern: kern }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SAP DIAG service exposed"
+        description: "The TCP service answered a SAP DIAG connect request with an NI-framed reply naming the UnicodeLittleUnmarked code page: an SAP application server dispatcher is reachable."
+        remediation: "Restrict the SAP dispatcher ports (3200-3299) to the networks that need SAP GUI access, for example with a firewall or an SAProuter, and enable SNC encryption for DIAG."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SAP DIAG dispatcher: database {{v.db}}, host {{v.cpu}}, kernel {{v.kern}}"
