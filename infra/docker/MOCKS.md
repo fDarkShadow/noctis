@@ -1550,6 +1550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-smart-install/CVE-2018-0171
 - cisco-smart-install/smart-install-protocol-misuse
 
+## cisco-telepresence-server-detect-mock
+- cisco-telepresence/cisco-telepresence-server-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
