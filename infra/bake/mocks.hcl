@@ -2278,6 +2278,7 @@ group "default" {
     "open-web-analytics-mock",
     "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
+    "open-xchange-server-detect-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
@@ -2460,6 +2461,7 @@ group "default" {
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
+    "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -2467,6 +2469,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "perl-http-detect-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
@@ -2700,6 +2703,7 @@ group "default" {
     "primefaces-1000486-mock",
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
+    "proconos-detect-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -24181,6 +24185,14 @@ target "open-xchange-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "open-xchange-server-detect-mock" {
+  name       = "open-xchange-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+}
+
 target "openbb-board-fid-xss-mock" {
   name       = "openbb-board-fid-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25811,6 +25823,15 @@ target "pecio-cms-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pelco-videoxpert-detect-mock" {
+  name       = "pelco-videoxpert-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pelco-videoxpert-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pelco-videoxpert-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pelco-videoxpert-mock" {
   name       = "pelco-videoxpert-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25871,6 +25892,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "perl-http-detect-mock" {
+  name       = "perl-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/perl-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/perl-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "petite-annonce-moteur-prix-xss-mock" {
@@ -27958,6 +27988,14 @@ target "prochatrooms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prochatrooms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "proconos-detect-mock" {
+  name       = "proconos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proconos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proconos-detect-mock:${variant}"]
 }
 
 target "proftpd-backdoor-mock" {
