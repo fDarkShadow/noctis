@@ -197,6 +197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aflog-mock
 - aflog/CVE-2008-4784
 
+## afp-dsi-mock
+- apple-afp/afp-dsi-getstatus-detection
+
 ## afs-callback-mock
 - afs/afs-client-version
 
@@ -860,6 +863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bgp-service-mock
+- general/bgp-service
+
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
@@ -1103,6 +1109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ca-arcserve-d2d-3011-mock
 - ca-arcserve-d2d/CVE-2011-3011
 
+## ca-arcserve-laptops-mock
+- ca-arcserve-laptops/arcserve-laptops-version
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
@@ -1240,6 +1249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## checkpoint-secureplatform-mock
 - checkpoint/secureplatform-detect
+
+## checkpoint-web-admin-mock
+- checkpoint/checkpoint-open-web-admin
 
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
@@ -1404,6 +1416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
+## clearswift-mimesweeper-mock
+- clearswift-mimesweeper/clearswift-mimesweeper-detect
+
 ## cleartext-login-mock
 - general/http-cleartext-credentials-submit
 
@@ -1477,6 +1492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
+
+## cobalt-web-admin-mock
+- sun-cobalt/cobalt-web-admin-detect
 
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal

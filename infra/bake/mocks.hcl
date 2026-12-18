@@ -63,6 +63,7 @@ group "default" {
     "aenovo-db-mock",
     "afian-document-manager-mock",
     "aflog-mock",
+    "afp-dsi-mock",
     "afs-callback-mock",
     "agora-mock",
     "aihs-mock",
@@ -276,6 +277,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bgp-service-mock",
     "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
@@ -356,6 +358,7 @@ group "default" {
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
+    "ca-arcserve-laptops-mock",
     "ca-license-mock",
     "cachelogic-expired-domains-mock",
     "cacti-mock",
@@ -400,6 +403,7 @@ group "default" {
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
+    "checkpoint-web-admin-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "chillycms-mock",
@@ -453,6 +457,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "clearswift-mimesweeper-mock",
     "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -477,6 +482,7 @@ group "default" {
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
+    "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
@@ -4071,6 +4077,14 @@ target "aflog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "afp-dsi-mock" {
+  name       = "afp-dsi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/afp-dsi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/afp-dsi-mock:${variant}"]
+}
+
 target "afs-callback-mock" {
   name       = "afs-callback-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5976,6 +5990,14 @@ target "beyondtrust-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bgp-service-mock" {
+  name       = "bgp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bgp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bgp-service-mock:${variant}"]
+}
+
 target "bigace-cms-404-url-xss-mock" {
   name       = "bigace-cms-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6695,6 +6717,14 @@ target "ca-arcserve-d2d-3011-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ca-arcserve-laptops-mock" {
+  name       = "ca-arcserve-laptops-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-laptops-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-laptops-mock:${variant}"]
+}
+
 target "ca-license-mock" {
   name       = "ca-license-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7084,6 +7114,15 @@ target "checkpoint-secureplatform-mock" {
   context    = "../docker/checkpoint-secureplatform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-secureplatform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-web-admin-mock" {
+  name       = "checkpoint-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7562,6 +7601,15 @@ target "clearsite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clearswift-mimesweeper-mock" {
+  name       = "clearswift-mimesweeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearswift-mimesweeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearswift-mimesweeper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cleartext-login-mock" {
   name       = "cleartext-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7775,6 +7823,15 @@ target "cobalt-raq-mock" {
   context    = "../docker/cobalt-raq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cobalt-raq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-web-admin-mock" {
+  name       = "cobalt-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

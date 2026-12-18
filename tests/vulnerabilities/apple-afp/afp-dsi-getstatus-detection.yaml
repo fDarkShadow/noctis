@@ -1,0 +1,77 @@
+# Apple Filing Protocol (AppleShare IP / netatalk) — server information disclosed by DSIGetStatus
+#
+# An AFP server on TCP 548 answers a DSI GetStatus request without any login with its server information block: the
+# server name, the machine type, the supported AFP versions and the authentication methods.
+#
+# Detection (QoD 70, non-intrusive: one unauthenticated DSI request, no session is opened):
+#   DSIGetStatus (flags 0, command 3, request id 1) on the AFP port must be answered by a DSI reply (flags 1, command 3,
+#   same request id) whose offsets and server name parse inside the packet.
+#
+# Ported from OpenVAS/Greenbone NVT asip-status.nasl (GPL-2.0-only).
+uid: c2ccc30d-90e6-4750-8795-241a67fcfe7d
+name: "AFP server information disclosed without authentication"
+description: |
+  Detects an Apple Filing Protocol (AppleShare IP, netatalk) file server and the information it gives to anyone who asks.
+
+  The test sends one unauthenticated DSI GetStatus request to the AFP port (548) and reports the exposure when the
+  reply is a well-formed DSI reply that carries the server information block; the server name and the machine type found
+  in the reply are part of the evidence. No login is attempted and no session is opened.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [afp, appleshare, netatalk, detection, information-disclosure]
+services: [afp, afpovertcp]
+ports: [548]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-afp
+    action: set_var
+    var_name: afp
+    var_value: {connected: false, response_hex: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    # DSI header: flags 00, command 03 (DSIGetStatus), request id 0001, data offset 0, length 0, reserved 0
+    send_hex: "00030001000000000000000000000000"
+    timeout_secs: 5
+    store_as: afp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(afp.response_hex) == "string" { afp.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      let ok = false; let name = ""; let mt = "";
+      if n >= 28 && substr(h, 0, 7) == "01030001" {
+        let mo = u16be(substr(h, 32, 35)) + 16;
+        let nl = u8(substr(h, 52, 53));
+        if mo < n && 27 + nl <= n && nl > 0 {
+          let ml = u8(substr(h, mo * 2, mo * 2 + 1));
+          if mo + 1 + ml <= n {
+            ok = true;
+            name = base64_decode(base64_encode_hex(substr(h, 54, 53 + nl * 2)));
+            mt = if ml > 0 { base64_decode(base64_encode_hex(substr(h, mo * 2 + 2, mo * 2 + 1 + ml * 2))) } else { "" };
+          }
+        }
+      }
+      #{ ok: ok, name: name, machine: mt }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AFP server information disclosed without authentication"
+        description: "The AFP port answered an unauthenticated DSI GetStatus request with a well-formed reply carrying the server name, machine type, supported AFP versions and authentication methods: an AppleShare IP / netatalk file server is reachable and describes itself to anyone."
+        remediation: "Restrict the AFP port (TCP 548) to trusted networks with a firewall, and disable the service when it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DSIGetStatus on port {{port}} answered by AFP server '{{v.name}}' (machine type '{{v.machine}}')"
+      stop: true
