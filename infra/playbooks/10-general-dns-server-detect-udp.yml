@@ -1,0 +1,10 @@
+---
+- name: "DNS server detection (UDP)"
+  hosts: dns_server_detect_udp
+  gather_facts: false
+  vars:
+    cve_id: "dns-server-detect-udp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dns-server-detect-udp.yaml"
+  roles:
+    - common_docker
