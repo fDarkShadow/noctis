@@ -9148,6 +9148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
+## siemens-s7-cotp-detect-mock
+- siemens-simatic/siemens-simatic-s7-cotp-detect
+
 ## siemens-scalance-login-mock
 - siemens-scalance/siemens-scalance-http-default-credentials
 
@@ -9492,6 +9495,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
+
+## sony-snc-http-detect-mock
+- sony/sony-snc-http-detect
 
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
@@ -10679,6 +10685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-758-mock
 - wago/CVE-2012-3013
 
+## wago-plc-detect-mock
+- wago/wago-plc-detect
+
 ## wago-telnet-mock
 - wago/CVE-2012-4879
 
@@ -11006,6 +11015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
+
+## wikyblog-detect-mock
+- wikyblog/wikyblog-detect
 
 ## wili-cms-4475-mock
 - wili-cms/wili-cms-lfi-content-dir
