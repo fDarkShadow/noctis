@@ -6564,6 +6564,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pbboard-mock
 - pbboard/CVE-2014-9215
 
+## pcanywhere-data-tcp-mock
+- general/pcanywhere-data-tcp
+
+## pcanywhere-status-udp-mock
+- general/pcanywhere-status-udp
+
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
 

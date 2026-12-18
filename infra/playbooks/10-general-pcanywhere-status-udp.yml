@@ -1,0 +1,10 @@
+---
+- name: "pcanywhere-status-udp — pcAnywhere status service on UDP 5632"
+  hosts: pcanywhere_status_udp
+  gather_facts: false
+  vars:
+    cve_id: "pcanywhere-status-udp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/pcanywhere-status-udp.yaml"
+  roles:
+    - common_docker

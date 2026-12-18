@@ -2128,6 +2128,8 @@ group "default" {
     "paypal-merchant-sdk-6099-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
+    "pcanywhere-data-tcp-mock",
+    "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
@@ -22547,6 +22549,22 @@ target "pbboard-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pbboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pcanywhere-data-tcp-mock" {
+  name       = "pcanywhere-data-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-data-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-data-tcp-mock:${variant}"]
+}
+
+target "pcanywhere-status-udp-mock" {
+  name       = "pcanywhere-status-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcanywhere-status-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcanywhere-status-udp-mock:${variant}"]
 }
 
 target "pccs-mysqladm-mock" {
