@@ -3059,6 +3059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
+## generic-http-xss-mock
+- generic-http/generic-xss-unknown-page
+
 ## genixcms-mock
 - genixcms/CVE-2015-3933
 
@@ -7229,6 +7232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
+## punbb-install-xss-mock
+- punbb/install-xss-version
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
@@ -7566,6 +7572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
+
+## sambar-search-xss-mock
+- sambar/sambar-search-results-xss
 
 ## sambar-sysadmin-mock
 - sambar/sysadmin-area-present
@@ -8013,6 +8022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## snif-path-xss-mock
+- snif/snif-index-path-xss
 
 ## snif-version-mock
 - snif/snif-index-version-file-disclosure
