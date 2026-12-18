@@ -3158,7 +3158,7 @@
   "tftgallery/CVE-2009-3912.yaml": "5a5452d3f678c7f0187b1ae9c0902e78dad992920efa475d8d4b0048e9c3605f",
   "tftgallery/tftgallery-adminlangfile-lfi.yaml": "eba3c72e8a256bfdb1f01608afef1cadb0992ddc3cd076b6803f60e47d7dfcad",
   "theserver/CVE-2002-2389.yaml": "8233bbbfbab2f989dcd23986afcac61c92b58c2072a8c7146f611277c669d89b",
-  "thin/thin-webserver-detect.yaml": "bb8b59ecce0d08311d3d64f0b3458c92dff9e88cac6c26067f97ef01fb1d6fbd",
+  "thin/thin-webserver-detect.yaml": "acd5844e856855c217a901049ef153b27e5aec8b3e769d4468eb937b2ec0f83f",
   "thinkphp/CVE-2018-20062.yaml": "523648449a0761f54e46157cb5f26a60eb4e695cf550caa9974c44cd98284789",
   "thomson-cablehome/thomson-cablehome-snmp-credential-disclosure.yaml": "ae098f35c6d25c9ef631d59c47ecfd6003c4a344ff0efb23c404e8f7708766ad",
   "thomson-twg/thomson-twg850-gatewaysettings.yaml": "48c0fee6eef50b5fd0ecbf13a0c470bcd72246c5f7a13fc02d1054b0f6384841",

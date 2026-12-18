@@ -4,7 +4,7 @@
 GET any path; only the Server response header differs.
 
 THINDET_MODE
-  vuln     Server: thin 1.8.2
+  vuln     Server: thin 1.8.2 codename Infinite Smoothie
   patched  Server: nginx
   echo     Server: thinner (look-alike, must not be reported)
   partial  no Server header
@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("THINDET_MODE", "patched")
-SERVER = {"vuln": "thin 1.8.2", "echo": "thinner", "patched": "nginx"}.get(MODE)
+SERVER = {"vuln": "thin 1.8.2 codename Infinite Smoothie", "echo": "thinner", "patched": "nginx"}.get(MODE)
 
 
 class Handler(BaseHTTPRequestHandler):

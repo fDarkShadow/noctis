@@ -2,7 +2,7 @@
 #
 # Thin is a Ruby web server that announces itself in the Server response header; exposing a development-grade server to untrusted networks aids fingerprinting.
 #
-# Detection (QoD 70, read-only): GET / ; the Server response header must start with "thin" (any status). Nothing is
+# Detection (QoD 70, read-only): GET / ; the Server response header must be "thin", optionally followed by a version and codename (any status). Nothing is
 # sent but one GET request.
 #
 # Ported from OpenVAS/Greenbone NASL 2009/thin_webserver_detect.nasl (GPL-2.0-only);
@@ -13,7 +13,7 @@ description: |
   Detects the Thin Ruby web server through the Server header of the front page response.
 
   This check requests / and reports the product when the Server response header of the reply is "thin" optionally
-  followed by a version number. Nothing is written or changed on the target.
+  followed by a version number and release codename. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -44,7 +44,7 @@ steps:
     store_as: v
     code: |
       let h = if r.status > 0 && type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
-      #{ ok: ereg("^thin( [0-9.]+)?$", h), server: h }
+      #{ ok: ereg("^thin( [0-9.]+)?( |$)", h), server: h }
 
   - id: report
     action: match
