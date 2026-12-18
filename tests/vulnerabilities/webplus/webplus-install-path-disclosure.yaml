@@ -77,7 +77,7 @@ steps:
     action: script
     store_as: v
     code: |
-      let m = if type_of(resp.body) == "string" { eregmatch("Web\\+ Error Message[^']*'([^']+)'", resp.body) } else { [] };
+      let m = if type_of(resp.body) == "string" { eregmatch("Web\\+ Error Message[^']*'([A-Za-z]:\\\\[^']+|/[^']+)'", resp.body) } else { [] };
       let p = if m.len() > 1 { m[1] } else { "" };
       #{ ok: p != "" && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, "Web+ Error Message") < 0, path: p }
 
