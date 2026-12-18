@@ -511,6 +511,7 @@
   "cisco-pix-pfm/CVE-1999-0158.yaml": "1f9de53f24e190552355687ffd58378f440ea55608b552bb4824d72691581ef6",
   "cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect.yaml": "767d7971527c18bce428755f8191e5b65f5b60da4e4d923fa0fb51efd0e40ba0",
   "cisco-prime-dcnm/cisco-prime-dcnm-detect.yaml": "4015032eb54cca08bdb7023df53541c3d44da4e3611450a923ec94fc46c4b08e",
+  "cisco-prime-home/cisco-prime-home-detect.yaml": "caf09a60d0508e714b1fb739ea6224ebdd2caa78fd1b45924142b78be4c172cb",
   "cisco-prime-infrastructure/CVE-2016-1289.yaml": "c6ead24637fd605059b2523c507536930d08bc492e327bc31039eccf9e561353",
   "cisco-prime-infrastructure/CVE-2016-1291.yaml": "f0d1548654aa214c23a905595196aa9fda9eef221d4ef86130d1802e4d3b5754",
   "cisco-prime-infrastructure/cisco-pi-health-monitor-detect.yaml": "cc56715e0b1289f1ee223d1318dd0ecd9e5dbec242c374867dea0868b76aa4dc",

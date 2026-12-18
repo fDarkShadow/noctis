@@ -499,6 +499,7 @@ group "default" {
     "cisco-prime-1291-mock",
     "cisco-prime-collaboration-detect-mock",
     "cisco-prime-dcnm-detect-mock",
+    "cisco-prime-home-detect-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
     "cisco-pvc-mock",
@@ -8074,6 +8075,15 @@ target "cisco-prime-dcnm-detect-mock" {
   context    = "../docker/cisco-prime-dcnm-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-prime-dcnm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-prime-home-detect-mock" {
+  name       = "cisco-prime-home-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-prime-home-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-prime-home-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
