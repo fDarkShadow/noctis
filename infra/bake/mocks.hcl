@@ -452,6 +452,7 @@ group "default" {
     "cisco-wsma-mock",
     "citrix-ica-browser-mock",
     "citrix-ica-server-mock",
+    "citrix-netscaler-detect-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -659,6 +660,7 @@ group "default" {
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
+    "direct-connect-hub-mock",
     "direct-news-mock",
     "directory-listing-mock",
     "directory-manager-mock",
@@ -801,6 +803,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
@@ -913,6 +916,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "facilcms-albums-mock",
+    "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
@@ -7566,6 +7570,15 @@ target "citrix-ica-server-mock" {
   tags       = ["noctis/citrix-ica-server-mock:${variant}"]
 }
 
+target "citrix-netscaler-detect-mock" {
+  name       = "citrix-netscaler-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-netscaler-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-netscaler-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "citrix-nfuse-1157-mock" {
   name       = "citrix-nfuse-1157-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9422,6 +9435,14 @@ target "digital-watchdog-spectrum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "direct-connect-hub-mock" {
+  name       = "direct-connect-hub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/direct-connect-hub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/direct-connect-hub-mock:${variant}"]
+}
+
 target "direct-news-mock" {
   name       = "direct-news-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10692,6 +10713,15 @@ target "easyio-bacnet-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyio-signin-mock" {
+  name       = "easyio-signin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyio-signin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyio-signin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easyphp-phpinfo-exposure-mock" {
   name       = "easyphp-phpinfo-exposure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11692,6 +11722,14 @@ target "facilcms-albums-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "famd-mock" {
+  name       = "famd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/famd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/famd-mock:${variant}"]
 }
 
 target "family-connections-mock" {

@@ -1401,6 +1401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-server-mock
 - general/citrix-ica-server-detect
 
+## citrix-netscaler-detect-mock
+- netscaler/citrix-netscaler-detect
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 
@@ -2030,6 +2033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
 
+## direct-connect-hub-mock
+- general/direct-connect-hub
+
 ## direct-news-mock
 - direct-news/CVE-2010-1342
 
@@ -2466,6 +2472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyio-signin-mock
+- easyio/easyio-detect
+
 ## easyphp-phpinfo-exposure-mock
 - easyphp/easyphp-phpinfo-exposure
 
@@ -2807,6 +2816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
+
+## famd-mock
+- general/famd-service
 
 ## family-connections-mock
 - family-connections/CVE-2011-5130
