@@ -424,6 +424,7 @@
   "chamilo/CVE-2023-34960.yaml": "9fc1501bcea60ab0bc2ced92f7a30c060fb532284025a328f58bf0a873f0bb8b",
   "checkpoint/CVE-2001-1303.yaml": "b3642a9864b759b331c9655b09ad64ab145b1973ae86942cbbce3f7d34a79e4d",
   "checkpoint/CVE-2024-24919.yaml": "11e3c76781b3accb1db0ffe4777d922aac9dfaa0fcb03dffbef4a6683ad99c0f",
+  "checkpoint/checkpoint-fw1-secureremote-detect.yaml": "d476909632a04609f624fd9bbbdb3a75a635cc810c26d5c09d69ef8067167544",
   "checkpoint/checkpoint-open-web-admin.yaml": "a3b7c363a22cbe88fc0c185654d09d9b4f9d452b9b86d08071176d5b8235dc85",
   "checkpoint/secureplatform-detect.yaml": "6b1f6ebc88f8d3889aaf4488347ea6c8aa5b21eb906f3340770b2d976d93bf2f",
   "cherokee/CVE-2009-3902.yaml": "31d26bb28a252257c987ec895ea6ababcb9eac42e2faaee74d5aa6ece2e70bb7",
