@@ -761,6 +761,7 @@ group "default" {
     "diy-cms-mock",
     "dl-stats-mock",
     "dlguard-5115-mock",
+    "dlink-dap-detection-mock",
     "dlink-dap1320-mock",
     "dlink-dap1522-mock",
     "dlink-dap2020-mock",
@@ -788,6 +789,7 @@ group "default" {
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
+    "dlink-dns-detect-mock",
     "dlink-dns-info-mock",
     "dlink-dns-login-mock",
     "dlink-dns320-16057-mock",
@@ -800,6 +802,7 @@ group "default" {
     "dlink-dsl320b-config-mock",
     "dlink-dsl6850u-mock",
     "dlink-dsr-default-credentials-mock",
+    "dlink-dsr-http-detect-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -814,6 +817,7 @@ group "default" {
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
     "dlink-webproc-errorpage-mock",
+    "dlink-wifimanager-detect-mock",
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
@@ -919,6 +923,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edutrac-mock",
+    "efi-fiery-detect-mock",
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-crossword-xss-mock",
@@ -10445,6 +10450,15 @@ target "dlguard-5115-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dap-detection-mock" {
+  name       = "dlink-dap-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dap1320-mock" {
   name       = "dlink-dap1320-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10688,6 +10702,15 @@ target "dlink-dir8xx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dns-detect-mock" {
+  name       = "dlink-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dns-info-mock" {
   name       = "dlink-dns-info-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10793,6 +10816,15 @@ target "dlink-dsr-default-credentials-mock" {
   context    = "../docker/dlink-dsr-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsr-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsr-http-detect-mock" {
+  name       = "dlink-dsr-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10919,6 +10951,15 @@ target "dlink-webproc-errorpage-mock" {
   context    = "../docker/dlink-webproc-errorpage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-webproc-errorpage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-wifimanager-detect-mock" {
+  name       = "dlink-wifimanager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-wifimanager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-wifimanager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11854,6 +11895,15 @@ target "edutrac-mock" {
   context    = "../docker/edutrac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edutrac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efi-fiery-detect-mock" {
+  name       = "efi-fiery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efi-fiery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efi-fiery-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

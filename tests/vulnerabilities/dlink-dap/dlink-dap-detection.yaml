@@ -1,0 +1,129 @@
+# D-Link DAP/DHP access point web interface detection (no CVE)
+#
+# D-Link DAP (access point) and DHP (powerline) devices expose their model in the front page, /index.php or
+# /cgi-bin/webproc, next to a D-Link copyright or title line.
+#
+# Detection (QoD 70, read-only): GET /, /index.php and /cgi-bin/webproc; one of the DAP/DHP model markers must be
+# present in the page it belongs to and one of the D-Link vendor markers in its own page, all with HTTP 200. Control: a
+# random absent path must not mention D-Link (a server answering every path with the page is not reported). Nothing
+# is sent but four GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_dlink_dap_dhp_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: ffb054e1-77f9-4286-9634-6ca8e4d2d02c
+name: "D-Link DAP/DHP access point web interface detection"
+description: |
+  Detects the web interface of D-Link DAP and DHP devices from the model marker shown on its pages.
+
+  This check requests /, /index.php and /cgi-bin/webproc and reports the product when a page shows a DAP or DHP model
+  marker together with a D-Link copyright or title marker, while a request for a random absent path does not mention
+  D-Link. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["dlink", "dap", "dhp", "detection", "http"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: ""}
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: probe-index
+    action: http_request
+    method: GET
+    path: "/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: probe-webproc
+    action: http_request
+    method: GET
+    path: "/cgi-bin/webproc"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r3
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if r.status == 200 && type_of(r.body) == "string" { r.body } else { "" };
+      let b2 = if r2.status == 200 && type_of(r2.body) == "string" { r2.body } else { "" };
+      let b3 = if r3.status == 200 && type_of(r3.body) == "string" { r3.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let prod = ereg("Product Page ?:.*>DAP", b, true) || ereg("class=\"pp\">.*>DAP", b, true)
+        || ereg("fw_ver\"> DAP-[0-9]+", b, true)
+        || ereg("<a href=\"[^\"]*http://support.dlink.com[^\"]*\">(DAP|DHP)-[0-9]+", b, true)
+        || ereg("class=l_tb>DAP-[0-9]+", b, true) || ereg("<big>DAP-[0-9]+", b2, true)
+        || ereg("target=\"?_blank\"?>(DAP|DHP)-", b, true) || ereg("target=_blank>(DAP|DHP)-", b3, true);
+      let vendor = ereg(">Copyright.*D-Link", b, true) || ereg("<title>D-LINK", b, true)
+        || ereg("<title>D-Link", b2, true) || ereg("\"copy(w)?right.*D-Link", b3, true);
+      let m = eregmatch("> ?((DAP|DHP)-[A-Z0-9.]+)", if b2 != "" { b2 } else { b }, true);
+      let model = if m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: prod && vendor && ctl.status > 0 && !ereg("D-Link", c, true), model: model }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "D-Link DAP/DHP access point web interface detection"
+        description: "A D-Link DAP or DHP model marker was found in the web interface, while a random absent path did not mention D-Link: the device is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "D-Link DAP/DHP web interface markers found (model: {{v.model}}); a random absent path did not mention D-Link"
+      stop: true
