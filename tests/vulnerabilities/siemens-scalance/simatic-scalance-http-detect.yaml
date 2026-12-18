@@ -5,8 +5,9 @@
 # Detection (QoD 70, read-only): GET / and GET /main.mwp?op=2 are requested. The device is reported when the
 # root page is titled "Logon to SCALANCE", when its WWW-Authenticate header carries a Digest realm starting with
 # "SCALANCE ", or when /main.mwp?op=2 holds deviceType="SCALANCE ..." while the root page says "The WEB Management
-# requires". Control: a random absent path must carry neither the title nor the realm (a server answering every
-# path alike is not reported). Nothing is sent but three GET requests.
+# requires". Control: for the page branches a random absent path must not carry the title or that text (a server
+# answering every path alike is not reported); the Digest realm needs no control, a protected device sends it on
+# every path. Nothing is sent but three GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_simatic_scalance_http_detect.nasl (GPL-2.0-only);
 # improvements: an absent-path control request; the model is not extracted.
@@ -15,7 +16,7 @@ name: "Siemens SIMATIC SCALANCE web interface detected"
 description: |
   Detects the web management interface of a Siemens SIMATIC SCALANCE network device.
 
-  This check requests the root page and /main.mwp?op=2 and reports the product when the root page is titled "Logon to SCALANCE", when the Digest authentication realm starts with "SCALANCE ", or when the main.mwp page describes a SCALANCE device while the root page mentions "The WEB Management requires". A request for a random absent path must carry none of these. Nothing is written or changed on the target.
+  This check requests the root page and /main.mwp?op=2 and reports the product when the root page is titled "Logon to SCALANCE", when the Digest authentication realm starts with "SCALANCE ", or when the main.mwp page describes a SCALANCE device while the root page mentions "The WEB Management requires". For the page branches, a request for a random absent path must not return the same page. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -85,10 +86,10 @@ steps:
       let d = if type_of(dev.body) == "string" { dev.body } else { "" };
       let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let h = if type_of(r.headers) == "map" && r.headers.contains("www-authenticate") { "" + r.headers["www-authenticate"] } else { "" };
-      let ch = if type_of(ctl.headers) == "map" && ctl.headers.contains("www-authenticate") { "" + ctl.headers["www-authenticate"] } else { "" };
-      let hit = b.contains("<title>Logon to SCALANCE") || h.contains("Digest realm=\"SCALANCE ") || (d.contains("deviceType=\"SCALANCE ") && b.contains("The WEB Management requires"));
-      let chit = c.contains("<title>Logon to SCALANCE") || ch.contains("Digest realm=\"SCALANCE ") || c.contains("The WEB Management requires");
-      #{ ok: r.status > 0 && hit && ctl.status > 0 && !chit }
+      let page = b.contains("<title>Logon to SCALANCE") || (d.contains("deviceType=\"SCALANCE ") && b.contains("The WEB Management requires"));
+      let realm = h.contains("Digest realm=\"SCALANCE ");
+      let chit = c.contains("<title>Logon to SCALANCE") || c.contains("The WEB Management requires");
+      #{ ok: r.status > 0 && (realm || (page && ctl.status > 0 && !chit)) }
 
   - id: report
     action: match
@@ -102,5 +103,5 @@ steps:
         remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET / or /main.mwp?op=2 carried a SCALANCE marker; a random absent path did not"
+        evidence: "GET / or /main.mwp?op=2 carried a SCALANCE marker; a random absent path did not (page branches)"
       stop: true

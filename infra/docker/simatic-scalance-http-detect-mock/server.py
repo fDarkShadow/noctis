@@ -5,7 +5,8 @@ GET /  and  GET /main.mwp?op=2
 
 SCALANCE_MODE
   vuln     root page titled "Logon to SCALANCE ..."
-  digest   root answers 401 with a Digest realm "SCALANCE ..."
+  digest   root answers 401 with a Digest realm "SCALANCE ..." (so does every other path in digestall)
+  digestall every path answers 401 with the realm (a Digest-protected device: still reported)
   combo    root page says "The WEB Management requires ..." and /main.mwp?op=2 carries deviceType="SCALANCE ..."
   patched  nothing served (404)
   echo     every path returns the logon page (control must suppress it)
@@ -47,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, LOGON)
         if path == "/" and MODE == "vuln":
             return self._send(200, LOGON)
-        if path == "/" and MODE == "digest":
+        if MODE == "digestall" or (path == "/" and MODE == "digest"):
             return self._send(401, "Unauthorized", {"WWW-Authenticate": 'Digest realm="SCALANCE X204-2", nonce="abc"'})
         if MODE == "combo":
             if path == "/":
