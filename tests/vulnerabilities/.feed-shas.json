@@ -1249,6 +1249,7 @@
   "general/jupyter-no-auth.yaml": "8a3d3e0d54ee3e854abeb4c03810127797e3516fc4117896366e142b54ba259a",
   "general/kerberos-kdc-detect-tcp.yaml": "8bed07d9a4d4b73853979fb7babc5f5fd5152ee88f2cf077a28786608a020cad",
   "general/kerberos-kdc-detect-udp.yaml": "0f23a13859eba786ed666530039d2b0418c2c022313e1231ea5e82a04d116192",
+  "general/knx-udp-detect.yaml": "1fac24bd56461deebe1ed69842c53ed067842215b5fa491e2c488d94d54d0561",
   "general/kubernetes-anonymous.yaml": "f8480d3349668e4df672c2547edf44a42da4d1d1d600db5273ab252c86e1f236",
   "general/ldap-anonymous-bind.yaml": "c86d4ef1849ce1b07b3176662165c0b7490ed518ce2e16a2083d57bb8239ee89",
   "general/ldap-ntds-info.yaml": "2b9834294fa78f99f12ddd8de57038469868ebb5dff96169a8a2df3ffb784b94",

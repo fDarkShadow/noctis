@@ -5195,6 +5195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## knowledge-builder-mock
 - knowledge-builder/knowledge-builder-index-rfi
 
+## knx-detect-mock
+- general/knx-udp-detect
+
 ## kodak-insite-1427-mock
 - kodak-insite/CVE-2011-1427
 
