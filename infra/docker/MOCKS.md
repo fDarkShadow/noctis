@@ -4164,6 +4164,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
+## ibm-endpoint-manager-mdm-detect-mock
+- ibm-tivoli-endpoint-manager/ibm-endpoint-manager-mdm-detect
+
+## ibm-flashsystem-detect-mock
+- ibm-flashsystem/ibm-flashsystem-detect
+
 ## ibm-gcm-default-credentials-mock
 - ibm-gcm/default-credentials
 
