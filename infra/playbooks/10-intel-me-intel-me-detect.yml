@@ -1,0 +1,10 @@
+---
+- name: "intel-me-detect — Intel Management Engine web interface detection"
+  hosts: intelme_detect
+  gather_facts: false
+  vars:
+    cve_id: "intel-me-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intel-me/intel-me-detect.yaml"
+  roles:
+    - common_docker

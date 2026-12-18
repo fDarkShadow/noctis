@@ -1,0 +1,10 @@
+---
+- name: "kerberos-kdc-detect-udp — Kerberos KDC on UDP"
+  hosts: kerberos_detect
+  gather_facts: false
+  vars:
+    cve_id: "kerberos-kdc-detect-udp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/kerberos-kdc-detect-udp.yaml"
+  roles:
+    - common_docker
