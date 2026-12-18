@@ -1525,6 +1525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
+## cisco-pis-http-detect-mock
+- cisco-prime-infrastructure/cisco-pis-http-detect
+
 ## cisco-pix-pfm-mock
 - cisco-pix-pfm/CVE-1999-0158
 
@@ -1536,6 +1539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-dcnm-detect-mock
 - cisco-prime-dcnm/cisco-prime-dcnm-detect
+
+## cisco-prime-home-detect-mock
+- cisco-prime-home/cisco-prime-home-detect
 
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
@@ -1556,6 +1562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-smart-install/CVE-2018-0171
 - cisco-smart-install/smart-install-protocol-misuse
 
+## cisco-smi-detect-mock
+- cisco-smart-install/smi-detect
+
 ## cisco-telepresence-server-detect-mock
 - cisco-telepresence/cisco-telepresence-server-detect
 
@@ -1564,6 +1573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ucs-central-detection-mock
 - cisco-ucs/cisco-ucs-central-detection
+
+## cisco-ucs-director-detect-mock
+- cisco-ucs-director/cisco-ucs-director-detect
 
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
@@ -1616,6 +1628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
+
+## clamav-detect-mock
+- clamav/clamav-clamd-detect
 
 ## clamav-scan-mock
 - clamav/clamav-scan-command-file-disclosure
@@ -1950,6 +1965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
+
+## crestron-airmedia-detection-mock
+- crestron-airmedia/crestron-airmedia-detection
 
 ## crestron-airmedia-mock
 - crestron-airmedia/CVE-2016-5639
