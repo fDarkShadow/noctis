@@ -1,0 +1,108 @@
+# phpGraphy themes/default/header.inc.php theme_dir parameter reflected cross-site scripting (no CVE)
+#
+# phpGraphy 0.9.13b and earlier writes the theme_dir parameter of the theme header include into the page without
+# encoding it, so a value that closes the attribute and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): for each of /phpgraphy and "", GET
+# <dir>/themes/default/header.inc.php?theme_dir="><script>alert(/<token>/);</script>, where <token> is random. The
+# reply must be a 200 that carries phpgraphy.css and the script element unescaped. Control: the same value sent to a
+# random absent .php file of the same folder must not be reflected, so echo servers that reflect every request are
+# not reported (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpgraphy_47634.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and an absent-file reflection control.
+uid: b4e91c27-5a08-4d3f-8c76-2f19d0a6e583
+name: "phpGraphy header.inc.php theme_dir parameter reflected cross-site scripting"
+description: |
+  The theme header include of phpGraphy returns the theme_dir parameter without encoding it, which allows script
+  injection into the page of a user who follows a crafted link.
+
+  This check requests the include with a theme_dir value that closes the attribute and opens a script element
+  carrying a random marker, and reports the site when the 200 reply, which carries the phpGraphy stylesheet name,
+  returns that element unescaped. The same value sent to a random absent file must not be reflected. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpgraphy, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_phpgraphy_47634.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/47634"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: /phpgraphy
+        - dir: ""
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/themes/default/header.inc.php?theme_dir=%22%3E%3Cscript%3Ealert%28/{{g.tok}}/%29;%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "\"><script>alert(/" + g.tok + "/);</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) && b.contains("phpgraphy.css") }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/themes/default/{{g.ctl}}.php?theme_dir=%22%3E%3Cscript%3Ealert%28/{{g.tok}}/%29;%3C/script%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "\"><script>alert(/" + g.tok + "/);</script>";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpGraphy reflected cross-site scripting: {{item.dir}}/themes/default/header.inc.php"
+        description: "{{item.dir}}/themes/default/header.inc.php returned the theme_dir parameter as an unescaped script element, while the same value sent to a random absent file was not reflected."
+        remediation: "Remove the theme include from public access or update phpGraphy to a release that encodes the theme_dir parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/themes/default/header.inc.php with a marker script element in theme_dir on port {{port}} returned the element unescaped; a random absent file did not reflect it"
+      stop: true
