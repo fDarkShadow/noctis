@@ -1,0 +1,10 @@
+---
+- name: "cisco-apic-em-detect — Cisco APIC-EM web interface detected"
+  hosts: apicem_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-apic-em-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-apic-em/cisco-apic-em-detect.yaml"
+  roles:
+    - common_docker
