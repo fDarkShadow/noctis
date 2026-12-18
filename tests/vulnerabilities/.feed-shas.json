@@ -2809,6 +2809,7 @@
   "phpwebgallery/CVE-2008-4702.yaml": "716146a35b9e683289fb1a72551d006fe8f24c5ef100700ba491bef1657cc6ef",
   "phpweblog/CVE-2005-0698.yaml": "f4d20ed8a2c2d0f4c87af48ef7fc4ac07cdabf3f0534db480bdd2d073ed5fb07",
   "phpwebsite/phpwebsite-fckeditor-custom-xss.yaml": "b8adeef10cc5282d36374e59b71536f288e7645df098d81cdd2dba9d2e30a2ab",
+  "phpwebsite/phpwebsite-http-detect.yaml": "e088316155c22f7c6785851982d11020c99d981e6055c9a03f530e6e12fd24c5",
   "phpwebsite/phpwebsite-publisher-artid-sqli.yaml": "df52daab0ba738052118b31ef3c8c7445ccb506810efafc001fc07345a83e21d",
   "phpwebsite/phpwebsite-userpage-pageid-xss.yaml": "63a763a75d215665ebbc12d93b528218373ad9f796d98750502a21421f5dda32",
   "phpwebthings/CVE-2006-6042.yaml": "faaac77e5524c3be31b8717af38d9d5bf3e74942183797d5e10b59982fc90b76",
