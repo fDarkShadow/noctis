@@ -1250,6 +1250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-securemote-mock
 - checkpoint/CVE-2001-1303
 
+## checkpoint-secureplatform-mock
+- checkpoint/secureplatform-detect
+
 ## checkpoint-web-admin-mock
 - checkpoint/checkpoint-open-web-admin
 
@@ -1320,6 +1323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-hyperflex-1498-mock
 - cisco-hyperflex/CVE-2021-1498
+
+## cisco-ids-dm-mock
+- cisco-ids/cisco-ids-device-manager-detection
 
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586
@@ -1811,6 +1817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
+
+## cvs-pserver-mock
+- general/cvs-pserver
 
 ## cvsweb-detect-mock
 - viewcvs/cvsweb-detection
@@ -8837,6 +8846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thomson-twg-mock
 - thomson-twg/thomson-twg850-gatewaysettings
+
+## threecx-phone-system-mock
+- 3cx/3cx-phone-system-detect
 
 ## thttpd-2628-mock
 - thttpd/CVE-2004-2628

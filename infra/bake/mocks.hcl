@@ -403,6 +403,7 @@ group "default" {
     "checkpoint-fw1-webauth-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
+    "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
@@ -426,6 +427,7 @@ group "default" {
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
+    "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
     "cisco-pix-pfm-mock",
@@ -587,6 +589,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
     "cwp-44877-mock",
@@ -2861,6 +2864,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
+    "threecx-phone-system-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -7117,6 +7121,15 @@ target "checkpoint-securemote-mock" {
   tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
+target "checkpoint-secureplatform-mock" {
+  name       = "checkpoint-secureplatform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-secureplatform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-secureplatform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "checkpoint-web-admin-mock" {
   name       = "checkpoint-web-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7321,6 +7334,15 @@ target "cisco-hyperflex-1498-mock" {
   context    = "../docker/cisco-hyperflex-1498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-hyperflex-1498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ids-dm-mock" {
+  name       = "cisco-ids-dm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ids-dm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ids-dm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8766,6 +8788,14 @@ target "cutenews-search-path-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cutenews-search-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cvs-pserver-mock" {
+  name       = "cvs-pserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cvs-pserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cvs-pserver-mock:${variant}"]
 }
 
 target "cvsweb-detect-mock" {
@@ -29109,6 +29139,15 @@ target "thomson-twg-mock" {
   context    = "../docker/thomson-twg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thomson-twg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "threecx-phone-system-mock" {
+  name       = "threecx-phone-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/threecx-phone-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/threecx-phone-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

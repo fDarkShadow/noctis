@@ -1,0 +1,10 @@
+---
+- name: "cisco-ids-device-manager-detection — Cisco IDS Device Manager detection"
+  hosts: cids_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ids-device-manager-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ids/cisco-ids-device-manager-detection.yaml"
+  roles:
+    - common_docker
