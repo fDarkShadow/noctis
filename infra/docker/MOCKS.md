@@ -10248,6 +10248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tridium-niagara-detect-mock
 - tridium-niagara/tridium-niagara-detect
 
+## trihedral-vtscada-detect-mock
+- trihedral-vtscada/trihedral-vtscada-detect
+
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
 

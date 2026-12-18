@@ -3329,6 +3329,7 @@ group "default" {
     "tribiq-2727-mock",
     "tribisur-mock",
     "tridium-niagara-detect-mock",
+    "trihedral-vtscada-detect-mock",
     "tripwire-webpages-mock",
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
@@ -33640,6 +33641,15 @@ target "tridium-niagara-detect-mock" {
   context    = "../docker/tridium-niagara-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tridium-niagara-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trihedral-vtscada-detect-mock" {
+  name       = "trihedral-vtscada-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trihedral-vtscada-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trihedral-vtscada-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
