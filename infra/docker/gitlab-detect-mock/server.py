@@ -3,7 +3,7 @@
 
 GLD_MODE
   vuln      / /users/sign_in answers 200 with GitLab markers; /api/v4/version is public
-  redirect  / /users/sign_in answers 302 to /users/password with the _gitlab_session cookie
+  redirect  / /users/sign_in answers 302 to /users/password (two cookies); the target page carries the markers
   starting  / /users/sign_in answers 502 with the "GitLab is not responding" title
   patched   404 everywhere
   echo      every path answers 200 with a generic page (no GitLab markers)
@@ -35,7 +35,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         for k, v in headers:
             self.send_header(k, v)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        if not any(k == "Content-Type" for k, _ in headers):
+            self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -50,7 +51,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/v4/version":
                 return self._send(200, '{"version":"16.5.1","revision":"abcdef"}', [("Content-Type", "application/json")])
         if MODE == "redirect" and path == "/users/sign_in":
-            return self._send(302, "", [("Location", "http://gl.local/users/password/new"), COOKIE])
+            return self._send(302, "<html>You are being redirected</html>", [("Location", "http://gl.local/users/password/new"), COOKIE, ("Set-Cookie", "other=1; path=/")])
+        if MODE == "redirect" and path == "/users/password/new":
+            return self._send(200, PAGE)
         if MODE == "starting" and path == "/users/sign_in":
             return self._send(502, STARTING)
         if MODE == "partial" and path == "/users/sign_in":
