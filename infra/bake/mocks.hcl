@@ -17,6 +17,7 @@ group "default" {
     "aardvark-topsites-mock",
     "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
+    "aastra-opencom-detect-mock",
     "aastra-telnet-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
@@ -3679,6 +3680,15 @@ target "aastra-opencom-1000-login-mock" {
   context    = "../docker/aastra-opencom-1000-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aastra-opencom-1000-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aastra-opencom-detect-mock" {
+  name       = "aastra-opencom-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aastra-opencom-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aastra-opencom-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
