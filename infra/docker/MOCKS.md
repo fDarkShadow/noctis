@@ -6777,6 +6777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opennetadmin-log-poison-mock
 - opennetadmin/opennetadmin-add-module-log-code-execution
 
+## opennms-detect-mock
+- opennms/opennms-detect
+
 ## opennms-mock
 - opennms/CVE-2015-0975
 

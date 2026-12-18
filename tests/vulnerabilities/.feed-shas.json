@@ -2374,6 +2374,7 @@
   "openmrs/CVE-2020-5733.yaml": "d9b1baa4b1bbdaa4bc1982a81ca11b77585eac73a15d0204908b7dc687736181",
   "opennetadmin/opennetadmin-add-module-log-code-execution.yaml": "04c72ed3223efdad8a81dd5b4d398eb34a2fbf464cb38796ee1bd270913f3f74",
   "opennms/CVE-2015-0975.yaml": "3657cb5c07e5c7d46d1802ea4dcd74a7cdd5e47645a0bbdd643e5fc61c206f08",
+  "opennms/opennms-detect.yaml": "17dfb86d61c90cfa5f6a939b1b2eb5e5e17e13320216c45aed9b5b8079e1acdc",
   "openpro/CVE-2008-7087.yaml": "ebe7a740f0fb235c511286f6bd96f55700854786d84051f33b227229a6046a4d",
   "opensis/CVE-2014-8366.yaml": "c3f4a190daed9eb565a772a113c88d0728af19d5b50179a23f814a8c3040f567",
   "opensite/opensite-content-db-driver-lfi.yaml": "a0d6c2b8541094ee501e713056e2da7c239bb97fb1b26a392b98b1377b9eb0a1",
