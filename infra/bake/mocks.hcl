@@ -2456,6 +2456,7 @@ group "default" {
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
+    "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -25767,6 +25768,15 @@ target "pecio-cms-xss-mock" {
   context    = "../docker/pecio-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pelco-videoxpert-detect-mock" {
+  name       = "pelco-videoxpert-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pelco-videoxpert-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pelco-videoxpert-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
