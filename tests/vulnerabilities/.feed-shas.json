@@ -825,6 +825,7 @@
   "dm-filemanager/CVE-2009-2399.yaml": "8fd432463f9ec052dd2ae87d07b0b0a9bd457c4867ea3557e15d609ad43432fa",
   "dmanager/CVE-2010-0612.yaml": "dc196f74eabf008380a45ab216dda89e91a7771c9f9442dade16a3a0dfd7b3d5",
   "dmxready/dmxready-secure-document-library-itemid-sqli.yaml": "778829ac27fb1d29bb33351a1931ddec81fdf44bf5b7115df849bed84ebbd657",
+  "dnalims/dnalims-detect.yaml": "60ced358973795988251ae163fac404da187ddfb3121bd3f681c5bade76e6d96",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "d4ee065f78578da9cf3856ac96b8433064d1cd9d21396d9556ee11c425e98f3c",
   "dnet-live-stats/CVE-2010-4858.yaml": "c07a7a50c5866bee9fa1d005d9971b008eaeaa242afe213a07d329be0e5dacc5",
   "docebo/CVE-2006-2576.yaml": "39b7998218d556eccb83660e046a10f490d422c7e453fecb57426b0163022173",

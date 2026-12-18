@@ -2493,6 +2493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dmxready-sdl-mock
 - dmxready/dmxready-secure-document-library-itemid-sqli
 
+## dnalims-detect-mock
+- dnalims/dnalims-detect
+
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
