@@ -227,6 +227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aeromail-detect-mock
 - aeromail/aeromail-detect
 
+## aerospike-info-mock
+- general/aerospike-info-service
+
 ## aerospike-xdr-mock
 - general/aerospike-xdr
 

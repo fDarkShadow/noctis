@@ -1084,6 +1084,7 @@
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
   "general/ab-ethernet-csp.yaml": "0f636bd7ab29abfeb86e7b6328334778ebe9c9e6a1287bc16a0f276d8dfc40ca",
   "general/adb-service.yaml": "0879d34314b0cc94febe2a49f54946896681e480e4ed343e882871f53d308b9a",
+  "general/aerospike-info-service.yaml": "b3bf6dfdc100a56cd2173c07ba4569da255273038b0f06c4fd41a1040d473d59",
   "general/aerospike-xdr.yaml": "febf9dec202975c5de04382577cc331cfbae381e2e36888191fbb3ad3f1761b6",
   "general/airplay-info.yaml": "95a75884db051aaadc8c17d886b9971e72b653e33372252199336ba4a94d0933",
   "general/amqp-service.yaml": "a1d71430dc77627bd455816c503bf40edd0c56c847309f45e836a852da8d89fb",

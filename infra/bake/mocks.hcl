@@ -73,6 +73,7 @@ group "default" {
     "advantech-webaccess-detect-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
+    "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
     "aflog-mock",
@@ -4218,6 +4219,14 @@ target "aeromail-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aeromail-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aerospike-info-mock" {
+  name       = "aerospike-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aerospike-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aerospike-info-mock:${variant}"]
 }
 
 target "aerospike-xdr-mock" {
