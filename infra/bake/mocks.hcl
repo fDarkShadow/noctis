@@ -1784,6 +1784,7 @@ group "default" {
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
+    "logitech-slimproto-udp-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
@@ -1856,6 +1857,7 @@ group "default" {
     "manageengine-eventlog-6038-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
+    "manageengine-opmanager-detect-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
@@ -1916,6 +1918,7 @@ group "default" {
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
+    "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
@@ -19707,6 +19710,14 @@ target "logitech-slimproto-detect-mock" {
   tags       = ["noctis/logitech-slimproto-detect-mock:${variant}"]
 }
 
+target "logitech-slimproto-udp-mock" {
+  name       = "logitech-slimproto-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logitech-slimproto-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logitech-slimproto-udp-mock:${variant}"]
+}
+
 target "logrhythm-netmon-mock" {
   name       = "logrhythm-netmon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20355,6 +20366,15 @@ target "manageengine-netflow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-opmanager-detect-mock" {
+  name       = "manageengine-opmanager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-opmanager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-opmanager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-sdp-2757-mock" {
   name       = "manageengine-sdp-2757-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20888,6 +20908,15 @@ target "microfocus-filr-admin-detect-mock" {
   context    = "../docker/microfocus-filr-admin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microfocus-filr-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-filr-detect-mock" {
+  name       = "microfocus-filr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-filr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-filr-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
