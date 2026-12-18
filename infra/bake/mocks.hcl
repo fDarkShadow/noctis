@@ -1006,6 +1006,7 @@ group "default" {
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
+    "ftp-sanity-mock",
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
@@ -12535,6 +12536,14 @@ target "ftp-mock" {
   context    = "../docker/ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftp-mock:${variant}"]
+}
+
+target "ftp-sanity-mock" {
+  name       = "ftp-sanity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-sanity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-sanity-mock:${variant}"]
 }
 
 target "ftpd-glob-mock" {

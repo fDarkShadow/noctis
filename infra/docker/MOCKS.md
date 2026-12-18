@@ -3130,6 +3130,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0527
 - general/ftp-anonymous
 
+## ftp-sanity-mock
+- general/ftp-bad-command-sequence
+- general/ftp-no-command-answers
+
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
 
