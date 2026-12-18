@@ -8103,6 +8103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpx-mock
 - phpx/CVE-2008-5000
 
+## phreebooks-detect-mock
+- phreebooks/phreebooks-detect
+
 ## phreebooks-language-lfi-mock
 - phreebooks/phreebooks-language-lfi
 
