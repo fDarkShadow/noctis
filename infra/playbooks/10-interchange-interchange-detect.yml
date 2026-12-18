@@ -1,0 +1,10 @@
+---
+- name: "interchange-detect — Interchange administration login page"
+  hosts: interchange_detect
+  gather_facts: false
+  vars:
+    cve_id: "interchange-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/interchange/interchange-detect.yaml"
+  roles:
+    - common_docker
