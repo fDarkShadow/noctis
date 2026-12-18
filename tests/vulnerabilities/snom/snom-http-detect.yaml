@@ -1,0 +1,71 @@
+# Snom VoIP phone web interface detected (no CVE)
+#
+# The web interface of a Snom IP phone identifies itself on the front page: the HTML title carries the model
+# ("snom 370", "snom D765"), the HTTP Server header reads "snom embedded", or the Basic authentication realm starts with
+# "snom".
+#
+# Detection (QoD 70, read-only): one GET / request. The reply is reported when the title matches "snom [D]<digits>", or
+# the Server header contains "snom embedded", or the WWW-Authenticate header holds a Basic realm starting with "snom". A
+# generic 401 with another realm is not reported. The model, when the title carries it, is added to the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_snom_http_detect.nasl (GPL-2.0-only); same three signals as the original check.
+uid: 24c2a314-ed7c-4654-9dd5-fc026e3ccf97
+name: "Snom VoIP phone web interface detected"
+description: |
+  The web interface of a Snom IP phone is reachable on this port. The interface identifies the product on its front page, and a phone that is reachable from untrusted networks exposes its administration login and provisioning pages.
+
+  This check sends one GET / request and reports the device when the page title names a Snom model, when the Server header reads "snom embedded", or when the Basic authentication realm starts with "snom". Nothing is written or changed on the device.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [snom, voip, phone, detection, exposure, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { tolower(r.body) } else { "" };
+      let srv = if type_of(r.headers) == "map" && type_of(r.headers["server"]) == "string" { tolower(r.headers["server"]) } else { "" };
+      let auth = if type_of(r.headers) == "map" && type_of(r.headers["www-authenticate"]) == "string" { tolower(r.headers["www-authenticate"]) } else { "" };
+      let m = eregmatch("<title>snom ?(d?[0-9]+)", b);
+      let model = "unknown";
+      let by_title = false;
+      if type_of(m) == "array" && m.len() > 1 { model = m[1]; by_title = true; }
+      let by_server = stridx(srv, "snom embedded") >= 0;
+      let by_realm = r.status == 401 && stridx(auth, "basic realm=\"snom") >= 0;
+      #{ ok: r.status > 0 && (by_title || by_server || by_realm), model: model }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Snom VoIP phone web interface detected"
+        description: "The front page identifies a Snom IP phone (page title, Server header or authentication realm), so its web interface is reachable."
+        remediation: "Restrict the phone's web interface to the management network, set an administrator password and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / identified a Snom phone web interface; model {{v.model}}"
+      stop: true

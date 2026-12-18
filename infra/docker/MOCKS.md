@@ -9390,6 +9390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snmpxdmid-mock
 - solaris/CVE-2001-0236
 
+## snom-http-mock
+- snom/snom-http-detect
+
 ## snort-report-mock
 - snort-report/CVE-2011-10017
 
@@ -9415,6 +9418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
 
+## solarwinds-fsm-detect-mock
+- solarwinds-fsm/solarwinds-fsm-detect
+
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
 
@@ -9429,6 +9435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
+
+## solarwinds-virtualization-manager-detect-mock
+- solarwinds-virtualization-manager/solarwinds-virtualization-manager-detect
 
 ## solgens-ecommerce-mock
 - solgens-ecommerce/solgens-ecommerce-pid-sqli
@@ -10259,6 +10268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tridium-niagara-detect-mock
 - tridium-niagara/tridium-niagara-detect
+
+## trihedral-vtscada-detect-mock
+- trihedral-vtscada/trihedral-vtscada-detect
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
