@@ -95,6 +95,7 @@ group "default" {
     "allegro-rompager-mock",
     "allocpsa-sessid-xss-mock",
     "allwebmenus-mock",
+    "alpha-asl26555-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
@@ -229,6 +230,7 @@ group "default" {
     "axigen-3459-mock",
     "axis-camera-8256-mock",
     "axis-camera-mock",
+    "axis-commerce-search-xss-mock",
     "axis-devices-default-credentials-mock",
     "axis2-mock",
     "axis2-xsd-traversal-mock",
@@ -281,6 +283,7 @@ group "default" {
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
     "bitweaver-mock",
+    "bitweaver-register-xss-mock",
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
@@ -1399,6 +1402,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joostina-search-xss-mock",
     "jpgraph-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
@@ -3113,6 +3117,7 @@ group "default" {
     "wikidforum-mock",
     "wikiwebhelp-links-mock",
     "wikiwebhelp-mock",
+    "wikiwebhelp-revert-xss-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wili-cms-4475-mock",
@@ -4306,6 +4311,15 @@ target "allwebmenus-mock" {
   context    = "../docker/allwebmenus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allwebmenus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alpha-asl26555-mock" {
+  name       = "alpha-asl26555-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alpha-asl26555-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alpha-asl26555-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5508,6 +5522,15 @@ target "axis-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis-commerce-search-xss-mock" {
+  name       = "axis-commerce-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-commerce-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-commerce-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis-devices-default-credentials-mock" {
   name       = "axis-devices-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5969,6 +5992,15 @@ target "bitweaver-mock" {
   context    = "../docker/bitweaver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bitweaver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitweaver-register-xss-mock" {
+  name       = "bitweaver-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitweaver-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitweaver-register-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15984,6 +16016,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joostina-search-xss-mock" {
+  name       = "joostina-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joostina-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joostina-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31323,6 +31364,15 @@ target "wikiwebhelp-mock" {
   context    = "../docker/wikiwebhelp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikiwebhelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikiwebhelp-revert-xss-mock" {
+  name       = "wikiwebhelp-revert-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikiwebhelp-revert-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikiwebhelp-revert-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

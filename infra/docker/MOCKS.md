@@ -295,6 +295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allwebmenus-mock
 - wordpress/CVE-2011-3981
 
+## alpha-asl26555-mock
+- alpha-networks/alpha-networks-asl26555-info-disclosure
+
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
@@ -716,6 +719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
+## axis-commerce-search-xss-mock
+- axis-commerce/axis-commerce-search-result-xss
+
 ## axis-devices-default-credentials-mock
 - axis-camera/axis-devices-default-credentials
 
@@ -874,6 +880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bitweaver-mock
 - bitweaver/bitweaver-boards-rss-traversal-write
+
+## bitweaver-register-xss-mock
+- bitweaver/bitweaver-register-path-xss
 
 ## bizdb-mock
 - bizdb/CVE-2000-0287
@@ -4334,6 +4343,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
+
+## joostina-search-xss-mock
+- joostina/joostina-com-search-ordering-xss
 
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
@@ -9615,6 +9627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
+
+## wikiwebhelp-revert-xss-mock
+- wikiwebhelp/wikiwebhelp-revert-rev-xss
 
 ## wikkawiki-5586-mock
 - wikkawiki/CVE-2013-5586
