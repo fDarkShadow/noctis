@@ -1227,6 +1227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
 
+## cisco-ace-detect-mock
+- cisco-ace/cisco-ace-detect
+
 ## cisco-asa-3398-mock
 - cisco-asa/CVE-2014-3398
 

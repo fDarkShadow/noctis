@@ -421,6 +421,7 @@
   "cilem-haber/cilem-haber-database-disclosure.yaml": "f6fbd4cfe4d30fe3e6944963bdf11626bbc11bb9948978bd2b44214b16e5eb0b",
   "cis-manager/CVE-2014-2847.yaml": "483f9d27c95cf43057e2049941ff2e9fbe44410ea6b4294696ecc3fd3ba31f9a",
   "cis-manager/CVE-2014-3749.yaml": "603c5dd30510935da0d4a41bd38f99157153604d29d37e32e818eac08d8801bc",
+  "cisco-ace/cisco-ace-detect.yaml": "29afc2e71564fe3beca930ce1ab3751ae5aadaa295c75471fd6ec68e47a25b3b",
   "cisco-asa/CVE-2014-2120.yaml": "fd732564cbcc4202fc5fc141f198cee577b5b7835888792e47c5a242a75704ef",
   "cisco-asa/CVE-2014-3398.yaml": "a56a5cb27e3a15d322018be5822307e7d8e9e831cd537bd835ab0bf16053dcc7",
   "cisco-asa/CVE-2018-0296.yaml": "b80341ff4fdfd0e8f3076b8ecc84d477fdd6d1745fc90bf964ac059c58ce6199",
