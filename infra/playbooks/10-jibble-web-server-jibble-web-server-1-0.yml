@@ -1,0 +1,10 @@
+---
+- name: "jibble-web-server-1-0 — Jibble Web Server 1.0"
+  hosts: jibble_web_server
+  gather_facts: false
+  vars:
+    cve_id: "jibble-web-server-1-0"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jibble-web-server/jibble-web-server-1-0.yaml"
+  roles:
+    - common_docker
