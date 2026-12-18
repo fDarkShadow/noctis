@@ -1,0 +1,63 @@
+# Niagara Fox protocol service exposed (TCP 1911, no CVE)
+#
+# Tridium Niagara building-automation stations (JACE controllers, Niagara Workbench) answer the Fox protocol on TCP
+# 1911. A "fox hello" request returns a reply starting with "fox a 0" that lists the station's host name, address,
+# application and operating system properties.
+#
+# Detection (QoD 70, read-only): send the fox hello request and require a reply that starts with "fox a 0" and carries
+# "fox.version=s:". A service that only echoes the request back (it starts with "fox a 1") is not reported. The
+# application, version and host name are added to the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_niagara_fox_detect.nasl (GPL-2.0-only).
+uid: 32fd646b-b20f-4616-a398-975795e729eb
+name: "Niagara Fox service exposed"
+description: |
+  A Tridium Niagara station (JACE controller or Niagara Workbench) answers the Fox protocol on TCP 1911. The reply to a hello request discloses the station's host name, address, application name and version and operating system.
+
+  This check sends the Fox hello request and reports the service when the reply starts with "fox a 0" and carries a Fox version. Only that read-only hello is sent; nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [niagara, tridium, fox, building-automation, exposure, detection]
+services: [niagara-fox, fox]
+ports: [1911]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    commands: ["fox a 1 -1 fox hello\n{\nfox.version=s:1.0\nid=i:1\n};;"]
+    line_ending: "\n"
+    timeout_secs: 5
+    store_as: fx
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(fx.responses) == "array" && fx.responses.len() > 0 { "" + fx.responses[0] } else { "" };
+      let a = eregmatch("app\\.name=s:([^\r\n]*)", r);
+      let av = eregmatch("app\\.version=s:([^\r\n]*)", r);
+      let h = eregmatch("hostName=s:([^\r\n]*)", r);
+      #{ ok: fx.connected && ereg("^fox a 0", r) && r.contains("fox.version=s:"),
+         app: if a.len() > 1 { a[1] } else { "unknown" },
+         version: if av.len() > 1 { av[1] } else { "unknown" },
+         host: if h.len() > 1 { h[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Niagara Fox service exposed"
+        description: "The TCP service answered the Fox hello request with a Niagara Fox reply: a Tridium Niagara station is reachable and discloses its host, application and operating system properties."
+        remediation: "Restrict TCP port 1911 of the Niagara station to trusted hosts with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Niagara Fox station: app {{v.app}} {{v.version}}, host {{v.host}}"

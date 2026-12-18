@@ -1925,6 +1925,7 @@ group "default" {
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
     "microfocus-smg-detect-mock",
+    "microsoft-exchange-owa-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -1945,6 +1946,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
+    "mikrotik-routeros-http-detect-mock",
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
@@ -2159,6 +2161,7 @@ group "default" {
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
+    "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
     "nodebb-9286-mock",
@@ -20984,6 +20987,15 @@ target "microfocus-smg-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-exchange-owa-detect-mock" {
+  name       = "microsoft-exchange-owa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-exchange-owa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-exchange-owa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-httpsys-1635-mock" {
   name       = "microsoft-httpsys-1635-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21161,6 +21173,15 @@ target "miele-pst10-mock" {
   context    = "../docker/miele-pst10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miele-pst10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mikrotik-routeros-http-detect-mock" {
+  name       = "mikrotik-routeros-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-routeros-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-routeros-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23073,6 +23094,14 @@ target "nfs-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nfs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "niagara-fox-detect-mock" {
+  name       = "niagara-fox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/niagara-fox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/niagara-fox-detect-mock:${variant}"]
 }
 
 target "nisd-mock" {

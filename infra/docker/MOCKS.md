@@ -5925,6 +5925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microfocus-smg-detect-mock
 - microfocus-smg/microfocus-smg-detect
 
+## microsoft-exchange-owa-detect-mock
+- exchange/microsoft-exchange-owa-detect
+
 ## microsoft-httpsys-1635-mock
 - microsoft-httpsys/CVE-2015-1635
 
@@ -5984,6 +5987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
+
+## mikrotik-routeros-http-detect-mock
+- mikrotik/mikrotik-routeros-http-detect
 
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
@@ -6641,6 +6647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nfs-mock
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
+
+## niagara-fox-detect-mock
+- niagara/niagara-fox-detect
 
 ## nisd-mock
 - solaris/CVE-1999-0008
