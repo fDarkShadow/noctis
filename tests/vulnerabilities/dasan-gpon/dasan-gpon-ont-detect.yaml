@@ -13,8 +13,7 @@ name: "Dasan Networks GPON ONT web interface detected"
 description: |
   The web login page of a Dasan Networks GPON optical network terminal is reachable from the scanner. The page is titled GPON ONT and shows the Dasan logo.
 
-  This check requests /cgi-bin/login.cgi and reports the product when the reply is HTTP 200 and carries "<title>GPON ONT</title>" and "dasan_logo.png" and ""WebTitle", "GPON ONT"", while a request
-  for a random absent path does not. Nothing is written or changed on the target.
+  This check requests /cgi-bin/login.cgi and reports the device when the reply is HTTP 200 and carries the page title GPON ONT, the Dasan logo image and the web-title script call, while a request for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
