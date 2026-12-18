@@ -464,6 +464,7 @@ group "default" {
     "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
+    "cisco-esa-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
@@ -7720,6 +7721,15 @@ target "cisco-dpc2420-config-disclosure-mock" {
   context    = "../docker/cisco-dpc2420-config-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-dpc2420-config-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-esa-detect-mock" {
+  name       = "cisco-esa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-esa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-esa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
