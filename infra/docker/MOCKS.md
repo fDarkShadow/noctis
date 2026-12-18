@@ -227,6 +227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aeromail-detect-mock
 - aeromail/aeromail-detect
 
+## aerospike-info-mock
+- general/aerospike-info-service
+
 ## aerospike-xdr-mock
 - general/aerospike-xdr
 
@@ -748,6 +751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avcon6-mock
 - avcon6/avcon6-login-action-ognl-rce
 
+## avcon6-smp-detect-mock
+- avcon6/avcon6-smp-detect
+
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
 
@@ -1141,6 +1147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
+
+## buffalo-nas-detect-mock
+- buffalo-nas/buffalo-nas-detect
 
 ## buffalo-terastation-57634-mock
 - buffalo-terastation/buffalo-terastation-sync-cgi-file-download
@@ -2061,6 +2070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dell-foundation-services-wmi-mock
 - dell-foundation-services/dell-foundation-services-soap-wmi-disclosure
+
+## dell-idrac-detect-mock
+- dell-drac/idrac-detect
 
 ## dell-kvm-default-credentials-mock
 - dell-kvm/default-credentials

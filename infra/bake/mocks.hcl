@@ -73,6 +73,7 @@ group "default" {
     "advantech-webaccess-detect-mock",
     "aenovo-db-mock",
     "aeromail-detect-mock",
+    "aerospike-info-mock",
     "aerospike-xdr-mock",
     "afian-document-manager-mock",
     "aflog-mock",
@@ -241,6 +242,7 @@ group "default" {
     "authenex-asas-mock",
     "av-arcade-mock",
     "avcon6-mock",
+    "avcon6-smp-detect-mock",
     "avenger-news-system-mock",
     "aventail-asap-mock",
     "aviatrix-mock",
@@ -370,6 +372,7 @@ group "default" {
     "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
+    "buffalo-nas-detect-mock",
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
     "buffy-ftp-retr-traversal-mock",
@@ -670,6 +673,7 @@ group "default" {
     "dell-equallogic-mock",
     "dell-foundation-services-service-tag-disclosure-mock",
     "dell-foundation-services-wmi-mock",
+    "dell-idrac-detect-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
@@ -4220,6 +4224,14 @@ target "aeromail-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aerospike-info-mock" {
+  name       = "aerospike-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aerospike-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aerospike-info-mock:${variant}"]
+}
+
 target "aerospike-xdr-mock" {
   name       = "aerospike-xdr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5719,6 +5731,15 @@ target "avcon6-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avcon6-smp-detect-mock" {
+  name       = "avcon6-smp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avcon6-smp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avcon6-smp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avenger-news-system-mock" {
   name       = "avenger-news-system-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6872,6 +6893,15 @@ target "buffalo-linkstation-mock" {
   context    = "../docker/buffalo-linkstation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-linkstation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffalo-nas-detect-mock" {
+  name       = "buffalo-nas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-nas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-nas-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9554,6 +9584,15 @@ target "dell-foundation-services-wmi-mock" {
   context    = "../docker/dell-foundation-services-wmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-foundation-services-wmi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-idrac-detect-mock" {
+  name       = "dell-idrac-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-idrac-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-idrac-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
