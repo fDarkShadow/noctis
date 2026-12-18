@@ -286,6 +286,7 @@ group "default" {
     "barracuda-esg-mock",
     "barracuda-mock",
     "barracuda-waf-detect-mock",
+    "barracuda-web-filter-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -436,6 +437,7 @@ group "default" {
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
+    "checkpoint-gaia-portal-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -594,6 +596,7 @@ group "default" {
     "cpassman-downloadfile-mock",
     "cpassman-index-language-lfi-mock",
     "cpassman-uploadify-mock",
+    "cradlepoint-detect-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
     "crawltrack-mock",
@@ -6128,6 +6131,15 @@ target "barracuda-waf-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "barracuda-web-filter-detect-mock" {
+  name       = "barracuda-web-filter-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-web-filter-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-web-filter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "basilic-diff-mock" {
   name       = "basilic-diff-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7465,6 +7477,15 @@ target "checkpoint-fw1-webauth-mock" {
   context    = "../docker/checkpoint-fw1-webauth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-fw1-webauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-gaia-portal-detect-mock" {
+  name       = "checkpoint-gaia-portal-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-gaia-portal-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-gaia-portal-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8879,6 +8900,15 @@ target "cpassman-uploadify-mock" {
   context    = "../docker/cpassman-uploadify-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpassman-uploadify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cradlepoint-detect-mock" {
+  name       = "cradlepoint-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cradlepoint-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cradlepoint-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
