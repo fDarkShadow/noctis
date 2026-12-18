@@ -4493,6 +4493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
+## kusabax-animation-id-xss-mock
+- kusabax/kusabax-animation-id-xss
+
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
