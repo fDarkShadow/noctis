@@ -1261,6 +1261,7 @@ group "default" {
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
@@ -14953,6 +14954,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "honeywell-ip-camera-detect-mock" {
+  name       = "honeywell-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/honeywell-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/honeywell-ip-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
