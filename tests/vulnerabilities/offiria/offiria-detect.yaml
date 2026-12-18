@@ -1,0 +1,90 @@
+# Offiria enterprise social network detection (no CVE)
+#
+# Offiria (Slashes & Dots) is a PHP enterprise social network. Its home page carries the product name as link text.
+#
+# Detection (QoD 70, read-only): under /, /offiria and /social, GET <dir>/index.php must return HTTP 200 with
+# ">Offiria<" in the body. Control: a random absent PHP file under the same directory must not carry the marker (a
+# server answering every path with the page is not reported). Only two GET requests per directory are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_offiria_remote_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request per directory.
+uid: 0f5013cb-33a5-4d02-a531-4ee2067cdfc1
+name: "Offiria enterprise social network detection"
+description: |
+  Detects an Offiria enterprise social network installation from its home page.
+
+  The check requests index.php under /, /offiria and /social and reports the product when the reply is HTTP 200 and
+  carries the Offiria link text, while a request for a random absent PHP file in the same directory does not.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [offiria, social-network, php, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/offiria", "/social"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/{{rnd.name}}.php"
+    port: "{{port}}"
+    condition: "home.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: home.status == 200 && b.contains(">Offiria<") && ctl.status > 0 && !c.contains(">Offiria<") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Offiria enterprise social network detected"
+        description: "{{adir}}/index.php returned the Offiria home page, while a random absent PHP file in the same directory did not: Offiria is installed."
+        remediation: "Restrict access to the installation to the users who need it and keep Offiria up to date; the product is no longer maintained."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/index.php returned HTTP 200 with the Offiria marker; a random absent PHP file did not"
+      stop: true

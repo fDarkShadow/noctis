@@ -2176,6 +2176,7 @@ group "default" {
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
+    "nginx-http-detect-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
@@ -2247,6 +2248,7 @@ group "default" {
     "ofbiz-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
+    "offiria-detect-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
@@ -23246,6 +23248,15 @@ target "nfs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginx-http-detect-mock" {
+  name       = "nginx-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "niagara-fox-detect-mock" {
   name       = "niagara-fox-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23878,6 +23889,15 @@ target "offiria-2689-mock" {
   context    = "../docker/offiria-2689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/offiria-2689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "offiria-detect-mock" {
+  name       = "offiria-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/offiria-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/offiria-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
