@@ -1464,6 +1464,7 @@ group "default" {
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
+    "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
@@ -16819,6 +16820,15 @@ target "ipmux-2l-telnet-mock" {
   context    = "../docker/ipmux-2l-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipmux-2l-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipp-detect-mock" {
+  name       = "ipp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
