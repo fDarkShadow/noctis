@@ -1780,6 +1780,7 @@ group "default" {
     "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
+    "ncftpd-site-symlink-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -19372,6 +19373,15 @@ target "navis-webaccess-mock" {
   context    = "../docker/navis-webaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
+}
+
+target "ncftpd-site-symlink-mock" {
+  name       = "ncftpd-site-symlink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ncftpd-site-symlink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ncftpd-site-symlink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nec-aterm-mock" {
