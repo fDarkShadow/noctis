@@ -564,6 +564,7 @@ group "default" {
     "cobalt-raq-mock",
     "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
+    "codesys-detect-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
     "codoforum-hybridauth-mock",
@@ -724,6 +725,7 @@ group "default" {
     "dell-idrac-detect-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
+    "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
     "dell-powerprotect-detect-mock",
     "delta-ups-daemon-exposed-mock",
@@ -737,6 +739,7 @@ group "default" {
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
+    "dialup-admin-detect-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "digital-college-49830-mock",
@@ -810,6 +813,7 @@ group "default" {
     "dm-filemanager-mock",
     "dmanager-mock",
     "dmxready-sdl-mock",
+    "dnalims-detect-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
@@ -8669,6 +8673,14 @@ target "codemeter-help-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "codesys-detect-mock" {
+  name       = "codesys-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codesys-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codesys-detect-mock:${variant}"]
+}
+
 target "codesys-mock" {
   name       = "codesys-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10102,6 +10114,15 @@ target "dell-laser-mfp-15748-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-omnm-detection-mock" {
+  name       = "dell-omnm-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-omnm-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-omnm-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-omsa-6272-mock" {
   name       = "dell-omsa-6272-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10216,6 +10237,15 @@ target "dhcart-mock" {
   context    = "../docker/dhcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dhcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dialup-admin-detect-mock" {
+  name       = "dialup-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dialup-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dialup-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10872,6 +10902,15 @@ target "dmxready-sdl-mock" {
   context    = "../docker/dmxready-sdl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dmxready-sdl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnalims-detect-mock" {
+  name       = "dnalims-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnalims-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnalims-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
