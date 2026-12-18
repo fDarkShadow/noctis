@@ -1,0 +1,64 @@
+# Harmonic NSG 9000 device web interface detected (no CVE)
+#
+# The Harmonic NSG 9000 (video gateway) web interface answers an unauthenticated request with an HTTP Basic challenge for the realm NSG9000.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 401 with a WWW-Authenticate header carrying Basic realm="NSG9000". Nothing is sent but plain GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_harmonic_nsg_9000_devices_detect.nasl (GPL-2.0-only);
+# improvements: the realm is read from the header of a single request and the scanned service is any web port.
+uid: cc407e30-73db-405f-818e-e9d37093327c
+name: "Harmonic NSG 9000 device web interface detected"
+description: |
+  The web interface of a Harmonic NSG 9000 device is reachable from the scanner, which exposes the management login of the video gateway to this network.
+
+  This check requests / and reports the device when the reply is HTTP 401 with the WWW-Authenticate challenge Basic realm="NSG9000". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["harmonic", "nsg9000", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+
+  - id: init0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s0 = r0.status;
+      let b0 = if type_of(r0.body) == "string" { r0.body } else { "" };
+      let h0 = if r0.headers.contains("www-authenticate") { "" + r0.headers["www-authenticate"] } else { "" };
+      let ok0 = s0 == 401 && h0.contains(`Basic realm="NSG9000"`);
+      #{ ok: ok0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Harmonic NSG 9000 device web interface detected"
+        description: "/ answered 401 with the Basic realm NSG9000: a Harmonic NSG 9000 web interface is reachable."
+        remediation: "Restrict access to the NSG 9000 web interface to the management network and change default credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 401 with the Basic realm NSG9000"
+      stop: true

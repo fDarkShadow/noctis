@@ -2750,6 +2750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dtls-detect-mock
+- general/dtls-detect
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -3309,6 +3312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fins-tcp-detect-mock
 - general/fins-tcp-detect
 
+## fins-udp-detect-mock
+- general/fins-udp-detect
+
 ## firebird-4330-mock
 - firebird/firebird-default-credentials
 - firebird/firebird-detection
@@ -3822,6 +3828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
 
+## harmonic-nsg-9000-detect-mock
+- harmonic-nsg/harmonic-nsg-9000-detect
+
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
@@ -4024,6 +4033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hserver-mock
 - hserver/CVE-2012-5100
+
+## hsts-detect-mock
+- general/hsts-detect
 
 ## htdig-2010-mock
 - htdig/CVE-2002-2010

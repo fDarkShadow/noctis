@@ -1,0 +1,73 @@
+# HTTP Strict Transport Security (HSTS) header detection — no CVE
+#
+# HSTS (RFC 6797) tells browsers to reach a host over HTTPS only for max-age seconds. Checking which HTTPS services send
+# it, with which max-age, includeSubDomains and preload directives, shows how a deployment applies the policy.
+#
+# Detection (QoD 70, read-only): GET / over TLS and read the response header block. The header counts when it is present
+# with a max-age greater than zero (max-age=0 turns the policy off, a value without max-age is invalid). The max-age,
+# includeSubDomains and preload directives are reported. Header names appearing only in the body do not count. Plain
+# HTTP services are out of scope, browsers only honour the header over HTTPS.
+#
+# Ported from OpenVAS/Greenbone NASL gb_hsts_http_detect.nasl (GPL-2.0-only);
+# improvements: the header is read from the response header map, not the body.
+uid: b3e26cef-070e-449d-94f5-f6b6863fbc5f
+name: "HTTP Strict Transport Security (HSTS) enabled"
+description: |
+  The HTTPS service sends a Strict-Transport-Security (HSTS) response header with a positive max-age, so browsers are
+  told to use HTTPS only for this host. The report states the max-age and whether includeSubDomains and preload are set.
+
+  This check requests the root page over TLS and reads the Strict-Transport-Security response header. It reports the
+  service when the header carries a max-age greater than zero. A header with max-age=0, a header without max-age, a
+  header name that only appears in the body and plain HTTP services are not reported. Nothing is written to the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [https, headers, hsts, detection, informational]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6797"
+  # Greenbone/OpenVAS NASL gb_hsts_http_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && r.headers.contains("strict-transport-security") { r.headers["strict-transport-security"] } else { "" };
+      let hl = tolower(h);
+      let ma = eregmatch("max-age=\"?([0-9]+)", hl);
+      let age = if type_of(ma) == "array" && ma.len() > 1 { int(ma[1]) } else { 0 };
+      #{ ok: r.status >= 200 && r.status < 400 && age > 0, age: age, subs: hl.contains("includesubdomains"), preload: hl.contains("preload") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HTTP Strict Transport Security (HSTS) enabled"
+        description: "The HTTPS service sends a Strict-Transport-Security header with a positive max-age, so browsers are told to use HTTPS only for this host."
+        remediation: "No action needed; consider adding includeSubDomains and preload when every subdomain serves HTTPS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Strict-Transport-Security header on port {{port}}: max-age={{v.age}}, includeSubDomains={{v.subs}}, preload={{v.preload}}"
+      stop: true
