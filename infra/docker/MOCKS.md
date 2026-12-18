@@ -5991,6 +5991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-routeros-http-detect-mock
 - mikrotik/mikrotik-routeros-http-detect
 
+## mikrotik-winbox-detect-mock
+- mikrotik/mikrotik-routeros-winbox-detect
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
@@ -6565,6 +6568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netjukebox-message-xss-mock
 - netjukebox/netjukebox-message-skin-xss
+
+## netlinx-telnet-detect-mock
+- amx-netlinx/netlinx-telnet-detect
 
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862

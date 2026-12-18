@@ -1,0 +1,59 @@
+# AMX NetLinx controller Telnet service exposed (TCP 23, no CVE)
+#
+# AMX NetLinx automation controllers greet Telnet clients with "Welcome to NetLinx v<version>". When the Telnet
+# interface is not password protected, the "show system" command lists the devices of the system.
+#
+# Detection (QoD 70, read-only): read the Telnet greeting and require "Welcome to NetLinx"; then send "show system".
+# The firmware version from the greeting is added to the evidence, together with whether the controller answered
+# "show system" without asking for a password. Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_netlinx_telnet_detect.nasl (GPL-2.0-only).
+uid: 0f11ba32-c54c-42b9-a9a3-f95e77566ac1
+name: "AMX NetLinx controller Telnet service exposed"
+description: |
+  An AMX NetLinx automation controller accepts Telnet connections from the scanner. Its greeting names NetLinx and the firmware version, and a controller whose Telnet interface is not password protected lists its devices to any client.
+
+  This check reads the Telnet greeting and reports the controller when it starts with "Welcome to NetLinx", then sends "show system" to tell whether the interface answers without a password. Only read-only commands are sent; nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [amx, netlinx, telnet, building-automation, exposure, detection]
+services: [telnet]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: greet
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    commands: ["show system"]
+    line_ending: "\r\n"
+    timeout_secs: 5
+    store_as: nl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(nl.banner) == "string" { nl.banner } else { "" };
+      let s = if type_of(nl.responses) == "array" && nl.responses.len() > 0 { "" + nl.responses[0] } else { "" };
+      let m = eregmatch("Welcome to NetLinx v([0-9.]+)", b);
+      #{ ok: nl.connected && b.contains("Welcome to NetLinx"),
+         version: if m.len() > 1 { m[1] } else { "unknown" },
+         open: s.contains("Local devices for system") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AMX NetLinx controller Telnet service exposed"
+        description: "The Telnet service greeted the scanner with a NetLinx banner: an AMX NetLinx controller is reachable over Telnet."
+        remediation: "Restrict Telnet access to the controller to trusted hosts with a firewall and set a password on the Telnet interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NetLinx firmware version {{v.version}}; show system answered without password: {{v.open}}"
