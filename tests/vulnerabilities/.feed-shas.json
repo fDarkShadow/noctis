@@ -1199,6 +1199,7 @@
   "general/echo-service-udp.yaml": "baa3893309b66ab80e1cbb1c0ce1d00293359c51d9e41cef8c724d3b17da69d7",
   "general/egd-service.yaml": "28a665f9354ffbb6d8be2e7bc55e43606bdff7631256bf171a01809ae002b394",
   "general/elasticsearch-unauth.yaml": "fb26dc55e1d3807ca126a1d1204f7502fe19a9d5401bd32ef3e1635770689e64",
+  "general/enip-detect.yaml": "28283e8e470ec31a52f9d0a28c856c4ffb414105aa06e868aeb3b75d9474ea10",
   "general/epmd-detect.yaml": "277af2c2084c2afee1402a62bded2a3df876af4948d9aed1e109ce38a6913ed9",
   "general/etcd-unauth.yaml": "123610c13ea58d980ecf5c840fd46d8ef5234b3bc5a22649b684b3faa60e0c16",
   "general/exposed-paths.yaml": "0f174e64569838f37c4969eb74bdec0e0e2f97a48d438e14b49211f1d358d6ba",
