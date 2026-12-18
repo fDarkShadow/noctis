@@ -1860,6 +1860,7 @@ group "default" {
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
     "manageengine-secmgr-store-mock",
+    "manageengine-servicedesk-plus-detect-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
@@ -20384,6 +20385,15 @@ target "manageengine-secmgr-store-mock" {
   context    = "../docker/manageengine-secmgr-store-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-secmgr-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-servicedesk-plus-detect-mock" {
+  name       = "manageengine-servicedesk-plus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-servicedesk-plus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-servicedesk-plus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

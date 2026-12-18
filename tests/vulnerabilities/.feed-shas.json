@@ -1999,6 +1999,7 @@
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "3c4cbfd0209c2d470bef3a4f68c505b6db3db577555d0097bccae751166d84d9",
   "manageengine/manageengine-sdp-filedownload-traversal.yaml": "1cc8cd86aa3da44659436ac2b78873c9ee74193c3891a23d583b66b187156a9e",
   "manageengine/manageengine-security-manager-plus-store-traversal.yaml": "640df2c71085eecffdf66df9dc483c6211d56ffabec89c32f18c22fba9f4945c",
+  "manageengine/manageengine-servicedesk-plus-detect.yaml": "5801454063ba2706211ed3090504b7eefe357355538b473d642ea1aa35a475d0",
   "manageengine/netflow-analyzer-file-download.yaml": "a3ac51b80a4405456f4077e63efe7de22f90871dd06b3a5fffefed4c633cf4c9",
   "manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration.yaml": "7222bbde8e45cb35f265b67ec79338ee8497ed63d1b73d89656e96b15331f929",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",

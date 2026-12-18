@@ -5729,6 +5729,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-secmgr-store-mock
 - manageengine/manageengine-security-manager-plus-store-traversal
 
+## manageengine-servicedesk-plus-detect-mock
+- manageengine/manageengine-servicedesk-plus-detect
+
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
