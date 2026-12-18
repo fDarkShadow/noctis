@@ -556,6 +556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
 
+## asterisk-guest-mock
+- asterisk/asterisk-sip-guest-access
+
 ## astium-mock
 - astium/CVE-2013-10043
 
@@ -5517,6 +5520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## net2ftp-errormessage-xss-mock
+- net2ftp/login-small-errormessage-xss
+
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
@@ -7955,6 +7961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siteengine-mock
 - siteengine/CVE-2010-4357
+
+## siteframe-search-xss-mock
+- siteframe/siteframe-search-xss
 
 ## sitemagic-smtpl-traversal-mock
 - sitemagic-cms/sitemagic-smtpl-traversal

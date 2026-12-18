@@ -179,6 +179,7 @@ group "default" {
     "aspupload-mock",
     "assesi-cms-mock",
     "asterisk-2536-mock",
+    "asterisk-guest-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-1437-mock",
@@ -1787,6 +1788,7 @@ group "default" {
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
+    "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
@@ -2575,6 +2577,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "siteframe-search-xss-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
@@ -5048,6 +5051,14 @@ target "asterisk-2536-mock" {
   context    = "../docker/asterisk-2536-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asterisk-2536-mock:${variant}"]
+}
+
+target "asterisk-guest-mock" {
+  name       = "asterisk-guest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asterisk-guest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asterisk-guest-mock:${variant}"]
 }
 
 target "astium-mock" {
@@ -19447,6 +19458,15 @@ target "nessus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "net2ftp-errormessage-xss-mock" {
+  name       = "net2ftp-errormessage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net2ftp-errormessage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net2ftp-errormessage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "net2ftp-mock" {
   name       = "net2ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26496,6 +26516,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siteframe-search-xss-mock" {
+  name       = "siteframe-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteframe-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteframe-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
