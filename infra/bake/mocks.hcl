@@ -1806,6 +1806,7 @@ group "default" {
     "magento-local-xml-mock",
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
+    "magic-airmusic-detect-mock",
     "magicinfo-mock",
     "magmi-download-file-mock",
     "magmi-mock",
@@ -19887,6 +19888,15 @@ target "magento-xmlrpc-xxe-mock" {
   context    = "../docker/magento-xmlrpc-xxe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magento-xmlrpc-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magic-airmusic-detect-mock" {
+  name       = "magic-airmusic-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magic-airmusic-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magic-airmusic-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
