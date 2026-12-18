@@ -1,0 +1,10 @@
+---
+- name: "afp-dsi-getstatus-detection — AFP server information disclosure"
+  hosts: afp_detect
+  gather_facts: false
+  vars:
+    cve_id: "afp-dsi-getstatus-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apple-afp/afp-dsi-getstatus-detection.yaml"
+  roles:
+    - common_docker

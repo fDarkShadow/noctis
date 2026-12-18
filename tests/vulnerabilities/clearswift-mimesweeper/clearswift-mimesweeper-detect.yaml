@@ -1,0 +1,72 @@
+# Clearswift MIMEsweeper for SMTP manager console detection — no CVE
+#
+# The web console of Clearswift MIMEsweeper for SMTP serves its logon page at
+# /MSWSMTP/Common/Authentication/Logon.aspx; the page carries the product name and the
+# "infoTimeout_persistant" session script marker.
+#
+# Detection (QoD 70): the logon page must answer HTTP 200 and contain both
+# "MIMEsweeper Manager" and "infoTimeout_persistant".
+#
+# Ported from OpenVAS/Greenbone NVT clearswift_mimesweeper_smtp_detect.nasl (GPL-2.0-only).
+# Difference: the reference skips servers that cannot host ASP; this feed needs no such
+# pre-check (a non-ASP server cannot return the page), and it requires a 200 status.
+uid: b7e88fda-65b5-48da-8abd-f56b02d3ea2a
+name: "Clearswift MIMEsweeper manager console exposed"
+description: |
+  The web console of Clearswift MIMEsweeper for SMTP, the mail content security gateway, is
+  reachable from the scanner. Its logon page is served without authentication, so the
+  console is exposed to anyone who can reach the port and should be limited to
+  administration networks.
+
+  The test requests the console logon page /MSWSMTP/Common/Authentication/Logon.aspx and
+  reports the product when the reply is HTTP 200 and carries both the "MIMEsweeper Manager"
+  title and the session script marker "infoTimeout_persistant". Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [clearswift, mimesweeper, smtp, mail-gateway, console, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.clearswift.com/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/MSWSMTP/Common/Authentication/Logon.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    code: |
+      let body = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ hit: r.status == 200 && body.contains("MIMEsweeper Manager") && body.contains("infoTimeout_persistant") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Clearswift MIMEsweeper manager console exposed"
+        description: "The console logon page of Clearswift MIMEsweeper for SMTP is served."
+        remediation: "Restrict access to the MIMEsweeper manager console to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "/MSWSMTP/Common/Authentication/Logon.aspx answered 200 with the MIMEsweeper Manager page markers"
+      stop: true
