@@ -1,0 +1,10 @@
+---
+- name: "novell-zenworks-control-center-detect — Novell ZENworks Control Center web interface detection"
+  hosts: zencc_detect
+  gather_facts: false
+  vars:
+    cve_id: "novell-zenworks-control-center-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-zenworks/novell-zenworks-control-center-detect.yaml"
+  roles:
+    - common_docker
