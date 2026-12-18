@@ -4191,6 +4191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-sametime-4747-mock
 - ibm-sametime/CVE-2014-4747
 
+## ibm-sametime-detect-mock
+- ibm-sametime/ibm-sametime-detect
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
