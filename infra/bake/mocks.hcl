@@ -1925,6 +1925,7 @@ group "default" {
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
     "microfocus-smg-detect-mock",
+    "microsoft-exchange-owa-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -20980,6 +20981,15 @@ target "microfocus-smg-detect-mock" {
   context    = "../docker/microfocus-smg-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microfocus-smg-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-exchange-owa-detect-mock" {
+  name       = "microsoft-exchange-owa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-exchange-owa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-exchange-owa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

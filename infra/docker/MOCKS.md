@@ -5925,6 +5925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microfocus-smg-detect-mock
 - microfocus-smg/microfocus-smg-detect
 
+## microsoft-exchange-owa-detect-mock
+- exchange/microsoft-exchange-owa-detect
+
 ## microsoft-httpsys-1635-mock
 - microsoft-httpsys/CVE-2015-1635
 
