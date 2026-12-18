@@ -1206,6 +1206,7 @@ group "default" {
     "graphite-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
+    "graylog-detect-mock",
     "green-packet-router-mock",
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
@@ -14449,6 +14450,15 @@ target "graylog-default-credentials-mock" {
   context    = "../docker/graylog-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/graylog-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "graylog-detect-mock" {
+  name       = "graylog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/graylog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/graylog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
