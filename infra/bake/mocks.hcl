@@ -457,6 +457,7 @@ group "default" {
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
     "cloudera-manager-config-mock",
+    "cloudflare-trace-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -7578,6 +7579,15 @@ target "cloudera-manager-config-mock" {
   context    = "../docker/cloudera-manager-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cloudera-manager-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudflare-trace-mock" {
+  name       = "cloudflare-trace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudflare-trace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudflare-trace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
