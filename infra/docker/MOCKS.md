@@ -6985,6 +6985,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phreebooks-language-lfi-mock
 - phreebooks/phreebooks-language-lfi
 
+## phreebooks-soap-db-lfi-mock
+- phreebooks/phreebooks-soap-db-lfi
+
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
