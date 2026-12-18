@@ -1,0 +1,135 @@
+# CODESYS runtime service detection (TCP 1200 / 1217 / 2455 / 11740)
+#
+# CODESYS is a PLC programming and runtime system. The runtime listens on a TCP port for the programming tool: version 2
+# runtimes (ports 1200, 2455) and version 3 runtimes (ports 1217, 11740) each answer a short binary hello frame.
+#
+# Detection (QoD 70, read-only): send the V2 hello (little-endian, then big-endian when it got no reply) and look for a
+# reply of at least 130 bytes starting with bb bb; send the V3 hello and look for a reply of at least 75 bytes starting with
+# 00 01 17 e8. Nothing is read from or written to the PLC program.
+#
+# Ported from OpenVAS/Greenbone NASL gb_codesys_tcp_detect.nasl (GPL-2.0-only); the NASL also decodes the OS name and
+# device details from the reply, which this check does not.
+uid: 26c8d1c2-e0ed-4230-a630-5cf5f3681dda
+name: "CODESYS runtime service detected (TCP)"
+description: |
+  A CODESYS PLC runtime service answers on a TCP port used by the CODESYS programming tool (1200, 1217, 2455 or 11740).
+  An exposed runtime lets anyone on the network talk to the controller.
+
+  This check sends the CODESYS V2 hello frame (little-endian, then big-endian when there is no reply) and the CODESYS V3
+  hello frame, each on its own connection, and reports the service when a reply has the expected header and length (V2: bb bb,
+  at least 130 bytes; V3: 00 01 17 e8, at least 75 bytes). No program or variable of the PLC is read or written.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [codesys, plc, ics, detection]
+services: [codesys]
+ports: [1200, 1217, 2455, 11740]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.codesys.com/"
+# Source: OpenVAS/Greenbone NASL gb_codesys_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-leres
+    action: set_var
+    var_name: leres
+    var_value: {ok: false}
+
+  - id: init-beres
+    action: set_var
+    var_name: beres
+    var_value: {ok: false}
+
+  - id: init-v3res
+    action: set_var
+    var_name: v3res
+    var_value: {ok: false}
+
+  - id: init-le
+    action: set_var
+    var_name: le
+    var_value: {connected: false}
+
+  - id: init-be
+    action: set_var
+    var_name: be
+    var_value: {connected: false}
+
+  - id: init-v3
+    action: set_var
+    var_name: v3
+    var_value: {connected: false}
+
+  - id: hello-le
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "bbbb0100000001"
+    store_as: le
+
+  - id: parse-le
+    action: script
+    condition: "le.connected == true"
+    store_as: leres
+    code: |
+      let h = if type_of(le.response_hex) == "string" { tolower(le.response_hex) } else { "" };
+      #{ ok: h.len() >= 260 && h.starts_with("bbbb") }
+
+  - id: hello-be
+    action: tcp_dialogue
+    condition: "le.connected == true && leres.ok != true"
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "bbbb0100000101"
+    store_as: be
+
+  - id: parse-be
+    action: script
+    condition: "be.connected == true"
+    store_as: beres
+    code: |
+      let h = if type_of(be.response_hex) == "string" { tolower(be.response_hex) } else { "" };
+      #{ ok: h.len() >= 260 && h.starts_with("bbbb") }
+
+  - id: hello-v3
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "000117e824000000c56b400300432ddc000000002ddf7f000001830102c2000400000000"
+    store_as: v3
+
+  - id: parse-v3
+    action: script
+    condition: "v3.connected == true"
+    store_as: v3res
+    code: |
+      let h = if type_of(v3.response_hex) == "string" { tolower(v3.response_hex) } else { "" };
+      #{ ok: h.len() >= 150 && h.starts_with("000117e8") }
+
+  - id: verdict
+    action: script
+    store_as: verdict
+    code: |
+      let a = leres.ok == true;
+      let b = beres.ok == true;
+      let c = v3res.ok == true;
+      #{ ok: a || b || c, version: if a || b { "2" } else { "3" } }
+
+  - id: report
+    action: match
+    source: verdict.ok
+    pattern: "^true$"
+    condition: "verdict.ok == true"
+    on_match:
+      finding:
+        title: "CODESYS runtime service detected (TCP)"
+        description: "The TCP service answered the CODESYS hello frame with a protocol V{{verdict.version}} reply, so a CODESYS PLC runtime is reachable from the network."
+        remediation: "Do not expose the CODESYS runtime ports to untrusted networks: firewall the PLC and reach it through a VPN or an industrial DMZ."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "CODESYS protocol V{{verdict.version}} hello reply received"
