@@ -102,6 +102,7 @@ group "default" {
     "alt-n-webadmin-login-wdm-mock",
     "alt-n-webadmin-mock",
     "alya-cgi-backdoor-mock",
+    "amanda-udp-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
@@ -4413,6 +4414,14 @@ target "alya-cgi-backdoor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alya-cgi-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amanda-udp-mock" {
+  name       = "amanda-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amanda-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amanda-udp-mock:${variant}"]
 }
 
 target "amcrest-12984-mock" {
