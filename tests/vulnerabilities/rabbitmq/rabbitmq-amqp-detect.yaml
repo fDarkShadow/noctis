@@ -1,0 +1,72 @@
+# RabbitMQ server detection over AMQP (no CVE)
+#
+# A RabbitMQ broker answers the AMQP 0-9-1 protocol header with a Connection.Start frame whose server-properties table
+# carries the fields "product" (RabbitMQ) and "version" (the release).
+#
+# Detection (QoD 70, read-only): send the 8-byte protocol header "AMQP" 00 00 09 01 (version 0-9-1, which needs no
+# SASL exchange) and require a reply whose server-properties table holds product = RabbitMQ. The release is read from
+# the "version" field of the same table. The connection is closed without authenticating.
+#
+# Ported from OpenVAS/Greenbone NASL gb_rabbitmq_amqp_detect.nasl (GPL-2.0-only);
+# the request and the product / version fields are the same as in the original check, read on the raw bytes.
+uid: e3391774-993d-4e12-a93b-220799b14b69
+name: "RabbitMQ server detection (AMQP)"
+description: |
+  A RabbitMQ message broker is reachable on this AMQP port, which exposes the message queue to this network.
+
+  This check sends the AMQP 0-9-1 protocol header and reports the broker when the Connection.Start reply names the
+  product RabbitMQ in its server properties, with the release shown in the same reply. No login is attempted and no
+  message is read or published.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["rabbitmq", "amqp", "broker", "detection", "informational"]
+services: [amqp]
+ports: [5672]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: amqp-hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "414d515000000901"
+    store_as: amqp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(amqp.response_hex) == "string" { tolower(amqp.response_hex) } else { "" };
+      // field name "product", type S, 4-byte length, value "RabbitMQ"
+      let ok = ereg("70726f6475637453[0-9a-f]{8}5261626269744d51", h);
+      let ver = "unknown";
+      let m = eregmatch("76657273696f6e53[0-9a-f]{8}((?:3[0-9]|2e)+)", h);
+      if m.len() >= 2 {
+        let raw = m[1];
+        ver = "";
+        let i = 0;
+        while i + 1 < raw.len() {
+          let b = parse_int(raw.sub_string(i, 2), 16);
+          ver += if b == 46 { "." } else { (b - 48).to_string() };
+          i += 2;
+        }
+      }
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RabbitMQ server detection (AMQP)"
+        description: "The AMQP service answered the protocol header with a Connection.Start frame naming RabbitMQ (version: {{v.version}})."
+        remediation: "Restrict the AMQP port (TCP 5672) to the applications that need the broker with a firewall, and use TLS and non-default credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "AMQP Connection.Start names RabbitMQ, version {{v.version}}"

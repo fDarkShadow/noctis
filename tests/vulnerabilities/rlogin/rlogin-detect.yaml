@@ -1,0 +1,106 @@
+# rlogin service detected (no CVE)
+#
+# A BSD rlogin daemon (default TCP port 513) answers the rlogin start-up sequence of a client with a NUL status byte
+# and then either a "Password:" prompt or, when the client is trusted without password, a login banner / shell.
+#
+# Detection (QoD 70, read-only): open the connection from a reserved source port (rlogind only serves clients bound to
+# 512-1023; this needs root or CAP_NET_BIND_SERVICE in the scanner and otherwise the daemon drops the connection, so the
+# check reports nothing and never a false positive), send NUL + "root" NUL "root" NUL "vt100/9600" NUL and require a
+# reply that starts with the NUL status byte and contains a "Password:" prompt, or a login banner ("Last login: ",
+# "root@..:~#", or "Linux ... SMP"). The first read ends after 500 ms of silence and rlogind may answer late, so the
+# check waits and reads again unless the proof is already there. No password is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_rlogin_detect.nasl (GPL-2.0-only); the start-up sequence and reply markers are
+# the same as in the original check.
+uid: 3e7a91c4-6d28-4b05-a1f3-82c5d9e04b76
+name: "rlogin service detected"
+description: |
+  A BSD rlogin service is reachable on this TCP port. rlogin is a clear-text remote login protocol that relies on source addresses and reserved ports for trust, so it should not be exposed on a network.
+
+  This check opens the connection from a reserved source port, sends the standard rlogin start-up sequence (empty first byte, user names root and root, terminal vt100/9600) and reports the service when the reply starts with the NUL status byte and contains a "Password:" prompt or a login banner. No password is sent.
+cves: []
+category: exposure
+severity: low
+confidence_base: 0.30
+tags: [rlogin, rsh, r-services, login, detection, exposure, cleartext]
+services: [login, rlogin]
+ports: [513]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1282"
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: rlogin
+    port: "{{port}}"
+    tls: false
+    reserved_source_port: true
+    timeout_secs: 10
+    store_as: conn
+
+  # NUL, then "root" NUL "root" NUL "vt100/9600" NUL
+  - id: start
+    action: tcp_send
+    handle: rlogin
+    condition: "conn.connected == true"
+    send_hex: "00726f6f7400726f6f740076743130302f3936303000"
+    timeout_secs: 10
+    store_as: r1
+
+  - id: first-complete
+    action: script
+    condition: "conn.connected == true"
+    store_as: r1_done
+    code: |
+      type_of(r1.response) == "string" && strstr(r1.response, "Password:") != ""
+
+  - id: wait-prompt
+    action: sleep
+    condition: "conn.connected == true && r1_done == false"
+    duration_ms: 2000
+
+  - id: read-more
+    action: tcp_send
+    handle: rlogin
+    condition: "conn.connected == true && r1_done == false"
+    send: ""
+    timeout_secs: 10
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: rlogin
+
+  - id: verdict
+    action: script
+    condition: "conn.connected == true"
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(r1.response_hex) == "string" && r1.response_hex != "" { h = r1.response_hex; }
+      else if r1_done == false && type_of(r2.response_hex) == "string" { h = r2.response_hex; }
+      let out = "";
+      if type_of(r1.response) == "string" { out += r1.response; }
+      if r1_done == false && type_of(r2.response) == "string" { out += "\n" + r2.response; }
+      let kind = "";
+      if substr(h, 0, 1) == "00" {
+        if strstr(out, "Password:") != "" { kind = "password prompt"; }
+        else if (strstr(out, "root@") != "" && strstr(out, ":~#") != "") || strstr(out, "Last login: ") != "" || (strstr(out, "Linux") != "" && strstr(out, " SMP") != "") { kind = "login banner without password"; }
+      }
+      #{ ok: kind != "", kind: kind }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "conn.connected == true && v.ok"
+    on_match:
+      finding:
+        title: "rlogin service detected"
+        description: "The TCP service answered the rlogin start-up sequence with a NUL status byte followed by a password prompt or a login banner, so a BSD rlogin daemon is reachable. rlogin sends credentials and session data in clear text."
+        remediation: "Disable the rlogin daemon and use SSH instead; if it must stay, restrict the port to trusted hosts with a firewall and remove .rhosts and hosts.equiv trust entries."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "rlogin reply: {{v.kind}}"

@@ -1,0 +1,94 @@
+# Basho Riak protocol buffers service detection (no CVE)
+#
+# Riak's protocol buffers interface (TCP 8087 by default) answers an RpbPingReq with an RpbPingResp and an
+# RpbGetServerInfoReq with the node name ("riak@host") and the server version.
+#
+# Detection (QoD 70, read-only): send the ping request (00 00 00 01 01) and the server-info request
+# (00 00 00 01 07) on one connection. The reply must start with the ping response frame (00 00 00 01 02), followed by
+# a server-info response frame (message code 8) whose length matches the bytes received and that carries the node
+# name "riak@". The server version is read from the frame. Only two small protocol requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_riak_detect.nasl (GPL-2.0-only);
+# improvements: both requests go out in one exchange, the ping response must be exactly the expected frame and the
+# length prefix of the server-info frame must match the received bytes.
+uid: a811e3f8-1b61-4948-b7d0-b9f6e6b10855
+name: "Basho Riak protocol buffers service detection"
+description: |
+  Detects the protocol buffers interface of a Basho Riak node, and its version, from the answers to a ping request and
+  a server-info request.
+
+  This check sends both requests on one connection and reports the service when the first answer is the ping response
+  and the second one is a well-formed server-info response naming a riak node. Nothing is written or changed on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [riak, basho, protobuf, nosql, detect]
+services: [riak-pb]
+ports: [8087]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, response_hex: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "00000001010000000107"
+    timeout_secs: 5
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let ok = false;
+      let ver = "unknown";
+      let node = "";
+      if h.len() >= 30 && substr(h, 0, 9) == "0000000102" {
+        let n = u32be(substr(h, 10, 17));
+        let body = substr(h, 18);
+        if n >= 4 && n < 65536 && body.len() == n * 2 && substr(body, 0, 1) == "08" && ereg("^080a..7269616b40", body) {
+          let l = u8(substr(body, 4, 5));
+          if body.len() >= 6 + l * 2 + 4 && substr(body, 2, 3) == "0a" {
+            ok = true;
+            let vo = 6 + l * 2;
+            if substr(body, vo, vo + 1) == "12" {
+              let vl = u8(substr(body, vo + 2, vo + 3));
+              let vh = substr(body, vo + 4, vo + 3 + vl * 2);
+              if vh.len() == vl * 2 && ereg("^((3[0-9])|2e)+$", vh) {
+                ver = "";
+                let i = 0;
+                while i < vh.len() {
+                  let b = substr(vh, i, i + 1);
+                  ver += if b == "2e" { "." } else { substr(b, 1, 1) };
+                  i += 2;
+                }
+              }
+            }
+          }
+        }
+      }
+      #{ ok: ok, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Basho Riak protocol buffers service detection"
+        description: "The service answers the Riak protocol buffers ping and server-info requests (version: {{v.version}})."
+        remediation: "Do not expose the Riak protocol buffers interface to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RpbPingResp followed by an RpbGetServerInfoResp naming a riak node; version {{v.version}}"
+      stop: true
