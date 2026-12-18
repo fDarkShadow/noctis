@@ -1571,6 +1571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-telepresence-server-detect-mock
 - cisco-telepresence/cisco-telepresence-server-detect
 
+## cisco-ucm-http-detect-mock
+- cisco-ucm/cisco-ucm-http-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
