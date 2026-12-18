@@ -2006,6 +2006,7 @@ group "default" {
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
     "oracle-iplanet-mock",
+    "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
@@ -2449,6 +2450,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-search-xss-mock",
     "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
@@ -2593,6 +2595,7 @@ group "default" {
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
+    "snif-path-xss-mock",
     "snif-version-mock",
     "snipegallery-mock",
     "snipsnap-xss-mock",
@@ -21394,6 +21397,15 @@ target "oracle-iplanet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-isqlplus-xss-mock" {
+  name       = "oracle-isqlplus-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-isqlplus-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-isqlplus-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-jsp-mock" {
   name       = "oracle-jsp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25358,6 +25370,15 @@ target "sambar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sambar-search-xss-mock" {
+  name       = "sambar-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sambar-sysadmin-mock" {
   name       = "sambar-sysadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26639,6 +26660,15 @@ target "snapstream-pvs-mock" {
   context    = "../docker/snapstream-pvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snapstream-pvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snif-path-xss-mock" {
+  name       = "snif-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snif-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snif-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

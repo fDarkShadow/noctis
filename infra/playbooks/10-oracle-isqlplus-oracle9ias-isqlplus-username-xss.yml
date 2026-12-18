@@ -1,0 +1,10 @@
+---
+- name: "oracle9ias-isqlplus-username-xss — Oracle iSQL*Plus username parameter reflected XSS"
+  hosts: oracle_isqlplus_xss
+  gather_facts: false
+  vars:
+    cve_id: "oracle9ias-isqlplus-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-isqlplus/oracle9ias-isqlplus-username-xss.yaml"
+  roles:
+    - common_docker

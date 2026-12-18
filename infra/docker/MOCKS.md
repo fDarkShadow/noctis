@@ -6196,6 +6196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
+## oracle-isqlplus-xss-mock
+- oracle-isqlplus/oracle9ias-isqlplus-username-xss
+
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
@@ -7567,6 +7570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
+## sambar-search-xss-mock
+- sambar/sambar-search-results-xss
+
 ## sambar-sysadmin-mock
 - sambar/sysadmin-area-present
 
@@ -8010,6 +8016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## snif-path-xss-mock
+- snif/snif-index-path-xss
 
 ## snif-version-mock
 - snif/snif-index-version-file-disclosure
