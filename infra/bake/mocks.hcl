@@ -2134,6 +2134,7 @@ group "default" {
     "netis-backdoor-mock",
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
+    "netlinx-telnet-detect-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
@@ -22857,6 +22858,14 @@ target "netjukebox-message-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netjukebox-message-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netlinx-telnet-detect-mock" {
+  name       = "netlinx-telnet-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netlinx-telnet-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netlinx-telnet-detect-mock:${variant}"]
 }
 
 target "netmaster-modem-snmp-mock" {
