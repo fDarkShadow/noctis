@@ -494,6 +494,7 @@ group "default" {
     "cisco-ise-mock",
     "cisco-mse-detect-mock",
     "cisco-pi-health-monitor-mock",
+    "cisco-pis-http-detect-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-collaboration-detect-mock",
@@ -524,6 +525,7 @@ group "default" {
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
+    "clamav-detect-mock",
     "clamav-scan-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
@@ -634,6 +636,7 @@ group "default" {
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
+    "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
@@ -8028,6 +8031,15 @@ target "cisco-pi-health-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-pis-http-detect-mock" {
+  name       = "cisco-pis-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pis-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pis-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-pix-pfm-mock" {
   name       = "cisco-pix-pfm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8293,6 +8305,14 @@ target "ckeditor-posteddata-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ckeditor-posteddata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clamav-detect-mock" {
+  name       = "clamav-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clamav-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clamav-detect-mock:${variant}"]
 }
 
 target "clamav-scan-mock" {
@@ -9279,6 +9299,15 @@ target "crestron-airmedia-3929-mock" {
   context    = "../docker/crestron-airmedia-3929-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crestron-airmedia-3929-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crestron-airmedia-detection-mock" {
+  name       = "crestron-airmedia-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crestron-airmedia-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crestron-airmedia-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

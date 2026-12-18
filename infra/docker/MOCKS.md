@@ -1525,6 +1525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
+## cisco-pis-http-detect-mock
+- cisco-prime-infrastructure/cisco-pis-http-detect
+
 ## cisco-pix-pfm-mock
 - cisco-pix-pfm/CVE-1999-0158
 
@@ -1616,6 +1619,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
+
+## clamav-detect-mock
+- clamav/clamav-clamd-detect
 
 ## clamav-scan-mock
 - clamav/clamav-scan-command-file-disclosure
@@ -1950,6 +1956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
+
+## crestron-airmedia-detection-mock
+- crestron-airmedia/crestron-airmedia-detection
 
 ## crestron-airmedia-mock
 - crestron-airmedia/CVE-2016-5639
