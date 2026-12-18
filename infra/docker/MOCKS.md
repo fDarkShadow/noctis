@@ -3510,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## garrettcom-getsysteminformation-mock
 - garrettcom/garrettcom-getsysteminformation-auth-bypass
 
+## gate-one-detect-mock
+- gate-one/gate-one-detect
+
 ## gate-one-mock
 - gate-one/CVE-2020-35736
 
