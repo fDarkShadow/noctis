@@ -1,0 +1,106 @@
+# Discourse detection — no CVE
+#
+# Discourse (Ruby discussion platform) is served from the web root or from a forum
+# sub-directory. Its pages carry Discourse meta tags (discourse_theme_key, discourse_theme_id,
+# discourse_current_homepage, generator "Discourse x.y"), the "Powered by Discourse" footer or
+# the Discourse.start() bootstrap script; its 500 error page has a fixed text.
+#
+# Detection (QoD 70): for each of "", /forum, /forums and /community, GET {dir}/ must be a 200
+# page carrying one of those markers (or the Discourse 500 error page), or GET {dir}/login must be
+# a 200 page with the Discourse generator tag. The version is read from the generator tag.
+#
+# Ported from OpenVAS/Greenbone NVT gb_discourse_http_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's extra CGI directories are not enumerated and the scan stops at the
+# first match.
+uid: 83f55842-904b-4625-9c40-0c536805560f
+name: "Discourse forum detected"
+description: |
+  Discourse, an open-source discussion platform, is reachable from the scanner. Its pages carry
+  Discourse meta tags, footer text or bootstrap scripts, which identifies the product (and
+  usually its version) and shows that the application is exposed to this network.
+
+  For the web root and the /forum, /forums and /community directories the test sends GET requests
+  for the home page and for /login, and reports the application when a 200 reply carries one of
+  the Discourse markers (or the home page is the Discourse 500 error page). Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [discourse, forum, ruby, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.discourse.org/"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/forums", "/community"]
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe-home
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: probe-login
+    action: http_request
+    method: GET
+    path: "{{dir}}/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: login
+
+  - id: verdict
+    action: script
+    code: |
+      let h = if type_of(home.body) == "string" { home.body } else { "" };
+      let l = if type_of(login.body) == "string" { login.body } else { "" };
+      let gen = "<meta name=\"generator\" content=\"Discourse";
+      let home_ok = home.status == 200 && (h.contains("<meta name=\"discourse_theme_key\"")
+        || h.contains("<meta name=\"discourse_theme_id\"")
+        || h.contains("<meta name=\"discourse_current_homepage\"")
+        || h.contains(gen)
+        || h.contains("<p>Powered by <a href=\"https://www.discourse.org\">Discourse</a>")
+        || h.contains("<script>Discourse._registerPluginCode")
+        || h.contains("Discourse.start();"));
+      let err_ok = home.status == 500 && h.contains("<title>Oops - Error 500</title>") && h.contains("<h1>Oops</h1>")
+        && h.contains("<p>The software powering this discussion forum encountered an unexpected problem. We apologize for the inconvenience.</p>");
+      let login_ok = login.status == 200 && l.contains(gen);
+      let v = eregmatch("content=\"Discourse ([0-9.]+)", h);
+      if v.len() < 2 { v = eregmatch("content=\"Discourse ([0-9.]+)", l); }
+      let ver = if v.len() >= 2 { v[1] } else { "unknown" };
+      #{ hit: home_ok || err_ok || login_ok, version: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Discourse forum detected"
+        description: "{{dir}}/ answered with Discourse markers (version: {{res.version}}): the Discourse application is reachable."
+        remediation: "Restrict access to the Discourse application to the users who need it and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Discourse markers found under '{{dir}}/' on port {{port}}, version {{res.version}}"
+      stop: true
