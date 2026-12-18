@@ -1,0 +1,10 @@
+---
+- name: "sendio-http-detect — Sendio email protection web interface detected"
+  hosts: sendio_detect
+  gather_facts: false
+  vars:
+    cve_id: "sendio-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sendio/sendio-http-detect.yaml"
+  roles:
+    - common_docker
