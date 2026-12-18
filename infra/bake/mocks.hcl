@@ -2469,6 +2469,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "perl-http-detect-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
@@ -2702,6 +2703,7 @@ group "default" {
     "primefaces-1000486-mock",
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
+    "proconos-detect-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -25893,6 +25895,15 @@ target "peplink-balance-mock" {
   tags       = ["noctis/peplink-balance-mock:${variant}"]
 }
 
+target "perl-http-detect-mock" {
+  name       = "perl-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/perl-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/perl-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "petite-annonce-moteur-prix-xss-mock" {
   name       = "petite-annonce-moteur-prix-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27977,6 +27988,14 @@ target "prochatrooms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prochatrooms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "proconos-detect-mock" {
+  name       = "proconos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proconos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proconos-detect-mock:${variant}"]
 }
 
 target "proftpd-backdoor-mock" {
