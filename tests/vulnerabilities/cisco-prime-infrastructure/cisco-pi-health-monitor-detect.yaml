@@ -7,7 +7,7 @@
 # "Health Monitor Login Page". The version is read from the productVersion element when present. Control: a random
 # absent .jsp page must not return the login page (a server answering every path with it is not reported). The
 # Health Monitor is normally served over HTTPS but a port found on 8082 may be reported as plain http: when the first
-# request gets no HTTP answer, the same request is retried with the other scheme. At most three GET requests are
+# request gets no HTTP answer (or a 400, as plain HTTP to a TLS port often draws), the same request is retried with the other scheme. At most three GET requests are
 # sent, nothing else.
 #
 # Ported from OpenVAS/Greenbone NASL gb_cisco_pis_health_monitor_webgui_detect.nasl (GPL-2.0-only);
@@ -65,7 +65,7 @@ steps:
   - id: flip-scheme
     action: script
     store_as: scheme
-    condition: "r.status == 0"
+    condition: "r.status == 0 || r.status == 400"
     code: |
       if scheme == "https" { "http" } else { "https" }
 
@@ -77,7 +77,7 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 10
-    condition: "r.status == 0"
+    condition: "r.status == 0 || r.status == 400"
     store_as: r
 
   - id: control
