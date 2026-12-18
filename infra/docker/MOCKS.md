@@ -2273,6 +2273,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dhcart-mock
 - dhcart/CVE-2008-6297
 
+## dhcp-detect-mock
+- general/dhcp-server-detect
+
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
 
@@ -4128,6 +4131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## huawei-vrp-telnet-mock
 - huawei-vrp/huawei-vrp-telnet-default-credentials
 
+## hudson-autodiscovery-detect-mock
+- hudson/hudson-autodiscovery-detect
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
@@ -4136,6 +4142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hughes-modem-mock
 - hughes-satellite-modem/CVE-2016-9497
+
+## humax-gateway-detect-mock
+- humax/humax-gateway-detect
 
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download

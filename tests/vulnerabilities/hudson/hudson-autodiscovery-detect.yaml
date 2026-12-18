@@ -1,0 +1,57 @@
+# Hudson CI auto-discovery (UDP 33848) detection
+#
+# Backlog issue #5958. Source NVT: OpenVAS/Greenbone gb_hudson_udp_detect.nasl (GPL-2.0-only). Same probe (one newline
+# datagram to UDP 33848) and same acceptance rule: the reply carries "<hudson><" and no "<server-id>" element (that one
+# marks a Jenkins server, which answers the same probe with its own XML).
+uid: 2879562b-a2d2-4637-b67b-5669f40272b0
+name: "Hudson CI auto-discovery service detection (UDP)"
+description: |
+  Sends a single newline datagram to the Hudson CI auto-discovery port (UDP 33848) and reports the service when the
+  reply is the Hudson XML document ("<hudson><" ...) without a "<server-id>" element, which a Jenkins server adds.
+  The version element of the reply is added to the finding when present. No reply, another reply or a Jenkins reply
+  is not reported. Nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [hudson, ci, auto-discovery, udp, detection, service-detection]
+services: [hudson-autodiscovery]
+ports: [33848]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://hudson-ci.org/"
+
+steps:
+  - id: probe
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "0a"
+    timeout_secs: 5
+    store_as: hu
+
+  - id: verdict
+    action: script
+    code: |
+      let r = "";
+      if type_of(hu.response) == "string" { r = hu.response; }
+      let v = "unknown";
+      let m = eregmatch("<version>([0-9.]+)</version>", r);
+      if m.len() >= 2 { v = m[1]; }
+      #{ ok: hu.responded == true && r.contains("<hudson><") && !r.contains("<server-id>"), version: v }
+    store_as: vd
+
+  - id: report
+    action: match
+    source: vd.ok
+    pattern: "^true$"
+    condition: "vd.ok"
+    on_match:
+      stop: true
+      finding:
+        title: "Hudson CI auto-discovery service detected"
+        description: "The UDP port answered the auto-discovery probe with the Hudson XML document, which shows that a Hudson CI server announces itself on the network."
+        remediation: "Disable the Hudson UDP auto-discovery (set the hudson.udp system property to -1) or restrict UDP port 33848 to the hosts that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Hudson auto-discovery reply, version {{vd.version}}: {{hu.response}}"

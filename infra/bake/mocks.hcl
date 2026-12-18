@@ -740,6 +740,7 @@ group "default" {
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
+    "dhcp-detect-mock",
     "dialup-admin-detect-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
@@ -1334,9 +1335,11 @@ group "default" {
     "huawei-ibmc-detect-mock",
     "huawei-vrp-http-detect-mock",
     "huawei-vrp-telnet-mock",
+    "hudson-autodiscovery-detect-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
+    "humax-gateway-detect-mock",
     "humax-hg100r-mock",
     "hybris-mock",
     "hyperip-detect-mock",
@@ -10317,6 +10320,14 @@ target "dhcart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dhcp-detect-mock" {
+  name       = "dhcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dhcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dhcp-detect-mock:${variant}"]
+}
+
 target "dialup-admin-detect-mock" {
   name       = "dialup-admin-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15625,6 +15636,14 @@ target "huawei-vrp-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hudson-autodiscovery-detect-mock" {
+  name       = "hudson-autodiscovery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hudson-autodiscovery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hudson-autodiscovery-detect-mock:${variant}"]
+}
+
 target "hudson-groovy-console-mock" {
   name       = "hudson-groovy-console-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15649,6 +15668,15 @@ target "hughes-modem-mock" {
   context    = "../docker/hughes-modem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hughes-modem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "humax-gateway-detect-mock" {
+  name       = "humax-gateway-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/humax-gateway-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/humax-gateway-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
