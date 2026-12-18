@@ -3075,6 +3075,7 @@ group "default" {
     "webtitan-mock",
     "webtrees-100006-mock",
     "webui-mock",
+    "webwasher-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
@@ -30963,6 +30964,15 @@ target "webui-mock" {
   context    = "../docker/webui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webwasher-mock" {
+  name       = "webwasher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webwasher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webwasher-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

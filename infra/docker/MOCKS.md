@@ -9502,6 +9502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webui-mock
 - webui/webui-mainfile-logon-rce
 
+## webwasher-mock
+- webwasher/webwasher-conf-xss
+
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
