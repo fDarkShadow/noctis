@@ -3,7 +3,8 @@
 
 OVPN_MODE:
   vuln     answers the framed hard-reset client packet with a hard-reset server reply acknowledging packet 0
-  v1       same with the V1 opcode (0x28)
+  ack      same with the P_ACK_V1 opcode (0x28)
+  badsid   right opcode and ack but another remote session id (must not be reported)
   badack   hard-reset reply that acknowledges nothing (must not be reported)
   badlen   hard-reset reply whose length prefix does not match the frame (must not be reported)
   echo     sends the request back unchanged (honeypot)
@@ -18,8 +19,8 @@ MODE = os.environ.get("OVPN_MODE", "patched")
 PORT = int(os.environ.get("OVPN_PORT", "1194"))
 
 
-def reply(op=0x40, ack=b"\x01\x00\x00\x00\x00", lie=0):
-    body = bytes([op]) + b"\xaa\xbb\xcc\xdd\x01\x02\x03\x04" + ack + b"\x11\x22\x33\x44\x55\x66\x77\x88\x00\x00\x00\x00"
+def reply(op=0x40, ack=b"\x01\x00\x00\x00\x00", lie=0, sid=b"\x11\x22\x33\x44\x55\x66\x77\x88"):
+    body = bytes([op]) + b"\xaa\xbb\xcc\xdd\x01\x02\x03\x04" + ack + sid + b"\x00\x00\x00\x00"
     return (len(body) + lie).to_bytes(2, "big") + body
 
 
@@ -31,8 +32,10 @@ def handle(c):
             return
         if MODE == "vuln":
             c.sendall(reply())
-        elif MODE == "v1":
+        elif MODE == "ack":
             c.sendall(reply(op=0x28))
+        elif MODE == "badsid":
+            c.sendall(reply(sid=b"\x99" * 8))
         elif MODE == "badack":
             c.sendall(reply(ack=b"\x00\x00\x00\x00\x00"))
         elif MODE == "badlen":

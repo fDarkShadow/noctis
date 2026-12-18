@@ -6,8 +6,8 @@
 #
 # Detection (QoD 70, read-only): send the framed P_CONTROL_HARD_RESET_CLIENT_V2 packet (2-byte length, opcode byte
 # 0x38, 8-byte session id, empty ack list, packet id 0) and require a reply of at least 16 bytes whose length prefix
-# matches the bytes received, whose opcode is a hard-reset server packet (0x40, or 0x28 for the V1 form), and whose
-# ack list holds exactly one acknowledged packet id, 0. No certificate, key or credential is exchanged.
+# matches the bytes received, whose opcode is a hard-reset server packet (0x40, or the P_ACK_V1 opcode 0x28 that the original check also accepts),
+# whose ack list holds exactly one acknowledged packet id, 0, and whose remote session id echoes the one that was sent. No certificate, key or credential is exchanged.
 #
 # Ported from OpenVAS/Greenbone NASL gb_openvpn_detect.nasl (GPL-2.0-only); the request and reply checks are the same
 # as in the original check, plus a length-prefix consistency check so an echo or a truncated frame is not reported.
@@ -47,7 +47,7 @@ steps:
       let ok = false;
       if n >= 16 && u16be(substr(h, 0, 3)) == n - 2 {
         let op = substr(h, 4, 5);
-        ok = (op == "40" || op == "28") && substr(h, 22, 31) == "0100000000";
+        ok = (op == "40" || op == "28") && substr(h, 22, 31) == "0100000000" && strlen(h) >= 48 && substr(h, 32, 47) == "1122334455667788";
       }
       #{ ok: ok, opcode: if n >= 3 { substr(h, 4, 5) } else { "" } }
 
