@@ -692,6 +692,7 @@
   "cwp/cwp-detect.yaml": "f4a0ec3766065452478e633b135c3251dcfb503fa79031b9b1a956bd06ce82cf",
   "cyberpanel/CVE-2024-51567.yaml": "ed3d141f24f66437d47acde448d729ea9eb34dce03fb4d4c3e041905a10712e1",
   "cyberstrong-eshop/CVE-2003-0509.yaml": "d3dc30e6ddf23f30262bcd786ad643bebec7001f98f4e8ab87434b5c505480f8",
+  "cyclades/cyclades-detect.yaml": "44b4eab30f6d59895d77b06849a29bbca85518cc12d4e919c558e237d514ad5b",
   "cyclope/CVE-2012-10047.yaml": "980311fd3055f568e52b615b57c43082efc0f86425cb8f16902112df310e3aa2",
   "cyclope/cyclope-help-lfi.yaml": "5b565ea3793215135e2833d9e4b1dd0642df17ad64781ede082b2ca0712061d4",
   "cyrus-imsp/cyrus-imsp-abook-overflow.yaml": "0f7e9ec742893e9273c854d13adf029fe780dc852e0f409d51345b4679bd9458",

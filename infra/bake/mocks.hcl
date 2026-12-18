@@ -679,6 +679,7 @@ group "default" {
     "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclades-detect-mock",
     "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
@@ -9692,6 +9693,15 @@ target "cyberstrong-eshop-mock" {
   context    = "../docker/cyberstrong-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyclades-detect-mock" {
+  name       = "cyclades-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclades-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclades-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
