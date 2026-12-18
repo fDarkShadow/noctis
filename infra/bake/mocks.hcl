@@ -2779,16 +2779,19 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
+    "reddoxx-web-detect-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -2801,6 +2804,7 @@ group "default" {
     "reos-jobs-lang-lfi-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
+    "reservo-detect-mock",
     "resin-0281-mock",
     "resin-0399-mock",
     "resin-2032-mock",
@@ -28683,6 +28687,15 @@ target "raja-guestbook-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raritan-poweriq-detect-mock" {
+  name       = "raritan-poweriq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raritan-poweriq-mock" {
   name       = "raritan-poweriq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28737,6 +28750,15 @@ target "realty-web-base-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redatam-detect-mock" {
+  name       = "redatam-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redatam-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redatam-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redatam-rpwebutilities-traversal-mock" {
   name       = "redatam-rpwebutilities-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28770,6 +28792,15 @@ target "reddoxx-traversal-mock" {
   context    = "../docker/reddoxx-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-web-detect-mock" {
+  name       = "reddoxx-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28875,6 +28906,15 @@ target "reservo-5705-mock" {
   context    = "../docker/reservo-5705-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reservo-5705-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reservo-detect-mock" {
+  name       = "reservo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reservo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reservo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

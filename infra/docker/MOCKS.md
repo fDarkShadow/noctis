@@ -8547,6 +8547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
+## raritan-poweriq-detect-mock
+- raritan-poweriq/raritan-poweriq-detect
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
@@ -8567,6 +8570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## redatam-detect-mock
+- redatam/redatam-detect
+
 ## redatam-rpwebutilities-traversal-mock
 - redatam/redatam-rpwebutilities-traversal
 
@@ -8580,6 +8586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reddoxx-traversal-mock
 - reddoxx/reddoxx-download-file-read
+
+## reddoxx-web-detect-mock
+- reddoxx/reddoxx-web-detect
 
 ## redis-mock
 - general/redis-unauthenticated
@@ -8625,6 +8634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
+
+## reservo-detect-mock
+- reservo/reservo-detect
 
 ## resin-0281-mock
 - resin/CVE-2004-0281
