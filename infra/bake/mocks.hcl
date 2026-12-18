@@ -1697,6 +1697,7 @@ group "default" {
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
+    "lantronix-detect-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "lantronix-webmanager-noauth-mock",
@@ -18898,6 +18899,15 @@ target "lanproxy-mock" {
   context    = "../docker/lanproxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lanproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-detect-mock" {
+  name       = "lantronix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
