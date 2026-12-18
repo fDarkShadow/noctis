@@ -598,6 +598,7 @@ group "default" {
     "dbman-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
+    "dd-wrt-info-live-mock",
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
@@ -8798,6 +8799,15 @@ target "dcshop-mock" {
   context    = "../docker/dcshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dcshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dd-wrt-info-live-mock" {
+  name       = "dd-wrt-info-live-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dd-wrt-info-live-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dd-wrt-info-live-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
