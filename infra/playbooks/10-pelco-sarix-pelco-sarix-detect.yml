@@ -1,0 +1,10 @@
+---
+- name: "pelco-sarix-detect — Schneider Electric Pelco Sarix IP camera web interface detection"
+  hosts: sax_detect
+  gather_facts: false
+  vars:
+    cve_id: "pelco-sarix-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pelco-sarix/pelco-sarix-detect.yaml"
+  roles:
+    - common_docker
