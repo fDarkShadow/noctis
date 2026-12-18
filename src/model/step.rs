@@ -108,6 +108,15 @@ pub struct Step {
     /// shape their SYN-ACK options after the window of the SYN they answer.
     #[serde(default)]
     pub window: Option<u16>,
+    /// `tcp_syn_ttl`: first / last IP TTL of the sweep (defaults 1 and 30, max 64).
+    #[serde(default)]
+    pub ttl_min: Option<u8>,
+    #[serde(default)]
+    pub ttl_max: Option<u8>,
+    /// `tcp_syn_ttl`: how long to collect ICMP time-exceeded replies after the
+    /// last SYN, in milliseconds (default 3000).
+    #[serde(default)]
+    pub timeout_ms: Option<u64>,
 
     /// `sleep` action: how long to pause, in milliseconds (capped in the runner).
     /// Lets a feed wait between steps (e.g. a write-then-read propagation gap).

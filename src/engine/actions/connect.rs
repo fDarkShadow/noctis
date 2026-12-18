@@ -1,5 +1,5 @@
 use crate::checks::raw_socket::{Conn, OpenResult, SendResult, StartTlsResult};
-use crate::checks::{dialogue, snmp, ssh, synscan, tcp, tls, udp};
+use crate::checks::{dialogue, snmp, ssh, synscan, synttl, tcp, tls, udp};
 use crate::engine::context::Context;
 use crate::engine::finding::{handle_outcome, to_json};
 use crate::error::{NoctisError, Result};
@@ -547,6 +547,54 @@ pub async fn run_tcp_syn(step: &Step, def: &TestDef, ctx: &mut Context) -> Resul
         }
         Err(e) => {
             tracing::warn!(step = %step.id, host = %ctx.target_host, port, "tcp_syn error: {e}");
+            handle_outcome(&step.on_failure, step, def, ctx, None)
+        }
+    }
+}
+
+pub async fn run_tcp_syn_ttl(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> {
+    let port = resolve_port(&step.port, ctx)
+        .or(ctx.target_port)
+        .ok_or_else(|| NoctisError::MissingField {
+            field: "port",
+            action: "tcp_syn_ttl",
+            step: step.id.clone(),
+        })?;
+    let ttl_min = step.ttl_min.unwrap_or(1).clamp(1, synttl::MAX_TTL);
+    let ttl_max = step
+        .ttl_max
+        .unwrap_or(synttl::DEFAULT_TTL_MAX)
+        .clamp(ttl_min, synttl::MAX_TTL);
+    let timeout_ms = step.timeout_ms.unwrap_or(3000);
+
+    match synttl::syn_ttl_sweep(&ctx.target_host, port, ttl_min, ttl_max, timeout_ms).await {
+        Ok(r) => {
+            tracing::debug!(
+                step = %step.id,
+                host = %ctx.target_host,
+                port,
+                state = %r.state,
+                hops = r.hops.len(),
+                "tcp_syn_ttl"
+            );
+            let ran = r.state == "ok";
+            if let Some(key) = &step.store_as {
+                ctx.set(key.clone(), to_json(&r, step, def)?);
+            }
+            if ran {
+                handle_outcome(&step.on_success, step, def, ctx, None)
+            } else {
+                handle_outcome(&step.on_failure, step, def, ctx, None)
+            }
+        }
+        Err(e) => {
+            tracing::warn!(step = %step.id, host = %ctx.target_host, port, "tcp_syn_ttl error: {e}");
+            if let Some(key) = &step.store_as {
+                ctx.set(
+                    key.clone(),
+                    serde_json::json!({"state": "error", "hops": [], "src_port": 0, "duration_ms": 0}),
+                );
+            }
             handle_outcome(&step.on_failure, step, def, ctx, None)
         }
     }
