@@ -10553,6 +10553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
+## vicon-camera-detect-mock
+- vicon/vicon-network-camera-detect
+
 ## vicon-mock
 - vicon/CVE-2018-14019
 
