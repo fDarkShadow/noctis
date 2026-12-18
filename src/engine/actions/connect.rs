@@ -570,7 +570,15 @@ pub async fn run_udp_probe(step: &Step, def: &TestDef, ctx: &mut Context) -> Res
         Vec::new()
     };
 
-    match udp::probe(&ctx.target_host, port, &payload, step.timeout_secs).await {
+    match udp::probe(
+        &ctx.target_host,
+        port,
+        &payload,
+        step.timeout_secs,
+        step.source_port,
+    )
+    .await
+    {
         Ok(r) => {
             tracing::debug!(
                 step = %step.id,

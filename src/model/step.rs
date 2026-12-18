@@ -97,6 +97,13 @@ pub struct Step {
     /// socket falls back to an ephemeral port (see `local_port` in the result).
     #[serde(default)]
     pub reserved_source_port: Option<bool>,
+    /// `udp_probe`: bind the local socket to this UDP source port before
+    /// sending, for services that only answer a client on a fixed port (DHCP
+    /// replies to client port 68, RIP to 520). Ports < 1024 need root or
+    /// CAP_NET_BIND_SERVICE; when the port cannot be bound the probe falls
+    /// back to an ephemeral port (see `local_port` in the result).
+    #[serde(default)]
+    pub source_port: Option<u16>,
     /// `tcp_syn`: TCP window advertised in the SYN (default 64240). Some stacks
     /// shape their SYN-ACK options after the window of the SYN they answer.
     #[serde(default)]

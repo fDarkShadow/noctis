@@ -1221,6 +1221,7 @@ group "default" {
     "graylog-detect-mock",
     "green-packet-router-mock",
     "greenbone-gos-25047-mock",
+    "greenbone-gos-detect-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
@@ -1282,6 +1283,7 @@ group "default" {
     "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-ggw-detect-mock",
     "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
@@ -1302,6 +1304,7 @@ group "default" {
     "hp-smh-4111-mock",
     "hp-smh-mock",
     "hp-web-jetadmin-1857-mock",
+    "hpe-moonshot-provision-manager-detect-mock",
     "hpkp-hsts-on-http-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -14600,6 +14603,15 @@ target "greenbone-gos-25047-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "greenbone-gos-detect-mock" {
+  name       = "greenbone-gos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gos-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "greenbone-gsa-creds-mock" {
   name       = "greenbone-gsa-creds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15147,6 +15159,14 @@ target "hp-data-protector-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-ggw-detect-mock" {
+  name       = "hp-ggw-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ggw-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ggw-detect-mock:${variant}"]
+}
+
 target "hp-ip-console-switch-default-credentials-mock" {
   name       = "hp-ip-console-switch-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15321,6 +15341,15 @@ target "hp-web-jetadmin-1857-mock" {
   context    = "../docker/hp-web-jetadmin-1857-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-web-jetadmin-1857-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hpe-moonshot-provision-manager-detect-mock" {
+  name       = "hpe-moonshot-provision-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpe-moonshot-provision-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpe-moonshot-provision-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
