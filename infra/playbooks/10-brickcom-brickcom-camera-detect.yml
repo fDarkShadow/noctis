@@ -1,0 +1,10 @@
+---
+- name: "brickcom-camera-detect — Brickcom network camera web interface detection"
+  hosts: brick_detect
+  gather_facts: false
+  vars:
+    cve_id: "brickcom-camera-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brickcom/brickcom-camera-detect.yaml"
+  roles:
+    - common_docker

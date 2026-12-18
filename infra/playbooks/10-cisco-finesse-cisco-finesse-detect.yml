@@ -1,0 +1,10 @@
+---
+- name: "cisco-finesse-detect — Cisco Finesse web interface detection"
+  hosts: cfin_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-finesse-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-finesse/cisco-finesse-detect.yaml"
+  roles:
+    - common_docker

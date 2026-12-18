@@ -365,6 +365,7 @@ group "default" {
     "breakcalendar-version-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
+    "brickcom-camera-detect-mock",
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
@@ -471,6 +472,8 @@ group "default" {
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
+    "cisco-finesse-detect-mock",
+    "cisco-fmc-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
@@ -6850,6 +6853,15 @@ target "brewthology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "brickcom-camera-detect-mock" {
+  name       = "brickcom-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brickcom-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brickcom-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brickcom-camera-mock" {
   name       = "brickcom-camera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7793,6 +7805,24 @@ target "cisco-esa-detect-mock" {
   context    = "../docker/cisco-esa-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-esa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-finesse-detect-mock" {
+  name       = "cisco-finesse-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-finesse-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-finesse-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-fmc-detect-mock" {
+  name       = "cisco-fmc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-fmc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-fmc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
