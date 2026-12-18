@@ -1559,6 +1559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-smart-install/CVE-2018-0171
 - cisco-smart-install/smart-install-protocol-misuse
 
+## cisco-smi-detect-mock
+- cisco-smart-install/smi-detect
+
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
 
@@ -1616,6 +1619,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ckeditor-posteddata-mock
 - ckeditor/ckeditor-sample-posteddata-xss
+
+## clamav-detect-mock
+- clamav/clamav-clamd-detect
 
 ## clamav-scan-mock
 - clamav/clamav-scan-command-file-disclosure

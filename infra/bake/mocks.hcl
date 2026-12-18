@@ -505,6 +505,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
+    "cisco-smi-detect-mock",
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-central-detection-mock",
     "cisco-ucs-mock",
@@ -524,6 +525,7 @@ group "default" {
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
+    "clamav-detect-mock",
     "clamav-scan-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
@@ -8128,6 +8130,14 @@ target "cisco-smart-install-mock" {
   tags       = ["noctis/cisco-smart-install-mock:${variant}"]
 }
 
+target "cisco-smi-detect-mock" {
+  name       = "cisco-smi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-smi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-smi-detect-mock:${variant}"]
+}
+
 target "cisco-ucm-pingexecute-mock" {
   name       = "cisco-ucm-pingexecute-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8295,6 +8305,14 @@ target "ckeditor-posteddata-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ckeditor-posteddata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clamav-detect-mock" {
+  name       = "clamav-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clamav-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clamav-detect-mock:${variant}"]
 }
 
 target "clamav-scan-mock" {
