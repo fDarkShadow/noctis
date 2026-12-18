@@ -1,0 +1,113 @@
+# Android Debug Bridge (ADB) exposed over TCP
+#
+# adbd listening on TCP 5555 (the default of adb over the network) lets a client talk to the device's debug bridge. With
+# RSA authentication enabled it asks the client to prove a key; without it any host on the network gets a debug shell.
+#
+# Detection (QoD 70 / 75, read-only): send the ADB "CNXN" connect message (version 0x01000000, max data 4096, banner
+# "host::") and read the reply header. An "AUTH" message of the AUTH_TOKEN type means authentication is required; a "CNXN"
+# message whose banner carries the ro.product.* properties means the device accepted the connection without
+# authentication. Nothing else is sent (no OPEN, no shell command).
+#
+# Ported from OpenVAS/Greenbone NVT gb_android_adb_detect.nasl (GPL-2.0-only).
+uid: 3281502d-55e5-46af-9eab-f4697eedf224
+name: "Android Debug Bridge (ADB) exposed over the network"
+description: |
+  Detects an Android Debug Bridge daemon listening on a TCP port, by default 5555.
+
+  The test sends the ADB connect message "CNXN" (protocol version 0x01000000, maximum data size 4096, banner "host::"). A device
+  that requires RSA authentication answers with an "AUTH" message carrying a 20-byte token; this is reported as a
+  debug interface exposed with authentication. A device that answers with its own "CNXN" message and the product
+  properties (ro.product.name, ro.product.model, ro.product.device) accepted the connection without authentication; this
+  is reported with the product details and a higher severity. No stream is opened and no command is run.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [adb, android, exposure, debug]
+services: [adb, unknown]
+ports: [5555]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/protocol.txt"
+  - "OpenVAS/Greenbone NASL gb_android_adb_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: "", response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: adb
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: connect
+    action: tcp_send
+    handle: adb
+    send_hex: "434e584e00000001001000000700000032020000bcb1a7b1686f73743a3a00"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: adb
+
+  - id: classify
+    action: script
+    store_as: adb
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let t = if type_of(reply.response) == "string" { reply.response } else { "" };
+      let kind = "";
+      let name = "";
+      let model = "";
+      let device = "";
+      if strlen(h) >= 66 {
+        if ereg("^415554480[1-3]0000000000000014000000[0-9a-f]{4}0000beaaabb7[0-9a-f]{40}$", h) {
+          kind = "auth";
+        } else if ereg("^434e584e0000000100100000[0-9a-f]{2}000000[0-9a-f]{4}0000bcb1a7b1", h) {
+          let m = eregmatch("ro\\.product\\.name=([^;]+);ro\\.product\\.model=([^;]+);ro\\.product\\.device=([^;]+)", t);
+          if m.len() == 4 {
+            kind = "open";
+            name = m[1];
+            model = m[2];
+            device = m[3];
+          }
+        }
+      }
+      #{ kind: kind, name: name, model: model, device: device }
+
+  - id: finding-auth
+    action: match
+    source: reply.response_hex
+    pattern: "^41555448"
+    condition: "adb.kind == \"auth\""
+    on_match:
+      finding:
+        title: "Android Debug Bridge (ADB) exposed over the network (authentication required)"
+        description: "The port answered the ADB connect message with an AUTH message: the Android Debug Bridge is reachable over the network and asks the client for RSA authentication."
+        remediation: "Turn off ADB over the network (adb usb, or set service.adb.tcp.port to -1) and block the port from untrusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ADB AUTH message on port {{port}}: {{reply.response_hex}}"
+
+  - id: finding-open
+    action: match
+    source: reply.response_hex
+    pattern: "^434e584e"
+    condition: "adb.kind == \"open\""
+    on_match:
+      finding:
+        title: "Android Debug Bridge (ADB) exposed over the network without authentication"
+        description: "The port answered the ADB connect message with its own CNXN message and the device properties, without asking for authentication: any host that can reach the port can open a debug shell on the device. Product {{adb.name}}, model {{adb.model}}, device {{adb.device}}."
+        remediation: "Turn off ADB over the network (adb usb, or set service.adb.tcp.port to -1), enable ADB authentication and block the port from untrusted hosts."
+        severity: high
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "ADB CNXN reply on port {{port}}: product {{adb.name}}, model {{adb.model}}, device {{adb.device}}"

@@ -1072,6 +1072,7 @@
   "general/CVE-2013-3587.yaml": "8eb5e64f5f3846ac8c23d95bbabbef3ca5753fb0a3f98c50643eb1449cefda1c",
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
   "general/ab-ethernet-csp.yaml": "0f636bd7ab29abfeb86e7b6328334778ebe9c9e6a1287bc16a0f276d8dfc40ca",
+  "general/adb-service.yaml": "0879d34314b0cc94febe2a49f54946896681e480e4ed343e882871f53d308b9a",
   "general/aerospike-xdr.yaml": "febf9dec202975c5de04382577cc331cfbae381e2e36888191fbb3ad3f1761b6",
   "general/amqp-service.yaml": "a1d71430dc77627bd455816c503bf40edd0c56c847309f45e836a852da8d89fb",
   "general/bgp-service.yaml": "b83fb1fde3d3b715107e4129d2403ccb0ad8fdf60543644667ca29649325b7be",
