@@ -1,0 +1,10 @@
+---
+- name: "simatic-hmi-detect — Siemens SIMATIC HMI panel web interface detection"
+  hosts: simatichmi_detect
+  gather_facts: false
+  vars:
+    cve_id: "simatic-hmi-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/siemens-simatic/simatic-hmi-detect.yaml"
+  roles:
+    - common_docker

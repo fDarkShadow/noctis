@@ -2975,6 +2975,7 @@ group "default" {
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
+    "siemens-simatic-hmi-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -3050,6 +3051,7 @@ group "default" {
     "snitz-forums-xff-mock",
     "snmp-mock",
     "snmpxdmid-mock",
+    "snom-http-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
@@ -3058,11 +3060,13 @@ group "default" {
     "softbiz-classifieds-mock",
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
+    "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
+    "solarwinds-virtualization-manager-detect-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
     "sonexis-backup-mock",
@@ -3164,6 +3168,7 @@ group "default" {
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
+    "surgemail-web-interface-detect-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -3180,6 +3185,7 @@ group "default" {
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
     "synchrologic-email-accelerator-admin-exposed-mock",
+    "syncrify-detect-mock",
     "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
@@ -30476,6 +30482,15 @@ target "siemens-simatic-cp-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-simatic-hmi-detect-mock" {
+  name       = "siemens-simatic-hmi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-simatic-hmi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-simatic-hmi-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "siemens-simatic-s7-http-detect-mock" {
   name       = "siemens-simatic-s7-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31144,6 +31159,15 @@ target "snmpxdmid-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "snom-http-mock" {
+  name       = "snom-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snom-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snom-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "snort-report-mock" {
   name       = "snort-report-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31216,6 +31240,15 @@ target "softperfect-bandwidth-manager-54182-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-fsm-detect-mock" {
+  name       = "solarwinds-fsm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-fsm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-fsm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-fsm-mock" {
   name       = "solarwinds-fsm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31258,6 +31291,15 @@ target "solarwinds-storage-manager-upload-mock" {
   context    = "../docker/solarwinds-storage-manager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-virtualization-manager-detect-mock" {
+  name       = "solarwinds-virtualization-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-virtualization-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-virtualization-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32165,6 +32207,15 @@ target "surgemail-3201-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surgemail-web-interface-detect-mock" {
+  name       = "surgemail-web-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-web-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-web-interface-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "suse-sdbsearch-mock" {
   name       = "suse-sdbsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32304,6 +32355,15 @@ target "synchrologic-email-accelerator-admin-exposed-mock" {
   context    = "../docker/synchrologic-email-accelerator-admin-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synchrologic-email-accelerator-admin-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "syncrify-detect-mock" {
+  name       = "syncrify-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syncrify-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syncrify-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
