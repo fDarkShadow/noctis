@@ -9157,6 +9157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-simatic-cp-detect-mock
 - siemens-simatic/simatic-cp-detect
 
+## siemens-simatic-hmi-detect-mock
+- siemens-simatic/simatic-hmi-detect
+
 ## siemens-simatic-s7-http-detect-mock
 - siemens-simatic/siemens-simatic-s7-http-detect
 
@@ -9738,6 +9741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## surgemail-3201-mock
 - surgemail/CVE-2010-3201
 
+## surgemail-web-interface-detect-mock
+- surgemail/surgemail-web-interface-detect
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
@@ -9790,6 +9796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## synchrologic-email-accelerator-admin-exposed-mock
 - synchrologic/synchrologic-email-accelerator-admin-exposed
+
+## syncrify-detect-mock
+- syncrify/syncrify-detect
 
 ## syncrify-mock
 - syncrify/syncrify-security-bypass-version
@@ -10247,6 +10256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
+
+## tridium-niagara-detect-mock
+- tridium-niagara/tridium-niagara-detect
 
 ## tripwire-webpages-mock
 - tripwire-webpages/tripwire-webpages-detect
