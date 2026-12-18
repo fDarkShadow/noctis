@@ -6578,6 +6578,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932
 
+## netiq-sentinel-detect-mock
+- netiq-sentinel/netiq-sentinel-detect
+
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
 
@@ -6876,6 +6879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## octavocms-4331-mock
 - octavocms/CVE-2014-4331
 
+## octopi-detect-mock
+- octopi/octopi-detect
+
 ## odbc-tools-mock
 - odbc-tools/odbc-tools-test-cgi-exposure
 
@@ -7117,6 +7123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-administrator-mock
 - greenbone/CVE-2013-6766
+
+## openvpn-as-detect-mock
+- openvpn/openvpn-as-detect
 
 ## openwebmail-0445-mock
 - openwebmail/CVE-2005-0445
