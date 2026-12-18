@@ -2010,6 +2010,7 @@ group "default" {
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-detect-mock",
+    "moxa-edr-g903-detect-mock",
     "moxa-edr-mock",
     "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
@@ -2086,6 +2087,7 @@ group "default" {
     "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
+    "nas4free-detect-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-banner-overflow-mock",
@@ -21754,6 +21756,15 @@ target "moxa-edr-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moxa-edr-g903-detect-mock" {
+  name       = "moxa-edr-g903-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-g903-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-g903-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moxa-edr-mock" {
   name       = "moxa-edr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22430,6 +22441,15 @@ target "nas4free-default-credentials-mock" {
   context    = "../docker/nas4free-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nas4free-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nas4free-detect-mock" {
+  name       = "nas4free-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nas4free-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nas4free-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
