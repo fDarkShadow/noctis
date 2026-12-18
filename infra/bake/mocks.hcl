@@ -971,6 +971,7 @@ group "default" {
     "episodex-guestbook-mock",
     "epmm-mock",
     "epractize-showimg-mock",
+    "epson-printer-detection-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
@@ -12333,6 +12334,15 @@ target "epractize-showimg-mock" {
   context    = "../docker/epractize-showimg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epractize-showimg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "epson-printer-detection-mock" {
+  name       = "epson-printer-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epson-printer-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epson-printer-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
