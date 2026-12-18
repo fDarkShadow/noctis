@@ -357,6 +357,7 @@ group "default" {
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
+    "ca-arcserve-laptops-mock",
     "ca-license-mock",
     "cachelogic-expired-domains-mock",
     "cacti-mock",
@@ -6702,6 +6703,14 @@ target "ca-arcserve-d2d-3011-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ca-arcserve-d2d-3011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-arcserve-laptops-mock" {
+  name       = "ca-arcserve-laptops-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-laptops-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-laptops-mock:${variant}"]
 }
 
 target "ca-license-mock" {
