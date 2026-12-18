@@ -261,6 +261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
+## airplay-info-mock
+- general/airplay-info
+
 ## ajax-store-locator-download-lfi-mock
 - wordpress-ajax-store-locator/ajax-store-locator-download-lfi
 
@@ -372,6 +375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## amcrest-3948-mock
 - amcrest/CVE-2019-3948
+
+## amcrest-detect-mock
+- amcrest/amcrest-ip-camera-detect
 
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
@@ -6326,6 +6332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
+
+## openmeetings-services-detect-mock
+- openmeetings/openmeetings-services-detect
 
 ## openmrs-mock
 - openmrs/CVE-2014-8071
