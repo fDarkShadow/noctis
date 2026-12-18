@@ -3062,6 +3062,7 @@ group "default" {
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
+    "webgrind-index-xss-mock",
     "webgrind-mock",
     "webgui-search-xss-mock",
     "webid-4873-mock",
@@ -30871,6 +30872,15 @@ target "webfileexplorer-mock" {
   context    = "../docker/webfileexplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webfileexplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webgrind-index-xss-mock" {
+  name       = "webgrind-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgrind-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgrind-index-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
