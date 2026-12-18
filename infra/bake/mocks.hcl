@@ -1236,6 +1236,7 @@ group "default" {
     "hacker-defender-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
+    "harmonic-nsg-9000-detect-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
@@ -14727,6 +14728,15 @@ target "ham3d-4302-mock" {
   context    = "../docker/ham3d-4302-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ham3d-4302-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "harmonic-nsg-9000-detect-mock" {
+  name       = "harmonic-nsg-9000-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/harmonic-nsg-9000-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/harmonic-nsg-9000-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

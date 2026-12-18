@@ -3825,6 +3825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
 
+## harmonic-nsg-9000-detect-mock
+- harmonic-nsg/harmonic-nsg-9000-detect
+
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
