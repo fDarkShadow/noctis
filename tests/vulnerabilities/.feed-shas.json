@@ -873,6 +873,7 @@
   "dotnetnuke/CVE-2013-5117.yaml": "316042d207ce17df57f86b27d034eeb415f71d44600fa6e02534a8332a4323d2",
   "dotnetnuke/CVE-2017-9822.yaml": "528897492a7a0c062267da8007b2e7a4f36f3e1d03f535d499bfed17106b745c",
   "dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure.yaml": "20d28ef0e545d2bd21a0dbd92249267f4a5e4893a2bd464385051a310abe115b",
+  "dotnetnuke/dotnetnuke-detect.yaml": "d86ddaf51dcdc2a02133ed3a330bcf419b4fa97959aa31dd2f5582fee48973a7",
   "dotproject/CVE-2008-3886.yaml": "8a8c5224e2c9761f5fb28d68641308a21a4e3ebcd25ebe6d586281f63c40e235",
   "dotproject/CVE-2011-3729.yaml": "a113d79fc248a802182ce2327a446035b0c425914d95f377af68bf50d2f18f18",
   "dotproject/dotproject-gantt-local-file-include.yaml": "ce16a773c6b19d6603dde65d9041007c36209836c396e56e132dcd709947b3a3",
