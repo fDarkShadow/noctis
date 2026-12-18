@@ -922,6 +922,7 @@ group "default" {
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edutrac-mock",
+    "efi-fiery-detect-mock",
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-crossword-xss-mock",
@@ -11884,6 +11885,15 @@ target "edutrac-mock" {
   context    = "../docker/edutrac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edutrac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efi-fiery-detect-mock" {
+  name       = "efi-fiery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efi-fiery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efi-fiery-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
