@@ -2707,6 +2707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fckeditor-spellchecker-xss-mock
 - fckeditor/spellchecker-textinputs-xss
 
+## fckeditor-uploadtest-mock
+- fckeditor/uploadtest-html-exposed
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -5496,6 +5499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
+## ncftpd-site-symlink-mock
+- ncftpd/ncftpd-site-symlink-file-read
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
@@ -6854,6 +6860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
+
+## phpmyfaq-index-xss-mock
+- phpmyfaq/phpmyfaq-index-xss
 
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
@@ -9009,6 +9018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## upb-2217-mock
 - upb/CVE-2015-2217
+
+## upb-chat-xss-mock
+- upb/upb-chat-send-css-xss
 
 ## upb-mock
 - upb/CVE-2002-2276

@@ -880,6 +880,7 @@ group "default" {
     "fastcgi-echo-xss-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
+    "fckeditor-uploadtest-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -1780,6 +1781,7 @@ group "default" {
     "navicopa-banner-overflow-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
+    "ncftpd-site-symlink-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -2222,6 +2224,7 @@ group "default" {
     "phpmychat-mock",
     "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
+    "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
     "phpmyrealty-49250-mock",
@@ -2915,6 +2918,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
+    "upb-chat-xss-mock",
     "upb-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
@@ -11328,6 +11332,15 @@ target "fckeditor-spellchecker-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fckeditor-uploadtest-mock" {
+  name       = "fckeditor-uploadtest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-uploadtest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-uploadtest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "femitter-ftp-mock" {
   name       = "femitter-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19379,6 +19392,15 @@ target "navis-webaccess-mock" {
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
 }
 
+target "ncftpd-site-symlink-mock" {
+  name       = "ncftpd-site-symlink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ncftpd-site-symlink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ncftpd-site-symlink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nec-aterm-mock" {
   name       = "nec-aterm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23340,6 +23362,15 @@ target "phpmydirectory-mock" {
   context    = "../docker/phpmydirectory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmydirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyfaq-index-xss-mock" {
+  name       = "phpmyfaq-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-index-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29533,6 +29564,15 @@ target "upb-2217-mock" {
   context    = "../docker/upb-2217-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-2217-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upb-chat-xss-mock" {
+  name       = "upb-chat-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upb-chat-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upb-chat-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
