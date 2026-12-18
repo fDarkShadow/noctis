@@ -1812,12 +1812,14 @@ group "default" {
     "magento-local-xml-mock",
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
+    "magic-airmusic-detect-mock",
     "magicinfo-mock",
     "magmi-download-file-mock",
     "magmi-mock",
     "magnolia-4621-mock",
     "maian-gallery-mock",
     "mailenable-0389-mock",
+    "mailenable-http-detect-mock",
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
@@ -1984,6 +1986,7 @@ group "default" {
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-mock",
+    "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
     "moxa-nport-noauth-mock",
@@ -19946,6 +19949,15 @@ target "magento-xmlrpc-xxe-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "magic-airmusic-detect-mock" {
+  name       = "magic-airmusic-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magic-airmusic-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magic-airmusic-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "magicinfo-mock" {
   name       = "magicinfo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19997,6 +20009,15 @@ target "mailenable-0389-mock" {
   context    = "../docker/mailenable-0389-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailenable-0389-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailenable-http-detect-mock" {
+  name       = "mailenable-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailenable-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailenable-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21484,6 +21505,15 @@ target "moxa-edr-mock" {
   context    = "../docker/moxa-edr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-mxview-detect-mock" {
+  name       = "moxa-mxview-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-mxview-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-mxview-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

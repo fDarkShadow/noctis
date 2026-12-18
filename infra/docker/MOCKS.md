@@ -5584,6 +5584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-xmlrpc-xxe-mock
 - magento/xmlrpc-xxe-file-read
 
+## magic-airmusic-detect-mock
+- magic-airmusic/magic-airmusic-detect
+
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
@@ -5601,6 +5604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailenable-0389-mock
 - mailenable/CVE-2012-0389
+
+## mailenable-http-detect-mock
+- mailenable/mailenable-http-detect
 
 ## mailgust-mock
 - mailgust/CVE-2005-3063
@@ -6105,6 +6111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
+
+## moxa-mxview-detect-mock
+- moxa-mxview/moxa-mxview-detect
 
 ## moxa-mxview-mock
 - moxa-mxview/moxa-mxview-key-disclosure
