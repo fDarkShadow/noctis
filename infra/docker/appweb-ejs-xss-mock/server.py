@@ -4,7 +4,7 @@
 APPWEB_XSS_MODE:
   vuln     /ejs/<anything> answers an "Ejscript error" page that holds the URL-decoded path unencoded
   patched  the path is HTML-encoded in the error page
-  echo     every path reflects the decoded path unencoded, without the Appweb Server header (control must suppress)
+  echo     like vuln, and every other path also reflects the decoded path (the control request must suppress it)
 """
 import html
 import os
@@ -32,11 +32,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = unquote(self.path.split("?")[0])
-        if MODE == "echo":
-            self._send(200, "<html><body>Not found: %s</body></html>" % path, server=False)
-        elif self.path.startswith("/ejs/"):
-            shown = path if MODE == "vuln" else html.escape(path)
+        if self.path.startswith("/ejs/"):
+            shown = html.escape(path) if MODE == "patched" else path
             self._send(500, "<html><body><h2>Ejscript error</h2><pre>Can't find %s</pre></body></html>" % shown)
+        elif MODE == "echo":
+            self._send(200, "<html><body>Not found: %s</body></html>" % path)
         else:
             self._send(404, "Not found")
 
