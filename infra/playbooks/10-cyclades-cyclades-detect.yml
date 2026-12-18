@@ -1,0 +1,10 @@
+---
+- name: "cyclades-detect — Cyclades console server web interface detection"
+  hosts: cyd_detect
+  gather_facts: false
+  vars:
+    cve_id: "cyclades-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cyclades/cyclades-detect.yaml"
+  roles:
+    - common_docker
