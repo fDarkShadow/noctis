@@ -419,6 +419,7 @@
   "chamilo/CVE-2023-34960.yaml": "9fc1501bcea60ab0bc2ced92f7a30c060fb532284025a328f58bf0a873f0bb8b",
   "checkpoint/CVE-2001-1303.yaml": "b3642a9864b759b331c9655b09ad64ab145b1973ae86942cbbce3f7d34a79e4d",
   "checkpoint/CVE-2024-24919.yaml": "11e3c76781b3accb1db0ffe4777d922aac9dfaa0fcb03dffbef4a6683ad99c0f",
+  "checkpoint/checkpoint-fw1-secureremote-detect.yaml": "c76d4a39dc783307fda4f14d1de592ee56455c4d3a2a3bf9d1c32f9e6e3afc3c",
   "cherokee/CVE-2009-3902.yaml": "31d26bb28a252257c987ec895ea6ababcb9eac42e2faaee74d5aa6ece2e70bb7",
   "cherokee/cherokee-backslash-traversal.yaml": "5d0faaf54dc1f011b5d4a1c6e123d7b11687bd1c4a59acfd4dea8dabe32b5fc2",
   "chillycms/chillycms-media-upload.yaml": "bae92b972de7a35f0465de7646f01c63b3c2e153ee9822f6e498d5fc3a15c383",

@@ -395,6 +395,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "chargen-0639-mock",
+    "checkpoint-fw1-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
@@ -7038,6 +7039,14 @@ target "chargen-0639-mock" {
   context    = "../docker/chargen-0639-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chargen-0639-mock:${variant}"]
+}
+
+target "checkpoint-fw1-detect-mock" {
+  name       = "checkpoint-fw1-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-fw1-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-fw1-detect-mock:${variant}"]
 }
 
 target "checkpoint-mock" {
