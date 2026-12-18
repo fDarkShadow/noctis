@@ -2822,6 +2822,7 @@ group "default" {
     "revsense-mock",
     "rezervi-mock",
     "rhinos-mock",
+    "riak-http-mock",
     "riak-pb-detect-mock",
     "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
@@ -2837,6 +2838,7 @@ group "default" {
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
+    "rockwell-micrologix-http-detect-mock",
     "rompager-rom0-mock",
     "room-juice-display-xss-mock",
     "roundcube-12641-mock",
@@ -29084,6 +29086,15 @@ target "rhinos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "riak-http-mock" {
+  name       = "riak-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riak-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riak-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "riak-pb-detect-mock" {
   name       = "riak-pb-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29213,6 +29224,15 @@ target "rockmongo-mock" {
   context    = "../docker/rockmongo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockwell-micrologix-http-detect-mock" {
+  name       = "rockwell-micrologix-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockwell-micrologix-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockwell-micrologix-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
