@@ -1,0 +1,10 @@
+---
+- name: "servicedesk-plus-msp-detect — ManageEngine ServiceDesk Plus MSP web interface detected"
+  hosts: me_sdpmsp_detect
+  gather_facts: false
+  vars:
+    cve_id: "servicedesk-plus-msp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/servicedesk-plus-msp-detect.yaml"
+  roles:
+    - common_docker
