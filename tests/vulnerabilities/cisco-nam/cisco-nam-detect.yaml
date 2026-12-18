@@ -13,7 +13,7 @@ name: "Cisco Network Analysis Module (NAM) web interface detection"
 description: |
   Detects the Cisco Network Analysis Module (NAM) web interface by its /authenticate/login page.
 
-  This check requests /authenticate/login and reports the product when the reply is HTTP 200 and carries "<title>NAM Login</title>" and "Cisco Prime", while a request
+  This check requests /authenticate/login and reports the product when the reply is HTTP 200 and carries "<title>NAM Login</title>" and "Cisco Prime" (or the attribute productName="Network Analysis Module"), while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
