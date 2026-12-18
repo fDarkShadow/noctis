@@ -167,6 +167,7 @@ group "default" {
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arkoon-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
@@ -4996,6 +4997,15 @@ target "arkeia-ava-mock" {
   context    = "../docker/arkeia-ava-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkeia-ava-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arkoon-mock" {
+  name       = "arkoon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkoon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkoon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

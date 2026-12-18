@@ -517,6 +517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arkoon-mock
+- arkoon/arkoon-appliance-detect
+
 ## arris-2307-mock
 - arris/arris-2307-unprotected-console
 
