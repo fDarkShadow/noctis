@@ -400,11 +400,13 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "chargen-0639-mock",
+    "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
+    "cheops-ng-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "chillycms-mock",
@@ -818,6 +820,7 @@ group "default" {
     "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
+    "egd-mock",
     "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -7095,6 +7098,14 @@ target "chargen-0639-mock" {
   tags       = ["noctis/chargen-0639-mock:${variant}"]
 }
 
+target "checkpoint-fw1-detect-mock" {
+  name       = "checkpoint-fw1-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-fw1-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-fw1-detect-mock:${variant}"]
+}
+
 target "checkpoint-fw1-webauth-mock" {
   name       = "checkpoint-fw1-webauth-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7137,6 +7148,14 @@ target "checkpoint-web-admin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cheops-ng-mock" {
+  name       = "cheops-ng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cheops-ng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cheops-ng-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
@@ -10837,6 +10856,14 @@ target "eftp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egd-mock" {
+  name       = "egd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egd-mock:${variant}"]
 }
 
 target "egroupware-jscalendar-xss-mock" {

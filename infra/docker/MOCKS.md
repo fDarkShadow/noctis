@@ -1241,6 +1241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## checkpoint-fw1-detect-mock
+- checkpoint/checkpoint-fw1-secureremote-detect
+
 ## checkpoint-fw1-webauth-mock
 - checkpoint/checkpoint-fw1-web-auth
 
@@ -1255,6 +1258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## checkpoint-web-admin-mock
 - checkpoint/checkpoint-open-web-admin
+
+## cheops-ng-mock
+- general/cheops-ng-agent
 
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
@@ -2517,6 +2523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
+
+## egd-mock
+- general/egd-service
 
 ## egroupware-jscalendar-xss-mock
 - egroupware/egroupware-jscalendar-test-xss
