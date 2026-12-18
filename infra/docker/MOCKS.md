@@ -3328,6 +3328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 
+## firstclass-http-detect-mock
+- opentext-firstclass/firstclass-http-detect
+
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 
@@ -6969,6 +6972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## opac-kpwinsql-detect-mock
+- opac-kpwinsql/opac-kpwinsql-detect
+
 ## opac-kpwinsql-zaznam-mock
 - opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
 
@@ -6987,6 +6993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## open-xchange-app-suite-detect-mock
+- open-xchange/open-xchange-app-suite-detect
 
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss
