@@ -3010,6 +3010,7 @@
   "rpi-cam-control/rpi-cam-control-preview-file-read.yaml": "9449a8ea6a09cb5f1e801ebd76887c1c60fcbe6f13e356c2a362efe8e7ee367e",
   "rsa-authentication-agent/CVE-2005-1118.yaml": "2f4a6955f96a957fce48b91049c982a245f6e3b2e843dc35e09092ffd1d5bb32",
   "rstatd/CVE-1999-0624.yaml": "db0f5667d8afb2cd23210af5b96fe4aee39fb59a5a3f275217f467fa8859624f",
+  "rsync/rsync-detect.yaml": "8a42aea2096c4fa7e34471ca52689e0053e5edd7506bdfd146e2dd1e430f0591",
   "rtwebalbum/CVE-2009-1910.yaml": "c25a3e56e56dee43a208d63e14d439025a9795e007b47d468e194522d097547a",
   "ruby-cgi/CVE-2004-0983.yaml": "1d8f6e9e6c155d6b2eb6ca74e57b27c42ad142fabb499e716f9b3b20ead3a5b4",
   "ruby-drb/drb-instance-eval-rce.yaml": "c437d078da2688473d5df4ca79bd4c9870372ff6cb47994ae3582f4525f4051e",

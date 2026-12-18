@@ -2812,6 +2812,7 @@ group "default" {
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
+    "rsync-detect-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
@@ -24190,6 +24191,7 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "openbb-board-fid-xss-mock" {
@@ -28958,6 +28960,14 @@ target "rstatd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsync-detect-mock" {
+  name       = "rsync-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsync-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsync-detect-mock:${variant}"]
 }
 
 target "rsync-mock" {
