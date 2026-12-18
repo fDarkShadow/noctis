@@ -6834,6 +6834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpldapadmin-mock
 - phpldapadmin/phpldapadmin-welcome-custom-page-inclusion
 
+## phpldapadmin-serverid-xss-mock
+- phpldapadmin/phpldapadmin-index-server-id-xss
+
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
