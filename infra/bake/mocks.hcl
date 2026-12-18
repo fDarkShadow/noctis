@@ -826,6 +826,7 @@ group "default" {
     "dnalims-detect-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
+    "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
     "dns-mock",
@@ -11040,6 +11041,14 @@ target "dnet-live-stats-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnet-live-stats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnp3-detect-mock" {
+  name       = "dnp3-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnp3-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnp3-detect-mock:${variant}"]
 }
 
 target "dns-axfr-mock" {

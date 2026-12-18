@@ -1181,6 +1181,7 @@
   "general/dcerpc-endpoint-mapper.yaml": "ee202e84bb47fabd59b7157c725a55529ee8a63e83fcf4c33b29100ade01beb5",
   "general/direct-connect-hub.yaml": "f159aa59d1034d2ad8f46d9146ea56062fe48688a93b0ec27adaf0d30a48d05b",
   "general/directory-listing.yaml": "855e865758f80a15801b3b923ebcd5b8cd3c1d456be98556ab5e9f8309ccce7d",
+  "general/dnp3-detect.yaml": "b76d507e452c77724eadc8f63b973025c0a952d2570ffa7e876899939b3d3a9f",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",
   "general/dns-open-resolver.yaml": "403e3e42722f99784d627946a4004d0011e6482ac0c88fe8e1c17aacff80e00c",
   "general/dns-server-detect-tcp.yaml": "c16aa43ae16a125c0ec8f7d922c054a6d6bb403729da63b62d9e91413ca12a5c",
