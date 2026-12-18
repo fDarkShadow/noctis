@@ -1885,6 +1885,7 @@
   "linksys/CVE-2013-5122.yaml": "66ae87011aeee8eed3a62ffeea8ab41280c1fa23cc6574f211d2e611e4573e47",
   "linksys/CVE-2017-17411.yaml": "03025e288bbdb2d69154b7075293af7babb3cf4ec17f0301c8b433fada1c4887",
   "linksys/linksys-default-admin-password.yaml": "486169091f1d1cc3362602824ba4f6ec4b370e120a433468850773ebab5ca461",
+  "linksys/linksys-device-detect.yaml": "575ee96160f17a27255ca35a172a256fbbabdb8bb05eab2f17f92cc80a48b065",
   "linksys/linksys-ea2700-apply-cgi-file-read.yaml": "a8e309a8c1fb8a4991d0ea9b570c741440f12e76500da62bc658585370da7c9c",
   "linksys/linksys-netgear-scfgmgr-backdoor.yaml": "8caff5907d4f1e0e3f00e223f480ea70e5b9da2b90d6e82a35eb9de77836d9ad",
   "linksys/linksys-snapshot-cgi-config-disclosure.yaml": "bf9f82524549b51801b9767c28781bf89623591bd31e6a7f60d274c614b6dcb2",
