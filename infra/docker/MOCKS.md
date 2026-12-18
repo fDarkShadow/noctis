@@ -2493,6 +2493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-webproc-errorpage-mock
 - dlink-dsl/dlink-webproc-errorpage-file-disclosure
 
+## dlink-wifimanager-detect-mock
+- dlink-central-wifimanager/dlink-central-wifimanager-detect
+
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
