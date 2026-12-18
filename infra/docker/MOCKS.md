@@ -346,6 +346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ampache-login-xss-mock
 - ampache/ampache-login-username-xss
 
+## amqp-mock
+- general/amqp-service
+
 ## amsi-download-mock
 - amsi/amsi-download-file-read
 
