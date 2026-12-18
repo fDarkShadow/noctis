@@ -1094,6 +1094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ca-arcserve-d2d-3011-mock
 - ca-arcserve-d2d/CVE-2011-3011
 
+## ca-arcserve-laptops-mock
+- ca-arcserve-laptops/arcserve-laptops-version
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
