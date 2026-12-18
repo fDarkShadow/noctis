@@ -1,0 +1,73 @@
+# OpenVPN server detection (UDP)
+#
+# An OpenVPN server in UDP mode answers a P_CONTROL_HARD_RESET_CLIENT_V1 packet (opcode 7, key id 0, a random 8-byte
+# session id, no acknowledgements, packet id 0) with a P_CONTROL_HARD_RESET_SERVER (opcode 8) or a P_ACK (opcode 5):
+# opcode/key id byte, its own 8-byte session id, one acknowledged packet id (00 00 00 00) and the client session id.
+# Nothing is sent but the 14-byte reset packet, which opens no tunnel and needs no key.
+#
+# Ported from OpenVAS/Greenbone NASL gb_openvpn_udp_detect.nasl (GPL-2.0-only); improvement: the reply must also echo
+# the random session id of the request (bytes 14-21), so a service that merely returns a similar-looking datagram is
+# not reported.
+uid: f25ebe3b-ef24-4d78-a2bf-4f25f35d0407
+name: "OpenVPN server detected (UDP)"
+description: |
+  A service on a UDP port answers the OpenVPN control channel handshake: the host runs an OpenVPN server (or a
+  product embedding one). Knowing which hosts expose a VPN endpoint is part of an exposure review.
+
+  The check sends the 14-byte OpenVPN hard reset packet with a random session id and reports the service when the
+  reply is a hard reset or acknowledgement packet that acknowledges packet 0 and echoes that session id. No tunnel is
+  opened and nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [openvpn, vpn, udp, detection, exposure]
+services: [openvpn, unknown]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://openvpn.net/community-resources/openvpn-protocol/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ sid: rand_hex(8) }
+
+  # opcode 7 (P_CONTROL_HARD_RESET_CLIENT_V1) << 3 | key id 0 = 0x38, session id, ack array length 0, packet id 0.
+  - id: reset
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 4
+    send_hex: "38{{g.sid}}0000000000"
+    store_as: r
+
+  # Reply: opcode byte (8 = hard reset server, 5 = ack; key id 0), server session id, ack count 1, acked packet id 0,
+  # then the client session id.
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let ok = false;
+      if strlen(h) >= 44 {
+        let b = u8(substr(h, 0, 1));
+        ok = (b == 64 || b == 40) && substr(h, 18, 27) == "0100000000" && substr(h, 28, 43) == tolower(g.sid);
+      }
+      #{ yes: if ok { "yes" } else { "no" } }
+
+  - id: report
+    action: match
+    condition: 'v.yes == "yes"'
+    source: v.yes
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "OpenVPN server detected (UDP)"
+        description: "The UDP service answered an OpenVPN hard reset packet with a reset or acknowledgement packet that acknowledges packet 0 and echoes the request's session id, so an OpenVPN server is listening on this port."
+        remediation: "Expose the VPN endpoint only where it is needed, restrict the source addresses that can reach it and keep OpenVPN up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OpenVPN control reply echoing session id {{g.sid}}"
+      stop: true
