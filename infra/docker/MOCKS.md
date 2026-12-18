@@ -6334,6 +6334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myserver-mock
 - myserver/myserver-dirlist-xss
 
+## mysql-enterprise-monitor-detect-mock
+- mysql-enterprise-monitor/mysql-enterprise-monitor-detect
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599

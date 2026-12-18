@@ -1,0 +1,85 @@
+# MySQL Enterprise Monitor web interface detection (no CVE)
+#
+# MySQL Enterprise Monitor serves its dashboard login page at /Auth.action with a product-specific page title.
+#
+# Detection (QoD 70, read-only): GET /Auth.action must return HTTP 200 with "<title>Log In : MySQL Enterprise Dashboard</title>". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mysql_enterprise_monitor_web_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 450ba29e-ee42-40b6-917d-91355462d11b
+name: "MySQL Enterprise Monitor web interface detection"
+description: |
+  Detects the web interface of MySQL Enterprise Monitor from its login page.
+
+  This check requests /Auth.action and reports the product when the reply is HTTP 200 and carries "<title>Log In : MySQL Enterprise Dashboard</title>", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["mysql", "enterprise-monitor", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/Auth.action"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Log In : MySQL Enterprise Dashboard</title>") && ctl.status > 0 && !(c.contains("<title>Log In : MySQL Enterprise Dashboard</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MySQL Enterprise Monitor web interface detection"
+        description: "/Auth.action returned the MySQL Enterprise Dashboard login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Auth.action returned HTTP 200 with the MySQL Enterprise Dashboard login markers; a random absent path did not"
+      stop: true
