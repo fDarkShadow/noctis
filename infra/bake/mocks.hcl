@@ -2278,6 +2278,7 @@ group "default" {
     "open-web-analytics-mock",
     "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
+    "open-xchange-server-detect-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
@@ -24168,6 +24169,14 @@ target "open-xchange-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-xchange-server-detect-mock" {
+  name       = "open-xchange-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
 }
 
 target "openbb-board-fid-xss-mock" {
