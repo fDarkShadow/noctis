@@ -2572,6 +2572,7 @@ group "default" {
     "sitex-mock",
     "skadate-blogs-xss-mock",
     "skalinks-mock",
+    "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
     "smallftpd-mock",
@@ -26453,6 +26454,15 @@ target "skalinks-mock" {
   context    = "../docker/skalinks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skalinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skull-splitter-guestbook-mock" {
+  name       = "skull-splitter-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skull-splitter-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skull-splitter-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

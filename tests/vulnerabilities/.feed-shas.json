@@ -2764,6 +2764,7 @@
   "sitex/CVE-2009-1846.yaml": "db9f1497478a5fe70900dc190717738afe598a43cab53bbd0bd0f3762f72edfe",
   "skadate/blogs-tag-xss.yaml": "d658d896a04a1a8e488bc2769b86dc3fc5f2ef19137e32ca28991f12ac5c39f0",
   "skalinks/CVE-2009-0451.yaml": "d541851bc4ec5282a248265a86d9a3a34e028371954612916df2c6e7740377b2",
+  "skull-splitter-guestbook/skull-splitter-guestbook-html-injection-version.yaml": "3bde9fde3dc6318959312106d262349d8ee0288fca6d25a64ef28c32561b6e75",
   "skybox-view/CVE-2014-2084.yaml": "ca2ddb9ec0592e52745f7a43b3697b2b09e4b77305ae8e4fedf6cd109a0f1308",
   "smallftpd/smallftpd-retr-directory-traversal.yaml": "35afc4552dc337eaa3e207182e60bb2699d03092566c60b391eea2e7512fd92a",
   "smart-php-poll/smart-php-poll-auth-bypass.yaml": "d95db3e83690b940425ccfe25edcdd0379f15acc00ab5f9d5a41aa867423f417",

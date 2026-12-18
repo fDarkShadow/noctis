@@ -7947,6 +7947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## skalinks-mock
 - skalinks/CVE-2009-0451
 
+## skull-splitter-guestbook-mock
+- skull-splitter-guestbook/skull-splitter-guestbook-html-injection-version
+
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
 
