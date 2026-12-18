@@ -7859,6 +7859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 
+## phpip-management-detect-mock
+- phpip-management/phpip-management-detect
+
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
 
@@ -8121,6 +8124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
 
+## pihole-dns-detect-mock
+- pi-hole/pihole-dns-detect
+
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
 
@@ -8179,6 +8185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
+
+## planex-csw50hd-detect-mock
+- planex/planex-csw50hd-detect
 
 ## planex-mock
 - planex/CVE-2017-12574
@@ -8359,6 +8368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-4854-mock
 - projectsend/projectsend-actions-log-export
 
+## projectsend-detect-mock
+- projectsend/projectsend-detect
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
@@ -8413,6 +8425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
 
+## python-http-detect-mock
+- python/python-http-detect
+
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
@@ -8450,6 +8465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
+
+## qotd-udp-detect-mock
+- general/qotd-udp-detect
 
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
@@ -8502,6 +8520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
+## rabbitmq-amqp-detect-mock
+- rabbitmq/rabbitmq-amqp-detect
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -8532,6 +8553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
+## raritan-poweriq-detect-mock
+- raritan-poweriq/raritan-poweriq-detect
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
@@ -8552,6 +8576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## redatam-detect-mock
+- redatam/redatam-detect
+
 ## redatam-rpwebutilities-traversal-mock
 - redatam/redatam-rpwebutilities-traversal
 
@@ -8565,6 +8592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reddoxx-traversal-mock
 - reddoxx/reddoxx-download-file-read
+
+## reddoxx-web-detect-mock
+- reddoxx/reddoxx-web-detect
 
 ## redis-mock
 - general/redis-unauthenticated
@@ -8610,6 +8640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
+
+## reservo-detect-mock
+- reservo/reservo-detect
 
 ## resin-0281-mock
 - resin/CVE-2004-0281
@@ -8658,6 +8691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rlogin-detect-mock
+- rlogin/rlogin-detect
 
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss

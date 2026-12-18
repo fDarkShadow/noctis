@@ -1,0 +1,10 @@
+---
+- name: "reddoxx-web-detect — REDDOXX Appliance web interface detection"
+  hosts: rdx_detect
+  gather_facts: false
+  vars:
+    cve_id: "reddoxx-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/reddoxx/reddoxx-web-detect.yaml"
+  roles:
+    - common_docker

@@ -2555,6 +2555,7 @@ group "default" {
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpinfo-output-detect-mock",
+    "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
@@ -2641,6 +2642,7 @@ group "default" {
     "phreedom-erp-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pihole-dns-detect-mock",
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
@@ -2660,6 +2662,7 @@ group "default" {
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
+    "planex-csw50hd-detect-mock",
     "planex-mock",
     "plantvisor-mock",
     "platform-cgi-mock",
@@ -2719,6 +2722,7 @@ group "default" {
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-4854-mock",
+    "projectsend-detect-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -2736,6 +2740,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "python-http-detect-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
@@ -2748,6 +2753,7 @@ group "default" {
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
+    "qotd-udp-detect-mock",
     "quagga-vty-mock",
     "quantum-mock",
     "quest-dr-series-default-credentials-mock",
@@ -2764,6 +2770,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitmq-amqp-detect-mock",
     "rabbitwiki-title-xss-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -2773,16 +2780,19 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
+    "reddoxx-web-detect-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -2795,6 +2805,7 @@ group "default" {
     "reos-jobs-lang-lfi-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
+    "reservo-detect-mock",
     "resin-0281-mock",
     "resin-0399-mock",
     "resin-2032-mock",
@@ -2811,6 +2822,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
     "rockmongo-default-credentials-mock",
@@ -26679,6 +26691,15 @@ target "phpinfo-output-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpip-management-detect-mock" {
+  name       = "phpip-management-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpip-management-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpip-management-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpip-management-mock" {
   name       = "phpip-management-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27452,6 +27473,14 @@ target "pie-register-7377-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pihole-dns-detect-mock" {
+  name       = "pihole-dns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pihole-dns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pihole-dns-detect-mock:${variant}"]
+}
+
 target "pineapp-4067-mock" {
   name       = "pineapp-4067-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27620,6 +27649,15 @@ target "planet-ip-camera-mock" {
   context    = "../docker/planet-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/planet-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planex-csw50hd-detect-mock" {
+  name       = "planex-csw50hd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planex-csw50hd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planex-csw50hd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28142,6 +28180,15 @@ target "projectsend-4854-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "projectsend-detect-mock" {
+  name       = "projectsend-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "projectsend-mock" {
   name       = "projectsend-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28293,6 +28340,15 @@ target "pyftpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "python-http-detect-mock" {
+  name       = "python-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/python-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/python-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qianbo-search-mock" {
   name       = "qianbo-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28399,6 +28455,14 @@ target "qnap-viostor-0143-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-viostor-0143-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qotd-udp-detect-mock" {
+  name       = "qotd-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qotd-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qotd-udp-detect-mock:${variant}"]
 }
 
 target "quagga-vty-mock" {
@@ -28545,6 +28609,14 @@ target "rabbitmq-9494-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rabbitmq-amqp-detect-mock" {
+  name       = "rabbitmq-amqp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-amqp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-amqp-detect-mock:${variant}"]
+}
+
 target "rabbitwiki-title-xss-mock" {
   name       = "rabbitwiki-title-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28625,6 +28697,15 @@ target "raja-guestbook-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raritan-poweriq-detect-mock" {
+  name       = "raritan-poweriq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raritan-poweriq-mock" {
   name       = "raritan-poweriq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28679,6 +28760,15 @@ target "realty-web-base-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redatam-detect-mock" {
+  name       = "redatam-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redatam-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redatam-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redatam-rpwebutilities-traversal-mock" {
   name       = "redatam-rpwebutilities-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28712,6 +28802,15 @@ target "reddoxx-traversal-mock" {
   context    = "../docker/reddoxx-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-web-detect-mock" {
+  name       = "reddoxx-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28817,6 +28916,15 @@ target "reservo-5705-mock" {
   context    = "../docker/reservo-5705-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reservo-5705-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reservo-detect-mock" {
+  name       = "reservo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reservo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reservo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28961,6 +29069,14 @@ target "ritsblog-login-sqli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rlogin-detect-mock" {
+  name       = "rlogin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rlogin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rlogin-detect-mock:${variant}"]
 }
 
 target "rm-safetynet-snpfiltered-xss-mock" {
