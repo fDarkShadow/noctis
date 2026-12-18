@@ -9224,6 +9224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
 
+## smartermail-http-detect-mock
+- smartermail/smartermail-http-detect
+
 ## smartermail-mock
 - smartermail/CVE-2026-23760
 

@@ -2996,6 +2996,7 @@ group "default" {
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
+    "smartermail-http-detect-mock",
     "smartermail-mock",
     "smarterstats-2153-mock",
     "smarterstats-mock",
@@ -30627,6 +30628,15 @@ target "smartermail-52691-mock" {
   context    = "../docker/smartermail-52691-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smartermail-52691-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartermail-http-detect-mock" {
+  name       = "smartermail-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartermail-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartermail-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
