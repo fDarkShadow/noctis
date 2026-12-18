@@ -111,6 +111,7 @@ group "default" {
     "amcrest-3948-mock",
     "amcrest-mock",
     "ampache-login-xss-mock",
+    "amqp-mock",
     "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
@@ -4524,6 +4525,14 @@ target "ampache-login-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ampache-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amqp-mock" {
+  name       = "amqp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amqp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amqp-mock:${variant}"]
 }
 
 target "amsi-download-mock" {
