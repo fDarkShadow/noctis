@@ -1,0 +1,92 @@
+# Microsoft Exchange Outlook Web App login page detected (no CVE)
+#
+# Microsoft Exchange Outlook Web App / Outlook Web Access serves its sign-in page at /owa/auth/logon.aspx.
+#
+# Detection (QoD 70, read-only): GET /owa/auth/logon.aspx (one redirect followed) must return HTTP 200 and carry at
+# least two OWA page patterns (Outlook Web App title, signInHeader, OwaPage comment, themes href, copyright line...),
+# or an X-OWA-Version response header. Control: a random absent path must carry neither an Outlook title nor the
+# X-OWA-Version header. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microsoft_exchange_outlook_web_app_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 8a91522b-2bbb-42d5-a632-093294eefe0d
+name: "Microsoft Exchange Outlook Web App login page detected"
+description: |
+  The sign-in page of Microsoft Exchange Outlook Web App (Outlook Web Access) is reachable from the scanner, which exposes the webmail portal to this network.
+
+  This check requests /owa/auth/logon.aspx and reports the product when the reply is HTTP 200 and carries "Outlook Web", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["exchange", "owa", "outlook-web-app", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/owa/auth/logon.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: true
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let pats = ["<title>[^<]*Outlook Web ?App[^<]*</title>", "<title>Outlook</title>", "<title>Microsoft Exchange - Outlook Web Access</title>", "class=\"signInHeader\">Outlook", "href=\"/owa/(auth/)?[0-9.]+/themes/(resources|base)/", "OwaPage = ASP.auth_logon_aspx", "browser settings must allow scripts to run", "Microsoft Corporation\\.\\s+All rights reserved"];
+      let hits = 0;
+      for p in pats { if ereg(p, b) { hits += 1; } }
+      let xh = type_of(r.headers) == "map" && r.headers.contains("x-owa-version");
+      let cxh = type_of(ctl.headers) == "map" && ctl.headers.contains("x-owa-version");
+      let ctl_hit = ereg(pats[0], c) || ereg(pats[1], c) || ereg(pats[2], c) || cxh;
+      #{ ok: r.status == 200 && (hits >= 2 || xh) && ctl.status > 0 && !ctl_hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft Exchange Outlook Web App login page detected"
+        description: "/owa/auth/logon.aspx returned the Outlook Web App sign-in page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to Outlook Web App to the users and networks that need it and keep Exchange patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /owa/auth/logon.aspx returned HTTP 200 with the Outlook Web App sign-in markers; a random absent path did not"
+      stop: true

@@ -7270,6 +7270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ourwebftp-xss-mock
 - ourwebftp/ourwebftp-ftp-host-xss
 
+## outlook-web-app-detect-mock
+- exchange/outlook-web-app-detect
+
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 

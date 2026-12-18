@@ -2362,6 +2362,7 @@ group "default" {
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
     "ourwebftp-xss-mock",
+    "outlook-web-app-detect-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
@@ -24888,6 +24889,15 @@ target "ourwebftp-xss-mock" {
   context    = "../docker/ourwebftp-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ourwebftp-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "outlook-web-app-detect-mock" {
+  name       = "outlook-web-app-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/outlook-web-app-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/outlook-web-app-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

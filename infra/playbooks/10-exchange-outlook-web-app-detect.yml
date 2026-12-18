@@ -1,0 +1,10 @@
+---
+- name: "outlook-web-app-detect — Microsoft Exchange Outlook Web App login page detected"
+  hosts: owa_detect
+  gather_facts: false
+  vars:
+    cve_id: "outlook-web-app-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/exchange/outlook-web-app-detect.yaml"
+  roles:
+    - common_docker
