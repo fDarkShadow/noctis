@@ -2097,6 +2097,7 @@
   "onehttpd/onehttpd-traversal.yaml": "54575adca073081762142e3393c19cd36a52ef7e90798c26d4a82ab9271363d1",
   "oneorzero/CVE-2009-0886.yaml": "84ceaa4233e67449282646eaf1301d8ebe1f281e6133dbe7617ad3d38bbfdd52",
   "oneorzero/CVE-2011-4215.yaml": "d3e1392310d47b45255cb762ef0a6b863f92723b20f49992fce666f21acceeea",
+  "oneorzero/index-path-xss.yaml": "4eb5d456741e6931bbae770cd8785e3235caf804447843b81af0a527015a050b",
   "online-grades/CVE-2009-2037.yaml": "1c75d2aa3436de018d2e0aff361a1a62d2a390064211c2703024687442c73e56",
   "op5-monitor/op5-monitor-license-welcome-rce.yaml": "6acc378def4ce21353f9f0889e9e34c669de9d4f4b1a39fa8606e48a9094b4a3",
   "opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli.yaml": "797e80abe027c5805612212acd7fb314221956d1f9322c6c25ffb39035a35f6b",

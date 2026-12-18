@@ -5995,6 +5995,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
+## oneorzero-51549-mock
+- oneorzero/index-path-xss
+
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
 
