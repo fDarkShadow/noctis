@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 3com-nbx-1977-mock
 - 3com-nbx/CVE-2004-1977
 
+## 3com-officeconnect-mock
+- 3com-officeconnect/3com-officeconnect-vpn-firewall-detect
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
@@ -193,6 +196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aenovo-db-mock
 - aenovo/aenovo-database-disclosure
+
+## aeromail-detect-mock
+- aeromail/aeromail-detect
 
 ## afian-document-manager-mock
 - afian-document-manager/afian-includer-file-disclosure
@@ -1398,6 +1404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-ica-server-mock
 - general/citrix-ica-server-detect
 
+## citrix-netscaler-detect-mock
+- netscaler/citrix-netscaler-detect
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 
@@ -2466,6 +2475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyio-signin-mock
+- easyio/easyio-detect
+
 ## easyphp-phpinfo-exposure-mock
 - easyphp/easyphp-phpinfo-exposure
 
@@ -3089,6 +3101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## froxlor-mock
 - froxlor/CVE-2015-5959
+
+## fsp-service-mock
+- general/fsp-service
 
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
@@ -6923,6 +6938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpfaber-cms-mock
 - phpfaber-cms/CVE-2009-4382
+
+## phpfinance-detect-mock
+- phpfinance/phpfinance-detect
 
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion

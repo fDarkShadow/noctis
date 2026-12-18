@@ -7,6 +7,7 @@ group "default" {
     "11in1-mock",
     "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
+    "3com-officeconnect-mock",
     "4images-mock",
     "68kb-show-mock",
     "a-blog-mock",
@@ -62,6 +63,7 @@ group "default" {
     "advantech-mesr901-mock",
     "advantech-mock",
     "aenovo-db-mock",
+    "aeromail-detect-mock",
     "afian-document-manager-mock",
     "aflog-mock",
     "afp-dsi-mock",
@@ -451,6 +453,7 @@ group "default" {
     "cisco-wsma-mock",
     "citrix-ica-browser-mock",
     "citrix-ica-server-mock",
+    "citrix-netscaler-detect-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -801,6 +804,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easyio-signin-mock",
     "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
@@ -993,6 +997,7 @@ group "default" {
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
+    "fsp-service-mock",
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
@@ -2244,6 +2249,7 @@ group "default" {
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
+    "phpfinance-detect-mock",
     "phpgedview-rfi-mock",
     "phpgenealogie-mock",
     "phpgraphy-theme-xss-mock",
@@ -3588,6 +3594,15 @@ target "3com-nbx-1977-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "3com-officeconnect-mock" {
+  name       = "3com-officeconnect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/3com-officeconnect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/3com-officeconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "4images-mock" {
   name       = "4images-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4080,6 +4095,15 @@ target "aenovo-db-mock" {
   context    = "../docker/aenovo-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aenovo-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aeromail-detect-mock" {
+  name       = "aeromail-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aeromail-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aeromail-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7559,6 +7583,15 @@ target "citrix-ica-server-mock" {
   tags       = ["noctis/citrix-ica-server-mock:${variant}"]
 }
 
+target "citrix-netscaler-detect-mock" {
+  name       = "citrix-netscaler-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-netscaler-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-netscaler-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "citrix-nfuse-1157-mock" {
   name       = "citrix-nfuse-1157-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10693,6 +10726,15 @@ target "easyio-bacnet-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyio-signin-mock" {
+  name       = "easyio-signin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyio-signin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyio-signin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easyphp-phpinfo-exposure-mock" {
   name       = "easyphp-phpinfo-exposure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12410,6 +12452,14 @@ target "froxlor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/froxlor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fsp-service-mock" {
+  name       = "fsp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fsp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fsp-service-mock:${variant}"]
 }
 
 target "ftp-cleartext-login-mock" {
@@ -23603,6 +23653,15 @@ target "phpfaber-cms-mock" {
   context    = "../docker/phpfaber-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpfaber-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpfinance-detect-mock" {
+  name       = "phpfinance-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpfinance-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpfinance-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
