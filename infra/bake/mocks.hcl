@@ -3360,6 +3360,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
@@ -33523,6 +33524,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-myheader-xss-mock" {
+  name       = "xoops-myheader-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-myheader-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

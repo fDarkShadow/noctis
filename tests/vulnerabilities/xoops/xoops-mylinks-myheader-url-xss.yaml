@@ -1,0 +1,107 @@
+# XOOPS mylinks myheader.php url parameter javascript link injection (no CVE)
+#
+# modules/mylinks/myheader.php of XOOPS 2.0.5.1 writes the url parameter into the href of a link without filtering the
+# scheme, so a javascript: value is returned as an executable link.
+#
+# Detection (QoD 75, read-only): for each of "", /xoops and /xoops2, GET <dir>/modules/mylinks/myheader.php?url=
+# javascript:<token>, where <token> is random. The reply must be a 200 that carries href="javascript:<token>". Control:
+# the same value sent to a random absent script of the same directory must not be reflected, so servers that reflect
+# every request are not reported (fail-closed). Only a link holding a random word is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/xoops_myheader_url_xss.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and an absent-script reflection control.
+uid: 91d5b3e7-6a42-4c08-b7f1-2e8a0d4c9f56
+name: "XOOPS mylinks myheader.php url parameter javascript link injection"
+description: |
+  The myheader.php script of the XOOPS mylinks module returns the url parameter inside the href of a link without
+  filtering the scheme, which allows script execution in the page of a user who follows a crafted link.
+
+  This check requests myheader.php with a url value of javascript: followed by a random marker, and reports the module
+  when the 200 reply carries that value as the href of a link. The same value sent to a random absent script must not be
+  reflected. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [xoops, mylinks, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://xoops.org/"
+  # OpenVAS/Greenbone NASL pre2008/xoops_myheader_url_xss.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: ""
+        - dir: /xoops
+        - dir: /xoops2
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/modules/mylinks/myheader.php?url=javascript:{{g.tok}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "href=\"javascript:" + g.tok + "\"";
+      #{ ok: probe.status == 200 && b.contains(mark) }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/modules/mylinks/{{g.ctl}}.php?url=javascript:{{g.tok}}"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "href=\"javascript:" + g.tok + "\"";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "XOOPS mylinks javascript link injection: {{item.dir}}/modules/mylinks/myheader.php"
+        description: "myheader.php returned the url parameter as the href of a link, while the same value sent to a random absent script was not reflected."
+        remediation: "Update XOOPS and the mylinks module to a release that validates the url parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/modules/mylinks/myheader.php with a marker javascript: value in url on port {{port}} returned the value as a link href; a random absent script did not reflect it"
+      stop: true
