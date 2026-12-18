@@ -1641,6 +1641,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
+    "mcafee-epo-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -18201,6 +18202,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-epo-console-mock" {
+  name       = "mcafee-epo-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-epo-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-epo-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
