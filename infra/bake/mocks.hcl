@@ -1417,6 +1417,7 @@ group "default" {
     "includer-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
+    "informix-detect-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
     "ingreslock-mock",
@@ -1428,6 +1429,7 @@ group "default" {
     "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
+    "intel-me-detect-mock",
     "intelbras-ncloud-detect-mock",
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
@@ -1693,6 +1695,7 @@ group "default" {
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
+    "lancom-detect-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -1713,6 +1716,7 @@ group "default" {
     "lg-smart-ip-default-credentials-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
+    "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
     "lightneasy-1937-mock",
@@ -16399,6 +16403,14 @@ target "infoblox-netmri-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "informix-detect-mock" {
+  name       = "informix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/informix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/informix-detect-mock:${variant}"]
+}
+
 target "infusionsoft-gravityforms-mock" {
   name       = "infusionsoft-gravityforms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16492,6 +16504,15 @@ target "intel-amt-5689-mock" {
   context    = "../docker/intel-amt-5689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intel-amt-5689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intel-me-detect-mock" {
+  name       = "intel-me-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intel-me-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intel-me-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18865,6 +18886,15 @@ target "lam-selfservicesaveok-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lancom-detect-mock" {
+  name       = "lancom-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lancom-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lancom-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "land-down-under-mock" {
   name       = "land-down-under-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19038,6 +19068,15 @@ target "liebert-intellislot-mock" {
   context    = "../docker/liebert-intellislot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liebert-intellislot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-detect-mock" {
+  name       = "liferay-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
