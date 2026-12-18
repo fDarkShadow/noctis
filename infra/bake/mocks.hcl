@@ -2094,6 +2094,7 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "ncftpd-site-symlink-mock",
+    "ndmp-detect-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -22506,6 +22507,14 @@ target "ncftpd-site-symlink-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ncftpd-site-symlink-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ndmp-detect-mock" {
+  name       = "ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ndmp-detect-mock:${variant}"]
 }
 
 target "nec-aterm-mock" {

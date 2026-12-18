@@ -6443,6 +6443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ncftpd-site-symlink-mock
 - ncftpd/ncftpd-site-symlink-file-read
 
+## ndmp-detect-mock
+- ndmp/ndmp-detect
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
