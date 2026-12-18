@@ -1,0 +1,158 @@
+# Java RMI (JRMP) service detected (no CVE)
+#
+# A Java RMI endpoint (the RMI registry, rmid or a custom RMI server, usually TCP 1099) answers the JRMP handshake of a
+# client before any call is made, with a ProtocolAck that carries the host name and port it sees the client as. An RMI
+# registry also answers the unauthenticated list() call with the names it holds.
+#
+# Detection (QoD 70, read-only): send the JRMP header ("JRMI", version 2, StreamProtocol) and require a ProtocolAck (0x4e)
+# whose host-length word and port fit exactly in the reply. The check then sends the registry list() call (no argument,
+# nothing is bound, looked up or deserialized on the server) and records whether a ReturnData reply with a
+# java.lang.String array came back, and how many names it holds.
+#
+# Ported from OpenVAS/Greenbone NASL gb_rmi_registry_detect.nasl (GPL-2.0-only); the handshake and the list call are the
+# same as in the original check. The per-object lookup of the original is not done: the number of bound names is
+# enough to identify the registry and avoids one connection per object. Verified against a real JDK 21 registry.
+uid: 9d4c1b58-7e03-4a6f-b2e9-5c8a3f1d7e24
+name: "Java RMI (JRMP) service detected"
+description: |
+  A Java RMI service is reachable on this TCP port. RMI registries and RMI servers answer the JRMP handshake of any client before authentication, and an RMI registry lists the names of its bound objects to anyone who can reach it. Exposed RMI endpoints are a frequent target of deserialization attacks.
+
+  This check sends the JRMP handshake and reports the service when the server answers with a well-formed ProtocolAck. It then sends the registry list call, which changes nothing on the server, and adds to the evidence whether the endpoint is an RMI registry and how many names it lists.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [java-rmi, rmi-registry, jrmp, java, detection, exposure, informational]
+services: [java-rmi, rmiregistry]
+ports: [1099]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.oracle.com/en/java/javase/21/docs/specs/rmi/protocol.html"
+
+steps:
+  - id: init-ack
+    action: set_var
+    var_name: ack
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-ack-late
+    action: set_var
+    var_name: ack_late
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-late
+    action: set_var
+    var_name: late
+    var_value: {responded: false, response_hex: null}
+
+  - id: open-rmi
+    action: tcp_open
+    handle: rmi
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: conn
+
+  # JRMP header: "JRMI", version 2, StreamProtocol (0x4b).
+  - id: handshake
+    action: tcp_send
+    handle: rmi
+    condition: "conn.connected == true"
+    send_hex: "4a524d4900024b"
+    store_as: ack
+
+  - id: wait-ack
+    action: sleep
+    duration_ms: 2000
+    condition: "conn.connected == true && ack.responded == false"
+
+  - id: read-ack
+    action: tcp_send
+    handle: rmi
+    send: ""
+    condition: "conn.connected == true && ack.responded == false"
+    store_as: ack_late
+
+  # ProtocolAck (0x4e) + u16 host length + host + u32 port, nothing else.
+  - id: check-ack
+    action: script
+    store_as: hs
+    code: |
+      let h = "";
+      if type_of(ack.response_hex) == "string" { h += ack.response_hex; }
+      if type_of(ack_late.response_hex) == "string" { h += ack_late.response_hex; }
+      let ok = false;
+      if strlen(h) >= 14 && substr(h, 0, 1) == "4e" {
+        let hl = u16be(substr(h, 2, 5));
+        ok = hl >= 1 && hl <= 255 && strlen(h) == 2 + 4 + hl * 2 + 8;
+      }
+      #{ ok: ok }
+
+  # Client endpoint (u16 len "127.0.0.2", port 0), then Call (0x50) + serialization stream:
+  # registry ObjID (all zero), op 1 (list), interface hash of java.rmi.registry.Registry.
+  - id: list-call
+    action: tcp_send
+    handle: rmi
+    condition: "hs.ok == true"
+    send_hex: "00093132372e302e302e320000000050aced00057722000000000000000000000000000000000000000000000000000144154dc9d4e63bdf"
+    store_as: reply
+
+  - id: wait-reply
+    action: sleep
+    duration_ms: 2000
+    condition: "hs.ok == true && reply.responded == false"
+
+  - id: read-reply
+    action: tcp_send
+    handle: rmi
+    send: ""
+    condition: "hs.ok == true && reply.responded == false"
+    store_as: late
+
+  - id: close
+    action: tcp_close
+    handle: rmi
+
+  # ReturnData (0x51) + stream header + ... [Ljava.lang.String; ... 0x70 0x78 0x70 <int count> 0x74 <name>...
+  - id: verdict
+    action: script
+    condition: "hs.ok == true"
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(reply.response_hex) == "string" { h += reply.response_hex; }
+      if type_of(late.response_hex) == "string" { h += late.response_hex; }
+      h = tolower(h);
+      let kind = "JRMP endpoint (not an RMI registry)";
+      if strlen(h) > 20 && substr(h, 0, 9) == "51aced0005" {
+        let tail = "020000707870";
+        let at = stridx(h, "5b4c6a6176612e6c616e672e537472696e673b");
+        if at > 0 {
+          let rest = substr(h, at, strlen(h) - 1);
+          let ti = stridx(rest, tail);
+          if ti > 0 && strlen(rest) >= ti + 20 {
+            let count = u32be(substr(rest, ti + 12, ti + 19));
+            kind = "RMI registry listing " + count.to_string() + " name(s)";
+          }
+        }
+      }
+      #{ ok: true, kind: kind }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "hs.ok == true && v.ok"
+    on_match:
+      finding:
+        title: "Java RMI (JRMP) service detected"
+        description: "The TCP service answered the JRMP handshake with a well-formed ProtocolAck, so a Java RMI service (registry or RMI server) is reachable without authentication."
+        remediation: "Restrict the RMI port to the clients that need it with a firewall, bind the registry to the loopback interface when it is only used locally, and run a JDK with the JEP 290 serialization filters."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "JRMP ProtocolAck received; {{v.kind}}"
