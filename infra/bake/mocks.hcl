@@ -2750,6 +2750,7 @@ group "default" {
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
+    "qnap-nas-web-detect-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
@@ -2887,8 +2888,11 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-management-console-detect-mock",
+    "sap-maxdb-detect-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
+    "sap-rfc-interface-detect-mock",
     "sap-solman-6207-mock",
     "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
@@ -2967,6 +2971,7 @@ group "default" {
     "siemens-ip-camera-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
+    "siemens-simatic-cp-detect-mock",
     "siemens-simatic-s7-http-detect-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -3050,6 +3055,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
+    "solarwinds-lem-web-detect-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -28463,6 +28469,15 @@ target "qnap-cgi-heap-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qnap-nas-web-detect-mock" {
+  name       = "qnap-nas-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-nas-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-nas-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qnap-photostation-7195-mock" {
   name       = "qnap-photostation-7195-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29682,6 +29697,23 @@ target "sap-diag-detect-mock" {
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
+target "sap-management-console-detect-mock" {
+  name       = "sap-management-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-management-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-management-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-maxdb-detect-mock" {
+  name       = "sap-maxdb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-maxdb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-maxdb-detect-mock:${variant}"]
+}
+
 target "sap-message-server-detect-mock" {
   name       = "sap-message-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29696,6 +29728,15 @@ target "sap-netweaver-mock" {
   context    = "../docker/sap-netweaver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-netweaver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-rfc-interface-detect-mock" {
+  name       = "sap-rfc-interface-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-rfc-interface-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-rfc-interface-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30393,6 +30434,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-simatic-cp-detect-mock" {
+  name       = "siemens-simatic-cp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-simatic-cp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-simatic-cp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31133,6 +31183,15 @@ target "solarwinds-fsm-mock" {
   context    = "../docker/solarwinds-fsm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-fsm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-lem-web-detect-mock" {
+  name       = "solarwinds-lem-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-lem-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-lem-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
