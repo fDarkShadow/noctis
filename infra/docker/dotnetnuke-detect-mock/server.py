@@ -3,6 +3,8 @@
 
 DNNDET_MODE
   vuln     GET / and /default.aspx return a DNN home page (DesktopModules + DnnModule markers)
+  default  only /default.aspx returns the DNN home page
+  space    only "/DotNetNuke Website/" returns the DNN home page
   subdir   only /dnnarticle/ returns a DNN page (id="dnn_" + class="DnnModule")
   wizard   only /DotNetNuke/Install/InstallWizard.aspx answers ("DotNetNuke Installation Wizard")
   license  only /cms/DesktopModules/AuthenticationServices/OpenID/license.txt answers
@@ -42,6 +44,10 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, HOME)
         if MODE == "vuln" and path in ("/", "/default.aspx"):
+            return self._send(200, HOME)
+        if MODE == "default" and path == "/default.aspx":
+            return self._send(200, HOME)
+        if MODE == "space" and path == "/DotNetNuke Website/":
             return self._send(200, HOME)
         if MODE == "subdir" and path == "/dnnarticle/":
             return self._send(200, SUB)
