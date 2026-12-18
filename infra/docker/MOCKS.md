@@ -748,6 +748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## autonomic-controls-detect-mock
+- autonomic-controls/autonomic-controls-detect
+
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 

@@ -250,6 +250,7 @@
   "audistat/CVE-2010-1050.yaml": "e8b1cc20e4f54f1b112c7f73ab3ed32a6e253990b8b729a712299091839b3a5c",
   "audistat/CVE-2010-1052.yaml": "ce9b213589b433bb75c2148f7ca46a8b1c5d2bd58f1eb188e9f798e31012146e",
   "authenex-asas/CVE-2011-4801.yaml": "d0ff4ef80cfe0dd56be9735beb13b571bca061be3d9537d7fb0f8c07de55d275",
+  "autonomic-controls/autonomic-controls-detect.yaml": "1ceb66c3ef91ca38cc5add229dbf75de8d4d369e68764b839cf195c1b68f7f23",
   "av-arcade/CVE-2010-2933.yaml": "6e16b27c66fc8390d0937a82b64415a5f569eb4d50f03ed6e1e2af735bca9a85",
   "avcon6/avcon6-login-action-ognl-rce.yaml": "e662e4ca75021edeaedb1cf0b8ef8eb221c8cd5bcdf47c77953565cf8ee4f6b7",
   "avcon6/avcon6-smp-detect.yaml": "308c69c97938dd441a741eaf33e177b97717085e48eb40ea168500461380218e",

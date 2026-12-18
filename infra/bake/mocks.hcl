@@ -241,6 +241,7 @@ group "default" {
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
+    "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avcon6-mock",
     "avcon6-smp-detect-mock",
@@ -5729,6 +5730,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autonomic-controls-detect-mock" {
+  name       = "autonomic-controls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autonomic-controls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autonomic-controls-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
