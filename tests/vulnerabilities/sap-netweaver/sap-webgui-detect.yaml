@@ -1,0 +1,85 @@
+# SAP Web GUI detection (no CVE)
+#
+# SAP NetWeaver Application Server ABAP can expose the SAP Web GUI (ITS) whose logon page lives at /sap/bc/gui/sap/its/webgui.
+#
+# Detection (QoD 70, read-only): GET /sap/bc/gui/sap/its/webgui must return HTTP 200 with "<title>Logon" and "name="sap-system-login"". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sap_webgui_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e195a793-e89d-4afd-b16c-0461e505b8fb
+name: "SAP Web GUI detection"
+description: |
+  Detects an enabled SAP Web GUI (Internet Transaction Server) logon page.
+
+  This check requests /sap/bc/gui/sap/its/webgui and reports the product when the reply is HTTP 200 and carries "<title>Logon" and "name="sap-system-login"", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["sap", "webgui", "its", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/sap/bc/gui/sap/its/webgui"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Logon") && b.contains("name=\"sap-system-login\"") && ctl.status > 0 && !(c.contains("<title>Logon")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SAP Web GUI detection"
+        description: "/sap/bc/gui/sap/its/webgui returned the SAP Web GUI logon page, while a random absent path did not: the product is reachable."
+        remediation: "Disable the SAP Web GUI service (/sap/bc/gui/sap/its/webgui) in transaction SICF when it is not needed, or restrict access to trusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /sap/bc/gui/sap/its/webgui returned HTTP 200 with the SAP Web GUI logon markers; a random absent path did not"
+      stop: true

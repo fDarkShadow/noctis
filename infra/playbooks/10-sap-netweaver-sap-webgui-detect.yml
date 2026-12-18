@@ -1,0 +1,10 @@
+---
+- name: "sap-webgui-detect — SAP Web GUI detection"
+  hosts: sapwg_detect
+  gather_facts: false
+  vars:
+    cve_id: "sap-webgui-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-netweaver/sap-webgui-detect.yaml"
+  roles:
+    - common_docker
