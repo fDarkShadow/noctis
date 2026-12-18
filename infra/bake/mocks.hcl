@@ -1946,6 +1946,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
+    "mikrotik-routeros-http-detect-mock",
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
@@ -2021,6 +2022,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "mssql-tcp-detect-mock",
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
@@ -2160,6 +2162,7 @@ group "default" {
     "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
+    "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
     "nodebb-9286-mock",
@@ -21174,6 +21177,15 @@ target "miele-pst10-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mikrotik-routeros-http-detect-mock" {
+  name       = "mikrotik-routeros-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-routeros-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-routeros-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mikrotik-winbox-mock" {
   name       = "mikrotik-winbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21840,6 +21852,14 @@ target "mssql-mock" {
   context    = "../docker/mssql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-mock:${variant}"]
+}
+
+target "mssql-tcp-detect-mock" {
+  name       = "mssql-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mssql-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mssql-tcp-detect-mock:${variant}"]
 }
 
 target "multicms-lng-lfi-mock" {
@@ -23083,6 +23103,14 @@ target "nfs-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nfs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "niagara-fox-detect-mock" {
+  name       = "niagara-fox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/niagara-fox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/niagara-fox-detect-mock:${variant}"]
 }
 
 target "nisd-mock" {

@@ -5988,6 +5988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
 
+## mikrotik-routeros-http-detect-mock
+- mikrotik/mikrotik-routeros-http-detect
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
@@ -6218,6 +6221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
+
+## mssql-tcp-detect-mock
+- mssql/mssql-tcp-listener-detect
 
 ## multicms-lng-lfi-mock
 - multicms/multicms-lng-local-file-inclusion
@@ -6644,6 +6650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nfs-mock
 - general/nfs-user-mountable-export
 - general/nfs-world-readable-export
+
+## niagara-fox-detect-mock
+- niagara/niagara-fox-detect
 
 ## nisd-mock
 - solaris/CVE-1999-0008

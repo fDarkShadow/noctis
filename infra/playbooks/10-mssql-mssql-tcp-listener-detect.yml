@@ -1,0 +1,10 @@
+---
+- name: "mssql-tcp-listener-detect — Microsoft SQL Server TCP/IP listener detected"
+  hosts: mssqld_detect
+  gather_facts: false
+  vars:
+    cve_id: "mssql-tcp-listener-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mssql/mssql-tcp-listener-detect.yaml"
+  roles:
+    - common_docker
