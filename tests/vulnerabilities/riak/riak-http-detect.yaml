@@ -1,0 +1,87 @@
+# Basho Riak HTTP interface detection (no CVE)
+#
+# Basho Riak exposes its statistics over HTTP (MochiWeb) at /stats; the JSON carries riak_search_version.
+#
+# Detection (QoD 70, read-only): GET /stats must return HTTP 200 from a MochiWeb server (Server header) with "riak_search_version". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_riak_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: cbc9fddd-9f69-4675-876e-23f07d9098b0
+name: "Basho Riak HTTP interface detection"
+description: |
+  Detects the Basho Riak HTTP interface, which answers /stats with a JSON document of node statistics.
+
+  This check requests /stats and reports the product when the reply is HTTP 200, comes from a MochiWeb server and carries "riak_search_version", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["riak", "basho", "detection", "http"]
+services: [http, https]
+ports: [8098]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/stats"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let h = if type_of(r.headers) == "map" && type_of(r.headers["server"]) == "string" { r.headers["server"] } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && h.contains("MochiWeb") && b.contains("riak_search_version") && ctl.status > 0 && !(c.contains("riak_search_version")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Basho Riak HTTP interface detection"
+        description: "/stats returned the Riak /stats page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /stats returned HTTP 200 with a MochiWeb Server header and the Riak /stats markers; a random absent path did not"
+      stop: true
