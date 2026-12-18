@@ -3098,6 +3098,7 @@
   "saurus-cms/CVE-2015-1562.yaml": "59c829104628da6fb3ee8b1fd7204a3d33555e3178a039bc3c6e5a30ae1285ef",
   "savant/CVE-2000-0521.yaml": "6a8537656d07997d04d5db988b338ff2e8aab9a933b6daa013a27282e10b4a38",
   "sawmill/sawmill-users-cfg-disclosure.yaml": "14bae78f74f45c1f6eec104e0c1b45c1bba132eee14197cbde317c03c07c7def",
+  "schneider-indusoft/indusoft-web-studio-detect.yaml": "06e36415db567d3e21dcdeb35314034d6b7ec05a3986debbfe156c1904582d40",
   "schneider-modicon/modicon-m340-default-web-credentials.yaml": "c45b47fccbc251fc1367d23861deb03829dd0ae28f4d37ea5c166160b2d62009",
   "schneider-modicon/modicon-m340-detect.yaml": "a19a0bddb69172facc0edfbc6097df38692a49599fe6bdffd9b2c8dad45cacd0",
   "schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials.yaml": "879bcf891ffc02fb69dc62d9c7b08ff409dad0cf0fe36a354b918ec39140b672",

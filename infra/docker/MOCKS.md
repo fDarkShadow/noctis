@@ -4380,6 +4380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## includer-mock
 - includer/CVE-2005-0689
 
+## indusoft-web-studio-detect-mock
+- schneider-indusoft/indusoft-web-studio-detect
+
 ## infoblox-netmri-detect-mock
 - infoblox-netmri/infoblox-netmri-detect
 

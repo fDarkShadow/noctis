@@ -1417,6 +1417,7 @@ group "default" {
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
+    "indusoft-web-studio-detect-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -16560,6 +16561,15 @@ target "includer-mock" {
   context    = "../docker/includer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/includer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "indusoft-web-studio-detect-mock" {
+  name       = "indusoft-web-studio-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/indusoft-web-studio-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/indusoft-web-studio-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
