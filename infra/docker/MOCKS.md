@@ -716,6 +716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
+## axis-commerce-search-xss-mock
+- axis-commerce/axis-commerce-search-result-xss
+
 ## axis-devices-default-credentials-mock
 - axis-camera/axis-devices-default-credentials
 

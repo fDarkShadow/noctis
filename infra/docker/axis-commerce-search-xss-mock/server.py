@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Axis Commerce q parameter XSS mock.
+
+AXC_MODE:
+  vuln     <AXC_DIR>/search/result writes the decoded q value unencoded
+  patched  the values are HTML-encoded
+  echo     every path under search/ writes q unencoded (control must suppress)
+AXC_DIR: installation directory (default: web root)
+"""
+import html
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlsplit, parse_qs
+
+from mocklib import serve
+
+MODE = os.environ.get("AXC_MODE", "patched")
+BASE = os.environ.get("AXC_DIR", "").rstrip("/")
+PREFIX = BASE + "/"
+PAGE = PREFIX + "search/result"
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        u = urlsplit(self.path)
+        msgs = parse_qs(u.query).get("q", [])
+        if MODE == "patched":
+            msgs = [html.escape(m) for m in msgs]
+        if u.path == PAGE or (MODE == "echo" and u.path.startswith(PREFIX + "search/")):
+            self._send(200, "<html><body>%s</body></html>" % "".join("<input type=\"hidden\" name=\"q\" value=\"%s\">" % m for m in msgs))
+        else:
+            self._send(404, "Not found")
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
