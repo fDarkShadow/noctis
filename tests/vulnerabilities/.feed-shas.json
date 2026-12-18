@@ -1053,7 +1053,7 @@
   "general/consul-no-acl.yaml": "4c3c9a897a6e5e3b4abeba24d68e0cda9c28ad1152b1da0fed5093740b362b7c",
   "general/couchdb-unauth.yaml": "20f288a1b2601fba7eb1f57ccc71e94603b71f2dd478d386c9d675ec755f87c0",
   "general/dangerous-cgi-scripts.yaml": "c93d653da68eac818c0a829ebffca58d53477a9c61870cef27bf8390b3fde777",
-  "general/direct-connect-hub.yaml": "a809527f2a68deee8614387b1d2460806fc133b34cff8849315f40139d281394",
+  "general/direct-connect-hub.yaml": "f159aa59d1034d2ad8f46d9146ea56062fe48688a93b0ec27adaf0d30a48d05b",
   "general/directory-listing.yaml": "855e865758f80a15801b3b923ebcd5b8cd3c1d456be98556ab5e9f8309ccce7d",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",
   "general/dns-open-resolver.yaml": "403e3e42722f99784d627946a4004d0011e6482ac0c88fe8e1c17aacff80e00c",
