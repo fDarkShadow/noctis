@@ -1414,6 +1414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudera-manager-config-mock
 - cloudera-manager/cloudera-manager-client-config-download
 
+## cloudflare-trace-mock
+- general/cloudflare-cdn-cgi-trace
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
