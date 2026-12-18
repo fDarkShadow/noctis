@@ -276,6 +276,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bgp-service-mock",
     "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
@@ -304,6 +305,7 @@ group "default" {
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
+    "bluecoat-proxysg-console-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -476,6 +478,7 @@ group "default" {
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
+    "cobalt-web-admin-mock",
     "codemeter-help-traversal-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
@@ -5975,6 +5978,14 @@ target "beyondtrust-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bgp-service-mock" {
+  name       = "bgp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bgp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bgp-service-mock:${variant}"]
+}
+
 target "bigace-cms-404-url-xss-mock" {
   name       = "bigace-cms-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6223,6 +6234,15 @@ target "bluadmin-sqli-mock" {
   context    = "../docker/bluadmin-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluecoat-proxysg-console-mock" {
+  name       = "bluecoat-proxysg-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluecoat-proxysg-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluecoat-proxysg-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7765,6 +7785,15 @@ target "cobalt-raq-mock" {
   context    = "../docker/cobalt-raq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cobalt-raq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-web-admin-mock" {
+  name       = "cobalt-web-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-web-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

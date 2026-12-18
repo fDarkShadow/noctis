@@ -860,6 +860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bgp-service-mock
+- general/bgp-service
+
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
@@ -943,6 +946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bluadmin-sqli-mock
 - bluadmin/get-flash-info-ver-sqli
+
+## bluecoat-proxysg-console-mock
+- bluecoat/bluecoat-proxysg-console-detect
 
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
@@ -1474,6 +1480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
+
+## cobalt-web-admin-mock
+- sun-cobalt/cobalt-web-admin-detect
 
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
