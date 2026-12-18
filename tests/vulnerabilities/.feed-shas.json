@@ -2765,6 +2765,7 @@
   "sitecore/CVE-2014-100004.yaml": "36b05d00dd0acb0de3fc6023bd158155870d8eb6b9ab3148c64bd503346fff5a",
   "sitecore/CVE-2021-42237.yaml": "4fb7f0ad6c57b59d89002b54d4fe7d2c433d06453df359b6f4b12b0e293b74a1",
   "siteengine/CVE-2010-4357.yaml": "e02a816f52061f0400bf747c94e72069691c9a238dbf1cac9c7f433299102827",
+  "siteframe/siteframe-search-xss.yaml": "9c2455b98c5a90c19d4f8dca8be5b937cd098f8b812b400533cb3cdc5a3f8a52",
   "sitemagic-cms/sitemagic-smtpl-traversal.yaml": "dec54524cbc855d68240436a9013a97f7b76436ec5de3fc9311c03dbd8c13b47",
   "siteminder/CVE-2011-4054.yaml": "489787f63ce91643ce84c2d112f9e8e49ac5906773f0da74eeb5d2bbca3dac77",
   "sitex/CVE-2009-1846.yaml": "db9f1497478a5fe70900dc190717738afe598a43cab53bbd0bd0f3762f72edfe",
