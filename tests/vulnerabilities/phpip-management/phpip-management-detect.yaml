@@ -11,7 +11,7 @@ name: "phpIP Management detected"
 description: |
   phpIP Management, a PHP IP address management web application, is reachable from the scanner. Its login page carries a phpIP Management title or generator tag, which identifies the product and shows that the application is exposed to this network.
 
-  For the web root, /phpip the test sends one GET request for /login.php and reports the product when the reply is a 2xx page
+  For each of the web root and /phpip, the test sends one GET request for /login.php and reports the product when the reply is a 2xx page
   carrying the phpIP Management login title or its generator meta tag. Nothing is written or changed on the target.
 cves: []
 severity: info
