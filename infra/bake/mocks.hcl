@@ -368,6 +368,7 @@ group "default" {
     "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
+    "buffalo-nas-detect-mock",
     "buffalo-terastation-57634-mock",
     "buffalo-webaxs-password-mock",
     "buffy-ftp-retr-traversal-mock",
@@ -6850,6 +6851,15 @@ target "buffalo-linkstation-mock" {
   context    = "../docker/buffalo-linkstation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-linkstation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffalo-nas-detect-mock" {
+  name       = "buffalo-nas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-nas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-nas-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
