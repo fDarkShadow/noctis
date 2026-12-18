@@ -1983,6 +1983,7 @@
   "manageengine/desktop-central-agentlogupload-file-upload.yaml": "0f26e9b2231a09d126a8d45931a63e7466c19ae681d808728cd6ac63132b2f3e",
   "manageengine/desktop-central-statusupdate-mdmlogupload-file-upload.yaml": "a86c5672c491c63d4af4665b1f3023999ff830d858e79d3967ddc0c7bf3c700b",
   "manageengine/eventlog-analyzer-agenthandler-table-disclosure.yaml": "c5718fc7a63c1f3a3fb7a8d48ae7b7d9b4148b4120f64ca95afa56acea5a5357",
+  "manageengine/manageengine-admanager-plus-detect.yaml": "ac9955429ed59a8be95c47dcca63794d69a2c5cfdcc4b59f3f4591d32b39a833",
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "3c4cbfd0209c2d470bef3a4f68c505b6db3db577555d0097bccae751166d84d9",
   "manageengine/manageengine-sdp-filedownload-traversal.yaml": "1cc8cd86aa3da44659436ac2b78873c9ee74193c3891a23d583b66b187156a9e",
   "manageengine/manageengine-security-manager-plus-store-traversal.yaml": "640df2c71085eecffdf66df9dc483c6211d56ffabec89c32f18c22fba9f4945c",
