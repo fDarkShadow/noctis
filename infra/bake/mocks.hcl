@@ -2855,6 +2855,7 @@ group "default" {
     "tinybb-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
+    "tls-client-cert-required-mock",
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
@@ -29032,6 +29033,15 @@ target "tinywebgallery-admin-mock" {
   context    = "../docker/tinywebgallery-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-client-cert-required-mock" {
+  name       = "tls-client-cert-required-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-client-cert-required-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-client-cert-required-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
