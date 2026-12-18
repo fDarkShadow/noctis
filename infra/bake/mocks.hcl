@@ -987,6 +987,7 @@ group "default" {
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
+    "fsp-service-mock",
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
@@ -12352,6 +12353,14 @@ target "froxlor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/froxlor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fsp-service-mock" {
+  name       = "fsp-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fsp-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fsp-service-mock:${variant}"]
 }
 
 target "ftp-cleartext-login-mock" {

@@ -1,0 +1,10 @@
+---
+- name: "fsp-service — FSP file server on UDP 2221"
+  hosts: fsp_service
+  gather_facts: false
+  vars:
+    cve_id: "fsp-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/fsp-service.yaml"
+  roles:
+    - common_docker
