@@ -1,0 +1,10 @@
+---
+- name: "lancom-detect — LANCOM device web interface exposed"
+  hosts: lancom_detect
+  gather_facts: false
+  vars:
+    cve_id: "lancom-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lancom/lancom-detect.yaml"
+  roles:
+    - common_docker
