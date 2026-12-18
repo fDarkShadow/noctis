@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+RUN openssl dhparam -dsaparam -out /app/dh-weak.pem 1024 && openssl dhparam -dsaparam -out /app/dh-strong.pem 2048
+COPY server.py /app/server.py
+ENV TLSDH_MODE=vuln

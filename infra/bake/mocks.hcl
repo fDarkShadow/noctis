@@ -2225,6 +2225,7 @@ group "default" {
     "phpmychat-mock",
     "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
+    "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
     "phpmyrealty-49250-mock",
@@ -2824,6 +2825,7 @@ group "default" {
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
     "tls-crime-mock",
+    "tls-dh-weak-group-mock",
     "tls-sweet32-mock",
     "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
@@ -2917,6 +2919,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
+    "upb-chat-xss-mock",
     "upb-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
@@ -23372,6 +23375,15 @@ target "phpmydirectory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyfaq-index-xss-mock" {
+  name       = "phpmyfaq-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-mock" {
   name       = "phpmyfaq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28720,6 +28732,15 @@ target "tls-crime-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tls-dh-weak-group-mock" {
+  name       = "tls-dh-weak-group-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-dh-weak-group-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-dh-weak-group-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tls-sweet32-mock" {
   name       = "tls-sweet32-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29553,6 +29574,15 @@ target "upb-2217-mock" {
   context    = "../docker/upb-2217-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-2217-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upb-chat-xss-mock" {
+  name       = "upb-chat-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upb-chat-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upb-chat-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
