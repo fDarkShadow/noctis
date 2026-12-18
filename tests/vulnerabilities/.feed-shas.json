@@ -1562,6 +1562,7 @@
   "ioserver/CVE-2012-4680.yaml": "77e5b864ccb5ee2207fd7beb7983ffb47d91df99e5710f513f6398573f50d74a",
   "ip-power/ip-power-9258-iocontrol-unauth.yaml": "49eef144b90f1a34eed9047b0accb3f713abd119ddb330608ebcf2d19b7ddd9a",
   "ip-video-camera-server/default-credentials.yaml": "ed247ebeadcf4fbf1d5645ed20c8eea6c9678f8a0ace1a5e7216f4ac63563361",
+  "ipecs-nms/ipecs-nms-detect.yaml": "8af4d21e55f3acb90fbdf091e9c609b554c9161eab161e76b3679f7fe66a9da0",
   "ipmi/CVE-2014-8272.yaml": "c8f539652b9269c72e0027688816fc2283917fed30027729fb82ceb1472e5b35",
   "ipmi/ipmi-cipher-zero-auth-bypass.yaml": "31a2de732f5be1ee8e39f49448183a969f56f0586590ac505e5186f85010bee1",
   "ipmi/ipmi-default-credentials.yaml": "073098f9254e4e0edae05d77d43e02c52dc6951a47e5a20c28fd3f050c4fcbce",
