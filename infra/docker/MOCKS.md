@@ -6998,6 +6998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwebsite-49354-mock
 - phpwebsite/phpwebsite-publisher-artid-sqli
 
+## phpwebsite-fckeditor-xss-mock
+- phpwebsite/phpwebsite-fckeditor-custom-xss
+
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
 - phpwebthings/CVE-2009-2081
