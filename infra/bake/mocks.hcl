@@ -2554,6 +2554,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpinfo-output-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
@@ -2601,6 +2602,7 @@ group "default" {
     "phpmyrecipes-viewrecipe-mock",
     "phpmyspace-mock",
     "phpmyvisites-mock",
+    "phpnagios-detect-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -2625,6 +2627,7 @@ group "default" {
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
+    "phpwebsite-detect-mock",
     "phpwebsite-fckeditor-xss-mock",
     "phpwebsite-userpage-xss-mock",
     "phpwebthings-mock",
@@ -2817,6 +2820,7 @@ group "default" {
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
+    "rsync-detect-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
@@ -26662,6 +26666,15 @@ target "phpgroupware-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpinfo-output-detect-mock" {
+  name       = "phpinfo-output-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpinfo-output-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpinfo-output-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpip-management-mock" {
   name       = "phpip-management-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27085,6 +27098,15 @@ target "phpmyvisites-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpnagios-detect-mock" {
+  name       = "phpnagios-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnagios-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnagios-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpnagios-mock" {
   name       = "phpnagios-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27297,6 +27319,15 @@ target "phpwebsite-49354-mock" {
   context    = "../docker/phpwebsite-49354-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-detect-mock" {
+  name       = "phpwebsite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29008,6 +29039,14 @@ target "rstatd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsync-detect-mock" {
+  name       = "rsync-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsync-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsync-detect-mock:${variant}"]
 }
 
 target "rsync-mock" {
