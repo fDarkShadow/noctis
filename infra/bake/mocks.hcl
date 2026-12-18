@@ -856,6 +856,7 @@ group "default" {
     "dolphin-mock",
     "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
+    "dorg-detect-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
@@ -894,6 +895,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
+    "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -970,6 +972,7 @@ group "default" {
     "enigma2-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
+    "epmd-detect-mock",
     "epmm-mock",
     "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
@@ -1009,6 +1012,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "expressjs-detect-mock",
     "expressjs-devmode-mock",
     "extcalendar-mock",
     "extent-rbs-mock",
@@ -11312,6 +11316,15 @@ target "domoticz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dorg-detect-mock" {
+  name       = "dorg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dorg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dorg-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dorg-results-mock" {
   name       = "dorg-results-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11648,6 +11661,15 @@ target "dscribe-register-xss-mock" {
   context    = "../docker/dscribe-register-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsx-communication-device-detect-mock" {
+  name       = "dsx-communication-device-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsx-communication-device-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsx-communication-device-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12332,6 +12354,14 @@ target "episodex-guestbook-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "epmd-detect-mock" {
+  name       = "epmd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epmd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epmd-detect-mock:${variant}"]
+}
+
 target "epmm-mock" {
   name       = "epmm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12677,6 +12707,15 @@ target "expressionengine-mock" {
   context    = "../docker/expressionengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expressionengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expressjs-detect-mock" {
+  name       = "expressjs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expressjs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expressjs-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2627,6 +2627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## domoticz-mock
 - domoticz/no-password
 
+## dorg-detect-mock
+- dorg/dorg-detect
+
 ## dorg-results-mock
 - dorg/dorg-results-q-xss
 
@@ -2740,6 +2743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dscribe-register-xss-mock
 - digital-scribe/register-xss
+
+## dsx-communication-device-detect-mock
+- dsx/dsx-communication-device-detect
 
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
@@ -2977,6 +2983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
+## epmd-detect-mock
+- general/epmd-detect
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
@@ -3095,6 +3104,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expressionengine-mock
 - expressionengine/CVE-2009-1070
+
+## expressjs-detect-mock
+- expressjs/expressjs-detect
 
 ## expressjs-devmode-mock
 - expressjs/expressjs-development-mode-stacktrace

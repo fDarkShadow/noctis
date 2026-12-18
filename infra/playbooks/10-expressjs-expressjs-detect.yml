@@ -1,0 +1,10 @@
+---
+- name: "expressjs-detect — Express web framework detected"
+  hosts: expr_detect
+  gather_facts: false
+  vars:
+    cve_id: "expressjs-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/expressjs/expressjs-detect.yaml"
+  roles:
+    - common_docker
