@@ -5384,6 +5384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
 
+## live555-http-detect-mock
+- live555/live555-http-detect
+
 ## livelycart-mock
 - livelycart/CVE-2015-5148
 
