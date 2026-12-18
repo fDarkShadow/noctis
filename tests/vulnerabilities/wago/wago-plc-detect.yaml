@@ -1,0 +1,85 @@
+# WAGO PLC web-based management detection (no CVE)
+#
+# WAGO programmable logic controllers expose a Web-Based Management interface served from /webserv.
+#
+# Detection (QoD 70, read-only): GET /webserv/index.ssi must return HTTP 200 with "title> WAGO Ethernet Web-Based Management". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_wago_plc_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 4ed09eeb-52c6-4158-b0cf-836e4d59e2e0
+name: "WAGO PLC web-based management detection"
+description: |
+  Detects the Web-Based Management interface of WAGO Ethernet PLC controllers.
+
+  This check requests /webserv/index.ssi and reports the product when the reply is HTTP 200 and carries "title> WAGO Ethernet Web-Based Management", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wago", "plc", "ics", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/webserv/index.ssi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("title> WAGO Ethernet Web-Based Management") && ctl.status > 0 && !(c.contains("title> WAGO Ethernet Web-Based Management")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WAGO PLC web-based management detection"
+        description: "/webserv/index.ssi returned the WAGO Web-Based Management page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /webserv/index.ssi returned HTTP 200 with the WAGO Web-Based Management markers; a random absent path did not"
+      stop: true

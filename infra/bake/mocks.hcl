@@ -2971,6 +2971,7 @@ group "default" {
     "siemens-gigaset-sx762-detect-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-s7-cotp-detect-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
@@ -3084,6 +3085,7 @@ group "default" {
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
+    "sony-snc-http-detect-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
@@ -3467,6 +3469,7 @@ group "default" {
     "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
+    "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
     "wampserver-mock",
@@ -3575,6 +3578,7 @@ group "default" {
     "wikiwebhelp-revert-xss-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wikyblog-detect-mock",
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
@@ -30449,6 +30453,14 @@ target "siemens-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-s7-cotp-detect-mock" {
+  name       = "siemens-s7-cotp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-s7-cotp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-s7-cotp-detect-mock:${variant}"]
+}
+
 target "siemens-scalance-login-mock" {
   name       = "siemens-scalance-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31456,6 +31468,15 @@ target "sony-network-camera-default-credentials-mock" {
   context    = "../docker/sony-network-camera-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-snc-http-detect-mock" {
+  name       = "sony-snc-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-snc-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-snc-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34887,6 +34908,15 @@ target "wago-758-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wago-plc-detect-mock" {
+  name       = "wago-plc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-plc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-plc-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wago-telnet-mock" {
   name       = "wago-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35856,6 +35886,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikyblog-detect-mock" {
+  name       = "wikyblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikyblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikyblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
