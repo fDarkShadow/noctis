@@ -2,7 +2,7 @@
 #
 # The Cisco ISE administration portal serves its login page at /admin/login.jsp. A reachable portal tells an attacker the product and that the management interface is open to the network.
 #
-# Detection (QoD 70, read-only): GET /admin/login.jsp must return HTTP 200 with "<title>Identity Services Engine</title>" and "Cisco Systems" and "productName="Identity Services Engine"". Control: a random absent path must
+# Detection (QoD 70, read-only): GET /admin/login.jsp must return HTTP 200 with the title <title>Identity Services Engine</title>, the text Cisco Systems and the attribute productName="Identity Services Engine". Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
@@ -13,8 +13,7 @@ name: "Cisco Identity Services Engine (ISE) admin login page exposed"
 description: |
   The Cisco Identity Services Engine administration portal login page is reachable from the network.
 
-  This check requests /admin/login.jsp and reports the product when the reply is HTTP 200 and carries "<title>Identity Services Engine</title>" and "Cisco Systems" and "productName="Identity Services Engine"", while a request
-  for a random absent path does not. Nothing is written or changed on the target.
+  This check requests /admin/login.jsp and reports the product when the reply is HTTP 200 and contains all three of these markers: the page title <title>Identity Services Engine</title>, the text Cisco Systems, and the attribute productName="Identity Services Engine". A request for a random absent path must not return the page title, so a server that answers every path with the same page is not reported. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
