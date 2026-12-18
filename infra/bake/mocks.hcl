@@ -1785,6 +1785,7 @@ group "default" {
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
+    "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
@@ -19421,6 +19422,15 @@ target "nessus-mock" {
   context    = "../docker/nessus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nessus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "net2ftp-errormessage-xss-mock" {
+  name       = "net2ftp-errormessage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net2ftp-errormessage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net2ftp-errormessage-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
