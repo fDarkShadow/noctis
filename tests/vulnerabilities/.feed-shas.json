@@ -2613,6 +2613,7 @@
   "redis/redis-wannamine-compromise.yaml": "cfc121b95ace1d784c12e682c63469ef7a86cf91cb9848ede329da7edfb5ec05",
   "refbase/CVE-2015-6007.yaml": "87630015209069e75094a91bd68e010fb84ed01765f74b342f6831d43443bad3",
   "regresshion/CVE-2024-6387.yaml": "fdd6552add12c76fba8621c1e74be395df6f4bcb7667462520f45cd1c78cd36f",
+  "remotelyanywhere/remotelyanywhere-default-html-reason-xss.yaml": "03d6bbe5d1e369023c362350a5bb35e0f29869bdd8ec4c7e6b3f69bca9a979b7",
   "remotenc/remotenc-backdoor-detection.yaml": "b36b61a983673da01add84d87d5d5cf1d9779521f7843611b119be808b3c4f9c",
   "reolink/reolink-ip-camera-default-credentials.yaml": "e2a0b1a6bd0b8048aa20c944f670728a3ca0d95c74de0fbfe8ea421210e4825a",
   "reos/reos-jobs-lang-lfi.yaml": "05d92ada8e78f3bd770131f9ff87645c57dc15e2f9b0555b05c26e893966cb65",

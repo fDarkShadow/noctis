@@ -7501,6 +7501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 
+## remotelyanywhere-xss-mock
+- remotelyanywhere/remotelyanywhere-default-html-reason-xss
+
 ## remotenc-4202-mock
 - remotenc/remotenc-backdoor-detection
 

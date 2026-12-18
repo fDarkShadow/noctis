@@ -2430,6 +2430,7 @@ group "default" {
     "refbase-mock",
     "register-plus-redux-xss-mock",
     "regresshion-mock",
+    "remotelyanywhere-xss-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
@@ -25229,6 +25230,15 @@ target "regresshion-mock" {
   context    = "../docker/regresshion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/regresshion-mock:${variant}"]
+}
+
+target "remotelyanywhere-xss-mock" {
+  name       = "remotelyanywhere-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remotelyanywhere-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remotelyanywhere-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "remotenc-4202-mock" {
