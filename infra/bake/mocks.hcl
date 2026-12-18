@@ -2182,6 +2182,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "norman-security-suite-detect-mock",
     "nortel-annex-telnet-mock",
     "nortel-bay-router-manager-mock",
     "nortel-bay-router-telnet-mock",
@@ -23294,6 +23295,15 @@ target "nordex-nc2-5408-mock" {
   context    = "../docker/nordex-nc2-5408-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nordex-nc2-5408-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "norman-security-suite-detect-mock" {
+  name       = "norman-security-suite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/norman-security-suite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/norman-security-suite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

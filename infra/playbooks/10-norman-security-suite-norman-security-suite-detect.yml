@@ -1,0 +1,10 @@
+---
+- name: "norman-security-suite-detect — Norman Security Suite service detection"
+  hosts: normansec_detect
+  gather_facts: false
+  vars:
+    cve_id: "norman-security-suite-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/norman-security-suite/norman-security-suite-detect.yaml"
+  roles:
+    - common_docker
