@@ -6181,6 +6181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-iologik-detect-mock
 - moxa-iologik/moxa-iologik-detect
 
+## moxa-mgate-detect-mock
+- moxa-mgate/moxa-mgate-detect
+
 ## moxa-mxview-detect-mock
 - moxa-mxview/moxa-mxview-detect
 
