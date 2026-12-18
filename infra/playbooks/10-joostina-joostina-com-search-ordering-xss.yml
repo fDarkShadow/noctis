@@ -1,5 +1,5 @@
 ---
-- name: "joostina-com-search-ordering-xss — Joomla Beatz keyword parameter reflected XSS"
+- name: "joostina-com-search-ordering-xss — Joostina com_search ordering reflected XSS"
   hosts: joostina_com_search_xss
   gather_facts: false
   vars:
