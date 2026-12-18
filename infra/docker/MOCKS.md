@@ -2651,6 +2651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-ajaxfbs-mock
 - dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure
 
+## dotnetnuke-detect-mock
+- dotnetnuke/dotnetnuke-detect
+
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 
@@ -2934,6 +2937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## emc-esrs-detect-mock
 - emc-esrs/emc-esrs-detect
+
+## emc-mr-detect-mock
+- emc-mr/emc-mr-detect
 
 ## emo-realty-manager-mock
 - emo-realty-manager/CVE-2010-5006

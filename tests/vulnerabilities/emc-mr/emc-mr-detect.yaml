@@ -1,0 +1,135 @@
+# EMC M&R (Watch4net) About page exposed (no CVE)
+#
+# EMC M&R (formerly Watch4net, now Dell EMC SolutionPack-based performance monitoring) serves an About page under
+# several web applications (default TCP 58080, also HTTPS): /APG, /centralized-management and /device-discovery.
+# A reachable page tells anyone on the network that the monitoring platform is exposed and shows its version.
+#
+# Detection (QoD 70, read-only): GET <dir>/info/about must return HTTP 200 with a title "About ... EMC M&R" and the text
+# "EMC Corporation", for any of the three directories. The version is read from "EMC M&R v<version>". Control: a random
+# absent path must not carry the title (a server answering every path with it is not reported). At most four GET
+# requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_emc_m_and_r_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement, all three directories are tried and an absent-path control request.
+uid: 15ae1df4-6659-4340-95bf-dbb683a3cb26
+name: "EMC M&R (Watch4net) About page exposed"
+description: |
+  The web interface of an EMC M&R (Watch4net) performance monitoring platform is reachable from the scanner (TCP 58080
+  by default). Its About page identifies the product and its version to anyone on the network.
+
+  This check requests /APG/info/about, /centralized-management/info/about and /device-discovery/info/about and reports
+  the product when one of them is an HTTP 200 page titled "About ... EMC M&R" mentioning "EMC Corporation", while a
+  request for a random absent path does not. The version is reported when the page shows it. Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [emc, dell, watch4net, monitoring, exposure, detection]
+services: [http, https]
+ports: [58080]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-0
+    action: http_request
+    method: GET
+    path: "/APG/info/about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p0
+
+  - id: probe-1
+    action: http_request
+    method: GET
+    path: "/centralized-management/info/about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p1
+
+  - id: probe-2
+    action: http_request
+    method: GET
+    path: "/device-discovery/info/about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/info/about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = "";
+      let dir = "";
+      let dirs = ["/APG", "/centralized-management", "/device-discovery"];
+      let bodies = [p0, p1, p2];
+      for i in 0..3 {
+        let r = bodies[i];
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        if hit == "" && r.status == 200 && ereg("<title>About.*EMC M&(amp;)?R</title>", b) && b.contains("EMC Corporation") {
+          hit = b;
+          dir = dirs[i];
+        }
+      }
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("EMC M&amp;R v([0-9.]+(u[0-9]+)?)", hit);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{ ok: hit != "" && ctl.status > 0 && !ereg("<title>About.*EMC M&(amp;)?R</title>", c), dir: dir, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EMC M&R (Watch4net) About page exposed"
+        description: "{{v.dir}}/info/about returned the EMC M&R About page, while a random absent path did not: the web interface of an EMC M&R (Watch4net) platform is reachable."
+        remediation: "Restrict access to the EMC M&R web interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.dir}}/info/about returned HTTP 200 with the EMC M&R About page (version: {{v.version}}); a random absent path did not"
+      stop: true
