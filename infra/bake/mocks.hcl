@@ -486,6 +486,7 @@ group "default" {
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
+    "cisco-ip-phone-detection-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-pi-health-monitor-mock",
@@ -7943,6 +7944,15 @@ target "cisco-ios-ftp-mock" {
   context    = "../docker/cisco-ios-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ios-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ip-phone-detection-mock" {
+  name       = "cisco-ip-phone-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ip-phone-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ip-phone-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
