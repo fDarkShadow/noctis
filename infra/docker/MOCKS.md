@@ -1028,6 +1028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blackstratus-logstorm-detect-mock
+- blackstratus/blackstratus-logstorm-detect
+
 ## blackstratus-logstorm-mock
 - blackstratus/logstorm-hardcoded-credentials
 

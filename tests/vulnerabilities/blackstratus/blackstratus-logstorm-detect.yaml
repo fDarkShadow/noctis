@@ -1,0 +1,67 @@
+# BlackStratus LOGStorm web interface detection — no CVE
+#
+# The LOGStorm log-management appliance serves its administration start page at /tvs/Start.do, titled
+# "BlackStratus LOGStorm v<version> - ..." and carrying an "Appliance Administration" heading.
+#
+# Detection (QoD 70): GET /tvs/Start.do; a 2xx page that holds both "<title>BlackStratus LOGStorm" and
+# ">Appliance Administration" identifies the product, and the version is read from the title.
+#
+# Ported from OpenVAS/Greenbone NVT gb_blackstratus_LOGStorm_web_detect.nasl (GPL-2.0-only).
+# Differences: the status code is checked.
+uid: 2fa30c93-1b9e-42e3-9322-9138fc7ca8ca
+name: "BlackStratus LOGStorm web interface detected"
+description: |
+  The administration web interface of a BlackStratus LOGStorm appliance is reachable from the scanner. Its
+  start page /tvs/Start.do is titled "BlackStratus LOGStorm" and carries an "Appliance Administration"
+  heading, which identifies the product and shows that the management interface is exposed to this network.
+
+  The test sends one GET request for /tvs/Start.do and reports the product when the reply is a 2xx page
+  holding both markers. The version is reported when the title shows one. Nothing is written or changed on
+  the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [blackstratus, logstorm, siem, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.blackstratus.com/"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/tvs/Start.do"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let hit = page.status >= 200 && page.status < 300 && b.contains("<title>BlackStratus LOGStorm") && b.contains(">Appliance Administration");
+      let v = "unknown";
+      let m = eregmatch(">BlackStratus LOGStorm[ ]+v([0-9.]+) -", b);
+      if hit && type_of(m) == "array" && m.len() > 1 { v = m[1]; }
+      #{ hit: hit, version: v }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "BlackStratus LOGStorm web interface detected"
+        description: "/tvs/Start.do returned the BlackStratus LOGStorm appliance administration page."
+        remediation: "Restrict access to the LOGStorm administration interface to the administrators who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /tvs/Start.do returned the BlackStratus LOGStorm administration page (version {{res.version}}) on port {{port}}"
+      stop: true
