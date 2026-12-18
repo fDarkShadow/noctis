@@ -1,0 +1,10 @@
+---
+- name: "moxa-awk-detect — Moxa AWK series device web interface detection"
+  hosts: moxa_awk_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "moxa-awk-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-awk/moxa-awk-detect.yaml"
+  roles:
+    - common_docker

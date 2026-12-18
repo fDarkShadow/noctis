@@ -3810,6 +3810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
+## groupwise-admin-console-detect-mock
+- novell-groupwise/groupwise-admin-console-detect
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
@@ -5714,6 +5717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-eventlog-6038-mock
 - manageengine/eventlog-analyzer-agenthandler-table-disclosure
 
+## manageengine-firewall-analyzer-detect-mock
+- manageengine/manageengine-firewall-analyzer-detect
+
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
@@ -5735,8 +5741,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
 
+## manageengine-sdp-msp-detect-mock
+- manageengine/servicedesk-plus-msp-detect
+
 ## manageengine-secmgr-store-mock
 - manageengine/manageengine-security-manager-plus-store-traversal
+
+## manageengine-servicedesk-plus-detect-mock
+- manageengine/manageengine-servicedesk-plus-detect
 
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
@@ -6144,6 +6156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-awk-8725-mock
 - moxa-awk/CVE-2016-8725
+
+## moxa-awk-detect-mock
+- moxa-awk/moxa-awk-detect
 
 ## moxa-awk-mock
 - moxa-awk/CVE-2016-8722
