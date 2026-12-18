@@ -3622,6 +3622,7 @@
   "xampp/CVE-2012-10062.yaml": "4c66f877bd1687cc1dff5b533abde1c9ff48e86ca237cf3d3210c11ad005700d",
   "xampp/CVE-2013-2586.yaml": "94c385f7b7b50e40cd70610691382d2bd5055e77d9b2d4328a5355a2f89b8c25",
   "xampp/xampp-cds-xss.yaml": "e8d9ce875b3d4cf8e5d66115d657673f34cd3f7a5e7c96b70e29980e02f080d5",
+  "xampp/xampp-perlinfo-path-xss.yaml": "645958f4813bced7fcf46e37d74db95a99bb0e028fe6f4841288c47067d6df5d",
   "xampp/xampp-phonebook-xss.yaml": "49358b0a19b0939510fff9dfdf62c2c9710872943700c1091289654e8261f1c7",
   "xataface/xataface-dataface-action-local-file-inclusion.yaml": "afc483608bf97cd76e9f5a4999c684819d488af63ce9850d9628419ce7dd80a6",
   "xataface/xataface-webauction-librariandb.yaml": "32ed81b7a707da7d2c38e20d705c7b34336bba48d6751bc74a7291e5d81d5947",

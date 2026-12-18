@@ -3367,6 +3367,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-cds-mock",
+    "xampp-perlinfo-xss-mock",
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
@@ -33620,6 +33621,15 @@ target "xampp-cds-mock" {
   context    = "../docker/xampp-cds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-cds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-perlinfo-xss-mock" {
+  name       = "xampp-perlinfo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-perlinfo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-perlinfo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
