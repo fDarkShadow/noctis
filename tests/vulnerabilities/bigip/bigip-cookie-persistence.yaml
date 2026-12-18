@@ -1,0 +1,87 @@
+# F5 BIG-IP cookie persistence — pool member address leaked in the BIGipServer cookie
+#
+# A BIG-IP using cookie persistence in its default (unencrypted) form sets a cookie named BIGipServer<pool> whose
+# value is the pool member IPv4 address and port encoded as little-endian decimals: <ip>.<port>.0000.
+#
+# Detection (QoD 70, category exposure):
+#   1. GET / over a raw socket so every Set-Cookie header of the reply is seen.
+#   2. A Set-Cookie header BIGipServer<pool>=<digits>.<digits>.<digits> is decoded back to the backend ip:port.
+#      A cookie of the encrypted form (a "!" prefixed value) or of any other shape is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/bigip_cookie.nasl (GPL-2.0-only).
+# The NVT fetches the page several times to collect every pool member; one reply is enough to prove the leak.
+uid: 092fbb94-2c0d-48de-b18c-1d3a5e49998c
+name: "F5 BIG-IP cookie persistence internal address disclosure"
+description: |
+  Detects a load balancer that discloses the address of a backend pool member through its persistence cookie.
+
+  The test requests / and looks for a Set-Cookie header named BIGipServer<pool> whose value has the clear-text
+  form <number>.<number>.<number>. The first two numbers are the little-endian encoding of the backend IPv4
+  address and port; the test decodes them and reports them in the finding. Cookies whose value is encrypted or
+  has another shape, and replies without such a cookie, give no finding.
+cves: []
+cvss: 2.1
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [f5, big-ip, load-balancer, cookie, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://support.f5.com/csp/article/K6917"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {connected: false, banner: null}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false, addr: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: resp
+
+  - id: decode
+    action: script
+    store_as: res
+    condition: 'resp.connected == true && type_of(resp.banner) == "string" && stridx(resp.banner, "HTTP/") == 0'
+    code: |
+      let head = resp.banner;
+      let sep = stridx(head, "\r\n\r\n");
+      if sep > 0 { head = substr(head, 0, sep); }
+      let m = eregmatch("(?i)\r\nset-cookie: *BIGipServer([^=\r\n;]+)=([0-9]+)\\.([0-9]+)\\.[0-9]+", head);
+      if type_of(m) == "array" && m.len() > 3 {
+        let ip = int(m[2]);
+        let pt = int(m[3]);
+        let a = ip & 255;
+        let b = (ip >> 8) & 255;
+        let c = (ip >> 16) & 255;
+        let d = (ip >> 24) & 255;
+        let port = (pt & 255) * 256 + ((pt >> 8) & 255);
+        #{ ok: ip > 0, addr: a.to_string() + "." + b.to_string() + "." + c.to_string() + "." + d.to_string() + ":" + port.to_string(), pool: m[1] }
+      } else {
+        #{ ok: false, addr: "" }
+      }
+
+  - id: report
+    action: match
+    source: res.addr
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+:[0-9]+$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "F5 BIG-IP cookie persistence discloses a backend address"
+        description: "The reply to GET / sets a BIGipServer cookie in its clear-text form. It encodes the address and port of a pool member behind the load balancer, which reveals the internal network layout."
+        remediation: "Enable cookie encryption in the BIG-IP persistence profile (Cookie Encryption: required), or use another persistence method."
+        confidence_delta: 0.35
+        qod: 70
+        evidence: "Set-Cookie BIGipServer cookie on port {{port}} decodes to backend {{res.addr}}"
+      stop: true

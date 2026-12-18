@@ -860,6 +860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-5902-mock
 - bigip/CVE-2020-5902
 
+## bigip-cookie-mock
+- bigip/bigip-cookie-persistence
+
 ## bigip-default-credentials-mock
 - bigip/bigip-default-credentials
 
@@ -5510,6 +5513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
 
+## nakid-kcfinder-xss-mock
+- nakid-cms/nakid-cms-kcfinder-browse-xss
+
 ## nakivo-mock
 - nakivo/CVE-2024-48248
 
@@ -5811,6 +5817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novaboard-nova-lang-mock
 - novaboard/novaboard-nova-lang-lfi
+
+## novatel-mifi-config-sav-mock
+- novatel-mifi/mifi-2352-config-xml-sav
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
@@ -6831,6 +6840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpldapadmin-mock
 - phpldapadmin/phpldapadmin-welcome-custom-page-inclusion
 
+## phpldapadmin-serverid-xss-mock
+- phpldapadmin/phpldapadmin-index-server-id-xss
+
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
@@ -7494,6 +7506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## regresshion-mock
 - regresshion/CVE-2024-6387
+
+## remotelyanywhere-xss-mock
+- remotelyanywhere/remotelyanywhere-default-html-reason-xss
 
 ## remotenc-4202-mock
 - remotenc/remotenc-backdoor-detection
@@ -9485,6 +9500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
+## webgrind-index-xss-mock
+- webgrind/webgrind-index-datafile-xss
+
 ## webgrind-mock
 - webgrind/CVE-2018-12909
 
@@ -10384,6 +10402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-cds-mock
 - xampp/xampp-cds-xss
+
+## xampp-perlinfo-xss-mock
+- xampp/xampp-perlinfo-path-xss
 
 ## xampp-phonebook-mock
 - xampp/xampp-phonebook-xss

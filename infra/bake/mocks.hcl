@@ -276,6 +276,7 @@ group "default" {
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
+    "bigip-cookie-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
     "bigiq-default-credentials-mock",
@@ -1785,6 +1786,7 @@ group "default" {
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
+    "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
     "nanocms-pagesdata-mock",
@@ -1884,6 +1886,7 @@ group "default" {
     "notftp-mock",
     "noticeboardpro-version-mock",
     "novaboard-nova-lang-mock",
+    "novatel-mifi-config-sav-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -2214,6 +2217,7 @@ group "default" {
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
+    "phpldapadmin-serverid-xss-mock",
     "phplinkadmin-mock",
     "phplist-forward-mock",
     "phplistpro-mock",
@@ -2428,6 +2432,7 @@ group "default" {
     "refbase-mock",
     "register-plus-redux-xss-mock",
     "regresshion-mock",
+    "remotelyanywhere-xss-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
@@ -3070,6 +3075,7 @@ group "default" {
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
+    "webgrind-index-xss-mock",
     "webgrind-mock",
     "webgui-search-xss-mock",
     "webid-4873-mock",
@@ -3368,6 +3374,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-cds-mock",
+    "xampp-perlinfo-xss-mock",
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
@@ -5941,6 +5948,15 @@ target "bigip-5902-mock" {
   context    = "../docker/bigip-5902-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-5902-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigip-cookie-mock" {
+  name       = "bigip-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigip-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigip-cookie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19455,6 +19471,15 @@ target "nakid-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nakid-kcfinder-xss-mock" {
+  name       = "nakid-kcfinder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nakid-kcfinder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nakid-kcfinder-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nakivo-mock" {
   name       = "nakivo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20335,6 +20360,15 @@ target "novaboard-nova-lang-mock" {
   context    = "../docker/novaboard-nova-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novaboard-nova-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novatel-mifi-config-sav-mock" {
+  name       = "novatel-mifi-config-sav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novatel-mifi-config-sav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novatel-mifi-config-sav-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23301,6 +23335,15 @@ target "phpldapadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpldapadmin-serverid-xss-mock" {
+  name       = "phpldapadmin-serverid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-serverid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-serverid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phplinkadmin-mock" {
   name       = "phplinkadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25208,6 +25251,15 @@ target "regresshion-mock" {
   context    = "../docker/regresshion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/regresshion-mock:${variant}"]
+}
+
+target "remotelyanywhere-xss-mock" {
+  name       = "remotelyanywhere-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remotelyanywhere-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remotelyanywhere-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "remotenc-4202-mock" {
@@ -30955,6 +31007,15 @@ target "webfileexplorer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webgrind-index-xss-mock" {
+  name       = "webgrind-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgrind-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgrind-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webgrind-mock" {
   name       = "webgrind-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33630,6 +33691,15 @@ target "xampp-cds-mock" {
   context    = "../docker/xampp-cds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-cds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-perlinfo-xss-mock" {
+  name       = "xampp-perlinfo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-perlinfo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-perlinfo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
