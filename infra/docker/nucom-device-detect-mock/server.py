@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("NUCOM_MODE", "patched")
-PAGE = "<html><head><title>Login</title><script>var G_language = \"en\";var Manufacturer = R5000\";</script></head><body><span>getLogStr('LK_Usernamee')</span></body></html>"
+PAGE = "<html><head><title>Login</title><script>var G_language = \"en\";var Manufacturer = \"R5000\";</script></head><body><span>getLogStr('LK_Usernamee')</span></body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
