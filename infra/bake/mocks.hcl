@@ -3574,6 +3574,7 @@ group "default" {
     "wikiwebhelp-revert-xss-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wikyblog-detect-mock",
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
@@ -35846,6 +35847,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikyblog-detect-mock" {
+  name       = "wikyblog-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikyblog-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikyblog-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

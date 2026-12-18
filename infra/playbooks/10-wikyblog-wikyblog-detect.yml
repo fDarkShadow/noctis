@@ -1,0 +1,10 @@
+---
+- name: "wikyblog-detect — WikyBlog web interface detection"
+  hosts: wikydet_detect
+  gather_facts: false
+  vars:
+    cve_id: "wikyblog-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wikyblog/wikyblog-detect.yaml"
+  roles:
+    - common_docker

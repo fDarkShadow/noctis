@@ -11004,6 +11004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wikyblog-detect-mock
+- wikyblog/wikyblog-detect
+
 ## wili-cms-4475-mock
 - wili-cms/wili-cms-lfi-content-dir
 
