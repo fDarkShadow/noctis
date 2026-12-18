@@ -2881,6 +2881,7 @@ group "default" {
     "sap-configservlet-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
+    "sap-webgui-detect-mock",
     "sapid-get-tree-root-path-lfi-mock",
     "saprouter-7093-mock",
     "sato-printers-default-credentials-mock",
@@ -29604,6 +29605,15 @@ target "sap-solman-6207-mock" {
   context    = "../docker/sap-solman-6207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-solman-6207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-webgui-detect-mock" {
+  name       = "sap-webgui-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-webgui-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-webgui-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
