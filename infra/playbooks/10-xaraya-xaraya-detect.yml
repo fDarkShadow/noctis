@@ -1,0 +1,10 @@
+---
+- name: "xaraya-detect — Xaraya CMS detection"
+  hosts: xarayadet_detect
+  gather_facts: false
+  vars:
+    cve_id: "xaraya-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xaraya/xaraya-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "cisco-ip-phone-detection — Cisco Unified IP Phone web interface detection"
+  hosts: ciscophone_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ip-phone-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ip-phone/cisco-ip-phone-detection.yaml"
+  roles:
+    - common_docker

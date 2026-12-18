@@ -379,6 +379,7 @@ group "default" {
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
+    "brother-detect-mock",
     "brother-mock",
     "brother-telnet-mock",
     "brotli-decoder-mock",
@@ -467,6 +468,7 @@ group "default" {
     "chyrp-mock",
     "cilem-haber-mock",
     "cis-manager-mock",
+    "cisco-ace-detect-mock",
     "cisco-apic-detect-mock",
     "cisco-apic-em-detect-mock",
     "cisco-asa-3398-mock",
@@ -477,6 +479,7 @@ group "default" {
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
     "cisco-csm-default-creds-mock",
+    "cisco-csm-detect-mock",
     "cisco-ddr2200-mock",
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
@@ -486,6 +489,7 @@ group "default" {
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
+    "cisco-ip-phone-detection-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-pi-health-monitor-mock",
@@ -3500,6 +3504,7 @@ group "default" {
     "xampp-perlinfo-xss-mock",
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
+    "xaraya-detect-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
@@ -6989,6 +6994,15 @@ target "brother-debut-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "brother-detect-mock" {
+  name       = "brother-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brother-mock" {
   name       = "brother-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7773,6 +7787,15 @@ target "cis-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-ace-detect-mock" {
+  name       = "cisco-ace-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ace-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ace-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-apic-detect-mock" {
   name       = "cisco-apic-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7863,6 +7886,15 @@ target "cisco-csm-default-creds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-csm-detect-mock" {
+  name       = "cisco-csm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-csm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-csm-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-ddr2200-mock" {
   name       = "cisco-ddr2200-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7941,6 +7973,15 @@ target "cisco-ios-ftp-mock" {
   context    = "../docker/cisco-ios-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ios-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ip-phone-detection-mock" {
+  name       = "cisco-ip-phone-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ip-phone-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ip-phone-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34919,6 +34960,15 @@ target "xampp-webdav-mock" {
   context    = "../docker/xampp-webdav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xaraya-detect-mock" {
+  name       = "xaraya-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xaraya-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xaraya-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
