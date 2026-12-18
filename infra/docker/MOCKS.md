@@ -3247,6 +3247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - firebird/firebird-default-credentials
 - firebird/firebird-detection
 
+## firemon-immediate-insight-detect-mock
+- firemon/firemon-immediate-insight-detect
+
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 

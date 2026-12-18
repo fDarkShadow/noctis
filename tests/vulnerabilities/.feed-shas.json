@@ -1055,6 +1055,7 @@
   "fingertec/fingertec-telnet-default-credentials.yaml": "d578b478db0c7d7fe18c227ce331fabb0bd5602f5d4eb5632dcb53287eabb00a",
   "firebird/firebird-default-credentials.yaml": "70298fc0b6b1cdc4028ac5259d78db689bf70aa6b31ea78b866a26f65d2b05e0",
   "firebird/firebird-detection.yaml": "dab93aa7f76babf454479bde15eafc9cd4167af264cda4fbea3062f7aa84d0c0",
+  "firemon/firemon-immediate-insight-detect.yaml": "cfd5c8927b830c58b5cc3cbab1234043b3860d2cfaef66faca1ca7c988ef4a74",
   "firestats/window-add-excluded-ip-edit-xss.yaml": "4e936303f0df0e5b6541314d31b4063e33efb7ee9849ec2c6590b0fa40f4d70d",
   "fishcart/CVE-2005-1487.yaml": "f64301e8f136f030898303ecf978e450deb668909eff7e57a43a88064e249a1e",
   "fitnesse/CVE-2014-1216.yaml": "ee2f8099b0269832ba0cee3f112f825beb8c54d866f064347e270029d1ab831a",
