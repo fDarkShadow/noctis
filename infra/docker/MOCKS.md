@@ -8689,6 +8689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
+## rlogin-detect-mock
+- rlogin/rlogin-detect
+
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss
 
