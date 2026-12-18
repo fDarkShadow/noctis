@@ -1,0 +1,10 @@
+---
+- name: "nuralstorm-webmail-detect — NuralStorm Webmail detection"
+  hosts: nuralstorm_detect_detect
+  gather_facts: false
+  vars:
+    cve_id: "nuralstorm-webmail-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nuralstorm-webmail/nuralstorm-webmail-detect.yaml"
+  roles:
+    - common_docker

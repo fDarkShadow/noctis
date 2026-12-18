@@ -2391,6 +2391,7 @@
   "nullam-blog/CVE-2009-3665.yaml": "341c66adb1da7951fb7fa1aa01b8c13d4747426e8a491b19195f493cbb9f6587",
   "nullam-blog/CVE-2009-3666.yaml": "be411a1a43a4f89e895450bfa7d1478ac7feeab000935bd4c02f2d22bc3d6c40",
   "nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss.yaml": "18b36ef119a075ce1b4a2850577f0c351a9a7bbff29e6a9b7b70ddb4d12fde72",
+  "nuralstorm-webmail/nuralstorm-webmail-detect.yaml": "a3e91815e82ac6fb590de803a9b201ebaa0aeba18f3557a49e144d83e248b915",
   "nuuo/CVE-2011-5325.yaml": "a1fa1c6a05a756abba1e129ef538f5ea95cf8f003c705123a7d8bedff71bcb99",
   "nuuo/CVE-2016-5674.yaml": "51d6a807642c316f8df4b46b07b99b94715188ee0b01e058be6259d9012b306d",
   "nuuo/CVE-2016-6553.yaml": "531d247d866a3c28cb4a77b6830cfd79aa3255b4a1f8c04d7da7f4496ea86f27",

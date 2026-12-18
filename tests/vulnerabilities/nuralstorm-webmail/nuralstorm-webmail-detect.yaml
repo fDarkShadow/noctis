@@ -1,0 +1,95 @@
+# NuralStorm Webmail detection (no CVE)
+#
+# The login page of NuralStorm Webmail (login.php) carries the title "NuralStorm Webmail - Login" and, in most
+# versions, the release in parentheses after the product name.
+#
+# Detection (QoD 70, read-only): GET <dir>/login.php for the directories /wmail, /webmail, /mail and the web root must
+# return HTTP 200 with "NuralStorm Webmail - Login" (case-insensitive), while a random absent .php file in the same
+# directory does not carry it. The version is extracted from "Webmail (<version>)" when present.
+#
+# Ported from OpenVAS/Greenbone NASL gb_nuralstorm_webmail_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3be40faf-cbb7-4d08-8e8f-e47c02f97d69
+name: "NuralStorm Webmail detection"
+description: |
+  Detects a NuralStorm Webmail installation from its login page and reports the release when it is shown.
+
+  This check requests login.php under /wmail, /webmail, /mail and the web root and reports the product when the
+  reply is HTTP 200 and carries the title "NuralStorm Webmail - Login", while a request for a random absent .php file
+  in the same directory does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nuralstorm, webmail, php, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/wmail", "/webmail", "/mail", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let m = eregmatch("Webmail \\(([^)]+)\\)", b);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "unknown" };
+      #{
+        ok: r.status == 200 && b.to_lower().contains("nuralstorm webmail - login") && ctl.status > 0 && !c.to_lower().contains("nuralstorm webmail - login"),
+        version: ver
+      }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NuralStorm Webmail detection"
+        description: "The NuralStorm Webmail login page was served at {{dir}}/login.php, while a random absent file was not: the product is reachable."
+        remediation: "Restrict access to the webmail interface to the networks that need it and keep the webmail software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/login.php returned HTTP 200 with the NuralStorm Webmail login title (version {{v.version}}); a random absent file did not"
+      stop: true

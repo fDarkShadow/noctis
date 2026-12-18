@@ -6848,6 +6848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nullam-blog/CVE-2009-3665
 - nullam-blog/CVE-2009-3666
 
+## nuralstorm-webmail-detect-mock
+- nuralstorm-webmail/nuralstorm-webmail-detect
+
 ## nuralstorm-webmail-xss-mock
 - nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss
 
