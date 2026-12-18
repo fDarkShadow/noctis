@@ -1,0 +1,85 @@
+# Peplink Balance router web admin detected (no CVE)
+#
+# The web administration interface of Peplink Balance routers serves its login page at /cgi-bin/MANGA/index.cgi with a 'Web Admin' title and an OEM identifier set to PEPLINK.
+#
+# Detection (QoD 70, read-only): GET /cgi-bin/MANGA/index.cgi must return HTTP 200 with "<title>Web Admin" and the OEM id PEPLINK. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_peplink_balance_webadmin_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: a7f8b7d0-c280-4000-90e5-1060283e1252
+name: "Peplink Balance router web admin detected"
+description: |
+  Detects the web administration interface of a Peplink Balance router from its login page.
+
+  This check requests /cgi-bin/MANGA/index.cgi and reports the product when the reply is HTTP 200 and carries "<title>Web Admin" and the OEM id PEPLINK, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["peplink", "balance", "router", "detection", "http", "fingerprint"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-bin/MANGA/index.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Web Admin") && b.contains("oemid = \"PEPLINK\"") && ctl.status > 0 && !(c.contains("<title>Web Admin")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Peplink Balance router web admin detected"
+        description: "/cgi-bin/MANGA/index.cgi returned the Peplink Balance web admin page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict the Peplink web administration interface to the management network and keep the firmware updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/MANGA/index.cgi returned HTTP 200 with the Peplink Balance web admin markers; a random absent path did not"
+      stop: true

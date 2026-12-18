@@ -1,0 +1,96 @@
+# phpWebSite detection (no CVE)
+#
+# The user login page of phpWebSite (index.php?module=users&action=user&command=login_page) carries the generator
+# meta tag of the CMS and the id of its login form field.
+#
+# Detection (QoD 70, read-only): GET <dir>/index.php?module=users&action=user&command=login_page for the directories
+# /phpwebsite, /cms and the web root must return HTTP 200 with the tag <meta name="generator" content="phpWebSite" />
+# and "User_Login_Main_phpws_username", while the same query on a random absent .php file in that directory does not
+# carry them. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_phpwebsite_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 38e4c068-9544-4869-8d2e-2e07e130e922
+name: "phpWebSite detection"
+description: |
+  Detects a phpWebSite installation from its user login page.
+
+  This check requests the login page (index.php with module=users, action=user and command=login_page) under
+  /phpwebsite, /cms and the web root and reports the product when the reply is HTTP 200 and carries the phpWebSite
+  generator meta tag and the login form field id, while the same query on a random absent .php file in the same
+  directory does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [phpwebsite, cms, php, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/phpwebsite", "/cms", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?module=users&action=user&command=login_page"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{rnd.name}}.php?module=users&action=user&command=login_page"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let g = "<meta name=\"generator\" content=\"phpWebSite\" />";
+      let f = "User_Login_Main_phpws_username";
+      let hit = b.contains(g) && b.contains(f);
+      let chit = c.contains(g) && c.contains(f);
+      #{ ok: r.status == 200 && hit && ctl.status > 0 && !chit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpWebSite detection"
+        description: "The phpWebSite login page was served under {{dir}}/index.php, while a random absent file was not: the product is reachable."
+        remediation: "Restrict access to the site administration to the networks that need it and keep phpWebSite up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php login_page returned HTTP 200 with the phpWebSite generator tag and login field; a random absent file did not"
+      stop: true

@@ -2458,6 +2458,7 @@ group "default" {
     "pcanywhere-data-tcp-mock",
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
+    "pcworx-tcp-detect-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
@@ -2469,10 +2470,12 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "peplink-balance-webadmin-mock",
     "perl-http-detect-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-http-detect-mock",
     "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
@@ -2496,6 +2499,7 @@ group "default" {
     "php-coupon-script-mock",
     "php-fi-mock",
     "php-file-manager-backdoor-mock",
+    "php-file-manager-detect-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
     "php-fusion-1803-mock",
@@ -2550,6 +2554,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpinfo-output-detect-mock",
     "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
@@ -2598,6 +2603,7 @@ group "default" {
     "phpmyrecipes-viewrecipe-mock",
     "phpmyspace-mock",
     "phpmyvisites-mock",
+    "phpnagios-detect-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -2622,6 +2628,7 @@ group "default" {
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
+    "phpwebsite-detect-mock",
     "phpwebsite-fckeditor-xss-mock",
     "phpwebsite-userpage-xss-mock",
     "phpwebthings-mock",
@@ -2813,6 +2820,7 @@ group "default" {
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
+    "rsync-detect-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
@@ -25797,6 +25805,14 @@ target "pccs-mysqladm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pcworx-tcp-detect-mock" {
+  name       = "pcworx-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcworx-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcworx-tcp-detect-mock:${variant}"]
+}
+
 target "pdg-shopping-cart-mock" {
   name       = "pdg-shopping-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25895,6 +25911,15 @@ target "peplink-balance-mock" {
   tags       = ["noctis/peplink-balance-mock:${variant}"]
 }
 
+target "peplink-balance-webadmin-mock" {
+  name       = "peplink-balance-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/peplink-balance-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/peplink-balance-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "perl-http-detect-mock" {
   name       = "perl-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25928,6 +25953,15 @@ target "pfsense-default-credentials-mock" {
   context    = "../docker/pfsense-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-http-detect-mock" {
+  name       = "pfsense-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26135,6 +26169,15 @@ target "php-file-manager-backdoor-mock" {
   context    = "../docker/php-file-manager-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-file-manager-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-file-manager-detect-mock" {
+  name       = "php-file-manager-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-file-manager-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-file-manager-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26623,6 +26666,15 @@ target "phpgroupware-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpinfo-output-detect-mock" {
+  name       = "phpinfo-output-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpinfo-output-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpinfo-output-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpip-management-detect-mock" {
   name       = "phpip-management-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27055,6 +27107,15 @@ target "phpmyvisites-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpnagios-detect-mock" {
+  name       = "phpnagios-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnagios-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnagios-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpnagios-mock" {
   name       = "phpnagios-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27267,6 +27328,15 @@ target "phpwebsite-49354-mock" {
   context    = "../docker/phpwebsite-49354-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpwebsite-detect-mock" {
+  name       = "phpwebsite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28969,6 +29039,14 @@ target "rstatd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsync-detect-mock" {
+  name       = "rsync-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsync-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsync-detect-mock:${variant}"]
 }
 
 target "rsync-mock" {

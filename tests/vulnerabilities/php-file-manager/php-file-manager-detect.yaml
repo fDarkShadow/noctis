@@ -1,0 +1,126 @@
+# PHP File Manager detection (no CVE)
+#
+# PHP File Manager (revived wire media) serves an admin login page titled "php File Manager - Admin Control Panel"
+# that loads the image gfx/logo_FileManager.gif.
+#
+# Detection (QoD 70, read-only): GET /filemanager/index.php, /fm/index.php and /index.php; an HTTP 200 page carrying
+# both "php File Manager - Admin Control Panel" and "gfx/logo_FileManager.gif" is reported. Control: a random absent
+# directory's index.php must not carry the title, so a server answering every path with the page is not reported.
+# Nothing is sent but GET requests (five at most).
+#
+# Ported from OpenVAS/Greenbone NASL gb_php_filemanager_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3e0b114e-f2df-4c00-b7f3-733b8a4967a5
+name: "PHP File Manager detection"
+description: |
+  Detects a PHP File Manager installation from the title and logo of its admin login page.
+
+  This check requests index.php in /filemanager, /fm and the web root and reports the product when a reply is HTTP 200
+  and carries the admin control panel title and the logo image name, while a request for a random absent directory does
+  not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [php-file-manager, filemanager, php, detect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: probe-a
+    action: http_request
+    method: GET
+    path: "/filemanager/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: probe-b
+    action: http_request
+    method: GET
+    path: "/fm/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe-c
+    action: http_request
+    method: GET
+    path: "/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = "";
+      let pages = [["/filemanager", a], ["/fm", b], ["", c]];
+      for p in pages {
+        let r = p[1];
+        let body = if type_of(r.body) == "string" { r.body } else { "" };
+        if hit == "" && r.status == 200 && body.contains("php File Manager - Admin Control Panel") && body.contains("gfx/logo_FileManager.gif") {
+          hit = p[0] + "/index.php";
+        }
+      }
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: hit != "" && ctl.status > 0 && !cb.contains("php File Manager - Admin Control Panel"), url: hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PHP File Manager detection"
+        description: "{{v.url}} returned the PHP File Manager admin login page, while a random absent directory did not: the product is reachable."
+        remediation: "Restrict access to the file manager to the networks that need it, or remove it if unused."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.url}} returned HTTP 200 with the PHP File Manager title and logo; a random absent directory did not"
+      stop: true
