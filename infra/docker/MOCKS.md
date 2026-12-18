@@ -471,6 +471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-9798-mock
 - apache-httpd/CVE-2017-9798
 
+## apache-httpd-error-page-detect-mock
+- apache-httpd/apache-httpd-error-page-detect
+
 ## apache-mod-negotiation-multiviews-disclosure-mock
 - apache-httpd/apache-mod-negotiation-multiviews-disclosure
 

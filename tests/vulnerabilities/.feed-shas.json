@@ -154,6 +154,7 @@
   "apache-httpd/CVE-2021-40438.yaml": "329e2455f58c34493fdfa054e11c553b69db03d1f53a22e095cde152de3f8c44",
   "apache-httpd/CVE-2021-41773.yaml": "f90c900da69ce7ed02eff6e2c6e9ef08f940413c1aa369a8c6495e37b7a0fc3b",
   "apache-httpd/CVE-2021-42013.yaml": "27a4fba72bfb313a34d4ef0ffbc19f9428fd75d1f35e94e7efd0a6fa7523eefe",
+  "apache-httpd/apache-httpd-error-page-detect.yaml": "1c7639a24e5b1e407cf6c205f8f4c1cf87c4a1401e0718c402dccc82b44c29a2",
   "apache-httpd/apache-mod-negotiation-multiviews-disclosure.yaml": "39e171f41d2d01a2044a3894355febe054ae0ee0b0af52acaab8bfb1dcc5ef6a",
   "apache-httpd/apache-mod-perl-status-exposed.yaml": "d2b3324af7900e9cdd4f5d1712b9ade5160b4384a5d4a853ac9d538bf9ac7b04",
   "apache-httpd/apache-server-info-accessible.yaml": "84830839d29d079c02071e2969be8299d25bc5d44139929bc87c6c206fd345fe",
