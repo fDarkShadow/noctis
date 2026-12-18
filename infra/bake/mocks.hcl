@@ -1402,6 +1402,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joostina-search-xss-mock",
     "jpgraph-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
@@ -16014,6 +16015,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joostina-search-xss-mock" {
+  name       = "joostina-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joostina-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joostina-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

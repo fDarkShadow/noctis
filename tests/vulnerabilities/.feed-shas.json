@@ -1531,6 +1531,7 @@
   "joomla/rsform-com-forme-lang-file-inclusion.yaml": "61e1c3796d9f77aea14e78dd4f3f06f4a2eb3ec090c9a4ebc3023f7041b092eb",
   "joomla/spidercalendar-calendar-id-sqli.yaml": "3119544fcd38c2df44d159eebeabca35ed2ee8273e2a82b7ca1a21b3ccaa7af2",
   "joomla/xmap-view-sqli.yaml": "1abd1a3203e873d8b6c3cd6dcfdc9dd74c53074f8f15076eaa95789521242e4d",
+  "joostina/joostina-com-search-ordering-xss.yaml": "58aa1a8812d267a4ec100737c119f08ca97e2645ea741487492d469a5a648618",
   "jpgraph/CVE-2009-4422.yaml": "7afeaec81b73ad3d9b94fa3ce169ce970026f82fa8784e49a5f5a4aadb48f4a2",
   "jquery-file-upload/CVE-2018-9206.yaml": "4c2a740491cd7920898a3e805cfa18de87251a7059a8578afc670ac3ce37998f",
   "jrun/CVE-2001-1510.yaml": "301f91c10e495f555fe5c1f6f192b6f72e0f499c5f51369f43a00d85ae1afd18",
