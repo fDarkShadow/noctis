@@ -1849,6 +1849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dcshop-mock
 - dcshop/CVE-2001-0821
 
+## dd-wrt-info-live-mock
+- dd-wrt/dd-wrt-info-live-disclosure
+
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
