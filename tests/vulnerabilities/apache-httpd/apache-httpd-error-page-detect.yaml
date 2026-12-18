@@ -17,8 +17,8 @@ description: |
   identifies the product and the information the footer gives away to anyone who requests an unknown page.
 
   The test sends GET requests for /, /vt-test-non-existent.html and /vt-test/vt-test-non-existent.html and
-  reports the product when a reply with a 3xx, 4xx or 5xx status carries the footer. A server whose Server
-  header already shows Apache/<version> is left to the banner check. Nothing is written or changed on the
+  reports the product when a reply with a 3xx, 4xx or 5xx status carries the footer. Nothing is reported when the
+  Server header already shows Apache/<version>. Nothing is written or changed on the
   target.
 cves: []
 severity: info
@@ -58,7 +58,7 @@ steps:
       if type_of(page.headers) == "map" && page.headers.contains("server") { srv = "" + page.headers["server"]; }
       let banner = eregmatch("(?i)^\\s*Apache/[0-9.]+", srv).len() > 0;
       let errpage = page.status >= 300 && page.status < 600;
-      let m = eregmatch("(?im)^<address>(.+) Server at .+ Port [0-9]+</address>", b);
+      let m = eregmatch("(?im)^<address>(Apache.*?) Server at .+ Port [0-9]+</address>", b);
       let v = "";
       if type_of(m) == "array" && m.len() > 1 { v = m[1]; }
       else {

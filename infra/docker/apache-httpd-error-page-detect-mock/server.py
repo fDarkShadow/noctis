@@ -4,6 +4,7 @@
 AEP_MODE:
   vuln     unknown paths: 404 error page signed "<address>Apache Server at host Port 80</address>", Server: Apache
   fancy    unknown paths: 404 error page with the <address><a href>..</a><span>Apache</span></address> form
+  other    footer of another server ("IBM_HTTP_Server Server at ...", must stay clean)
   banner   same page as vuln but Server: Apache/2.4.58 (must stay clean)
   patched  unknown paths: 404 generic page without a signature
   echo     every path answers 404 and reflects the path (no signature: must stay clean)
@@ -33,6 +34,9 @@ class Handler(BaseHTTPRequestHandler):
                     "<hr>\n<address>Apache Server at localhost Port 80</address>\n</body></html>")
             if MODE == "banner":
                 server = "Apache/2.4.58 (Unix)"
+        elif MODE == "other":
+            body = ("<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>\n"
+                    "<address>IBM_HTTP_Server Server at localhost Port 80</address>\n</body></html>")
         elif MODE == "fancy":
             body = ("<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1>\n"
                     "<address><a href=\"/\">localhost</a> <span>Apache</span></address>\n</body></html>")
