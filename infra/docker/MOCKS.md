@@ -7589,6 +7589,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rm-safetynet-snpfiltered-xss-mock
 - rm-safetynet/snpfiltered-u-xss
 
+## robots-txt-mock
+- general/robots-txt-exposed
+
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
 
