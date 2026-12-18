@@ -1247,8 +1247,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-securemote-mock
 - checkpoint/CVE-2001-1303
 
+## checkpoint-secureplatform-mock
+- checkpoint/secureplatform-detect
+
 ## checkpoint-web-admin-mock
 - checkpoint/checkpoint-open-web-admin
+
+## cheops-ng-mock
+- general/cheops-ng-agent
 
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
@@ -1317,6 +1323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-hyperflex-1498-mock
 - cisco-hyperflex/CVE-2021-1498
+
+## cisco-ids-dm-mock
+- cisco-ids/cisco-ids-device-manager-detection
 
 ## cisco-ios-ftp-mock
 - cisco-ios/CVE-2007-2586

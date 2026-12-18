@@ -402,7 +402,9 @@ group "default" {
     "chargen-0639-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
+    "checkpoint-secureplatform-mock",
     "checkpoint-web-admin-mock",
+    "cheops-ng-mock",
     "cherokee-3902-mock",
     "cherokee-40831-mock",
     "chillycms-mock",
@@ -425,6 +427,7 @@ group "default" {
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
+    "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
     "cisco-pix-pfm-mock",
@@ -7110,6 +7113,15 @@ target "checkpoint-securemote-mock" {
   tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
+target "checkpoint-secureplatform-mock" {
+  name       = "checkpoint-secureplatform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-secureplatform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-secureplatform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "checkpoint-web-admin-mock" {
   name       = "checkpoint-web-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7117,6 +7129,14 @@ target "checkpoint-web-admin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-web-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cheops-ng-mock" {
+  name       = "cheops-ng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cheops-ng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cheops-ng-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
@@ -7314,6 +7334,15 @@ target "cisco-hyperflex-1498-mock" {
   context    = "../docker/cisco-hyperflex-1498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-hyperflex-1498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ids-dm-mock" {
+  name       = "cisco-ids-dm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ids-dm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ids-dm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
