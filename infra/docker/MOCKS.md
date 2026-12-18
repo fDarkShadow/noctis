@@ -4368,6 +4368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## infoblox-netmri-mock
 - infoblox-netmri/CVE-2014-3418
 
+## informix-detect-mock
+- informix/ibm-informix-detect
+
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
