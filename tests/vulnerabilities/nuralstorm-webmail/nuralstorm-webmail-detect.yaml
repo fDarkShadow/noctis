@@ -88,7 +88,7 @@ steps:
       finding:
         title: "NuralStorm Webmail detection"
         description: "The NuralStorm Webmail login page was served at {{dir}}/login.php, while a random absent file was not: the product is reachable."
-        remediation: "Restrict access to the webmail interface to the networks that need it and replace NuralStorm Webmail, which is no longer maintained, with a supported webmail."
+        remediation: "Restrict access to the webmail interface to the networks that need it and keep the webmail software up to date."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET {{dir}}/login.php returned HTTP 200 with the NuralStorm Webmail login title (version {{v.version}}); a random absent file did not"
