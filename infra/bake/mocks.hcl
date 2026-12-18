@@ -2909,6 +2909,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-2217-mock",
+    "upb-chat-xss-mock",
     "upb-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
@@ -29471,6 +29472,15 @@ target "upb-2217-mock" {
   context    = "../docker/upb-2217-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-2217-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upb-chat-xss-mock" {
+  name       = "upb-chat-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upb-chat-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upb-chat-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

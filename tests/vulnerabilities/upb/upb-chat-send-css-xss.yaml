@@ -1,0 +1,108 @@
+# Ultimate PHP Board (UPB) — reflected cross-site scripting in chat/send.php (no CVE)
+#
+# chat/send.php?css=<value> prints the css parameter into the page without escaping it.
+#
+# Detection (QoD 75, category xss): index.php under /upb, /board, /forum, /forums or the web root must answer HTTP 200
+# with a UPB marker (Powered by UPB, Ultimate PHP Board or myupb.com) and not echo the request; chat/send.php with
+# css=<script>alert(<random>)</script> must then answer HTTP 200 with that script tag returned unescaped.
+# Control: the same request with css set to the bare marker must reflect it without the markup.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/upb_xss2.nasl (GPL-2.0-only).
+# Improvement: random marker, a UPB fingerprint gate and a control request.
+uid: 9300af54-097c-45fb-a1de-e40bcf90690a
+name: "Ultimate PHP Board chat/send.php cross-site scripting"
+description: |
+  The chat/send.php script of Ultimate PHP Board (UPB) writes the css request parameter into its page without
+  escaping it, so a crafted link runs script in the browser of whoever opens it.
+
+  The test checks that a UPB page is served, requests chat/send.php with a css value that is a script tag carrying a
+  random marker, and reports the board when the tag is returned unescaped. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [upb, ultimate-php-board, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/upb", "/board", "/forum", "/forums", ""]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: landing
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?x={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/chat/send.php?css=<script>alert({{g.m}})</script>"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'l.status == 200 && type_of(l.body) == "string" && (l.body.contains("Powered by UPB") || l.body.contains("Ultimate PHP Board") || l.body.contains("myupb.com")) && !l.body.contains(g.m)'
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/chat/send.php?css={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'p.status == 200 && type_of(p.body) == "string" && p.body.contains("<script>alert(" + g.m + ")</script>")'
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "<script>alert(" + g.m + ")</script>";
+      let pb = if type_of(p.body) == "string" { p.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ hit: p.status == 200 && pb.contains(inj) && c.status == 200 && !cb.contains(inj) && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Ultimate PHP Board chat/send.php cross-site scripting"
+        description: "chat/send.php returned the injected script tag from the css parameter, while a request with a plain value was reflected as text."
+        remediation: "Escape the css parameter in chat/send.php, or remove the chat add-on."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/chat/send.php reflected a script tag carrying the random marker unescaped"
+      stop: true

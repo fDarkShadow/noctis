@@ -8992,6 +8992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## upb-2217-mock
 - upb/CVE-2015-2217
 
+## upb-chat-xss-mock
+- upb/upb-chat-send-css-xss
+
 ## upb-mock
 - upb/CVE-2002-2276
 - upb/CVE-2005-2004
