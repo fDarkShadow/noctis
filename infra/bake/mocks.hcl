@@ -2640,6 +2640,7 @@ group "default" {
     "piwigo-mock",
     "piwik-backdoor-mock",
     "pixie-cms-mock",
+    "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
     "planex-mock",
@@ -27419,6 +27420,15 @@ target "pixie-cms-mock" {
   context    = "../docker/pixie-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pixie-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pjl-printer-detect-mock" {
+  name       = "pjl-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pjl-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pjl-printer-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

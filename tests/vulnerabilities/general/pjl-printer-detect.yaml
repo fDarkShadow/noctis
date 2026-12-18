@@ -1,0 +1,67 @@
+# Printer Job Language (PJL) printer detection (raw printing port)
+#
+# Printers behind an HP JetDirect style raw printing port (TCP 9100 and the following ports) interpret PJL. The
+# "@PJL INFO ID" command, wrapped in Universal Exit Language escapes (ESC%-12345X), makes the printer answer
+# "@PJL INFO ID", a line with its model name and a form feed. The probe sends that one read-only query and nothing
+# else, so no job is printed and no setting is changed.
+#
+# Ported from OpenVAS/Greenbone NASL gb_pcl_pjl_detect.nasl (GPL-2.0-only); improvements: the reply is rejected when
+# it still carries the UEL escape (a service that echoes the request back is not a printer), the model name is
+# reported, and the check only runs on ports nmap names jetdirect / pdl-datastream instead of sending the PJL frame to
+# every unidentified port (an unknown service would treat it as a print job).
+uid: 1a67f06d-1114-47a1-8e2f-190a36c7a946
+name: "PJL printer raw port detected"
+description: |
+  A TCP service answers Printer Job Language (PJL) commands: the host is a network printer (or print server)
+  exposing its raw printing port. Through PJL an unauthenticated user can submit print jobs, read and write files on
+  the printer file system and change settings, so knowing which devices expose it is part of an exposure review.
+
+  The check sends the read-only "@PJL INFO ID" query and reports the service when the reply starts with
+  "@PJL INFO ID" followed by a model line and does not contain the request's UEL escape. Nothing is printed or changed.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [pjl, printer, jetdirect, tcp-9100, detection, exposure]
+services: [jetdirect, pdl-datastream]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developers.hp.com/hp-printer-command-languages-pcl-pjl"
+
+steps:
+  - id: init-id
+    action: set_var
+    var_name: idr
+    var_value: {connected: false, banner: ""}
+
+  - id: query
+    action: tcp_connect
+    port: "{{port}}"
+    send: "\e%-12345X@PJL INFO ID\r\n\e%-12345X\r\n"
+    timeout_secs: 8
+    store_as: idr
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if idr.connected == true && type_of(idr.banner) == "string" { idr.banner } else { "" };
+      let m = eregmatch("^[ \\t\\r\\n]*@PJL INFO ID\r?\n[ ]*\"?([^\r\n\"\\x1b\\x0c]+)", b);
+      let ok = b != "" && stridx(b, "%-12345X") < 0 && m.len() > 1 && strlen(m[1]) > 0;
+      #{ yes: if ok { "yes" } else { "no" }, model: if ok { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    condition: 'v.yes == "yes"'
+    source: v.yes
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "PJL printer raw port detected"
+        description: "The TCP service answered the PJL query '@PJL INFO ID' with a model line and no echo of the request, so a PJL printer exposes its raw printing port here."
+        remediation: "Restrict the raw printing port (TCP 9100) to the print servers and workstations that need it, disable PJL file system access where the printer supports it and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "PJL INFO ID reply: {{v.model}}"
+      stop: true
