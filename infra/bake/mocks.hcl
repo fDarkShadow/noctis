@@ -1785,6 +1785,7 @@ group "default" {
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
+    "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
     "nanocms-pagesdata-mock",
@@ -19453,6 +19454,15 @@ target "nakid-cms-mock" {
   context    = "../docker/nakid-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nakid-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nakid-kcfinder-xss-mock" {
+  name       = "nakid-kcfinder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nakid-kcfinder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nakid-kcfinder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

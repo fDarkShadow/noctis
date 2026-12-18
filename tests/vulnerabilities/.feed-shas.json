@@ -1930,6 +1930,7 @@
   "nagios/CVE-2011-1523.yaml": "587fb9ea2d365c69a237307bc9ccf3a55b9f05f67181fb0056df9515c3ff4ed5",
   "nagios/CVE-2013-2214.yaml": "814f29538eca3d2fe2c72aaba8144dd762b2722a8650c888bb618a6c6bb3abe8",
   "nakid-cms/CVE-2010-2358.yaml": "cdaf88de9cc32800237809ca88ea1c46893cf8fe23314141837a00acae45a719",
+  "nakid-cms/nakid-cms-kcfinder-browse-xss.yaml": "015367c74829eb7c75c8b0d5229d347708edd8331e606912cc68d8b5e3b1d8fb",
   "nakivo/CVE-2024-48248.yaml": "6dea7003a815f9427761b16af9d5e066ec555a7b341e22a2aec1f4cfe74331f1",
   "nameko-webmail/nameko-webmail-fontsize-xss.yaml": "c220923acaf59e1bfff83fe09861c6ba73d574b25585b6788936fd2bf9124dcb",
   "nanocms/nanocms-pagesdata-password-hash-disclosure.yaml": "a3e2e9c09081c99b17b7a57185fbb61280d1db199753bff1e375fa636402c036",
