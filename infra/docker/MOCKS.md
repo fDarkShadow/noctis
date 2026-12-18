@@ -6696,6 +6696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-error-page-mock
 - nginx/nginx-http-error-page-detect
 
+## nginx-http-detect-mock
+- nginx/nginx-http-detect
+
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect
 
@@ -6780,6 +6783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
 
+## novell-ncp-detect-mock
+- novell-netware/netware-core-protocol-detect
+
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
 
@@ -6834,6 +6840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nubuilder-report-lfi-mock
 - nubuilder/nubuilder-report-local-file-inclusion
 
+## nucom-device-detect-mock
+- nucom/nucom-device-detect
+
 ## nucom-mock
 - nucom/CVE-2018-8755
 
@@ -6844,6 +6853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665
 - nullam-blog/CVE-2009-3666
+
+## nuralstorm-webmail-detect-mock
+- nuralstorm-webmail/nuralstorm-webmail-detect
 
 ## nuralstorm-webmail-xss-mock
 - nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss
@@ -6912,6 +6924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## offiria-2689-mock
 - offiria/CVE-2014-2689
 
+## offiria-detect-mock
+- offiria/offiria-detect
+
 ## oim-mock
 - oim/CVE-2025-61757
 
@@ -6960,6 +6975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opac-kpwinsql-zaznam-mock
 - opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
 
+## opcua-detect-mock
+- opc-ua/opcua-detect
+
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
 
@@ -6972,6 +6990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## open-xchange-app-suite-detect-mock
+- open-xchange/open-xchange-app-suite-detect
 
 ## open-xchange-mock
 - open-xchange/open-xchange-testservlet-xss
@@ -7157,6 +7178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opmanager-mock
 - manageengine/CVE-2015-7765
+
+## option-cloudgate-detect-mock
+- option-cloudgate/option-cloudgate-detect
 
 ## option-cloudgate-mock
 - option-cloudgate/option-cloudgate-partials-exposure
@@ -7680,6 +7704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-utility-belt-ajax-code-execution-mock
 - php-utility-belt/php-utility-belt-ajax-code-execution
+
+## php-utility-belt-detect-mock
+- php-utility-belt/php-utility-belt-detect
 
 ## php-version-mock
 - php/CVE-2004-0594
