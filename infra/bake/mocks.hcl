@@ -1417,6 +1417,7 @@ group "default" {
     "includer-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
+    "informix-detect-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
     "ingreslock-mock",
@@ -16398,6 +16399,14 @@ target "infoblox-netmri-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infoblox-netmri-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "informix-detect-mock" {
+  name       = "informix-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/informix-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/informix-detect-mock:${variant}"]
 }
 
 target "infusionsoft-gravityforms-mock" {

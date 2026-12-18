@@ -1543,6 +1543,7 @@
   "inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml": "5c24aa2255020d51be25567de32f3f0330899e6d3ee64d10df708442be60d49f",
   "infoblox-netmri/CVE-2014-3418.yaml": "e1b6a51c1b2dcbf1a4ea5762ded0ab50a5aa22129dc75f47b9ee58a8e2318afa",
   "infoblox-netmri/infoblox-netmri-detect.yaml": "6c6f73146fb88d6a670cc421ed5bab34999d4469ff08d7f21db1fbb24d8b5325",
+  "informix/ibm-informix-detect.yaml": "08ff4670087ff4d46a1dbe669d5f84114db320f38efbb0baafa3475ea7b37664",
   "infusionsoft-gravityforms/CVE-2014-6446.yaml": "095f833324343344f8eb182f0d2fa110a33a7b56903ba9e4b09bf51bbd3c3f0a",
   "ingate-siparator/ingate-siparator-detect.yaml": "c063a61199ff190afbd1ef1cf0150b9f721933e7ffe43e65c815a102e8ad5e46",
   "ingreslock/ingreslock-backdoor.yaml": "95edf9aff0879fbeb59e67a9253b2dcc7269c9125a472cb5b3779aa911483f6e",
