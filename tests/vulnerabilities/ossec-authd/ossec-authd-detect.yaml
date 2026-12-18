@@ -21,7 +21,7 @@ category: exposure
 severity: medium
 confidence_base: 0.30
 tags: [ossec, wazuh, authd, exposure, detection, intrusive]
-services: [ossec-authd, unknown]
+services: [ossec-authd]
 ports: [1515]
 author: noctis
 version: "1.0.0"
