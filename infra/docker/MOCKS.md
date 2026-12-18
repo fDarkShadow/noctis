@@ -1813,6 +1813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
+## cradlepoint-detect-mock
+- cradlepoint/cradlepoint-router-detect
+
 ## craftcms-56145-mock
 - craftcms/CVE-2024-56145
 
