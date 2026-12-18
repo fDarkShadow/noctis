@@ -1,0 +1,68 @@
+# AFS client version disclosure (callback port 7001/udp)
+#
+# The AFS client (OpenAFS, Arla) listens on the callback port 7001/udp and answers an Rx data packet that asks
+# for its version with a packet that holds the version string, starting at byte 28 and ending at a NUL byte.
+#
+# Detection (QoD 70, read-only): send that 32-byte request and report the service when the reply is longer
+# than 28 bytes and the bytes from offset 28 up to the first NUL are a printable string that holds a version
+# number. The version string is reported in the finding.
+#
+# Ported from OpenVAS/Greenbone NVT afs_version.nasl (GPL-2.0-only).
+# Improvement over the NASL: the string must be printable and hold a version number, so a reflector that
+# echoes the request or an unrelated UDP service does not match.
+uid: 011415ff-703f-46d5-9b18-b2fe2161504e
+name: "AFS client version disclosure"
+description: |
+  The AFS client answers on its callback port (7001/udp) to a version request and discloses its version string,
+  which tells an attacker the exact client release in use.
+
+  This check sends a 32-byte Rx packet that asks for the version and reports the client when the reply is longer
+  than 28 bytes and carries, from byte 28 up to the first NUL byte, a printable string that holds a version
+  number. The version string is shown in the finding. Nothing is written to the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [afs, openafs, udp, version-disclosure, detection]
+services: [afs3-callback, afs]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL afs_version.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-afs
+    action: set_var
+    var_name: afs
+    var_value: {responded: false, response_hex: "", response: ""}
+
+  - id: probe
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "000003e7000000000000006500000000000000000d0500000000000000000000"
+    timeout_secs: 5
+    store_as: afs
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hex = if type_of(afs.response_hex) == "string" { afs.response_hex } else { "" };
+      let ok = afs.responded == true && ereg("^([0-9a-f][0-9a-f]){28}(2[0-9a-f]|[3-6][0-9a-f]|7[0-9a-e]){3,}00", hex);
+      let ver = if ok { base64_decode(base64_encode_hex(substr(hex, 56, strlen(hex) - 1))) } else { "" };
+      let m = eregmatch("^([ -~]+)", ver);
+      let ver = if m.len() > 1 { m[1] } else { "" };
+      #{ ok: ver != "" && ereg("[0-9]+[.][0-9]+", ver), ver: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AFS client version disclosure"
+        description: "The AFS callback port answered a version request with a printable version string: {{v.ver}}."
+        remediation: "Filter the AFS callback port (7001/udp) from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "AFS version: {{v.ver}}"
