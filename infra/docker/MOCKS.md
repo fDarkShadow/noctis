@@ -5093,6 +5093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
 
+## junos-space-detect-mock
+- juniper-junos/junos-space-detect
+
 ## junos-web-login-mock
 - juniper-junos/junos-web-login-xss
 

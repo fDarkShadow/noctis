@@ -1,0 +1,10 @@
+---
+- name: "junos-space-detect — Juniper Junos Space login page exposed"
+  hosts: junosspace_detect
+  gather_facts: false
+  vars:
+    cve_id: "junos-space-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/juniper-junos/junos-space-detect.yaml"
+  roles:
+    - common_docker
