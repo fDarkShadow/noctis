@@ -894,6 +894,7 @@ group "default" {
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "echelon-ilon-detect-mock",
+    "echelon-smartserver-detect-mock",
     "echo-service-tcp-mock",
     "echo-service-udp-mock",
     "eclime-mock",
@@ -11618,6 +11619,15 @@ target "echelon-ilon-detect-mock" {
   context    = "../docker/echelon-ilon-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/echelon-ilon-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echelon-smartserver-detect-mock" {
+  name       = "echelon-smartserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echelon-smartserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echelon-smartserver-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
