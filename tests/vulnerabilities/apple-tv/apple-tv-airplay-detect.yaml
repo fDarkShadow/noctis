@@ -24,7 +24,7 @@ severity: info
 category: exposure
 confidence_base: 0.30
 tags: [apple-tv, airplay, exposure, detection]
-services: [airplay, http]
+services: [airplay, http, https]
 ports: [7000]
 author: noctis
 version: "1.0.0"
