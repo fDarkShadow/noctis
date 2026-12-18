@@ -2880,6 +2880,7 @@
   "ppim/CVE-2008-4425.yaml": "8b8ce1e5f74bb3b0109d5eba6148d6b52a4364cf51e439642a31f67c7ed7768c",
   "pppblog/pppblog-search-q-xss.yaml": "a25ca8fde2f0ec75fd6dc69b7055d66ae16635fbc401e754e1086e52af82a1d9",
   "pqi-air-pen/pqi-air-pen-exportsettings-disclosure.yaml": "242d486d71623ab064626079611bce57770eaef7a0ce8355e09732bcd3befbdf",
+  "pqi-air-pen/pqi-air-pen-express-detect.yaml": "5cabed4a71942daf7c57b5d46eb4d3fd0401463f189f623c92fd3605ade54d2e",
   "prado/prado-functional-tests-traversal.yaml": "3c722fdb1cf3cdfa2555420e155729d30451ef0ef3c78196dce1944d7e5e9de1",
   "pragmamx/CVE-2012-2452.yaml": "30606b37ff8748c8a9d20bcf1cf1992de1e8320fb421afb7758d4b1f5dc352be",
   "pragyan-cms/CVE-2015-1471.yaml": "8b2dead2e624f7ce35f3d8ac671a13508d9ee5a22056d04d7a529db3c2f4e5d3",
