@@ -1449,6 +1449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ace-detect-mock
 - cisco-ace/cisco-ace-detect
 
+## cisco-apic-detect-mock
+- cisco-apic/cisco-apic-detect
+
 ## cisco-apic-em-detect-mock
 - cisco-apic-em/cisco-apic-em-detect
 
@@ -1516,6 +1519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-mse-detect-mock
+- cisco-mse/cisco-mse-detect
+
 ## cisco-pi-health-monitor-mock
 - cisco-prime-infrastructure/cisco-pi-health-monitor-detect
 
@@ -1527,6 +1533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-collaboration-detect-mock
 - cisco-prime-collaboration/cisco-prime-collaboration-provisioning-detect
+
+## cisco-prime-dcnm-detect-mock
+- cisco-prime-dcnm/cisco-prime-dcnm-detect
 
 ## cisco-prime-home-detect-mock
 - cisco-prime-home/cisco-prime-home-detect
@@ -1549,6 +1558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ucm-pingexecute-mock
 - cisco-ucm/cisco-ucm-pingexecute-rce
+
+## cisco-ucs-central-detection-mock
+- cisco-ucs/cisco-ucs-central-detection
 
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
@@ -9113,6 +9125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## theserver-mock
 - theserver/CVE-2002-2389
+
+## thin-webserver-detect-mock
+- thin/thin-webserver-detect
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062

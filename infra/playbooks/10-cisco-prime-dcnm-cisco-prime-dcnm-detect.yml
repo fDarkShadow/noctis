@@ -1,0 +1,10 @@
+---
+- name: "cisco-prime-dcnm-detect — Cisco Prime Data Center Network Manager web interface detected"
+  hosts: dcnmd_detect
+  gather_facts: false
+  vars:
+    cve_id: "cisco-prime-dcnm-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-prime-dcnm/cisco-prime-dcnm-detect.yaml"
+  roles:
+    - common_docker

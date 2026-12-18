@@ -469,6 +469,7 @@ group "default" {
     "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-ace-detect-mock",
+    "cisco-apic-detect-mock",
     "cisco-apic-em-detect-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
@@ -491,10 +492,12 @@ group "default" {
     "cisco-ip-phone-detection-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
+    "cisco-mse-detect-mock",
     "cisco-pi-health-monitor-mock",
     "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-collaboration-detect-mock",
+    "cisco-prime-dcnm-detect-mock",
     "cisco-prime-home-detect-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
@@ -502,6 +505,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucm-pingexecute-mock",
+    "cisco-ucs-central-detection-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
     "cisco-vg248-telnet-mock",
@@ -2952,6 +2956,7 @@ group "default" {
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theserver-mock",
+    "thin-webserver-detect-mock",
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
@@ -7797,6 +7802,15 @@ target "cisco-ace-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-apic-detect-mock" {
+  name       = "cisco-apic-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-apic-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-apic-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-apic-em-detect-mock" {
   name       = "cisco-apic-em-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7995,6 +8009,15 @@ target "cisco-ise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-mse-detect-mock" {
+  name       = "cisco-mse-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-mse-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-mse-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-pi-health-monitor-mock" {
   name       = "cisco-pi-health-monitor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8028,6 +8051,15 @@ target "cisco-prime-collaboration-detect-mock" {
   context    = "../docker/cisco-prime-collaboration-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-prime-collaboration-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-prime-dcnm-detect-mock" {
+  name       = "cisco-prime-dcnm-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-prime-dcnm-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-prime-dcnm-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8090,6 +8122,15 @@ target "cisco-ucm-pingexecute-mock" {
   context    = "../docker/cisco-ucm-pingexecute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucm-pingexecute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ucs-central-detection-mock" {
+  name       = "cisco-ucs-central-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ucs-central-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ucs-central-detection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30006,6 +30047,15 @@ target "theserver-mock" {
   context    = "../docker/theserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thin-webserver-detect-mock" {
+  name       = "thin-webserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thin-webserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thin-webserver-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
