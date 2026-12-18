@@ -1,0 +1,124 @@
+# PC Worx (Phoenix Contact PLC) service exposed (TCP 1962)
+#
+# Phoenix Contact PLCs programmed with PC Worx answer a three-message session on TCP 1962: a connection request
+# (the client name "IBETH01N0_M"), a session confirmation carrying the session id, and a read of the controller
+# identification. The last reply holds the PLC type, firmware version and build date. The protocol has no
+# authentication.
+#
+# Detection (QoD 70, read-only): on the pcworx service (also tried on TCP 1962 whatever the discovered service name)
+# send the connection request and require a reply starting with 0x81 (at least 20 bytes); take the session id from byte
+# 17 and send the session confirmation (reply must start with 0x81), then the identification read (reply must start with
+# 0x81 and cover the type and firmware fields). The PLC type and firmware version are returned as evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_pcworx_tcp_detect.nasl (GPL-2.0-only).
+uid: 78020f81-a3e3-45f5-a0ee-b67a23e16873
+name: "PC Worx PLC service exposed (TCP 1962)"
+description: |
+  A Phoenix Contact PLC that speaks the PC Worx engineering protocol is reachable on the network. The protocol can
+  read and change the controller program and has no authentication.
+
+  This check opens a PC Worx session on the port, confirms it with the session id the controller returned, and reads
+  the controller identification, which holds the PLC type and firmware version. Only reads are sent; nothing is
+  written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [pcworx, phoenix-contact, plc, scada, ics, exposure]
+services: [pcworx]
+ports: [1962]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.phoenixcontact.com/"
+# Source: OpenVAS/Greenbone NASL gb_pcworx_tcp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: pcw
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: conn
+
+  # connection request, client name "IBETH01N0_M\0"
+  - id: hello
+    action: tcp_send
+    handle: pcw
+    condition: "conn.connected == true"
+    send_hex: "0101001a0000000078800003000c494245544830314e305f4d00"
+    timeout_secs: 10
+    store_as: r1
+
+  - id: build2
+    action: script
+    condition: "conn.connected == true && r1.responded == true && type_of(r1.response_hex) == \"string\""
+    store_as: n2
+    code: |
+      let h = tolower(r1.response_hex);
+      if h.len() >= 40 && h.sub_string(0, 2) == "81" {
+        #{ ok: true, frame: "01050016000100007880" + "00" + h.sub_string(34, 2) + "00000006000402950000", sid: h.sub_string(34, 2) }
+      } else {
+        #{ ok: false, frame: "", sid: "" }
+      }
+
+  - id: session
+    action: tcp_send
+    handle: pcw
+    condition: "n2.ok == true"
+    send_hex: "{{n2.frame}}"
+    timeout_secs: 10
+    store_as: r2
+
+  - id: build3
+    action: script
+    condition: "n2.ok == true && r2.responded == true && type_of(r2.response_hex) == \"string\""
+    store_as: n3
+    code: |
+      let h = tolower(r2.response_hex);
+      if h.len() >= 2 && h.sub_string(0, 2) == "81" {
+        #{ ok: true, frame: "0106000e000200000000" + "00" + n2.sid + "0400" }
+      } else {
+        #{ ok: false, frame: "" }
+      }
+
+  - id: ident
+    action: tcp_send
+    handle: pcw
+    condition: "n3.ok == true"
+    send_hex: "{{n3.frame}}"
+    timeout_secs: 10
+    store_as: r3
+
+  - id: close
+    action: tcp_close
+    handle: pcw
+
+  # PLC type = bytes 30..65, firmware version = bytes 66..71 (hex offsets 60 and 132)
+  - id: parse
+    action: script
+    condition: "n3.ok == true && r3.responded == true && type_of(r3.response_hex) == \"string\""
+    store_as: id
+    code: |
+      let h = tolower(r3.response_hex);
+      if h.len() >= 144 && h.sub_string(0, 2) == "81" {
+        let t = ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(h.sub_string(60, 72))));
+        let f = ereg_replace("[^ -~]", "", base64_decode(base64_encode_hex(h.sub_string(132, 12))));
+        #{ ok: true, plc: t, fw: f }
+      } else {
+        #{ ok: false, plc: "", fw: "" }
+      }
+
+  - id: report
+    action: match
+    source: id.ok
+    pattern: "^true$"
+    condition: "n3.ok == true && type_of(id.ok) == \"bool\" && id.ok"
+    on_match:
+      finding:
+        title: "PC Worx PLC service exposed (TCP 1962)"
+        description: "The TCP service completed a PC Worx session and returned the controller identification, which shows that a Phoenix Contact PLC accepts engineering-protocol traffic from the network."
+        remediation: "Restrict TCP 1962 to the engineering stations that need it and do not expose industrial controllers to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "PC Worx identification: PLC type \"{{id.plc}}\", firmware \"{{id.fw}}\""

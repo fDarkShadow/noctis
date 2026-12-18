@@ -1,0 +1,10 @@
+---
+- name: "phpnagios-detect — phpNagios detection"
+  hosts: pnag_detect
+  gather_facts: false
+  vars:
+    cve_id: "phpnagios-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpnagios/phpnagios-detect.yaml"
+  roles:
+    - common_docker

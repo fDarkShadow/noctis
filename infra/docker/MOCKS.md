@@ -7559,6 +7559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
 
+## pcworx-tcp-detect-mock
+- general/pcworx-tcp-detect
+
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
@@ -7680,6 +7683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-file-manager-backdoor-mock
 - php-file-manager/backdoor-account
+
+## php-file-manager-detect-mock
+- php-file-manager/php-file-manager-detect
 
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
@@ -7991,6 +7997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyvisites-mock
 - phpmyvisites/CVE-2009-4763
+
+## phpnagios-detect-mock
+- phpnagios/phpnagios-detect
 
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
