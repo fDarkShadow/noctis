@@ -2138,6 +2138,7 @@ group "default" {
     "netgear-wnr2000-detect-mock",
     "netiq-access-manager-mock",
     "netiq-pum-mock",
+    "netiq-sentinel-detect-mock",
     "netis-backdoor-mock",
     "netis-http-detect-mock",
     "netis-noauth-mock",
@@ -2237,6 +2238,7 @@ group "default" {
     "ocportal-mock",
     "ocs-inventory-mock",
     "octavocms-4331-mock",
+    "octopi-detect-mock",
     "odbc-tools-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
@@ -2313,6 +2315,7 @@ group "default" {
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openvpn-as-detect-mock",
     "openwebmail-0445-mock",
     "openwebmail-mock",
     "openwebmail-userstat-command-exec-mock",
@@ -22905,6 +22908,15 @@ target "netiq-pum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netiq-sentinel-detect-mock" {
+  name       = "netiq-sentinel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-sentinel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-sentinel-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netis-backdoor-mock" {
   name       = "netis-backdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23786,6 +23798,15 @@ target "octavocms-4331-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "octopi-detect-mock" {
+  name       = "octopi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octopi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octopi-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "odbc-tools-mock" {
   name       = "odbc-tools-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24467,6 +24488,15 @@ target "openvas-administrator-mock" {
   context    = "../docker/openvas-administrator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-administrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvpn-as-detect-mock" {
+  name       = "openvpn-as-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvpn-as-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvpn-as-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

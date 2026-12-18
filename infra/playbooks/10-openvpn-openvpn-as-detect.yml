@@ -1,0 +1,10 @@
+---
+- name: "openvpn-as-detect — OpenVPN Access Server web interface"
+  hosts: openvpn_as_detect
+  gather_facts: false
+  vars:
+    cve_id: "openvpn-as-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openvpn/openvpn-as-detect.yaml"
+  roles:
+    - common_docker
