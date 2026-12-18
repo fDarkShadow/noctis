@@ -1,0 +1,10 @@
+---
+- name: "uploadtest-html-exposed — CKEditor / FCKeditor uploadtest.html exposed"
+  hosts: fckut_xss
+  gather_facts: false
+  vars:
+    cve_id: "uploadtest-html-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fckeditor/uploadtest-html-exposed.yaml"
+  roles:
+    - common_docker

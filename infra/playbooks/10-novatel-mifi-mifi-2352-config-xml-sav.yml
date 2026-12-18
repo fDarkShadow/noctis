@@ -1,0 +1,10 @@
+---
+- name: "mifi-2352-config-xml-sav — Novatel MiFi 2352 config.xml.sav disclosure"
+  hosts: mifi_2352_config_xml_sav
+  gather_facts: false
+  vars:
+    cve_id: "mifi-2352-config-xml-sav"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novatel-mifi/mifi-2352-config-xml-sav.yaml"
+  roles:
+    - common_docker

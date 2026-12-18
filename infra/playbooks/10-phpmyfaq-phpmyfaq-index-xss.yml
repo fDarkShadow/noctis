@@ -1,0 +1,10 @@
+---
+- name: "phpMyFAQ index.php path info cross-site scripting"
+  hosts: phpmyfaq_index_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpmyfaq-index-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmyfaq/phpmyfaq-index-xss.yaml"
+  roles:
+    - common_docker

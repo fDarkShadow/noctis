@@ -1,0 +1,10 @@
+---
+- name: "dcerpc-endpoint-mapper — DCE/RPC endpoint mapper on TCP 135"
+  hosts: dcerpc_endpoint_mapper
+  gather_facts: false
+  vars:
+    cve_id: "dcerpc-endpoint-mapper"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dcerpc-endpoint-mapper.yaml"
+  roles:
+    - common_docker

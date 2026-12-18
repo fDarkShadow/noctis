@@ -1,0 +1,98 @@
+# Apache HTTP Server detection (no CVE)
+#
+# Apache httpd announces itself in the Server response header ("Apache/2.4.58 (Unix)"). When
+# ServerTokens hides the product, mod_status still names it on /server-status.
+#
+# Detection (QoD 70, read-only): GET / and read the Server header; it must start with Apache,
+# Apache-AdvancedExtranetServer or Rapidsite/Apa. When the header does not name Apache, GET
+# /server-status must return HTTP 200 with the "Apache Server Status for" heading. The version is
+# taken from the header or the status page when present.
+#
+# Ported from OpenVAS/Greenbone NASL gb_apache_http_server_http_detect.nasl (GPL-2.0-only).
+# Differences: the NVT's reuse of knowledge-base items from other plugins (server-info,
+# perl-status, error page) is replaced by the /server-status fallback; the base pattern is anchored
+# on the whole header so "Server: foo-apache-proxy" is not reported.
+uid: 4d0ebf07-6771-46cd-bc04-586e52b0043b
+name: "Apache HTTP Server detected"
+description: |
+  Apache HTTP Server is reachable from the scanner. The web server names itself in the Server
+  response header (for example "Apache/2.4.58 (Unix)"), which identifies the product and, when
+  the header carries it, its version.
+
+  The test sends a GET request for / and reports the product when the Server header starts with
+  Apache (or the Apache-AdvancedExtranetServer / Rapidsite/Apa variants). When the header does not
+  name Apache, it requests /server-status and reports the product when the reply is HTTP 200 with
+  the "Apache Server Status for" heading. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [apache, httpd, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://httpd.apache.org/"
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-st
+    action: set_var
+    var_name: st
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: status
+    action: http_request
+    method: GET
+    path: "/server-status"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: st
+    condition: "root.status > 0"
+
+  # The product version ("2.4.58"), "unknown" when Apache is named without one, "" when not Apache.
+  - id: verdict
+    action: script
+    code: |
+      let srv = if "server" in root.headers { root.headers["server"] } else { "" };
+      if ereg("^(Apache(-AdvancedExtranetServer)?($|/| )|Rapidsite/Apa)", srv) {
+        let m = eregmatch("^(?:Apache(?:-AdvancedExtranetServer)?/|Rapidsite/Apa-)([0-9.]+(?:-(?:alpha|beta))?)", srv);
+        return if m.len() > 1 { m[1] } else { "unknown" };
+      }
+      let b = if type_of(st.body) == "string" { st.body } else { "" };
+      if st.status == 200 && b.contains("Apache Server Status for") {
+        let m = eregmatch("Server Version: Apache/([0-9.]+)", b);
+        return if m.len() > 1 { m[1] } else { "unknown" };
+      }
+      ""
+    store_as: ver
+
+  - id: report
+    action: match
+    source: ver
+    pattern: "^.+$"
+    on_match:
+      finding:
+        title: "Apache HTTP Server detected"
+        description: "The web server on this port identified itself as Apache HTTP Server (version: {{ver}})."
+        remediation: "Hide the version with ServerTokens Prod and ServerSignature Off, restrict /server-status to trusted hosts, and keep the server up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Apache HTTP Server identified on port {{port}}, version {{ver}}"
+      stop: true

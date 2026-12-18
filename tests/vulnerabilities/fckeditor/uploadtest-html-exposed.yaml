@@ -1,0 +1,119 @@
+# CKEditor / FCKeditor uploadtest.html — exposed uploader test page (SSRF, no CVE)
+#
+# FCKeditor 2.x (editor/filemanager/connectors/uploadtest.html) and CKEditor 3.x (filemanager/connectors/uploadtest.html)
+# ship a test page whose form lets a visitor choose the "Custom Uploader URL" the page posts to. The page is meant for
+# development only and should not be reachable on a production server.
+#
+# Detection (read-only, QoD 70): nothing is submitted. For the usual editor folders (web root, /fckeditor, /FCKeditor,
+# /ckeditor, /CKEditor) both known locations of uploadtest.html are requested; a 200 reply that carries the page
+# markers ("<title>FCKeditor - Uploaders Tests</title>", "Custom Uploader URL:<BR>" or the "Send it to the Server"
+# button) shows the page is served. Control: the same file name replaced by a random absent .html file of the same folder
+# must NOT carry the markers, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/ckeditor/gb_ckeditor_fckeditor_ssrf_vuln_jun21.nasl (GPL-2.0-only).
+# Improvement over the NVT: the folders are probed without a prior product detection step and a random-file control
+# is added.
+uid: a23eb2c2-2f4b-4a84-beed-d8c04b15e6b8
+name: "CKEditor / FCKeditor uploadtest.html uploader test page exposed"
+description: |
+  Detects the uploader test page uploadtest.html that is shipped with FCKeditor 2.x and CKEditor 3.x and allows a
+  visitor to pick the uploader URL the page posts to, which can be abused for server-side request forgery.
+
+  The test requests both known locations of the page in the web root and under /fckeditor, /FCKeditor, /ckeditor and
+  /CKEditor, and reports the server when a 200 reply carries the page's title, its "Custom Uploader URL" label or its
+  "Send it to the Server" button. A request for a random absent .html file of the same folder must not carry these
+  markers, so servers that answer every URL with one page are not reported. Nothing is submitted to the page.
+cves: []
+severity: low
+category: ssrf
+confidence_base: 0.30
+tags: [ckeditor, fckeditor, ssrf, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: page
+      over:
+        - "/filemanager/connectors/uploadtest.html"
+        - "/editor/filemanager/connectors/uploadtest.html"
+        - "/fckeditor/filemanager/connectors/uploadtest.html"
+        - "/fckeditor/editor/filemanager/connectors/uploadtest.html"
+        - "/FCKeditor/filemanager/connectors/uploadtest.html"
+        - "/FCKeditor/editor/filemanager/connectors/uploadtest.html"
+        - "/ckeditor/filemanager/connectors/uploadtest.html"
+        - "/ckeditor/editor/filemanager/connectors/uploadtest.html"
+        - "/CKEditor/filemanager/connectors/uploadtest.html"
+        - "/CKEditor/editor/filemanager/connectors/uploadtest.html"
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: cpath
+    action: script
+    store_as: cp
+    code: |
+      #{ path: str_replace(page, "uploadtest.html", q.name + ".html") }
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{page}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cp.path}}"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = |b| b.contains("<title>FCKeditor - Uploaders Tests</title>") || b.contains("Custom Uploader URL:<BR>") || b.contains("value=\"Send it to the Server\"");
+      res.status == 200 && ctl.status > 0 && mark.call(rb) && !mark.call(cb)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "CKEditor / FCKeditor uploadtest.html uploader test page exposed"
+        description: "The uploader test page {{page}} of CKEditor / FCKeditor is served (a random absent .html file of the same folder is not): the page lets a visitor choose the uploader URL it posts to and can be abused for server-side request forgery."
+        remediation: "Delete the filemanager/connectors/uploadtest.html file (and the other test and sample files) from the web server, or update to a current CKEditor release that no longer ships it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{page}} returned 200 with the CKEditor / FCKeditor uploader test page markers; a random absent .html file of the same folder did not"
+      stop: true

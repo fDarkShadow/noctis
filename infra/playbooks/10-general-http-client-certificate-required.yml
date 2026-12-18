@@ -1,0 +1,10 @@
+---
+- name: "http-client-certificate-required — HTTP client certificate required"
+  hosts: http_client_certificate_required
+  gather_facts: false
+  vars:
+    cve_id: "http-client-certificate-required"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-client-certificate-required.yaml"
+  roles:
+    - common_docker

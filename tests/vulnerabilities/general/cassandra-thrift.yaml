@@ -1,0 +1,58 @@
+# Apache Cassandra Thrift RPC interface exposed (TCP 9160)
+#
+# Cassandra releases up to 3.x serve the Thrift RPC interface on TCP 9160 (rpc_port). When no authenticator is
+# configured, any client can run CQL queries through it. A "select release_version from system.local" call tells
+# the product and its version.
+#
+# Detection (QoD 70, read-only): send a Thrift strict-binary CALL of execute_cql3_query with that single SELECT and
+# look for a REPLY of the same method whose payload holds the column name "release_version".
+#
+# Ported from OpenVAS/Greenbone NVT gb_apache_cassandra_thrift_detect.nasl (GPL-2.0-only). The request layout
+# (execute_cql3_query, query binary, compression NONE, consistency ONE) is rebuilt from the Thrift definition of the
+# Cassandra RPC interface; the reply is checked as a REPLY frame, not as bare text.
+uid: 32b71276-bb22-486f-9620-3b94ed37181a
+name: "Apache Cassandra Thrift RPC interface exposed (TCP 9160)"
+description: |
+  An Apache Cassandra node answers CQL queries over its Thrift RPC interface (default TCP 9160). A SELECT of the
+  release_version from system.local is executed and discloses the Cassandra version, which shows that the database
+  port is reachable and, without an authenticator, usable from the network.
+
+  This check sends one Thrift execute_cql3_query call with that single read-only SELECT and reports the issue when
+  the reply is a Thrift REPLY of the same method carrying the release_version column. Nothing is written.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [cassandra, apache, thrift, database, nosql, exposure]
+services: [cassandra, thrift]
+ports: [9160]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://cassandra.apache.org/doc/latest/cassandra/managing/configuration/cass_yaml_file.html"
+# Source: OpenVAS/Greenbone NASL gb_apache_cassandra_thrift_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "8001000100000012657865637574655f63716c335f7175657279000000000b00010000002973656c6563742072656c656173655f76657273696f6e2066726f6d2073797374656d2e6c6f63616c3b080002000000020800030000000100"
+    store_as: cass
+
+  - id: report
+    action: match
+    source: cass.response_hex
+    # REPLY 80 01 00 02, method name execute_cql3_query (hex 657865637574655f63716c335f7175657279), then
+    # a payload holding "release_version" (hex 72656c656173655f76657273696f6e)
+    pattern: "^8001000200000012657865637574655f63716c335f7175657279([0-9a-f]{2})*72656c656173655f76657273696f6e"
+    condition: "cass.connected == true && type_of(cass.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Apache Cassandra Thrift RPC interface exposed (TCP 9160)"
+        description: "The TCP service answered a Thrift execute_cql3_query call with a REPLY holding the release_version column, so an Apache Cassandra node accepts CQL queries over Thrift from this network."
+        remediation: "Restrict TCP 9160 (and 9042) to the application servers with a firewall, enable the Cassandra authenticator and authorizer, and disable Thrift (start_rpc: false) where no client needs it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP reply to the Thrift release_version query (hex): {{cass.response_hex}}"

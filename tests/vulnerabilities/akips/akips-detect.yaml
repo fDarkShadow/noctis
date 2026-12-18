@@ -1,0 +1,90 @@
+# AKIPS Network Monitor detection (no CVE)
+#
+# The AKIPS Network Monitor serves its home page at / with the title "AKIPS Network Monitor" and a link to www.akips.com.
+# A reachable page tells anyone on the network that the monitoring server is exposed.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with the title "AKIPS Network Monitor" and the text
+# "www.akips.com". Control: a random absent path must not return that title (a server answering every path with the page
+# is not reported). Two GET requests are sent, nothing else.
+#
+# Ported from OpenVAS/Greenbone NASL gb_akips_network_monitor_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-page control request.
+uid: f9404f60-a98f-4aa4-92e8-3690aa0c4ae3
+name: "AKIPS Network Monitor exposed"
+description: |
+  The home page of an AKIPS Network Monitor server is reachable from the scanner. It identifies the network-monitoring
+  server and its web interface to anyone on the network.
+
+  This check requests / and reports the server when the reply is HTTP 200 and carries the title "AKIPS Network Monitor"
+  and a reference to www.akips.com, while a request for a random absent path does not. Nothing is written or changed on
+  the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [akips, network-monitor, exposure, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'r.status == 200 && type_of(r.body) == "string" && r.body.contains("<title>AKIPS Network Monitor</title>")'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let t = "<title>AKIPS Network Monitor</title>";
+      #{ ok: r.status == 200 && b.contains(t) && b.contains("www.akips.com") && ctl.status > 0 && !c.contains(t) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AKIPS Network Monitor exposed"
+        description: "/ returned the AKIPS Network Monitor home page, while a random absent path did not: an AKIPS Network Monitor web interface is reachable."
+        remediation: "Restrict access to the monitoring server web interface to trusted administration networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the title AKIPS Network Monitor and a reference to www.akips.com; a random absent path did not"
+      stop: true

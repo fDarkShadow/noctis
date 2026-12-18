@@ -1,0 +1,10 @@
+---
+- name: "adaptbb-detect — AdaptBB forum detection"
+  hosts: adaptbb_detect
+  gather_facts: false
+  vars:
+    cve_id: "adaptbb-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/adaptbb/adaptbb-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "avtech-device-detect — AVTECH device web interface exposed"
+  hosts: avtech
+  gather_facts: false
+  vars:
+    cve_id: "avtech-device-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/avtech/avtech-device-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "cradlepoint-router-detect — Cradlepoint router web interface exposed"
+  hosts: cradlepoint
+  gather_facts: false
+  vars:
+    cve_id: "cradlepoint-router-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cradlepoint/cradlepoint-router-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "NewsPortal post.php newsgroups cross-site scripting"
+  hosts: newsportal_post_xss
+  gather_facts: false
+  vars:
+    cve_id: "newsportal-post-newsgroups-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/newsportal/newsportal-post-newsgroups-xss.yaml"
+  roles:
+    - common_docker

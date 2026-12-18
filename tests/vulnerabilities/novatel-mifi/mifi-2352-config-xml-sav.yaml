@@ -1,0 +1,86 @@
+# Novatel Wireless MiFi 2352 config.xml.sav configuration disclosure
+#
+# The MiFi 2352 mobile hotspot (firmware 11.47.17 and earlier) serves its saved configuration file
+# /config.xml.sav to anyone. The file holds the Wi-Fi settings: SSID, security mode and key index.
+#
+# Detection (QoD 70, read-only): GET /config.xml.sav must answer 200 with a body that closes a </WiFi> element
+# and holds one of <ssid>, <Secure> or <keyindex>, as the source checks, while a request for a random missing
+# .xml.sav file does not (a server answering the same page for any URL is not reported). Values are not copied.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_mifi_2352.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random missing file rules out catch-all servers.
+uid: 335e801a-ad06-4d25-9d1f-09fde00b967c
+name: "Novatel MiFi 2352 config.xml.sav configuration disclosure"
+description: |
+  The Novatel Wireless MiFi 2352 hotspot exposes its saved configuration file config.xml.sav, which lists the
+  Wi-Fi settings of the device, to any visitor.
+
+  This check requests /config.xml.sav and reports the issue when the reply is HTTP 200 and holds a closing
+  WiFi element together with an ssid, Secure or keyindex element, while a request for a random missing
+  .xml.sav file does not. The configuration values are not stored in the finding. Nothing is written to the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [information-disclosure, mifi, novatel]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_mifi_2352.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".xml.sav" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/config.xml.sav"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "</WiFi>") >= 0 && (stridx(r.body, "<ssid>") >= 0 || stridx(r.body, "<Secure>") >= 0 || stridx(r.body, "<keyindex>") >= 0);
+      #{ ok: hit.call(resp) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Novatel MiFi 2352 config.xml.sav configuration disclosure"
+        description: "The /config.xml.sav file answered with the saved WiFi configuration of the hotspot (ssid, security and key index elements), while a request for a random missing file did not: the Wi-Fi settings are disclosed to any visitor."
+        remediation: "Update the MiFi firmware, block web access to config.xml.sav and change the Wi-Fi passphrase."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /config.xml.sav returned a WiFi configuration with ssid/security elements (values not recorded)"
+      stop: true

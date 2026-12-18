@@ -1,0 +1,84 @@
+# HTTP TRACE method enabled
+#
+# The TRACE method makes a web server send the request it received back in the response body. Any header the
+# client sent, including cookies and authorisation headers added by an intermediary, is returned to the page
+# that issued the request (cross-site tracing).
+#
+# Detection (QoD 75, non-intrusive: one TRACE request, nothing is written):
+#   TRACE / carries a header with a random value. The server must answer 200 and return the TRACE request line
+#   and that header in the body. A GET / with the same header must not return it, so servers that echo every
+#   request are not reported.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/http_trace.nasl (OID 1.3.6.1.4.1.25623.1.0.11213, GPL-2.0-only).
+# No CVE is assigned. Differences: the check is limited to the TRACE echo itself (the proxy discovery by Via and
+# X-Cache headers of that plugin is not reproduced) and an echo control by GET is required.
+uid: 4b0d9a52-cc1a-4e0b-9a36-4d8d84f7c1e9
+name: "HTTP TRACE method enabled"
+description: |
+  The web server answers the HTTP TRACE method by sending the request back in the response body. Headers of the
+  request, including cookies and authorisation headers added on the way to the server, become readable by the
+  script that issued the request.
+
+  The test sends TRACE / with a header carrying a random value and reports the finding when the server answers
+  200 and returns the TRACE request line and that header in the body. A GET / with the same header must not
+  return it, so servers that echo every request are not reported. Nothing is written on the server.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [http, trace, xst, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-community/attacks/Cross_Site_Tracing"
+  # Greenbone/OpenVAS NASL pre2008/http_trace.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: trace
+    action: tcp_connect
+    port: "{{port}}"
+    send: "TRACE / HTTP/1.0\r\nHost: {{target_host}}\r\nX-Noctis-Probe: {{g.tok}}\r\n\r\n"
+    store_as: tr
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\nX-Noctis-Probe: {{g.tok}}\r\n\r\n"
+    condition: 'tr.connected && type_of(tr.banner) == "string" && stridx(tr.banner, g.tok) >= 0'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let tb = if type_of(tr.banner) == "string" { tr.banner } else { "" };
+      let cb = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let hdr = "X-Noctis-Probe: " + g.tok;
+      #{ ok: tr.connected && egrep("^HTTP/1\\.[01] 200", tb) != "" && stridx(tb, "TRACE / HTTP") >= 0 && stridx(tb, hdr) >= 0 && ctl.connected && stridx(cb, g.tok) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "HTTP TRACE method enabled"
+        description: "TRACE / on port {{port}} returned the request, including a header sent by the test, while a GET with the same header did not."
+        remediation: "Disable the TRACE method (Apache: TraceEnable off; IIS: request filtering verb deny; nginx and others: reject it)."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "TRACE / on port {{port}} echoed the request headers in a 200 response"
+      stop: true

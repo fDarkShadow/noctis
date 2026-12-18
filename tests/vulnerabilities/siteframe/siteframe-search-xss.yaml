@@ -1,0 +1,102 @@
+# Siteframe — reflected cross-site scripting in search.php (searchfor parameter)
+#
+# search.php writes the searchfor parameter into its output without
+# encoding it, so a script element in the value runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): under the web root and /siteframe, GET
+# search.php?searchfor=<script>alert('<token>')</script> and report when the
+# reply is 200 and holds <script>alert('<token>')</script> unchanged. A control GET of the same query on a random
+# absent .php name in the same directory must not echo it (fail-closed; suppresses servers that reflect every
+# request).
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/siteframe_xss.nasl (GPL-2.0-only).
+# Differences from the NASL: random token in the alert, a 200 status is required, the absent-page control is
+# added, the installation directory is searched among the web root and /siteframe.
+uid: b1ee59a6-afd8-4b6f-91fa-67e1ceaf3b42
+name: "Siteframe searchfor parameter cross-site scripting"
+description: |
+  Siteframe writes the searchfor parameter of its search.php into the output
+  without encoding it, which allows reflected cross-site scripting.
+
+  This check requests the page with a searchfor value that is a script element carrying a random token,
+  and reports the issue when the 200 reply contains the element unchanged. A control request to a page that does
+  not exist must not echo it. Nothing is stored on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [siteframe, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/siteframe_xss.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let q = "searchfor=%22%3E%3Cscript%3Ealert(%27" + t + "%27)%3C/script%3E";
+      #{ q: q, needle: "<script>alert('" + t + "')</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/siteframe"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/search.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = probe.status == 200 && type_of(probe.body) == "string" && stridx(probe.body, sc.needle) >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Siteframe searchfor parameter cross-site scripting"
+        description: "A GET to search.php with a searchfor value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Update Siteframe to a release that encodes the parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/search.php with a script element carrying a random token returned it unencoded"
+      stop: true

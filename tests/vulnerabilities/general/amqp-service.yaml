@@ -1,0 +1,84 @@
+# AMQP service exposed (TCP)
+#
+# An AMQP message broker (RabbitMQ, ActiveMQ, Qpid...) listening on TCP 5672 answers the protocol header with its own
+# supported protocol header. A broker reachable from untrusted networks exposes its authentication and queues to attack.
+#
+# Detection (QoD 70, read-only): send the AMQP protocol header with an unsupported version ("AMQP" 0 0 0 0). A broker
+# does not accept it and replies with the header of the version it supports: exactly 8 bytes, starting with "AMQP".
+# The report names that protocol id and version. Silence or any other reply is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT gb_amqp_detect.nasl (GPL-2.0-only).
+uid: 0e57e280-27f7-4828-911b-9d4e7c34fd48
+name: "AMQP service running (TCP)"
+description: |
+  Detects a service speaking the Advanced Message Queuing Protocol (AMQP) on a TCP port, by default 5672.
+
+  The test sends an 8-byte protocol header announcing an unsupported version ("AMQP" followed by four zero bytes). An AMQP
+  broker rejects it by answering with the protocol header of the version it supports, which is exactly 8 bytes and
+  begins with "AMQP". The service is reported with that protocol id and version. No login is attempted and no queue is
+  touched.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [amqp, rabbitmq, exposure, detection]
+services: [amqp, unknown]
+ports: [5672]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.amqp.org/specification/0-9-1/amqp-org-download"
+  - "OpenVAS/Greenbone NASL gb_amqp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: amqp
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: header
+    action: tcp_send
+    handle: amqp
+    send_hex: "414d515000000000"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: amqp
+
+  - id: info
+    action: script
+    store_as: amqp
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      if strlen(h) == 16 && substr(h, 0, 7) == "414d5150" {
+        let pv = u8(substr(h, 8, 9));
+        let proto = if pv == 0 { "Basic" } else if pv == 2 { "STARTTLS" } else if pv == 3 { "SASL" } else { "unknown" };
+        #{ ok: true, protocol: proto, version: u8(substr(h, 10, 11)).to_string() + "." + u8(substr(h, 12, 13)).to_string() + "." + u8(substr(h, 14, 15)).to_string() }
+      } else {
+        #{ ok: false, protocol: "", version: "" }
+      }
+
+  - id: finding
+    action: match
+    source: reply.response_hex
+    pattern: "^414d5150[0-9a-f]{8}$"
+    condition: "amqp.ok"
+    on_match:
+      finding:
+        title: "AMQP service running (TCP)"
+        description: "The port answered an AMQP protocol header with a well-formed 8-byte AMQP protocol header: an AMQP message broker is reachable. Advertised protocol: {{amqp.protocol}}, version {{amqp.version}}."
+        remediation: "Restrict the AMQP port to the hosts that need the broker, and make sure it requires authentication and TLS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "AMQP header reply on port {{port}}: {{reply.response_hex}} (protocol {{amqp.protocol}}, version {{amqp.version}})"

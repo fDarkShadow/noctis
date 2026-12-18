@@ -1,0 +1,101 @@
+# TLS service using a Diffie-Hellman group below 2048 bits for DHE key exchange.
+#
+# Sends one TLS 1.2 ClientHello that offers ONLY DHE cipher suites (009e 009f 0033
+# 0039 0067 006b 0032 0038 0016 0013) and walks the server's handshake flight
+# (ServerHello, Certificate, ServerKeyExchange) to read the DH prime p. Its length in
+# bits is the group size. A server without DHE answers a handshake_failure alert
+# (record type 0x15) and is not reported; nothing is sent after the flight.
+# Records: type(1) version(2) len(2) = 10 hex chars; handshake message: type(1) len(3).
+# ServerKeyExchange is handshake type 0x0c, its body starts with p_len(2) then p.
+uid: 9b6f3a52-5c0e-4d2b-8a61-3e7f1d4c9a27
+name: "TLS service uses a weak Diffie-Hellman group (under 2048 bits)"
+description: |
+  Sends one TLS ClientHello that offers only DHE cipher suites to the service and
+  reads the server's ServerKeyExchange message, which carries the Diffie-Hellman
+  prime. When the prime is shorter than 2048 bits the group is weak enough to be
+  attacked with precomputation (Logjam-style) and the service is reported. A
+  server that does not offer DHE and answers with a handshake_failure alert, or
+  that uses a 2048-bit or larger group, produces no finding. Nothing is exchanged
+  after the server's first handshake flight.
+cves: []
+severity: medium
+category: hardening
+confidence_base: 0.30
+tags: [tls, ssl, diffie-hellman, dhe, logjam, crypto, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://weakdh.org/"
+
+steps:
+  # tls: false — we speak the TLS records ourselves on the raw socket.
+  - id: open
+    action: tcp_open
+    handle: tlsdh
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: tlsdh
+    condition: "conn.connected == true"
+    send_hex: "16030100690100006503036e6f637469732d64682d70726f62652d30313233343536373839616263646162000014009e009f003300390067006b003200380016001301000028000a000a0008001700180019001d000d001600140601050104010201060305030403020308050804"
+    timeout_secs: 5
+    store_as: sh
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true && sh.sent == true"
+    store_as: dh
+    code: |
+      let hex = if type_of(sh.response_hex) == "string" { tolower(sh.response_hex) } else { "" };
+      let n = strlen(hex);
+      let hs = "";
+      let pos = 0;
+      while pos + 10 <= n {
+        let rtype = u8(substr(hex, pos, pos + 1));
+        let rlen = u16be(substr(hex, pos + 6, pos + 9));
+        if rtype != 22 { break; }
+        let end = pos + 10 + rlen * 2;
+        if end > n { end = n; }
+        if end > pos + 10 { hs += substr(hex, pos + 10, end - 1); }
+        pos = pos + 10 + rlen * 2;
+      }
+      let bits = 0;
+      let p = 0;
+      let m = strlen(hs);
+      while p + 8 <= m {
+        let t = u8(substr(hs, p, p + 1));
+        let l = u8(substr(hs, p + 2, p + 3)) * 65536 + u8(substr(hs, p + 4, p + 5)) * 256 + u8(substr(hs, p + 6, p + 7));
+        if t == 12 {
+          if p + 14 <= m {
+            let plen = u16be(substr(hs, p + 8, p + 11));
+            let first = u8(substr(hs, p + 12, p + 13));
+            bits = plen * 8;
+            if first == 0 { bits = bits - 8; }
+          }
+          break;
+        }
+        p = p + 8 + l * 2;
+      }
+      #{ bits: bits }
+
+  - id: close
+    action: tcp_close
+    handle: tlsdh
+
+  - id: check-dh
+    action: match
+    source: dh.bits
+    pattern: "^[0-9]+$"
+    condition: "dh.bits > 0 && dh.bits < 2048"
+    on_match:
+      finding:
+        title: "TLS service uses a weak Diffie-Hellman group"
+        description: "The server answered a ClientHello offering only DHE suites with a ServerKeyExchange whose Diffie-Hellman prime is shorter than 2048 bits, which allows precomputation attacks on the key exchange."
+        remediation: "Generate a Diffie-Hellman group of at least 2048 bits (openssl dhparam 2048) or use a predefined RFC 7919 group, or disable DHE cipher suites and keep ECDHE only."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Diffie-Hellman prime of {{dh.bits}} bits"

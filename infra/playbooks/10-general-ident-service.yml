@@ -1,0 +1,10 @@
+---
+- name: "ident-service — ident (auth) service running"
+  hosts: ident_service
+  gather_facts: false
+  vars:
+    cve_id: "ident-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ident-service.yaml"
+  roles:
+    - common_docker

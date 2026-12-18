@@ -1,0 +1,10 @@
+---
+- name: "FTP bad command sequence"
+  hosts: ftp_bad_sequence
+  gather_facts: false
+  vars:
+    cve_id: "ftp-bad-command-sequence"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ftp-bad-command-sequence.yaml"
+  roles:
+    - common_docker
