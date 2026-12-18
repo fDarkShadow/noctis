@@ -9415,6 +9415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
 
+## solarwinds-fsm-detect-mock
+- solarwinds-fsm/solarwinds-fsm-detect
+
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
 
