@@ -1553,7 +1553,7 @@
   "inserter-cgi/inserter-cgi-file-inclusion.yaml": "29614bf1210aedfbc2e872096ee90be68c446d55e27534e2d5fd36c1fe3f927c",
   "instantforum/CVE-2014-9468.yaml": "662c28094fff447ba1250260508473fe98365a169a641009f130107b07d8d398",
   "intel-amt/CVE-2017-5689.yaml": "b67c71e89a1240aa760776c5a5fd0985103a9fd1c9683fa8ef3dd2e928c46897",
-  "intel-me/intel-me-detect.yaml": "1f3e6c2733c6740ea33577f2c02d42835e19152f067c2a588e1287075dc14591",
+  "intel-me/intel-me-detect.yaml": "4a0bdfeeb190fd6af456f9c5ec43afced8f909cc213119444c8e660366db33be",
   "intelbras/CVE-2017-14942.yaml": "d9fac6e1d539d14ee0897a45cf50fce6ba916b0b2079eb45b8123c1c15bc79fa",
   "intelbras/CVE-2018-11094.yaml": "0c10ab38431d10c0b84485a5c512c35f50b82c98bdae5707cc944e22273846b8",
   "intelbras/intelbras-ncloud-detect.yaml": "1e83f3f22a27ebbc3f79a779dec0aa8f8276ca98621d592584ea27a6e4ca74d6",

@@ -12,7 +12,7 @@ name: "Intel Management Engine web interface detection"
 description: |
   Detects the Intel Management Engine firmware web interface through the Server header of the front page response.
 
-  This check requests / and reports the product when the Server response header of the reply contain "Intel(R) Con. Management Engine", optionally followed by a version number.
+  This check requests / and reports the product when the Server response header of the reply contains "Intel(R) Con. Management Engine", optionally followed by a version number.
   Nothing is written or changed on the target.
 cves: []
 severity: info
