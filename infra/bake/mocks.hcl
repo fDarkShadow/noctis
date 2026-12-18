@@ -1301,6 +1301,7 @@ group "default" {
     "hp-sitescope-mock",
     "hp-smh-4111-mock",
     "hp-smh-mock",
+    "hp-van-sdn-controller-detect-mock",
     "hp-web-jetadmin-1857-mock",
     "hpe-moonshot-provision-manager-detect-mock",
     "hpkp-hsts-on-http-mock",
@@ -15312,6 +15313,15 @@ target "hp-smh-mock" {
   context    = "../docker/hp-smh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-smh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-van-sdn-controller-detect-mock" {
+  name       = "hp-van-sdn-controller-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-van-sdn-controller-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-van-sdn-controller-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
