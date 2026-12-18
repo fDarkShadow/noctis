@@ -278,6 +278,8 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "barracuda-waf-detect-mock",
+    "barracuda-web-filter-detect-mock",
     "basilic-diff-mock",
     "basilix-mock",
     "basit-cms-submit-title-xss-mock",
@@ -423,6 +425,7 @@ group "default" {
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
+    "checkpoint-gaia-portal-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -6039,6 +6042,24 @@ target "barracuda-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "barracuda-waf-detect-mock" {
+  name       = "barracuda-waf-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-waf-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-waf-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barracuda-web-filter-detect-mock" {
+  name       = "barracuda-web-filter-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-web-filter-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-web-filter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "basilic-diff-mock" {
   name       = "basilic-diff-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7332,6 +7353,15 @@ target "checkpoint-fw1-webauth-mock" {
   context    = "../docker/checkpoint-fw1-webauth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-fw1-webauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-gaia-portal-detect-mock" {
+  name       = "checkpoint-gaia-portal-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-gaia-portal-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-gaia-portal-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

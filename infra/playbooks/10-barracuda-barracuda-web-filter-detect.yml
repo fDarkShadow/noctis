@@ -1,0 +1,10 @@
+---
+- name: "barracuda-web-filter-detect — Barracuda Web Filter web interface detection"
+  hosts: bwf_detect
+  gather_facts: false
+  vars:
+    cve_id: "barracuda-web-filter-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/barracuda/barracuda-web-filter-detect.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "checkpoint-gaia-portal-detect — Check Point Gaia portal web interface detection"
+  hosts: cpgaia_detect
+  gather_facts: false
+  vars:
+    cve_id: "checkpoint-gaia-portal-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/checkpoint/checkpoint-gaia-portal-detect.yaml"
+  roles:
+    - common_docker
