@@ -2693,6 +2693,7 @@ group "default" {
     "primefaces-1000486-mock",
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
+    "proconos-detect-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -27889,6 +27890,14 @@ target "prochatrooms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prochatrooms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "proconos-detect-mock" {
+  name       = "proconos-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proconos-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proconos-detect-mock:${variant}"]
 }
 
 target "proftpd-backdoor-mock" {
