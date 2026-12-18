@@ -1185,6 +1185,7 @@ group "default" {
     "github-enterprise-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
+    "gitlab-detect-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
     "gitlab-uninitialized-admin-mock",
@@ -1302,6 +1303,7 @@ group "default" {
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
+    "hp-sim-detect-mock",
     "hp-sim-mock",
     "hp-sitescope-mock",
     "hp-smh-4111-mock",
@@ -1336,6 +1338,7 @@ group "default" {
     "hughes-modem-mock",
     "humax-hg100r-mock",
     "hybris-mock",
+    "hyperip-detect-mock",
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
@@ -14287,6 +14290,15 @@ target "gitlab-ci-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gitlab-detect-mock" {
+  name       = "gitlab-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gitlab-mock" {
   name       = "gitlab-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15332,6 +15344,15 @@ target "hp-saniq-hydra-mock" {
   tags       = ["noctis/hp-saniq-hydra-mock:${variant}"]
 }
 
+target "hp-sim-detect-mock" {
+  name       = "hp-sim-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-sim-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-sim-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-sim-mock" {
   name       = "hp-sim-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15635,6 +15656,15 @@ target "hybris-mock" {
   context    = "../docker/hybris-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hybris-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hyperip-detect-mock" {
+  name       = "hyperip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hyperip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hyperip-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

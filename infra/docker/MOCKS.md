@@ -3669,6 +3669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-ci-mock
 - gitlab/CVE-2021-22175
 
+## gitlab-detect-mock
+- gitlab/gitlab-detect
+
 ## gitlab-mock
 - gitlab/CVE-2021-22205
 
@@ -4026,6 +4029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-saniq-hydra-mock
 - hp-saniq/CVE-2012-2986
 
+## hp-sim-detect-mock
+- hp-sim/hp-systems-insight-manager-detect
+
 ## hp-sim-mock
 - hp-sim/CVE-2010-3286
 
@@ -4133,6 +4139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hybris-mock
 - hybris/CVE-2014-8871
+
+## hyperip-detect-mock
+- netex-hyperip/hyperip-detect
 
 ## iball-baton-default-mock
 - iball/iball-baton-default-credentials
