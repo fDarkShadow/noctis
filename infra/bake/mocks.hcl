@@ -2278,6 +2278,7 @@ group "default" {
     "open-web-analytics-mock",
     "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
+    "open-xchange-server-detect-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
@@ -2460,6 +2461,7 @@ group "default" {
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pecio-cms-xss-mock",
+    "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -2646,6 +2648,7 @@ group "default" {
     "piwigo-mock",
     "piwik-backdoor-mock",
     "pixie-cms-mock",
+    "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
     "planet-ip-camera-mock",
     "planex-mock",
@@ -24180,6 +24183,14 @@ target "open-xchange-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "open-xchange-server-detect-mock" {
+  name       = "open-xchange-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+}
+
 target "openbb-board-fid-xss-mock" {
   name       = "openbb-board-fid-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25807,6 +25818,15 @@ target "pecio-cms-xss-mock" {
   context    = "../docker/pecio-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pelco-videoxpert-detect-mock" {
+  name       = "pelco-videoxpert-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pelco-videoxpert-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pelco-videoxpert-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27478,6 +27498,15 @@ target "pixie-cms-mock" {
   context    = "../docker/pixie-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pixie-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pjl-printer-detect-mock" {
+  name       = "pjl-printer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pjl-printer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pjl-printer-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
