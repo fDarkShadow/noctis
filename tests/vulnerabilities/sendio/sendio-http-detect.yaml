@@ -1,0 +1,85 @@
+# Sendio email protection web interface detected (no CVE)
+#
+# The Sendio email protection appliance serves its ICE web interface under /sendio/ice/ui/; the page defines a
+# JavaScript variable espversion and names the product and its release number.
+#
+# Detection (QoD 70, read-only): GET /sendio/ice/ui/ must return HTTP 200 with "var espversion" and "Sendio <digits>"
+# in the body. Control: a random absent path must not carry the first marker (a server answering every path with the
+# page is not reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sendio_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request; the release number is not extracted.
+uid: 6e6d4c11-9282-48e8-affc-b6de9c37b2b0
+name: "Sendio email protection web interface detected"
+description: |
+  Detects the web interface of a Sendio email protection appliance.
+
+  This check requests /sendio/ice/ui/ and reports the product when the reply is HTTP 200 and carries "var espversion" and "Sendio <digits>", while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["sendio", "email", "appliance", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/sendio/ice/ui/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("var espversion") && ereg("Sendio [0-9]+", b) && ctl.status > 0 && !(c.contains("var espversion")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sendio email protection web interface detected"
+        description: "/sendio/ice/ui/ returned the Sendio ICE user interface page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /sendio/ice/ui/ returned HTTP 200 with the Sendio ICE user interface markers; a random absent path did not"
+      stop: true
