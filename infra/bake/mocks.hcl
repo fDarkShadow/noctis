@@ -2888,6 +2888,7 @@ group "default" {
     "sanyo-camera-mock",
     "sap-configservlet-mock",
     "sap-diag-detect-mock",
+    "sap-management-console-detect-mock",
     "sap-maxdb-detect-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
@@ -3055,6 +3056,7 @@ group "default" {
     "softnas-cloud-detect-mock",
     "softperfect-bandwidth-manager-54182-mock",
     "solarwinds-fsm-mock",
+    "solarwinds-lem-web-detect-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
@@ -29695,6 +29697,15 @@ target "sap-diag-detect-mock" {
   tags       = ["noctis/sap-diag-detect-mock:${variant}"]
 }
 
+target "sap-management-console-detect-mock" {
+  name       = "sap-management-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-management-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-management-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sap-maxdb-detect-mock" {
   name       = "sap-maxdb-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31181,6 +31192,15 @@ target "solarwinds-fsm-mock" {
   context    = "../docker/solarwinds-fsm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-fsm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-lem-web-detect-mock" {
+  name       = "solarwinds-lem-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-lem-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-lem-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
