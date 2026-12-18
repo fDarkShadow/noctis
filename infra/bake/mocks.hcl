@@ -2820,6 +2820,7 @@ group "default" {
     "rezervi-mock",
     "rhinos-mock",
     "riak-pb-detect-mock",
+    "ricoh-iwb-detect-mock",
     "ricoh-printer-detect-mock",
     "riello-netman-204-mock",
     "rip-table-mock",
@@ -29058,6 +29059,15 @@ target "riak-pb-detect-mock" {
   context    = "../docker/riak-pb-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/riak-pb-detect-mock:${variant}"]
+}
+
+target "ricoh-iwb-detect-mock" {
+  name       = "ricoh-iwb-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ricoh-iwb-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ricoh-iwb-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ricoh-printer-detect-mock" {

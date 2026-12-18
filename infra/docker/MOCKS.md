@@ -8683,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riak-pb-detect-mock
 - riak/riak-pb-detect
 
+## ricoh-iwb-detect-mock
+- ricoh-iwb/ricoh-iwb-detect
+
 ## ricoh-printer-detect-mock
 - ricoh-printer/ricoh-printer-detect
 
