@@ -1856,6 +1856,7 @@ group "default" {
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
+    "manageengine-firewall-analyzer-detect-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-opmanager-detect-mock",
@@ -1863,6 +1864,7 @@ group "default" {
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageengine-sdp-msp-detect-mock",
     "manageengine-secmgr-store-mock",
     "manageengine-servicedesk-plus-detect-mock",
     "manageupsnet-ftp-mock",
@@ -1922,6 +1924,7 @@ group "default" {
     "microfocus-filr-admin-detect-mock",
     "microfocus-filr-detect-mock",
     "microfocus-obr-22502-mock",
+    "microfocus-smg-detect-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
@@ -2004,6 +2007,7 @@ group "default" {
     "moxa-edr-810-mock",
     "moxa-edr-detect-mock",
     "moxa-edr-mock",
+    "moxa-iologik-detect-mock",
     "moxa-mxview-detect-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
@@ -20360,6 +20364,15 @@ target "manageengine-eventlog-6038-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-firewall-analyzer-detect-mock" {
+  name       = "manageengine-firewall-analyzer-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-firewall-analyzer-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-firewall-analyzer-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-mock" {
   name       = "manageengine-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20420,6 +20433,15 @@ target "manageengine-sdp-fosagent-mock" {
   context    = "../docker/manageengine-sdp-fosagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-msp-detect-mock" {
+  name       = "manageengine-sdp-msp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-msp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-msp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20947,6 +20969,15 @@ target "microfocus-obr-22502-mock" {
   context    = "../docker/microfocus-obr-22502-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microfocus-obr-22502-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microfocus-smg-detect-mock" {
+  name       = "microfocus-smg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microfocus-smg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microfocus-smg-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21682,6 +21713,15 @@ target "moxa-edr-mock" {
   context    = "../docker/moxa-edr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-iologik-detect-mock" {
+  name       = "moxa-iologik-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-iologik-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-iologik-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
