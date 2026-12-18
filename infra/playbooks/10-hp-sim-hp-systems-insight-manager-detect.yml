@@ -1,0 +1,10 @@
+---
+- name: "hp-systems-insight-manager-detect — HP / HPE Systems Insight Manager web interface detected"
+  hosts: hpsim_detect
+  gather_facts: false
+  vars:
+    cve_id: "hp-systems-insight-manager-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-sim/hp-systems-insight-manager-detect.yaml"
+  roles:
+    - common_docker
