@@ -1,0 +1,10 @@
+---
+- name: "alcatel-omnivista-detect — Alcatel-Lucent OmniVista web interface"
+  hosts: alcatel_omnivista_detect
+  gather_facts: false
+  vars:
+    cve_id: "alcatel-omnivista-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alcatel-omnivista/alcatel-omnivista-detect.yaml"
+  roles:
+    - common_docker

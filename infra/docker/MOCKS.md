@@ -184,8 +184,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
+## adobe-aem-detect-mock
+- adobe-aem/adobe-aem-detect
+
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
+
+## adobe-coldfusion-detect-mock
+- coldfusion/adobe-coldfusion-detect
 
 ## adpeeps-mock
 - adpeeps/CVE-2009-4939
@@ -268,8 +274,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-detect-mock
+- akips/akips-detect
+
 ## akips-login-mock
 - akips/akips-login-username-command-injection
+
+## akips-network-monitor-detect-mock
+- akips/akips-network-monitor-detect
 
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
@@ -279,6 +291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alcatel-omniswitch-mock
 - alcatel-omniswitch/CVE-2002-1272
+
+## alcatel-omnivista-detect-mock
+- alcatel-omnivista/alcatel-omnivista-detect
 
 ## alcatel-omnivista-mock
 - alcatel-omnivista/CVE-2016-9796
@@ -5139,6 +5154,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
+
+## mdaemon-detect-mock
+- alt-n-mdaemon/mdaemon-detect
 
 ## mdpro-mock
 - mdpro/CVE-2009-2618
