@@ -1,0 +1,55 @@
+# Cisco IDS Device Manager — web management interface exposed
+#
+# The IDS Device Manager (the Java management application of Cisco IDS sensors) serves a start page titled
+# "Cisco Systems IDS Device Manager" over HTTPS.
+#
+# Detection (QoD 70, non-intrusive: one read-only GET request):
+#   GET / must answer 200 with a page titled "Cisco Systems IDS Device Manager".
+#
+# Ported from OpenVAS/Greenbone NVT cisco_ids_manager_detect.nasl (GPL-2.0-only).
+uid: 01cd4501-abb5-4a63-9a0b-0db92ae2cc73
+name: "Cisco IDS Device Manager web interface exposed"
+description: |
+  Detects the web management interface of a Cisco IDS sensor (IDS Device Manager).
+
+  The test requests the root page and reports the exposure when the reply is a 200 whose title is "Cisco Systems IDS
+  Device Manager", which means the management application of the sensor is reachable from the network.
+  Nothing is stored on the target and no login is attempted.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [cisco, ids, device-manager, detection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: report
+    action: match
+    source: resp.body
+    pattern: "(?i)<title>Cisco Systems IDS Device Manager</title>"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string"'
+    on_match:
+      finding:
+        title: "Cisco IDS Device Manager web interface exposed"
+        description: "The root page of the web service is titled Cisco Systems IDS Device Manager: the management application of a Cisco IDS sensor is reachable from the network."
+        remediation: "Restrict access to the sensor's management interface to trusted management networks (firewall or VPN) and keep the sensor software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the Cisco Systems IDS Device Manager start page"
+      stop: true
