@@ -1,0 +1,10 @@
+---
+- name: "codesys-tcp-detect — CODESYS runtime service detection"
+  hosts: codesys_tcp_detect
+  gather_facts: false
+  vars:
+    cve_id: "codesys-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/codesys/codesys-tcp-detect.yaml"
+  roles:
+    - common_docker
