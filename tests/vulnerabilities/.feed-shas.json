@@ -1054,7 +1054,7 @@
   "general/CVE-1999-0678.yaml": "5b27c07691ab4bae182a858d4c7ffdd84136a00b2e42e613d442a544f24dabc5",
   "general/CVE-2013-3587.yaml": "8eb5e64f5f3846ac8c23d95bbabbef3ca5753fb0a3f98c50643eb1449cefda1c",
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
-  "general/aerospike-info-service.yaml": "f5d564bb9244199a4db73a0e4b534c60c39000883abd6a12aadfa76e5a85fef3",
+  "general/aerospike-info-service.yaml": "b3bf6dfdc100a56cd2173c07ba4569da255273038b0f06c4fd41a1040d473d59",
   "general/bgp-service.yaml": "b83fb1fde3d3b715107e4129d2403ccb0ad8fdf60543644667ca29649325b7be",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
   "general/cheops-ng-agent.yaml": "d9faa9033aa22a67dd671993f42d012ae4c7b0ce3481b921b380e2e45b259354",

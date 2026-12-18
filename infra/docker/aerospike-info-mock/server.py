@@ -18,7 +18,7 @@ def handle(c):
     try:
         c.settimeout(5)
         data = c.recv(256)
-        if MODE == "vuln" and data.strip() == b"version":
+        if MODE == "vuln" and data == b"version\n":
             c.sendall(b"Aerospike Community Edition build 5.7.0.7\n")
         elif MODE == "other" and data:
             c.sendall(b"ERROR: unknown command\n")

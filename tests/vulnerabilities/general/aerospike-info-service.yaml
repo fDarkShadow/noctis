@@ -4,7 +4,7 @@
 # through the telnet-style info interface) with a banner such as "Aerospike Community Edition build 5.7.0.7".
 # A database node reachable like that exposes its configuration and statistics to anyone who can connect.
 #
-# Detection (QoD 70, read-only): send "version" and require "Aerospike" in the reply.
+# Detection (QoD 70, read-only): send "version" and require an "Aerospike ... build" banner in the reply.
 #
 # Ported from OpenVAS/Greenbone NVT gb_aerospike_telnet_detect.nasl (GPL-2.0-only).
 uid: d3b6f1c2-7a45-4e08-b9d1-2c8e5f0a6b71
@@ -13,7 +13,7 @@ description: |
   Aerospike Database exposes a plain-text info interface (TCP 3003 by default). Sending the "version" command returns
   a banner naming the product, its edition and its build.
 
-  This check sends "version" and reports the issue when the reply contains "Aerospike". Only the info command is sent;
+  This check sends "version" and reports the issue when the reply is an "Aerospike ... build" banner. Only the info command is sent;
   nothing is changed on the target.
 cves: []
 category: exposure
@@ -34,6 +34,7 @@ steps:
     port: "{{port}}"
     read_banner: false
     commands: ["version"]
+    line_ending: "\n"
     timeout_secs: 5
     store_as: av
 
