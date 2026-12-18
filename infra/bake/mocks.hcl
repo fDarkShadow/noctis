@@ -493,6 +493,7 @@ group "default" {
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-mse-detect-mock",
+    "cisco-nam-detect-mock",
     "cisco-pi-health-monitor-mock",
     "cisco-pis-http-detect-mock",
     "cisco-pix-pfm-mock",
@@ -711,6 +712,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-avamar-detection-mock",
     "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
     "dell-foundation-services-service-tag-disclosure-mock",
@@ -886,6 +888,7 @@ group "default" {
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
+    "echelon-ilon-detect-mock",
     "echo-service-tcp-mock",
     "echo-service-udp-mock",
     "eclime-mock",
@@ -8025,6 +8028,15 @@ target "cisco-mse-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-nam-detect-mock" {
+  name       = "cisco-nam-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-nam-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-nam-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-pi-health-monitor-mock" {
   name       = "cisco-pi-health-monitor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9975,6 +9987,15 @@ target "delegate-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-avamar-detection-mock" {
+  name       = "dell-avamar-detection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-avamar-detection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-avamar-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-drac-default-credentials-mock" {
   name       = "dell-drac-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11538,6 +11559,15 @@ target "ecava-integraxor-mock" {
   context    = "../docker/ecava-integraxor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ecava-integraxor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "echelon-ilon-detect-mock" {
+  name       = "echelon-ilon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/echelon-ilon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/echelon-ilon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
