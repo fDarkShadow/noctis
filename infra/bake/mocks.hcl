@@ -2969,6 +2969,7 @@ group "default" {
     "siemens-gigaset-sx762-detect-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-s7-cotp-detect-mock",
     "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "siemens-simatic-cp-detect-mock",
@@ -30416,6 +30417,14 @@ target "siemens-ip-camera-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-s7-cotp-detect-mock" {
+  name       = "siemens-s7-cotp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-s7-cotp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-s7-cotp-detect-mock:${variant}"]
 }
 
 target "siemens-scalance-login-mock" {
