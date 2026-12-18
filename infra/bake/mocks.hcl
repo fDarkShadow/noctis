@@ -314,6 +314,7 @@ group "default" {
     "brickcom-camera-mock",
     "brio-odscgi-mock",
     "broadlight-gateway-getconf-mock",
+    "broadwin-webaccess-detect-mock",
     "brother-1056-mock",
     "brother-48050-mock",
     "brother-debut-mock",
@@ -6249,6 +6250,15 @@ target "broadlight-gateway-getconf-mock" {
   context    = "../docker/broadlight-gateway-getconf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "broadwin-webaccess-detect-mock" {
+  name       = "broadwin-webaccess-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/broadwin-webaccess-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/broadwin-webaccess-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

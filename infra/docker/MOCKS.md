@@ -974,6 +974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## broadlight-gateway-getconf-mock
 - broadlight-gateway/broadlight-gateway-getconf
 
+## broadwin-webaccess-detect-mock
+- advantech/broadwin-webaccess-detect
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
