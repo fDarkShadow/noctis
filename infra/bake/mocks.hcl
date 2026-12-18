@@ -2470,6 +2470,7 @@ group "default" {
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-http-detect-mock",
     "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
@@ -25895,6 +25896,15 @@ target "pfsense-default-credentials-mock" {
   context    = "../docker/pfsense-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-http-detect-mock" {
+  name       = "pfsense-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

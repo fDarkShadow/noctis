@@ -1,0 +1,63 @@
+# pfSense web interface detected (no CVE)
+#
+# The web interface of the pfSense firewall serves a login page that names the product.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 whose body contains "pfsense" and one of the login-page
+# markers ">Login to pfSense<", "/themes/pfsense_ng" or the pfSense logo title. No absent-path control: a pfSense
+# front end can answer unknown paths with its login page, so a control would hide real firewalls. Nothing is sent
+# but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_pfsense_http_detect.nasl (GPL-2.0-only);
+# improvement: an HTTP 200 requirement.
+uid: d0d0688a-92f4-42f0-8380-c2828534652b
+name: "pfSense web interface detected"
+description: |
+  The web interface of a pfSense firewall is reachable from the scanner, which reveals the firewall and its administration login page on this network.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "pfsense" together with a pfSense login-page marker. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["pfsense", "firewall", "exposure", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("pfsense") && (b.contains(">Login to pfSense<") || b.contains("/themes/pfsense_ng") || b.contains("<title id=\"pfsense-logo-svg\">pfSense Logo</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "pfSense web interface detected"
+        description: "/ returned the pfSense login page: the firewall web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the pfSense login markers"
+      stop: true

@@ -2640,6 +2640,7 @@
   "petite-annonce/petite-annonce-moteur-prix-xss.yaml": "fdc9aed88fbd36fd47740355ab8776db6d8602d657a9773c72056096f2905fa4",
   "pfile/CVE-2012-1211.yaml": "4d036330112f4ddb1ea4a17a2911a30a5d19cf92dc5ff107d34ea62d0f2d0c38",
   "pfsense/default-admin-credentials.yaml": "5604405b388e667dd31e0200b61e010d8fbfb6e9222314d16f1d91ef02b44928",
+  "pfsense/pfsense-http-detect.yaml": "1c33757628d272e68801c1d404e146587c563008600a235151beacbfcf482102",
   "pfsense/pfsense-squidclamav-virus-xss.yaml": "8b243fd25894c4a5e97225b4dd3cc005a96533cba2c4489fdd2aaacc2c79b25c",
   "pfsense/pfsense-wizard-xml-dir-traversal.yaml": "81fd8de3bef7135141590f94e31673ab4772f8c30d0cc8d9b0fad4c27b8f4a5f",
   "pgpmail/CVE-2001-0937.yaml": "2af19ed5a97292392ccc8d0590064a1ca40443348541248cf12ddc36b0046bfb",
