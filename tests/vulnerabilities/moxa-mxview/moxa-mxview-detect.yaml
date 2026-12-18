@@ -1,0 +1,104 @@
+# Moxa MXview web interface detected (no CVE)
+#
+# Moxa MXview (network management software) serves a web client whose start page is titled "MXview" and references the
+# MXviewClientSetup installer and the Moxa Inc. copyright (/index_en.htm), or the Moxa logo image (/).
+#
+# Detection (QoD 70, read-only): GET /index_en.htm must return HTTP 200 with <title>MXview</title>, "MXviewClientSetup" and
+# "Moxa Inc.", or GET / must return HTTP 200 with <title>MXview</title> and "img/MoxaLogo". Control: a random absent path
+# must not carry the title, so a server answering every path with the page is not reported. Only GET requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_moxa_mxview_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: d64d93e9-ecc6-4db9-9d43-ba803ce85f09
+name: "Moxa MXview web interface detected"
+description: |
+  The web interface of Moxa MXview, a network management system for industrial networks, is reachable from the scanner.
+
+  This check requests /index_en.htm and / and reports the product when a reply is HTTP 200 with the "MXview" page title and the product's own markers (the MXviewClientSetup installer reference with the Moxa Inc. notice, or the Moxa logo image), while a request for a random absent path does not carry the title. Only GET requests are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["moxa", "mxview", "network-management", "ics", "detection", "informational"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-index
+    action: http_request
+    method: GET
+    path: "/index_en.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ba = if type_of(a.body) == "string" { a.body } else { "" };
+      let bb = if type_of(b.body) == "string" { b.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ha = a.status == 200 && ba.contains("<title>MXview</title>") && ba.contains("MXviewClientSetup") && ba.contains("Moxa Inc.");
+      let hb = b.status == 200 && bb.contains("<title>MXview</title>") && bb.contains("img/MoxaLogo");
+      let ctl_clean = ctl.status > 0 && !cb.contains("<title>MXview</title>");
+      #{ ok: ctl_clean && (ha || hb), where: if ha { "/index_en.htm" } else { "/" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Moxa MXview web interface detected"
+        description: "The MXview start page was served, while a random absent path did not return it: the Moxa network management interface is reachable."
+        remediation: "Restrict access to the MXview web interface to the management network and keep it on a supported release."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "MXview page served at {{v.where}}; a random absent path did not return it"
+      stop: true
