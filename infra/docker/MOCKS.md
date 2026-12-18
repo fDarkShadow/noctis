@@ -2884,6 +2884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elasticsearch-3337-mock
 - elasticsearch/CVE-2015-3337
 
+## elasticsearch-detect-mock
+- elasticsearch/elasticsearch-http-detect
+
 ## elasticsearch-mock
 - general/elasticsearch-unauth
 
