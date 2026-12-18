@@ -4,8 +4,8 @@
 # Extend-sharp-setting-status response header.
 #
 # Detection (QoD 70, read-only): GET / must answer HTTP 200 or 302 with an Extend-sharp-setting-status response
-# header. Control: a random absent path must not carry that header (a server adding it to every reply is not
-# reported). Nothing is sent but two GET requests.
+# header. Control: a random absent path must not answer with the same status and header (a server answering every
+# path alike is not reported; an error reply that merely carries the header is fine). Nothing is sent but two GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_sharp_printer_http_detect.nasl (GPL-2.0-only), first-stage gate only:
 # the model/firmware page patterns of the NVT are not applied; an absent-path control request is added.
@@ -14,7 +14,7 @@ name: "SHARP printer web interface detected"
 description: |
   Detects the embedded web interface of a SHARP printer or multifunction device.
 
-  This check requests the root page and reports the product when the reply is HTTP 200 or 302 and carries an Extend-sharp-setting-status header, which the embedded SHARP web server adds, while a request for a random absent path does not. Nothing is written or changed on the target.
+  This check requests the root page and reports the product when the reply is HTTP 200 or 302 and carries an Extend-sharp-setting-status header, which the embedded SHARP web server adds, unless a request for a random absent path gets the very same reply. Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -67,7 +67,7 @@ steps:
     code: |
       let h = if type_of(r.headers) == "map" && r.headers.contains("extend-sharp-setting-status") { true } else { false };
       let hc = if type_of(ctl.headers) == "map" && ctl.headers.contains("extend-sharp-setting-status") { true } else { false };
-      #{ ok: (r.status == 200 || r.status == 302) && h && ctl.status > 0 && !hc }
+      #{ ok: (r.status == 200 || r.status == 302) && h && ctl.status > 0 && !(hc && ctl.status == r.status) }
 
   - id: report
     action: match
@@ -77,9 +77,9 @@ steps:
     on_match:
       finding:
         title: "SHARP printer web interface detected"
-        description: "/ answered with the Extend-sharp-setting-status header of the SHARP embedded web server, which a random absent path did not: the device web interface is reachable."
+        description: "/ answered with the Extend-sharp-setting-status header of the SHARP embedded web server, and a random absent path did not get the same reply: the device web interface is reachable."
         remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET / returned HTTP 200 or 302 with an Extend-sharp-setting-status header; a random absent path did not"
+        evidence: "GET / returned HTTP 200 or 302 with an Extend-sharp-setting-status header; a random absent path did not get the same reply"
       stop: true
