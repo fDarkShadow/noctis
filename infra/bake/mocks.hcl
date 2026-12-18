@@ -2576,6 +2576,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "siteframe-search-xss-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
@@ -26505,6 +26506,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siteframe-search-xss-mock" {
+  name       = "siteframe-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteframe-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteframe-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
