@@ -1688,6 +1688,7 @@ group "default" {
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
+    "lancom-detect-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -18811,6 +18812,15 @@ target "lam-selfservicesaveok-xss-mock" {
   context    = "../docker/lam-selfservicesaveok-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lancom-detect-mock" {
+  name       = "lancom-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lancom-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lancom-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
