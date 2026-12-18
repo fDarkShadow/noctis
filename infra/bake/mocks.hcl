@@ -1331,6 +1331,7 @@ group "default" {
     "hughes-modem-mock",
     "humax-hg100r-mock",
     "hybris-mock",
+    "hyperip-detect-mock",
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
@@ -15584,6 +15585,15 @@ target "hybris-mock" {
   context    = "../docker/hybris-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hybris-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hyperip-detect-mock" {
+  name       = "hyperip-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hyperip-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hyperip-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
