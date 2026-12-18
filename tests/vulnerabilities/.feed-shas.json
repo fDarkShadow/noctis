@@ -369,7 +369,7 @@
   "bonza-digital-cart/bonza-digital-cart-searchresults-xss.yaml": "44631a6d25975ea2458486a4c33afdfe7b231b66c8cc5ec1bab0ac78bac3b3f4",
   "booked-scheduler/booked-scheduler-index-from-xss.yaml": "13f5b1ac83f8b2392574e6e9104fbd91d4c43f964ec0a33540d0cd2a3df9d9e8",
   "bookreview/CVE-2005-1782.yaml": "c503dc234306434c089c75107e39f0bfc337143361564df374045c19e7add946",
-  "boonex-dolphin/boonex-dolphin-detect.yaml": "f49f5be16d10af4a14d958791e8c83a342802ed39b2d0943f44af37e0be2ffcc",
+  "boonex-dolphin/boonex-dolphin-detect.yaml": "00716bfb8588f3b96a3d01d7feb3584bcbb3d56497c960b6c44c4e613885bca4",
   "brainkeeper/brainkeeper-corp-search-xss.yaml": "126da7e6e79015df482b70a1089ca7f4e67ebdf380a93ab22eff6bc03acbc491",
   "breakcalendar/breakcalendar-xss-version.yaml": "f229cdb62640f1cca4b1e3658972589d3ba64027169da41e55d029c218301a8b",
   "brekeke-pbx/CVE-2010-2114.yaml": "210e6cc1c3ccdde2d6fdb259e7e036bec5b027436973512ac76359457f80d64a",

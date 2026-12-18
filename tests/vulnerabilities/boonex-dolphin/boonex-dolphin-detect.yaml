@@ -4,7 +4,7 @@
 #
 # Detection (QoD 70, read-only): GET /administration/profiles.php must return HTTP 200 with the Dolphin / boonex administration
 # login (title Login, admin_username and admin_password inputs), or GET /index.php must return HTTP 200 with a Dolphin
-# JavaScript helper (dolRSSFeed, BxDolVoting.js or dolTopMenu.js). Control: a random absent path must carry none of those
+# JavaScript helper (dolRSSFeed, BxDolVoting.js or dolTopMenu.js). Control: a random absent path must not carry the marker of the branch that matched
 # markers (a server answering every path with the page is not reported). Three GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL gb_dolphin_http_detect.nasl (GPL-2.0-only);
@@ -88,8 +88,9 @@ steps:
       let hmark = |t| t.contains("dolRSSFeed();") || t.contains("BxDolVoting.js") || t.contains("dolTopMenu.js");
       let admin_ok = r.status == 200 && b.contains("Dolphin") && b.contains("boonex") && b.contains("<title>Login</title>") && b.contains("id=\"admin_username\"") && b.contains("id=\"admin_password\"");
       let home_ok = h.status == 200 && hmark.call(hb);
-      let ctl_hit = c.contains("boonex") || hmark.call(c);
-      #{ ok: (admin_ok || home_ok) && ctl.status > 0 && !ctl_hit }
+      let ctl_admin = c.contains("id=\"admin_username\"");
+      let ctl_home = hmark.call(c);
+      #{ ok: ((admin_ok && !ctl_admin) || (home_ok && !ctl_home)) && ctl.status > 0 }
 
   - id: report
     action: match
@@ -99,9 +100,9 @@ steps:
     on_match:
       finding:
         title: "BoonEx Dolphin web interface exposed"
-        description: "/administration/profiles.php returned the BoonEx Dolphin administration login page, while a random absent path did not: the product is reachable."
-        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        description: "The Dolphin administration login or a Dolphin JavaScript helper was served, while a random absent path did not: a BoonEx Dolphin installation is reachable."
+        remediation: "Restrict access to the Dolphin administration interface to trusted networks and keep Dolphin up to date."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /administration/profiles.php returned HTTP 200 with the BoonEx Dolphin administration login markers; a random absent path did not"
+        evidence: "/administration/profiles.php (login markers) or /index.php (Dolphin JavaScript helper) matched; a random absent path did not"
       stop: true
