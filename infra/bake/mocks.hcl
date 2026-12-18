@@ -1947,6 +1947,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
     "mikrotik-routeros-http-detect-mock",
+    "mikrotik-winbox-detect-mock",
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
@@ -2009,6 +2010,7 @@ group "default" {
     "moxa-awk-mock",
     "moxa-edr-810-mock",
     "moxa-edr-detect-mock",
+    "moxa-edr-g903-detect-mock",
     "moxa-edr-mock",
     "moxa-eds-detect-mock",
     "moxa-iologik-detect-mock",
@@ -2085,6 +2087,7 @@ group "default" {
     "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
+    "nas4free-detect-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-banner-overflow-mock",
@@ -2112,6 +2115,7 @@ group "default" {
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
+    "netgear-dgnd3700-detect-mock",
     "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
@@ -2132,6 +2136,7 @@ group "default" {
     "netis-backdoor-mock",
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
+    "netlinx-telnet-detect-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
@@ -21189,6 +21194,14 @@ target "mikrotik-routeros-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mikrotik-winbox-detect-mock" {
+  name       = "mikrotik-winbox-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-winbox-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-winbox-detect-mock:${variant}"]
+}
+
 target "mikrotik-winbox-mock" {
   name       = "mikrotik-winbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21740,6 +21753,15 @@ target "moxa-edr-detect-mock" {
   context    = "../docker/moxa-edr-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-g903-detect-mock" {
+  name       = "moxa-edr-g903-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-g903-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-g903-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22422,6 +22444,15 @@ target "nas4free-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nas4free-detect-mock" {
+  name       = "nas4free-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nas4free-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nas4free-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nasdeluxe-ndl2400r-mock" {
   name       = "nasdeluxe-ndl2400r-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22663,6 +22694,15 @@ target "netgear-dgn2200-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-dgnd3700-detect-mock" {
+  name       = "netgear-dgnd3700-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgnd3700-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgnd3700-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-dgnd3700-mock" {
   name       = "netgear-dgnd3700-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22839,6 +22879,14 @@ target "netjukebox-message-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netjukebox-message-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netlinx-telnet-detect-mock" {
+  name       = "netlinx-telnet-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netlinx-telnet-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netlinx-telnet-detect-mock:${variant}"]
 }
 
 target "netmaster-modem-snmp-mock" {

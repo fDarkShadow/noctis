@@ -5991,6 +5991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-routeros-http-detect-mock
 - mikrotik/mikrotik-routeros-http-detect
 
+## mikrotik-winbox-detect-mock
+- mikrotik/mikrotik-routeros-winbox-detect
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
@@ -6180,6 +6183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-edr-detect-mock
 - moxa-edr/moxa-edr-detect
+
+## moxa-edr-g903-detect-mock
+- moxa-edr/moxa-edr-g903-detect
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
@@ -6415,6 +6421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nas4free-default-credentials-mock
 - nas4free/nas4free-default-credentials
 
+## nas4free-detect-mock
+- nas4free/nas4free-detect
+
 ## nasdeluxe-ndl2400r-mock
 - nasdeluxe/nasdeluxe-ndl2400r-rce
 
@@ -6497,6 +6506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-detect-mock
 - netgear-dgn2200/netgear-dgn2200-detect
 
+## netgear-dgnd3700-detect-mock
+- netgear-dgnd3700/netgear-dgnd3700-detect
+
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
 
@@ -6559,6 +6571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netjukebox-message-xss-mock
 - netjukebox/netjukebox-message-skin-xss
+
+## netlinx-telnet-detect-mock
+- amx-netlinx/netlinx-telnet-detect
 
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862

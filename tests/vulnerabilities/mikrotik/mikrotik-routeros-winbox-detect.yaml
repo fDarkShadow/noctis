@@ -1,0 +1,98 @@
+# MikroTik RouterOS Winbox detection and version (no CVE)
+#
+# RouterOS answers the Winbox management protocol (TCP/8291) to unauthenticated clients. Two short queries
+# disclose the installed RouterOS version: the "index" query lists the loaded package files ("<name>.dll <version>"),
+# and, when that carries no version, the "list" query answers with a `version: "<x.y>"` property.
+#
+# Detection (QoD 70, read-only): send the index frame; the reply, with non-printable bytes turned into spaces, must
+# match `.dll <version>`. When it does not, send the list frame on a new connection and look for
+# `version : "<version>"`. Only these two fixed query frames are sent; no file is opened or read.
+#
+# Ported from OpenVAS/Greenbone NASL gb_mikrotik_router_routeros_winbox_detect.nasl (GPL-2.0-only):
+# same two frames and patterns, on TCP/8291 or any port reported as winbox.
+uid: 5b0c8c6e-3a7e-4d4f-9b0e-6f0d6f6a1c42
+name: "MikroTik RouterOS Winbox service detection and version"
+description: |
+  Detects the MikroTik RouterOS Winbox management service and reads the RouterOS version it discloses.
+
+  The check sends the Winbox "index" query frame and looks for a package file line ("<name>.dll <version>") in
+  the reply; when none is found it sends the Winbox "list" query frame on a new connection and looks for a
+  `version: "<x.y>"` property. A reply that carries a version identifies a RouterOS Winbox service. Both frames
+  are fixed read-only queries; no file is opened, read or changed on the device.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mikrotik, routeros, winbox, detection]
+services: [winbox]
+ports: [8291]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {response_hex: ""}
+
+  - id: init-lst
+    action: set_var
+    var_name: lst
+    var_value: {response_hex: ""}
+
+  - id: index-query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "1302696e64657800000000000000ffed0000000000"
+    timeout_secs: 5
+    store_as: idx
+
+  - id: index-parse
+    action: script
+    store_as: ip
+    code: |
+      let h = if type_of(idx.response_hex) == "string" { idx.response_hex } else { "" };
+      let t = if strlen(h) > 0 { ereg_replace("[^ -~]", " ", base64_decode(base64_encode_hex(h))) } else { "" };
+      let m = eregmatch("[.]dll[ ]+([0-9.]+[.][0-9.]+)", t);
+      #{ ver: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: list-query
+    action: tcp_dialogue
+    condition: 'ip.ver == ""'
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "12026c6973740000000000000000008000000000"
+    timeout_secs: 5
+    store_as: lst
+
+  - id: list-parse
+    action: script
+    store_as: lp
+    code: |
+      let h = if type_of(lst.response_hex) == "string" { lst.response_hex } else { "" };
+      let t = if strlen(h) > 0 { ereg_replace("[^ -~]", " ", base64_decode(base64_encode_hex(h))) } else { "" };
+      let m = eregmatch("version[ ]*:[ ]*\"([0-9]+[.][0-9.]+)\"", t);
+      #{ ver: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ver = if ip.ver != "" { ip.ver } else { lp.ver };
+      #{ ok: ver != "", ver: ver }
+
+  - id: report
+    action: match
+    source: v.ver
+    pattern: "^[0-9]+[.][0-9.]+$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MikroTik RouterOS Winbox service detected (version {{v.ver}})"
+        description: "The Winbox service answered an unauthenticated query with a RouterOS version: {{v.ver}}. The management protocol is reachable from the scanner."
+        remediation: "Restrict the Winbox service (IP > Services > winbox, 'available from') to trusted management addresses, or disable it, and keep RouterOS up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Winbox reply disclosed RouterOS version {{v.ver}}"
+      stop: true
