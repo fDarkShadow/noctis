@@ -1858,7 +1858,7 @@
   "lead-capture-page-system/CVE-2012-0932.yaml": "d4b932fb9e5867063967a6f83ebc6f7dfb599193404bdd17756d4fa54fad9413",
   "leaguemanager/CVE-2013-1852.yaml": "7295d1ba2357b21e7f7e2f272e7e623e229b984ed2d66261208e03d5068ce586",
   "lexmark-mve/CVE-2014-8741.yaml": "9d95ddf9e166aedcfe4f7c8045da2224cb9ec38f6c5f2a6295adaf429f1f48a7",
-  "lexmark-mve/lexmark-markvision-enterprise-detect.yaml": "9f046b973a234a3e42a3993f4ca9f004904d0e9b746cc3073d4eb59b26dc84ec",
+  "lexmark-mve/lexmark-markvision-enterprise-detect.yaml": "dfb10e7998584e45c17db98a77492df5c4670b43caf69b01c0bbecc3595d85c1",
   "lexmark-snf/CVE-2017-13771.yaml": "3eef911972a765fa94d4d2a10875ffac9e4ad9e0d656c8b39d9c8b898b0f35d7",
   "lexmark/CVE-2021-44736.yaml": "e1f3783046f517ca5800a2623048cbc9ec439b04a2db9b3c95ed14225e213a93",
   "lexmark/lexmark-fingerd-detect.yaml": "a5cbc0a9ed0b0223c8af8ff22234f8684cd2bcec9d7e1d2df7870dcdb4b8726c",
