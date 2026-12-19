@@ -1,0 +1,10 @@
+---
+- name: "netop-detect-tcp — Danware NetOp listener running (TCP)"
+  hosts: netop_detect_tcp
+  gather_facts: false
+  vars:
+    cve_id: "netop-detect-tcp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/netop-detect-tcp.yaml"
+  roles:
+    - common_docker
