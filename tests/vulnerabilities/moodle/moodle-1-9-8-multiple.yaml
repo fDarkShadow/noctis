@@ -1,0 +1,126 @@
+# Moodle 1.8.x before 1.8.12 and 1.9.x before 1.9.8 SQL injection, cross-site scripting and access control flaws (CVE-2010-1613, CVE-2010-1614, CVE-2010-1615 and others, vulnerable version)
+#
+# Remote banner check (QoD 70): one GET on the Moodle home page (index.php); the version the product itself announces
+# there is parsed and compared with the affected range. A marker proving the page is Moodle is required
+# first, so another product that merely prints a version number is never reported. No attack request is sent.
+# Range (from the NVD description): 1.8.x before 1.8.12 and 1.9.x before 1.9.8. Compared as a version tuple (0.8.7g > 0.8.7, 1.9 < 1.10), never as a prefix regex.
+# A version the page does not announce (hidden, customised) or a pre-release (rc/beta) gives no finding.
+#
+# Credit: range taken from the NVD affected-version list; logic adapted
+# from OpenVAS/Greenbone NASL 2010/gb_moodle_39150.nasl (GPL-2.0-only).
+# CVSS: NVD publishes only a CVSS v2 base score here (7.5); it is used as is.
+uid: 65fb6bf0-8496-4ad2-8059-45b34c692675
+name: "Moodle 1.8.x before 1.8.12 and 1.9.x before 1.9.8 SQL injection, cross-site scripting and access control flaws (CVE-2010-1613, CVE-2010-1614, CVE-2010-1615 and others, vulnerable version)"
+description: |
+  Moodle 1.8.x before 1.8.12 and 1.9.x before 1.9.8 has SQL injection in the wiki module and in form data validation (CVE-2010-1615), cross-site scripting in the Login-As feature, the global search forms, the KSES entity filter and the phpCAS client (CVE-2010-1614, CVE-2010-1618, CVE-2010-1619), a missing role check in user/view.php (CVE-2010-1617), role creation during course restore (CVE-2010-1616) and a "Regenerate session id during login" setting that is off by default, which allows session fixation (CVE-2010-1613). The feed requests the Moodle home page (index.php) with read-only GETs, reads the Moodle version it announces and reports it when it falls in the affected range (1.8.x before 1.8.12 and 1.9.x before 1.9.8). Nothing is exploited.
+category: sqli
+cves: [CVE-2010-1613, CVE-2010-1614, CVE-2010-1615, CVE-2010-1616, CVE-2010-1617, CVE-2010-1618, CVE-2010-1619]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+tags: [moodle, lms, http, sqli, xss, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1613"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1614"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1615"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1616"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1617"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1618"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1619"
+
+steps:
+  # One GET per candidate location (loop group: the page is read and judged for each location).
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: p
+      over:
+        - "/index.php"
+        - "/moodle/index.php"
+        - "/lms/index.php"
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      // "0.8.7g" -> [0, 8, 7, 7] (a letter suffix is one more component), "1.15.2" -> [1, 15, 2]
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)([a-z]?)$", s);
+        if type_of(m) != "array" || m.len() < 3 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        if m[2] != "" { out.push(stridx("abcdefghijklmnopqrstuvwxyz", m[2]) + 1); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let b = "";
+      if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
+      let gate = b != "";
+      for g in ["Moodle"] {
+        let gm = eregmatch(g, b);
+        if type_of(gm) != "array" || gm.len() < 1 { gate = false; }
+      }
+      let v = "";
+      if gate {
+        for re in ["title=\"Moodle ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\\+?[ (]"] {
+          if v == "" {
+            let m = eregmatch(re, b);
+            if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
+          }
+        }
+      }
+      let vuln = false;
+      let cur = pv(v);
+      if cur.len() > 0 {
+        for rg in [["1.8", "1.8.12", false], ["1.9", "1.9.8", false]] {
+          let ok = true;
+          if rg[0] != "" && cv(cur, pv(rg[0])) < 0 { ok = false; }
+          if rg[1] != "" {
+            let c = cv(cur, pv(rg[1]));
+            if c > 0 || (c == 0 && rg[2] == false) { ok = false; }
+          }
+          if ok { vuln = true; }
+        }
+      }
+      #{ ok: v != "", vuln: vuln, version: v, path: p }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "Moodle announces a version affected by SQL injection, cross-site scripting and access control flaws"
+        description: "The Moodle home page announces a version in the affected range (1.8.x before 1.8.12 and 1.9.x before 1.9.8), which has SQL injection, cross-site scripting and access control flaws."
+        remediation: "Upgrade Moodle to 1.8.12 or 1.9.8 (or later), depending on the branch."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "Moodle page {{ver.path}} announces version {{ver.version}}"
+      stop: true
