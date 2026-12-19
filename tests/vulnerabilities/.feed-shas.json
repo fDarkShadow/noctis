@@ -4072,6 +4072,7 @@
   "wowbb/CVE-2004-2180.yaml": "6b534932229a55026123d827faf04ef7a4e7cbc72a159ecd8894095217c023bb",
   "wowbb/CVE-2004-2181.yaml": "155b3039641414eb3936899a64828a11f9acea989ae7690e739e51c91084dbe5",
   "wowbb/CVE-2005-1554.yaml": "5729519e3119e39e6112bf5be5b0532e50e1ee87fb12af8a0ebe96e49ee21b9a",
+  "wowza-streaming-engine/wowza-engine-manager-web-detect.yaml": "8492dd7a77d8449467f82278a589d6f1b7d6a97a806c3db96a06ab8b1395a910",
   "wowza-streaming-engine/wowza-streaming-engine-detect.yaml": "6bb9fd239b0e1143e80aaa53eada65792e71dada2e90e8f9c8d3c792a057e928",
   "wp-dsidxpress/CVE-2014-4521.yaml": "51adce87e02e60264d5448a9a4bcd93ff6fdb4e1049cea084e02d5b0ec287d65",
   "wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec.yaml": "a177782d0f33fa7f5515c50598f4f36aac28b82bcddd10a236162bafa7d10653",

@@ -1,0 +1,85 @@
+# Wowza Streaming Engine Manager web interface detection (no CVE)
+#
+# The Wowza Streaming Engine Manager web interface (default port 8088) serves its login page at /enginemanager/login.htm.
+#
+# Detection (QoD 70, read-only): GET /enginemanager/login.htm must return HTTP 200 with "<title>Wowza Streaming Engine Manager</title>" and "wowza-page-redirect". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_wowza_streaming_engine_manager_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: c23f33e7-268c-4fe7-9dac-25681e530a49
+name: "Wowza Streaming Engine Manager web interface detection"
+description: |
+  Detects the Wowza Streaming Engine Manager web interface.
+
+  This check requests /enginemanager/login.htm and reports the product when the reply is HTTP 200 and carries "<title>Wowza Streaming Engine Manager</title>" and "wowza-page-redirect", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wowza", "streaming", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/enginemanager/login.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Wowza Streaming Engine Manager</title>") && b.contains("wowza-page-redirect") && ctl.status > 0 && !(c.contains("<title>Wowza Streaming Engine Manager</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Wowza Streaming Engine Manager web interface detection"
+        description: "/enginemanager/login.htm returned the Wowza Streaming Engine Manager login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /enginemanager/login.htm returned HTTP 200 with the Wowza Streaming Engine Manager login markers; a random absent path did not"
+      stop: true
