@@ -3487,6 +3487,7 @@ group "default" {
     "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
+    "wampserver-detect-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -35093,6 +35094,15 @@ target "wago-webserv-mock" {
   context    = "../docker/wago-webserv-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-webserv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wampserver-detect-mock" {
+  name       = "wampserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wampserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wampserver-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
