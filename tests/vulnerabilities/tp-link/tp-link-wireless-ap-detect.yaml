@@ -1,0 +1,61 @@
+# TP-Link Wireless N Access Point web interface detection (no CVE)
+#
+# TP-Link wireless access points answer the web interface with a Basic authentication challenge whose realm names the product, optionally followed by the model.
+#
+# Detection (QoD 70, read-only): GET / must answer HTTP 401 with a WWW-Authenticate Basic challenge whose realm starts with "TP-LINK Wireless N Access Point".
+# The device challenges every path, so no absent-path control is used; a 200 reply is never reported. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tp_link_wireless_access_point_detect.nasl (GPL-2.0-only);
+# improvement: the challenge must be an HTTP 401 with an anchored Basic realm.
+uid: e9db0f0c-3e61-4c84-99e4-d1d7b58faca1
+name: "TP-Link Wireless N Access Point web interface detection"
+description: |
+  Detects TP-Link Wireless N Access Point devices by the realm of their HTTP Basic authentication challenge.
+
+  This check requests / and reports the product when the reply is HTTP 401 with a WWW-Authenticate Basic challenge whose realm starts with "TP-LINK Wireless N Access Point". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tp-link", "access-point", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && type_of(r.headers["www-authenticate"]) == "string" { tolower(r.headers["www-authenticate"]) } else { "" };
+      #{ ok: r.status == 401 && ereg("^\\s*basic\\s+realm\\s*=\\s*[\"']?tp-link wireless n access point", h) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TP-Link Wireless N Access Point web interface detection"
+        description: "/ answered with a TP-Link Wireless N Access Point Basic authentication realm: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / carried a WWW-Authenticate Basic realm starting with TP-LINK Wireless N Access Point"
+      stop: true
