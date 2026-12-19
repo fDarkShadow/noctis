@@ -3371,6 +3371,7 @@ group "default" {
     "tp-link-ip-camera-mock",
     "tp-link-mock",
     "tp-link-router-http-detect-mock",
+    "tp-link-wireless-ap-detect-mock",
     "tp-link-wr841n-mock",
     "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
@@ -34123,6 +34124,15 @@ target "tp-link-router-http-detect-mock" {
   context    = "../docker/tp-link-router-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-router-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-wireless-ap-detect-mock" {
+  name       = "tp-link-wireless-ap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-wireless-ap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-wireless-ap-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
