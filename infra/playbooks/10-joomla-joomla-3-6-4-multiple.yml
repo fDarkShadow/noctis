@@ -1,0 +1,10 @@
+---
+- name: "joomla-3-6-4-multiple — Joomla! before 3.6.4 account creation and privilege escalation through registration (CVE-2016-8869, CVE-2016-8870, CVE-2016-9081, vulnerable version)"
+  hosts: joomla_3_6_4_multiple
+  gather_facts: false
+  vars:
+    cve_id: "joomla-3-6-4-multiple"
+    expected_cves: [CVE-2016-8869, CVE-2016-8870, CVE-2016-9081]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-3-6-4-multiple.yaml"
+  roles:
+    - common_docker

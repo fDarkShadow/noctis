@@ -4290,6 +4290,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- joomla/CVE-2010-3712
+- joomla/CVE-2015-8769
+- joomla/CVE-2016-9838
+- joomla/joomla-3-6-4-multiple
+- joomla/joomla-3-6-5-multiple
 - magento/CVE-2009-0541
 - magento/CVE-2011-5240
 - magento/CVE-2016-2212
@@ -4322,6 +4327,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/mediawiki-1-15-4-xss-csrf
 - mediawiki/mediawiki-1-19-10-multiple
 - mediawiki/mediawiki-1-23-11-multiple
+- moinmoin/CVE-2009-4762
+- moinmoin/CVE-2010-0667
+- moinmoin/CVE-2010-0668
+- moinmoin/CVE-2010-0669
+- moinmoin/CVE-2010-0717
+- moinmoin/CVE-2010-0828
+- moinmoin/CVE-2010-1238
+- moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
 
