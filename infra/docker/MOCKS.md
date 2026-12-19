@@ -4352,8 +4352,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-version-page-mock
 - nextcloud/CVE-2018-3761
+- nextcloud/CVE-2019-15612
+- nextcloud/CVE-2019-15613
 - nextcloud/CVE-2019-15618
+- nextcloud/CVE-2019-15621
+- nextcloud/CVE-2019-15623
+- nextcloud/CVE-2019-15624
 - nextcloud/CVE-2019-5449
+- nextcloud/CVE-2020-8117
+- nextcloud/CVE-2020-8118
+- nextcloud/CVE-2020-8119
+- nextcloud/CVE-2020-8138
+- nextcloud/CVE-2020-8139
+- nextcloud/CVE-2020-8154
+- nextcloud/CVE-2020-8155
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304
