@@ -4314,6 +4314,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-garoon/CVE-2011-1332
 - cybozu-garoon/CVE-2011-1333
 - cybozu-garoon/CVE-2011-1334
+- cybozu-garoon/CVE-2015-7775
 - cybozu-garoon/CVE-2016-1188
 - cybozu-garoon/CVE-2016-1189
 - cybozu-garoon/CVE-2016-1191
@@ -4385,6 +4386,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-garoon/CVE-2019-5977
 - cybozu-garoon/CVE-2019-5978
 - cybozu-garoon/CVE-2019-5991
+- cybozu-garoon/CVE-2020-5562
+- cybozu-garoon/CVE-2020-5563
+- cybozu-garoon/CVE-2020-5564
+- cybozu-garoon/CVE-2020-5565
+- cybozu-garoon/CVE-2020-5566
+- cybozu-garoon/CVE-2020-5567
+- cybozu-garoon/CVE-2020-5568
+- cybozu-garoon/CVE-2020-5580
+- cybozu-garoon/CVE-2020-5581
+- cybozu-garoon/CVE-2020-5582
+- cybozu-garoon/CVE-2020-5583
+- cybozu-garoon/CVE-2020-5584
+- cybozu-garoon/CVE-2020-5585
 - cybozu-office/CVE-2011-1335
 - cybozu-office/CVE-2014-5314
 - cybozu-office/CVE-2015-7795
