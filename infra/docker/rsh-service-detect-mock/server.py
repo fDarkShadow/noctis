@@ -2,10 +2,11 @@
 """rsh service detected mock (TCP 514).
 
 RSH_MODE:
-  vuln     / answers with the NUL status byte and "Permission denied."
-  trusted  / answers with the NUL status byte and the output of id
+  vuln     / answers with the error status byte (01) and "Permission denied."
+  trusted  / answers with the NUL status byte (00) and the output of id
   patched  / closes the connection without a reply
   other    / answers with a fixed banner (another service, must not be reported)
+  nostatus / answers "Permission denied." without a status byte (must not be reported)
   echo     / sends back what it receives (a reflector must not be reported)
 """
 import os
@@ -24,6 +25,8 @@ def handle(c):
             c.sendall(b"\x01Permission denied.\n")
         elif MODE == "trusted":
             c.sendall(b"\x00uid=0(root) gid=0(root) groups=0(root)\n")
+        elif MODE == "nostatus":
+            c.sendall(b"Permission denied.\n")
         elif MODE == "echo" and data:
             c.sendall(data)
         elif MODE == "other":

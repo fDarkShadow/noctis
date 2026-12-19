@@ -33,6 +33,16 @@ references:
   - "https://datatracker.ietf.org/doc/html/rfc1282"
 
 steps:
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {response: "", response_hex: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {response: "", response_hex: ""}
+
   - id: open
     action: tcp_open
     handle: rsh
@@ -56,7 +66,7 @@ steps:
     condition: "conn.connected == true"
     store_as: r1_done
     code: |
-      type_of(r1.response) == "string" && (strstr(r1.response, "Permission denied") != "" || strstr(r1.response, "getnameinfo:") != "" || ereg("uid=[0-9]+.*gid=[0-9]+", r1.response))
+      type_of(r1.response) == "string" && type_of(r1.response_hex) == "string" && (substr(r1.response_hex, 0, 1) == "00" || substr(r1.response_hex, 0, 1) == "01") && (strstr(r1.response, "Permission denied") != "" || strstr(r1.response, "getnameinfo:") != "" || ereg("uid=[0-9]+.*gid=[0-9]+", r1.response))
 
   - id: wait-reply
     action: sleep
@@ -68,7 +78,7 @@ steps:
     handle: rsh
     condition: "conn.connected == true && r1_done == false"
     send: ""
-    timeout_secs: 10
+    timeout_secs: 5
     store_as: r2
 
   - id: close
@@ -80,9 +90,14 @@ steps:
     condition: "conn.connected == true"
     store_as: v
     code: |
+      // rshd answers with a status byte (00 ok / 01 error) before the text
+      let h = "";
+      if type_of(r1.response_hex) == "string" && r1.response_hex != "" { h = r1.response_hex; }
+      else if r1_done == false && type_of(r2.response_hex) == "string" { h = r2.response_hex; }
       let out = "";
       if type_of(r1.response) == "string" { out += r1.response; }
       if r1_done == false && type_of(r2.response) == "string" { out += "\n" + r2.response; }
+      if substr(h, 0, 1) != "00" && substr(h, 0, 1) != "01" { out = ""; }
       let kind = "";
       if strstr(out, "Permission denied") != "" { kind = "connection refused by rshd (Permission denied)"; }
       else if strstr(out, "getnameinfo:") != "" { kind = "rshd name resolution error"; }
