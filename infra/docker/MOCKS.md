@@ -2327,6 +2327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dirphp-mock
 - dirphp/CVE-2014-5115
 
+## discard-service-tcp-mock
+- general/discard-service-tcp
+
 ## discloser-mock
 - discloser/CVE-2009-4719
 
