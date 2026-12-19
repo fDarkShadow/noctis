@@ -1,0 +1,111 @@
+# UPnP device description reachable over HTTP (no CVE)
+#
+# A UPnP device (router, media server, printer, camera...) publishes an XML device description over HTTP so that
+# control points can find its services. Exposed beyond the local network it leaks the make, model and firmware of the
+# device and the control URLs of its services.
+#
+# Detection (QoD 70, read-only): GET the usual root-description locations; a reply is a UPnP description when it is
+# HTTP 200 and holds the urn:schemas-upnp-org:device-1-0 namespace together with a <deviceType> element. A random
+# absent path is requested first and must not return such a body (a server answering every path with it is not
+# reported). The manufacturer, model name and friendly name are quoted in the finding when present.
+#
+# Ported from OpenVAS/Greenbone NASL gb_upnp_tcp_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request.
+uid: 5155f43c-322b-4a66-96de-3693d216e06b
+name: "UPnP device description exposed over HTTP"
+description: |
+  Detects a UPnP device description document served over HTTP.
+
+  The test requests the common root-description paths (/rootDesc.xml, /description.xml, /upnp/IGD.xml,
+  /DeviceDescription.xml, /gatedesc.xml, /igd.xml) and reports the first reply that is HTTP 200 and holds the UPnP
+  device namespace and a deviceType element, while a random absent path does not. Manufacturer, model and friendly
+  name are quoted from the document. Only GET requests are sent.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [upnp, igd, exposure, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://openconnectivity.org/developer/specifications/upnp-resources/upnp/"
+  - "OpenVAS/Greenbone NASL gb_upnp_tcp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "noctis-" + rand_hex(8) + ".xml"
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  - id: init-probe
+    action: set_var
+    var_name: desc
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /rootDesc.xml
+        - path: /description.xml
+        - path: /upnp/IGD.xml
+        - path: /DeviceDescription.xml
+        - path: /gatedesc.xml
+        - path: /igd.xml
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: desc
+
+  - id: check-path
+    action: script
+    store_as: hit
+    code: |
+      let body = if type_of(desc.body) == "string" { desc.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let want = "urn:schemas-upnp-org:device-1-0";
+      let seen = desc.status == 200 && body.contains(want) && ereg("<deviceType>[^<]+</deviceType>", body);
+      let catch_all = control.status == 200 && cbody.contains(want);
+      let mf = eregmatch("<manufacturer>([^<]+)</manufacturer>", body);
+      let mn = eregmatch("<modelName>([^<]+)</modelName>", body);
+      let fnm = eregmatch("<friendlyName>([^<]+)</friendlyName>", body);
+      let info = "";
+      if type_of(mf) == "array" && mf.len() > 1 { info += "manufacturer=" + mf[1] + " "; }
+      if type_of(mn) == "array" && mn.len() > 1 { info += "model=" + mn[1] + " "; }
+      if type_of(fnm) == "array" && fnm.len() > 1 { info += "name=" + fnm[1]; }
+      #{ ok: seen && !catch_all, info: info }
+
+  - id: report
+    action: match
+    source: item.path
+    pattern: "^/"
+    condition: "hit.ok"
+    on_match:
+      finding:
+        title: "UPnP device description exposed over HTTP"
+        description: "{{item.path}} returns a UPnP device description (urn:schemas-upnp-org:device-1-0 with a deviceType), which reveals the make, model and service control URLs of the device."
+        remediation: "Do not expose UPnP to untrusted networks: restrict the HTTP port of the UPnP device to the local network or disable UPnP if it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.path}} returned a UPnP device description; {{hit.info}}"
