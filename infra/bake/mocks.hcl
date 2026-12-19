@@ -2109,6 +2109,7 @@ group "default" {
     "myserver-mock",
     "mysql-enterprise-monitor-detect-mock",
     "mysql-mock",
+    "mysql-starttls-detect-mock",
     "mysqldumper-mock",
     "mysqldumper-sql-php-mock",
     "n-13-news-0642-mock",
@@ -22918,6 +22919,15 @@ target "mysql-mock" {
   context    = "../docker/mysql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mysql-mock:${variant}"]
+}
+
+target "mysql-starttls-detect-mock" {
+  name       = "mysql-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mysqldumper-mock" {

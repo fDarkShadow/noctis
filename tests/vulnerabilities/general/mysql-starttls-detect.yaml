@@ -1,0 +1,85 @@
+# MySQL / MariaDB server supporting SSL/TLS on its cleartext port (no CVE)
+#
+# MySQL and MariaDB upgrade a connection to TLS in place: after the server greeting the client sends a short
+# "SSL request" packet and then starts a TLS handshake on the same connection. A server with SSL support answers that
+# handshake; one without it closes the connection.
+#
+# Detection (QoD 70, read-only): read the greeting and require a protocol-10 handshake packet, send the 36-byte SSL
+# request (capability flags with the SSL bit, no credentials), then run a TLS handshake on the same socket. The
+# server is reported when the handshake completes. No login is attempted and the connection is closed afterwards.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_mysql.nasl (GPL-2.0-only).
+uid: 3e90006e-68fd-48e1-9c1b-a1dd1bcba56a
+name: "MySQL / MariaDB server supports SSL/TLS (STARTTLS-like)"
+description: |
+  Detects a MySQL or MariaDB server that can upgrade its connection to SSL/TLS.
+
+  The test reads the server greeting, requires a protocol-10 handshake packet, sends the 36-byte MySQL SSL request
+  packet and starts a TLS handshake on the same connection. The server is reported when the handshake completes, with
+  the negotiated protocol version. No credentials are sent and nothing is changed on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mysql, mariadb, starttls, tls, detection, informational]
+services: [mysql]
+ports: [3306]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase_packets_protocol_ssl_request.html"
+  - "OpenVAS/Greenbone NASL gb_starttls_mysql.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner_hex: ""}
+
+  - id: init-tls
+    action: set_var
+    var_name: tls
+    var_value: {upgraded: false, protocol_version: ""}
+
+  - id: open
+    action: tcp_open
+    handle: mysql
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  # SSL request: header (length 32, seq 1), capability flags 0x0003ae05 (SSL bit set), max packet, charset 8, 23 zero bytes
+  - id: ssl-request
+    action: tcp_send
+    handle: mysql
+    send_hex: "2000000105ae030000000001080000000000000000000000000000000000000000000000"
+    condition: "conn.connected == true && type_of(conn.banner_hex) == \"string\" && ereg(\"^[0-9a-f]{6}000a\", conn.banner_hex)"
+    timeout_secs: 1
+    store_as: sr
+
+  - id: upgrade
+    action: tcp_starttls
+    handle: mysql
+    condition: "conn.connected == true && type_of(conn.banner_hex) == \"string\" && ereg(\"^[0-9a-f]{6}000a\", conn.banner_hex)"
+    timeout_secs: 5
+    store_as: tls
+
+  - id: close
+    action: tcp_close
+    handle: mysql
+
+  - id: report
+    action: match
+    source: tls.upgraded
+    pattern: "^true$"
+    condition: "tls.upgraded == true"
+    on_match:
+      finding:
+        title: "MySQL / MariaDB server supports SSL/TLS (STARTTLS-like)"
+        description: "The server completed a TLS handshake on its cleartext MySQL port after the SSL request packet, so it supports SSL/TLS connections."
+        remediation: "No action is required for the TLS support itself. Require TLS for remote accounts (REQUIRE SSL) and disable it where it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "MySQL/MariaDB on port {{port}} completed a TLS handshake ({{tls.protocol_version}})"

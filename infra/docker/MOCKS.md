@@ -6486,6 +6486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql/CVE-2017-3599
 - scrutinizer/CVE-2012-3951
 
+## mysql-starttls-detect-mock
+- general/mysql-starttls-detect
+
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
 
