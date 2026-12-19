@@ -5924,6 +5924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mdaemon-detect-mock
 - alt-n-mdaemon/mdaemon-detect
 
+## mdns-udp-detect-mock
+- general/mdns-udp-detect
+
 ## mdpro-mock
 - mdpro/CVE-2009-2618
 
@@ -12256,6 +12259,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xmpp-detect-mock
 - xmpp/xmpp-detect
+
+## xmpp-starttls-detect-mock
+- general/xmpp-starttls-detect
 
 ## xoda-mock
 - xoda/CVE-2012-10045
