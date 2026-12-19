@@ -1048,6 +1048,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "facilcms-albums-mock",
+    "fake-identd-mock",
     "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
@@ -1536,6 +1537,7 @@ group "default" {
     "jenkins-cli-mock",
     "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
+    "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
     "jetspeed-mock",
@@ -2845,6 +2847,7 @@ group "default" {
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
+    "rdp-starttls-detect-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -3273,6 +3276,7 @@ group "default" {
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
+    "talkd-detect-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
@@ -3294,6 +3298,7 @@ group "default" {
     "teampass-default-admin-mock",
     "teampass-downloadfile-mock",
     "teampass-mock",
+    "teamspeak3-udp-detect-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
@@ -3982,6 +3987,7 @@ group "default" {
     "xzeres-442sr-mock",
     "yabb-mock",
     "yacy-2651-mock",
+    "yahoo-messenger-detect-mock",
     "yap-blog-mock",
     "yapig-mock",
     "yapig-version-mock",
@@ -13423,6 +13429,14 @@ target "facilcms-albums-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fake-identd-mock" {
+  name       = "fake-identd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fake-identd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fake-identd-mock:${variant}"]
+}
+
 target "famd-mock" {
   name       = "famd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17771,6 +17785,15 @@ target "jenkins-default-credentials-mock" {
   context    = "../docker/jenkins-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-detect-mock" {
+  name       = "jenkins-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29458,6 +29481,14 @@ target "rconfig-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rdp-starttls-detect-mock" {
+  name       = "rdp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rdp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rdp-starttls-detect-mock:${variant}"]
+}
+
 target "realty-web-base-mock" {
   name       = "realty-web-base-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33273,6 +33304,14 @@ target "taifajobs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "talkd-detect-mock" {
+  name       = "talkd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/talkd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/talkd-detect-mock:${variant}"]
+}
+
 target "tandberg-telnet-mock" {
   name       = "tandberg-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33458,6 +33497,15 @@ target "teampass-mock" {
   context    = "../docker/teampass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teamspeak3-udp-detect-mock" {
+  name       = "teamspeak3-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teamspeak3-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teamspeak3-udp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39632,6 +39680,14 @@ target "yacy-2651-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yacy-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yahoo-messenger-detect-mock" {
+  name       = "yahoo-messenger-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yahoo-messenger-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yahoo-messenger-detect-mock:${variant}"]
 }
 
 target "yap-blog-mock" {
