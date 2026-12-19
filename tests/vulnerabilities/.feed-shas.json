@@ -221,6 +221,7 @@
   "assesi/assesi-vereadores-bg-sqli.yaml": "2ca329af7f9f73f7cb1c25cbf998dab7fcbc898ec884b2f48b830c761f6926ed",
   "asterisk/CVE-2011-2536.yaml": "b2ab5bf0834b1bb3b72a1bfab231ae463d6fc42c8080ed07ab75411d72f85f77",
   "asterisk/asterisk-sip-guest-access.yaml": "5f51655fd88564637aa3fbadc5a1428040fe78e6b9f2c0dc6850647f53bba9e2",
+  "asterisk/iax2-poke-detect.yaml": "0c7c701b30ef23dfa6865a55f1ce16f3872f32904b9b95921b128bee0c7eda00",
   "astium/CVE-2013-10043.yaml": "0e4b45f6aaba63c675705623d9a17f3dcd5976dcdd7e52c2eb6597aa004fc077",
   "astrospaces/CVE-2008-4642.yaml": "1a89a37c1cc774391df61e375f5f36d82b798501c584ee3816400188b5635e87",
   "asus/CVE-2011-4497.yaml": "72b6e29b64034d079aeaecc7b000ba88ae394267136569710bf7bd389e93245e",

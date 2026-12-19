@@ -4185,6 +4185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hyperip-detect-mock
 - netex-hyperip/hyperip-detect
 
+## iax2-poke-detect-mock
+- asterisk/iax2-poke-detect
+
 ## iball-baton-default-mock
 - iball/iball-baton-default-credentials
 
