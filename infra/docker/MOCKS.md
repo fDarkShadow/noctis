@@ -10410,6 +10410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tp-link-mock
 - tp-link/CVE-2015-3035
 
+## tp-link-range-extender-detect-mock
+- tp-link/tp-link-wireless-range-extender-detect
+
 ## tp-link-router-http-detect-mock
 - tp-link/tp-link-router-http-detect
 
