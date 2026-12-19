@@ -3270,6 +3270,7 @@ group "default" {
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
+    "talkd-detect-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
@@ -33238,6 +33239,14 @@ target "taifajobs-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taifajobs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "talkd-detect-mock" {
+  name       = "talkd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/talkd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/talkd-detect-mock:${variant}"]
 }
 
 target "tandberg-telnet-mock" {
