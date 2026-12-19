@@ -3227,6 +3227,7 @@ group "default" {
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
+    "synology-dsm-http-detect-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
     "synology-photo-station-detect-mock",
@@ -32819,6 +32820,15 @@ target "synology-9553-mock" {
   context    = "../docker/synology-9553-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-9553-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-dsm-http-detect-mock" {
+  name       = "synology-dsm-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-dsm-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-dsm-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
