@@ -2439,5 +2439,20 @@
   "CVE-2014-9572": {"primary":[],"secondary":[]},
   "CVE-2014-9573": {"primary":[],"secondary":[]},
   "CVE-2014-9624": {"primary":[7.5],"secondary":[]},
-  "CVE-2014-9701": {"primary":[6.5],"secondary":[]}
+  "CVE-2014-9701": {"primary":[6.5],"secondary":[]},
+  "CVE-2021-41233": {"primary":[5.3],"secondary":[6.5]},
+  "CVE-2021-41239": {"primary":[5.3],"secondary":[5.3]},
+  "CVE-2021-41241": {"primary":[4.3],"secondary":[4.3]},
+  "CVE-2022-24741": {"primary":[6.5],"secondary":[3.5]},
+  "CVE-2022-24888": {"primary":[4.3],"secondary":[4.3]},
+  "CVE-2022-24889": {"primary":[4.3],"secondary":[2.4]},
+  "CVE-2022-29163": {"primary":[4.3],"secondary":[3.5]},
+  "CVE-2022-31014": {"primary":[3.5],"secondary":[5.4]},
+  "CVE-2022-31118": {"primary":[5.3],"secondary":[6.5]},
+  "CVE-2022-31120": {"primary":[2.7],"secondary":[2.1]},
+  "CVE-2022-36074": {"primary":[7.5],"secondary":[6.4]},
+  "CVE-2022-39211": {"primary":[5.3],"secondary":[3.0]},
+  "CVE-2022-39329": {"primary":[5.3],"secondary":[3.5]},
+  "CVE-2022-39330": {"primary":[4.3],"secondary":[4.8]},
+  "CVE-2022-39346": {"primary":[6.5],"secondary":[3.5]}
 }
