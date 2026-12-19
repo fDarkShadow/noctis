@@ -102,7 +102,7 @@ steps:
     store_as: ver
     code: |
       let b = if type_of(rel.body) == "string" { rel.body } else { "" };
-      let m = eregmatch("Changes for ([0-9.]+)", b, true);
+      let m = eregmatch("Changes for ([0-9]+(\\.[0-9]+)*)", b, true);
       #{ v: if res.hit && rel.status == 200 && m.len() > 1 { m[1] } else { "unknown" } }
 
   - id: report
@@ -114,7 +114,7 @@ steps:
       finding:
         title: "Quicksilver Forums detected"
         description: "{{dir}}/index.php carries the Quicksilver Forums footer credit, while a random absent page does not: the forum is reachable (version: {{ver.v}})."
-        remediation: "Restrict access to the forum to the users who need it; Quicksilver Forums is no longer maintained, consider migrating to a supported forum."
+        remediation: "Restrict access to the forum to the users who need it and keep Quicksilver Forums updated."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET {{dir}}/index.php returned HTTP 200 with the Quicksilver Forums credit on port {{port}}; version {{ver.v}}"

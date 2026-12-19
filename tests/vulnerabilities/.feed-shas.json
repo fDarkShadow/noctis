@@ -2961,7 +2961,7 @@
   "quickshare/CVE-2010-3488.yaml": "2feef48f5496e451d2cb4d8cae65253870a0981e9db2a9211310f70f91062775",
   "quickshare/quickshare-ftp-retr-directory-traversal.yaml": "ae1924f2106fce32d738fc59783722e00d4d28b4a37c0ed9bf289f00e8f554b8",
   "quicksilver-forums/CVE-2008-7064.yaml": "95562de5b64c594b40ef374a93ec1ce64c4793c0f678d779f78a53f1b93cbe0b",
-  "quicksilver-forums/quicksilver-forums-detect.yaml": "47cf07bf5d5c60445f00719875d277ac141597c3524c788874bbebbc8f012bc4",
+  "quicksilver-forums/quicksilver-forums-detect.yaml": "6c7b8a59d7d354bfd428d91552272be49bb83c02d716bd6977f30f5592334f0c",
   "quixplorer/CVE-2009-1911.yaml": "de8d872581d8e06c6cd120c7d2aca58cb5b9064a55487c5546d74feff8e99667",
   "quixplorer/CVE-2011-5005.yaml": "be1ca637f76a9ff8e8c8920978a91571da20a2b73a5ecda85598d49e8a19cc0b",
   "quixplorer/CVE-2013-1641.yaml": "dabe789438d52a5f015574edaafecd55361c97010783798f5f17a38f3a785a8e",
