@@ -1353,6 +1353,7 @@ group "default" {
     "humax-hg100r-mock",
     "hybris-mock",
     "hyperip-detect-mock",
+    "iax2-poke-detect-mock",
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
@@ -1451,6 +1452,7 @@ group "default" {
     "intellio-visus-mock",
     "interactive-story-mock",
     "interchange-detect-mock",
+    "interchange-server-detect-mock",
     "interleave-xss-mock",
     "interlogix-truvision-mock",
     "interscan-emanager-mock",
@@ -2049,6 +2051,7 @@ group "default" {
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
+    "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
     "multicms-lng-lfi-mock",
@@ -2131,6 +2134,7 @@ group "default" {
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
+    "netasq-detect-mock",
     "netatalk-mock",
     "netautor-mock",
     "netbilling-2732-mock",
@@ -2265,6 +2269,7 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "obby-service-detect-mock",
     "obm-mock",
     "ocean12-membership-mock",
     "ocportal-mock",
@@ -2780,6 +2785,7 @@ group "default" {
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
+    "qmtp-detect-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
     "qnap-nas-web-detect-mock",
@@ -16121,6 +16127,15 @@ target "hyperip-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iax2-poke-detect-mock" {
+  name       = "iax2-poke-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iax2-poke-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iax2-poke-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iball-baton-default-mock" {
   name       = "iball-baton-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16990,6 +17005,15 @@ target "interchange-detect-mock" {
   context    = "../docker/interchange-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interchange-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interchange-server-detect-mock" {
+  name       = "interchange-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interchange-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interchange-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22328,6 +22352,14 @@ target "ms4w-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mssql-browser-udp-detect-mock" {
+  name       = "mssql-browser-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mssql-browser-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mssql-browser-udp-detect-mock:${variant}"]
+}
+
 target "mssql-mock" {
   name       = "mssql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23057,6 +23089,15 @@ target "netartmedia-websiteadmin-mock" {
   context    = "../docker/netartmedia-websiteadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netartmedia-websiteadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netasq-detect-mock" {
+  name       = "netasq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netasq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netasq-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24251,6 +24292,14 @@ target "nuuo-nvrmini2-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "obby-service-detect-mock" {
+  name       = "obby-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/obby-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/obby-service-detect-mock:${variant}"]
 }
 
 target "obm-mock" {
@@ -28857,6 +28906,14 @@ target "qlik-sense-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qmtp-detect-mock" {
+  name       = "qmtp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qmtp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qmtp-detect-mock:${variant}"]
 }
 
 target "qmtp-open-relay-mock" {
