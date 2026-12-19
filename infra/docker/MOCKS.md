@@ -9912,6 +9912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
 
+## sxdesign-sipd-status-server-detect-mock
+- sxdesign-sipd/sxdesign-sipd-status-server-detect
+
 ## sybase-asa-udp-ping-disclosure-mock
 - sybase-asa/sybase-asa-udp-ping-disclosure
 
