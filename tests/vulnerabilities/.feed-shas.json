@@ -4201,6 +4201,7 @@
   "zimbra/CVE-2019-9621.yaml": "31208e5dfe2ecaf451bb904a23f447ef30da608fd61025e4ffaeae3ffb600352",
   "zimbra/CVE-2019-9670.yaml": "4b0e592e4d4f3089a3b0f591cdcaa6bc8acf58389cf678dae5879f1a9d603c58",
   "zimbra/CVE-2024-45519.yaml": "37a3af30b630106b0cb9fd5415e72386afdf2e4f02fe6ae62a615f8fee5d6a0c",
+  "zimbra/zimbra-admin-console-detect.yaml": "ce2df0da0d4af6b9c9e62fe5e586e95da0cebb180b7f871e59511886695debc4",
   "ziproxy/CVE-2010-1513.yaml": "bd846d615bfbd277662af5d205d88cebc174ed6840aa81d3826d91ac67986894",
   "ziproxy/CVE-2010-2350.yaml": "8c2afeb25d024efb646e452dcbe1f2b3b816ad893516c6154898f3e874b0382b",
   "zksoftware/zksoftware-default-credentials.yaml": "e98f1b9af960a463616ba5009ca19e66c37a887cfd3942eabcd2c0e9539fed8e",

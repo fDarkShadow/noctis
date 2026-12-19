@@ -3932,6 +3932,7 @@ group "default" {
     "zimbra-7091-mock",
     "zimbra-9621-mock",
     "zimbra-9670-mock",
+    "zimbra-admin-console-detect-mock",
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
@@ -39093,6 +39094,15 @@ target "zimbra-9670-mock" {
   context    = "../docker/zimbra-9670-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-9670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zimbra-admin-console-detect-mock" {
+  name       = "zimbra-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-admin-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

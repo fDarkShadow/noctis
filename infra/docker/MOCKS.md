@@ -12093,6 +12093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
 
+## zimbra-admin-console-detect-mock
+- zimbra/zimbra-admin-console-detect
+
 ## zimbra-mock
 - zimbra/CVE-2024-45519
 
