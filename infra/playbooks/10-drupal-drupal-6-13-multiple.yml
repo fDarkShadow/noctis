@@ -1,0 +1,10 @@
+---
+- name: "drupal-6-13-multiple — Drupal 6.x before 6.13 signature and forum XSS (CVE-2009-2372, CVE-2009-2373, vulnerable version)"
+  hosts: drupal_6_13_multiple
+  gather_facts: false
+  vars:
+    cve_id: "drupal-6-13-multiple"
+    expected_cves: ["CVE-2009-2372", "CVE-2009-2373"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-6-13-multiple.yaml"
+  roles:
+    - common_docker
