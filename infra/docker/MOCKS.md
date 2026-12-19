@@ -10876,6 +10876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## vnc-server-detect-mock
+- vnc/vnc-server-detect
+
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
