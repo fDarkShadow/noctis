@@ -2549,6 +2549,7 @@
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
   "oracle-http-server/oracle-http-server-expect-header-xss.yaml": "ed18373ef5feaa50b0ef0f80eedabfa35d734c1331dda0a9f5bb536c6ca24386",
   "oracle-identity-management/oracle-idm-forgotpassword-xss.yaml": "9938d273d279bbd7dd357c5c7c05442a92100dc85df03824030e6d3d84bbd8b8",
+  "oracle-ilom/oracle-ilom-web-detect.yaml": "d88f27f5f90c383c2148465fa8e3cc2799ccb3fb06d177347d705b4a117403ed",
   "oracle-iplanet/CVE-2010-3514.yaml": "e36d4952ac1811331c7fd0021500f3596671e64bd2310152273e1263a0b22157",
   "oracle-iplanet/CVE-2012-0516.yaml": "686fade5a9f7eff684d291b11f6471087d3fee2756dc54ff96ebbb02f7c6ea02",
   "oracle-iplanet/netscape-enterprise-default-files.yaml": "7acbdab2a7c44660fbd48fdc36a696cea571e9b667b5dcb4b08c9aa7ec16e791",
