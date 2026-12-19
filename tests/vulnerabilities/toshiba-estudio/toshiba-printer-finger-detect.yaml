@@ -1,7 +1,7 @@
 # Toshiba printer finger service detected (no CVE)
 #
-# Toshiba network printers and MFPs answer the finger protocol (TCP 79) with a short status page whose first line
-# is "Printer Type: TOSHIBA <model>". The page is served without authentication.
+# Some Toshiba network printers answer the finger protocol (TCP 79) with a short status page that carries a
+# "Printer Type: TOSHIBA <model>" line.
 #
 # Detection (QoD 70, read-only): send an empty finger query (CR LF) and require "Printer Type: TOSHIBA" in the
 # reply. The model is read from the "TOSHIBA <model>" text. Nothing else is sent.
@@ -10,7 +10,7 @@
 uid: 48a7ce73-6fca-4de4-a3e0-443473d42976
 name: "Toshiba printer finger service detected"
 description: |
-  Detects a Toshiba network printer or multifunction device that answers the finger protocol on TCP 79, which reveals the device type and model to anyone on the network.
+  Detects a Toshiba network printer or multifunction device that answers the finger protocol on TCP 79, whose reply names the device type and model.
 
   This check sends an empty finger query (CR LF) and reports the device when the reply contains "Printer Type: TOSHIBA". Nothing is written or changed on the device.
 cves: []
@@ -46,7 +46,7 @@ steps:
     code: |
       let t = if r.connected == true && type_of(r.transcript) == "string" { r.transcript } else { "" };
       let ok = ereg("Printer Type: TOSHIBA", t);
-      let m = if ok { eregmatch("TOSHIBA ([0-9A-Za-z-]+)", t) } else { [] };
+      let m = if ok { eregmatch("Printer Type: TOSHIBA ([0-9A-Za-z-]+)", t) } else { [] };
       #{ ok: ok, model: if m.len() > 1 { m[1] } else { "unknown" } }
 
   - id: report
