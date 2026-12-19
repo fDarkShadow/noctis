@@ -11842,6 +11842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xedus-mock
 - xedus/CVE-2004-1646
 
+## xenforo-detect-mock
+- xenforo/xenforo-detect
+
 ## xenon-sqli-mock
 - xenon/viewstory-id-sqli
 

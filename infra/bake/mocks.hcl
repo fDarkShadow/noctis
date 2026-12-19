@@ -3852,6 +3852,7 @@ group "default" {
     "xclassified-mock",
     "xedus-1645-mock",
     "xedus-mock",
+    "xenforo-detect-mock",
     "xenon-sqli-mock",
     "xenserver-dvsc-mock",
     "xerox-docushare-mock",
@@ -38373,6 +38374,15 @@ target "xedus-mock" {
   context    = "../docker/xedus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xedus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenforo-detect-mock" {
+  name       = "xenforo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenforo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenforo-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
