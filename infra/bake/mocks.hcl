@@ -452,6 +452,7 @@ group "default" {
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-gaia-portal-detect-mock",
+    "checkpoint-interspect-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -8015,6 +8016,15 @@ target "checkpoint-gaia-portal-detect-mock" {
   context    = "../docker/checkpoint-gaia-portal-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-gaia-portal-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-interspect-detect-mock" {
+  name       = "checkpoint-interspect-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-interspect-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-interspect-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

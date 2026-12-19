@@ -1,0 +1,10 @@
+---
+- name: "checkpoint-interspect-detect — Check Point InterSpect quarantine page detection"
+  hosts: cpis_detect
+  gather_facts: false
+  vars:
+    cve_id: "checkpoint-interspect-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/checkpoint/checkpoint-interspect-detect.yaml"
+  roles:
+    - common_docker

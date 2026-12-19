@@ -470,6 +470,7 @@
   "checkpoint/checkpoint-fw1-secureremote-detect.yaml": "d476909632a04609f624fd9bbbdb3a75a635cc810c26d5c09d69ef8067167544",
   "checkpoint/checkpoint-fw1-web-auth.yaml": "ec4fc24f1f2fca210d922930a18bb144a9e78e7ddf1158d99775105830077b92",
   "checkpoint/checkpoint-gaia-portal-detect.yaml": "c904125420c2483345b25a48b2267f2a20296b72e2264ee74dbfe05757c7fa57",
+  "checkpoint/checkpoint-interspect-detect.yaml": "a7b0325dce2a5e765eca0b44825c3734350214c23a24a9916fff21f9a38f5aed",
   "checkpoint/checkpoint-open-web-admin.yaml": "a3b7c363a22cbe88fc0c185654d09d9b4f9d452b9b86d08071176d5b8235dc85",
   "checkpoint/secureplatform-detect.yaml": "6b1f6ebc88f8d3889aaf4488347ea6c8aa5b21eb906f3340770b2d976d93bf2f",
   "cherokee/CVE-2009-3902.yaml": "31d26bb28a252257c987ec895ea6ababcb9eac42e2faaee74d5aa6ece2e70bb7",
