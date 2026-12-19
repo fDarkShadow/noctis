@@ -4305,6 +4305,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- hp-smh/CVE-2008-4411
+- hp-smh/CVE-2009-1418
+- hp-smh/CVE-2009-4185
+- hp-smh/CVE-2010-1586
+- hp-smh/CVE-2013-4846
+- hp-smh/hp-smh-6-2-multiple
+- jira/jira-4-1-multiple
+- jira/jira-6-0-5-directory-traversal
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -4352,6 +4360,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
+- openfire/openfire-3-10-2-multiple
+- openfire/openfire-3-6-0a-multiple
+- openfire/openfire-3-6-2-multiple
+- openfire/openfire-3-6-5-multiple
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files

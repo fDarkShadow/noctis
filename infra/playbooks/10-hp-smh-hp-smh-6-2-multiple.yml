@@ -1,0 +1,10 @@
+---
+- name: "hp-smh-6-2-multiple — HP System Management Homepage before 6.2 open redirect and unspecified information disclosure (CVE-2010-3283, CVE-2010-3284, vulnerable version)"
+  hosts: hp_smh_6_2_multiple
+  gather_facts: false
+  vars:
+    cve_id: "hp-smh-6-2-multiple"
+    expected_cves: [CVE-2010-3283, CVE-2010-3284]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-smh/hp-smh-6-2-multiple.yaml"
+  roles:
+    - common_docker

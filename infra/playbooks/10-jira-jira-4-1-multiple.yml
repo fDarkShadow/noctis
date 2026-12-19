@@ -1,0 +1,10 @@
+---
+- name: "jira-4-1-multiple — Atlassian JIRA 3.12 through 4.1 cross-site scripting and administrator code execution (CVE-2010-1164, CVE-2010-1165, vulnerable version)"
+  hosts: jira_4_1_multiple
+  gather_facts: false
+  vars:
+    cve_id: "jira-4-1-multiple"
+    expected_cves: [CVE-2010-1164, CVE-2010-1165]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jira/jira-4-1-multiple.yaml"
+  roles:
+    - common_docker
