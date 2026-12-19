@@ -1251,7 +1251,7 @@
   "general/http-php-backup-files.yaml": "84a2e17b154a8f16743dbb11aa38c4d3647997ba890d459b8338ff76dd8311c0",
   "general/http-security-headers-inventory.yaml": "cfb59258008e037c82021621b07e488597018f8b4458fb90fbc69a0d63ccf59b",
   "general/http-security-headers.yaml": "2565bbdbc23e27c0544b77c92910594a0898cb29b35477dbd6318b0137f9fbd4",
-  "general/http-server-banner.yaml": "f414ebb938e4ba415cd41649b9b2a005e4615c9eb7f411902818fc9f6a53e6bf",
+  "general/http-server-banner.yaml": "4b13fc3551c53d7d7ba77bc91ca5fc1aa29e0756fa6e6ec5024427b355d274d1",
   "general/http-trace-enabled.yaml": "2541e01e5c227d8b937ea18287d0dbbe6e077b5d31446028c45be5e4d9fb6eae",
   "general/https-cookie-missing-secure.yaml": "9a142bd887775f414129f5583257e153633d0b723f14033591b76d6050181285",
   "general/ident-service.yaml": "311635fc549f85dd5e07704feb0dbee341cbe81124a215850c6a2d455bf119a8",
