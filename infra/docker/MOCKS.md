@@ -4672,6 +4672,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyadmin/CVE-2019-19617
 - phpmyadmin/CVE-2019-6798
 - phpmyadmin/CVE-2019-6799
+- phpmyfaq/CVE-2022-3608
+- phpmyfaq/CVE-2022-3754
+- phpmyfaq/CVE-2022-3765
+- phpmyfaq/CVE-2022-3766
+- phpmyfaq/CVE-2022-4407
+- phpmyfaq/CVE-2022-4408
+- phpmyfaq/CVE-2022-4409
+- phpmyfaq/CVE-2023-0880
+- phpmyfaq/CVE-2023-2427
+- phpmyfaq/CVE-2023-2428
+- phpmyfaq/CVE-2023-2429
+- phpmyfaq/CVE-2023-2550
+- phpmyfaq/CVE-2023-2998
+- phpmyfaq/CVE-2023-2999
+- phpmyfaq/CVE-2023-4006
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
