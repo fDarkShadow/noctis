@@ -1,0 +1,10 @@
+---
+- name: "mysql-starttls-detect — MySQL / MariaDB server supports SSL/TLS"
+  hosts: mysql_starttls_detect
+  gather_facts: false
+  vars:
+    cve_id: "mysql-starttls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/mysql-starttls-detect.yaml"
+  roles:
+    - common_docker
