@@ -4005,6 +4005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
 
+## hp-ilo-http-detect-mock
+- hp-ilo/hp-ilo-http-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
@@ -5305,6 +5308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 
+## landesk-management-agent-detect-mock
+- landesk/landesk-management-agent-detect
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 
@@ -6096,6 +6102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mitel-enterprise-manager-detect-mock
 - mitel-em/mitel-enterprise-manager-detect
 
+## mldonkey-http-detect-mock
+- mldonkey/mldonkey-http-detect
+
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
 
@@ -6761,6 +6770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
+
+## nntp-server-detect-mock
+- general/nntp-server-detect
 
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
