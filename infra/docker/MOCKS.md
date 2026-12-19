@@ -4635,6 +4635,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- phpmyadmin/CVE-2017-1000499
+- phpmyadmin/CVE-2018-12581
+- phpmyadmin/CVE-2018-12613
+- phpmyadmin/CVE-2018-15605
+- phpmyadmin/CVE-2018-19968
+- phpmyadmin/CVE-2018-19969
+- phpmyadmin/CVE-2018-19970
+- phpmyadmin/CVE-2018-7260
+- phpmyadmin/CVE-2019-11768
+- phpmyadmin/CVE-2019-12616
+- phpmyadmin/CVE-2019-12922
+- phpmyadmin/CVE-2019-18622
+- phpmyadmin/CVE-2019-19617
+- phpmyadmin/CVE-2019-6798
+- phpmyadmin/CVE-2019-6799
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
