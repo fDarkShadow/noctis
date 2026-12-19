@@ -17,7 +17,7 @@ description: |
   Detects a UPnP device description document served over HTTP.
 
   The test requests the common root-description paths (/rootDesc.xml, /description.xml, /upnp/IGD.xml,
-  /DeviceDescription.xml, /gatedesc.xml, /igd.xml) and reports the first reply that is HTTP 200 and holds the UPnP
+  /DeviceDescription.xml, /gatedesc.xml, /igd.xml) and reports every reply that is HTTP 200 and holds the UPnP
   device namespace and a deviceType element, while a random absent path does not. Manufacturer, model and friendly
   name are quoted from the document. Only GET requests are sent.
 cves: []
