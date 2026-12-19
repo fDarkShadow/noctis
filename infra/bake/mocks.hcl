@@ -292,6 +292,7 @@ group "default" {
     "balero-cms-mock",
     "bamboo-5229-mock",
     "banner-ftp-mock",
+    "banner-mail-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
     "barracuda-waf-detect-mock",
@@ -6699,6 +6700,15 @@ target "banner-ftp-mock" {
   context    = "../docker/banner-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/banner-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "banner-mail-mock" {
+  name       = "banner-mail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/banner-mail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/banner-mail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
