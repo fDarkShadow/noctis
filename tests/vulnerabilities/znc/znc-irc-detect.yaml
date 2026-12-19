@@ -1,0 +1,79 @@
+# ZNC IRC bouncer reachable (IRC port)
+#
+# ZNC is an IRC bouncer. Its IRC listener answers an incomplete USER command with an AUTH notice naming its server
+# "irc.znc.in" and asks for a password. The bouncer should only be reachable by the users it serves.
+#
+# Detection (QoD 70, read-only): send "USER" alone and require the first reply line to be a NOTICE AUTH from
+# irc.znc.in, or to name irc.znc.in together with "Password required". Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_znc_detect.nasl (GPL-2.0-only), IRC branch.
+uid: 8f3a6c52-1d0e-4b7a-a6d4-7e2c9b5f0a13
+name: "ZNC IRC bouncer running"
+description: |
+  Detects a ZNC IRC bouncer on its IRC listener.
+
+  The test sends a bare USER command on a new connection and reports the service when the first reply line is a NOTICE
+  AUTH from irc.znc.in, or contains irc.znc.in and "Password required". Any other reply, or no reply, is not reported.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [znc, irc, bouncer, exposure]
+services: [irc]
+ports: [6667, 6668]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_znc_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: znc
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: znc
+    send: "USER\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: znc
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(reply.response) == "string" { tolower(reply.response) } else { "" };
+      #{ ok: reply.responded == true && (r.contains("irc.znc.in notice auth") || (r.contains("irc.znc.in") && r.contains("password required"))) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ZNC IRC bouncer running"
+        description: "The port answered a bare USER command with a NOTICE AUTH from irc.znc.in: a ZNC IRC bouncer is reachable."
+        remediation: "Restrict the ZNC listener to the users and networks that need it, with a firewall or the listener's access settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply on port {{port}}: {{reply.response}}"
