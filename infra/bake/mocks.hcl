@@ -1337,6 +1337,7 @@ group "default" {
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-php-backup-files-mock",
+    "http-proxy-detect-mock",
     "http-put-delete-mock",
     "http-security-headers-inventory-mock",
     "http-trace-mock",
@@ -16011,6 +16012,15 @@ target "http-php-backup-files-mock" {
   context    = "../docker/http-php-backup-files-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-php-backup-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-proxy-detect-mock" {
+  name       = "http-proxy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-proxy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-proxy-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
