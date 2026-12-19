@@ -1957,6 +1957,7 @@ group "default" {
     "microsoft-iis-7269-mock",
     "microsoft-iis-htr-mock",
     "microsoft-iis-w3who-mock",
+    "microsoft-lync-detect-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
@@ -21473,6 +21474,15 @@ target "microsoft-iis-w3who-mock" {
   context    = "../docker/microsoft-iis-w3who-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-w3who-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-lync-detect-mock" {
+  name       = "microsoft-lync-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-lync-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-lync-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
