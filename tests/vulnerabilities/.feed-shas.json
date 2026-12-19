@@ -1281,6 +1281,7 @@
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
   "general/nfs-world-readable-export.yaml": "94ea87f9bf1eb31b0c29d630e6e9584e6d928b5de22f66ec785dded250b13c05",
   "general/nntp-server-detect.yaml": "6e11926c806bb95d0e509df9a792c6c3d975c97e124a8ddc410fe77aba996d85",
+  "general/nntp-starttls-detect.yaml": "eed4f3b6026437ed93fe90327583192148e4138d95a533c8d121bc0c66ef4c2a",
   "general/ntp-monlist.yaml": "afc76feabcf801d493678dc3a8b2e86a2dbc441797a457f614e8380f6d1bd913",
   "general/obby-service-detect.yaml": "33fb4c818660625fe958923f304eff4d830b5546ee381ebf80de9ca4d970398f",
   "general/pagespeed-admin-pages.yaml": "06595db0e1aca511b42042b485628324724bbfe12fc92d2217c8883bb039951f",
