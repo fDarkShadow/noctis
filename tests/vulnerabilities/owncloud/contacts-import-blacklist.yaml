@@ -9,7 +9,7 @@
 uid: a06cc664-df4e-5784-8d20-3d19831c8ba2
 name: "ownCloud < 4.0.13 / 4.5.8 contacts import blacklist bypass (CVE-2013-1850, CVE-2013-1851)"
 description: |
-  Incomplete upload blacklists in the contacts application (import.php and ajax/uploadimport.php) let a remote authenticated user run PHP code by uploading a .htaccess file, and an incomplete blacklist in lib/migrate.php (user_migrate application) lets a remote authenticated user import arbitrary files into their account. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.13, or 4.5.x before 4.5.8.
+  Incomplete upload blacklists in the contacts application (import.php and ajax/uploadimport.php) let a remote authenticated user run PHP code by uploading a .htaccess file, and, when the user_migrate application is enabled, an incomplete blacklist in lib/migrate.php lets a remote authenticated user import arbitrary files into their account. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.13, or 4.5.x before 4.5.8.
 category: rce
 cves: [CVE-2013-1850, CVE-2013-1851]
 cvss: 6.5
@@ -65,7 +65,7 @@ steps:
       let b = if type_of(page.body) == "string" { page.body } else { "" };
       let lb = tolower(b);
       let out = "";
-      if b.contains("\"installed\"") && b.contains("\"versionstring\"") && b.contains("\"edition\"")
+      if page.status == 200 && b.contains("\"installed\"") && b.contains("\"versionstring\"") && b.contains("\"edition\"")
          && !lb.contains("nextcloud") && !lb.contains("egroupware") {
         let m = eregmatch("\"versionstring\"\\s*:\\s*\"([0-9]+(\\.[0-9]+)+)\"", b);
         if type_of(m) == "array" && m.len() >= 2 {
@@ -87,7 +87,7 @@ steps:
     on_match:
       finding:
         title: "ownCloud announces a vulnerable version (< 4.0.13 / 4.5.8 contacts import blacklist bypass)"
-        description: "Incomplete upload blacklists in the contacts application (import.php and ajax/uploadimport.php) let a remote authenticated user run PHP code by uploading a .htaccess file, and an incomplete blacklist in lib/migrate.php (user_migrate application) lets a remote authenticated user import arbitrary files into their account. The announced version is before 4.0.13, or 4.5.x before 4.5.8."
+        description: "Incomplete upload blacklists in the contacts application (import.php and ajax/uploadimport.php) let a remote authenticated user run PHP code by uploading a .htaccess file, and, when the user_migrate application is enabled, an incomplete blacklist in lib/migrate.php lets a remote authenticated user import arbitrary files into their account. The announced version is before 4.0.13, or 4.5.x before 4.5.8."
         remediation: "Upgrade ownCloud to 4.0.13 / 4.5.8 or later."
         confidence_delta: 0.45
         qod: 70
