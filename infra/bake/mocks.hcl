@@ -3594,6 +3594,7 @@ group "default" {
     "wodwebserver-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
+    "wondercms-detect-mock",
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -36030,6 +36031,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wondercms-detect-mock" {
+  name       = "wondercms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wondercms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wondercms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

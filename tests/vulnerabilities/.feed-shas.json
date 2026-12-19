@@ -3815,6 +3815,7 @@
   "woltlab-burning-board/burning-board-dereferrer-xss.yaml": "39bdfd6e1579778b99424d75505c734cca3b8718452601efce42032dedc1fb90",
   "woltlab-burning-board/hilfsmittel-katid-sqli.yaml": "3c1d11c1fa2d6955bd60691bdf63e69bf0ed5f600a531b7bdb0fa9ed9da156b8",
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
+  "wondercms/wondercms-detect.yaml": "5e9dddcdbbb7d8b00bf118ebd4db6cca479833759d1f1bbee52ae2057aea77f7",
   "wondercms/wondercms-page-lfi.yaml": "715bb50fda5ded245525442931fad29f5ccdeefe8c16986e058feed576b4bfae",
   "wonderdesk/CVE-2012-1788.yaml": "0975318fe28fa3e568fc5472862ba128c8555923003a761a1ca9d4eae7405d9b",
   "wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss.yaml": "d0e5f0df5b0956fe1ac70ff9a41027bac65b095a31a041b3b443e901042b0489",
