@@ -1,0 +1,67 @@
+# rexec service detected (TCP 512)
+#
+# The rexec service (rexecd) runs a command for a client that supplies a user name and password in clear text. It listens on TCP 512.
+#
+# Detection (QoD 70, read-only): send a rexec request whose user name is 260 characters long and report the service when the reply is the too-long error or the Where are you? message.
+#
+# Ported from OpenVAS/Greenbone NASL rexecd.nasl (GPL-2.0-only).
+uid: 1c5d2d24-c4bd-4088-925c-a6c37b646605
+name: "rexec service detected"
+description: |
+  Detects a rexec (remote execution daemon) service on TCP port 512 by its answer to an over-long user name.
+
+  This check sends a rexec request with a 260 character user name, a dummy password and the command id, and reports the service when the reply says the user name is too long or asks Where are you?. The over-long user name is rejected before any authentication takes place. Nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: ["rexec", "rexecd", "r-services", "tcp", "detection"]
+services: [rexec]
+ports: [512]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {sent: false, responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "s"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send
+    action: tcp_send
+    handle: "s"
+    send_hex: "0078787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780078787800696400"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: "s"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.response) == "string" { r.response } else { "" };
+      #{ ok: b.contains("too long") || b.contains("Where are you?"), len: strlen(b) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "rexec service detected"
+        description: "The service on this TCP port rejected an over-long user name with the rexecd error text, which is the behaviour of a rexec daemon. rexec transmits credentials in clear text."
+        remediation: "Disable rexecd and use SSH instead; firewall TCP port 512."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service answered a rexec request with its error text ({{v.len}} bytes)"
