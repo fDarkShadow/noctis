@@ -1,0 +1,10 @@
+---
+- name: "joomla-3-6-5-multiple — Joomla! before 3.6.5 alternative PHP file extensions accepted and Beez3 article access check (CVE-2016-9836, CVE-2016-9837, vulnerable version)"
+  hosts: joomla_3_6_5_multiple
+  gather_facts: false
+  vars:
+    cve_id: "joomla-3-6-5-multiple"
+    expected_cves: [CVE-2016-9836, CVE-2016-9837]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-3-6-5-multiple.yaml"
+  roles:
+    - common_docker
