@@ -3902,6 +3902,7 @@ group "default" {
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
+    "zeeways-cms-detect-mock",
     "zen-cart-loader-lfi-mock",
     "zen-cart-mock",
     "zen-cart-redirect-goto-open-redirect-mock",
@@ -38823,6 +38824,15 @@ target "zeeways-cms-createpdf-file-read-mock" {
   context    = "../docker/zeeways-cms-createpdf-file-read-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeeways-cms-createpdf-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeeways-cms-detect-mock" {
+  name       = "zeeways-cms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeeways-cms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeeways-cms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
