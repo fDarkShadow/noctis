@@ -3749,6 +3749,7 @@
   "vmware/vrealize-automation-detect.yaml": "f845b8f050a9d4cb96b59cf6b60aea165f07d0d29005d336f2c04a9a86c77437",
   "vmware/vrealize-log-insight-detect.yaml": "ad43fe3b27026d92312bb0c16c304a76876df2b9e03ace5421e5e79f78ea1472",
   "vnc/vnc-java-viewer-http-detect.yaml": "1f57bf799a08d3bb27e8fe22df52afea9f5bcf44fd21231193f64136e681f858",
+  "vnc/vnc-server-detect.yaml": "224c4a53fc428a52f86ed6ef4c3bdf7edeadddab3df3e6b30ef0268b8e1414d0",
   "voipnow/voipnow-help-screen-lfi.yaml": "6c819153d8fd9b1a6842eb27f3cbb2670d33c385b902c810be5723dc4d04c9db",
   "vordel/vordel-gateway-manager-traversal.yaml": "831a4c9dbf54003ce940f966946e40e8c19fb7cf581810ce9b79d706d6ca6248",
   "voxtronic-voxlog/voxtronic-voxlog-get-php-file-read.yaml": "9c19eeb8bb03c9d3829b176734ca4da6dd7131fa64a3e90f847b898795282dbf",

@@ -3526,6 +3526,7 @@ group "default" {
     "vmware-vcenter-detect-mock",
     "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
+    "vnc-server-detect-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
@@ -35525,6 +35526,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vnc-server-detect-mock" {
+  name       = "vnc-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "voipnow-mock" {
