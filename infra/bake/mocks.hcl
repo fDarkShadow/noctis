@@ -3212,6 +3212,7 @@ group "default" {
     "struts-debug-mode-mock",
     "struts-docs-mock",
     "struts-mock",
+    "stun-detect-mock",
     "subrion-9120-mock",
     "subversion-mock",
     "sugarcrm-25034-mock",
@@ -32715,6 +32716,14 @@ target "struts-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stun-detect-mock" {
+  name       = "stun-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stun-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stun-detect-mock:${variant}"]
 }
 
 target "subrion-9120-mock" {

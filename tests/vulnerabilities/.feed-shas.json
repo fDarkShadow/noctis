@@ -1312,6 +1312,7 @@
   "general/spark-master-exposed.yaml": "270d69f3e864ed45833cc279d310ee3f1c2e3ad64ab790772c5d5d450337b2d1",
   "general/ssh-default-credentials.yaml": "6a72bc7cbd49c535ec5638a3f520c4de5af2062f5e939477396286daa6205f92",
   "general/ssh-weak-auth.yaml": "f04c2510dbc0de632984da21b86e43549231a08582b8c406b04b66d7bf2bdb2d",
+  "general/stun-detect.yaml": "32b9e355eb8ec67b4b011651c5a5076f7d568e029f88af9d8f91593657b65c52",
   "general/svn-entries-exposed.yaml": "5ee35c67effaa832780de25a135c83f6f038e2b12f69412f0cde335fd1d134dc",
   "general/telnet-exposed.yaml": "bc0722293482944dbaa0128a165f4e725338e05eac09202a2c480f44e56f1667",
   "general/tls-client-cert-required.yaml": "2b034794ea105370ffb4852e738ef9ae6f57c2359e5214939093a0e232d86550",
