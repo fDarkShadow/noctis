@@ -4694,6 +4694,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - otrs/CVE-2022-0473
 - otrs/CVE-2022-0475
 - otrs/CVE-2022-1004
+- otrs/CVE-2022-32739
+- otrs/CVE-2022-32740
+- otrs/CVE-2022-32741
+- otrs/CVE-2022-3501
+- otrs/CVE-2022-39049
+- otrs/CVE-2022-39050
+- otrs/CVE-2022-39051
+- otrs/CVE-2022-39052
+- otrs/CVE-2023-2534
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304
