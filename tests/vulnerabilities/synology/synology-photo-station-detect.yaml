@@ -1,0 +1,93 @@
+# Synology Photo Station detection — no CVE
+#
+# Synology Photo Station (photo sharing package of DiskStation Manager) serves its login page under /photo/. The
+# page is titled "Photo Station <major version>" (or carries a "Synology Photo Station <major version>" meta
+# content) and loads the webapi/auth.php authentication API.
+#
+# Detection (QoD 70, read-only): GET /photo/ must answer 2xx with one of the two version markers and the
+# "webapi/auth.php" reference. Control: a random absent path must not carry the same markers (a server that
+# answers every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT gb_synology_photo_station_detect.nasl (GPL-2.0-only);
+# improvements: a 2xx requirement and an absent-path control request.
+uid: a04d86f9-cf94-4af0-9f6f-ec319ff023e6
+name: "Synology Photo Station detected"
+description: |
+  Synology Photo Station, the photo sharing package of Synology DiskStation, is reachable from the scanner. Its
+  /photo/ login page names the product and its major version and loads the webapi/auth.php API, which shows that
+  the package is exposed to this network.
+
+  The test sends one GET request for /photo/ and reports the product when the reply is a 2xx page carrying a
+  "Photo Station <digit>" title or "Synology Photo Station <digit>" meta content together with a reference to
+  webapi/auth.php, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [synology, photo-station, nas, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.synology.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/photo/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let pat = "<title>(Synology )?Photo Station [0-9]</title>|content=\"Synology Photo Station [0-9]";
+      #{ ok: r.status >= 200 && r.status < 300 && ereg(pat, b) && b.contains("webapi/auth.php") && ctl.status > 0 && !ereg(pat, c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Synology Photo Station detected"
+        description: "GET /photo/ returned the Synology Photo Station login page, while a random absent path did not: the Photo Station package is reachable."
+        remediation: "Restrict access to Photo Station to the networks that need it and keep the package updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /photo/ on port {{port}} returned a Photo Station page referencing webapi/auth.php; a random absent path did not"
+      stop: true

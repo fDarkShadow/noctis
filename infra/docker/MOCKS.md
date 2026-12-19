@@ -8535,6 +8535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quickshare-mock
 - quickshare/CVE-2010-3488
 
+## quicksilver-forums-detect-mock
+- quicksilver-forums/quicksilver-forums-detect
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
@@ -9879,6 +9882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
 
+## synology-photo-station-detect-mock
+- synology/synology-photo-station-detect
+
 ## syntax-desktop-mock
 - syntax-desktop/CVE-2009-0448
 
@@ -10510,6 +10516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
 
+## vanderbilt-ip-camera-detect-mock
+- vanderbilt/vanderbilt-ip-camera-detect
+
 ## vanilla-forum-lfi-mock
 - vanilla/vanilla-forum-p-local-file-inclusion
 
@@ -10668,6 +10677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
+
+## vmware-nsx-detect-mock
+- vmware-nsx/vmware-nsx-detect
 
 ## vnc-mock
 - general/vnc-no-auth
@@ -12243,6 +12255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-pk5001z-telnet-mock
 - zyxel/CVE-2016-10401
+
+## zyxel-router-http-detect-mock
+- zyxel/zyxel-router-http-detect
 
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571

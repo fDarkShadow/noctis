@@ -2777,6 +2777,7 @@ group "default" {
     "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
+    "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
@@ -3209,6 +3210,7 @@ group "default" {
     "synology-9553-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
+    "synology-photo-station-detect-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
@@ -3412,6 +3414,7 @@ group "default" {
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbexperience-sortorder-xss-mock",
@@ -3464,6 +3467,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vmware-nsx-default-credentials-mock",
+    "vmware-nsx-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -3982,6 +3986,7 @@ group "default" {
     "zyxel-nbg6716-mock",
     "zyxel-nsa310-ftp-mock",
     "zyxel-pk5001z-telnet-mock",
+    "zyxel-router-http-detect-mock",
     "zyxel-zynos-telnet-mock",
     "zyxel-zywall-default-mock",
   ]
@@ -28771,6 +28776,15 @@ target "quickshare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quicksilver-forums-detect-mock" {
+  name       = "quicksilver-forums-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksilver-forums-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksilver-forums-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quicksilver-forums-mock" {
   name       = "quicksilver-forums-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32623,6 +32637,15 @@ target "synology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-photo-station-detect-mock" {
+  name       = "synology-photo-station-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-photo-station-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-photo-station-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syntax-desktop-mock" {
   name       = "syntax-desktop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34444,6 +34467,15 @@ target "vanderbilt-chklogin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vanderbilt-ip-camera-detect-mock" {
+  name       = "vanderbilt-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanderbilt-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanderbilt-ip-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vanilla-forum-lfi-mock" {
   name       = "vanilla-forum-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34906,6 +34938,15 @@ target "vmware-nsx-default-credentials-mock" {
   context    = "../docker/vmware-nsx-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-nsx-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-nsx-detect-mock" {
+  name       = "vmware-nsx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-nsx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-nsx-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39558,6 +39599,15 @@ target "zyxel-pk5001z-telnet-mock" {
   context    = "../docker/zyxel-pk5001z-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-pk5001z-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-router-http-detect-mock" {
+  name       = "zyxel-router-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-router-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-router-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
