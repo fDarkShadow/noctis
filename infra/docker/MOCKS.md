@@ -5834,6 +5834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-epo-console-mock
 - mcafee-epo/epo-console-detect
 
+## mcafee-intrushield-console-mock
+- mcafee-intrushield/mcafee-intrushield-console-detect
+
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect
 
@@ -11006,6 +11009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
 
+## webnms-framework-detect-mock
+- webnms/webnms-framework-detect
+
 ## webnms-mock
 - webnms/CVE-2016-6601
 
@@ -12270,6 +12276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
+
+## zyxel-nas-http-detect-mock
+- zyxel/zyxel-nas-http-detect
 
 ## zyxel-nbg6716-mock
 - zyxel/zyxel-nbg6716-ozkerz-command-injection
