@@ -275,6 +275,7 @@ group "default" {
     "axis-devices-default-credentials-mock",
     "axis-devices-detection-mock",
     "axis2-mock",
+    "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
@@ -1730,6 +1731,7 @@ group "default" {
     "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
+    "lcdproc-detect-mock",
     "ldap-mock",
     "ldap-ntds-info-mock",
     "ldap-null-base-mock",
@@ -1980,6 +1982,7 @@ group "default" {
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
+    "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -2197,6 +2200,7 @@ group "default" {
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nntp-server-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
@@ -3245,6 +3249,7 @@ group "default" {
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcpbx-detect-mock",
     "tcpbx-lang-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
@@ -3361,6 +3366,7 @@ group "default" {
     "tp-link-config-bin-disclosure-mock",
     "tp-link-ip-camera-mock",
     "tp-link-mock",
+    "tp-link-router-http-detect-mock",
     "tp-link-wireless-ap-detect-mock",
     "tp-link-wr841n-mock",
     "tplink-megapixel-web-mock",
@@ -3417,6 +3423,7 @@ group "default" {
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
+    "uddi-http-detect-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
     "uebimiau-session-listing-mock",
@@ -6462,6 +6469,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis2-web-services-detect-mock" {
+  name       = "axis2-web-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-web-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-web-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19461,6 +19477,15 @@ target "lasernet-cms-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lcdproc-detect-mock" {
+  name       = "lcdproc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lcdproc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lcdproc-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ldap-mock" {
   name       = "ldap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21693,6 +21718,15 @@ target "mitel-enterprise-manager-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mldonkey-http-detect-mock" {
+  name       = "mldonkey-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mldonkey-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mldonkey-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mldonkey-mock" {
   name       = "mldonkey-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23624,6 +23658,15 @@ target "niteserver-ftp-mock" {
   context    = "../docker/niteserver-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nntp-server-detect-mock" {
+  name       = "nntp-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32987,6 +33030,15 @@ target "tcexam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tcpbx-detect-mock" {
+  name       = "tcpbx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcpbx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcpbx-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tcpbx-lang-mock" {
   name       = "tcpbx-lang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34026,6 +34078,15 @@ target "tp-link-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tp-link-router-http-detect-mock" {
+  name       = "tp-link-router-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-router-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-router-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tp-link-wireless-ap-detect-mock" {
   name       = "tp-link-wireless-ap-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34527,6 +34588,15 @@ target "ubiquiti-unifi-video-default-mock" {
   context    = "../docker/ubiquiti-unifi-video-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ubiquiti-unifi-video-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uddi-http-detect-mock" {
+  name       = "uddi-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uddi-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uddi-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "lcdproc-detect — LCDproc server (LCDd) running"
+  hosts: lcdproc_detect
+  gather_facts: false
+  vars:
+    cve_id: "lcdproc-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lcdproc/lcdproc-detect.yaml"
+  roles:
+    - common_docker
