@@ -38,7 +38,7 @@ steps:
     port: "{{port}}"
     read_banner: false
     timeout_secs: 8
-    # searchRequest (messageID 1), base "", wholeSubtree, filter present(objectClass), no attributes
+    # searchRequest (messageID 1), base "", baseObject, filter present(objectClass), no attributes
     send_hex: "3025020101632004000a01000a0100020100020100010100870b6f626a656374436c6173733000"
     store_as: r
 
@@ -63,7 +63,7 @@ steps:
           }
         }
       }
-      #{ ok: stridx(h, hexstr("Sun-Directory-Server/")) >= 0, version: ver }
+      #{ ok: stridx(h, hexstr("Sun-Directory-Server/")) >= 0, version: if ver == "" { "unknown" } else { ver } }
 
   - id: report
     action: match
@@ -73,9 +73,9 @@ steps:
     on_match:
       finding:
         title: "Sun Java System Directory Server detected (LDAP)"
-        description: "The LDAP service on port {{port}} identifies itself as Sun Java System Directory Server (version {{v.version}})."
+        description: "The LDAP service on port {{port}} identifies itself as Sun Java System Directory Server (version: {{v.version}})."
         remediation: "Restrict anonymous LDAP access to the root DSE and limit the directory port to the hosts that need it."
         confidence_delta: 0.40
         qod: 70
-        evidence: "Anonymous LDAP search on the empty base returned Sun-Directory-Server/{{v.version}}"
+        evidence: "Anonymous LDAP search on the empty base returned the Sun-Directory-Server vendor string, version: {{v.version}}"
       stop: true
