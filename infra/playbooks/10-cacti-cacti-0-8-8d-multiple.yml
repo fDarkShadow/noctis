@@ -1,0 +1,10 @@
+---
+- name: "cacti-0-8-8d-multiple — Cacti before 0.8.8d XSS and SQL injection (CVE-2015-2665, CVE-2015-2967, CVE-2015-4342, CVE-2015-4454, vulnerable version)"
+  hosts: cacti_0_8_8d_multiple
+  gather_facts: false
+  vars:
+    cve_id: "cacti-0-8-8d-multiple"
+    expected_cves: ["CVE-2015-2665", "CVE-2015-2967", "CVE-2015-4342", "CVE-2015-4454"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cacti/cacti-0-8-8d-multiple.yaml"
+  roles:
+    - common_docker

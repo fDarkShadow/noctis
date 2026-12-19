@@ -1,0 +1,10 @@
+---
+- name: "cacti-0-8-7b-multiple — Cacti before 0.8.7b and 0.8.6k multiple vulnerabilities (vulnerable version)"
+  hosts: cacti_0_8_7b_multiple
+  gather_facts: false
+  vars:
+    cve_id: "cacti-0-8-7b-multiple"
+    expected_cves: ["CVE-2008-0783", "CVE-2008-0784", "CVE-2008-0785", "CVE-2008-0786"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cacti/cacti-0-8-7b-multiple.yaml"
+  roles:
+    - common_docker

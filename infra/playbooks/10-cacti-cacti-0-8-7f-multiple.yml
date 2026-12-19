@@ -1,0 +1,10 @@
+---
+- name: "cacti-0-8-7f-multiple — Cacti before 0.8.7f XSS and command execution (CVE-2010-1644, CVE-2010-1645, vulnerable version)"
+  hosts: cacti_0_8_7f_multiple
+  gather_facts: false
+  vars:
+    cve_id: "cacti-0-8-7f-multiple"
+    expected_cves: ["CVE-2010-1644", "CVE-2010-1645"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cacti/cacti-0-8-7f-multiple.yaml"
+  roles:
+    - common_docker
