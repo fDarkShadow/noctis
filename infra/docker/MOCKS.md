@@ -10678,6 +10678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
 
+## vmware-nsx-detect-mock
+- vmware-nsx/vmware-nsx-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 
