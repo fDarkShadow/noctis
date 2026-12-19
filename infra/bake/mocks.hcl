@@ -3985,6 +3985,7 @@ group "default" {
     "zyxel-4473-mock",
     "zyxel-9054-mock",
     "zyxel-nas-29973-mock",
+    "zyxel-nas-http-detect-mock",
     "zyxel-nbg6716-mock",
     "zyxel-nsa310-ftp-mock",
     "zyxel-pk5001z-telnet-mock",
@@ -39592,6 +39593,15 @@ target "zyxel-nas-29973-mock" {
   context    = "../docker/zyxel-nas-29973-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-nas-29973-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-nas-http-detect-mock" {
+  name       = "zyxel-nas-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-nas-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-nas-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4255,6 +4255,7 @@
   "zyxel/zywall-default-password.yaml": "0540f0597bb1e86c4060143ef1022aeb8ab547aa640005e41c7b4863bf690db2",
   "zyxel/zyxel-export-log-file-read.yaml": "4c7d8f649e45fb98117f4e2deb9a2be607c7d40a52bd8934c6f00f60ddefd6bf",
   "zyxel/zyxel-nas-favicon-auth-bypass.yaml": "19181ac9231a0dd94e26bc05e7b8289025926736c3158b4d9c484b0148309ae9",
+  "zyxel/zyxel-nas-http-detect.yaml": "884f5de63e993fa0f17dc2f8fa59b3f7a5956ddc6b0eaf9042f4b5207012fe56",
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",

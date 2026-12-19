@@ -12253,6 +12253,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
 
+## zyxel-nas-http-detect-mock
+- zyxel/zyxel-nas-http-detect
+
 ## zyxel-nbg6716-mock
 - zyxel/zyxel-nbg6716-ozkerz-command-injection
 
