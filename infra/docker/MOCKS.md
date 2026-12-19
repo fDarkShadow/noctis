@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-web-services-detect-mock
+- axis2/axis2-web-services-detect
+
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
