@@ -1536,6 +1536,7 @@
   "icinga/statusmap-layer-xss.yaml": "80e75630249d0fe6709db65558ae6b5cd263de4e6eaafb7f96ddb45c70e0c079",
   "icingaweb2/CVE-2020-24368.yaml": "45e60966ed97bed45726a566e588429a9b9f62f172f3c9342bf3eb9cad265d40",
   "icingaweb2/CVE-2022-24716.yaml": "42c1c3cfaa60e154ad7a2b8e7d8f2b4f3dff6b04743c7b98114fa066f92e3ea2",
+  "icingaweb2/icingaweb2-http-detect.yaml": "1b76a168257a82348ead8fa74f3675f998635b671bd38ced1ddeb53cacd82fc9",
   "icy-phoenix/icy-phoenix-index-query-xss.yaml": "79bbfc4159e3da70ddcb765bce7f3629b637987a01aed0c33fcc938eccd714dc",
   "idealbb/CVE-2004-2207.yaml": "10d882ee849d15eed1cf93d86cb1abb8ec9887c1f14fda5fb17fc4ca0c852013",
   "idealbb/CVE-2004-2208.yaml": "511052974f385fa85b1ecbb72403fdbaeea5428d44ec6da916dd17aa0d3948db",

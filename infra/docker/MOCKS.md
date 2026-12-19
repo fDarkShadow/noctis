@@ -4279,6 +4279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icingaweb2-24368-mock
 - icingaweb2/CVE-2020-24368
 
+## icingaweb2-http-detect-mock
+- icingaweb2/icingaweb2-http-detect
+
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 

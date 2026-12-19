@@ -1,0 +1,126 @@
+# Icinga Web 2 login page detected (no CVE)
+#
+# The Icinga Web 2 login page (/authentication/login) carries an "Icinga Web 2 Login" title, an "Icinga Web 2 \u00a9" copyright line and a "var icinga = new Icinga" initialisation. The request sends the _chc=1 cookie that the interface sets once its JavaScript check has passed.
+#
+# Detection (QoD 70, read-only): GET /authentication/login, /icinga/authentication/login, /icingaweb2/authentication/login -- the first path answering HTTP 200 with the product markers
+# ("<title>Icinga Web 2 Login", "Icinga Web 2 &copy;" or "var icinga = new Icinga") is reported. Control: a random absent path must not carry the markers (a server answering every
+# path with the page is not reported). Nothing is sent but 4 GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL sw_icingaweb2_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request; the version is not extracted.
+uid: d96285b8-4b1f-4d19-824a-da2fd85f816a
+name: "Icinga Web 2 login page detected"
+description: |
+  Detects the web interface of Icinga Web 2.
+
+  This check requests /authentication/login, /icinga/authentication/login, /icingaweb2/authentication/login and reports the product when a reply is HTTP 200 and carries "<title>Icinga Web 2 Login", "Icinga Web 2 &copy;" or "var icinga = new Icinga", while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["icinga", "icingaweb2", "monitoring", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/authentication/login"
+    port: "{{port}}"
+    tls_insecure: true
+    headers:
+      Cookie: "_chc=1"
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/icinga/authentication/login"
+    port: "{{port}}"
+    tls_insecure: true
+    headers:
+      Cookie: "_chc=1"
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/icingaweb2/authentication/login"
+    port: "{{port}}"
+    tls_insecure: true
+    headers:
+      Cookie: "_chc=1"
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    headers:
+      Cookie: "_chc=1"
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(r) {
+        if r.status != 200 { return false; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+        return b.contains("<title>Icinga Web 2 Login") || b.contains("Icinga Web 2 &copy;") || b.contains("var icinga = new Icinga");
+      }
+      #{ ok: (hit(r0) || hit(r1) || hit(r2)) && ctl.status > 0 && !hit(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Icinga Web 2 login page detected"
+        description: "A probed path (/authentication/login, /icinga/authentication/login, /icingaweb2/authentication/login) returned the Icinga Web 2 login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /authentication/login, /icinga/authentication/login, /icingaweb2/authentication/login returned HTTP 200 with the Icinga Web 2 login markers; a random absent path did not"
+      stop: true
