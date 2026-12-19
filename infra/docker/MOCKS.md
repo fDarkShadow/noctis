@@ -8535,6 +8535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quickshare-mock
 - quickshare/CVE-2010-3488
 
+## quicksilver-forums-detect-mock
+- quicksilver-forums/quicksilver-forums-detect
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
@@ -9879,6 +9882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
 
+## synology-photo-station-detect-mock
+- synology/synology-photo-station-detect
+
 ## syntax-desktop-mock
 - syntax-desktop/CVE-2009-0448
 
@@ -10674,6 +10680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
+
+## vmware-nsx-detect-mock
+- vmware-nsx/vmware-nsx-detect
 
 ## vnc-mock
 - general/vnc-no-auth
@@ -11814,6 +11823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wso2-carbon-detect-mock
+- wso2/wso2-carbon-detect
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782

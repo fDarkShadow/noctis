@@ -2777,6 +2777,7 @@ group "default" {
     "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
+    "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
@@ -3209,6 +3210,7 @@ group "default" {
     "synology-9553-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
+    "synology-photo-station-detect-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
@@ -3466,6 +3468,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vmware-nsx-default-credentials-mock",
+    "vmware-nsx-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -3843,6 +3846,7 @@ group "default" {
     "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
+    "wso2-carbon-detect-mock",
     "wu-imapd-1782-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -28773,6 +28777,15 @@ target "quickshare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quicksilver-forums-detect-mock" {
+  name       = "quicksilver-forums-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksilver-forums-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksilver-forums-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quicksilver-forums-mock" {
   name       = "quicksilver-forums-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32625,6 +32638,15 @@ target "synology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-photo-station-detect-mock" {
+  name       = "synology-photo-station-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-photo-station-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-photo-station-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syntax-desktop-mock" {
   name       = "syntax-desktop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34926,6 +34948,15 @@ target "vmware-nsx-default-credentials-mock" {
   context    = "../docker/vmware-nsx-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-nsx-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-nsx-detect-mock" {
+  name       = "vmware-nsx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-nsx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-nsx-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38313,6 +38344,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-carbon-detect-mock" {
+  name       = "wso2-carbon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-carbon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-carbon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
