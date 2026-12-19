@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-3-xss — MantisBT before 1.2.3 cross-site scripting (CVE-2010-3303, CVE-2010-3763) (vulnerable version)"
+  hosts: mantis_1_2_3_xss
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-3-xss"
+    expected_cves: ["CVE-2010-3303", "CVE-2010-3763"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-3-xss.yaml"
+  roles:
+    - common_docker
