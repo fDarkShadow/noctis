@@ -1,0 +1,10 @@
+---
+- name: "trend-micro-iwsva-detect — Trend Micro InterScan Web Security Virtual Appliance logon page detection"
+  hosts: iwsvadet_detect
+  gather_facts: false
+  vars:
+    cve_id: "trend-micro-iwsva-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trend-micro-iwsva/trend-micro-iwsva-detect.yaml"
+  roles:
+    - common_docker

@@ -3329,6 +3329,7 @@ group "default" {
     "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
+    "trend-iwsva-detect-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trend-scanmail-databases-mock",
@@ -3557,6 +3558,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsup-gold-detect-mock",
@@ -33659,6 +33661,15 @@ target "traq-plugin-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trend-iwsva-detect-mock" {
+  name       = "trend-iwsva-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-iwsva-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-iwsva-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trend-micro-iwsva-mock" {
   name       = "trend-micro-iwsva-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35701,6 +35712,15 @@ target "webwasher-mock" {
   context    = "../docker/webwasher-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wedgeos-management-console-detect-mock" {
+  name       = "wedgeos-management-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wedgeos-management-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wedgeos-management-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
