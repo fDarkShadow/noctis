@@ -5441,7 +5441,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-calendar/CVE-2018-18872
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
-- wordpress-cmp-comming-soon-maintenance/CVE-2022-0188
+- wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-code-snippets/CVE-2020-8417
 - wordpress-code-snippets/CVE-2021-25008
 - wordpress-code-snippets/CVE-2022-25617
