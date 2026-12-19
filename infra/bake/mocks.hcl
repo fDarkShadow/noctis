@@ -3954,6 +3954,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
+    "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
     "xuezhuli-filesharing-web-detect-mock",
@@ -39371,6 +39372,14 @@ target "xrms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtel-detect-mock" {
+  name       = "xtel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtel-detect-mock:${variant}"]
 }
 
 target "xtreamerpro-traversal-mock" {

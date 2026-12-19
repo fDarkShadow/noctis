@@ -1,0 +1,102 @@
+# xtel (xteld) service detection (TCP 1313, no CVE)
+#
+# xteld is the server side of the xtel Minitel/Videotex gateway. It speaks a small length-prefixed protocol on TCP 1313:
+# the client opens with a 0x06 length byte, a client name and a 0x82 terminator; the daemon then lists the services it
+# authorises as pairs of frames (one length byte + text each), the client acknowledging every frame with 0x83 / 0x82.
+#
+# Detection (QoD 70, read-only): send that opening frame, then read the first frame (length byte + text), acknowledge
+# it with 0x83 and read the second frame. A reply whose first byte is a length other than 0x82 (end of list), and where
+# both frames carry exactly the announced number of bytes, is an xteld listing its services. A daemon that offers no
+# service answers 0x82 at once and is not reported. Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL xtel_detect.nasl (GPL-2.0-only);
+# improvement: the frame lengths of both replies are validated, so an echoing service is not reported.
+uid: 0e99fa70-d293-4702-b606-48339770a3db
+name: "xteld service detection"
+description: |
+  An xtel Minitel gateway daemon (xteld) is listening on the TCP port and listing its authorised services.
+
+  This check sends the xtel opening frame, reads the first service frame, acknowledges it and reads the second one. It reports xteld when both frames are well formed (a length byte followed by exactly that many bytes). Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [xtel, xteld, minitel, videotex, exposure, detection]
+services: [xtel]
+ports: [1313]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-o
+    action: set_var
+    var_name: o
+    var_value: {connected: false}
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: xt
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: o
+
+  - id: hello
+    action: tcp_send
+    handle: xt
+    condition: "o.connected == true"
+    send_hex: "064e4f4354495382"
+    timeout_secs: 5
+    store_as: a
+
+  - id: parse-a
+    action: script
+    store_as: pa
+    code: |
+      let h = if type_of(a.response_hex) == "string" { a.response_hex } else { "" };
+      let l = if strlen(h) >= 2 { u8(substr(h, 0, 1)) } else { 0 };
+      #{ len: l, ok: l > 0 && l != 130 && strlen(h) == 2 + 2 * l }
+
+  - id: ack
+    action: tcp_send
+    handle: xt
+    condition: "pa.ok"
+    send_hex: "83"
+    timeout_secs: 5
+    store_as: b
+
+  - id: close
+    action: tcp_close
+    handle: xt
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(b.response_hex) == "string" { b.response_hex } else { "" };
+      let l = if strlen(h) >= 2 { u8(substr(h, 0, 1)) } else { 0 };
+      #{ ok: pa.ok && l > 0 && l != 130 && strlen(h) == 2 + 2 * l }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "xteld service detection"
+        description: "The TCP service answered the xtel opening frame with a well-formed list of authorised services: an xtel Minitel gateway daemon is reachable."
+        remediation: "Restrict the xteld port to the hosts that need it, or remove the daemon if it is unused."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "First frame (hex): {{a.response_hex}}, second frame (hex): {{b.response_hex}}"
+      stop: true
