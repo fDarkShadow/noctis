@@ -1,0 +1,10 @@
+---
+- name: "vrealize-log-insight-detect — VMware vRealize Log Insight web interface detection"
+  hosts: vrli_detect
+  gather_facts: false
+  vars:
+    cve_id: "vrealize-log-insight-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vmware/vrealize-log-insight-detect.yaml"
+  roles:
+    - common_docker

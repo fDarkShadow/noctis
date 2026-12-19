@@ -3477,6 +3477,7 @@ group "default" {
     "vpasswd-cgi-mock",
     "vpet-engine-mock",
     "vrealize-automation-detect-mock",
+    "vrealize-log-insight-detect-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -35029,6 +35030,15 @@ target "vrealize-automation-detect-mock" {
   context    = "../docker/vrealize-automation-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vrealize-automation-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vrealize-log-insight-detect-mock" {
+  name       = "vrealize-log-insight-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vrealize-log-insight-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vrealize-log-insight-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

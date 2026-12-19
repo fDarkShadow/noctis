@@ -10708,6 +10708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect
 
+## vrealize-log-insight-detect-mock
+- vmware/vrealize-log-insight-detect
+
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
