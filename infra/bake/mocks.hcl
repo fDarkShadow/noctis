@@ -1240,6 +1240,7 @@ group "default" {
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
+    "guppy-3156-mock",
     "gw-security-camera-default-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
@@ -15120,6 +15121,15 @@ target "guppy-2853-mock" {
   context    = "../docker/guppy-2853-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/guppy-2853-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "guppy-3156-mock" {
+  name       = "guppy-3156-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-3156-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-3156-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
