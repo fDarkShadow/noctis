@@ -1343,6 +1343,7 @@ group "default" {
     "huawei-vrp-http-detect-mock",
     "huawei-vrp-telnet-mock",
     "hudson-autodiscovery-detect-mock",
+    "hudson-ci-detect-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -2368,6 +2369,7 @@ group "default" {
     "oracle-application-testing-suite-detect-mock",
     "oracle-ats-mock",
     "oracle-ebs-mock",
+    "oracle-enterprise-manager-mock",
     "oracle-forms-mock",
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
@@ -2437,6 +2439,7 @@ group "default" {
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
+    "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
@@ -3034,6 +3037,7 @@ group "default" {
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
+    "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
     "skadate-blogs-xss-mock",
@@ -3211,6 +3215,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "symfony-detect-mock",
     "symphony-retrieve-password-mock",
     "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-detect-mock",
@@ -3256,6 +3261,7 @@ group "default" {
     "telepark-wiki-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
+    "telesquare-sdt-cs3b1-detect-mock",
     "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
@@ -3365,6 +3371,7 @@ group "default" {
     "trend-micro-iwss-console-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
+    "trend-micro-tmcm-mock",
     "trend-scanmail-databases-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -3865,6 +3872,7 @@ group "default" {
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wso2-carbon-detect-mock",
+    "wsus-admin-console-detect-mock",
     "wu-imapd-1782-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -3979,6 +3987,7 @@ group "default" {
     "zkbiosecurity-tomcat-manager-mock",
     "zksoftware-webserver-mock",
     "zml-cgi-mock",
+    "znc-irc-detect-mock",
     "znc-web-detect-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
@@ -15995,6 +16004,15 @@ target "hudson-autodiscovery-detect-mock" {
   tags       = ["noctis/hudson-autodiscovery-detect-mock:${variant}"]
 }
 
+target "hudson-ci-detect-mock" {
+  name       = "hudson-ci-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hudson-ci-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hudson-ci-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hudson-groovy-console-mock" {
   name       = "hudson-groovy-console-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25144,6 +25162,15 @@ target "oracle-ebs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-enterprise-manager-mock" {
+  name       = "oracle-enterprise-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-enterprise-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-enterprise-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-forms-mock" {
   name       = "oracle-forms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25760,6 +25787,15 @@ target "p1-wimax-modem-login-mock" {
   context    = "../docker/p1-wimax-modem-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/p1-wimax-modem-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "packeteer-packetshaper-detect-mock" {
+  name       = "packeteer-packetshaper-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/packeteer-packetshaper-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/packeteer-packetshaper-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31087,6 +31123,15 @@ target "sitescope-1726-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitescope-admin-server-mock" {
+  name       = "sitescope-admin-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitescope-admin-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitescope-admin-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitescope-mgmt-mock" {
   name       = "sitescope-mgmt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32666,6 +32711,15 @@ target "symantec-web-security-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "symfony-detect-mock" {
+  name       = "symfony-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symfony-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symfony-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "symphony-retrieve-password-mock" {
   name       = "symphony-retrieve-password-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33066,6 +33120,15 @@ target "teles-voip-default-credentials-mock" {
   context    = "../docker/teles-voip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teles-voip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telesquare-sdt-cs3b1-detect-mock" {
+  name       = "telesquare-sdt-cs3b1-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telesquare-sdt-cs3b1-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telesquare-sdt-cs3b1-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34044,6 +34107,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-tmcm-mock" {
+  name       = "trend-micro-tmcm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-tmcm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-tmcm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38537,6 +38609,15 @@ target "wso2-carbon-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wsus-admin-console-detect-mock" {
+  name       = "wsus-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wsus-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wsus-admin-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wu-imapd-1782-mock" {
   name       = "wu-imapd-1782-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39557,6 +39638,15 @@ target "zml-cgi-mock" {
   context    = "../docker/zml-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zml-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "znc-irc-detect-mock" {
+  name       = "znc-irc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/znc-irc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/znc-irc-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

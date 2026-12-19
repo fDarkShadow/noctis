@@ -1,0 +1,10 @@
+---
+- name: "oracle-enterprise-manager-console-detect — Oracle Enterprise Manager web console detection"
+  hosts: oem_detect
+  gather_facts: false
+  vars:
+    cve_id: "oracle-enterprise-manager-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-enterprise-manager/oracle-enterprise-manager-console-detect.yaml"
+  roles:
+    - common_docker

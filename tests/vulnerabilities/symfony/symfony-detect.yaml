@@ -1,0 +1,116 @@
+# Symfony PHP framework detection — no CVE
+#
+# A Symfony application in development mode serves a welcome page ("Welcome to Symfony <version>") or the
+# documentation landing page of the default skeleton from its root, and exposes the web profiler under
+# /_profiler/latest, a page titled "Symfony Profiler".
+#
+# Detection (QoD 70, read-only): GET / (any status code) must carry the Symfony welcome heading or a "Symfony Docs"
+# link; otherwise GET /_profiler/latest must answer 200 with the "Symfony Profiler" title. Control: the profiler page
+# must not be served for a random absent path (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT gb_symfony_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control on the profiler branch; the version is read from the welcome heading only.
+uid: 639ddf48-c3eb-4d4a-a745-5609c561d99c
+name: "Symfony framework detected"
+description: |
+  A web application built on the Symfony PHP framework is reachable from the scanner. The root page shows the
+  default Symfony welcome page or the Symfony documentation link, or the web profiler page is served, which
+  identifies the framework and often shows that the application runs in development mode.
+
+  The test sends one GET request for / and reports the framework when the page carries the Symfony welcome heading
+  or a "Symfony Docs" link. When it does not, one GET request for /_profiler/latest is sent and the framework is
+  reported when the reply is a 200 page titled "Symfony Profiler" while a request for a random absent path is not.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [symfony, php, framework, profiler, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://symfony.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: ""}
+
+  - id: init-prof
+    action: set_var
+    var_name: prof
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: root-page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: profiler
+    action: http_request
+    method: GET
+    path: "/_profiler/latest"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: prof
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rb = if type_of(root.body) == "string" { root.body } else { "" };
+      let pb = if type_of(prof.body) == "string" { prof.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let wp = "<h1><(span|small)>Welcome to</(span|small)> Symfony( | <span class=\"version\">)[0-9.]+(</span>)?</h1>";
+      let dp = ">Symfony</span>\\s*Docs";
+      let pp = "<title>Symfony Profiler</title>|https?://(www\\.)?symfony\\.com/search";
+      let ver = eregmatch("Symfony( | <span class=\"version\">)([0-9.]+)(</span>)?</h1>", rb);
+      let welcome = ereg(wp, rb) || ereg(dp, rb);
+      let profiler = prof.status == 200 && ereg(pp, pb) && ctl.status > 0 && !ereg(pp, cb);
+      let how = if welcome { "root page" } else if profiler { "profiler page" } else { "" };
+      #{ ok: welcome || profiler, how: how, version: if welcome && ver.len() > 2 { ver[2] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Symfony framework detected"
+        description: "The Symfony {{v.how}} was served: a Symfony application is reachable."
+        remediation: "Do not expose the Symfony welcome page and the web profiler outside development; restrict the application to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Symfony detected on port {{port}} via the {{v.how}} (version: {{v.version}})"
+      stop: true

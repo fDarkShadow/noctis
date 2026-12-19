@@ -1,0 +1,64 @@
+# SiteScope web administration server detection (no CVE)
+#
+# The SiteScope administration web server (default port 2525) answers an unauthenticated request for / with
+# HTTP 401 and a Basic authentication challenge for the "SiteScope Administrator" realm.
+#
+# Detection (QoD 70, read-only): one GET / must return HTTP 401 whose WWW-Authenticate header is a BASIC challenge
+# naming the realm "SiteScope Administrator". Nothing is sent but that single request, and no credentials.
+#
+# Ported from OpenVAS/Greenbone NASL sitescope_web_admin_server.nasl (GPL-2.0-only);
+# improvement: the challenge is read from the parsed header instead of a substring of the raw reply.
+uid: 39670c0e-ae06-4619-aa24-5eae4481beb6
+name: "SiteScope web administration server detection"
+description: |
+  Detects the SiteScope web administration server through its HTTP Basic authentication challenge.
+
+  This check requests / and reports the product when the reply is HTTP 401 with a WWW-Authenticate header that is a
+  BASIC challenge for the realm "SiteScope Administrator". No credentials are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["sitescope", "hp", "monitoring", "detection"]
+services: [http, https]
+ports: [2525]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.headers.contains("www-authenticate") { r.headers["www-authenticate"] } else { "" };
+      #{ ok: r.status == 401 && h.to_upper().starts_with("BASIC") && h.contains("SiteScope Administrator") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SiteScope web administration server detection"
+        description: "/ answered HTTP 401 with a Basic authentication challenge for the SiteScope Administrator realm: the administration server is reachable."
+        remediation: "Restrict access to the SiteScope administration port to the management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 401 with a BASIC challenge for the SiteScope Administrator realm"
+      stop: true

@@ -4155,6 +4155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hudson-autodiscovery-detect-mock
 - hudson/hudson-autodiscovery-detect
 
+## hudson-ci-detect-mock
+- hudson/hudson-ci-detect
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
@@ -7287,6 +7290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
 
+## oracle-enterprise-manager-mock
+- oracle-enterprise-manager/oracle-enterprise-manager-console-detect
+
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
@@ -7495,6 +7501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
+
+## packeteer-packetshaper-detect-mock
+- packeteer/packeteer-packetshaper-login-detect
 
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
@@ -9338,6 +9347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
 
+## sitescope-admin-server-mock
+- hp-sitescope/sitescope-admin-server-detect
+
 ## sitescope-mgmt-mock
 - hp-sitescope/sitescope-management-server-exposed
 
@@ -9884,6 +9896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## symfony-detect-mock
+- symfony/symfony-detect
+
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
 
@@ -10026,6 +10041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teles-voip-default-credentials-mock
 - teles/teles-voip-default-credentials
+
+## telesquare-sdt-cs3b1-detect-mock
+- telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-detect
 
 ## telesquare-sdt-cs3b1-systemutil-info-disclosure-mock
 - telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure
@@ -10355,6 +10373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
+
+## trend-micro-tmcm-mock
+- trend-micro-tmcm/trend-micro-tmcm-console-detect
 
 ## trend-scanmail-databases-mock
 - trend-scanmail/scanmail-databases-exposed
@@ -11881,6 +11902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
 
+## wsus-admin-console-detect-mock
+- microsoft-wsus/wsus-admin-console-detect
+
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
 
@@ -12233,6 +12257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
+
+## znc-irc-detect-mock
+- znc/znc-irc-detect
 
 ## znc-web-detect-mock
 - znc/znc-web-detect
