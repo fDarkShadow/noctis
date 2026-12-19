@@ -2999,6 +2999,7 @@
   "rabbitmq/rabbitmq-amqp-detect.yaml": "d31d467c32336c610fb2ff7daf20936a293ebb4be3858d849fae4fa4e8cd6957",
   "rabbitmq/rabbitmq-http-detect.yaml": "703e803121c54c7eef04405fc86e4d17a6b131a575ae25b06763f8cbf63430e2",
   "rabbitwiki/rabbitwiki-title-xss.yaml": "c9d054d86540d0d952ae2df7b45c42c679b6cafddee1e4a6eb74fc610d37e813",
+  "radmin/radmin-detect.yaml": "7c25e6da1265122cf05a0f716c0ff59149feafc1bf39b1a7eebf7c61d6f19cf3",
   "raidenftpd/CVE-2005-1480.yaml": "2c87d9cd56ca2696b6e32fb442f364ae902e36a70367424ba0b08fbf08e11219",
   "raidenftpd/raidenftpd-get-traversal.yaml": "3b8dd130b6ee743494df86a233796c7c035bd9c8d4bdbada542a151b4d736552",
   "raidenhttpd/directory-traversal.yaml": "515c459a244d5b1d3a0bb5439b4aad11a4d7c6dbccfdfad1c0d809759f38a0b0",
