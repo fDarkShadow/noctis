@@ -3950,6 +3950,7 @@ group "default" {
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
+    "xmpp-detect-mock",
     "xoda-mock",
     "xoops-2756-mock",
     "xoops-3822-mock",
@@ -39340,6 +39341,14 @@ target "xm-events-diary-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xm-events-diary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xmpp-detect-mock" {
+  name       = "xmpp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xmpp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xmpp-detect-mock:${variant}"]
 }
 
 target "xoda-mock" {

@@ -1,0 +1,10 @@
+---
+- name: "xmpp-detect — XMPP (Jabber) service over TCP 5222 / 5269"
+  hosts: xmpp_detect
+  gather_facts: false
+  vars:
+    cve_id: "xmpp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xmpp/xmpp-detect.yaml"
+  roles:
+    - common_docker
