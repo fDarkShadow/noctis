@@ -9308,6 +9308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slp-tcp-detect-mock
 - general/slp-tcp-detect
 
+## slp-udp-detect-mock
+- general/slp-udp-detect
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 

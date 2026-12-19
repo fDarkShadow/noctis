@@ -1290,6 +1290,7 @@
   "general/security-txt-detect.yaml": "b334acdd7d3f6a90ad0a61574dbfd1f688ce7b600cb725348ce082f7d3c6ac89",
   "general/securitydbdata-xml-disclosure.yaml": "e0c3908bb884750837843fccc1d4e88bee28f39649ea9efea1f061e562e375ab",
   "general/slp-tcp-detect.yaml": "5d2c68af400274412fcfcb180b3d55d562908d36a8b756b41873ba05e05df4d5",
+  "general/slp-udp-detect.yaml": "3afa48b80c60a808e20de1893cfb6cfba63d886d66b478a15fabc0615e61a7cf",
   "general/smb-signing-not-required.yaml": "9a40b1d4becac4c2def1ff31c40c99c9d8352f4efff13ccfd2b61b959c8cfefd",
   "general/smbv1-enabled.yaml": "93878081a9453454bac40300552a9323ec6a4df5001d92cfadbd5240099f9387",
   "general/smtp-open-relay.yaml": "8c2a536579b0ecb10bef7b947d72b9ed4b182efa6015cc09a03f0225e171327a",
