@@ -7,7 +7,7 @@
 # connection and the reply must hold "Secure-HTTP/<d>.<d> 200". Nothing is stored on the target.
 #
 # Ported from OpenVAS/Greenbone NASL shttp_detect.nasl (GPL-2.0-only);
-# improvement: the match is searched in the whole first reply, not only in its first line.
+# improvement: the status line is matched at the start of a line of the reply, so a body echoing the text is ignored.
 uid: 20738a13-9372-4627-b13e-4d2b4e1f8c96
 name: "Secure HyperText Transfer Protocol (S-HTTP) detection"
 description: |
@@ -36,7 +36,7 @@ steps:
   - id: report
     action: match
     source: sh.banner
-    pattern: 'Secure-HTTP/[0-9]\.[0-9] 200'
+    pattern: '(?m)^Secure-HTTP/[0-9]\.[0-9] 200'
     condition: "sh.connected == true && type_of(sh.banner) == \"string\""
     on_match:
       finding:
