@@ -1,0 +1,146 @@
+# DNS server discloses its internal host name (SOA primary name server, UDP 53, no CVE)
+#
+# A DNS server that answers an SOA query for a reverse zone it does not serve (0.in-addr.arpa, 127.in-addr.arpa)
+# with its own start-of-authority record hands out the primary name server field. On a Microsoft DNS server this
+# field is the internal host name of the machine (for example srv01.corp.example), which helps an attacker map an
+# internal network.
+#
+# Detection (QoD 70, read-only): send one DNS SOA query (recursion desired) for 0.in-addr.arpa and, when that gives
+# nothing, for 127.in-addr.arpa. A reply is used when it is a response with the same ID and RCODE 0 whose first
+# SOA record (answer or authority section) names a primary name server. The name is reported unless it is
+# localhost, "invalid", a name under arpa, or an IANA / AS112 name (what a resolver without local reverse zones returns). Only DNS queries are sent.
+#
+# Ported from OpenVAS/Greenbone NASL msdns-server-hostname-disclosure.nasl (GPL-2.0-only).
+uid: 96644e28-7d90-441c-a3a7-4ba7d41e8e47
+name: "DNS server internal host name disclosure (SOA)"
+description: |
+  A DNS server answers an SOA query for a reverse zone it does not serve with a start-of-authority record whose primary name server field is the internal host name of the machine (typical of Microsoft DNS).
+
+  The test sends one DNS SOA query (random ID, recursion desired) for 0.in-addr.arpa and, if needed, 127.in-addr.arpa over UDP. It reports the server when the reply is a response with the same ID and RCODE 0 whose first SOA record names a primary name server that is not localhost, not "invalid" and not under arpa, and shows that name. Only DNS queries are sent; nothing is changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [dns, msdns, information-disclosure, soa, udp]
+services: [domain]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc1035"
+  - "OpenVAS/Greenbone NASL msdns-server-hostname-disclosure.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: q
+    code: |
+      let id = rand_hex(2);
+      let z1 = "";
+      for l in ["0", "in-addr", "arpa"] { z1 += p8(l.len()) + hexstr(l); }
+      z1 += "00";
+      let z2 = "";
+      for l in ["127", "in-addr", "arpa"] { z2 += p8(l.len()) + hexstr(l); }
+      z2 += "00";
+      #{ id: id, r1: id + "0100" + "0001" + "0000" + "0000" + "0000" + z1 + "0006" + "0001", r2: id + "0100" + "0001" + "0000" + "0000" + "0000" + z2 + "0006" + "0001", ql1: z1.len() / 2 + 4, ql2: z2.len() / 2 + 4 }
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask-a
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{q.r1}}"
+    timeout_secs: 5
+    store_as: a
+
+  - id: ask-b
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{q.r2}}"
+    timeout_secs: 5
+    store_as: b
+
+  # Parse the first SOA record of each reply (answer or authority section) and read its primary name server.
+  - id: parse
+    action: script
+    store_as: v
+    code: |
+      let table = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+      let found = "";
+      for k in 0..2 {
+        let h = "";
+        let ql = 0;
+        if k == 0 { if type_of(a.response_hex) == "string" { h = a.response_hex; } ql = q.ql1; }
+        else { if type_of(b.response_hex) == "string" { h = b.response_hex; } ql = q.ql2; }
+        if found == "" && strlen(h) >= 24 + ql * 2 && substr(h, 0, 3) == q.id && ereg("^[89a-f]", substr(h, 4, 4)) && substr(h, 7, 7) == "0" {
+          let total = u16be(substr(h, 12, 15)) + u16be(substr(h, 16, 19));
+          let pos = 12 + ql;
+          let rr = 0;
+          let name = "";
+          while rr < total && name == "" && pos + 12 < strlen(h) / 2 {
+            // owner name
+            let guard = 0;
+            while guard < 40 {
+              let c = u8(substr(h, pos * 2, pos * 2 + 1));
+              if c == 0 { pos += 1; break; }
+              if c >= 192 { pos += 2; break; }
+              pos += c + 1;
+              guard += 1;
+            }
+            let typ = u16be(substr(h, pos * 2, pos * 2 + 3));
+            let rdlen = u16be(substr(h, pos * 2 + 16, pos * 2 + 19));
+            pos += 10;
+            if typ == 6 {
+              // primary name server (labels, possibly compressed)
+              let p = pos;
+              let hops = 0;
+              let steps = 0;
+              let out = "";
+              while steps < 60 && p < strlen(h) / 2 {
+                steps += 1;
+                let c = u8(substr(h, p * 2, p * 2 + 1));
+                if c == 0 { break; }
+                if c >= 192 {
+                  hops += 1;
+                  if hops > 6 { break; }
+                  p = (c - 192) * 256 + u8(substr(h, p * 2 + 2, p * 2 + 3));
+                } else {
+                  if out != "" { out += "."; }
+                  for i in 1..(c + 1) {
+                    let ch = u8(substr(h, (p + i) * 2, (p + i) * 2 + 1));
+                    if ch >= 32 && ch < 127 { out += substr(table, ch - 32, ch - 32); }
+                  }
+                  p += c + 1;
+                }
+              }
+              name = out;
+            }
+            pos += rdlen;
+            rr += 1;
+          }
+          let low = tolower(name);
+          if name != "" && strstr(low, "localhost") == "" && low != "invalid" && low != "arpa" && !ereg("arpa$", low) && !ereg("(iana|icann)[.]org$", low) && strstr(low, "as112") == "" && strstr(low, ".") != "" && ereg("^[a-z0-9]", low) { found = name; }
+        }
+      }
+      #{ ok: found != "", name: found }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DNS server internal host name disclosure (SOA)"
+        description: "The DNS server answered an SOA query for a reverse zone it does not serve with a start-of-authority record whose primary name server is an internal host name."
+        remediation: "Do not answer queries for zones the server is not authoritative for, restrict recursion and DNS access to the networks that need it, and avoid internal host names in SOA records exposed to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SOA primary name server returned on port {{port}}: {{v.name}}"

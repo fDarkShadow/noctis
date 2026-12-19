@@ -2559,6 +2559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dns-cache-snooping-mock
 - general/dns-cache-snooping
 
+## dns-internal-hostname-disclosure-mock
+- general/dns-internal-hostname-disclosure
+
 ## dns-mock
 - general/dns-open-resolver
 
