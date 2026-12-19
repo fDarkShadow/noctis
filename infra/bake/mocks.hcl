@@ -3215,6 +3215,7 @@ group "default" {
     "synology-dsm-uistrings-mock",
     "synology-mock",
     "synology-photo-station-detect-mock",
+    "synology-srm-http-detect-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
@@ -32688,6 +32689,15 @@ target "synology-photo-station-detect-mock" {
   context    = "../docker/synology-photo-station-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-photo-station-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-srm-http-detect-mock" {
+  name       = "synology-srm-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-srm-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-srm-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
