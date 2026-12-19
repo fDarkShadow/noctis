@@ -1347,6 +1347,7 @@ group "default" {
     "http-server-banner-mock",
     "http-trace-mock",
     "http-version-mock",
+    "http-version-page-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
@@ -16128,6 +16129,15 @@ target "http-version-mock" {
   context    = "../docker/http-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-version-page-mock" {
+  name       = "http-version-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-version-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-version-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
