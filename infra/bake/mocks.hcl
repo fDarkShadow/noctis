@@ -1433,6 +1433,7 @@ group "default" {
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
+    "imap-starttls-detect-mock",
     "impresspages-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
@@ -2185,6 +2186,7 @@ group "default" {
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
+    "netop-detect-tcp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -2912,6 +2914,7 @@ group "default" {
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
+    "rsh-service-detect-mock",
     "rstatd-mock",
     "rsync-detect-mock",
     "rsync-mock",
@@ -3237,6 +3240,7 @@ group "default" {
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
+    "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-detect-mock",
@@ -3256,6 +3260,7 @@ group "default" {
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
+    "symantec-encryption-ldap-detect-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
     "symantec-messaging-gateway-web-detect-mock",
@@ -3490,6 +3495,7 @@ group "default" {
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
+    "upnp-ssdp-detect-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
     "usvn-4719-mock",
@@ -16877,6 +16883,15 @@ target "imap-mock" {
   tags       = ["noctis/imap-mock:${variant}"]
 }
 
+target "imap-starttls-detect-mock" {
+  name       = "imap-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imap-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imap-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "impresspages-mock" {
   name       = "impresspages-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23581,6 +23596,15 @@ target "netoffice-dwins-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netop-detect-tcp-mock" {
+  name       = "netop-detect-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netpet-cms-mock" {
   name       = "netpet-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30065,6 +30089,14 @@ target "rsa-authentication-agent-1118-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rsh-service-detect-mock" {
+  name       = "rsh-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsh-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsh-service-detect-mock:${variant}"]
+}
+
 target "rstatd-mock" {
   name       = "rstatd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32963,6 +32995,14 @@ target "sun-cobalt-adaptive-firewall-exposed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sun-directory-server-detect-mock" {
+  name       = "sun-directory-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-directory-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-directory-server-detect-mock:${variant}"]
+}
+
 target "sun-portal-4187-mock" {
   name       = "sun-portal-4187-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33130,6 +33170,14 @@ target "sybase-easerver-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sybase-easerver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-encryption-ldap-detect-mock" {
+  name       = "symantec-encryption-ldap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-encryption-ldap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-encryption-ldap-detect-mock:${variant}"]
 }
 
 target "symantec-epm-mock" {
@@ -35226,6 +35274,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upnp-ssdp-detect-mock" {
+  name       = "upnp-ssdp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upnp-ssdp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upnp-ssdp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
