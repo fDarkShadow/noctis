@@ -3627,6 +3627,7 @@
   "valarsoft-webmatic/CVE-2009-4379.yaml": "004cbeb9ff7c71324e14ee8b565db5adbdcd4e40685db8fa0c2b2edf853bc17f",
   "valarsoft-webmatic/CVE-2009-4380.yaml": "14e00f7b3faf8ce82cd1e36f145c71fdc6b224ec52b7b74c25707d0047ea6dcd",
   "vanderbilt/vanderbilt-camera-chklogin-file-disclosure.yaml": "5e6f3dde45cb92e506ec56b8426c7f46c99dd9c858de7cb627b1a0796dd5f2b8",
+  "vanderbilt/vanderbilt-ip-camera-detect.yaml": "e2aaa5bca39fd3e2d0870f1ddde93533b36ae17362f50fe58319f85d0a36db22",
   "vanilla/CVE-2009-1845.yaml": "48963879cf5a74f04cb7afdf6e19f194c666bec61d6083c153692b677043a624",
   "vanilla/vanilla-forum-p-local-file-inclusion.yaml": "a5c3f87ecaa7ba3ff67acc2473e2bef98f64781b6fafcec9a11a17e3c43d606c",
   "vbseo/CVE-2012-5223.yaml": "d85a40788ec918a1bb53b56374dc4761da97197b3e746070373987a1fed17009",

@@ -10501,6 +10501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
 
+## vanderbilt-ip-camera-detect-mock
+- vanderbilt/vanderbilt-ip-camera-detect
+
 ## vanilla-forum-lfi-mock
 - vanilla/vanilla-forum-p-local-file-inclusion
 
