@@ -1,0 +1,10 @@
+---
+- name: "drupal-7-39-sqli-xss — Drupal 7.x before 7.39 SQL injection and XSS (CVE-2015-6659, CVE-2015-6665, vulnerable version)"
+  hosts: drupal_7_39_sqli_xss
+  gather_facts: false
+  vars:
+    cve_id: "drupal-7-39-sqli-xss"
+    expected_cves: ["CVE-2015-6659", "CVE-2015-6665"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-7-39-sqli-xss.yaml"
+  roles:
+    - common_docker
