@@ -9617,6 +9617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spring-cloud-function-mock
 - spring-cloud-function/CVE-2022-22963
 
+## spring-cloud-gateway-actuator-detect-mock
+- spring-cloud-gateway/spring-cloud-gateway-actuator-detect
+
 ## spring-cloud-gateway-mock
 - spring-cloud-gateway/CVE-2022-22947
 

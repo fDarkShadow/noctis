@@ -1,0 +1,10 @@
+---
+- name: "spring-cloud-gateway-actuator-detect — Spring Cloud Gateway actuator routes endpoint detection"
+  hosts: scgdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "spring-cloud-gateway-actuator-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/spring-cloud-gateway/spring-cloud-gateway-actuator-detect.yaml"
+  roles:
+    - common_docker
