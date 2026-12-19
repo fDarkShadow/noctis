@@ -2145,6 +2145,7 @@
   "mitel-awc/mitel-awc-vcs-command-execution.yaml": "fae355957c6f4f37d2e600404226b297e72574f49ba6cbe835467b2afdb2651c",
   "mitel-em/mitel-enterprise-manager-detect.yaml": "a1233bfae44e083d7234c9f0e95f2372819c5a4ab3d2fff7148a0f03869b7868",
   "mldonkey/CVE-2009-0753.yaml": "571d048dce874214e09f207f0ac65865c6d6e5948bda237ca896407d03705788",
+  "mldonkey/mldonkey-http-detect.yaml": "8060d67b70ed7ac1d5f259cb8ac531f4c49b2cf2c2b9342865a47072f82d2b64",
   "mnogosearch/search-cgi-template-include.yaml": "e9dda76438cdaf5658464bf68998108d7ed6587f5702cc5850c7e1fe20a7514f",
   "mobileiron/CVE-2020-15505.yaml": "eee820f2142c8e6a6512540f7021586062cdc0bc8e4e9752d00d46499f834700",
   "mobotix/mobotix-webcam-default-credentials.yaml": "3cea7ec7ba94a4f120327ad0cab4032a1b5bad539452088cd95118ebf59d42dd",
