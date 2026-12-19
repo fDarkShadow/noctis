@@ -4390,6 +4390,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mantisbt/CVE-2013-1883
 - mantisbt/CVE-2014-2238
 - mantisbt/CVE-2014-6387
+- mantisbt/CVE-2015-2046
+- mantisbt/CVE-2016-5364
+- mantisbt/CVE-2016-6837
+- mantisbt/CVE-2016-7111
+- mantisbt/CVE-2017-12061
+- mantisbt/CVE-2017-12062
+- mantisbt/CVE-2017-6797
+- mantisbt/CVE-2017-6799
+- mantisbt/CVE-2017-7222
+- mantisbt/CVE-2017-7620
+- mantisbt/CVE-2017-7897
 - mantisbt/mantis-1-2-16-sqli
 - mantisbt/mantis-1-2-17-config-report-xss
 - mantisbt/mantis-1-2-18-multiple
