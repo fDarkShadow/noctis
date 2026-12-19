@@ -1,0 +1,102 @@
+# Sophos XG Firewall user portal detection (no CVE)
+#
+# The Sophos XG Firewall user portal serves its login page at /userportal/webpages/myaccount/login.jsp and a language script that names the Sophos Firewall.
+#
+# Detection (QoD 70, read-only): GET /userportal/webpages/myaccount/login.jsp must return HTTP 200 with the User Portal or Sophos page title and the Cyberoam context path /userportal, and GET /javascript/lang/English/common.js must name a Sophos Firewall (or the vendor legacy name). Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sophos_xg_user_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: e78e32d1-cfee-4fe5-b015-d6c9055f57bc
+name: "Sophos XG Firewall user portal detection"
+description: |
+  Detects the user portal of a Sophos XG Firewall exposed over HTTP or HTTPS.
+
+  This check requests /userportal/webpages/myaccount/login.jsp and reports the product when the reply is HTTP 200 and carries the User Portal or Sophos page title and the Cyberoam context path /userportal, and then requests /javascript/lang/English/common.js, which must name a Sophos Firewall (or the vendor legacy name), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["sophos", "xg", "firewall", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-js
+    action: set_var
+    var_name: js
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/userportal/webpages/myaccount/login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: probe-js
+    action: http_request
+    method: GET
+    path: "/javascript/lang/English/common.js"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: js
+    condition: "r.status == 200"
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let j = if type_of(js.body) == "string" { js.body.to_lower() } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (b.contains("<title>User Portal</title>") || b.contains("<title>Sophos</title>")) && b.contains("Cyberoam.setContextPath(\"/userportal\")") && js.status == 200 && ((j.contains("sophos") && j.contains("firewall")) || j.contains("cyberroam")) && ctl.status > 0 && !(c.contains("<title>User Portal</title>") || c.contains("<title>Sophos</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sophos XG Firewall user portal detection"
+        description: "/userportal/webpages/myaccount/login.jsp returned the Sophos XG Firewall user portal login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /userportal/webpages/myaccount/login.jsp returned HTTP 200 with the page title, the /userportal context path and a language script naming the Sophos Firewall; a random absent path did not"
+      stop: true

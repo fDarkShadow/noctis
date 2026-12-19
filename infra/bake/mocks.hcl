@@ -1384,6 +1384,7 @@ group "default" {
     "icinga-2179-mock",
     "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
+    "icingaweb2-http-detect-mock",
     "icingaweb2-mock",
     "icy-phoenix-xss-mock",
     "idealbb-mock",
@@ -3102,6 +3103,7 @@ group "default" {
     "sophos-web-appliance-detect-mock",
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
+    "sophos-xg-firewall-user-detect-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -3294,6 +3296,7 @@ group "default" {
     "tinybb-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
+    "titan-ftp-detect-mock",
     "tls-client-cert-required-mock",
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
@@ -3341,6 +3344,7 @@ group "default" {
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
     "trend-iwsva-detect-mock",
+    "trend-micro-imss-console-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trend-scanmail-databases-mock",
@@ -3861,6 +3865,7 @@ group "default" {
     "xenforo-detect-mock",
     "xenon-sqli-mock",
     "xenserver-dvsc-mock",
+    "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -3882,6 +3887,7 @@ group "default" {
     "xrms-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
+    "xuezhuli-filesharing-web-detect-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -3909,6 +3915,7 @@ group "default" {
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
+    "zeeways-cms-detect-mock",
     "zen-cart-loader-lfi-mock",
     "zen-cart-mock",
     "zen-cart-redirect-goto-open-redirect-mock",
@@ -16325,6 +16332,15 @@ target "icingaweb2-24368-mock" {
   context    = "../docker/icingaweb2-24368-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icingaweb2-24368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icingaweb2-http-detect-mock" {
+  name       = "icingaweb2-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icingaweb2-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icingaweb2-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31658,6 +31674,14 @@ target "sophos-xg-firewall-admin-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sophos-xg-firewall-user-detect-mock" {
+  name       = "sophos-xg-firewall-user-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-xg-firewall-user-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+}
+
 target "sourcebans-xajax-mock" {
   name       = "sourcebans-xajax-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33374,6 +33398,15 @@ target "tinywebgallery-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "titan-ftp-detect-mock" {
+  name       = "titan-ftp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/titan-ftp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/titan-ftp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tls-client-cert-required-mock" {
   name       = "tls-client-cert-required-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33794,6 +33827,15 @@ target "trend-iwsva-detect-mock" {
   context    = "../docker/trend-iwsva-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-iwsva-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-imss-console-mock" {
+  name       = "trend-micro-imss-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-imss-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-imss-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38466,6 +38508,15 @@ target "xenserver-dvsc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "xenserver-web-detect-mock" {
+  name       = "xenserver-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenserver-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenserver-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "xerox-docushare-mock" {
   name       = "xerox-docushare-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38652,6 +38703,15 @@ target "xuezhuli-filesharing-mock" {
   context    = "../docker/xuezhuli-filesharing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xuezhuli-filesharing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xuezhuli-filesharing-web-detect-mock" {
+  name       = "xuezhuli-filesharing-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xuezhuli-filesharing-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xuezhuli-filesharing-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38895,6 +38955,15 @@ target "zeeways-cms-createpdf-file-read-mock" {
   context    = "../docker/zeeways-cms-createpdf-file-read-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeeways-cms-createpdf-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeeways-cms-detect-mock" {
+  name       = "zeeways-cms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeeways-cms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeeways-cms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
