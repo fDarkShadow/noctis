@@ -7278,6 +7278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-idm-forgotpassword-mock
 - oracle-identity-management/oracle-idm-forgotpassword-xss
 
+## oracle-ilom-web-detect-mock
+- oracle-ilom/oracle-ilom-web-detect
+
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
