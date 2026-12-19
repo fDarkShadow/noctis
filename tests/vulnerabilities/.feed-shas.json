@@ -3566,6 +3566,7 @@
   "trend-micro-iwsva/default-credentials.yaml": "771a49bd031dcf576bc07b9d9cebcd7413f74c91fa562fa030460eef716a5667",
   "trend-micro-iwsva/trend-micro-iwsva-detect.yaml": "d8c58a5471a8f7e80b6dd8559aa8d15bcc6fd8ae9187405457471cc6534e373a",
   "trend-micro-officescan/CVE-2017-14085.yaml": "a0d3563778133c439f205f272c6f212d25f36c2db48964101150f331f7d51b46",
+  "trend-micro-tmcm/trend-micro-tmcm-console-detect.yaml": "240757fdd7d006cde98f4c64a5b287c1c9ad02fd368c0da7d91594cf3a34c2d6",
   "trend-scanmail/scanmail-databases-exposed.yaml": "cea027108a4f168703df933fed72807cb486171c74f8446e86b957e1ae68c977",
   "trendnet/CVE-2018-7034.yaml": "875cbd5c271b5b136fb8e2839979bd7fa36b9d4b126608b0f3779c9c83039c88",
   "trendnet/trendnet-camera-anony-mjpg-auth-bypass.yaml": "234d02df08e4f8b061f724215cc636356b8494cb567aa75d7989eb2565f85733",

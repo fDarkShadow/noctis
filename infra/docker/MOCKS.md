@@ -10338,6 +10338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
+## trend-micro-tmcm-mock
+- trend-micro-tmcm/trend-micro-tmcm-console-detect
+
 ## trend-scanmail-databases-mock
 - trend-scanmail/scanmail-databases-exposed
 
