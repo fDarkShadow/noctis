@@ -3785,6 +3785,7 @@
   "webwasher/webwasher-conf-xss.yaml": "1c2651a06809d3b8998c53a2391bf4594733cd75aadb31537e770c7df3dc1327",
   "wedgeos/wedgeos-management-console-detect.yaml": "e6fdce506ce45a81d383d82cf8220804a41065966b047728a87a8b7405a207a3",
   "wedgeos/wedgeos-ssgimages-name-traversal.yaml": "1b5c9522abcc59390056f9b9da4d6cc05ebcd6ebb072affc280f321ba137de80",
+  "wepresent-wipg/wepresent-wipg-detect.yaml": "078f524a481ced2be551aa244a27404524bb7ecaaa401325772bef85dacfb9e4",
   "wepresent-wipg/wepresent-wipg-login-cgi-file-read.yaml": "01259e1554779354df2af60cb04bbdcffc1d54cfcb1a34b15ee49ff9a96a6d8d",
   "whatsupgold/CVE-2004-0798.yaml": "8dec2561499cc0446516a64a022b4fe8cbed28ef094448b6d5e36ae4d39b1f25",
   "whatsupgold/CVE-2006-2531.yaml": "e7cee1c554f75d8f90787686fcf66fd17c27aaa7247e68b6988e563160e1088a",
