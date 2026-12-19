@@ -10377,6 +10377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tp-link-router-http-detect-mock
 - tp-link/tp-link-router-http-detect
 
+## tp-link-wireless-ap-detect-mock
+- tp-link/tp-link-wireless-ap-detect
+
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
 
@@ -10804,6 +10807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-vcenter-detect-mock
 - vmware-vcenter/vmware-vcenter-detect
 
+## vnc-java-viewer-http-detect-mock
+- vnc/vnc-java-viewer-http-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 
@@ -10821,6 +10827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vpet-engine-mock
 - vpet-engine/vpet-engine-game-sqli
+
+## vqserver-admin-detect-mock
+- vqserver/vqserver-admin-detect
 
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect

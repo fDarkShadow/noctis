@@ -3372,6 +3372,7 @@ group "default" {
     "tp-link-ip-camera-mock",
     "tp-link-mock",
     "tp-link-router-http-detect-mock",
+    "tp-link-wireless-ap-detect-mock",
     "tp-link-wr841n-mock",
     "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
@@ -3509,12 +3510,14 @@ group "default" {
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
     "vmware-vcenter-detect-mock",
+    "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vpet-engine-mock",
+    "vqserver-admin-detect-mock",
     "vrealize-automation-detect-mock",
     "vrealize-log-insight-detect-mock",
     "vsftpd-mock",
@@ -34134,6 +34137,15 @@ target "tp-link-router-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tp-link-wireless-ap-detect-mock" {
+  name       = "tp-link-wireless-ap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-wireless-ap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-wireless-ap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tp-link-wr841n-mock" {
   name       = "tp-link-wr841n-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35363,6 +35375,15 @@ target "vmware-vcenter-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vnc-java-viewer-http-detect-mock" {
+  name       = "vnc-java-viewer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-java-viewer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-java-viewer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vnc-mock" {
   name       = "vnc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35413,6 +35434,15 @@ target "vpet-engine-mock" {
   context    = "../docker/vpet-engine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vpet-engine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vqserver-admin-detect-mock" {
+  name       = "vqserver-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vqserver-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vqserver-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
