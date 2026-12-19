@@ -1,0 +1,10 @@
+---
+- name: "tp-link-wireless-range-extender-detect — TP-LINK Wireless Range Extender Router Detection (HTTP)"
+  hosts: tlre_detect
+  gather_facts: false
+  vars:
+    cve_id: "tp-link-wireless-range-extender-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tp-link/tp-link-wireless-range-extender-detect.yaml"
+  roles:
+    - common_docker
