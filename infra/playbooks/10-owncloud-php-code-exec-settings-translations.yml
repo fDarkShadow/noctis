@@ -1,0 +1,10 @@
+---
+- name: "php-code-exec-settings-translations — ownCloud < 4.0.12 / 4.5.6 settings and translations PHP code execution"
+  hosts: php_code_exec_settings_translations
+  gather_facts: false
+  vars:
+    cve_id: "php-code-exec-settings-translations"
+    expected_cves: ["CVE-2013-7344", "CVE-2013-0303"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/php-code-exec-settings-translations.yaml"
+  roles:
+    - common_docker

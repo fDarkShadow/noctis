@@ -1,0 +1,10 @@
+---
+- name: "permissions-csrf-6-0-3 — ownCloud < 6.0.3 permission checks and cross-site request forgery"
+  hosts: permissions_csrf_6_0_3
+  gather_facts: false
+  vars:
+    cve_id: "permissions-csrf-6-0-3"
+    expected_cves: ["CVE-2014-3834", "CVE-2014-3836", "CVE-2014-3837"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/permissions-csrf-6-0-3.yaml"
+  roles:
+    - common_docker

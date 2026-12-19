@@ -907,12 +907,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-ftp-mock
 - 3com-nbx/CVE-2002-2300
+- bftpd/CVE-2009-4593
+- bftpd/CVE-2017-16892
+- bftpd/CVE-2020-6835
 - flash-ftp/CVE-2004-1783
 - ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
 - golden-ftp/CVE-2006-6576
 - guildftpd/CVE-2001-0767
 - microsoft-iis/CVE-2009-3023
+- pyftpdlib/CVE-2007-6736
+- pyftpdlib/CVE-2007-6738
+- pyftpdlib/CVE-2008-7262
+- pyftpdlib/CVE-2008-7263
+- pyftpdlib/CVE-2009-5010
+- pyftpdlib/CVE-2009-5011
 - sami-ftp/CVE-2008-5105
 - smallftpd/CVE-2004-0299
 - surgeftp/CVE-2010-1068
@@ -925,6 +934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
 - warftpd/CVE-2006-5789
+- wu-ftpd/CVE-2000-0573
+- wu-ftpd/CVE-2003-1327
+- wu-ftpd/CVE-2004-0185
 - xm-easy-ftp/CVE-2008-5626
 
 ## banner-mail-mock
@@ -4248,6 +4260,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-traffic-server/CVE-2012-0256
 - apache-traffic-server/CVE-2014-10022
 - apache-traffic-server/CVE-2014-3624
+- apache-traffic-server/CVE-2015-5168
+- apache-traffic-server/CVE-2015-5206
+- apache-traffic-server/CVE-2016-5396
+- apache-traffic-server/CVE-2017-5659
+- apache-traffic-server/CVE-2017-7671
+- apache-traffic-server/CVE-2018-11783
+- apache-traffic-server/CVE-2018-1318
+- apache-traffic-server/CVE-2018-8004
+- apache-traffic-server/CVE-2018-8022
+- apache-traffic-server/CVE-2019-10079
+- apache-traffic-server/CVE-2019-17559
+- apache-traffic-server/CVE-2019-17565
+- apache-traffic-server/CVE-2019-9512
+- apache-traffic-server/CVE-2020-9481
+- apache-traffic-server/CVE-2020-9494
 - couchdb/CVE-2010-0009
 - couchdb/CVE-2010-2234
 - couchdb/CVE-2010-3854
@@ -4269,17 +4296,29 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- owncloud/CVE-2013-0302
+- owncloud/CVE-2013-0304
 - owncloud/CVE-2013-1822
 - owncloud/CVE-2013-2043
 - owncloud/CVE-2013-2045
 - owncloud/CVE-2013-2149
+- owncloud/CVE-2013-2150
+- owncloud/CVE-2014-2057
 - owncloud/CVE-2014-2585
+- owncloud/CVE-2014-3832
+- owncloud/CVE-2014-3963
 - owncloud/CVE-2014-4929
 - owncloud/addressbookprovider-sqli-xss
 - owncloud/contacts-import-blacklist
+- owncloud/csrf-xss-4-5-7-calendar
+- owncloud/gallery-external-permissions
+- owncloud/ldap-xxe-5-0-15
 - owncloud/login-api-permissions-5-0-6
+- owncloud/permissions-csrf-6-0-3
+- owncloud/php-code-exec-settings-translations
 - owncloud/xss-0202-0203
 - owncloud/xss-config-5-0-6
+- owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 
 ## httpcombiner-mock
