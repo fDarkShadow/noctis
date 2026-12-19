@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV PDW_MODE=patched
+EXPOSE 12525
+CMD ["python3", "/app/server.py"]

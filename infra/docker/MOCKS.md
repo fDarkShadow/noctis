@@ -2327,6 +2327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dirphp-mock
 - dirphp/CVE-2014-5115
 
+## discard-service-tcp-mock
+- general/discard-service-tcp
+
 ## discloser-mock
 - discloser/CVE-2009-4719
 
@@ -3723,6 +3726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gnew-mock
 - gnew/gnew-2013-1-traversal-xss
+
+## gnutella-servent-detect-mock
+- gnutella/gnutella-servent-detect
 
 ## gnutella-servent-mock
 - gnutella/gnutella-servent-export-exposure
@@ -6798,6 +6804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
 
+## nntp-detect-mock
+- nntp/nntp-detect
+
 ## nntp-server-detect-mock
 - general/nntp-server-detect
 
@@ -7493,6 +7502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
+
+## ossim-server-detect-mock
+- alienvault-ossim/ossim-server-detect
 
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
@@ -8356,6 +8368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
+
+## policyd-weight-detect-mock
+- general/policyd-weight-detect
 
 ## poll-it-mock
 - poll-it/CVE-2000-0590
@@ -9926,6 +9941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
+
+## sxdesign-sipd-status-server-detect-mock
+- sxdesign-sipd/sxdesign-sipd-status-server-detect
 
 ## sybase-asa-udp-ping-disclosure-mock
 - sybase-asa/sybase-asa-udp-ping-disclosure
@@ -12135,6 +12153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-myheader-xss-mock
 - xoops/xoops-mylinks-myheader-url-xss
+
+## xot-detect-mock
+- xot/xot-detect
 
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss

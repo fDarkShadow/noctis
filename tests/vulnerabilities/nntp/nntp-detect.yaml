@@ -1,0 +1,78 @@
+# NNTP (Usenet news) server reachable
+#
+# An NNTP server serves Usenet newsgroups, usually on TCP 119. A server that accepts anonymous connections lets any
+# client read the group list and, when posting is allowed, publish articles.
+#
+# Detection (QoD 70, read-only): read the greeting and require a status line "200 " (posting allowed) or "201 "
+# (posting prohibited). The "QUIT" command closes the session. No article is read or posted.
+#
+# Ported from OpenVAS/Greenbone NASL nntp_info.nasl (GPL-2.0-only); only the greeting handling is kept, the
+# original also posts a test article, which this check never does.
+uid: 3d77599a-861e-4e6d-b426-5bf6f50bb599
+name: "NNTP news server reachable"
+description: |
+  Detects an NNTP (Usenet news) server and whether it allows posting.
+
+  The test connects, reads the greeting and reports the service when the status line is "200" (server ready, posting
+  allowed) or "201" (server ready, posting prohibited). It then sends "QUIT". Nothing is posted or changed on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nntp, usenet, news, exposure]
+services: [nntp]
+ports: [119]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL nntp_info.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: open
+    action: tcp_open
+    handle: nn
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: quit
+    action: tcp_send
+    handle: nn
+    send: "QUIT\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 2
+    store_as: bye
+
+  - id: close
+    action: tcp_close
+    handle: nn
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      let posting = ereg("^200 ", b);
+      #{ ok: posting || ereg("^201 ", b), posting: posting }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NNTP news server reachable"
+        description: "The port answered with an NNTP \"200\" or \"201\" greeting: a Usenet news server is reachable."
+        remediation: "Restrict the NNTP port (TCP 119) to the clients that need it, require authentication and disable anonymous posting."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NNTP greeting on port {{port}} (posting allowed: {{v.posting}}): {{conn.banner}}"
