@@ -6,6 +6,7 @@ POP3_MODE:
   patched  "+OK" greeting; STLS answered "-ERR"
   nogreet  no greeting, answers STLS with "+OK" (must not be reported)
   echo     echoes every line back (must not be reported)
+  always_ok "+OK" greeting and "+OK" for every command (must not be reported)
   other    answers with an unrelated greeting
 """
 import os
@@ -19,7 +20,7 @@ PORT = int(os.environ.get("POP3_PORT", "110"))
 def handle(c):
     try:
         c.settimeout(5)
-        if MODE in ("vuln", "patched"):
+        if MODE in ("vuln", "patched", "always_ok"):
             c.sendall(b"+OK POP3 server ready\r\n")
         elif MODE == "other":
             c.sendall(b"220 smtp.example.com ESMTP\r\n")
@@ -28,6 +29,8 @@ def handle(c):
             cmd = line.strip().upper()
             if MODE == "echo":
                 c.sendall(line)
+            elif MODE == "always_ok":
+                c.sendall(b"+OK\r\n")
             elif cmd == b"STLS":
                 if MODE in ("vuln", "nogreet"):
                     c.sendall(b"+OK Begin TLS negotiation\r\n")
@@ -36,6 +39,8 @@ def handle(c):
             elif cmd == b"QUIT":
                 c.sendall(b"+OK bye\r\n")
                 return
+            elif MODE in ("vuln", "patched"):
+                c.sendall(b"-ERR Unknown command\r\n")
     except OSError:
         pass
     finally:
