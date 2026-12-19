@@ -6707,6 +6707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscape-perf-mock
 - netscape-enterprise/netscape-perf-accessible
 
+## netstat-service-mock
+- general/netstat-service
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
