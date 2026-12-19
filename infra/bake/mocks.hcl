@@ -3499,6 +3499,7 @@ group "default" {
     "upb-chat-xss-mock",
     "upb-mock",
     "upnp-ssdp-detect-mock",
+    "upnp-tcp-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
     "usvn-4719-mock",
@@ -35313,6 +35314,15 @@ target "upnp-ssdp-detect-mock" {
   context    = "../docker/upnp-ssdp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upnp-ssdp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upnp-tcp-mock" {
+  name       = "upnp-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upnp-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upnp-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

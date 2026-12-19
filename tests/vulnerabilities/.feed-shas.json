@@ -1341,6 +1341,7 @@
   "general/tls-sweet32-ciphers.yaml": "8583b32e94bb4e37dd103c93e53b3e053f339e2d7d77f4b66629433c9341e0e6",
   "general/tls-weak-config.yaml": "dfa11e9c0d426fd1f859699625127c354527f627116273dddd69755a607f9de4",
   "general/unprotected-web-app-installers.yaml": "5b7998d26916fb4f698b538e0e4ab13b1599eb62b14ccd2f93e0dcd4737ed5c4",
+  "general/upnp-tcp-detect.yaml": "7261787d9fee5b68f01540d00b16955796aba8fecea3bf6e85b77997e2e674a8",
   "general/vnc-no-auth.yaml": "56d2c6d3cf62dfe6f071543c9e2dc424a0e66e9a87405aaf43b144683659eed9",
   "general/web-inf-dot-info-disclosure.yaml": "a48fd9a7635f42942c64dd757f19a1214288243187cfeec38c8aa80d2f1a906b",
   "general/web-inf-lowdot-webxml-disclosure.yaml": "627d521e6a5789f4f4e9a5ebdc03be8476e53582f1a0fae7173bdf676060d722",
