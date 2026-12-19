@@ -6506,6 +6506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## nessusd-detect-mock
+- nessus/nessusd-detect
+
 ## net2ftp-errormessage-xss-mock
 - net2ftp/login-small-errormessage-xss
 

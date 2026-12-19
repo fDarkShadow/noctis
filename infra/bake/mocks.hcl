@@ -2115,6 +2115,7 @@ group "default" {
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
+    "nessusd-detect-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netapp-ontap-detect-mock",
@@ -22890,6 +22891,15 @@ target "nessus-mock" {
   context    = "../docker/nessus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nessus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nessusd-detect-mock" {
+  name       = "nessusd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nessusd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nessusd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

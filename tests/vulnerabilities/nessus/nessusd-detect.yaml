@@ -1,0 +1,148 @@
+# Nessus daemon (nessusd) reachable
+#
+# The classic Nessus scanner daemon listens on TCP 1241 (older releases 3001) and speaks the NTP/1.x line protocol:
+# it answers a "< NTP/1.2 >" greeting with the same line. A reachable daemon can be used to scan other sites or to
+# attack the internal network once credentials are known, so it should only be exposed to the scanner clients.
+#
+# Detection (QoD 70, read-only): an echo control first (the line "TestThis" must not come back, otherwise the port is an
+# echo service), then the greeting "< NTP/1.0 >" and "< NTP/1.2 >" on fresh connections; the daemon is reported when
+# it repeats the greeting line. Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL nessus_detect.nasl (GPL-2.0-only);
+# improvements: both protocol versions are tried, not only the first.
+uid: 29b71391-183f-4b7c-aec4-dfef0ceb6560
+name: "Nessus daemon (nessusd) running"
+description: |
+  Detects a Nessus scanner daemon listening on TCP 1241 or 3001.
+
+  The test first sends an arbitrary line to rule out an echo service, then sends the Nessus NTP/1.0 and NTP/1.2
+  greeting lines and reports the daemon when the port repeats the greeting. Nothing is written or changed on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nessus, nessusd, scanner, exposure]
+services: [nessus]
+ports: [1241, 3001]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL nessus_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-echo
+    action: set_var
+    var_name: echo
+    var_value: {responded: false, response: ""}
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {connected: false}
+
+  - id: open-echo
+    action: tcp_open
+    handle: e
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c1
+
+  - id: send-echo
+    action: tcp_send
+    handle: e
+    send: "TestThis\r\n"
+    condition: "c1.connected == true"
+    timeout_secs: 3
+    store_as: echo
+
+  - id: close-echo
+    action: tcp_close
+    handle: e
+
+  - id: init-g10
+    action: set_var
+    var_name: g10
+    var_value: {responded: false, response: ""}
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {connected: false}
+
+  - id: open-10
+    action: tcp_open
+    handle: g10
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c2
+
+  - id: send-10
+    action: tcp_send
+    handle: g10
+    send: "< NTP/1.0 >\n"
+    condition: "c2.connected == true"
+    timeout_secs: 3
+    store_as: g10
+
+  - id: close-10
+    action: tcp_close
+    handle: g10
+
+  - id: init-g12
+    action: set_var
+    var_name: g12
+    var_value: {responded: false, response: ""}
+
+  - id: init-c3
+    action: set_var
+    var_name: c3
+    var_value: {connected: false}
+
+  - id: open-12
+    action: tcp_open
+    handle: g12
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c3
+
+  - id: send-12
+    action: tcp_send
+    handle: g12
+    send: "< NTP/1.2 >\n"
+    condition: "c3.connected == true"
+    timeout_secs: 3
+    store_as: g12
+
+  - id: close-12
+    action: tcp_close
+    handle: g12
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let e = if type_of(echo.response) == "string" { echo.response } else { "" };
+      let a = if type_of(g10.response) == "string" { g10.response } else { "" };
+      let b = if type_of(g12.response) == "string" { g12.response } else { "" };
+      let hit10 = ereg("^< NTP/1\\.0 >\\s*$", a);
+      let hit12 = ereg("^< NTP/1\\.2 >\\s*$", b);
+      let proto = if hit12 { "1.2" } else if hit10 { "1.0" } else { "" };
+      #{ ok: !e.contains("TestThis") && proto != "", proto: proto }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Nessus daemon (nessusd) running"
+        description: "The port repeated the Nessus NTP/{{v.proto}} greeting line while an arbitrary line was not echoed back: a Nessus scanner daemon is reachable."
+        remediation: "Restrict TCP ports 1241 and 3001 to the scanner clients that need them, with a firewall, and keep the daemon patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "port {{port}} answered the NTP/{{v.proto}} greeting with the same line"
