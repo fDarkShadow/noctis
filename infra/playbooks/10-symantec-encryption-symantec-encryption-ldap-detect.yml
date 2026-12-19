@@ -1,0 +1,10 @@
+---
+- name: "symantec-encryption-ldap-detect — Symantec Encryption Management Server detected (LDAP)"
+  hosts: symantec_encryption_ldap_detect
+  gather_facts: false
+  vars:
+    cve_id: "symantec-encryption-ldap-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/symantec-encryption/symantec-encryption-ldap-detect.yaml"
+  roles:
+    - common_docker

@@ -9996,6 +9996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sybase-easerver-mock
 - sybase-easerver/CVE-2011-2474
 
+## symantec-encryption-ldap-detect-mock
+- symantec-encryption/symantec-encryption-ldap-detect
+
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 

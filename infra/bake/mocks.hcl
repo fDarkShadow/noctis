@@ -3250,6 +3250,7 @@ group "default" {
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
+    "symantec-encryption-ldap-detect-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
     "symantec-messaging-gateway-web-detect-mock",
@@ -33069,6 +33070,14 @@ target "sybase-easerver-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sybase-easerver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-encryption-ldap-detect-mock" {
+  name       = "symantec-encryption-ldap-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-encryption-ldap-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-encryption-ldap-detect-mock:${variant}"]
 }
 
 target "symantec-epm-mock" {
