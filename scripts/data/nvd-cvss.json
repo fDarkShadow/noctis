@@ -2068,5 +2068,16 @@
   "CVE-2010-1319": {"primary":[],"secondary":[]},
   "CVE-2010-4235": {"primary":[],"secondary":[]},
   "CVE-2010-4596": {"primary":[],"secondary":[]},
-  "CVE-2012-0942": {"primary":[],"secondary":[]}
+  "CVE-2012-0942": {"primary":[],"secondary":[]},
+  "CVE-2019-10149": {"primary":[9.8],"secondary":[9.0]},
+  "CVE-2019-15846": {"primary":[9.8],"secondary":[]},
+  "CVE-2019-13917": {"primary":[9.8],"secondary":[]},
+  "CVE-2019-16928": {"primary":[9.8],"secondary":[9.8]},
+  "CVE-2020-12783": {"primary":[7.5],"secondary":[]},
+  "CVE-2018-6789": {"primary":[9.8],"secondary":[9.8]},
+  "CVE-2017-16943": {"primary":[9.8],"secondary":[]},
+  "CVE-2009-4565": {"primary":[],"secondary":[]},
+  "CVE-2009-1490": {"primary":[],"secondary":[]},
+  "CVE-2011-0762": {"primary":[],"secondary":[]},
+  "CVE-2015-1419": {"primary":[],"secondary":[]}
 }
