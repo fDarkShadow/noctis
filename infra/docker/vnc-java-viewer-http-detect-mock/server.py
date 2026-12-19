@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("VNCV_MODE", "patched")
-PAGE = "<html><head><title>VNC viewer for Java</title></head><body><APPLET CODE=VncViewer.class ARCHIVE=vncviewer.jar WIDTH=800 HEIGHT=600></APPLET></body></html>"
+PAGE = "<html><head><title>VNC viewer for Java</title></head><body><APPLET CODE=VncViewer.class ARCHIVE=VncViewer.jar WIDTH=800 HEIGHT=600></APPLET></body></html>"
 HEADERS = {}
 CODE = 200
 

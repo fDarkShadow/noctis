@@ -1,8 +1,8 @@
 # VNC Java viewer web page detection (HTTP) (no CVE)
 #
-# VNC servers commonly embed a small web server (TCP 5800 and following) that serves a page loading the Java viewer applet vncviewer.jar or vncviewer.class.
+# VNC servers commonly embed a small web server (TCP 5800 for display 0) that serves a page loading the Java viewer applet vncviewer.jar or vncviewer.class.
 #
-# Detection (QoD 70, read-only): GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class. A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests.
+# Detection (QoD 70, read-only): GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class (any letter case). A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests.
 #
 # Ported from OpenVAS/Greenbone NASL vnc_http.nasl (GPL-2.0-only);
 # improvements: The page body is matched (not only headers), HTTPS is covered too, TCP 5800 is added through ports:, and a random absent path is requested as a control.
@@ -11,7 +11,7 @@ name: "VNC Java viewer web page detection (HTTP)"
 description: |
   Detects the web page served by the built-in HTTP server of a VNC server, which offers the Java VNC viewer applet to browsers (TCP 5800 by default).
 
-  Detection rule: GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class. Nothing is written or changed on the target.
+  Detection rule: GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class (any letter case). Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -66,7 +66,8 @@ steps:
       fn hit(r) {
         if type_of(r.status) != "i64" || r.status != 200 { return false; }
         let b = if type_of(r.body) == "string" { r.body } else { "" };
-        return b.contains("vncviewer.jar") || b.contains("vncviewer.class");
+        let l = tolower(b);
+        return l.contains("vncviewer.jar") || l.contains("vncviewer.class");
       }
       #{ ok: (hit(r)) && ctl.status > 0 && !hit(ctl) }
 
