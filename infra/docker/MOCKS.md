@@ -6295,6 +6295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ms4w-mock
 - ms4w/CVE-2012-2950
 
+## mssql-browser-udp-detect-mock
+- mssql/mssql-browser-udp-detect
+
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials

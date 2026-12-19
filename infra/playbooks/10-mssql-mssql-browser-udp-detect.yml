@@ -1,0 +1,10 @@
+---
+- name: "mssql-browser-udp-detect — Microsoft SQL Server Browser service exposed (UDP 1434)"
+  hosts: mssqlb_detect
+  gather_facts: false
+  vars:
+    cve_id: "mssql-browser-udp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mssql/mssql-browser-udp-detect.yaml"
+  roles:
+    - common_docker
