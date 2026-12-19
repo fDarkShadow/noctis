@@ -2327,6 +2327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dirphp-mock
 - dirphp/CVE-2014-5115
 
+## discard-service-tcp-mock
+- general/discard-service-tcp
+
 ## discloser-mock
 - discloser/CVE-2009-4719
 
@@ -3833,6 +3836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
+
+## guppy-3156-mock
+- guppy/CVE-2005-3156
 
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
@@ -6801,6 +6807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
 
+## nntp-detect-mock
+- nntp/nntp-detect
+
 ## nntp-server-detect-mock
 - general/nntp-server-detect
 
@@ -7496,6 +7505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
+
+## ossim-server-detect-mock
+- alienvault-ossim/ossim-server-detect
 
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
@@ -9871,6 +9883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-mock
 - struts/CVE-2024-53677
 
+## stun-detect-mock
+- general/stun-detect
+
 ## subrion-9120-mock
 - subrion/CVE-2014-9120
 
@@ -12141,6 +12156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-myheader-xss-mock
 - xoops/xoops-mylinks-myheader-url-xss
+
+## xot-detect-mock
+- xot/xot-detect
 
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss

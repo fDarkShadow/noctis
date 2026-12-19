@@ -1,0 +1,10 @@
+---
+- name: "discard-service-tcp — discard service over TCP"
+  hosts: discard_service_tcp
+  gather_facts: false
+  vars:
+    cve_id: "discard-service-tcp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/discard-service-tcp.yaml"
+  roles:
+    - common_docker

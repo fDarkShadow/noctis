@@ -758,6 +758,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "dirphp-mock",
+    "discard-service-tcp-mock",
     "discloser-mock",
     "discourse-detect-mock",
     "discuz-mock",
@@ -1239,6 +1240,7 @@ group "default" {
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
+    "guppy-3156-mock",
     "gw-security-camera-default-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
@@ -2212,6 +2214,7 @@ group "default" {
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
@@ -2438,6 +2441,7 @@ group "default" {
     "ossec-wui-searchid-mock",
     "ossim-detect-mock",
     "ossim-download-mock",
+    "ossim-server-detect-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -3209,6 +3213,7 @@ group "default" {
     "struts-debug-mode-mock",
     "struts-docs-mock",
     "struts-mock",
+    "stun-detect-mock",
     "subrion-9120-mock",
     "subversion-mock",
     "sugarcrm-25034-mock",
@@ -3951,6 +3956,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
+    "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
@@ -10814,6 +10820,14 @@ target "dirphp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "discard-service-tcp-mock" {
+  name       = "discard-service-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discard-service-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discard-service-tcp-mock:${variant}"]
+}
+
 target "discloser-mock" {
   name       = "discloser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15108,6 +15122,15 @@ target "guppy-2853-mock" {
   context    = "../docker/guppy-2853-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/guppy-2853-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "guppy-3156-mock" {
+  name       = "guppy-3156-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-3156-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-3156-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23788,6 +23811,15 @@ target "niteserver-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nntp-detect-mock" {
+  name       = "nntp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nntp-server-detect-mock" {
   name       = "nntp-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25810,6 +25842,15 @@ target "ossim-download-mock" {
   context    = "../docker/ossim-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ossim-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossim-server-detect-mock" {
+  name       = "ossim-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32688,6 +32729,14 @@ target "struts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stun-detect-mock" {
+  name       = "stun-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stun-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stun-detect-mock:${variant}"]
+}
+
 target "subrion-9120-mock" {
   name       = "subrion-9120-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39345,6 +39394,14 @@ target "xoops-myheader-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xot-detect-mock" {
+  name       = "xot-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xot-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xot-detect-mock:${variant}"]
 }
 
 target "xplode-search-xss-mock" {
