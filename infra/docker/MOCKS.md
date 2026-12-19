@@ -10568,6 +10568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
+## vicon-camera-detect-mock
+- vicon/vicon-network-camera-detect
+
 ## vicon-mock
 - vicon/CVE-2018-14019
 
@@ -11346,6 +11349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wowza-streaming-engine-detect-mock
+- wowza-streaming-engine/wowza-streaming-engine-detect
 
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss

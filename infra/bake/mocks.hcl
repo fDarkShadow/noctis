@@ -3431,6 +3431,7 @@ group "default" {
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
+    "vicon-camera-detect-mock",
     "vicon-mock",
     "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
@@ -3687,6 +3688,7 @@ group "default" {
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowza-streaming-engine-detect-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -34577,6 +34579,15 @@ target "vicidial-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vicon-camera-detect-mock" {
+  name       = "vicon-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicon-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicon-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicon-mock" {
   name       = "vicon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36872,6 +36883,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowza-streaming-engine-detect-mock" {
+  name       = "wowza-streaming-engine-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowza-streaming-engine-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
