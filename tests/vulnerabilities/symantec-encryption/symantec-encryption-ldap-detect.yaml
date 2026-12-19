@@ -1,0 +1,75 @@
+# Symantec Encryption Management Server (PGP Universal Server) detected over LDAP (no CVE)
+#
+# Symantec Encryption Management Server (formerly PGP Universal Server) answers an anonymous LDAP search on the entry
+# cn=pgpServerInfo with the attributes pgpSoftware ("PGP Universal Server") and pgpVersion ("<version> (Build <n>)").
+#
+# Detection (QoD 70, read-only): send one anonymous LDAP search request for cn=pgpServerInfo (attributes pgpSoftware and
+# pgpVersion; the request is copied from the original check, no bind is made) and require "PGPServerInfo", "pgpVersion"
+# and "PGP Universal Server" in the reply, which must be a search result entry and not an echo of the request. The
+# version and build are read from the pgpVersion value and added to the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL gb_symantec_encryption_server_ldap_version.nasl (GPL-2.0-only); same request.
+# Improvement: an echo of the request is rejected (the reply must be a searchResEntry, tag 0x64).
+uid: 8e2367d9-9c09-4794-9d35-6f099bc2ef75
+name: "Symantec Encryption Management Server detected (LDAP)"
+description: |
+  A Symantec Encryption Management Server (PGP Universal Server) answers anonymous LDAP searches on this port and discloses its product name, version and build in the cn=pgpServerInfo entry.
+
+  This check sends one anonymous LDAP search for cn=pgpServerInfo and reports the server when the reply is a search result entry carrying the PGPServerInfo, pgpVersion and "PGP Universal Server" markers; the version and build found there are added to the evidence. No bind is made and nothing is changed on the server.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [symantec, pgp, encryption-server, ldap, detection, exposure, informational]
+services: [ldap]
+ports: [389]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc4511#section-4.5"
+
+steps:
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {connected: false, response_hex: null, responses: []}
+
+  - id: ldap-info
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    send_hex: "304e02010263490410636e3d706770536572766572496e666f0a01020a0100020100020100010100870b6f626a656374636c6173733019040b706770536f667477617265040a70677056657273696f6e"
+    store_as: l
+
+  - id: verdict
+    action: script
+    condition: "l.connected == true"
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(l.response_hex) == "string" { h = tolower(l.response_hex); }
+      let t = "";
+      if l.responses.len() > 0 && type_of(l.responses[0]) == "string" { t = l.responses[0]; }
+      // searchResEntry (tag 0x64) answering messageID 2, carrying the three markers
+      let ok = stridx(h, "02010264") >= 0 && stridx(h, "504750536572766572496e666f") >= 0
+        && stridx(h, "70677056657273696f6e") >= 0 && stridx(h, "50475020556e6976657273616c20536572766572") >= 0;
+      let ver = "unknown";
+      let build = "unknown";
+      let m = eregmatch("pgpVersion[^.]{1,12}?([0-9]+[.][0-9.]+)[ ][(]Build ([0-9]+)[)]", t);
+      if type_of(m) == "array" && m.len() > 2 { ver = m[1]; build = m[2]; }
+      #{ ok: ok, version: ver, build: build }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "l.connected == true && v.ok"
+    on_match:
+      finding:
+        title: "Symantec Encryption Management Server detected (LDAP)"
+        description: "An anonymous LDAP search for cn=pgpServerInfo returned a search result entry naming a PGP Universal Server, so a Symantec Encryption Management Server is reachable and discloses its version."
+        remediation: "Restrict access to the LDAP port of the server to the hosts that need it and keep the product up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "cn=pgpServerInfo returned PGP Universal Server, version {{v.version}} build {{v.build}}"

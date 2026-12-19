@@ -4148,6 +4148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-trace-mock
 - general/http-trace-enabled
 
+## http-version-mock
+- general/http-version
+
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
 
@@ -4424,6 +4427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## imap-mock
 - general/imap-cleartext-auth
+
+## imap-starttls-detect-mock
+- general/imap-starttls-detect
 
 ## impresspages-mock
 - impresspages/CVE-2011-4932
@@ -6716,6 +6722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netoffice-dwins-mock
 - netoffice/netoffice-dwins-approveexpense-sqli
 
+## netop-detect-tcp-mock
+- general/netop-detect-tcp
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
@@ -8957,6 +8966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
 
+## rsh-service-detect-mock
+- general/rsh-service-detect
+
 ## rstatd-mock
 - rstatd/CVE-1999-0624
 
@@ -9953,6 +9965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sun-cobalt-adaptive-firewall-exposed-mock
 - sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
+## sun-directory-server-detect-mock
+- sun-directory-server/sun-directory-server-detect
+
 ## sun-portal-4187-mock
 - sun-portal-server/CVE-2009-4187
 
@@ -10010,6 +10025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sybase-easerver-mock
 - sybase-easerver/CVE-2011-2474
+
+## symantec-encryption-ldap-detect-mock
+- symantec-encryption/symantec-encryption-ldap-detect
 
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
@@ -10740,6 +10758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## upnp-ssdp-detect-mock
+- upnp/upnp-ssdp-udp-detect
+
 ## upnp-tcp-mock
 - general/upnp-tcp-detect
 
@@ -10944,6 +10965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vnc-mock
 - general/vnc-no-auth
+
+## vnc-security-types-mock
+- vnc/vnc-security-types
 
 ## vnc-server-detect-mock
 - vnc/vnc-server-detect
