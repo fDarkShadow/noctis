@@ -5327,6 +5327,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - prtg/CVE-2025-67833
 - prtg/CVE-2025-67834
 - prtg/CVE-2025-67835
+- qnap-qts/CVE-2017-17027
+- qnap-qts/CVE-2017-17028
+- qnap-qts/CVE-2017-17029
+- qnap-qts/CVE-2017-17030
+- qnap-qts/CVE-2017-17031
+- qnap-qts/CVE-2017-17032
+- qnap-qts/CVE-2017-17033
+- qnap-qts/CVE-2018-19941
+- qnap-qts/CVE-2018-19944
+- qnap-qts/CVE-2018-19957
 - qnap-qts/CVE-2020-2490
 - qnap-qts/CVE-2020-2492
 - qnap-qts/CVE-2020-2508
