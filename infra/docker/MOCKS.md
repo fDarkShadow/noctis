@@ -5598,6 +5598,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-by-rank-math/CVE-2024-2536
 - wordpress-seo-by-rank-math/CVE-2024-9161
 - wordpress-seo-by-rank-math/CVE-2024-9314
+- wordpress-simple-301-redirects/CVE-2021-24352
+- wordpress-simple-301-redirects/CVE-2021-24353
+- wordpress-simple-301-redirects/CVE-2021-24354
+- wordpress-simple-301-redirects/CVE-2021-24355
+- wordpress-simple-301-redirects/CVE-2021-24356
 - wordpress-smart-slider-3/CVE-2022-3357
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
@@ -5676,6 +5681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-fastest-cache/CVE-2023-1931
 - wordpress-wp-fastest-cache/CVE-2023-1938
 - wordpress-wp-fastest-cache/CVE-2023-6063
+- wordpress-wp-maintenance-mode/CVE-2018-20154
+- wordpress-wp-maintenance-mode/CVE-2018-20155
+- wordpress-wp-maintenance-mode/CVE-2018-20156
 - wordpress-wp-slimstat/CVE-2019-15112
 - wordpress-wp-slimstat/CVE-2022-4310
 - wordpress-wp-slimstat/CVE-2022-45366
@@ -5744,6 +5752,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wps-hide-login/CVE-2019-15826
 - wordpress-wps-hide-login/CVE-2021-24917
 - wordpress-wps-hide-login/CVE-2021-3332
+- wordpress-yet-another-related-posts-plugin/CVE-2022-45374
+- wordpress-yet-another-related-posts-plugin/CVE-2023-0579
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2019-15318
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2021-24985
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1323
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1325
+- wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
 - wordpress/CVE-2014-6412
 - wordpress/CVE-2016-9263
 - wordpress/CVE-2017-1000600
