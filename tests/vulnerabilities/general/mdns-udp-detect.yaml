@@ -1,0 +1,74 @@
+# mDNS (multicast DNS) responder detected on UDP 5353 (no CVE)
+#
+# A multicast DNS responder (Apple Bonjour, Avahi, many printers, media devices and IoT appliances) also answers
+# ordinary unicast DNS queries sent to UDP 5353 (RFC 6762 section 6.7, "legacy unicast"). Its answers list the
+# services the host announces on the local network, which is information that should not be reachable from outside.
+#
+# Detection (QoD 70, read-only): send one DNS query with a random ID for the PTR record
+# _services._dns-sd._udp.local (DNS-SD service type enumeration) and require a DNS response: the same ID, the
+# response bit set, RCODE 0 and at least one answer record. Nothing is registered or changed.
+#
+# Ported from OpenVAS/Greenbone NASL mdns_service_detection.nasl (GPL-2.0-only).
+# Difference: the reply must be a well-formed DNS response carrying our ID and an answer, so a reflector or an
+# unrelated service is not reported; the host and CPU information queries of the original are not sent.
+uid: 247067d6-49d7-4b4c-a890-107617284b93
+name: "mDNS (multicast DNS) service detection (UDP)"
+description: |
+  Detects a multicast DNS (mDNS, Bonjour/Avahi) responder answering on UDP port 5353.
+
+  The test sends one DNS query (random ID) for the PTR record _services._dns-sd._udp.local as a single datagram. The service is reported when the reply is a DNS response with the same ID, the response bit set, RCODE 0 and at least one answer record. Nothing is registered or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mdns, bonjour, avahi, zeroconf, dns-sd, udp, detect]
+services: [mdns, zeroconf]
+ports: [5353]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc6762"
+  - "OpenVAS/Greenbone NASL mdns_service_detection.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: q
+    code: |
+      let id = rand_hex(2);
+      #{ id: id, req: id + "0000" + "0001" + "0000" + "0000" + "0000" + "095f7365727669636573075f646e732d7364045f756470056c6f63616c00" + "000c" + "0001" }
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{q.req}}"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let ok = strlen(h) >= 24 && substr(h, 0, 3) == q.id && ereg("^[89a-f]", substr(h, 4, 4)) && substr(h, 7, 7) == "0"
+        && u16be(substr(h, 12, 15)) >= 1;
+      #{ ok: ok, answers: if ok { u16be(substr(h, 12, 15)) } else { 0 } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "mDNS (multicast DNS) service detection (UDP)"
+        description: "The port answered a unicast DNS query for _services._dns-sd._udp.local with a DNS response carrying answer records: a multicast DNS responder is reachable and lists the services the host announces."
+        remediation: "Disable mDNS (Bonjour/Avahi) on hosts that do not need it, or block UDP port 5353 from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "mDNS reply on port {{port}} with {{v.answers}} answer record(s)"
