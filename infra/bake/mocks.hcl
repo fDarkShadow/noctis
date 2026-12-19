@@ -3491,6 +3491,7 @@ group "default" {
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
+    "ultravnc-dsm-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -35247,6 +35248,14 @@ target "ultraseek-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultraseek-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultravnc-dsm-mock" {
+  name       = "ultravnc-dsm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultravnc-dsm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultravnc-dsm-mock:${variant}"]
 }
 
 target "ungallery-source-pic-lfi-mock" {

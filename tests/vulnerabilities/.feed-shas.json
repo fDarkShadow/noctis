@@ -1345,6 +1345,7 @@
   "general/tls-dh-weak-group.yaml": "fcb71149bce9ef48775c9d473e452eb417d26100662bf054a7a28f191d4872ce",
   "general/tls-sweet32-ciphers.yaml": "8583b32e94bb4e37dd103c93e53b3e053f339e2d7d77f4b66629433c9341e0e6",
   "general/tls-weak-config.yaml": "dfa11e9c0d426fd1f859699625127c354527f627116273dddd69755a607f9de4",
+  "general/ultravnc-dsm-detect.yaml": "07c0f7b8e58fed7bd5628588a59f22c65813cce6004cc0163a375986181979ac",
   "general/unprotected-web-app-installers.yaml": "5b7998d26916fb4f698b538e0e4ab13b1599eb62b14ccd2f93e0dcd4737ed5c4",
   "general/upnp-tcp-detect.yaml": "7261787d9fee5b68f01540d00b16955796aba8fecea3bf6e85b77997e2e674a8",
   "general/vnc-no-auth.yaml": "56d2c6d3cf62dfe6f071543c9e2dc424a0e66e9a87405aaf43b144683659eed9",
