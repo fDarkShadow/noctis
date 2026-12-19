@@ -4203,6 +4203,7 @@
   "zksoftware/zksoftware-default-credentials.yaml": "e98f1b9af960a463616ba5009ca19e66c37a887cfd3942eabcd2c0e9539fed8e",
   "zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials.yaml": "ad135db015dcc72cf7e77cd0989e4164e8e974dab5accd4ee6a9f097d7fffbca",
   "zml-cgi/CVE-2001-1209.yaml": "e453de1cb0b139ee06f48042fdc68edaec40f3a48eaf446dcdbc802884722368",
+  "znc/znc-web-detect.yaml": "778594d3a79d9547754bcf833157213466baf4f1c30d986ceee0542de4992b9e",
   "zoneminder/CVE-2016-10140.yaml": "4efb573e174578aa393005420db259da9303b3c38657785d218971354a84cbaa",
   "zoneminder/CVE-2017-5367.yaml": "510a963955dde82e0d5b3ce7814cdbef048e2c89f47121799776299136b1a081",
   "zoneminder/CVE-2017-5595.yaml": "7ce0bed86a5420c637ed79faaea5663c44257ff22985c83148a8141e6705c7e1",
