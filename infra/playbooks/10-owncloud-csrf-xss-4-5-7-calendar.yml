@@ -1,0 +1,10 @@
+---
+- name: "csrf-xss-4-5-7-calendar — ownCloud 4.5.x < 4.5.7 cross-site request forgery and cross-site scripting"
+  hosts: csrf_xss_4_5_7_calendar
+  gather_facts: false
+  vars:
+    cve_id: "csrf-xss-4-5-7-calendar"
+    expected_cves: ["CVE-2013-0300", "CVE-2013-0298"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/csrf-xss-4-5-7-calendar.yaml"
+  roles:
+    - common_docker

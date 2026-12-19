@@ -1,0 +1,10 @@
+---
+- name: "ldap-xxe-5-0-15 — ownCloud < 5.0.15 / 6.0.2 LDAP injection and XML external entity flaws"
+  hosts: ldap_xxe_5_0_15
+  gather_facts: false
+  vars:
+    cve_id: "ldap-xxe-5-0-15"
+    expected_cves: ["CVE-2014-2051", "CVE-2014-2053", "CVE-2014-2054", "CVE-2014-2055", "CVE-2014-2056"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/ldap-xxe-5-0-15.yaml"
+  roles:
+    - common_docker

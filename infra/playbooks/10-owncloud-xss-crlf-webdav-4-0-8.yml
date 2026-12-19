@@ -1,0 +1,10 @@
+---
+- name: "xss-crlf-webdav-4-0-8 — ownCloud < 4.0.8 cross-site scripting, header injection and WebDAV file read"
+  hosts: xss_crlf_webdav_4_0_8
+  gather_facts: false
+  vars:
+    cve_id: "xss-crlf-webdav-4-0-8"
+    expected_cves: ["CVE-2012-5056", "CVE-2012-5057", "CVE-2012-5336"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/xss-crlf-webdav-4-0-8.yaml"
+  roles:
+    - common_docker
