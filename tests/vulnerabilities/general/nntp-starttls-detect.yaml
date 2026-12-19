@@ -1,0 +1,82 @@
+# NNTP server supports STARTTLS
+#
+# An NNTP server that implements RFC 4642 answers the STARTTLS command with "382 Continue with TLS negotiation".
+# Such a server can upgrade the connection to TLS; clients and scanners use this to find the services that can be
+# protected, and to find those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): read the greeting, send "STARTTLS" and require a "382" reply. The connection is
+# closed right after the reply; no TLS handshake is started and nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_nntp.nasl (GPL-2.0-only).
+uid: 4f99024a-677b-4ca4-b4ed-5a4cbfcc6b01
+name: "NNTP server supports STARTTLS"
+description: |
+  Detects an NNTP (Usenet news) server that supports upgrading the connection to TLS with the STARTTLS command.
+
+  The test connects, reads the greeting, sends a STARTTLS command and reports the service when the reply is a 382
+  status line. The connection is closed without starting a TLS handshake. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nntp, news, starttls, tls, exposure]
+services: [nntp]
+ports: [119]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_nntp.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: init-st
+    action: set_var
+    var_name: st
+    var_value: {sent: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    handle: nntp
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: starttls
+    action: tcp_send
+    handle: nntp
+    send: "STARTTLS\r\n"
+    timeout_secs: 5
+    condition: "conn.connected"
+    store_as: st
+
+  - id: close
+    action: tcp_close
+    handle: nntp
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(st.response) == "string" { st.response } else { "" };
+      let line = split(r, "\n")[0];
+      #{ ok: ereg("^382 ", line), line: line }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NNTP server supports STARTTLS"
+        description: "The NNTP server answered the STARTTLS command with a 382 status line: connections can be upgraded to TLS."
+        remediation: "No action needed for the capability itself; make sure clients use STARTTLS (or an implicit-TLS port) and disable cleartext authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STARTTLS reply on port {{port}}: {{v.line}}"
