@@ -3940,6 +3940,7 @@ group "default" {
     "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xdmcp-detect-mock",
     "xedus-1645-mock",
     "xedus-mock",
     "xenforo-detect-mock",
@@ -39251,6 +39252,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xdmcp-detect-mock" {
+  name       = "xdmcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xdmcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xdmcp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

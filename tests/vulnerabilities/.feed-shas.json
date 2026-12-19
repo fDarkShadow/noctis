@@ -4199,6 +4199,7 @@
   "xceedium-xsuite/CVE-2015-4666.yaml": "d79057c45ab7ef6ff0d68c21a40c33aa85e8042e8e8ec8fdcdc43079fe386cd9",
   "xceedium-xsuite/xceedium-xsuite-detect.yaml": "40c4e526c2e6970b2b5112cd94f53a251fc1df472909ce97dc2a34aa16a41185",
   "xclassified/CVE-2014-4741.yaml": "cd9f445dcf02a2990c4b4a7ab6b1f219c06a2ca74706d65a28db08c73d908e73",
+  "xdmcp/xdmcp-detect.yaml": "edb111351de5ef1ca7a5291e95cad79ee2d5ac5a6c66747bfc60556ac59283f2",
   "xedus/CVE-2004-1645.yaml": "dab01450fcc22881b8d7d588440a5cb53c9487ea03c499d3debf36f991cbb59a",
   "xedus/CVE-2004-1646.yaml": "2ead4b0900906e6a255716631a70d023a10cb51ab33c9e36c1ea3d18c6bb9919",
   "xenforo/xenforo-detect.yaml": "058653fab02dd240a06e15032014b2cb23c5abc768675fac00193e360b23cdff",

@@ -12106,6 +12106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xclassified-mock
 - xclassified/CVE-2014-4741
 
+## xdmcp-detect-mock
+- xdmcp/xdmcp-detect
+
 ## xedus-1645-mock
 - xedus/CVE-2004-1645
 
