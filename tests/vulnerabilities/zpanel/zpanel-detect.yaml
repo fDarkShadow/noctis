@@ -1,0 +1,89 @@
+# ZPanel control panel detection (no CVE)
+#
+# ZPanel is a PHP web hosting control panel whose login page carries the ZPanel title and a 'Powered By ZPanel' footer. This check recognises an exposed install.
+#
+# Detection (QoD 70, read-only): GET index.php under the web root and /zpanel must return HTTP 200 with a ZPanel or
+# 'Control Panel - Login' title AND a 'Powered By ... ZPanel' or 'This server is running: ZPanel' footer. Control: a
+# random absent path must carry neither marker (a server answering every path with the page is not reported).
+# Nothing is sent but a few GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_zpanel_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: a04f41f0-9d24-4754-b144-bc028502a246
+name: "ZPanel control panel detection"
+description: |
+  Detects an exposed ZPanel web hosting control panel from the title and footer of its index page.
+
+  This check requests index.php under the web root and /zpanel. It reports ZPanel when a reply is HTTP 200, carries a
+  ZPanel login title and the ZPanel footer text, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["zpanel", "hosting", "php", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over: ["", "/zpanel"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (b.contains("title>Control Panel - Login</title>") || b.contains("<title>ZPanel")) && (ereg("(?i)Powered By: .*>ZPanel([ 0-9.]+)?", b) || b.contains("This server is running: ZPanel")) && ctl.status > 0 && !(c.contains("This server is running: ZPanel") || c.contains("<title>ZPanel")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ZPanel control panel installation detected"
+        description: "An index.php page carrying the ZPanel login title and footer was served, while a random absent path was not: a ZPanel control panel is exposed on this host."
+        remediation: "ZPanel is no longer maintained: restrict access to the panel to the administrators who need it, or migrate to a supported hosting control panel."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}}/index.php returned HTTP 200 with the ZPanel markers; a random absent path did not"
+      stop: true

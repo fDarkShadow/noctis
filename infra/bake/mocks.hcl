@@ -1745,6 +1745,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limesurvey-detect-mock",
     "limewire-mock",
     "limny-5343-mock",
     "limny-mock",
@@ -3886,6 +3887,7 @@ group "default" {
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
+    "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
     "yii2-mock",
@@ -3942,6 +3944,7 @@ group "default" {
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
     "zope-error-page-path-disclosure-mock",
+    "zpanel-detect-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -19527,6 +19530,15 @@ target "limbo-cms-mock" {
   context    = "../docker/limbo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/limbo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limesurvey-detect-mock" {
+  name       = "limesurvey-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limesurvey-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limesurvey-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38679,6 +38691,15 @@ target "yaws-4495-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "yealink-ip-phone-detect-mock" {
+  name       = "yealink-ip-phone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-ip-phone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-ip-phone-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "yealink-mock" {
   name       = "yealink-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39178,6 +39199,15 @@ target "zope-error-page-path-disclosure-mock" {
   context    = "../docker/zope-error-page-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zope-error-page-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zpanel-detect-mock" {
+  name       = "zpanel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zpanel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zpanel-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

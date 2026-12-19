@@ -1,0 +1,10 @@
+---
+- name: "zpanel-detect — ZPanel control panel detection"
+  hosts: zpdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "zpanel-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zpanel/zpanel-detect.yaml"
+  roles:
+    - common_docker
