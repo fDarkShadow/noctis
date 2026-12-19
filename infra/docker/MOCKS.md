@@ -4222,10 +4222,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cups/CVE-2010-0302
 - cups/cups-1-3-9-filters
 - cups/cups-1-4-4-multiple
+- drupal/CVE-2009-1576
+- drupal/CVE-2009-2374
+- drupal/drupal-6-13-multiple
+- drupal/drupal-6-5-multiple
 - mediawiki/CVE-2009-0737
+- mediawiki/CVE-2010-1150
 - mediawiki/CVE-2010-1189
+- mediawiki/CVE-2010-1190
+- mediawiki/CVE-2010-2787
+- mediawiki/CVE-2011-0003
+- mediawiki/CVE-2011-0047
+- mediawiki/CVE-2014-7199
 - mediawiki/mediawiki-1-13-3-disclosure
 - mediawiki/mediawiki-1-13-3-xss-csrf
+- mediawiki/mediawiki-1-15-4-xss-csrf
+- mediawiki/mediawiki-1-19-10-multiple
+- mediawiki/mediawiki-1-23-11-multiple
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files

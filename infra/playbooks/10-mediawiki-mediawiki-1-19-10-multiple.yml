@@ -1,0 +1,10 @@
+---
+- name: "mediawiki-1-19-10-multiple — MediaWiki before 1.19.10, 1.21.4 and 1.22.1 multiple vulnerabilities (CVE-2013-6451, CVE-2013-6452, CVE-2013-6453, CVE-2013-6454, CVE-2013-6472, vulnerable version)"
+  hosts: mediawiki_1_19_10_multiple
+  gather_facts: false
+  vars:
+    cve_id: "mediawiki-1-19-10-multiple"
+    expected_cves: ["CVE-2013-6451", "CVE-2013-6452", "CVE-2013-6453", "CVE-2013-6454", "CVE-2013-6472"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mediawiki/mediawiki-1-19-10-multiple.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "mediawiki-1-15-4-xss-csrf — MediaWiki 1.15 before 1.15.4 XSS and login CSRF (CVE-2010-1647, CVE-2010-1648, vulnerable version)"
+  hosts: mediawiki_1_15_4_xss_csrf
+  gather_facts: false
+  vars:
+    cve_id: "mediawiki-1-15-4-xss-csrf"
+    expected_cves: ["CVE-2010-1647", "CVE-2010-1648"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mediawiki/mediawiki-1-15-4-xss-csrf.yaml"
+  roles:
+    - common_docker
