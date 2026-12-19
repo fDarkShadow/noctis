@@ -10293,6 +10293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-iwsva-detect-mock
 - trend-micro-iwsva/trend-micro-iwsva-detect
 
+## trend-micro-imss-console-mock
+- trend-micro-imss/trend-micro-imss-console-detect
+
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
 
