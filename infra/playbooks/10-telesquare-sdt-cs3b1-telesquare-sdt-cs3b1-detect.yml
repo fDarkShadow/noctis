@@ -1,0 +1,10 @@
+---
+- name: "telesquare-sdt-cs3b1-detect — Telesquare SKT LTE Router SDT-CS3B1 web interface detection"
+  hosts: tsdt_detect
+  gather_facts: false
+  vars:
+    cve_id: "telesquare-sdt-cs3b1-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-detect.yaml"
+  roles:
+    - common_docker
