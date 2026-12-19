@@ -1,0 +1,10 @@
+---
+- name: "VMware vCenter Server detection"
+  hosts: vmware_vcenter_detect
+  gather_facts: false
+  vars:
+    cve_id: "vmware-vcenter-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vmware-vcenter/vmware-vcenter-detect.yaml"
+  roles:
+    - common_docker

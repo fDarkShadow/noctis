@@ -3685,6 +3685,7 @@
   "vmturbo/CVE-2014-3806.yaml": "8b68cd42188758bd78a29b7f35165677ea129c2e120aa85cb61ba8b8ec74a83b",
   "vmturbo/CVE-2014-5073.yaml": "811c3f45ffb62ce966e48c8b2dc52ff115aa59b229a75bc43c7189eb68146105",
   "vmware-nsx/vmware-nsx-default-credentials.yaml": "987f419d182863fd11a9dce3a614c98c3a410b45e08ab3b4660388b0bc8b6ecd",
+  "vmware-vcenter/vmware-vcenter-detect.yaml": "0dcc50f0e559b35d797eadd24872369c3f9787eb54c48da89cc4bcc2b1f4e540",
   "vmware/CVE-2009-3733.yaml": "e4fac5b2f0f534ecb46638cf8abaefe64f8eb2b2a659a18d547ccc8e7f8a4df4",
   "vmware/CVE-2016-5331.yaml": "92dc4c54bdf5e6c645d960ad99305bdf08140f60a6416b81893cd419cfe45bf1",
   "vmware/vrealize-automation-detect.yaml": "f845b8f050a9d4cb96b59cf6b60aea165f07d0d29005d336f2c04a9a86c77437",
