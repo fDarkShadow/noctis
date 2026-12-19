@@ -2438,6 +2438,7 @@ group "default" {
     "ossec-wui-searchid-mock",
     "ossim-detect-mock",
     "ossim-download-mock",
+    "ossim-server-detect-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -25809,6 +25810,15 @@ target "ossim-download-mock" {
   context    = "../docker/ossim-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ossim-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossim-server-detect-mock" {
+  name       = "ossim-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
