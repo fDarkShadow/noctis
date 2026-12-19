@@ -3300,6 +3300,7 @@ group "default" {
     "tinybb-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
+    "tippingpoint-sms-detect-mock",
     "titan-ftp-detect-mock",
     "tls-client-cert-required-mock",
     "tls-crime-mock",
@@ -33442,6 +33443,15 @@ target "tinywebgallery-admin-mock" {
   context    = "../docker/tinywebgallery-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tippingpoint-sms-detect-mock" {
+  name       = "tippingpoint-sms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tippingpoint-sms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tippingpoint-sms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
