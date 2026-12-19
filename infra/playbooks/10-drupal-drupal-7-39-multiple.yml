@@ -1,0 +1,10 @@
+---
+- name: "drupal-7-39-multiple — Drupal before 6.37 and 7.39 XSS, CSRF and information disclosure (CVE-2015-6658, CVE-2015-6660, CVE-2015-6661, vulnerable version)"
+  hosts: drupal_7_39_multiple
+  gather_facts: false
+  vars:
+    cve_id: "drupal-7-39-multiple"
+    expected_cves: ["CVE-2015-6658", "CVE-2015-6660", "CVE-2015-6661"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-7-39-multiple.yaml"
+  roles:
+    - common_docker
