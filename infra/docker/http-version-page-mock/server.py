@@ -10,6 +10,7 @@ HVP_PREFIX  optional directory the application lives under (default "", e.g. /ow
 HVP_BODY    the reply body, verbatim
 HVP_CT      Content-Type (default application/json)
 HVP_STATUS  status code (default 200)
+HVP_SERVER  optional Server response header value (replaces the default one)
 HVP_HEADERS optional extra response headers, "Name: value" lines separated by "|"
 Every other path answers 404 with a short page that names no product.
 """
@@ -23,6 +24,7 @@ PREFIX = os.environ.get("HVP_PREFIX", "")
 BODY = os.environ.get("HVP_BODY", "")
 CT = os.environ.get("HVP_CT", "application/json")
 STATUS = int(os.environ.get("HVP_STATUS", "200"))
+SERVER = os.environ.get("HVP_SERVER", "")
 HEADERS = [h.split(":", 1) for h in os.environ.get("HVP_HEADERS", "").split("|") if ":" in h]
 
 
@@ -32,6 +34,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+    def version_string(self):
+        return SERVER or super().version_string()
 
     def _send(self, code, body, ct):
         data = body.encode() if isinstance(body, str) else body
