@@ -1,0 +1,10 @@
+---
+- name: "vnc-java-viewer-http-detect — VNC Java viewer web page detection (HTTP)"
+  hosts: vncv_detect
+  gather_facts: false
+  vars:
+    cve_id: "vnc-java-viewer-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vnc/vnc-java-viewer-http-detect.yaml"
+  roles:
+    - common_docker
