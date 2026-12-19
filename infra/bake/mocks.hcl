@@ -1340,6 +1340,7 @@ group "default" {
     "http-proxy-detect-mock",
     "http-put-delete-mock",
     "http-security-headers-inventory-mock",
+    "http-server-banner-mock",
     "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
@@ -2221,6 +2222,7 @@ group "default" {
     "niteserver-ftp-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
+    "nntp-starttls-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
@@ -3554,6 +3556,7 @@ group "default" {
     "vmware-vcenter-detect-mock",
     "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
+    "vnc-security-types-mock",
     "vnc-server-detect-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -16043,6 +16046,15 @@ target "http-security-headers-inventory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-server-banner-mock" {
+  name       = "http-server-banner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-server-banner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-server-banner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-trace-mock" {
   name       = "http-trace-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23895,6 +23907,15 @@ target "nntp-server-detect-mock" {
   context    = "../docker/nntp-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nntp-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nntp-starttls-detect-mock" {
+  name       = "nntp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-starttls-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35796,6 +35817,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vnc-security-types-mock" {
+  name       = "vnc-security-types-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-security-types-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-security-types-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vnc-server-detect-mock" {

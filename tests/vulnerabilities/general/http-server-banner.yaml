@@ -1,0 +1,62 @@
+# HTTP server banner detection (no CVE)
+#
+# Most HTTP servers announce their product and version in a Server response header.
+#
+# Detection (QoD 70, read-only): one GET / is sent; when the reply is an HTTP status line and carries a non-empty
+# Server header, the banner is reported. The request is the one every client sends; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NASL http_version.nasl (GPL-2.0-only);
+# improvement: the Server header must be non-empty and the status must be a real HTTP status (> 0).
+uid: 055f73ef-5a0f-46f8-bf7f-4297fbe7c8af
+name: "HTTP server banner disclosure"
+description: |
+  Reports the product, and the version when it is included, that an HTTP or HTTPS service announces in its Server
+  response header, which helps an attacker pick known weaknesses for that build.
+
+  This check requests / once and reports the service when the reply carries a non-empty Server header. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: ["http", "banner", "server-header", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: check
+    action: script
+    code: |
+      let s = if r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: r.status > 0 && strlen(s) > 0, banner: s }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "HTTP server banner disclosure"
+        description: "The service announces its product, and often its version, in the Server response header."
+        remediation: "Configure the web server to send a generic or empty Server header so the exact product and version are not disclosed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{res.banner}}"
