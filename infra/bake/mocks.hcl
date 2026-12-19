@@ -1433,6 +1433,7 @@ group "default" {
     "informix-detect-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
+    "ingres-iigcd-detect-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
     "inim-smartlan-detect-mock",
@@ -1481,6 +1482,7 @@ group "default" {
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
     "iq-invision-oidtable-mock",
+    "irc-server-detect-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -1682,6 +1684,7 @@ group "default" {
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
+    "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
     "keene-kspx-xss-mock",
     "kentico-10068-mock",
@@ -2184,6 +2187,7 @@ group "default" {
     "netscaler-saml-mock",
     "netscape-enterprise-mock",
     "netscape-perf-mock",
+    "netstat-service-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
@@ -2809,6 +2813,7 @@ group "default" {
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
+    "radmin-detect-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
@@ -2996,6 +3001,7 @@ group "default" {
     "shellshock-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
+    "shttp-detect-mock",
     "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
@@ -3296,6 +3302,7 @@ group "default" {
     "terramaster-upload-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
+    "tetrinet-detect-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
     "textpattern-q-xss-mock",
@@ -16826,6 +16833,14 @@ target "ingate-siparator-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ingres-iigcd-detect-mock" {
+  name       = "ingres-iigcd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ingres-iigcd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ingres-iigcd-detect-mock:${variant}"]
+}
+
 target "ingreslock-mock" {
   name       = "ingreslock-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17251,6 +17266,15 @@ target "iq-invision-oidtable-mock" {
   context    = "../docker/iq-invision-oidtable-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iq-invision-oidtable-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "irc-server-detect-mock" {
+  name       = "irc-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/irc-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/irc-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19046,6 +19070,15 @@ target "kayako-mock" {
   context    = "../docker/kayako-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kayako-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kazaa-morpheus-detect-mock" {
+  name       = "kazaa-morpheus-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kazaa-morpheus-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kazaa-morpheus-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23521,6 +23554,14 @@ target "netscape-perf-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscape-perf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netstat-service-mock" {
+  name       = "netstat-service-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netstat-service-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netstat-service-mock:${variant}"]
 }
 
 target "netsweeper-mock" {
@@ -29111,6 +29152,14 @@ target "rabbitwiki-title-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "radmin-detect-mock" {
+  name       = "radmin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/radmin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/radmin-detect-mock:${variant}"]
+}
+
 target "raidenftpd-get-traversal-mock" {
   name       = "raidenftpd-get-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30772,6 +30821,15 @@ target "shopzilla-search-xss-mock" {
   context    = "../docker/shopzilla-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopzilla-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shttp-detect-mock" {
+  name       = "shttp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shttp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shttp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33452,6 +33510,15 @@ target "testlink-sqli-mock" {
   context    = "../docker/testlink-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/testlink-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tetrinet-detect-mock" {
+  name       = "tetrinet-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tetrinet-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tetrinet-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

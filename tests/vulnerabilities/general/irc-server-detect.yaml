@@ -1,0 +1,147 @@
+# IRC server reachable
+#
+# An IRC daemon accepts a NICK/USER registration, pings the new client and welcomes it with numerics, among them
+# ":<server> 002 <nick> :Your host is <server>, running version <version>". A reachable chat server discloses its
+# software and version and should only be exposed to the users it serves.
+#
+# Detection (QoD 70): register with a random nick and user, answer the server's PING, then send VERSION and QUIT.
+# The server is reported when it sends a "Your host is ..., running version ..." line or a 351 (RPL_VERSION) reply, or
+# when it refuses the registration with one of the known connection-throttling "ERROR :Closing Link" lines. The
+# connection is closed with QUIT; nothing else is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL ircd.nasl (GPL-2.0-only).
+uid: 606690d5-44d2-4ee9-8ec5-9ab678a8e994
+name: "IRC server running"
+description: |
+  Detects an IRC server and reports the version it announces.
+
+  The test registers a random nickname, answers the server's PING, asks for its VERSION and quits. The service is
+  reported when the server answers with its "Your host is ..., running version ..." welcome line or a 351 version
+  reply, or when it refuses the connection with a known closing-link error. Plain TCP only: servers that require TLS
+  on their port are not reached.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [irc, ircd, chat, banner, exposure]
+services: [irc]
+ports: [6667]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL ircd.nasl (GPL-2.0-only)"
+
+steps:
+  - id: nick
+    action: script
+    store_as: gen
+    code: |
+      #{ nick: "N" + rand_hex(4) }
+
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: irc
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reg
+    action: set_var
+    var_name: reg
+    var_value: {responded: false, response: ""}
+
+  - id: register
+    action: tcp_send
+    handle: irc
+    send: "NICK {{gen.nick}}\r\nUSER {{gen.nick}} noctis noctis :{{gen.nick}}\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 8
+    store_as: reg
+
+  - id: init-more
+    action: set_var
+    var_name: more
+    var_value: {responded: false, response: ""}
+
+  - id: wait-ping
+    action: script
+    store_as: wp
+    code: |
+      let r = if type_of(reg.response) == "string" { reg.response } else { "" };
+      #{ need: reg.responded == true && !ereg("(?m)^PING ", r) }
+
+  - id: drain
+    action: tcp_send
+    handle: irc
+    send: "\r\n"
+    condition: "wp.need"
+    timeout_secs: 10
+    store_as: more
+
+  - id: pong
+    action: script
+    store_as: pg
+    code: |
+      let r = if type_of(reg.response) == "string" { reg.response } else { "" };
+      let d = if type_of(more.response) == "string" { more.response } else { "" };
+      let m = eregmatch("(?m)^PING (:?[^\r\n]+)", r + "\n" + d);
+      #{ token: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {responded: false, response: ""}
+
+  - id: version
+    action: tcp_send
+    handle: irc
+    send: "PONG {{pg.token}}\r\nVERSION\r\n"
+    condition: "reg.responded == true && pg.token != \"\""
+    timeout_secs: 8
+    store_as: ver
+
+  - id: quit
+    action: tcp_send
+    handle: irc
+    send: "QUIT\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 1
+    store_as: bye
+
+  - id: close
+    action: tcp_close
+    handle: irc
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(reg.response) == "string" { reg.response } else { "" };
+      let b = if type_of(ver.response) == "string" { ver.response } else { "" };
+      let d = if type_of(more.response) == "string" { more.response } else { "" };
+      let t = a + "\n" + d + "\n" + b;
+      let host = eregmatch("(?m)^:[^ ]* 002 [^ ]* :Your host is [^\r\n]*?running version ([^\r\n]+)", t);
+      let v351 = eregmatch("(?m)^:[^ ]* 351 [^ ]* ([^\r\n]+)", t);
+      let blocked = ereg("(?m)^ERROR :(Closing Link|Your host is trying to|Trying to reconnect too fast)", t);
+      let version = if host.len() > 1 { host[1] } else if v351.len() > 1 { v351[1] } else { "" };
+      #{ ok: version != "" || blocked, version: version, blocked: blocked }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IRC server running"
+        description: "The port completed an IRC registration and announced its version (or refused the connection with an IRC closing-link error): an IRC server is reachable."
+        remediation: "Restrict the IRC listener to the users and networks that need it, with a firewall or the server's access settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "IRC server on port {{port}} announced: {{v.version}} (closing-link refusal: {{v.blocked}})"
