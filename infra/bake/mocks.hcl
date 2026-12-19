@@ -1479,6 +1479,7 @@ group "default" {
     "ipmux-2l-telnet-mock",
     "ipp-detect-mock",
     "iq-invision-oidtable-mock",
+    "irc-server-detect-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -17225,6 +17226,15 @@ target "iq-invision-oidtable-mock" {
   context    = "../docker/iq-invision-oidtable-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iq-invision-oidtable-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "irc-server-detect-mock" {
+  name       = "irc-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/irc-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/irc-server-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
