@@ -1,0 +1,10 @@
+---
+- name: "pligg-cms-detect — Pligg CMS detected"
+  hosts: plgdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "pligg-cms-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pligg/pligg-cms-detect.yaml"
+  roles:
+    - common_docker
