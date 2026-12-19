@@ -919,6 +919,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typsoft-ftp/CVE-2002-0558
 - typsoft-ftp/CVE-2004-0325
 - typsoft-ftp/CVE-2009-1668
+- vsftpd/CVE-2011-0762
+- vsftpd/CVE-2015-1419
 - warftpd/CVE-1999-0256
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
@@ -928,6 +930,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - exchange/CVE-2002-0698
+- exim/CVE-2017-16943
+- exim/CVE-2018-6789
+- exim/CVE-2019-10149
+- exim/CVE-2019-13917
+- exim/CVE-2019-15846
+- exim/CVE-2019-16928
+- exim/CVE-2020-12783
 - helix-server/CVE-2003-0725
 - helix-server/CVE-2010-1317
 - helix-server/CVE-2010-4235
@@ -937,6 +946,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - inn/CVE-2000-0360
 - leafnode/CVE-2002-1661
 - qpopper/CVE-2001-1046
+- sendmail/CVE-2009-1490
+- sendmail/CVE-2009-4565
 - softalk-mail-server/CVE-2008-4041
 - ssh-legacy/CVE-2000-0992
 - ssh-legacy/CVE-2001-0361
