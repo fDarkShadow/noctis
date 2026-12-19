@@ -3,6 +3,7 @@
 
 IRC_MODE
   vuln     registration welcome with "Your host is ..., running version ...", PING challenge, 351 on VERSION
+  slow     sends NOTICE AUTH lines first, then PING and the welcome 1.5 s later (real ircds do lookups first)
   blocked  refuses with "ERROR :Closing Link: ..." (throttled server; still an IRC server)
   patched  closes the connection without a reply
   other    another service: answers every request with an HTTP error
@@ -46,6 +47,9 @@ def handle(conn):
                     nick = line[5:].decode()
                 elif line.startswith(b"USER ") and not welcomed:
                     welcomed = True
+                    if MODE == "slow":
+                        conn.sendall(b"NOTICE AUTH :*** Looking up your hostname...\r\n")
+                        time.sleep(1.5)
                     conn.sendall(b"PING :1234567\r\n")
                     conn.sendall((":%s 001 %s :Welcome to the Example IRC Network\r\n" % (SRV, nick)).encode())
                     conn.sendall((":%s 002 %s :Your host is %s, running version ircd-2.11.2p3\r\n" % (SRV, nick, SRV)).encode())

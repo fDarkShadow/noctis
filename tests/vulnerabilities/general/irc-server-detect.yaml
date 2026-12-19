@@ -25,7 +25,7 @@ category: exposure
 confidence_base: 0.30
 tags: [irc, ircd, chat, banner, exposure]
 services: [irc]
-ports: [6667, 7697]
+ports: [6667]
 author: noctis
 version: "1.0.0"
 references:
@@ -36,7 +36,7 @@ steps:
     action: script
     store_as: gen
     code: |
-      #{ nick: "N" + rand_hex(6) }
+      #{ nick: "N" + rand_hex(4) }
 
   - id: init-conn
     action: set_var
@@ -64,12 +64,33 @@ steps:
     timeout_secs: 8
     store_as: reg
 
+  - id: init-more
+    action: set_var
+    var_name: more
+    var_value: {responded: false, response: ""}
+
+  - id: wait-ping
+    action: script
+    store_as: wp
+    code: |
+      let r = if type_of(reg.response) == "string" { reg.response } else { "" };
+      #{ need: reg.responded == true && !ereg("(?m)^PING ", r) }
+
+  - id: drain
+    action: tcp_send
+    handle: irc
+    send: "\r\n"
+    condition: "wp.need"
+    timeout_secs: 10
+    store_as: more
+
   - id: pong
     action: script
     store_as: pg
     code: |
       let r = if type_of(reg.response) == "string" { reg.response } else { "" };
-      let m = eregmatch("(?m)^PING (:?[^\r\n]+)", r);
+      let d = if type_of(more.response) == "string" { more.response } else { "" };
+      let m = eregmatch("(?m)^PING (:?[^\r\n]+)", r + "\n" + d);
       #{ token: if m.len() > 1 { m[1] } else { "" } }
 
   - id: init-ver
@@ -103,7 +124,8 @@ steps:
     code: |
       let a = if type_of(reg.response) == "string" { reg.response } else { "" };
       let b = if type_of(ver.response) == "string" { ver.response } else { "" };
-      let t = a + "\n" + b;
+      let d = if type_of(more.response) == "string" { more.response } else { "" };
+      let t = a + "\n" + d + "\n" + b;
       let host = eregmatch("(?m)^:[^ ]* 002 [^ ]* :Your host is [^\r\n]*?running version ([^\r\n]+)", t);
       let v351 = eregmatch("(?m)^:[^ ]* 351 [^ ]* ([^\r\n]+)", t);
       let blocked = ereg("(?m)^ERROR :(Closing Link|Your host is trying to|Trying to reconnect too fast)", t);
