@@ -910,6 +910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bftpd/CVE-2009-4593
 - bftpd/CVE-2017-16892
 - bftpd/CVE-2020-6835
+- filecopa/CVE-2009-3662
+- filecopa/CVE-2010-2112
+- filezilla-server/CVE-2009-0884
 - flash-ftp/CVE-2004-1783
 - ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
@@ -942,6 +945,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - exchange/CVE-2002-0698
+- exim/CVE-2016-9963
 - exim/CVE-2017-16943
 - exim/CVE-2018-6789
 - exim/CVE-2019-10149
@@ -949,6 +953,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - exim/CVE-2019-15846
 - exim/CVE-2019-16928
 - exim/CVE-2020-12783
+- exim/CVE-2021-38371
+- exim/CVE-2022-37451
+- exim/CVE-2022-37452
+- exim/CVE-2023-51766
+- exim/CVE-2024-39929
+- exim/CVE-2025-26794
 - helix-server/CVE-2003-0725
 - helix-server/CVE-2010-1317
 - helix-server/CVE-2010-4235
@@ -957,9 +967,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - helix-server/helix-agentx-receive-overflow
 - inn/CVE-2000-0360
 - leafnode/CVE-2002-1661
+- libssh/CVE-2018-10933
 - qpopper/CVE-2001-1046
 - sendmail/CVE-2009-1490
 - sendmail/CVE-2009-4565
+- sendmail/CVE-2023-51765
 - softalk-mail-server/CVE-2008-4041
 - ssh-legacy/CVE-2000-0992
 - ssh-legacy/CVE-2001-0361
@@ -4272,6 +4284,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-security-headers-inventory
 
 ## http-server-banner-mock
+- aiohttp/CVE-2023-37276
+- aiohttp/CVE-2023-47627
+- aiohttp/CVE-2023-47641
+- aiohttp/CVE-2024-23334
+- aiohttp/CVE-2024-23829
+- aiohttp/CVE-2024-27306
+- aiohttp/CVE-2024-30251
+- aiohttp/CVE-2024-42367
+- aiohttp/CVE-2024-52303
+- aiohttp/CVE-2024-52304
+- aiohttp/CVE-2025-53643
 - akka-http/CVE-2017-1000118
 - akka-http/CVE-2018-16131
 - apache-httpd/CVE-2004-0493
@@ -4307,6 +4330,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-server-banner
 - h2o/CVE-2016-1133
 - h2o/CVE-2016-4864
+- h2o/CVE-2017-10868
+- h2o/CVE-2017-10869
+- h2o/CVE-2017-10908
+- h2o/CVE-2018-0608
 - jetty/CVE-2009-1523
 - jetty/CVE-2009-3579
 - lighttpd/CVE-2010-0295
@@ -4339,6 +4366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- nextcloud/CVE-2018-3761
+- nextcloud/CVE-2019-15618
+- nextcloud/CVE-2019-5449
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304
@@ -4359,7 +4389,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/CVE-2014-5341
 - owncloud/CVE-2014-9044
 - owncloud/CVE-2014-9045
+- owncloud/CVE-2015-5953
+- owncloud/CVE-2015-5954
+- owncloud/CVE-2015-6500
+- owncloud/CVE-2015-6670
+- owncloud/CVE-2015-7699
 - owncloud/CVE-2016-1499
+- owncloud/CVE-2016-1501
+- owncloud/CVE-2016-7419
 - owncloud/addressbookprovider-sqli-xss
 - owncloud/contacts-import-blacklist
 - owncloud/csrf-xss-4-0-12
@@ -4371,10 +4408,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/login-api-permissions-5-0-6
 - owncloud/permissions-csrf-6-0-3
 - owncloud/php-code-exec-settings-translations
+- owncloud/smb-driver-filename-6-0-8
 - owncloud/xss-0202-0203
 - owncloud/xss-config-5-0-6
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
+- owncloud/xss-versions-ocs-7-0-12
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure

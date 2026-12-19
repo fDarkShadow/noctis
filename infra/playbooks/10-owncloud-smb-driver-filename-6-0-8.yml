@@ -1,0 +1,10 @@
+---
+- name: "smb-driver-filename-6-0-8 — ownCloud < 6.0.8 / 7.0.6 / 8.0.4 SMB storage driver and filename sanitization"
+  hosts: smb_driver_filename_6_0_8
+  gather_facts: false
+  vars:
+    cve_id: "smb-driver-filename-6-0-8"
+    expected_cves: ["CVE-2015-4718", "CVE-2015-4717"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/smb-driver-filename-6-0-8.yaml"
+  roles:
+    - common_docker
