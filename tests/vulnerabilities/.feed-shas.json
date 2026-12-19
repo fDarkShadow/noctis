@@ -2917,6 +2917,7 @@
   "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
   "prowiki/prowiki-id-xss.yaml": "bf0d5361b2b94763dccf46b2eda2e406dcdcae8186fdc96101927376d5a711cf",
+  "proxmox-ve/proxmox-ve-http-detect.yaml": "930db4f3ca2f0debe9744214abe8f441911689166ff57948b8c7d07d3076327b",
   "prtg/login-errormsg-xss.yaml": "d790c329c57d4b9ba6ff80ff84e1ca009ff9a52eb3007c8dece3065d2a2f30ba",
   "psnews/CVE-2004-1665.yaml": "462214f92328ca91acfa36d008648c6e37f2c23b9ca4016dee4e90a9b8e7303a",
   "psychoblogger/psychoblogger-shouts-sqli.yaml": "16b497a7bbd0ceccba47b20936ec581ef827f722b9ae1f11c978d9c9e1035ee3",

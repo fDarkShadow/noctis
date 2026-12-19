@@ -8401,6 +8401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
 
+## proxmox-ve-http-detect-mock
+- proxmox-ve/proxmox-ve-http-detect
+
 ## prtg-login-xss-mock
 - prtg/login-errormsg-xss
 
