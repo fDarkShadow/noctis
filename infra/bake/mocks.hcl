@@ -3861,6 +3861,7 @@ group "default" {
     "xenforo-detect-mock",
     "xenon-sqli-mock",
     "xenserver-dvsc-mock",
+    "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -38463,6 +38464,15 @@ target "xenserver-dvsc-mock" {
   context    = "../docker/xenserver-dvsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xenserver-dvsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenserver-web-detect-mock" {
+  name       = "xenserver-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenserver-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenserver-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
