@@ -9305,6 +9305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slp-tcp-detect-mock
+- general/slp-tcp-detect
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 

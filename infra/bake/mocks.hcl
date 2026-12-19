@@ -3023,6 +3023,7 @@ group "default" {
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
+    "slp-tcp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -30923,6 +30924,14 @@ target "slideshow-gallery-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/slideshow-gallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "slp-tcp-detect-mock" {
+  name       = "slp-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
 }
 
 target "smallftpd-mock" {
