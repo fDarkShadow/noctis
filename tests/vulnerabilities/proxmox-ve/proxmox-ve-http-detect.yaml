@@ -1,0 +1,102 @@
+# Proxmox Virtual Environment (VE, PVE) web interface detected (no CVE)
+#
+# The Proxmox VE management interface (port 8006 by default) answers with a "pve-api-daemon" Server header and a login
+# page that loads the pve2 stylesheet/script and defines the PVE.UserName / PVE.CSRFPreventionToken JavaScript objects.
+#
+# Detection (QoD 70, read-only): GET / is scored like the product's own markers: a Server header containing
+# "pve-api-daemon" counts 2, and each of these page markers counts 1: the title "Proxmox Virtual Environment", a
+# /pve2/ css or pvemanagerlib.js reference, PVE.UserName, PVE.CSRFPreventionToken, the "boxheadline" product heading,
+# 'PVEAuthCookie'. A score above 1 is reported. Control (page markers only): a random absent path must not score above
+# 1 (a server answering every path with the page is not reported); the Server header is sent on every path by a real
+# Proxmox VE, so it needs no control. Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL sw_proxmox_ve_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request for the page markers; the version is not extracted.
+uid: 263af6ab-716c-4e3a-9a6e-fdc183a5f31c
+name: "Proxmox Virtual Environment (VE, PVE) web interface detected"
+description: |
+  Detects the web management interface of Proxmox Virtual Environment (Proxmox VE, PVE).
+
+  This check requests / and reports the product when the reply scores above one point: a Server header containing "pve-api-daemon" is worth two points, and each of the title "Proxmox Virtual Environment", the /pve2/ stylesheet or pvemanagerlib.js reference, PVE.UserName, PVE.CSRFPreventionToken, the product heading and 'PVEAuthCookie' page markers is worth one point. For page markers alone, a request for a random absent path must not score above one point. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["proxmox", "pve", "virtualization", "detection"]
+services: [http, https]
+ports: [8006]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn score(b) {
+        let n = 0;
+        if ereg("<title>[^>]*Proxmox Virtual Environment</title>", b) { n += 1; }
+        if ereg("\"/pve2/(css/ext([0-9])?-pve\\.css|js/pvemanagerlib\\.js)", b) { n += 1; }
+        if b.contains("PVE.UserName") { n += 1; }
+        if b.contains("PVE.CSRFPreventionToken") { n += 1; }
+        if b.contains("\"boxheadline\">Proxmox Virtual Environment ") { n += 1; }
+        if b.contains("'PVEAuthCookie'") { n += 1; }
+        n
+      }
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { tolower("" + r.headers["server"]) } else { "" };
+      let hdr = r.status > 0 && s.contains("pve-api-daemon");
+      let body = r.status == 200 && score(b) > 1 && ctl.status > 0 && !(ctl.status == 200 && score(c) > 1);
+      #{ ok: hdr || body }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Proxmox Virtual Environment (VE, PVE) web interface detected"
+        description: "GET / returned a pve-api-daemon Server header or the Proxmox VE login page markers (for page markers alone, a random absent path did not): the management interface is reachable."
+        remediation: "Restrict access to the management interface (port 8006) to the administration networks and keep Proxmox VE patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned a pve-api-daemon Server header or at least two Proxmox VE page markers; for page markers alone, a random absent path did not"
+      stop: true
