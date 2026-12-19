@@ -1,0 +1,84 @@
+# tcPbX VoIP web interface detection (no CVE)
+#
+# tcPbX (VoIP PBX) serves its web interface under /tcpbx/ with a page titled "tcPbX" linking to www.tcpbx.org.
+#
+# Detection (QoD 70, read-only): GET /tcpbx/ must return HTTP 200 with "<title>tcPbX</title>" and ">www.tcpbx.org". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tcpbx_voip_remote_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 61b1fca2-102b-467b-a4f4-f72c0b300d57
+name: "tcPbX VoIP web interface detection"
+description: |
+  Detects a tcPbX VoIP PBX installation by its web interface under /tcpbx/.
+
+  This check requests the product web page and reports the installation when the reply is HTTP 200 and is the product's own page. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tcpbx", "voip", "pbx", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/tcpbx/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>tcPbX</title>") && b.contains(">www.tcpbx.org") && ctl.status > 0 && !(c.contains("<title>tcPbX</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "tcPbX VoIP web interface detection"
+        description: "/tcpbx/ returned the tcPbX page: the product web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /tcpbx/ returned HTTP 200 with the tcPbX markers"
+      stop: true

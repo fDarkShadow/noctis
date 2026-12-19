@@ -275,6 +275,7 @@ group "default" {
     "axis-devices-default-credentials-mock",
     "axis-devices-detection-mock",
     "axis2-mock",
+    "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
@@ -1730,6 +1731,7 @@ group "default" {
     "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
+    "lcdproc-detect-mock",
     "ldap-mock",
     "ldap-ntds-info-mock",
     "ldap-null-base-mock",
@@ -2383,6 +2385,7 @@ group "default" {
     "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
+    "oracle-opensso-mock",
     "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -3228,6 +3231,7 @@ group "default" {
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
+    "synology-dsm-http-detect-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
     "synology-photo-station-detect-mock",
@@ -3244,6 +3248,7 @@ group "default" {
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcpbx-detect-mock",
     "tcpbx-lang-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
@@ -3360,6 +3365,7 @@ group "default" {
     "tp-link-config-bin-disclosure-mock",
     "tp-link-ip-camera-mock",
     "tp-link-mock",
+    "tp-link-router-http-detect-mock",
     "tp-link-wr841n-mock",
     "tplink-megapixel-web-mock",
     "tplink-td-w8951nd-mock",
@@ -6460,6 +6466,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis2-web-services-detect-mock" {
+  name       = "axis2-web-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-web-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-web-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19459,6 +19474,15 @@ target "lasernet-cms-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lcdproc-detect-mock" {
+  name       = "lcdproc-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lcdproc-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lcdproc-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ldap-mock" {
   name       = "ldap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25289,6 +25313,15 @@ target "oracle-one-hour-install-mock" {
   context    = "../docker/oracle-one-hour-install-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-one-hour-install-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-opensso-mock" {
+  name       = "oracle-opensso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-opensso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-opensso-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32832,6 +32865,15 @@ target "synology-9553-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-dsm-http-detect-mock" {
+  name       = "synology-dsm-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-dsm-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-dsm-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-dsm-uistrings-mock" {
   name       = "synology-dsm-uistrings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32973,6 +33015,15 @@ target "tcexam-mock" {
   context    = "../docker/tcexam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcpbx-detect-mock" {
+  name       = "tcpbx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcpbx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcpbx-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34012,6 +34063,15 @@ target "tp-link-mock" {
   context    = "../docker/tp-link-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-router-http-detect-mock" {
+  name       = "tp-link-router-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-router-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-router-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

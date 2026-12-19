@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-web-services-detect-mock
+- axis2/axis2-web-services-detect
+
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
@@ -5336,6 +5339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
 
+## lcdproc-detect-mock
+- lcdproc/lcdproc-detect
+
 ## ldap-mock
 - general/ldap-anonymous-bind
 
@@ -7331,6 +7337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-one-hour-install-mock
 - oracle-one-hour-install/one-hour-install-exposed
+
+## oracle-opensso-mock
+- opensso/oracle-opensso-detect
 
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
@@ -9935,6 +9944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-9553-mock
 - synology/dsm-sa-17-29
 
+## synology-dsm-http-detect-mock
+- synology/synology-dsm-http-detect
+
 ## synology-dsm-uistrings-mock
 - synology/dsm-uistrings-lang-lfi
 
@@ -9989,6 +10001,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tcexam-mock
 - tcexam/CVE-2010-2153
+
+## tcpbx-detect-mock
+- tcpbx/tcpbx-detect
 
 ## tcpbx-lang-mock
 - tcpbx/tcpbx-lang-cookie-lfi
@@ -10340,6 +10355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tp-link-mock
 - tp-link/CVE-2015-3035
+
+## tp-link-router-http-detect-mock
+- tp-link/tp-link-router-http-detect
 
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
