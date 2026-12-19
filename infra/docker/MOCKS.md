@@ -11869,6 +11869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
 
+## wsus-admin-console-detect-mock
+- microsoft-wsus/wsus-admin-console-detect
+
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
 
