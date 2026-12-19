@@ -1,4 +1,13 @@
 {
+  "CVE-2012-4414": {"primary":[],"secondary":[]},
+  "CVE-2012-5611": {"primary":[],"secondary":[]},
+  "CVE-2012-5627": {"primary":[],"secondary":[]},
+  "CVE-2013-1861": {"primary":[],"secondary":[]},
+  "CVE-2014-6507": {"primary":[],"secondary":[]},
+  "CVE-2015-3152": {"primary":[5.9],"secondary":[]},
+  "CVE-2016-5444": {"primary":[3.7],"secondary":[]},
+  "CVE-2016-6662": {"primary":[9.8],"secondary":[]},
+  "CVE-2018-2562": {"primary":[7.1],"secondary":[]},
   "CVE-2008-0702": {"primary":[],"secondary":[]},
   "CVE-2008-0725": {"primary":[],"secondary":[]},
   "CVE-2008-5281": {"primary":[],"secondary":[]},
