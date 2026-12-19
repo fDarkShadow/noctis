@@ -8836,6 +8836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## revsense-mock
 - revsense/CVE-2008-6385
 
+## rexec-service-detect-mock
+- general/rexec-service-detect
+
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
