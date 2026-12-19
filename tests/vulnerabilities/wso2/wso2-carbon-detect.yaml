@@ -1,0 +1,85 @@
+# WSO2 Carbon management console detection (no CVE)
+#
+# WSO2 Carbon based products (Identity Server, API Manager, ESB, ...) expose a management console whose product about page is reachable without authentication.
+#
+# Detection (QoD 70, read-only): GET /carbon/product/about.html must return HTTP 200 with "<title>WSO2 " and "About WSO2 ". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2018/gb_wso2_carbon_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: bc245f8c-1774-4f4c-bb5d-1fae8aea46ae
+name: "WSO2 Carbon management console detection"
+description: |
+  Detects a WSO2 Carbon based product (Identity Server, API Manager, Enterprise Integrator and others) by its public product about page.
+
+  This check requests /carbon/product/about.html and reports the product when the reply is HTTP 200 and carries "<title>WSO2 " and "About WSO2 ", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wso2", "carbon", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/carbon/product/about.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>WSO2 ") && b.contains("About WSO2 ") && ctl.status > 0 && !(c.contains("<title>WSO2 ")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WSO2 Carbon management console detection"
+        description: "/carbon/product/about.html returned the WSO2 Carbon product about page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict the Carbon management console to administration networks and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /carbon/product/about.html returned HTTP 200 with the WSO2 Carbon product about markers; a random absent path did not"
+      stop: true

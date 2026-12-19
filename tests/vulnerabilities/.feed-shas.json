@@ -4099,6 +4099,7 @@
   "wpquiz/CVE-2010-3608.yaml": "e9f2367d8b442d318bc1faf1165ee8eb1eb7d539c2d09abbd982c0d3909f67a7",
   "wsn-software-directory/CVE-2011-3820.yaml": "1cceceb04ee8cc790134c42899f9c9f8fb20220c88e63d78c27e6ee3bacb6521",
   "wso2/CVE-2022-29464.yaml": "bdfc1aeb8a8725660b37919c72cee76cac5177712a6a401039da4b5a49c59883",
+  "wso2/wso2-carbon-detect.yaml": "cfe6723e4ed503fb81251d8390e135ec9c98ab5f058caa14943ebdff1fc5e65a",
   "wu-ftpd/ftpd-glob-heap-corruption.yaml": "80c978bf5ccea3de0a48d4d2c75043dd57ad9eabed9cc41439973308b7c341dc",
   "wu-imapd/CVE-2002-1782.yaml": "fbaed34fec42c87e0396f4f60106372fbc2d4795f5efcc6e47eaa4a4b67fc2ae",
   "wwwboard/CVE-1999-0953.yaml": "8a452084aecf69012f5df030c3c88038a869372a7d51a5b0b845a4d97fb7ad45",
