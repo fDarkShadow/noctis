@@ -3739,6 +3739,7 @@
   "voxtronic-voxlog/voxtronic-voxlog-get-php-file-read.yaml": "9c19eeb8bb03c9d3829b176734ca4da6dd7131fa64a3e90f847b898795282dbf",
   "vpasswd-cgi/vpasswd-cgi-exposed.yaml": "29548227fe2e22ed576c65816061801de5bf375a281f3e266246a00d3c38b2d3",
   "vpet-engine/vpet-engine-game-sqli.yaml": "eabdc80a34140fb83d60db86147688a9bd5f00203ce375e422e6093204749f00",
+  "vqserver/vqserver-admin-detect.yaml": "b9e99e0e23489f999703c065797e80f8545b3a70f39ecfe9f1098e8108ae5845",
   "vsftpd/CVE-2011-2523.yaml": "33e799c9cd10043d87d56143739efd0f5b6a8debdbd8f3a794e61cca91e68c80",
   "vtiger-crm/CVE-2005-3822.yaml": "1ed057bde0c5073b485c70acb0284dad1f557d0dff31d873a0365a9224ecd683",
   "vtiger-crm/CVE-2009-3247.yaml": "2353867c22d9db879a257a95bbf8a2bd20e5b18112b3ce83b56533cdf6d27738",

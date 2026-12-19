@@ -3516,6 +3516,7 @@ group "default" {
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vpet-engine-mock",
+    "vqserver-admin-detect-mock",
     "vrealize-automation-detect-mock",
     "vrealize-log-insight-detect-mock",
     "vsftpd-mock",
@@ -35424,6 +35425,15 @@ target "vpet-engine-mock" {
   context    = "../docker/vpet-engine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vpet-engine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vqserver-admin-detect-mock" {
+  name       = "vqserver-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vqserver-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vqserver-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
