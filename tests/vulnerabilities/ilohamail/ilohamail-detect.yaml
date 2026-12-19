@@ -1,0 +1,90 @@
+# IlohaMail webmail detection (no CVE)
+#
+# IlohaMail is a PHP webmail client whose login page carries a 'Powered by IlohaMail' footer or a 'Welcome to IlohaMail' heading. This check recognises an exposed install.
+#
+# Detection (QoD 70, read-only): GET index.php under /webmail, /ilohamail, /IlohaMail and /mail (each also with a /source
+# sub-directory) must return HTTP 200 with the IlohaMail footer link, the 'Welcome to IlohaMail' heading, or the login
+# form fields (logout, rootdir, password). Control: a random absent path must carry none of them (a server answering
+# every path with the page is not reported). Nothing is sent but a few GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL ilohamail_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 96e72962-a233-4489-b9b4-666637a9607d
+name: "IlohaMail webmail detection"
+description: |
+  Detects an exposed IlohaMail webmail installation from the login page of its index.php.
+
+  This check requests index.php under /webmail, /ilohamail, /IlohaMail and /mail, each also with a /source
+  sub-directory. It reports IlohaMail when a reply is HTTP 200 and carries the IlohaMail footer, the welcome heading
+  or the characteristic login form fields, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["ilohamail", "webmail", "php", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over: ["/webmail", "/webmail/source", "/ilohamail", "/ilohamail/source", "/IlohaMail", "/IlohaMail/source", "/mail", "/mail/source"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (b.contains("Powered by <a href=\"http://ilohamail.org\">IlohaMail<") || b.contains("<h2>Welcome to IlohaMail") || (b.contains("<input type=\"hidden\" name=\"logout\" value=0>") && b.contains("<input type=\"hidden\" name=\"rootdir\"") && b.contains("<input type=\"password\" name=\"password\" value=\"\" size=15"))) && ctl.status > 0 && !(c.contains("Powered by <a href=\"http://ilohamail.org\">IlohaMail<") || c.contains("<h2>Welcome to IlohaMail") || (c.contains("<input type=\"hidden\" name=\"logout\" value=0>") && c.contains("<input type=\"hidden\" name=\"rootdir\"") && c.contains("<input type=\"password\" name=\"password\" value=\"\" size=15"))) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IlohaMail webmail installation detected"
+        description: "An index.php page carrying the IlohaMail login was served, while a random absent path was not: an IlohaMail webmail installation is exposed on this host."
+        remediation: "IlohaMail is no longer maintained: restrict access to the webmail to the users who need it, or migrate to a supported webmail client."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}}/index.php returned HTTP 200 with the IlohaMail markers; a random absent path did not"
+      stop: true

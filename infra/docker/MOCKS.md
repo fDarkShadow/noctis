@@ -4359,6 +4359,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilohamail-conf-mock
 - ilohamail/ilohamail-conf-files-readable
 
+## ilohamail-detect-mock
+- ilohamail/ilohamail-detect
+
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
 

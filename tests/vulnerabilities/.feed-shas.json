@@ -1550,6 +1550,7 @@
   "ileys-web-control/view-id-sqli.yaml": "11a79e6d3ba127eaee18f34a63ea69d1d837fd8b5d290e0af4e2f15c742efd57",
   "ilias/ilias-default-credentials.yaml": "27d03a9e1c0f51c832a50418a59ebf71550d681702ae4d6c9ff12bbec66237a5",
   "ilohamail/ilohamail-conf-files-readable.yaml": "2f8529e1beac64db7d52cd6f20644d0706a81f772b87f34dac18980cb4a566c0",
+  "ilohamail/ilohamail-detect.yaml": "0ed964aeda4d7bcaaa3164fde1913daa24b822d771ce4caf1532274754c57c16",
   "ilohamail/ilohamail-lang-arbitrary-file-access.yaml": "ec4687296d5578c6a9ab367cdfc78198215b5121fd578ae6b72301bed6ff6a68",
   "ilohamail/ilohamail-session-arbitrary-file-access.yaml": "e7c12cb17f63f6db564a7e4b62f41da23609e404d14f93932266685ae4f3cc81",
   "image-hosting-dpi/CVE-2009-4252.yaml": "bd75011d8e178383a30f4fbeb0e22598a390988ca7072a10e2355ab9fb376991",
