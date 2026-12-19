@@ -5305,6 +5305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 
+## landesk-management-agent-detect-mock
+- landesk/landesk-management-agent-detect
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 

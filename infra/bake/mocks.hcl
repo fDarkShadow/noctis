@@ -1720,6 +1720,7 @@ group "default" {
     "lam-selfservicesaveok-xss-mock",
     "lancom-detect-mock",
     "land-down-under-mock",
+    "landesk-management-agent-detect-mock",
     "langflow-mock",
     "lanproxy-mock",
     "lantronix-config-tcp-mock",
@@ -19372,6 +19373,15 @@ target "land-down-under-mock" {
   context    = "../docker/land-down-under-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/land-down-under-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "landesk-management-agent-detect-mock" {
+  name       = "landesk-management-agent-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/landesk-management-agent-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/landesk-management-agent-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
