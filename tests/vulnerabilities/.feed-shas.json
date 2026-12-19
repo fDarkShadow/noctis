@@ -5238,7 +5238,7 @@
   "wordpress-w3-total-cache/CVE-2024-12365.yaml": "b218c86231adc28a63a4b988dc3cfeeb473faf5f5139d66217e546a2e7f51582",
   "wordpress-wp-all-import/CVE-2018-20978.yaml": "5be4707a9368c3fab373c43889948f0e79151ac4299c7133db1660ee723e4135",
   "wordpress-wp-all-import/CVE-2022-2268.yaml": "e6587ca98417c33991b1a5d20c937a4d0987b9919b8a6f1377d42e1c658acf92",
-  "wordpress-wp-all-import/CVE-2022-2711.yaml": "708b60422bbc73171b053f337691a2e638415313a009925dd77355888fc9b9ce",
+  "wordpress-wp-all-import/CVE-2022-2711.yaml": "5783ed56c1136abf3633772b8e949104b84fbbfe9d6f3a24b8171694c3c83278",
   "wordpress-wp-all-import/CVE-2022-3418.yaml": "f80b8baea9e78072d2a28db59ff7a27b6698dde320aa70e67288ed9fab5c831d",
   "wordpress-wp-all-import/CVE-2022-36386.yaml": "ec5cc701c75a6b9e52052f385929d20dad340929751789a3243fd6323ce42c55",
   "wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss.yaml": "bc76ad69a824d18850cedad34e905c4e8d340b32e04539af489d79c9f7b4b886",
