@@ -1,0 +1,136 @@
+# Spring Boot default error JSON detection (no CVE)
+#
+# A Spring Boot application (embedded Tomcat/Jetty/Undertow) answers an unknown URL, and GET /error, with the
+# BasicErrorController JSON document instead of an HTML error page.
+#
+# Detection (QoD 70, read-only): GET /, /error, /tenant-app-api/ and a random absent .html path. A reply is
+# the Spring Boot error document when it carries Content-Type application/json and its body is either
+# {"timestamp":"...","status":404,"error":"Not Found",["message":"...",]"path":"<requested path>"}
+# on HTTP 404, or {"timestamp":"...","status":999,"error":"None"} on HTTP 500. Because the document must name the
+# requested path, a server returning one fixed JSON for every URL is not reported. Four GET requests are sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_vmware_spring_boot_spring_framework_http_detect.nasl (GPL-2.0-only);
+# improvements: no per-directory crawl, the path echoed in the JSON is compared to the path requested.
+uid: 910569ea-f3fc-4d3d-a894-bb6bc5f9d5a3
+name: "Spring Boot default error JSON detection"
+description: |
+  Detects a web application built on Spring Boot / Spring Framework from its default error document.
+
+  This check requests /, /error, /tenant-app-api/ and a random absent path, and reports the product when a
+  reply has Content-Type application/json and the Spring Boot error body (HTTP 404 with status 404, error
+  "Not Found" and the requested path, or HTTP 500 with status 999 and error "None"). Nothing is written or
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["spring", "spring-boot", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r4
+    action: set_var
+    var_name: r4
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe-error
+    action: http_request
+    method: GET
+    path: "/error"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: probe-tenant
+    action: http_request
+    method: GET
+    path: "/tenant-app-api/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r3
+
+  - id: probe-absent
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r4
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn is_spring(r, path) {
+        if type_of(r.body) != "string" || type_of(r.headers) != "map" { return false; }
+        if !("content-type" in r.headers) { return false; }
+        if !r.headers["content-type"].to_lower().contains("application/json") { return false; }
+        if r.status == 500 {
+          return ereg("^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":999,\"error\":\"None\"(,\"(message|path)\":\"[^\"]*\")*[,}]", r.body);
+        }
+        if r.status == 404 {
+          let p = "^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":404,\"error\":\"Not Found\",(\"message\":\"[^\"]*\",)?\"path\":\"" + path + "\"\\}";
+          return ereg(p, r.body);
+        }
+        false
+      }
+      let hit = "";
+      if is_spring(r1, "/") { hit = "/"; }
+      else if is_spring(r2, "/error") { hit = "/error"; }
+      else if is_spring(r3, "/tenant-app-api/") { hit = "/tenant-app-api/"; }
+      else if is_spring(r4, "/" + rnd.name + ".html") { hit = "random absent path"; }
+      #{ ok: hit != "", url: hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Spring Boot default error JSON detection"
+        description: "{{v.url}} returned the Spring Boot default error document as application/json: the web application runs on Spring Boot / Spring Framework."
+        remediation: "Serve a custom error page that does not disclose the framework (server.error.whitelabel.enabled=false with an error view), and restrict the application to the networks that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.url}} returned a Spring Boot BasicErrorController JSON error body (application/json) naming the requested path"
+      stop: true

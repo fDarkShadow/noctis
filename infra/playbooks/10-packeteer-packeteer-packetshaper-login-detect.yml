@@ -1,0 +1,10 @@
+---
+- name: "packeteer-packetshaper-login-detect — Packeteer/Blue Coat PacketShaper web management interface detection"
+  hosts: pshaper_detect
+  gather_facts: false
+  vars:
+    cve_id: "packeteer-packetshaper-login-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/packeteer/packeteer-packetshaper-login-detect.yaml"
+  roles:
+    - common_docker

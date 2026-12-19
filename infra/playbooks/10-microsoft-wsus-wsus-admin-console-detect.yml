@@ -1,0 +1,10 @@
+---
+- name: "wsus-admin-console-detect — Microsoft WSUS administration console detection"
+  hosts: wsusadm_detect
+  gather_facts: false
+  vars:
+    cve_id: "wsus-admin-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-wsus/wsus-admin-console-detect.yaml"
+  roles:
+    - common_docker

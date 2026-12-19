@@ -4155,6 +4155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hudson-autodiscovery-detect-mock
 - hudson/hudson-autodiscovery-detect
 
+## hudson-ci-detect-mock
+- hudson/hudson-ci-detect
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
@@ -6021,6 +6024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-w3who-mock
 - microsoft-iis/w3who-dll-xss-overflow
 
+## microsoft-lync-detect-mock
+- microsoft-lync/microsoft-lync-detect
+
 ## microsoft-omi-38647-mock
 - microsoft-omi/CVE-2021-38647
 
@@ -7290,6 +7296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
 
+## oracle-enterprise-manager-mock
+- oracle-enterprise-manager/oracle-enterprise-manager-console-detect
+
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
@@ -7498,6 +7507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
+
+## packeteer-packetshaper-detect-mock
+- packeteer/packeteer-packetshaper-login-detect
 
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
@@ -9341,6 +9353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
 
+## sitescope-admin-server-mock
+- hp-sitescope/sitescope-admin-server-detect
+
 ## sitescope-mgmt-mock
 - hp-sitescope/sitescope-management-server-exposed
 
@@ -9643,6 +9658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
+
+## spring-boot-error-json-detect-mock
+- spring-boot/spring-boot-error-json-detect
 
 ## spring-cloud-function-mock
 - spring-cloud-function/CVE-2022-22963
@@ -10030,6 +10048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teles-voip-default-credentials-mock
 - teles/teles-voip-default-credentials
 
+## telesquare-sdt-cs3b1-detect-mock
+- telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-detect
+
 ## telesquare-sdt-cs3b1-systemutil-info-disclosure-mock
 - telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure
 
@@ -10291,6 +10312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## toshiba-estudio-topaccess-mock
 - toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
+
+## toshiba-printer-http-detect-mock
+- toshiba-estudio/toshiba-printer-http-detect
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
@@ -11886,6 +11910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
+
+## wsus-admin-console-detect-mock
+- microsoft-wsus/wsus-admin-console-detect
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782

@@ -1,0 +1,10 @@
+---
+- name: "spring-boot-error-json-detect — Spring Boot default error JSON detection"
+  hosts: sbej_detect
+  gather_facts: false
+  vars:
+    cve_id: "spring-boot-error-json-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/spring-boot/spring-boot-error-json-detect.yaml"
+  roles:
+    - common_docker

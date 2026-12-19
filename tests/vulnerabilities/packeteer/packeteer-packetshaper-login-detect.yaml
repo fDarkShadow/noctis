@@ -1,0 +1,89 @@
+# Packeteer/Blue Coat PacketShaper web management interface detection (no CVE)
+#
+# The web management interface of Packeteer / Blue Coat PacketShaper appliances serves a PacketShaper login page from an embedded httpd and sets a PScfgstr cookie.
+#
+# Detection (QoD 70, read-only): GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1. and a page titled "PacketShaper Login". A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests. The PScfgstr cookie of the reference check is not required: only one Set-Cookie header per reply is kept by the HTTP client.
+#
+# Ported from OpenVAS/Greenbone NASL packeteer_web_detect.nasl (GPL-2.0-only);
+# improvements: HTTPS is covered too and a random absent path is requested as a control.
+uid: a7a4e3e7-5bb2-4865-afc8-63280d5490ca
+name: "Packeteer/Blue Coat PacketShaper web management interface detection"
+description: |
+  Detects the web management interface of a Packeteer / Blue Coat PacketShaper traffic-management appliance exposed over HTTP or HTTPS.
+
+  Detection rule: GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1. and a page titled "PacketShaper Login". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["bluecoat", "packeteer", "packetshaper", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/login.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(r) {
+        if type_of(r.status) != "i64" || r.status != 200 { return false; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+        let srv = if h.contains("server") { h["server"] } else { "" };
+        let www = if h.contains("www-authenticate") { h["www-authenticate"] } else { "" };
+        let ck = if h.contains("set-cookie") { h["set-cookie"] } else { "" };
+        return ereg("(?i)^httpd/1\\.", srv) && ereg("(?i)PacketShaper Login</title>", b);
+      }
+      #{ ok: hit(r) && ctl.status > 0 && !hit(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Packeteer/Blue Coat PacketShaper web management interface detection"
+        description: "/login.htm returned the PacketShaper login page with its httpd Server header, while a random absent path did not: the Packeteer/Blue Coat PacketShaper management interface is reachable."
+        remediation: "Restrict access to the PacketShaper management interface to the administration network and keep the appliance firmware updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /login.htm returned the PacketShaper Login page with Server httpd/1.x"
+      stop: true
