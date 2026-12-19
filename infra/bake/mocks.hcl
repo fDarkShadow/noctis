@@ -2134,6 +2134,7 @@ group "default" {
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
+    "netasq-detect-mock",
     "netatalk-mock",
     "netautor-mock",
     "netbilling-2732-mock",
@@ -23085,6 +23086,15 @@ target "netartmedia-websiteadmin-mock" {
   context    = "../docker/netartmedia-websiteadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netartmedia-websiteadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netasq-detect-mock" {
+  name       = "netasq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netasq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netasq-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
