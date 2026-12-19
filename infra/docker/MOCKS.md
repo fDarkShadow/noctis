@@ -4332,6 +4332,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2016-9838
 - joomla/joomla-3-6-4-multiple
 - joomla/joomla-3-6-5-multiple
+- kibana/CVE-2015-4093
+- kibana/CVE-2015-8131
 - magento/CVE-2009-0541
 - magento/CVE-2011-5240
 - magento/CVE-2016-2212
@@ -4378,6 +4380,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- smf/CVE-2008-6741
+- smf/CVE-2008-6971
+- smf/smf-1-1-13-multiple
+- smf/smf-1-1-7-multiple
+- smf/smf-2-0-3-file-disclosure
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files

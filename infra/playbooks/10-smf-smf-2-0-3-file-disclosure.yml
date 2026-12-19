@@ -1,0 +1,10 @@
+---
+- name: "smf-2-0-3-file-disclosure — Simple Machines Forum 2.0.3 and earlier arbitrary file read by forum administrators (CVE-2009-5068, CVE-2013-0192, vulnerable version)"
+  hosts: smf_2_0_3_file_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "smf-2-0-3-file-disclosure"
+    expected_cves: [CVE-2009-5068, CVE-2013-0192]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smf/smf-2-0-3-file-disclosure.yaml"
+  roles:
+    - common_docker
