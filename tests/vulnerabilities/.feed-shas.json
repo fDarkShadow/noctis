@@ -2989,6 +2989,7 @@
   "rails/rails-detect.yaml": "714f6e214d106bc9bfb05d7ae008594bce2d143122cf531122924a4e88a23768",
   "rainloop/rainloop-admin-default-credentials.yaml": "65fb54a1d1d35fa18b37394c10b8411fcb9e4dd0da6781ee04b82fb9a0375d78",
   "raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion.yaml": "b790a75dc74902760f988b2a72d115ff16de6cd0d35e3d913035351a24c13491",
+  "raptor-fw/raptor-fw-detect.yaml": "6d3cd676e930926acf12870a9d777389e774ffe5b2625c7fbeb6609599f8edb4",
   "raritan-poweriq/CVE-2014-9095.yaml": "8cfce3adade27c066a530b243e36f3f4ae430106a77331ecc9b01f2b211ba410",
   "raritan-poweriq/raritan-poweriq-detect.yaml": "df778a2cc16f210b059db85600ae875c4e02c1f38e88842a79c49a14ea26ff41",
   "raritan-poweriq/raritan-poweriq-rails-secret-token.yaml": "b941558bdf1cf9c5fb521be9346746c1a35340f92e352969da30d4ca26217337",
