@@ -3293,6 +3293,7 @@ group "default" {
     "tinybb-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
+    "titan-ftp-detect-mock",
     "tls-client-cert-required-mock",
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
@@ -33359,6 +33360,15 @@ target "tinywebgallery-admin-mock" {
   context    = "../docker/tinywebgallery-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "titan-ftp-detect-mock" {
+  name       = "titan-ftp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/titan-ftp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/titan-ftp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
