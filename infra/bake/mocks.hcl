@@ -3879,6 +3879,7 @@ group "default" {
     "xrms-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
+    "xuezhuli-filesharing-web-detect-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -38622,6 +38623,15 @@ target "xuezhuli-filesharing-mock" {
   context    = "../docker/xuezhuli-filesharing-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xuezhuli-filesharing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xuezhuli-filesharing-web-detect-mock" {
+  name       = "xuezhuli-filesharing-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xuezhuli-filesharing-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xuezhuli-filesharing-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
