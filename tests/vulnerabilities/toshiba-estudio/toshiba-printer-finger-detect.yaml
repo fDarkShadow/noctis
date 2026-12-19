@@ -1,0 +1,64 @@
+# Toshiba printer finger service detected (no CVE)
+#
+# Some Toshiba network printers answer the finger protocol (TCP 79) with a short status page that carries a
+# "Printer Type: TOSHIBA <model>" line.
+#
+# Detection (QoD 70, read-only): send an empty finger query (CR LF) and require "Printer Type: TOSHIBA" in the
+# reply. The model is read from the "TOSHIBA <model>" text. Nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_toshiba_printer_fingerd_detect.nasl (GPL-2.0-only).
+uid: 48a7ce73-6fca-4de4-a3e0-443473d42976
+name: "Toshiba printer finger service detected"
+description: |
+  Detects a Toshiba network printer or multifunction device that answers the finger protocol on TCP 79, whose reply names the device type and model.
+
+  This check sends an empty finger query (CR LF) and reports the device when the reply contains "Printer Type: TOSHIBA". Nothing is written or changed on the device.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [toshiba, printer, finger, detection, informational]
+services: [finger]
+ports: [79]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_toshiba_printer_fingerd_detect.nasl (GPL-2.0-only)"
+  - "https://www.rfc-editor.org/rfc/rfc1288"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false}
+
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "0d0a"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let t = if r.connected == true && type_of(r.transcript) == "string" { r.transcript } else { "" };
+      let ok = ereg("Printer Type: TOSHIBA", t);
+      let m = if ok { eregmatch("Printer Type: TOSHIBA ([0-9A-Za-z-]+)", t) } else { [] };
+      #{ ok: ok, model: if m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "Toshiba printer finger service detected"
+        description: "The finger service on this port answered with a \"Printer Type: TOSHIBA\" status page, so a Toshiba network printer is reachable from the network."
+        remediation: "Disable the finger service on the printer or restrict TCP port 79 to the administrators who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Toshiba printer (model: {{v.model}}) answered the finger query on port {{port}}"
