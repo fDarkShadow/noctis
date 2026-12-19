@@ -6593,7 +6593,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1323
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1325
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
+- wordpress/CVE-2010-0682
+- wordpress/CVE-2012-3383
+- wordpress/CVE-2012-4448
+- wordpress/CVE-2012-5868
 - wordpress/CVE-2012-6707
+- wordpress/CVE-2013-2173
 - wordpress/CVE-2013-4338
 - wordpress/CVE-2013-4339
 - wordpress/CVE-2013-4340
@@ -6647,6 +6652,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2017-14724
 - wordpress/CVE-2017-14725
 - wordpress/CVE-2017-14726
+- wordpress/CVE-2017-14990
 - wordpress/CVE-2017-16510
 - wordpress/CVE-2017-17091
 - wordpress/CVE-2017-17092
@@ -6662,6 +6668,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2017-5610
 - wordpress/CVE-2017-5611
 - wordpress/CVE-2017-5612
+- wordpress/CVE-2017-6514
 - wordpress/CVE-2017-6814
 - wordpress/CVE-2017-6815
 - wordpress/CVE-2017-6816
@@ -6712,8 +6719,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2019-8943
 - wordpress/CVE-2019-9787
 - wordpress/CVE-2020-11025
+- wordpress/CVE-2020-11026
 - wordpress/CVE-2020-11027
 - wordpress/CVE-2020-11028
+- wordpress/CVE-2020-11029
 - wordpress/CVE-2020-11030
 - wordpress/CVE-2020-25286
 - wordpress/CVE-2020-28032
@@ -6726,6 +6735,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2020-28039
 - wordpress/CVE-2020-28040
 - wordpress/CVE-2020-4046
+- wordpress/CVE-2020-4047
+- wordpress/CVE-2020-4048
+- wordpress/CVE-2020-4049
+- wordpress/CVE-2020-4050
 - wordpress/CVE-2021-29447
 - wordpress/CVE-2021-29450
 - wordpress/CVE-2021-39200
@@ -6740,6 +6753,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2022-43504
 - wordpress/CVE-2022-4973
 - wordpress/CVE-2023-2745
+- wordpress/CVE-2023-5561
 - wordpress/CVE-2024-31211
 - xwiki/CVE-2020-13654
 - xwiki/CVE-2020-15171
