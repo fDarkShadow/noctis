@@ -1048,6 +1048,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "facilcms-albums-mock",
+    "fake-identd-mock",
     "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
@@ -2845,6 +2846,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "rdp-detect-mock",
+    "rdp-starttls-detect-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -3114,6 +3116,7 @@ group "default" {
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
+    "socks-proxy-detect-mock",
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
@@ -3944,6 +3947,7 @@ group "default" {
     "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xdmcp-detect-mock",
     "xedus-1645-mock",
     "xedus-mock",
     "xenforo-detect-mock",
@@ -13419,6 +13423,14 @@ target "facilcms-albums-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fake-identd-mock" {
+  name       = "fake-identd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fake-identd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fake-identd-mock:${variant}"]
 }
 
 target "famd-mock" {
@@ -29456,6 +29468,14 @@ target "rdp-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rdp-starttls-detect-mock" {
+  name       = "rdp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rdp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rdp-starttls-detect-mock:${variant}"]
+}
+
 target "realty-web-base-mock" {
   name       = "realty-web-base-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31845,6 +31865,15 @@ target "soappy-3242-mock" {
   context    = "../docker/soappy-3242-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soappy-3242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "socks-proxy-detect-mock" {
+  name       = "socks-proxy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/socks-proxy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/socks-proxy-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39290,6 +39319,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xdmcp-detect-mock" {
+  name       = "xdmcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xdmcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xdmcp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

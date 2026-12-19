@@ -3213,6 +3213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## fake-identd-mock
+- general/fake-identd
+
 ## famd-mock
 - general/famd-service
 
@@ -8747,6 +8750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rdp-detect-mock
 - general/rdp-detect
 
+## rdp-starttls-detect-mock
+- general/rdp-starttls-detect
+
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
@@ -9581,6 +9587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
+
+## socks-proxy-detect-mock
+- general/socks-proxy-detect
 
 ## sockso-mock
 - sockso/CVE-2012-10061
@@ -12117,6 +12126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xclassified-mock
 - xclassified/CVE-2014-4741
+
+## xdmcp-detect-mock
+- xdmcp/xdmcp-detect
 
 ## xedus-1645-mock
 - xedus/CVE-2004-1645
