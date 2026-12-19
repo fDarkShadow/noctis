@@ -7253,7 +7253,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mariadb/CVE-2021-46667
 - mariadb/CVE-2021-46668
 - mariadb/CVE-2021-46669
-- mariadb/CVE-2022-0778
 - mariadb/CVE-2022-32081
 - mariadb/CVE-2022-32082
 - mariadb/CVE-2022-32083
