@@ -1,0 +1,10 @@
+---
+- name: "jenkins-detect — Jenkins detection (HTTP)"
+  hosts: jenkins_detect
+  gather_facts: false
+  vars:
+    cve_id: "jenkins-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jenkins/jenkins-detect.yaml"
+  roles:
+    - common_docker

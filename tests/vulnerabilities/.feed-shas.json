@@ -1695,6 +1695,7 @@
   "jenkins/jenkins-autodiscovery-udp-detect.yaml": "743eb820d90fbe3940eaa013b3a32a34bacc5182b7fca669b26efc5c4b96a1c2",
   "jenkins/jenkins-cli-tcp-detect.yaml": "49ace39de5e526939bcde63caded6179308f5ff8d45a4bf4f4fc8484c7f3de7f",
   "jenkins/jenkins-default-credentials.yaml": "d82a8f113a654ff2d6195cd79947100adc12798b4e05d17d7eab54c24a3630f3",
+  "jenkins/jenkins-detect.yaml": "8b5520e9652d14221b892e8f0df2c9c83b8de95f4ea72a7bc8fe2fe1837aecad",
   "jenkins/jenkins-script-console-exposed.yaml": "64331f4bb747a07eb8b7facab968fd1f0af3eae508fa09fbf9431342aeb7ae3c",
   "jetspeed/CVE-2016-0712.yaml": "a05bf33084aee41bd9893048d9a1cc317b04b5a4ec4a9d5a6f980c81b23ba1e8",
   "jetspeed/CVE-2016-2171.yaml": "fb5a2363c05592e3529f12026f9b5ee65c1422a253931b9ea943ccd94e5d4ee4",

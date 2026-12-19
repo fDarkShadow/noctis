@@ -1536,6 +1536,7 @@ group "default" {
     "jenkins-cli-mock",
     "jenkins-cli-tcp-detect-mock",
     "jenkins-default-credentials-mock",
+    "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
     "jetspeed-mock",
@@ -17772,6 +17773,15 @@ target "jenkins-default-credentials-mock" {
   context    = "../docker/jenkins-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-detect-mock" {
+  name       = "jenkins-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

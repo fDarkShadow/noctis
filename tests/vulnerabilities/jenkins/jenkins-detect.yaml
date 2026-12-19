@@ -1,0 +1,80 @@
+# Jenkins detection over HTTP (no CVE)
+#
+# Jenkins answers with an X-Jenkins header (the running version) on every page, and its landing and login pages
+# carry the product title.
+#
+# Detection (QoD 70, read-only): GET <dir>/ for the web root and /jenkins. The reply is reported when it carries
+# an X-Jenkins header, a "Jenkins-Version" header, or the page title "Dashboard [Jenkins]" / "Welcome to Jenkins!".
+# The version is taken from the X-Jenkins header or the "Jenkins ver. x.y.z" page footer when present. Nothing
+# is stored on the target.
+#
+# Ported from OpenVAS/Greenbone NASL sw_jenkins_http_detect.nasl (GPL-2.0-only);
+# improvement: the login-page title alone is not accepted, the markers must come from the landing page or headers.
+uid: 1d59ab6d-1125-4205-a8d8-65d0786d339e
+name: "Jenkins detection (HTTP)"
+description: |
+  Detects a Jenkins automation server and reports its version when it discloses one.
+
+  This check requests the web root and /jenkins and reports the service when the reply carries an X-Jenkins
+  header, a Jenkins-Version header, or the Jenkins dashboard / welcome page title. Nothing is written or changed
+  on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["jenkins", "ci", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      over: ["", "/jenkins"]
+      var: jdir
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{jdir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let hv = if r.headers.contains("x-jenkins") { r.headers["x-jenkins"] } else { "" };
+      let hv2 = if r.headers.contains("jenkins-version") { r.headers["jenkins-version"] } else { "" };
+      let ver = "unknown";
+      if ereg("^[0-9][0-9.]*$", hv) { ver = hv; }
+      else if ereg("^[0-9][0-9.]*$", hv2) { ver = hv2; }
+      else {
+        let m = eregmatch("Jenkins ver\\. ([0-9.]+)", b);
+        if m.len() > 1 { ver = m[1]; }
+      }
+      let page = (r.status == 200 || r.status == 403) && (stridx(b, "<title>Dashboard [Jenkins]</title>") >= 0 || stridx(b, "Welcome to Jenkins!") >= 0);
+      let hit = (r.status > 0 && r.status < 500 && (hv != "" || hv2 != "")) || page;
+      #{ ok: hit, ver: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Jenkins detection (HTTP)"
+        description: "The service answered with the headers or the landing page of a Jenkins automation server."
+        remediation: "Make sure the Jenkins instance is meant to be reachable, require authentication, restrict it to trusted networks and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Jenkins at {{jdir}}/ (version: {{res.ver}})"
+      stop: true
