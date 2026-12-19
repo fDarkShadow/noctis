@@ -3364,6 +3364,7 @@ group "default" {
     "trend-micro-iwss-console-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
+    "trend-micro-tmcm-mock",
     "trend-scanmail-databases-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -34034,6 +34035,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-tmcm-mock" {
+  name       = "trend-micro-tmcm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-tmcm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-tmcm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
