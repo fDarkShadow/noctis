@@ -3182,6 +3182,7 @@ group "default" {
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
+    "symantec-messaging-gateway-web-detect-mock",
     "symantec-mg-5312-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-0296-mock",
@@ -3688,6 +3689,7 @@ group "default" {
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowza-streaming-engine-detect-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -32347,6 +32349,15 @@ target "symantec-message-filter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "symantec-messaging-gateway-web-detect-mock" {
+  name       = "symantec-messaging-gateway-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-messaging-gateway-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-messaging-gateway-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "symantec-mg-5312-mock" {
   name       = "symantec-mg-5312-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36883,6 +36894,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowza-streaming-engine-detect-mock" {
+  name       = "wowza-streaming-engine-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowza-streaming-engine-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

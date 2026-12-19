@@ -9792,6 +9792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-message-filter-mock
 - symantec-message-filter/CVE-2012-0300
 
+## symantec-messaging-gateway-web-detect-mock
+- symantec-messaging-gateway/symantec-messaging-gateway-web-detect
+
 ## symantec-mg-5312-mock
 - symantec-messaging-gateway/CVE-2016-5312
 
@@ -11349,6 +11352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wowza-streaming-engine-detect-mock
+- wowza-streaming-engine/wowza-streaming-engine-detect
 
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
