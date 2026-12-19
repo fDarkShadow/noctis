@@ -3688,6 +3688,7 @@ group "default" {
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowza-streaming-engine-detect-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -36883,6 +36884,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowza-streaming-engine-detect-mock" {
+  name       = "wowza-streaming-engine-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowza-streaming-engine-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
