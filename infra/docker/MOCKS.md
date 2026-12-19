@@ -4127,6 +4127,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-php-backup-files-mock
 - general/http-php-backup-files
 
+## http-proxy-detect-mock
+- general/http-proxy-detect
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 

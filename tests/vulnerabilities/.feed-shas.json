@@ -1248,6 +1248,7 @@
   "general/http-cookie-httponly-attribute.yaml": "b1e051dd098d3d285f5d8c925ca5ff958b77d6f7ce4097f000bd8f3e3a2931c5",
   "general/http-cookie-secure-attribute.yaml": "cd314c3322076530d560f24973bf9fd47e8b27b52b16ebb6318d201e156ec5e4",
   "general/http-php-backup-files.yaml": "84a2e17b154a8f16743dbb11aa38c4d3647997ba890d459b8338ff76dd8311c0",
+  "general/http-proxy-detect.yaml": "a6c0ad3fb3ae442af0d49117a7674fedf857dc56ba5a6cd832f2af376db39708",
   "general/http-security-headers-inventory.yaml": "cfb59258008e037c82021621b07e488597018f8b4458fb90fbc69a0d63ccf59b",
   "general/http-security-headers.yaml": "2565bbdbc23e27c0544b77c92910594a0898cb29b35477dbd6318b0137f9fbd4",
   "general/http-trace-enabled.yaml": "2541e01e5c227d8b937ea18287d0dbbe6e077b5d31446028c45be5e4d9fb6eae",

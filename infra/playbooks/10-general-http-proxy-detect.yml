@@ -1,0 +1,10 @@
+---
+- name: "http-proxy-detect — HTTP proxy server running"
+  hosts: http_proxy_detect
+  gather_facts: false
+  vars:
+    cve_id: "http-proxy-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-proxy-detect.yaml"
+  roles:
+    - common_docker
