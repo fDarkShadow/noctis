@@ -2522,6 +2522,7 @@
   "opensso/CVE-2009-2713.yaml": "f10bf4ead80ae0a8e2d828add65ec23f8989686ecb841e45bafc3db23e9327e1",
   "opensso/CVE-2010-0894.yaml": "a69af31180c3ef7a186c89d912052ee667742b090e7c64feb561ba527d99e538",
   "opensso/CVE-2010-4444.yaml": "cce6ad6d40005653aaa54e08b7cf701b147db38823c0948172b86ba9f521e7f6",
+  "opensso/oracle-opensso-detect.yaml": "3697aef7bf142f7896dc965956cb8413a1008461bb65593cde30dd65f299e279",
   "opensso/sun-access-manager-opensso-apr11.yaml": "6b8f913e5054757d5ff86b60b2263a8cfdeeaa75fd2e8b9eca8f2893f3e6c403",
   "openstage-sip/openstage-sip-default-credentials.yaml": "8896908dcaaef901ad5da6523826385f1744cd0b8c9d90fa31341da2104e00c0",
   "opentaps/opentaps-default-credentials.yaml": "46193773265b6c478fc269c12b2b4f5bb5048befc0303dbf9b4beb2277db63ba",

@@ -2380,6 +2380,7 @@ group "default" {
     "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
+    "oracle-opensso-mock",
     "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -25256,6 +25257,15 @@ target "oracle-one-hour-install-mock" {
   context    = "../docker/oracle-one-hour-install-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-one-hour-install-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-opensso-mock" {
+  name       = "oracle-opensso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-opensso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-opensso-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
