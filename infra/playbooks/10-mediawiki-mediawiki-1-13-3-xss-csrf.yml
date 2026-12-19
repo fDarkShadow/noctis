@@ -1,0 +1,10 @@
+---
+- name: "mediawiki-1-13-3-xss-csrf — MediaWiki XSS and CSRF fixed in 1.13.3, 1.12.2 and 1.6.11 (CVE-2008-5249, CVE-2008-5250, CVE-2008-5252, vulnerable version)"
+  hosts: mediawiki_1_13_3_xss_csrf
+  gather_facts: false
+  vars:
+    cve_id: "mediawiki-1-13-3-xss-csrf"
+    expected_cves: ["CVE-2008-5249", "CVE-2008-5250", "CVE-2008-5252"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mediawiki/mediawiki-1-13-3-xss-csrf.yaml"
+  roles:
+    - common_docker
