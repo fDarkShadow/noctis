@@ -1,0 +1,10 @@
+---
+- name: "Titan FTP Server detection"
+  hosts: titan_ftp_detect
+  gather_facts: false
+  vars:
+    cve_id: "titan-ftp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/titan-ftp/titan-ftp-detect.yaml"
+  roles:
+    - common_docker
