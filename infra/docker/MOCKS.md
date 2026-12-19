@@ -5197,8 +5197,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
 - wordpress-ninja-forms/CVE-2021-24381
+- wordpress-ocean-extra/CVE-2019-16250
+- wordpress-ocean-extra/CVE-2021-25104
 - wordpress-ocean-extra/CVE-2022-3374
+- wordpress-ocean-extra/CVE-2023-0749
 - wordpress-ocean-extra/CVE-2023-49164
+- wordpress-ocean-extra/CVE-2024-3167
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
 - wordpress-photo-gallery/CVE-2019-14798
@@ -5261,6 +5265,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2022-3361
 - wordpress-ultimate-member/CVE-2022-3383
 - wordpress-ultimate-member/CVE-2023-3460
+- wordpress-updraftplus/CVE-2021-25022
+- wordpress-updraftplus/CVE-2021-25089
+- wordpress-updraftplus/CVE-2022-0864
+- wordpress-updraftplus/CVE-2023-32960
+- wordpress-updraftplus/CVE-2023-5982
 - wordpress-w3-total-cache/CVE-2019-6715
 - wordpress-w3-total-cache/CVE-2021-24427
 - wordpress-w3-total-cache/CVE-2021-24436
@@ -5286,6 +5295,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-fastest-cache/CVE-2023-1918
 - wordpress-wp-fastest-cache/CVE-2023-1938
 - wordpress-wp-fastest-cache/CVE-2023-6063
+- wordpress-wp-slimstat/CVE-2019-15112
+- wordpress-wp-slimstat/CVE-2022-4310
+- wordpress-wp-slimstat/CVE-2022-45366
+- wordpress-wp-slimstat/CVE-2022-45373
+- wordpress-wp-slimstat/CVE-2023-0630
+- wordpress-wp-slimstat/CVE-2023-40676
 - wordpress-wp-statistics/CVE-2017-18515
 - wordpress-wp-statistics/CVE-2019-10864
 - wordpress-wp-statistics/CVE-2019-12566
