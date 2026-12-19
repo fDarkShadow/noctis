@@ -1296,6 +1296,7 @@
   "general/qmtp-open-relay.yaml": "93ce043ea81a0b4142eb34a73a7c87db6854109aafc6d13ae0a809998e156364",
   "general/qotd-udp-detect.yaml": "05f65c81fd8f124b92b168d2c0b5d637be0fa7fb03b10a5141b5e1d7b037ee99",
   "general/radius-detect.yaml": "3c39fff26860f6f95992e253fee5fd443735d4090ec0aaaad5c192ecf2787719",
+  "general/rdp-detect.yaml": "342e387cd3cdaa04223aa3a04101f4566f715a33aefd95d8c19c5ac3df547016",
   "general/rdp-starttls-detect.yaml": "a82f015eab2423804b93d88f134c5f762fd16607376b334b421ca79a4a09204d",
   "general/redis-unauthenticated.yaml": "6170c58e43f33084ae3c6a2fb923bc17aad88541b3539ecb62bc461017a5e595",
   "general/rexec-service-detect.yaml": "b57b1a0cf0cbb037de08d0a418b5810d1b38445bd5457695e76b223b12086d56",
