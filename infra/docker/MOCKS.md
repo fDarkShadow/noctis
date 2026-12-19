@@ -5836,6 +5836,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2015-2324
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
+- wordpress-photo-gallery/CVE-2019-14797
 - wordpress-photo-gallery/CVE-2019-14798
 - wordpress-photo-gallery/CVE-2020-9335
 - wordpress-photo-gallery/CVE-2021-24139
@@ -5847,8 +5848,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-0169
 - wordpress-photo-gallery/CVE-2022-1281
 - wordpress-photo-gallery/CVE-2022-1282
+- wordpress-photo-gallery/CVE-2022-1394
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
+- wordpress-pixelyoursite/CVE-2018-0578
+- wordpress-pods/CVE-2021-24338
+- wordpress-pods/CVE-2021-24339
 - wordpress-popup-maker/CVE-2019-17574
 - wordpress-popup-maker/CVE-2022-1104
 - wordpress-popup-maker/CVE-2022-3690
@@ -5856,6 +5861,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-maker/CVE-2022-4381
 - wordpress-popup-maker/CVE-2022-47597
 - wordpress-popup-maker/CVE-2024-2336
+- wordpress-post-duplicator/CVE-2021-33852
+- wordpress-post-expirator/CVE-2021-24783
+- wordpress-post-views-counter/CVE-2021-24613
+- wordpress-premium-addons-for-elementor/CVE-2021-24257
+- wordpress-pricing-table-by-supsystic/CVE-2020-9392
+- wordpress-pricing-table-by-supsystic/CVE-2020-9393
+- wordpress-pricing-table-by-supsystic/CVE-2020-9394
+- wordpress-print-my-blog/CVE-2019-11565
+- wordpress-profile-builder/CVE-2014-8492
+- wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-royal-elementor-addons/CVE-2022-4102
 - wordpress-royal-elementor-addons/CVE-2022-4103
 - wordpress-royal-elementor-addons/CVE-2022-4700
