@@ -4212,6 +4212,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-cookie-secure-attribute
 
 ## http-page-version-mock
+- bugzilla/CVE-2009-1213
+- bugzilla/CVE-2009-3125
+- bugzilla/CVE-2009-3165
+- bugzilla/CVE-2009-3166
+- bugzilla/CVE-2009-3386
+- bugzilla/CVE-2009-3387
+- bugzilla/CVE-2009-3989
+- bugzilla/CVE-2010-0180
+- bugzilla/CVE-2010-1204
+- bugzilla/CVE-2010-2470
+- bugzilla/bugzilla-3-2-9-multiple
+- bugzilla/bugzilla-3-6-1-multiple
+- bugzilla/bugzilla-3-6-4-multiple
+- bugzilla/bugzilla-3-6-6-multiple
+- bugzilla/bugzilla-4-4-11-multiple
 - cacti/CVE-2009-4032
 - cacti/CVE-2009-4112
 - cacti/CVE-2010-1431

@@ -1,0 +1,10 @@
+---
+- name: "bugzilla-3-6-1-multiple — Bugzilla 2.17.1 through 3.2.7, 3.3.1 through 3.4.7, 3.5.1 through 3.6.1 and 3.7 through 3.7.2 sudo notification, product name guessing and PostgreSQL large integer flaws (CVE-2010-2757, CVE-2010-2758, CVE-2010-2759, vulnerable version)"
+  hosts: bugzilla_3_6_1_multiple
+  gather_facts: false
+  vars:
+    cve_id: "bugzilla-3-6-1-multiple"
+    expected_cves: [CVE-2010-2757, CVE-2010-2758, CVE-2010-2759]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugzilla/bugzilla-3-6-1-multiple.yaml"
+  roles:
+    - common_docker

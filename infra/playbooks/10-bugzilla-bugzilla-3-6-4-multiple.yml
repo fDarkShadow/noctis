@@ -1,0 +1,10 @@
+---
+- name: "bugzilla-3-6-4-multiple — Bugzilla before 3.2.10, 3.4.x before 3.4.10, 3.6.x before 3.6.4 and 3.7.1 through 3.7.3 cross-site scripting, weak cookie randomness and CSRF (CVE-2010-4567, CVE-2010-4568, CVE-2010-4569 and others, vulnerable version)"
+  hosts: bugzilla_3_6_4_multiple
+  gather_facts: false
+  vars:
+    cve_id: "bugzilla-3-6-4-multiple"
+    expected_cves: [CVE-2010-4567, CVE-2010-4568, CVE-2010-4569, CVE-2010-4570, CVE-2011-0046, CVE-2011-0048]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugzilla/bugzilla-3-6-4-multiple.yaml"
+  roles:
+    - common_docker
