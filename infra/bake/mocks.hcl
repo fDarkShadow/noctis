@@ -3975,6 +3975,7 @@ group "default" {
     "zyxel-nbg6716-mock",
     "zyxel-nsa310-ftp-mock",
     "zyxel-pk5001z-telnet-mock",
+    "zyxel-router-http-detect-mock",
     "zyxel-zynos-telnet-mock",
     "zyxel-zywall-default-mock",
   ]
@@ -31675,6 +31676,7 @@ target "sophos-xg-firewall-user-detect-mock" {
   context    = "../docker/sophos-xg-firewall-user-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sourcebans-xajax-mock" {
@@ -39487,6 +39489,15 @@ target "zyxel-pk5001z-telnet-mock" {
   context    = "../docker/zyxel-pk5001z-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-pk5001z-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-router-http-detect-mock" {
+  name       = "zyxel-router-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-router-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-router-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

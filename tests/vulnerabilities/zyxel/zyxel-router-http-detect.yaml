@@ -1,0 +1,85 @@
+# Zyxel router / gateway web interface detection (no CVE)
+#
+# Zyxel routers and gateways serve a "Web-Based Configurator" login page at / that loads zyxel.js.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with ".::Welcome to the Web-Based Configurator::." and "zyxel". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_zyxel_router_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 820a7a90-bfe7-410f-8247-bc09ed680996
+name: "Zyxel router / gateway web interface detection"
+description: |
+  Detects the Zyxel router / gateway web configurator login page.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries ".::Welcome to the Web-Based Configurator::." and "zyxel", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["zyxel", "router", "gateway", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains(".::Welcome to the Web-Based Configurator::.") && b.contains("zyxel") && ctl.status > 0 && !(c.contains(".::Welcome to the Web-Based Configurator::.")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zyxel router / gateway web interface detection"
+        description: "/ returned the Zyxel Web-Based Configurator page, while a random absent path did not: the product is reachable."
+        remediation: "Do not expose the router web interface to untrusted networks and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Zyxel Web-Based Configurator markers; a random absent path did not"
+      stop: true

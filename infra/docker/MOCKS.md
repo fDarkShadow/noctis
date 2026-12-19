@@ -12223,6 +12223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zyxel-pk5001z-telnet-mock
 - zyxel/CVE-2016-10401
 
+## zyxel-router-http-detect-mock
+- zyxel/zyxel-router-http-detect
+
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571
 
