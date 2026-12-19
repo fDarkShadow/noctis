@@ -6256,6 +6256,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1323
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1325
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
+- wordpress/CVE-2012-6707
 - wordpress/CVE-2013-4338
 - wordpress/CVE-2013-4340
 - wordpress/CVE-2014-6412
@@ -6272,6 +6273,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2015-5734
 - wordpress/CVE-2015-7989
 - wordpress/CVE-2015-8834
+- wordpress/CVE-2016-1564
+- wordpress/CVE-2016-2222
+- wordpress/CVE-2016-4029
+- wordpress/CVE-2016-5833
+- wordpress/CVE-2016-5834
+- wordpress/CVE-2016-5835
+- wordpress/CVE-2016-5836
+- wordpress/CVE-2016-5837
+- wordpress/CVE-2016-5838
+- wordpress/CVE-2016-6897
+- wordpress/CVE-2016-7168
 - wordpress/CVE-2016-9263
 - wordpress/CVE-2017-1000600
 - wordpress/CVE-2017-1001000
