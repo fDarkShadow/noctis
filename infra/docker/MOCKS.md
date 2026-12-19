@@ -8750,6 +8750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-sqli-mock
 - rconfig/rconfig-search-sqli
 
+## rdp-detect-mock
+- general/rdp-detect
+
 ## rdp-starttls-detect-mock
 - general/rdp-starttls-detect
 
@@ -10152,6 +10155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teampass-mock
 - teampass/CVE-2014-3772
+
+## teamspeak3-udp-detect-mock
+- teamspeak/teamspeak3-udp-detect
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339

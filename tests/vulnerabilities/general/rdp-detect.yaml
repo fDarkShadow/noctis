@@ -1,0 +1,63 @@
+# Microsoft Remote Desktop Protocol (RDP) service reachable
+#
+# An RDP server answers an X.224 Connection Request (TPKT header, class 0, no cookie) with an X.224 Connection
+# Confirm: an 11-byte TPKT packet "03 00 00 0b 06 d0 00 00 <ref> 00". A reachable RDP service exposes the remote
+# desktop login to the network.
+#
+# Detection (QoD 70, read-only): send the 11-byte Connection Request and require the 11-byte Connection Confirm
+# ("0300000b06d00000" + "123400" or "000000"). Nothing is sent beyond that single frame; no session is started.
+#
+# Ported from OpenVAS/Greenbone NASL ms_rdp_detect.nasl (GPL-2.0-only), "check_without_cookie" branch.
+uid: 820bd478-1f62-4ed9-a781-ca71c8790ea7
+name: "Microsoft Remote Desktop Protocol (RDP) service running"
+description: |
+  Detects a Remote Desktop Protocol (RDP) service.
+
+  The test sends one X.224 Connection Request (11 bytes, no routing cookie) and reports the service when the reply
+  is an 11-byte X.224 Connection Confirm. Nothing is written or changed on the target and no RDP session is opened.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [rdp, ms-wbt-server, remote-desktop, exposure]
+services: [ms-wbt-server, rdp]
+ports: [3389]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL ms_rdp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-rdp
+    action: set_var
+    var_name: rdp
+    var_value: {connected: false, response_hex: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "0300000b06e00000000000"
+    store_as: rdp
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(rdp.response_hex) == "string" { rdp.response_hex } else { "" };
+      #{ ok: ereg("^0300000b06d00000(1234|0000)00$", h), hex: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft Remote Desktop Protocol (RDP) service running"
+        description: "The port answered an X.224 Connection Request with a Connection Confirm: an RDP service is reachable."
+        remediation: "Restrict TCP port 3389 to the networks and users that need remote desktop access (firewall, VPN or RD Gateway)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RDP X.224 Connection Confirm on port {{port}}: {{v.hex}}"
