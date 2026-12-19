@@ -3820,6 +3820,7 @@
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
   "windows-ce/windows-ce-unprotected-telnet.yaml": "4b5d0e452d2c5035b1338cd793321f36ae83e456bb52b3a973a512b47b12cdb7",
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
+  "wing-ftp/wing-ftp-web-detect.yaml": "790dd3fd7f7641958819f6ead7c366c53a4a303fe865adfe382d192ed7da7db7",
   "winmail-server/winmail-chgpwd-error-disclosure.yaml": "c1b23c9e9d1e9ad001e947e39e416e356da607bcd5551aa12f38f374704993da",
   "winsatan/winsatan-backdoor-ftp-login.yaml": "60407c40bc1200b93369b9f2fb051b37e9762563d4c68d3c7903293ce901b465",
   "wisegiga-nas/wisegiga-nas-default-guest-login.yaml": "d0e09a3917a1020426792d44e3b8b006d37a5c1b71de55f037d86c5154357032",
