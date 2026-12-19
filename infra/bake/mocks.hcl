@@ -1295,6 +1295,7 @@ group "default" {
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-ggw-detect-mock",
+    "hp-ilo-http-detect-mock",
     "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
@@ -15586,6 +15587,15 @@ target "hp-ggw-detect-mock" {
   context    = "../docker/hp-ggw-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-ggw-detect-mock:${variant}"]
+}
+
+target "hp-ilo-http-detect-mock" {
+  name       = "hp-ilo-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ilo-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ilo-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-ip-console-switch-default-credentials-mock" {
