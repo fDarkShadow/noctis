@@ -1,0 +1,85 @@
+# Citrix XenServer web interface detection (no CVE)
+#
+# The Citrix XenServer host serves a welcome page at / that links the XenCenter installer (XenCenter.iso).
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "XenCenter.iso" and "Citrix Systems, Inc". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_xenserver_web_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3ea993c9-df7e-40e8-a36e-c333d05a8ed2
+name: "Citrix XenServer web interface detection"
+description: |
+  Detects the Citrix XenServer welcome web page, which links the XenCenter installer.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "XenCenter.iso" and "Citrix Systems, Inc", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["citrix", "xenserver", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("XenCenter.iso") && b.contains("Citrix Systems, Inc") && ctl.status > 0 && !(c.contains("XenCenter.iso")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Citrix XenServer web interface detection"
+        description: "/ returned the Citrix XenServer welcome page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict the XenServer management web interface to administrative networks and keep the host patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Citrix XenServer welcome markers; a random absent path did not"
+      stop: true
