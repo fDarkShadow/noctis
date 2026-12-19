@@ -1,0 +1,10 @@
+---
+- name: "microsoft-lync-detect — Microsoft Lync Server web interface detection"
+  hosts: mslyncd_detect
+  gather_facts: false
+  vars:
+    cve_id: "microsoft-lync-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-lync/microsoft-lync-detect.yaml"
+  roles:
+    - common_docker
