@@ -9502,6 +9502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sony-snc-http-detect-mock
 - sony/sony-snc-http-detect
 
+## sophos-cyberoam-central-console-detect-mock
+- cyberoam-ccc/sophos-cyberoam-central-console-detect
+
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
 
