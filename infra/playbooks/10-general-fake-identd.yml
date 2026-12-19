@@ -1,0 +1,10 @@
+---
+- name: "fake-identd — fake ident daemon returning random user ids"
+  hosts: fake_identd
+  gather_facts: false
+  vars:
+    cve_id: "fake-identd"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/fake-identd.yaml"
+  roles:
+    - common_docker

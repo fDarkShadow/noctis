@@ -3213,6 +3213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## fake-identd-mock
+- general/fake-identd
+
 ## famd-mock
 - general/famd-service
 

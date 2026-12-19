@@ -1,0 +1,157 @@
+# Fake ident daemon (random user ids) (no CVE)
+#
+# Some hosts run an ident daemon that does not leak real account names but answers every query with a random token
+# (slident and similar). That hides the real owner of a connection from attackers, which is good, but it also shows
+# that an ident service is exposed.
+#
+# Detection (QoD 70, read-only): open three separate connections to the ident port, send each the RFC 1413 query
+# "<server port>,<client source port>" built from the real ports of that connection, and extract the user id of every
+# "USERID" reply. The service is reported when at least two replies came back and either the ids differ between
+# queries or the id is a 32-character lowercase hex token. A daemon that returns a stable user id, or stays silent,
+# is not reported (the ordinary ident-service feed covers that case).
+#
+# Ported from OpenVAS/Greenbone NASL slident.nasl (GPL-2.0-only).
+uid: ae11838f-7680-4930-9777-87c9424a46e0
+name: "Fake ident daemon returning random user ids"
+description: |
+  Detects an ident (RFC 1413) daemon that answers with a random user id instead of the real owner of a connection.
+
+  The test opens three connections to the ident port, sends each the query made of the server port and its own client
+  source port, and compares the user ids of the USERID replies. It reports the service when the ids differ from one
+  query to the next, or when the id is a 32-character hex token. Only those query lines are sent.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ident, auth, slident, exposure, legacy]
+services: [auth, ident]
+ports: [113]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1413"
+  - "OpenVAS/Greenbone NASL slident.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {connected: false, local_port: 0}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response: ""}
+
+  - id: open1
+    action: tcp_open
+    port: "{{port}}"
+    handle: ident1
+    timeout_secs: 5
+    store_as: c1
+
+  - id: ask1
+    action: tcp_send
+    handle: ident1
+    send: "{{port}},{{c1.local_port}}\r\n"
+    condition: "c1.connected == true"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: close1
+    action: tcp_close
+    handle: ident1
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {connected: false, local_port: 0}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response: ""}
+
+  - id: open2
+    action: tcp_open
+    port: "{{port}}"
+    handle: ident2
+    timeout_secs: 5
+    store_as: c2
+
+  - id: ask2
+    action: tcp_send
+    handle: ident2
+    send: "{{port}},{{c2.local_port}}\r\n"
+    condition: "c2.connected == true"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close2
+    action: tcp_close
+    handle: ident2
+
+  - id: init-c3
+    action: set_var
+    var_name: c3
+    var_value: {connected: false, local_port: 0}
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {responded: false, response: ""}
+
+  - id: open3
+    action: tcp_open
+    port: "{{port}}"
+    handle: ident3
+    timeout_secs: 5
+    store_as: c3
+
+  - id: ask3
+    action: tcp_send
+    handle: ident3
+    send: "{{port}},{{c3.local_port}}\r\n"
+    condition: "c3.connected == true"
+    timeout_secs: 5
+    store_as: r3
+
+  - id: close3
+    action: tcp_close
+    handle: ident3
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rs = [r1, r2, r3];
+      let cs = [c1, c2, c3];
+      let ids = [];
+      for i in 0..3 {
+        let t = if type_of(rs[i].response) == "string" { rs[i].response } else { "" };
+        let m = eregmatch("^\\s*[0-9]+\\s*,\\s*" + cs[i].local_port.to_string() + "\\s*:\\s*USERID\\s*:[^:\r\n]*:\\s*([^\r\n]*[^\\s])", t);
+        if cs[i].local_port > 0 && type_of(m) == "array" && m.len() > 1 {
+          ids.push(m[1]);
+        }
+      }
+      let differ = false;
+      let token = false;
+      for i in 0..ids.len() {
+        if i > 0 && ids[i] != ids[i - 1] { differ = true; }
+        if ereg("^[a-f0-9]{32}$", ids[i]) { token = true; }
+      }
+      #{ reported: ids.len() >= 2 && (differ || token), ids: ids }
+
+  - id: finding
+    action: match
+    source: r1.response
+    pattern: "USERID"
+    condition: "v.reported"
+    on_match:
+      finding:
+        title: "Fake ident daemon returning random user ids"
+        description: "The ident service on this port answered the same kind of query with a different (or random 32-hex) user id each time. It does not disclose real account names, but an ident daemon is exposed on the host."
+        remediation: "Disable the ident daemon if it is not needed, or restrict TCP port 113 to trusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ident user ids returned on port {{port}}: {{v.ids}}"
