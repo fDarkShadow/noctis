@@ -5123,6 +5123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-complianz-gdpr/CVE-2023-33333
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-custom-facebook-feed/CVE-2021-24508
+- wordpress-ninja-forms/CVE-2021-24381
+- wordpress-ocean-extra/CVE-2022-3374
+- wordpress-ocean-extra/CVE-2023-49164
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
 - wordpress-photo-gallery/CVE-2019-14798
@@ -5138,6 +5141,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-1282
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
+- wordpress-popup-maker/CVE-2019-17574
+- wordpress-popup-maker/CVE-2022-1104
+- wordpress-popup-maker/CVE-2022-3690
+- wordpress-popup-maker/CVE-2022-4362
+- wordpress-popup-maker/CVE-2022-4381
+- wordpress-popup-maker/CVE-2022-47597
+- wordpress-popup-maker/CVE-2024-2336
 - wordpress-royal-elementor-addons/CVE-2022-4102
 - wordpress-royal-elementor-addons/CVE-2022-4103
 - wordpress-royal-elementor-addons/CVE-2022-4700
@@ -5183,6 +5193,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24436
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
+- wordpress-wp-all-import/CVE-2018-20978
+- wordpress-wp-all-import/CVE-2022-2268
+- wordpress-wp-all-import/CVE-2022-2711
+- wordpress-wp-all-import/CVE-2022-3418
+- wordpress-wp-all-import/CVE-2022-36386
 - wordpress-wp-fastest-cache/CVE-2015-4089
 - wordpress-wp-fastest-cache/CVE-2015-9316
 - wordpress-wp-fastest-cache/CVE-2018-17583
