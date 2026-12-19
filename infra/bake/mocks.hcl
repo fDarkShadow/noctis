@@ -3557,6 +3557,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsup-gold-detect-mock",
@@ -35700,6 +35701,15 @@ target "webwasher-mock" {
   context    = "../docker/webwasher-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wedgeos-management-console-detect-mock" {
+  name       = "wedgeos-management-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wedgeos-management-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wedgeos-management-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

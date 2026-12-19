@@ -10953,6 +10953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
 
+## wedgeos-management-console-detect-mock
+- wedgeos/wedgeos-management-console-detect
+
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
