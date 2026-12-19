@@ -116,7 +116,7 @@ steps:
       finding:
         title: "Drupal announces a 6.x version before 6.13, affected by cross-site scripting flaws"
         description: "The Drupal CHANGELOG.txt announces a 6.x version before 6.13, affected by cross-site scripting flaws in user signatures and the Forum module."
-        remediation: "Upgrade Drupal to 6.13 or later."
+        remediation: "Upgrade Drupal to 6.13, or a later release of the same branch."
         confidence_delta: 0.45
         qod: 70
         evidence: "Drupal page {{ver.path}} announces version {{ver.version}}"

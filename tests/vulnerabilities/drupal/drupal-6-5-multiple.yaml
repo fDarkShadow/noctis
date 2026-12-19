@@ -12,7 +12,7 @@
 uid: efd62593-9f73-4768-821c-65ff1cbcff60
 name: "Drupal before 5.11 and 6.5 access restriction bypasses (CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793, vulnerable version)"
 description: |
-  Drupal 5.x before 5.11 and 6.x before 6.5 contain access control flaws: the upload module lets authenticated users read files attached to content they cannot view (CVE-2008-4789, CVE-2008-4790), the user module may let authenticated users bypass login access rules (CVE-2008-4791) and the node module API allows bypass of node validation (CVE-2008-4793). The feed requests the Drupal CHANGELOG.txt file with one read-only GET, reads the Drupal version it announces and reports it when it falls in the affected range (5.0 up to but excluding 5.11; 6.0 up to but excluding 6.5). Nothing is exploited.
+  Drupal 5.x before 5.11 and 6.x before 6.5 contain access control flaws: the upload module lets authenticated users bypass the validation of attached files (CVE-2008-4789, 6.x) or read files attached to content they cannot view (CVE-2008-4790, 5.x), the user module may let authenticated users bypass login access rules (CVE-2008-4791) and the node module API allows bypass of node validation (CVE-2008-4793). The feed requests the Drupal CHANGELOG.txt file with one read-only GET, reads the Drupal version it announces and reports it when it falls in the affected range (5.0 up to but excluding 5.11; 6.0 up to but excluding 6.5). Nothing is exploited.
 category: auth-bypass
 cves: [CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793]
 cvss: 7.5
@@ -118,7 +118,7 @@ steps:
       finding:
         title: "Drupal announces a 5.x version before 5.11 or a 6.x version before 6.5, affected by access control flaws"
         description: "The Drupal CHANGELOG.txt announces a 5.x version before 5.11 or a 6.x version before 6.5, affected by several access control flaws."
-        remediation: "Upgrade Drupal to 5.11 or 6.5 or later."
+        remediation: "Upgrade Drupal to 5.11 (5.x) or 6.5 (6.x), or a later release of the same branch."
         confidence_delta: 0.45
         qod: 70
         evidence: "Drupal page {{ver.path}} announces version {{ver.version}}"
