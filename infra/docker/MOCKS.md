@@ -9551,6 +9551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-admin-detect-mock
 - sophos-xg/sophos-xg-firewall-admin-detect
 
+## sophos-xg-firewall-user-detect-mock
+- sophos-xg/sophos-xg-firewall-user-detect
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
