@@ -25,7 +25,7 @@ severity: low
 category: exposure
 confidence_base: 0.30
 tags: [netop, danware, remote-control, exposure]
-services: [netop-rc, netop-sch, netop-guest, netop-teacher, netop-any]
+services: [netop-rc, netop-school, netop-sch, netop-guest, netop-teacher, netop-any]
 author: noctis
 version: "1.0.0"
 references:
