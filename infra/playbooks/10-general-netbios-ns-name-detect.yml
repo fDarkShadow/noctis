@@ -1,0 +1,10 @@
+---
+- name: "netbios-ns-name-detect — NetBIOS name service discloses host names (UDP 137)"
+  hosts: netbios_ns_name_detect
+  gather_facts: false
+  vars:
+    cve_id: "netbios-ns-name-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/netbios-ns-name-detect.yaml"
+  roles:
+    - common_docker
