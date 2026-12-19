@@ -1343,6 +1343,7 @@ group "default" {
     "http-security-headers-inventory-mock",
     "http-server-banner-mock",
     "http-trace-mock",
+    "http-version-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
@@ -2186,6 +2187,7 @@ group "default" {
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
+    "netop-detect-tcp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -16078,6 +16080,15 @@ target "http-trace-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-version-mock" {
+  name       = "http-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "httpcombiner-mock" {
   name       = "httpcombiner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23592,6 +23603,15 @@ target "netoffice-dwins-mock" {
   context    = "../docker/netoffice-dwins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netoffice-dwins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netop-detect-tcp-mock" {
+  name       = "netop-detect-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
