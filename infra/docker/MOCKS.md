@@ -4612,6 +4612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## irc-server-detect-mock
 - general/irc-server-detect
 
+## irc-starttls-detect-mock
+- general/irc-starttls-detect
+
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 
@@ -6611,6 +6614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netbilling-2732-mock
 - netbilling/CVE-2004-2732
 
+## netbios-ns-name-detect-mock
+- general/netbios-ns-name-detect
+
 ## netcat-cms-redir-open-redirect-mock
 - netcat-cms/netcat-cms-redir-open-redirect
 
@@ -6730,6 +6736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netop-detect-tcp-mock
 - general/netop-detect-tcp
+
+## netop-detect-udp-mock
+- general/netop-detect-udp
 
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723

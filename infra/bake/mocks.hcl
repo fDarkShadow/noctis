@@ -1494,6 +1494,7 @@ group "default" {
     "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
+    "irc-starttls-detect-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -2150,6 +2151,7 @@ group "default" {
     "netatalk-mock",
     "netautor-mock",
     "netbilling-2732-mock",
+    "netbios-ns-name-detect-mock",
     "netcat-cms-redir-open-redirect-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
@@ -2189,6 +2191,7 @@ group "default" {
     "netobserve-mock",
     "netoffice-dwins-mock",
     "netop-detect-tcp-mock",
+    "netop-detect-udp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -17431,6 +17434,15 @@ target "irc-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "irc-starttls-detect-mock" {
+  name       = "irc-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/irc-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/irc-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "irokez-cms-mock" {
   name       = "irokez-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23281,6 +23293,14 @@ target "netbilling-2732-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netbios-ns-name-detect-mock" {
+  name       = "netbios-ns-name-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netbios-ns-name-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netbios-ns-name-detect-mock:${variant}"]
+}
+
 target "netcat-cms-redir-open-redirect-mock" {
   name       = "netcat-cms-redir-open-redirect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23626,6 +23646,14 @@ target "netop-detect-tcp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netop-detect-udp-mock" {
+  name       = "netop-detect-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-udp-mock:${variant}"]
 }
 
 target "netpet-cms-mock" {

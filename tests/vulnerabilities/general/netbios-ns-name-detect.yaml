@@ -1,0 +1,106 @@
+# NetBIOS name service (UDP 137) answers a node status query (no CVE)
+#
+# The NetBIOS name service of a Windows host or a Samba server answers a node status request (NBSTAT, wildcard name)
+# from any client with the list of the names registered on the machine: the computer name, the workgroup or domain,
+# and the services (workstation, file server, messenger) with their suffix. This helps an attacker map the network.
+#
+# Detection (QoD 70, read-only): send the NBSTAT query for the wildcard name "*" (a 50-byte datagram with a random
+# transaction ID); when nothing answers, send it again with the "*SMBSERVER" name. Require a response (flag bit set,
+# no error) that echoes the transaction ID and carries a node status answer (type 0x0021) with at least one name. The
+# names and their suffixes are listed in the evidence. Nothing is registered or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL netbios_name_get.nasl (GPL-2.0-only); same two queries. Improvement: the reply is
+# validated (transaction ID, response flag, answer type) instead of only its length.
+uid: 1ba525dc-8579-4ed7-ae89-a31def55281f
+name: "NetBIOS name service discloses host names (UDP 137)"
+description: |
+  The NetBIOS name service on UDP port 137 answers a node status query from any client and returns the names registered on the host: its computer name, its workgroup or domain and the services it offers. This information helps to map the network and to prepare attacks against SMB.
+
+  This check sends one NBSTAT query for the wildcard name (and, if unanswered, one for the *SMBSERVER name) and reports the host when the reply is a valid node status response echoing the query; the names found are added to the evidence. Nothing is registered or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [netbios, nbns, nbstat, smb, udp, detection, exposure, informational]
+services: [netbios-ns]
+ports: [137]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc1002"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {responded: false, response_hex: null}
+
+  - id: gen
+    action: script
+    store_as: x
+    code: |
+      #{ id: rand_hex(2) }
+
+  # NBSTAT for the wildcard name "*".
+  - id: query-wildcard
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 3
+    send_hex: "{{x.id}}0000000100000000000020434b4141414141414141414141414141414141414141414141414141414141410000210001"
+    store_as: a
+
+  # NBSTAT for the *SMBSERVER name, when the wildcard query drew no answer.
+  - id: query-smbserver
+    action: udp_probe
+    port: "{{port}}"
+    timeout_secs: 3
+    send_hex: "{{x.id}}0010000100000000000020434b4644454e45434644454646434647454646434341434143414341434143410000210001"
+    condition: "a.responded == false"
+    store_as: b
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(a.response_hex) == "string" { h = tolower(a.response_hex); }
+      if h.len() < 112 && type_of(b.response_hex) == "string" { h = tolower(b.response_hex); }
+      let ok = false;
+      let names = "";
+      // header (12 bytes) + question name (34) + type, class, ttl, rdlength (10) = 56 bytes, then the name count
+      if h.len() >= 114 && substr(h, 0, 3) == x.id {
+        let flags = u16be(substr(h, 4, 7));
+        let ancount = u16be(substr(h, 12, 15));
+        let rtype = u16be(substr(h, 92, 95));
+        let n = u8(substr(h, 112, 113));
+        if (flags & 0x8000) != 0 && (flags & 0x000f) == 0 && ancount >= 1 && rtype == 0x21 && n >= 1 && h.len() >= 114 + n * 36 {
+          ok = true;
+          let i = 0;
+          while i < n && i < 12 {
+            let o = 114 + i * 36;
+            let nm = chomp(base64_decode(base64_encode_hex(substr(h, o, o + 29))));
+            names += nm + "<" + substr(h, o + 30, o + 31) + "> ";
+            i += 1;
+          }
+        }
+      }
+      #{ ok: ok, names: names }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NetBIOS name service discloses host names (UDP 137)"
+        description: "The NetBIOS name service answered a node status query with the list of names registered on the host (computer name, workgroup or domain, services)."
+        remediation: "Block UDP 137 (and the other NetBIOS ports) at the network border and on hosts that do not need NetBIOS name resolution; disable NetBIOS over TCP/IP where it is not required."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NBSTAT reply names: {{v.names}}"

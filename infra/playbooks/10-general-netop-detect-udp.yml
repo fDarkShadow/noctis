@@ -1,0 +1,10 @@
+---
+- name: "netop-detect-udp — Danware NetOp listener running (UDP)"
+  hosts: netop_detect_udp
+  gather_facts: false
+  vars:
+    cve_id: "netop-detect-udp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/netop-detect-udp.yaml"
+  roles:
+    - common_docker
