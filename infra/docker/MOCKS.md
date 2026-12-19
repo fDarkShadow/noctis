@@ -8446,6 +8446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pptp-detect-mock
+- pptp/pptp-detect
+
 ## pqi-air-pen-express-detect-mock
 - pqi-air-pen/pqi-air-pen-express-detect
 
