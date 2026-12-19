@@ -1,0 +1,49 @@
+# Interchange application server detection (no CVE)
+#
+# Interchange (icdevgroup) is a Perl e-commerce application server. Its built-in HTTP listener (default port 7786)
+# answers a request with an unknown method with a plain-text error that names the product.
+#
+# Detection (QoD 70, read-only): the probe sends "VTTEST / HTTP/1.0" and the reply must contain
+# "/ not a Interchange catalog or help file". Nothing is sent but that one request line and a Host header.
+#
+# Ported from OpenVAS/Greenbone NASL interchange_detect.nasl (GPL-2.0-only).
+uid: 4b60a4a6-e657-4c07-a921-18b2bc86b190
+name: "Interchange application server detection"
+description: |
+  Detects the listener of an Interchange e-commerce application server, which answers a request with an unknown
+  HTTP method with an error naming the product.
+
+  This check sends a single "VTTEST / HTTP/1.0" request and reports the product when the reply contains
+  "/ not a Interchange catalog or help file". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [interchange, icdevgroup, perl, ecommerce, detection]
+services: [http, https]
+ports: [7786]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "VTTEST / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 8
+    store_as: resp
+
+  - id: report
+    action: match
+    source: resp.banner
+    pattern: "/ not a Interchange catalog or help file"
+    condition: "resp.connected == true"
+    on_match:
+      finding:
+        title: "Interchange application server detection"
+        description: "The port answered an unknown HTTP method with the Interchange catalog error text: an Interchange application server is listening."
+        remediation: "Restrict the Interchange listener to the front-end web server that proxies it and keep the software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply to VTTEST / on port {{port}}: {{resp.banner}}"
+      stop: true
