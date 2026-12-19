@@ -1384,6 +1384,7 @@ group "default" {
     "icinga-2179-mock",
     "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
+    "icingaweb2-http-detect-mock",
     "icingaweb2-mock",
     "icy-phoenix-xss-mock",
     "idealbb-mock",
@@ -1411,6 +1412,7 @@ group "default" {
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
+    "ilohamail-detect-mock",
     "ilohamail-lang-mock",
     "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
@@ -3101,6 +3103,7 @@ group "default" {
     "sophos-web-appliance-detect-mock",
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
+    "sophos-xg-firewall-user-detect-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -3857,8 +3860,10 @@ group "default" {
     "xclassified-mock",
     "xedus-1645-mock",
     "xedus-mock",
+    "xenforo-detect-mock",
     "xenon-sqli-mock",
     "xenserver-dvsc-mock",
+    "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -16326,6 +16331,15 @@ target "icingaweb2-24368-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icingaweb2-http-detect-mock" {
+  name       = "icingaweb2-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icingaweb2-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icingaweb2-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icingaweb2-mock" {
   name       = "icingaweb2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16563,6 +16577,15 @@ target "ilohamail-conf-mock" {
   context    = "../docker/ilohamail-conf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ilohamail-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilohamail-detect-mock" {
+  name       = "ilohamail-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31647,6 +31670,14 @@ target "sophos-xg-firewall-admin-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sophos-xg-firewall-user-detect-mock" {
+  name       = "sophos-xg-firewall-user-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-xg-firewall-user-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+}
+
 target "sourcebans-xajax-mock" {
   name       = "sourcebans-xajax-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38428,6 +38459,15 @@ target "xedus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "xenforo-detect-mock" {
+  name       = "xenforo-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenforo-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenforo-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "xenon-sqli-mock" {
   name       = "xenon-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38443,6 +38483,15 @@ target "xenserver-dvsc-mock" {
   context    = "../docker/xenserver-dvsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xenserver-dvsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenserver-web-detect-mock" {
+  name       = "xenserver-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenserver-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenserver-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

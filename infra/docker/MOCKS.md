@@ -4279,6 +4279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icingaweb2-24368-mock
 - icingaweb2/CVE-2020-24368
 
+## icingaweb2-http-detect-mock
+- icingaweb2/icingaweb2-http-detect
+
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 
@@ -4361,6 +4364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ilohamail-conf-mock
 - ilohamail/ilohamail-conf-files-readable
+
+## ilohamail-detect-mock
+- ilohamail/ilohamail-detect
 
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
@@ -9545,6 +9551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-admin-detect-mock
 - sophos-xg/sophos-xg-firewall-admin-detect
 
+## sophos-xg-firewall-user-detect-mock
+- sophos-xg/sophos-xg-firewall-user-detect
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
@@ -11857,11 +11866,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xedus-mock
 - xedus/CVE-2004-1646
 
+## xenforo-detect-mock
+- xenforo/xenforo-detect
+
 ## xenon-sqli-mock
 - xenon/viewstory-id-sqli
 
 ## xenserver-dvsc-mock
 - citrix-xenserver/citrix-xenserver-dvsc-missing-csrf
+
+## xenserver-web-detect-mock
+- citrix-xenserver/xenserver-web-detect
 
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138

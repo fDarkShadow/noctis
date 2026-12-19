@@ -1,0 +1,116 @@
+# XenForo detection — no CVE
+#
+# XenForo (PHP forum software) pages carry the footer credit ">Forum software by XenForo" or the inline script
+# "jQuery.extend(true, XenForo,". The forum is usually installed in the web root, /forum, /forums, /xenforo, /xf,
+# /board or /boards.
+#
+# Detection (QoD 70, read-only): for each of those directories, GET {dir}/index.php, or failing that GET {dir}/, must
+# answer 200 with one of the two markers; a random absent page in the web root must carry neither.
+#
+# Ported from OpenVAS/Greenbone NASL sw_xenforo_detect.nasl (GPL-2.0-only).
+# Differences: the NASL's extra CGI directories are not enumerated, its PHP-capability precheck is dropped, and an
+# absent-page control suppresses servers that answer every path with the same page.
+uid: f64afb0b-f172-4230-95a4-7a2d1ef49e04
+name: "XenForo forum detected"
+description: |
+  XenForo, a commercial PHP forum application, is reachable from the scanner. Its pages carry a "Forum software by
+  XenForo" footer credit or an inline XenForo JavaScript initialisation, which identifies the product and shows that
+  it is exposed to this network.
+
+  For the web root, /forum, /forums, /xenforo, /xf, /board and /boards the test requests index.php (then the
+  directory itself) and reports the product when the reply is HTTP 200 and carries one of those markers, while a
+  request for a random absent page does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [xenforo, forum, php, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://xenforo.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/forums", "/xenforo", "/xf", "/board", "/boards"]
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: probe-dir
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: res
+    code: |
+      let m1 = ">Forum software by XenForo";
+      let m2 = "jQuery.extend(true, XenForo,";
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let rb = if type_of(root.body) == "string" { root.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let p_hit = page.status == 200 && (pb.contains(m1) || pb.contains(m2));
+      let r_hit = root.status == 200 && (rb.contains(m1) || rb.contains(m2));
+      let ctl_has = c.contains(m1) || c.contains(m2);
+      #{ hit: (p_hit || r_hit) && ctl.status > 0 && !ctl_has }
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "XenForo forum detected"
+        description: "{{dir}}/ carries XenForo markers, while a random absent page does not: the XenForo forum is reachable."
+        remediation: "Restrict access to the forum administration to the users who need it and keep XenForo updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php or {{dir}}/ returned HTTP 200 with a XenForo marker on port {{port}}"
+      stop: true
