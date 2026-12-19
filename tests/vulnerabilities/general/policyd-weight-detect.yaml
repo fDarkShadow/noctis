@@ -1,0 +1,67 @@
+# policyd-weight policy daemon detected (TCP 12525)
+#
+# policyd-weight is a Postfix policy daemon that scores incoming SMTP clients; it listens on TCP 12525 and answers a Postfix access-policy request with an action= line.
+#
+# Detection (QoD 70, read-only): send a Postfix smtpd_access_policy request (helo_name, sender, client_address, request) and report the service when the reply carries an action=ACTION, DUNNO, 550, 450 or PREPEND line. A reflector is not reported, because the request itself contains no action= text.
+#
+# Ported from OpenVAS/Greenbone NASL sw_policyd-weight_detect.nasl (GPL-2.0-only).
+uid: d8fdb645-e22b-4cb0-b253-b7f5d8028a33
+name: "policyd-weight policy daemon detected"
+description: |
+  Detects a policyd-weight Postfix policy daemon by its access-policy protocol answer on TCP port 12525.
+
+  This check sends a Postfix smtpd_access_policy request with documentation values and reports the service when the reply carries an action= verdict line. Nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: ["policyd-weight", "postfix", "smtp", "tcp", "detection"]
+services: [policyd-weight]
+ports: [12525]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {sent: false, responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "s"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send
+    action: tcp_send
+    handle: "s"
+    send: "helo_name=noctis.example\r\nsender=noctis@noctis.example\r\nclient_address=192.0.2.1\r\nrequest=smtpd_access_policy\r\n\r\n"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: "s"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.response) == "string" { r.response } else { "" };
+      #{ ok: ereg("action=(ACTION|DUNNO|550|450|PREPEND)", b), len: strlen(b) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "policyd-weight policy daemon detected"
+        description: "The service on this TCP port answered a Postfix access-policy request with an action= verdict, which is the behaviour of a policyd-weight policy daemon."
+        remediation: "Bind the policy daemon to the loopback interface or firewall TCP port 12525, since only the local MTA needs it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service answered an access-policy request with an action= verdict of {{v.len}} bytes"

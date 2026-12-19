@@ -1,0 +1,65 @@
+# TP-LINK Wireless Range Extender Detection (HTTP) (no CVE)
+#
+# TP-LINK Wireless Range Extender devices protect their web interface with HTTP Basic authentication and announce the
+# model in the authentication realm.
+#
+# Detection (QoD 70, read-only): GET / must be answered with HTTP 401 and a WWW-Authenticate header of the form
+# Basic realm="TP-LINK Wireless Range Extender...". Only one GET request is sent
+# and no credentials are tried.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tp_link_wireless_range_extender_detect.nasl (GPL-2.0-only);
+# improvements: the header is read from the stored HTTP result and an HTTP 401 status is required.
+uid: 1c37d6df-431c-4cf6-82de-1c595e073e9c
+name: "TP-LINK Wireless Range Extender Detection (HTTP)"
+description: |
+  Detects TP-LINK Wireless Range Extender devices by the realm of their HTTP Basic authentication prompt.
+
+  This check requests / and reports the device when the reply is HTTP 401 with a WWW-Authenticate header whose Basic
+  realm names TP-LINK Wireless Range Extender. No credentials are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tp-link", "range-extender", "wifi", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.headers) == "map" && "www-authenticate" in r.headers { r.headers["www-authenticate"] } else { "" };
+      let ok = r.status == 401 && ereg("(?i)^\\s*Basic realm=\"TP-LINK Wireless Range Extender", h);
+      #{ ok: ok, realm: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TP-LINK Wireless Range Extender detection"
+        description: "/ returned HTTP 401 with the authentication realm '{{v.realm}}': a TP-LINK Wireless Range Extender web interface is reachable."
+        remediation: "Restrict access to the web interface to the local network, change the default administrator password and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 401 with WWW-Authenticate: {{v.realm}}"
+      stop: true

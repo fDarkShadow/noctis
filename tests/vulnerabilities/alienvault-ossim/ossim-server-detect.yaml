@@ -1,0 +1,124 @@
+# OSSIM / AlienVault server (sensor connection port) reachable
+#
+# The OSSIM server listens on TCP 40001 for sensors and agents. A client that sends the line
+# 'connect id="<n>" type="sensor"' receives 'ok id="<n>"' back. A reachable server accepts sensor registrations from
+# any host that can reach the port and should be exposed to the sensors only.
+#
+# Detection (QoD 70, read-only): send a connect line with a random single-digit id and require the exact reply
+# 'ok id="<n>"' for that id. Two different ids are tried so that a service returning a fixed reply is not reported.
+# The connection is closed without sending events.
+#
+# Ported from OpenVAS/Greenbone NASL ossim_server_detect.nasl (GPL-2.0-only);
+# improvements: a second id rules out a fixed reply.
+uid: 43e0f3bb-e3e6-4644-aa45-6c2282e729da
+name: "OSSIM server sensor port running"
+description: |
+  Detects an OSSIM (AlienVault) server listening for sensors on TCP 40001.
+
+  The test sends the sensor connect line with a random id and reports the service when the reply is the matching
+  'ok id="<n>"' line, then repeats with a different id to rule out a fixed reply. No events are sent and nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ossim, alienvault, siem, exposure]
+services: [ossim, unknown]
+ports: [40001]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL ossim_server_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: ids
+    action: script
+    store_as: gen
+    code: |
+      let a = rand_int(0, 4);
+      #{ a: a, b: a + 5 }
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {connected: false}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response: ""}
+
+  - id: open1
+    action: tcp_open
+    handle: o1
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c1
+
+  - id: send1
+    action: tcp_send
+    handle: o1
+    send: "connect id=\"{{gen.a}}\" type=\"sensor\"\n"
+    condition: "c1.connected == true"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: close1
+    action: tcp_close
+    handle: o1
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {connected: false}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response: ""}
+
+  - id: open2
+    action: tcp_open
+    handle: o2
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c2
+    condition: "r1.responded == true"
+
+  - id: send2
+    action: tcp_send
+    handle: o2
+    send: "connect id=\"{{gen.b}}\" type=\"sensor\"\n"
+    condition: "c2.connected == true"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close2
+    action: tcp_close
+    handle: o2
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let x = if type_of(r1.response) == "string" { r1.response } else { "" };
+      let y = if type_of(r2.response) == "string" { r2.response } else { "" };
+      let ea = "^ok id=\"" + gen.a + "\"\\s*$";
+      let eb = "^ok id=\"" + gen.b + "\"\\s*$";
+      #{ ok: ereg(ea, x) && ereg(eb, y) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OSSIM server sensor port running"
+        description: "The port answered the sensor connect line with the matching ok id line for two different ids: an OSSIM (AlienVault) server is reachable and accepts sensor connections."
+        remediation: "Restrict TCP port 40001 to the sensors that report to the server, with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "port {{port}} answered ok id=\"{{gen.a}}\" and ok id=\"{{gen.b}}\" to the sensor connect lines"

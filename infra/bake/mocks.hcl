@@ -758,6 +758,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "dirphp-mock",
+    "discard-service-tcp-mock",
     "discloser-mock",
     "discourse-detect-mock",
     "discuz-mock",
@@ -1203,6 +1204,7 @@ group "default" {
     "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "gnutella-servent-detect-mock",
     "gnutella-servent-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
@@ -2438,6 +2440,7 @@ group "default" {
     "ossec-wui-searchid-mock",
     "ossim-detect-mock",
     "ossim-download-mock",
+    "ossim-server-detect-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -2719,6 +2722,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "podcast-generator-xss-mock",
+    "policyd-weight-detect-mock",
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
@@ -3227,6 +3231,7 @@ group "default" {
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
+    "sxdesign-sipd-status-server-detect-mock",
     "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
@@ -3384,6 +3389,7 @@ group "default" {
     "tp-link-config-bin-disclosure-mock",
     "tp-link-ip-camera-mock",
     "tp-link-mock",
+    "tp-link-range-extender-detect-mock",
     "tp-link-router-http-detect-mock",
     "tp-link-wireless-ap-detect-mock",
     "tp-link-wr841n-mock",
@@ -10810,6 +10816,14 @@ target "dirphp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "discard-service-tcp-mock" {
+  name       = "discard-service-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discard-service-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discard-service-tcp-mock:${variant}"]
+}
+
 target "discloser-mock" {
   name       = "discloser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14783,6 +14797,14 @@ target "gnew-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnew-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gnutella-servent-detect-mock" {
+  name       = "gnutella-servent-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnutella-servent-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnutella-servent-detect-mock:${variant}"]
 }
 
 target "gnutella-servent-mock" {
@@ -25810,6 +25832,15 @@ target "ossim-download-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ossim-server-detect-mock" {
+  name       = "ossim-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "osticket-14396-mock" {
   name       = "osticket-14396-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28327,6 +28358,14 @@ target "podcast-generator-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/podcast-generator-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "policyd-weight-detect-mock" {
+  name       = "policyd-weight-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/policyd-weight-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/policyd-weight-detect-mock:${variant}"]
 }
 
 target "poll-it-mock" {
@@ -32847,6 +32886,15 @@ target "swdesk-signin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sxdesign-sipd-status-server-detect-mock" {
+  name       = "sxdesign-sipd-status-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sxdesign-sipd-status-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sxdesign-sipd-status-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sybase-asa-udp-ping-disclosure-mock" {
   name       = "sybase-asa-udp-ping-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34250,6 +34298,15 @@ target "tp-link-mock" {
   context    = "../docker/tp-link-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-range-extender-detect-mock" {
+  name       = "tp-link-range-extender-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-range-extender-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-range-extender-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
