@@ -10655,6 +10655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
 
+## ubnt-discovery-detect-mock
+- ubiquiti-airos/ubnt-discovery-protocol-detect
+
 ## uddi-http-detect-mock
 - uddi/uddi-http-detect
 

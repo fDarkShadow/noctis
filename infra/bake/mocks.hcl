@@ -3462,6 +3462,7 @@ group "default" {
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
+    "ubnt-discovery-detect-mock",
     "uddi-http-detect-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
@@ -34967,6 +34968,15 @@ target "ubiquiti-unifi-video-default-mock" {
   context    = "../docker/ubiquiti-unifi-video-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ubiquiti-unifi-video-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ubnt-discovery-detect-mock" {
+  name       = "ubnt-discovery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubnt-discovery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubnt-discovery-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
