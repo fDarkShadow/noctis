@@ -9305,6 +9305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slp-tcp-detect-mock
+- general/slp-tcp-detect
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 
@@ -10565,6 +10568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
+## vicon-camera-detect-mock
+- vicon/vicon-network-camera-detect
+
 ## vicon-mock
 - vicon/CVE-2018-14019
 
@@ -10818,6 +10824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
+
+## webedition-detect-mock
+- webedition/webedition-detect
 
 ## webedition-mock
 - webedition/CVE-2009-1222

@@ -1,0 +1,105 @@
+# Vicon Industries (IQinVision) network camera web interface detection (no CVE)
+#
+# Vicon Industries (formerly IQinVision) network cameras serve an embedded web interface that identifies itself in the Server header and in its page markup.
+#
+# Detection (QoD 70, read-only): GET /, /appletvid.html and /imageset.html (the first that answers HTTP 200 with the
+# camera identity wins). The identity is a Server header "IQinVision Embedded", or a page titled "IQ..." that also
+# has the IQinVision author meta tag or an "IQ..." font heading. Nothing is sent but up to three GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_vicon_industries_network_camera_http_detect.nasl (GPL-2.0-only);
+# improvement: an HTTP 200 requirement. The NASL also tries /accessset.html and /basicset.html; those pages
+# normally need the camera login, so they are left out.
+uid: a53a44a3-c451-44d6-aca6-a0e1f440a293
+name: "Vicon Industries (IQinVision) network camera web interface detection"
+description: |
+  Detects a Vicon Industries (IQinVision) network camera from its embedded web server.
+
+  This check requests the camera's front pages (/, /appletvid.html, /imageset.html) and reports the product when a
+  reply is HTTP 200 and carries the "IQinVision Embedded" Server header, or an "IQ" page title together with the
+  IQinVision author meta tag or an "IQ" font heading. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["vicon", "iqinvision", "camera", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: probe-applet
+    action: http_request
+    method: GET
+    path: "/appletvid.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: probe-imageset
+    action: http_request
+    method: GET
+    path: "/imageset.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = false;
+      for pg in [a, b, c] {
+        if pg.status == 200 {
+          let body = if type_of(pg.body) == "string" { pg.body } else { "" };
+          let srv = if type_of(pg.headers) == "map" && type_of(pg.headers["server"]) == "string" { tolower(pg.headers["server"]) } else { "" };
+          let titled = ereg("<title>IQ", body, true);
+          let by_meta = ereg("<meta name=\"author\" content=\"[^>]*IQinVision\">", body, true);
+          let by_font = ereg("<font color=\"#[0-9]*\">IQ[^\n]*</font>", body, true);
+          if srv.contains("iqinvision embedded") || (titled && (by_meta || by_font)) { ok = true; }
+        }
+      }
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Vicon Industries (IQinVision) network camera web interface detection"
+        description: "The camera's web interface answered with the Vicon/IQinVision identity: the product is reachable."
+        remediation: "Restrict access to the camera web interface to the networks that need it and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "HTTP 200 with the IQinVision Embedded Server header or the IQ page title and markup"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "webedition-detect — webEdition CMS detection"
+  hosts: wedet_detect
+  gather_facts: false
+  vars:
+    cve_id: "webedition-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webedition/webedition-detect.yaml"
+  roles:
+    - common_docker
