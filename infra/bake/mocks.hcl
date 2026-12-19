@@ -3183,6 +3183,7 @@ group "default" {
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
+    "symantec-messaging-gateway-web-detect-mock",
     "symantec-mg-5312-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-0296-mock",
@@ -32353,6 +32354,15 @@ target "symantec-message-filter-mock" {
   context    = "../docker/symantec-message-filter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-message-filter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-messaging-gateway-web-detect-mock" {
+  name       = "symantec-messaging-gateway-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-messaging-gateway-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-messaging-gateway-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

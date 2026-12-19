@@ -9795,6 +9795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-message-filter-mock
 - symantec-message-filter/CVE-2012-0300
 
+## symantec-messaging-gateway-web-detect-mock
+- symantec-messaging-gateway/symantec-messaging-gateway-web-detect
+
 ## symantec-mg-5312-mock
 - symantec-messaging-gateway/CVE-2016-5312
 
