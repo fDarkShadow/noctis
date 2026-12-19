@@ -10660,6 +10660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vpet-engine-mock
 - vpet-engine/vpet-engine-game-sqli
 
+## vrealize-automation-detect-mock
+- vmware/vrealize-automation-detect
+
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
