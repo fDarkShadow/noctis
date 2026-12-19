@@ -1,0 +1,10 @@
+---
+- name: "xtel-detect — xteld service on TCP 1313"
+  hosts: xd_detect
+  gather_facts: false
+  vars:
+    cve_id: "xtel-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xtel/xtel-detect.yaml"
+  roles:
+    - common_docker
