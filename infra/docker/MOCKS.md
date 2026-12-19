@@ -4485,6 +4485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intramaps-application-xss-mock
 - intramaps/intramaps-application-aspx-xss
 
+## intrusion-securenet-provider-mock
+- intrusion-securenet/intrusion-securenet-provider-detect
+
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
@@ -5827,6 +5830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcafee-epo-console-mock
 - mcafee-epo/epo-console-detect
+
+## mcafee-intrushield-console-mock
+- mcafee-intrushield/mcafee-intrushield-console-detect
 
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect
@@ -7278,6 +7284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-idm-forgotpassword-mock
 - oracle-identity-management/oracle-idm-forgotpassword-xss
 
+## oracle-ilom-web-detect-mock
+- oracle-ilom/oracle-ilom-web-detect
+
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
@@ -8535,6 +8544,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quickshare-mock
 - quickshare/CVE-2010-3488
 
+## quicksilver-forums-detect-mock
+- quicksilver-forums/quicksilver-forums-detect
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
@@ -8594,6 +8606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
+
+## raptor-fw-detect-mock
+- raptor-fw/raptor-fw-detect
 
 ## raritan-poweriq-detect-mock
 - raritan-poweriq/raritan-poweriq-detect
@@ -10153,6 +10168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinywebgallery-admin-mock
 - tinywebgallery/tinywebgallery-admin-xss-lfi
 
+## tippingpoint-sms-detect-mock
+- tippingpoint-sms/tippingpoint-sms-detect
+
 ## titan-ftp-detect-mock
 - titan-ftp/titan-ftp-detect
 
@@ -10301,6 +10319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-imss-console-mock
 - trend-micro-imss/trend-micro-imss-console-detect
+
+## trend-micro-iwss-console-mock
+- trend-micro-iwss/trend-micro-iwss-console-detect
 
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
@@ -10589,6 +10610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verizon-fios-mock
 - verizon-fios/fios-g1100-password-salt-disclosure
 
+## verizon-fios-router-detect-mock
+- verizon-fios/verizon-fios-router-detect
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
@@ -10675,6 +10699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
 
+## vmware-nsx-detect-mock
+- vmware-nsx/vmware-nsx-detect
+
 ## vmware-vcenter-detect-mock
 - vmware-vcenter/vmware-vcenter-detect
 
@@ -10698,6 +10725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect
+
+## vrealize-log-insight-detect-mock
+- vmware/vrealize-log-insight-detect
 
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
@@ -11818,6 +11848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
 
+## wso2-carbon-detect-mock
+- wso2/wso2-carbon-detect
+
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
 
@@ -12240,6 +12273,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
+
+## zyxel-nas-http-detect-mock
+- zyxel/zyxel-nas-http-detect
 
 ## zyxel-nbg6716-mock
 - zyxel/zyxel-nbg6716-ozkerz-command-injection

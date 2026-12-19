@@ -1,0 +1,85 @@
+# Zyxel NAS web interface detection (no CVE)
+#
+# Zyxel NAS devices (NAS/NSA series) serve a web desktop whose login page carries recognisable markers and is reachable without authentication.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "utility/flag.js", one of "loginNote-text" / "getWhoami" and one of "login-nasImage" / "desktopMainPage-bg". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2020/gb_zyxel_nas_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: b5b8c350-40a6-4de1-a518-368f3dba76f0
+name: "Zyxel NAS web interface detection"
+description: |
+  Detects a Zyxel NAS device by the login page of its web desktop.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "utility/flag.js", one of "loginNote-text" / "getWhoami" and one of "login-nasImage" / "desktopMainPage-bg", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["zyxel", "nas", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (b.contains("loginNote-text") || b.contains("getWhoami")) && b.contains("utility/flag.js") && (b.contains("login-nasImage") || b.contains("desktopMainPage-bg")) && ctl.status > 0 && !(c.contains("utility/flag.js")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zyxel NAS web interface detection"
+        description: "/ returned the Zyxel NAS login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict the NAS web interface to trusted networks and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Zyxel NAS login markers; a random absent path did not"
+      stop: true

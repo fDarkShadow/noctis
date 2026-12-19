@@ -1,0 +1,85 @@
+# Trend Micro InterScan Web Security Suite console detection (no CVE)
+#
+# The web management console of Trend Micro InterScan Web Security Suite (IWSS) serves its logon page unauthenticated.
+#
+# Detection (QoD 70, read-only): GET /logon.jsp must return HTTP 200 with "<title>Trend Micro InterScan Web Security Suite</title>". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL iwss_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: c31cc03e-051e-468c-a184-2baf4c0c196e
+name: "Trend Micro InterScan Web Security Suite console detection"
+description: |
+  Detects the web management console of Trend Micro InterScan Web Security Suite.
+
+  This check requests /logon.jsp and reports the product when the reply is HTTP 200 and carries "<title>Trend Micro InterScan Web Security Suite</title>", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["trend-micro", "iwss", "interscan", "detection", "web-gateway"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/logon.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Trend Micro InterScan Web Security Suite</title>") && ctl.status > 0 && !(c.contains("<title>Trend Micro InterScan Web Security Suite</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Trend Micro InterScan Web Security Suite console detection"
+        description: "/logon.jsp returned the InterScan Web Security Suite logon page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /logon.jsp returned HTTP 200 with the InterScan Web Security Suite logon markers; a random absent path did not"
+      stop: true

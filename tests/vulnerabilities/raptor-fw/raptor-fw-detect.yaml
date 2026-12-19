@@ -1,0 +1,50 @@
+# Raptor Firewall detection — no CVE
+#
+# The Raptor Firewall (Symantec/Axent) web proxy answers a malformed request with an error page signed by its embedded
+# server, "Simple, Secure Web Server 1.x" (the NVT mentions version 6.5 of the firewall).
+#
+# Detection (QoD 70, read-only): send the malformed request line "some invalid request" followed by an empty line over
+# a raw TCP connection; the reply must contain "Simple, Secure Web Server 1.".
+#
+# Ported from OpenVAS/Greenbone NASL raptor_detect.nasl (GPL-2.0-only).
+# Differences: none in the probe (the same malformed request and reply marker); the matched web port is used.
+uid: 701fbf6d-249e-49e0-b3a6-8e7b746ea4dc
+name: "Raptor Firewall web server detected"
+description: |
+  A Raptor Firewall web proxy (Symantec/Axent) is very likely in front of the web server on this port. When it is
+  sent a malformed request it answers with an error page signed "Simple, Secure Web Server 1.x", which identifies
+  the product and shows that the firewall's proxy is exposed to this network.
+
+  The test opens a TCP connection to the matched web port, sends the line "some invalid request" followed by an empty
+  line and reports the product when the reply contains that signature. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [raptor, symantec, axent, firewall, proxy, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "some invalid request\r\n\r\n"
+    timeout_secs: 8
+    store_as: resp
+
+  - id: report
+    action: match
+    source: resp.banner
+    pattern: "Simple, Secure Web Server 1\\."
+    condition: 'resp.connected && type_of(resp.banner) == "string"'
+    on_match:
+      finding:
+        title: "Raptor Firewall web server detected"
+        description: "The reply to a malformed request carries the \"Simple, Secure Web Server 1.\" signature: the web service is very likely behind a Raptor Firewall."
+        remediation: "Restrict access to the firewall's web proxy to the networks that need it and replace the end-of-life Raptor Firewall with a supported product."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply to \"some invalid request\" on port {{port}}: {{resp.banner}}"
+      stop: true

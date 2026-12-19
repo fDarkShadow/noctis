@@ -1,0 +1,10 @@
+---
+- name: "verizon-fios-router-detect — Verizon Fios router web interface detection"
+  hosts: fiosdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "verizon-fios-router-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/verizon-fios/verizon-fios-router-detect.yaml"
+  roles:
+    - common_docker
