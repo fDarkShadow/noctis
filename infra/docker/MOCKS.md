@@ -4366,6 +4366,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- nextcloud/CVE-2018-3761
+- nextcloud/CVE-2019-15612
+- nextcloud/CVE-2019-15613
+- nextcloud/CVE-2019-15618
+- nextcloud/CVE-2019-15621
+- nextcloud/CVE-2019-15623
+- nextcloud/CVE-2019-15624
+- nextcloud/CVE-2019-5449
+- nextcloud/CVE-2020-8117
+- nextcloud/CVE-2020-8118
+- nextcloud/CVE-2020-8119
+- nextcloud/CVE-2020-8138
+- nextcloud/CVE-2020-8139
+- nextcloud/CVE-2020-8154
+- nextcloud/CVE-2020-8155
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304
@@ -4386,7 +4401,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/CVE-2014-5341
 - owncloud/CVE-2014-9044
 - owncloud/CVE-2014-9045
+- owncloud/CVE-2015-5953
+- owncloud/CVE-2015-5954
+- owncloud/CVE-2015-6500
+- owncloud/CVE-2015-6670
+- owncloud/CVE-2015-7699
 - owncloud/CVE-2016-1499
+- owncloud/CVE-2016-1501
+- owncloud/CVE-2016-7419
 - owncloud/addressbookprovider-sqli-xss
 - owncloud/contacts-import-blacklist
 - owncloud/csrf-xss-4-0-12
@@ -4398,10 +4420,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/login-api-permissions-5-0-6
 - owncloud/permissions-csrf-6-0-3
 - owncloud/php-code-exec-settings-translations
+- owncloud/smb-driver-filename-6-0-8
 - owncloud/xss-0202-0203
 - owncloud/xss-config-5-0-6
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
+- owncloud/xss-versions-ocs-7-0-12
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
