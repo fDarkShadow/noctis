@@ -1289,7 +1289,7 @@
   "general/policyd-weight-detect.yaml": "6b55e66fb5343b13d322e02c96e41105048b4c8a17f11b7bcef8ed8ac465f778",
   "general/pop2-cleartext-login.yaml": "cfca0a0ea64b606efc5235b4eb3f2ee1e116ccb9c3adcd4b1a7d0b1608723946",
   "general/pop3-cleartext-auth.yaml": "1703d3d0df8a0a876fb4918d1a5fbeda7fd518027801842b7301bbfadcd64e73",
-  "general/pop3-starttls-detect.yaml": "85713043a69f944685d413f5620cb5c2aa26b33d5bab674ec1d822e2bae80e41",
+  "general/pop3-starttls-detect.yaml": "5fa91c2ca9b334cba4141ac3d77eb871359a708223611069cd58fae3cf8ec62a",
   "general/postgres-trust-auth.yaml": "99526659f5e88add3c091da39939ea1c8492c603e5a042ade9c70b8ead94c120",
   "general/printenv-cgi-exposed.yaml": "78e9c224de42f581ea6e7c03eedbe402913b9781b1e5f6d10ff0cc485ec3852d",
   "general/prometheus-exposed.yaml": "a2abdc30d080f0020040b72fdd6319ed67c655215b860c56b208ce660779ac45",
