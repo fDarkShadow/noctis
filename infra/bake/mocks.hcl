@@ -3487,6 +3487,7 @@ group "default" {
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
     "wd-mycloud-default-creds-mock",
+    "wd-mycloud-detect-mock",
     "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
@@ -35075,6 +35076,15 @@ target "wd-mycloud-default-creds-mock" {
   context    = "../docker/wd-mycloud-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-detect-mock" {
+  name       = "wd-mycloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
