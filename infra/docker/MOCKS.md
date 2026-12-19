@@ -11941,6 +11941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xuezhuli-filesharing-mock
 - xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal
 
+## xuezhuli-filesharing-web-detect-mock
+- xuezhuli-filesharing/xuezhuli-filesharing-web-detect
+
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
 

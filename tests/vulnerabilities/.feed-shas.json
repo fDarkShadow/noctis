@@ -4144,6 +4144,7 @@
   "xrms/CVE-2008-3664.yaml": "e61c9ac19d07ce6abb94e1b9297c9e8d73345409cd714b49403b6e6615cbf686",
   "xtreamer/xtreamerpro-download-directory-traversal.yaml": "c98aa46984d8faec4857a699fd6b9809119561155a6b9a0b3a24ed8f2c8dcc37",
   "xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal.yaml": "6296e5b9001678746e8441929d45c58d3fd062df4ac5a3917ad9437c1a10bf57",
+  "xuezhuli-filesharing/xuezhuli-filesharing-web-detect.yaml": "04d9e255b6a301683661579813882dd1008f746a5bc8fa131360e6f047196a2d",
   "xwiki/CVE-2010-4640.yaml": "b567d9d7d1f35db684debc236fbc1a625d17948e8fa8ffef0375c1f1dc5a6b95",
   "xwiki/CVE-2025-24893.yaml": "a65f40bcf2b7f2411b0bbe6c14abfedcfc907ff93ab98926d30f64d45cb4c24d",
   "xzeres-442sr/CVE-2015-0985.yaml": "57ea8ceb0435703d10bfcb00b523be8d4b6501a7da77bf68aedcefdcaf376dd6",
