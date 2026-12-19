@@ -9,7 +9,7 @@
 uid: 702a721c-e051-4d19-9a6e-6256688a16d8
 name: "ownCloud < 4.0.12 / 4.5.7 cross-site request forgery and cross-site scripting (CVE-2013-0307, CVE-2013-0299, CVE-2013-0297)"
 description: |
-  Cross-site request forgery flaws let a remote attacker hijack the authentication of users (timezone, application enablement), and cross-site scripting flaws in settings.php (group input field) and apps/external/ajax/setsites.php let an authenticated administrator inject script or HTML. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.12, or 4.5.x before 4.5.7.
+  Cross-site request forgery flaws let a remote attacker hijack the authentication of users (timezone and timezone detection settings, account import, user file overwrite, LDAP authentication server URL), and cross-site scripting flaws in settings.php (group input field) and apps/external/ajax/setsites.php let an authenticated administrator inject script or HTML. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.12, or 4.5.x before 4.5.7.
 category: auth-bypass
 cves: [CVE-2013-0307, CVE-2013-0299, CVE-2013-0297]
 cvss: 6.8
@@ -88,7 +88,7 @@ steps:
     on_match:
       finding:
         title: "ownCloud announces a vulnerable version (< 4.0.12 / 4.5.7 cross-site request forgery and cross-site scripting)"
-        description: "Cross-site request forgery flaws let a remote attacker hijack the authentication of users (timezone, application enablement), and cross-site scripting flaws in settings.php (group input field) and apps/external/ajax/setsites.php let an authenticated administrator inject script or HTML. The announced version is before 4.0.12, or 4.5.x before 4.5.7."
+        description: "Cross-site request forgery flaws let a remote attacker hijack the authentication of users (timezone and timezone detection settings, account import, user file overwrite, LDAP authentication server URL), and cross-site scripting flaws in settings.php (group input field) and apps/external/ajax/setsites.php let an authenticated administrator inject script or HTML. The announced version is before 4.0.12, or 4.5.x before 4.5.7."
         remediation: "Upgrade ownCloud to 4.0.12 / 4.5.7 or later."
         confidence_delta: 0.45
         qod: 70

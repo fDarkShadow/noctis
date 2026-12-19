@@ -2784,7 +2784,7 @@
   "owncloud/CVE-2016-1499.yaml": "72c27dac6684e40be9601cf94b4cc94fcb92f492ed86c7ecfdf048827bcbf061",
   "owncloud/addressbookprovider-sqli-xss.yaml": "c7c7584262989f0eac4170d4d9210771c00d3e6be42d397f038edf034ca460a3",
   "owncloud/contacts-import-blacklist.yaml": "83b8e040ef66bf1e88da462551b99748e3f5582bcbe5c115e64b506a49d0dd58",
-  "owncloud/csrf-xss-4-0-12.yaml": "6626482375558a974435a95b57182e672edd7e49b638abc09b5489eb963c0064",
+  "owncloud/csrf-xss-4-0-12.yaml": "f9c00688bc65af74ba25a3b093b8350476fa76f08e06f2869d27bcfd7b435c4f",
   "owncloud/csrf-xss-4-5-7-calendar.yaml": "3afb8ed6c227cad8754924a3a004100ed91df4ff9a78a41e35d1e25aebd19f0e",
   "owncloud/documents-preview-6-0-6.yaml": "a0df75dbf8711eee24ab7efda7fa53edcb716bd2098ec24114307888adebdc9d",
   "owncloud/gallery-external-permissions.yaml": "863396a7657466fc64a7ab762db8244624e1c13798d3b0f6b2f14eed6b74d7db",
