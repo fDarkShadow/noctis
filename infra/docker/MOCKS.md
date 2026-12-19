@@ -905,6 +905,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bamboo-5229-mock
 - atlassian-bamboo/CVE-2016-5229
 
+## banner-ftp-mock
+- flash-ftp/CVE-2004-1783
+- globalscape-ftp/CVE-2005-1415
+- guildftpd/CVE-2001-0767
+- typsoft-ftp/CVE-2002-0558
+- typsoft-ftp/CVE-2004-0325
+- typsoft-ftp/CVE-2009-1668
+- warftpd/CVE-1999-0256
+- warftpd/CVE-2000-0131
+- warftpd/CVE-2001-0295
+- warftpd/CVE-2006-5789
+
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
 
