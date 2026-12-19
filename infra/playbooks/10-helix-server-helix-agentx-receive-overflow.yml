@@ -1,0 +1,10 @@
+---
+- name: "CVE-2010-1318 / CVE-2010-1319 — Helix Server 11.x - 13.1.1 AgentX++ stack and integer overflows (vulnerable version)"
+  hosts: helix_agentx
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-1318 / CVE-2010-1319"
+    expected_cves: ["CVE-2010-1318", "CVE-2010-1319"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/helix-server/helix-agentx-receive-overflow.yaml"
+  roles:
+    - common_docker
