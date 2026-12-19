@@ -109,6 +109,7 @@
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "alienvault-ossim/ossim-geoloc-date-from-sqli.yaml": "6f8ee254b3743ebe8e2ec558c31585680f736fe55ab6d9b11bddd3b1a1eb0e26",
   "alienvault-ossim/ossim-repository-download-traversal.yaml": "ff64f92a44567d524ca2843357778204235946feec4cf9d04780b6379cbf705f",
+  "alienvault-ossim/ossim-server-detect.yaml": "c75e30e983c0cd160af66af77d167d978f67c6e478d0c195721e407f67c84139",
   "alienvault-ossim/ossim-tele-compress-traversal.yaml": "68dfeb95d586cb41eb490591e206fe03cfe4652cb9a7db304ecae0bdedfb5416",
   "allegro-rompager/CVE-2013-6786.yaml": "ac5c1a8556317f83ff4d97a1d03a3bf53c7607b9024580cef282b0622f3fd9c5",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
