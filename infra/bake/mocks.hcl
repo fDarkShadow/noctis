@@ -2733,6 +2733,7 @@ group "default" {
     "promotic-mock",
     "proquiz-mock",
     "prowiki-id-xss-mock",
+    "proxmox-ve-http-detect-mock",
     "prtg-login-xss-mock",
     "psnews-1665-mock",
     "psychoblogger-mock",
@@ -3024,6 +3025,7 @@ group "default" {
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
+    "slp-udp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -3086,6 +3088,7 @@ group "default" {
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
+    "sony-ipela-engine-camera-detect-mock",
     "sony-network-camera-default-credentials-mock",
     "sony-snc-http-detect-mock",
     "sophos-cyberoam-central-console-detect-mock",
@@ -3182,6 +3185,7 @@ group "default" {
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
+    "symantec-messaging-gateway-web-detect-mock",
     "symantec-mg-5312-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-0296-mock",
@@ -3427,6 +3431,7 @@ group "default" {
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
+    "vibnode-detect-mock",
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -3481,12 +3486,14 @@ group "default" {
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
+    "watchguard-firebox-web-detect-mock",
     "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
     "wd-mycloud-default-creds-mock",
+    "wd-mycloud-detect-mock",
     "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
@@ -3564,6 +3571,7 @@ group "default" {
     "webwasher-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
@@ -3592,6 +3600,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "wing-ftp-web-detect-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-detect-mock",
@@ -3688,6 +3697,7 @@ group "default" {
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowza-streaming-engine-detect-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -3857,6 +3867,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
+    "xpolog-center-detect-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
@@ -28343,6 +28354,15 @@ target "prowiki-id-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "proxmox-ve-http-detect-mock" {
+  name       = "proxmox-ve-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proxmox-ve-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proxmox-ve-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prtg-login-xss-mock" {
   name       = "prtg-login-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30936,6 +30956,14 @@ target "slp-tcp-detect-mock" {
   tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
 }
 
+target "slp-udp-detect-mock" {
+  name       = "slp-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-udp-detect-mock:${variant}"]
+}
+
 target "smallftpd-mock" {
   name       = "smallftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31486,6 +31514,15 @@ target "sonos-status-topology-disclosure-mock" {
   context    = "../docker/sonos-status-topology-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonos-status-topology-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-ipela-engine-camera-detect-mock" {
+  name       = "sony-ipela-engine-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-ipela-engine-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-ipela-engine-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32344,6 +32381,15 @@ target "symantec-message-filter-mock" {
   context    = "../docker/symantec-message-filter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-message-filter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-messaging-gateway-web-detect-mock" {
+  name       = "symantec-messaging-gateway-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-messaging-gateway-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-messaging-gateway-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34543,6 +34589,15 @@ target "viart-shop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vibnode-detect-mock" {
+  name       = "vibnode-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vibnode-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vibnode-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicftps-mock" {
   name       = "vicftps-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35025,6 +35080,15 @@ target "wanscam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "watchguard-firebox-web-detect-mock" {
+  name       = "watchguard-firebox-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watchguard-firebox-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watchguard-firebox-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "watson-lfi-mock" {
   name       = "watson-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35076,6 +35140,15 @@ target "wd-mycloud-default-creds-mock" {
   context    = "../docker/wd-mycloud-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-detect-mock" {
+  name       = "wd-mycloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35772,6 +35845,15 @@ target "wedgeos-ssgimages-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wepresent-wipg-detect-mock" {
+  name       = "wepresent-wipg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wepresent-wipg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wepresent-wipg-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wepresent-wipg-mock" {
   name       = "wepresent-wipg-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36020,6 +36102,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wing-ftp-web-detect-mock" {
+  name       = "wing-ftp-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wing-ftp-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wing-ftp-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36883,6 +36974,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowza-streaming-engine-detect-mock" {
+  name       = "wowza-streaming-engine-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowza-streaming-engine-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38402,6 +38502,15 @@ target "xplode-search-xss-mock" {
   context    = "../docker/xplode-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xplode-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpolog-center-detect-mock" {
+  name       = "xpolog-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpolog-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpolog-center-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "wing-ftp-web-detect — Wing FTP Server web interface detection"
+  hosts: wft_detect
+  gather_facts: false
+  vars:
+    cve_id: "wing-ftp-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wing-ftp/wing-ftp-web-detect.yaml"
+  roles:
+    - common_docker
