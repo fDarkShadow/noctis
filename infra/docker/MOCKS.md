@@ -9554,6 +9554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-admin-detect-mock
 - sophos-xg/sophos-xg-firewall-admin-detect
 
+## sophos-xg-firewall-user-detect-mock
+- sophos-xg/sophos-xg-firewall-user-detect
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
@@ -10146,6 +10149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinywebgallery-admin-mock
 - tinywebgallery/tinywebgallery-admin-xss-lfi
+
+## titan-ftp-detect-mock
+- titan-ftp/titan-ftp-detect
 
 ## tls-client-cert-required-mock
 - general/tls-client-cert-required
@@ -11872,6 +11878,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xenserver-dvsc-mock
 - citrix-xenserver/citrix-xenserver-dvsc-missing-csrf
 
+## xenserver-web-detect-mock
+- citrix-xenserver/xenserver-web-detect
+
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
@@ -11937,6 +11946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xuezhuli-filesharing-mock
 - xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal
+
+## xuezhuli-filesharing-web-detect-mock
+- xuezhuli-filesharing/xuezhuli-filesharing-web-detect
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
@@ -12021,6 +12033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeeways-cms-createpdf-file-read-mock
 - zeeways-cms/zeeways-cms-createpdf-file-read
+
+## zeeways-cms-detect-mock
+- zeeways-cms/zeeways-cms-detect
 
 ## zen-cart-loader-lfi-mock
 - zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion

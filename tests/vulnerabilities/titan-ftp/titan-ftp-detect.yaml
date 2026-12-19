@@ -1,0 +1,69 @@
+# Titan FTP Server web interface detection — no CVE
+#
+# Titan FTP Server (South River Technologies) ships an HTTP web interface. Its root answers with a
+# "Server: Titan FTP Server" header (usually followed by "/<version>") and redirects to /Logon.aspx with the
+# classic ASP.NET body 'Object moved to <a href="/Logon.aspx"'.
+#
+# Detection (QoD 70, read-only): GET / must carry both markers. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NVT gb_southrivertech_titan_ftp_server_http_detect.nasl (GPL-2.0-only);
+# improvement: the Server header is read from the parsed header map, not from raw reply text.
+uid: 6684db35-4198-47a6-a8fe-54cecb04133a
+name: "Titan FTP Server web interface detected"
+description: |
+  The web interface of Titan FTP Server, a file transfer server, is reachable from the scanner. Its root page
+  identifies the product in the Server header and redirects to the Logon.aspx login page, which shows that the
+  management or file access web interface is exposed to this network.
+
+  The test sends one GET request for / without following redirects and reports the product when the reply
+  carries a Server header starting with "Titan FTP Server" and a redirect body pointing to /Logon.aspx.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [titan-ftp, southrivertech, ftp, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.southrivertech.com/products/titanftp/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: r.status >= 200 && r.status < 400 && ereg("^Titan FTP Server", s) && b.contains("Object moved to <a href=\"/Logon.aspx\"") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Titan FTP Server web interface detected"
+        description: "GET / answered with a Titan FTP Server header and a redirect to /Logon.aspx: the Titan FTP Server web interface is reachable."
+        remediation: "Restrict access to the Titan FTP Server web interface to the networks that need it and keep the server updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / on port {{port}} returned a Titan FTP Server Server header and a redirect to /Logon.aspx"
+      stop: true
