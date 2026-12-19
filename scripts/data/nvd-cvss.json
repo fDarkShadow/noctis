@@ -2046,5 +2046,10 @@
   "CVE-2009-3445": {"primary":[],"secondary":[]},
   "CVE-2008-4041": {"primary":[],"secondary":[]},
   "CVE-2001-1046": {"primary":[],"secondary":[]},
-  "CVE-2008-5106": {"primary":[],"secondary":[]}
+  "CVE-2008-5106": {"primary":[],"secondary":[]},
+  "CVE-2002-1661": {"primary":[],"secondary":[]},
+  "CVE-2000-0360": {"primary":[],"secondary":[]},
+  "CVE-2000-0992": {"primary":[],"secondary":[]},
+  "CVE-2001-0361": {"primary":[],"secondary":[]},
+  "CVE-2004-0574": {"primary":[],"secondary":[]}
 }

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generic IMAP / POP3 greeting mock for remote-banner (version-by-greeting) feeds.
+"""Generic IMAP / POP3 / NNTP / SSH greeting mock for remote-banner (version-by-greeting) feeds.
 
 Raw TCP (no HTTP): sends $MAIL_BANNER as the greeting and answers the few
 commands a probe may send with a refusal. Nothing else is modelled — the feeds
 only read the greeting.
 
-MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110)
-MAIL_BANNER  full greeting line, e.g. "* OK IMAP4 ready" or "+OK POP3 ready"
+MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110) | nntp (TCP/119) | ssh (TCP/22)
+MAIL_BANNER  full greeting line, e.g. "* OK IMAP4 ready", "+OK POP3 ready", "200 NNTP ready" or "SSH-1.99-OpenSSH_3.1p1"
 MAIL_MODE    vuln | patched — only selects the default greeting.
 """
 import os
@@ -15,8 +15,8 @@ import threading
 
 PROTO = os.environ.get("MAIL_PROTO", "imap")
 MODE = os.environ.get("MAIL_MODE", "patched")
-PORT = int(os.environ.get("MAIL_PORT", "110" if PROTO == "pop3" else "143"))
-OK = "+OK" if PROTO == "pop3" else "* OK"
+PORT = int(os.environ.get("MAIL_PORT", {"pop3": "110", "nntp": "119", "ssh": "22"}.get(PROTO, "143")))
+OK = {"pop3": "+OK", "nntp": "200"}.get(PROTO, "* OK")
 DEFAULT = {
     "vuln": OK + " Noctis banner mock ready (vulnerable build 1.0)",
     "patched": OK + " Noctis banner mock ready (fixed build 9.9)",
@@ -36,7 +36,14 @@ def handle(conn):
             parts = raw.decode("latin-1").split()
             if not parts:
                 continue
-            if PROTO == "pop3":
+            if PROTO == "ssh":
+                break
+            if PROTO == "nntp":
+                if parts[0].upper() == "QUIT":
+                    conn.sendall(b"205 closing connection\r\n")
+                    break
+                conn.sendall(b"500 command not recognized\r\n")
+            elif PROTO == "pop3":
                 if parts[0].upper() == "QUIT":
                     conn.sendall(b"+OK bye\r\n")
                     break
