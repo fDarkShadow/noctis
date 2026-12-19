@@ -3837,6 +3837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
 
+## guppy-3156-mock
+- guppy/CVE-2005-3156
+
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
@@ -8443,6 +8446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pptp-detect-mock
+- pptp/pptp-detect
+
 ## pqi-air-pen-express-detect-mock
 - pqi-air-pen/pqi-air-pen-express-detect
 
@@ -9883,6 +9889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-mock
 - struts/CVE-2024-53677
 
+## stun-detect-mock
+- general/stun-detect
+
 ## subrion-9120-mock
 - subrion/CVE-2014-9120
 
@@ -10872,6 +10881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vnc-mock
 - general/vnc-no-auth
+
+## vnc-server-detect-mock
+- vnc/vnc-server-detect
 
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi

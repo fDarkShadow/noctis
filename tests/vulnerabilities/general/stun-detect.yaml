@@ -1,0 +1,78 @@
+# STUN server on UDP 3478 detection (no CVE)
+#
+# A STUN server (coturn, restund, many VoIP gateways and routers) answers Binding requests from any client and tells it
+# the public address and port it appears to come from. It reveals NAT mapping details and the server is a known
+# UDP reflection/amplification vector, so it should only be reachable where a VoIP or WebRTC deployment needs it.
+#
+# Detection (QoD 70, read-only): send one RFC 3489 Binding Request (Change-Request attribute, both flags unset) with a
+# random 16-byte transaction ID in a single UDP datagram and require a Binding Response (message type 0x0101) whose
+# length field equals the bytes received minus the 20-byte header and whose transaction ID is the one sent.
+# Nothing is registered or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL stun_detection.nasl (GPL-2.0-only).
+# Difference: the transaction ID and length field are checked, so a reflector echoing the request or an unrelated
+# service that merely starts with 0x01 0x01 is not reported.
+uid: 329f90ec-7256-4ffd-b00c-989432348436
+name: "STUN server detection (UDP)"
+description: |
+  Detects a STUN (Session Traversal Utilities for NAT) server answering on UDP port 3478.
+
+  The test sends one Binding Request carrying a random transaction identifier as a single datagram. The service is
+  reported when the reply is a Binding Response whose length field matches the bytes received and whose transaction
+  identifier is the one sent. Nothing is registered or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [stun, udp, voip, nat, detect]
+services: [stun]
+ports: [3478]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc3489"
+  - "https://www.rfc-editor.org/rfc/rfc8489"
+  - "OpenVAS/Greenbone NASL stun_detection.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: stun
+    code: |
+      let tid = rand_hex(16);
+      #{ tid: tid, req: "00010008" + tid + "000300040000" + "0000" }
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{stun.req}}"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      n >= 20 && substr(h, 0, 3) == "0101" && u16be(substr(h, 4, 7)) == n - 20
+        && substr(h, 8, 39) == stun.tid
+
+  - id: report
+    action: match
+    source: reply.response_hex
+    pattern: "^0101"
+    condition: "v"
+    on_match:
+      finding:
+        title: "STUN server detection (UDP)"
+        description: "The port answered a STUN Binding Request with a well-formed Binding Response: a STUN server is reachable."
+        remediation: "Restrict UDP port 3478 to the clients that need NAT traversal, or disable the STUN service if it is not used."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STUN Binding Response on port {{port}}: {{reply.response_hex}}"

@@ -1,0 +1,66 @@
+# VNC server detection (no CVE)
+#
+# A VNC (RFB protocol) server greets every client with its protocol version string "RFB 003.008\n" before anything
+# is sent. A reachable VNC server exposes remote desktop access and should only be reachable by the clients it serves.
+#
+# Detection (QoD 70, read-only): connect and read the greeting; it must start with "RFB " followed by a digit, and
+# the version line "RFB 00x.00y" is reported. Nothing is sent to the server.
+#
+# Ported from OpenVAS/Greenbone NASL vnc.nasl (GPL-2.0-only).
+uid: 1e9687e0-4952-4c9c-b284-713c93886829
+name: "VNC server detection"
+description: |
+  Detects a VNC (RFB protocol) server and reports the protocol version it announces.
+
+  The test connects to the port, reads the greeting and reports the service when it starts with "RFB " followed by a
+  digit. Nothing is sent, written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vnc, rfb, remote-desktop, banner, detection]
+services: [vnc]
+ports: [5900, 5901, 5902]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: open
+    action: tcp_open
+    handle: vnc
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: close
+    action: tcp_close
+    handle: vnc
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      let line = split(b, "\n")[0];
+      #{ ok: ereg("^RFB [0-9]", line), line: line }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "VNC server detection"
+        description: "The port greeted with an RFB protocol version string: a VNC server is reachable."
+        remediation: "Restrict the VNC ports to the clients that need remote desktop access, with a firewall or a VPN, and require strong authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "VNC greeting on port {{port}}: {{v.line}}"
