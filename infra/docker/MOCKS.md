@@ -5212,6 +5212,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2022-24820
 - xwiki/CVE-2022-24821
 - xwiki/CVE-2022-29161
+- xwiki/CVE-2022-31166
+- xwiki/CVE-2022-31167
+- xwiki/CVE-2022-36090
+- xwiki/CVE-2022-36091
+- xwiki/CVE-2022-36092
+- xwiki/CVE-2022-36093
+- xwiki/CVE-2022-36094
+- xwiki/CVE-2022-36098
+- xwiki/CVE-2022-36100
+- xwiki/CVE-2022-41936
+- xwiki/CVE-2023-26472
+- xwiki/CVE-2023-26474
+- xwiki/CVE-2023-29207
+- xwiki/CVE-2023-29208
+- xwiki/CVE-2023-29209
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
