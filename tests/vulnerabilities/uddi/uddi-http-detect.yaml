@@ -1,0 +1,66 @@
+# UDDI registry detection (HTTP) (no CVE)
+#
+# A UDDI (Universal Description, Discovery and Integration) registry answers SOAP find_business inquiries over HTTP(S).
+#
+# Detection (QoD 70, read-only): POST / with a UDDI v2 find_business inquiry (name "e") must return a reply that carries
+# the UDDI v2 namespace (urn:uddi-org:api_v2) together with a businessList or serviceKey element. A bare SOAP envelope
+# (a generic web-service endpoint) is not reported. The inquiry only reads the registry.
+#
+# Ported from OpenVAS/Greenbone NASL uddi.nasl (GPL-2.0-only);
+# improvement: the UDDI namespace is required, so a generic SOAP fault or envelope does not match.
+uid: 7cdaee7c-9c0d-400d-bd3a-2a5805155777
+name: "UDDI registry detection (HTTP)"
+description: |
+  Detects a UDDI (Universal Description, Discovery and Integration) registry that accepts anonymous SOAP inquiries over HTTP or HTTPS. A registry reachable by anyone discloses the web services the organisation publishes.
+
+  This check sends a UDDI v2 find_business inquiry to / and reports the registry when the reply carries the UDDI v2 namespace and a businessList or serviceKey element. The inquiry only reads data and changes nothing on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["uddi", "soap", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      SOAPAction: "\"\""
+      Content-Type: "text/xml; charset=utf-8"
+    body: "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><find_business generic=\"2.0\" xmlns=\"urn:uddi-org:api_v2\" maxRows=\"1\"><name>e</name></find_business></soap:Body></soap:Envelope>"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if r.status > 0 && type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: b.contains("urn:uddi-org:api_v2") && (b.contains("businessList") || b.contains("serviceKey")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "UDDI registry detection (HTTP)"
+        description: "A UDDI v2 find_business inquiry sent to / was answered with a businessList of the UDDI v2 namespace: the server is a UDDI registry accepting anonymous inquiries."
+        remediation: "Restrict the UDDI inquiry interface to the networks that need it, or disable it if no web-service registry is required."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST / (UDDI v2 find_business) returned a UDDI v2 businessList"
+      stop: true
