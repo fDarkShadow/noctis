@@ -1,0 +1,10 @@
+---
+- name: "shttp-detect — Secure HyperText Transfer Protocol (S-HTTP) detection"
+  hosts: shttp_detect
+  gather_facts: false
+  vars:
+    cve_id: "shttp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/shttp-detect.yaml"
+  roles:
+    - common_docker

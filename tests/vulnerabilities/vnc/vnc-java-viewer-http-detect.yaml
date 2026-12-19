@@ -1,0 +1,87 @@
+# VNC Java viewer web page detection (HTTP) (no CVE)
+#
+# VNC servers commonly embed a small web server (TCP 5800 for display 0) that serves a page loading the Java viewer applet vncviewer.jar or vncviewer.class.
+#
+# Detection (QoD 70, read-only): GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class (any letter case). A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL vnc_http.nasl (GPL-2.0-only);
+# improvements: The page body is matched (not only headers), HTTPS is covered too, TCP 5800 is added through ports:, and a random absent path is requested as a control.
+uid: 7f56caa9-31a1-448e-af0d-3ae11792383d
+name: "VNC Java viewer web page detection (HTTP)"
+description: |
+  Detects the web page served by the built-in HTTP server of a VNC server, which offers the Java VNC viewer applet to browsers (TCP 5800 by default).
+
+  Detection rule: GET / must answer HTTP 200 with a page referencing vncviewer.jar or vncviewer.class (any letter case). Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["vnc", "remote-access", "detection"]
+services: [http, https]
+ports: [5800]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(r) {
+        if type_of(r.status) != "i64" || r.status != 200 { return false; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let l = tolower(b);
+        return l.contains("vncviewer.jar") || l.contains("vncviewer.class");
+      }
+      #{ ok: (hit(r)) && ctl.status > 0 && !hit(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "VNC Java viewer web page detection (HTTP)"
+        description: "The web root served a page that loads the VNC Java viewer (vncviewer.jar / vncviewer.class), while a random absent path did not: a VNC server offers its viewer over HTTP."
+        remediation: "Disable the HTTP/Java viewer access of the VNC server and restrict VNC to trusted networks or tunnel it through SSH or a VPN."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned a page referencing vncviewer.jar / vncviewer.class"
+      stop: true

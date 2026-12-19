@@ -1,0 +1,48 @@
+# Secure HyperText Transfer Protocol (S-HTTP) detection (no CVE)
+#
+# S-HTTP (RFC 2660) is an obsolete protocol that wraps HTTP-like messages in a secure envelope. A server that
+# supports it answers a request line of "Secure * Secure-HTTP/1.4" with a "Secure-HTTP/<version> 200" status line.
+#
+# Detection (QoD 70, read-only): one request "Secure * Secure-HTTP/1.4" with a Host header is sent over a plain TCP
+# connection and the reply must hold "Secure-HTTP/<d>.<d> 200". Nothing is stored on the target.
+#
+# Ported from OpenVAS/Greenbone NASL shttp_detect.nasl (GPL-2.0-only);
+# improvement: the status line is matched at the start of a line of the reply, so a body echoing the text is ignored.
+uid: 20738a13-9372-4627-b13e-4d2b4e1f8c96
+name: "Secure HyperText Transfer Protocol (S-HTTP) detection"
+description: |
+  Detects a server that implements the obsolete Secure HyperText Transfer Protocol (S-HTTP, RFC 2660), which is
+  not related to HTTPS.
+
+  This check sends the S-HTTP request line "Secure * Secure-HTTP/1.4" and reports the service when the reply
+  holds a "Secure-HTTP/<version> 200" status line. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["shttp", "s-http", "detection"]
+services: [http]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "Secure * Secure-HTTP/1.4\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: sh
+
+  - id: report
+    action: match
+    source: sh.banner
+    pattern: '(?m)^Secure-HTTP/[0-9]\.[0-9] 200'
+    condition: "sh.connected == true && type_of(sh.banner) == \"string\""
+    on_match:
+      finding:
+        title: "Secure HyperText Transfer Protocol (S-HTTP) detection"
+        description: "The service answered the S-HTTP request line with a Secure-HTTP status line: it implements the obsolete S-HTTP protocol."
+        remediation: "S-HTTP is obsolete and unrelated to HTTPS: disable it and serve content over HTTPS (TLS) only."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply: {{sh.banner}}"
