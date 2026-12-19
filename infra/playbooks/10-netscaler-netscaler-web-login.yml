@@ -1,0 +1,10 @@
+---
+- name: "netscaler-web-login — NetScaler web login with supplied credentials"
+  hosts: nswl
+  gather_facts: false
+  vars:
+    cve_id: "netscaler-web-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netscaler/netscaler-web-login.yaml"
+  roles:
+    - common_docker

@@ -6794,6 +6794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netscaler-web-login-mock
+- netscaler/netscaler-web-login
+
 ## netscape-enterprise-mock
 - oracle-iplanet/netscape-enterprise-default-files
 
