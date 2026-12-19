@@ -1432,6 +1432,7 @@ group "default" {
     "informix-detect-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
+    "ingres-iigcd-detect-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
     "inim-smartlan-detect-mock",
@@ -16812,6 +16813,14 @@ target "ingate-siparator-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ingate-siparator-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ingres-iigcd-detect-mock" {
+  name       = "ingres-iigcd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ingres-iigcd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ingres-iigcd-detect-mock:${variant}"]
 }
 
 target "ingreslock-mock" {
