@@ -1480,6 +1480,7 @@
   "CVE-2021-24260": {"primary":[5.4],"secondary":[]},
   "CVE-2022-2438": {"primary":[7.2],"secondary":[7.2]},
   "CVE-2022-2173": {"primary":[6.1],"secondary":[]},
+  "CVE-2023-33333": {"primary":[8.8],"secondary":[7.1]},
   "CVE-2019-15868": {"primary":[8.8],"secondary":[]},
   "CVE-2021-24326": {"primary":[5.4],"secondary":[]},
   "CVE-2022-42494": {"primary":[6.5],"secondary":[3.0]},
