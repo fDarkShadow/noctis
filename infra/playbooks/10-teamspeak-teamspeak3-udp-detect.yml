@@ -1,0 +1,10 @@
+---
+- name: "teamspeak3-udp-detect — TeamSpeak 3 on UDP 9987"
+  hosts: ts_detect
+  gather_facts: false
+  vars:
+    cve_id: "teamspeak3-udp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/teamspeak/teamspeak3-udp-detect.yaml"
+  roles:
+    - common_docker
