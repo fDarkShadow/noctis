@@ -4928,6 +4928,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- dolibarr/CVE-2017-1000509
+- dolibarr/CVE-2017-14238
+- dolibarr/CVE-2017-14239
+- dolibarr/CVE-2017-14240
+- dolibarr/CVE-2017-14241
+- dolibarr/CVE-2017-14242
+- dolibarr/CVE-2017-17897
+- dolibarr/CVE-2017-17898
+- dolibarr/CVE-2017-17899
+- dolibarr/CVE-2017-17900
+- dolibarr/CVE-2017-17971
+- dolibarr/CVE-2017-18259
+- dolibarr/CVE-2017-18260
+- dolibarr/CVE-2017-9435
+- dolibarr/CVE-2017-9838
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
 - nextcloud/CVE-2019-15613
