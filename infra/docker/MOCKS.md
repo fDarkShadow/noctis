@@ -11875,6 +11875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss
 
+## xpolog-center-detect-mock
+- xpolog/xpolog-center-detect
+
 ## xrms-mock
 - xrms/CVE-2008-3664
 

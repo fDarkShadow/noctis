@@ -3862,6 +3862,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
+    "xpolog-center-detect-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
@@ -38452,6 +38453,15 @@ target "xplode-search-xss-mock" {
   context    = "../docker/xplode-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xplode-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpolog-center-detect-mock" {
+  name       = "xpolog-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpolog-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpolog-center-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

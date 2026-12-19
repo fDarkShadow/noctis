@@ -4122,6 +4122,7 @@
   "xoops/CVE-2014-3935.yaml": "68d89da0cb71a1d868c2e5fd3f9c0e5a8354fbe5e515d2abf8bc0b3679d17bb3",
   "xoops/xoops-mylinks-myheader-url-xss.yaml": "8e55afde3edbaf1647976f779b7cafce4610836f2532cbd5826501d82b831f99",
   "xplode/xplode-module-wrapper-search-xss.yaml": "9ef30c9acf665a2a013dea00d367294cd153f6bb8f88c1b2c09aa10f02c0023e",
+  "xpolog/xpolog-center-detect.yaml": "23f1e1a0a80d7b627c0dc6fee1608660e744df918b7ffec2926f13f975155e52",
   "xrms/CVE-2008-3664.yaml": "e61c9ac19d07ce6abb94e1b9297c9e8d73345409cd714b49403b6e6615cbf686",
   "xtreamer/xtreamerpro-download-directory-traversal.yaml": "c98aa46984d8faec4857a699fd6b9809119561155a6b9a0b3a24ed8f2c8dcc37",
   "xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal.yaml": "6296e5b9001678746e8441929d45c58d3fd062df4ac5a3917ad9437c1a10bf57",
