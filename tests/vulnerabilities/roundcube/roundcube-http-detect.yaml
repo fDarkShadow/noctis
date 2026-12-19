@@ -1,0 +1,133 @@
+# Roundcube Webmail web interface detected (no CVE)
+#
+# The Roundcube Webmail login page carries a "Roundcube Webmail" title, the rcmloginuser/rcmloginpwd form fields and a new rcube_webmail() initialisation call.
+#
+# Detection (QoD 70, read-only): GET /, /roundcube/, /webmail/, /mail/ -- the first path answering HTTP 200 with the product markers
+# (a <title> containing "Roundcube Webmail", both the rcmloginuser and rcmloginpwd form fields, or a "new rcube_webmail();" call) is reported. Control: a random absent path must not carry the markers (a server answering every
+# path with the page is not reported). Nothing is sent but 5 GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL sw_roundcube_http_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request; the version is not extracted.
+uid: 69dcf269-5c8f-4826-b66a-95016149a0f8
+name: "Roundcube Webmail web interface detected"
+description: |
+  Detects the web interface of Roundcube Webmail.
+
+  This check requests /, /roundcube/, /webmail/, /mail/ and reports the product when a reply is HTTP 200 and carries a <title> containing "Roundcube Webmail", both the rcmloginuser and rcmloginpwd form fields, or a "new rcube_webmail();" call, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["roundcube", "webmail", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/roundcube/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/webmail/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: probe3
+    action: http_request
+    method: GET
+    path: "/mail/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r3
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(r) {
+        if r.status != 200 { return false; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
+        return ereg("<title>[^<]*Round[Cc]ube Webmail[^<]*</title>", b) || (b.contains("rcmloginuser") && b.contains("rcmloginpwd")) || b.contains("new rcube_webmail();");
+      }
+      #{ ok: (hit(r0) || hit(r1) || hit(r2) || hit(r3)) && ctl.status > 0 && !hit(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Roundcube Webmail web interface detected"
+        description: "A probed path (/, /roundcube/, /webmail/, /mail/) returned the Roundcube Webmail page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the product patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /, /roundcube/, /webmail/, /mail/ returned HTTP 200 with the Roundcube Webmail markers; a random absent path did not"
+      stop: true

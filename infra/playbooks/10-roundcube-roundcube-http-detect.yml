@@ -1,0 +1,10 @@
+---
+- name: "roundcube-http-detect — Roundcube Webmail web interface detected"
+  hosts: rcdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "roundcube-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/roundcube/roundcube-http-detect.yaml"
+  roles:
+    - common_docker
