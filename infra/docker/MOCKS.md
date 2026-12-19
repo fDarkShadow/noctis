@@ -4304,6 +4304,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- hp-smh/CVE-2008-4411
+- hp-smh/CVE-2009-1418
+- hp-smh/CVE-2009-4185
+- hp-smh/CVE-2010-1586
+- hp-smh/CVE-2013-4846
+- hp-smh/hp-smh-6-2-multiple
+- jira/jira-4-1-multiple
+- jira/jira-6-0-5-directory-traversal
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -4351,6 +4359,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moinmoin/moinmoin-1-9-3-multiple
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
+- openfire/openfire-3-10-2-multiple
+- openfire/openfire-3-6-0a-multiple
+- openfire/openfire-3-6-2-multiple
+- openfire/openfire-3-6-5-multiple
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -4522,6 +4534,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextcloud/CVE-2023-35928
 - nextcloud/CVE-2023-39952
 - nextcloud/CVE-2023-39958
+- nextcloud/CVE-2023-39959
+- nextcloud/CVE-2023-39960
+- nextcloud/CVE-2023-39961
+- nextcloud/CVE-2023-39962
+- nextcloud/CVE-2023-39963
+- nextcloud/CVE-2023-45148
+- nextcloud/CVE-2023-45151
+- nextcloud/CVE-2023-48239
+- nextcloud/CVE-2023-48301
+- nextcloud/CVE-2023-48302
+- nextcloud/CVE-2023-48303
+- nextcloud/CVE-2023-48304
+- nextcloud/CVE-2023-48305
+- nextcloud/CVE-2023-48306
+- nextcloud/CVE-2023-49791
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304

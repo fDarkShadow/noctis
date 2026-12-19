@@ -1,0 +1,10 @@
+---
+- name: "openfire-3-10-2-multiple — Openfire 3.10.2 cross-site scripting, CSRF and privilege escalation in the admin console (CVE-2015-6972, CVE-2015-6973, CVE-2015-7707, vulnerable version)"
+  hosts: openfire_3_10_2_multiple
+  gather_facts: false
+  vars:
+    cve_id: "openfire-3-10-2-multiple"
+    expected_cves: [CVE-2015-6972, CVE-2015-6973, CVE-2015-7707]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openfire/openfire-3-10-2-multiple.yaml"
+  roles:
+    - common_docker
