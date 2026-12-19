@@ -4984,6 +4984,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2023-4007
 - phpmyfaq/CVE-2023-5863
 - phpmyfaq/CVE-2023-5865
+- piwigo/CVE-2016-10083
+- piwigo/CVE-2016-10084
+- piwigo/CVE-2016-10085
+- piwigo/CVE-2016-10105
+- piwigo/CVE-2016-10513
+- piwigo/CVE-2016-10514
+- piwigo/CVE-2016-9751
+- piwigo/CVE-2017-5608
 - prtg/CVE-2017-15008
 - prtg/CVE-2017-15009
 - prtg/CVE-2017-15651
@@ -5357,6 +5365,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2023-29523
 - xwiki/CVE-2023-29524
 - xwiki/CVE-2023-29525
+- zabbix/CVE-2009-4499
+- zabbix/CVE-2009-4501
+- zabbix/CVE-2010-1277
+- zabbix/CVE-2010-2790
+- zabbix/CVE-2010-5049
+- zabbix/CVE-2011-2904
+- zabbix/CVE-2011-3265
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
