@@ -1240,6 +1240,7 @@ group "default" {
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
+    "guppy-3156-mock",
     "gw-security-camera-default-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
@@ -2213,6 +2214,7 @@ group "default" {
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
@@ -2747,6 +2749,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pptp-detect-mock",
     "pqi-air-pen-express-detect-mock",
     "pqi-air-pen-mock",
     "prado-functional-tests-mock",
@@ -3212,6 +3215,7 @@ group "default" {
     "struts-debug-mode-mock",
     "struts-docs-mock",
     "struts-mock",
+    "stun-detect-mock",
     "subrion-9120-mock",
     "subversion-mock",
     "sugarcrm-25034-mock",
@@ -3531,6 +3535,7 @@ group "default" {
     "vmware-vcenter-detect-mock",
     "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
+    "vnc-server-detect-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
@@ -3954,6 +3959,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
+    "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
@@ -15121,6 +15127,15 @@ target "guppy-2853-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "guppy-3156-mock" {
+  name       = "guppy-3156-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-3156-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-3156-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gw-security-camera-default-mock" {
   name       = "gw-security-camera-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23798,6 +23813,15 @@ target "niteserver-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nntp-detect-mock" {
+  name       = "nntp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nntp-server-detect-mock" {
   name       = "nntp-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28576,6 +28600,14 @@ target "pppblog-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pptp-detect-mock" {
+  name       = "pptp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pptp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pptp-detect-mock:${variant}"]
+}
+
 target "pqi-air-pen-express-detect-mock" {
   name       = "pqi-air-pen-express-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32715,6 +32747,14 @@ target "struts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stun-detect-mock" {
+  name       = "stun-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stun-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stun-detect-mock:${variant}"]
+}
+
 target "subrion-9120-mock" {
   name       = "subrion-9120-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35571,6 +35611,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vnc-server-detect-mock" {
+  name       = "vnc-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "voipnow-mock" {
@@ -39372,6 +39421,14 @@ target "xoops-myheader-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xot-detect-mock" {
+  name       = "xot-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xot-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xot-detect-mock:${variant}"]
 }
 
 target "xplode-search-xss-mock" {

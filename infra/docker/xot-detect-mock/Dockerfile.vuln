@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV XOT_MODE=vuln
+EXPOSE 1998
+CMD ["python3", "/app/server.py"]
