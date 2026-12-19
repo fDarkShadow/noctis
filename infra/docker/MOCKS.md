@@ -10774,6 +10774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-vcenter-detect-mock
 - vmware-vcenter/vmware-vcenter-detect
 
+## vnc-java-viewer-http-detect-mock
+- vnc/vnc-java-viewer-http-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 

@@ -3499,6 +3499,7 @@ group "default" {
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
     "vmware-vcenter-detect-mock",
+    "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -35262,6 +35263,15 @@ target "vmware-vcenter-detect-mock" {
   context    = "../docker/vmware-vcenter-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-vcenter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vnc-java-viewer-http-detect-mock" {
+  name       = "vnc-java-viewer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-java-viewer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-java-viewer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
