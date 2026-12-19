@@ -1,0 +1,125 @@
+# Drupal before 5.11 and 6.5 access restriction bypasses (CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793, vulnerable version)
+#
+# Remote banner check (QoD 70): one GET on the Drupal CHANGELOG.txt file; the version the product itself announces
+# there is parsed and compared with the affected range. A marker proving the page is Drupal is required
+# first, so another product that merely prints a version number is never reported. No attack request is sent.
+# Range (from the NVD description): 5.0 up to but excluding 5.11; 6.0 up to but excluding 6.5. Compared as a version tuple (0.8.7g > 0.8.7, 1.9 < 1.10), never as a prefix regex.
+# A version the page does not announce (hidden, customised) gives no finding.
+#
+# Credit: range taken from the NVD affected-version list; logic adapted
+# from OpenVAS/Greenbone NASL 2008/gb_drupal_mult_vuln_oct08.nasl (GPL-2.0-only).
+# CVSS: NVD publishes only a CVSS v2 base score here (7.5); it is used as is.
+uid: efd62593-9f73-4768-821c-65ff1cbcff60
+name: "Drupal before 5.11 and 6.5 access restriction bypasses (CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793, vulnerable version)"
+description: |
+  Drupal 5.x before 5.11 and 6.x before 6.5 contain access control flaws: the upload module lets authenticated users bypass the validation of attached files (CVE-2008-4789, 6.x) or read files attached to content they cannot view (CVE-2008-4790, 5.x), the user module may let authenticated users bypass login access rules (CVE-2008-4791) and the node module API allows bypass of node validation (CVE-2008-4793). The feed requests the Drupal CHANGELOG.txt file with one read-only GET, reads the Drupal version it announces and reports it when it falls in the affected range (5.0 up to but excluding 5.11; 6.0 up to but excluding 6.5). Nothing is exploited.
+category: auth-bypass
+cves: [CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+tags: [drupal, cms, http, upload, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-4789"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-4790"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-4791"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-4793"
+
+steps:
+  # One GET per candidate location (loop group: the page is read and judged for each location).
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: p
+      over:
+        - "/CHANGELOG.txt"
+        - "/drupal/CHANGELOG.txt"
+        - "/drupal6/CHANGELOG.txt"
+        - "/drupal7/CHANGELOG.txt"
+        - "/cms/CHANGELOG.txt"
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      // "0.8.7g" -> [0, 8, 7, 7] (a letter suffix is one more component), "1.15.2" -> [1, 15, 2]
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)([a-z]?)$", s);
+        if type_of(m) != "array" || m.len() < 3 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        if m[2] != "" { out.push(stridx("abcdefghijklmnopqrstuvwxyz", m[2]) + 1); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let b = "";
+      if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
+      let gate = b != "";
+      for g in ["(?m)^Drupal [0-9]+\\.[0-9]+[0-9.]*, [0-9]{4}-[0-9]{2}-[0-9]{2}"] {
+        let gm = eregmatch(g, b);
+        if type_of(gm) != "array" || gm.len() < 1 { gate = false; }
+      }
+      let v = "";
+      if gate {
+        for re in ["(?m)^Drupal ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?), [0-9]{4}-[0-9]{2}-[0-9]{2}"] {
+          if v == "" {
+            let m = eregmatch(re, b);
+            if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
+          }
+        }
+      }
+      let vuln = false;
+      let cur = pv(v);
+      if cur.len() > 0 {
+        for rg in [["5.0", "5.11", false], ["6.0", "6.5", false]] {
+          let ok = true;
+          if rg[0] != "" && cv(cur, pv(rg[0])) < 0 { ok = false; }
+          if rg[1] != "" {
+            let c = cv(cur, pv(rg[1]));
+            if c > 0 || (c == 0 && rg[2] == false) { ok = false; }
+          }
+          if ok { vuln = true; }
+        }
+      }
+      #{ ok: v != "", vuln: vuln, version: v, path: p }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "Drupal announces a 5.x version before 5.11 or a 6.x version before 6.5, affected by access control flaws"
+        description: "The Drupal CHANGELOG.txt announces a 5.x version before 5.11 or a 6.x version before 6.5, affected by several access control flaws."
+        remediation: "Upgrade Drupal to 5.11 (5.x) or 6.5 (6.x), or a later release of the same branch."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "Drupal page {{ver.path}} announces version {{ver.version}}"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "drupal-6-5-multiple — Drupal before 5.11 and 6.5 access restriction bypasses (CVE-2008-4789, CVE-2008-4790, CVE-2008-4791, CVE-2008-4793, vulnerable version)"
+  hosts: drupal_6_5_multiple
+  gather_facts: false
+  vars:
+    cve_id: "drupal-6-5-multiple"
+    expected_cves: ["CVE-2008-4789", "CVE-2008-4790", "CVE-2008-4791", "CVE-2008-4793"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-6-5-multiple.yaml"
+  roles:
+    - common_docker
