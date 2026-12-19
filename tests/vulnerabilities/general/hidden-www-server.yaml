@@ -111,7 +111,7 @@ steps:
       for r in rs {
         let b = if type_of(r.banner) == "string" { r.banner } else { "" };
         let m = eregmatch("(?im)^Server:[ \t]*([^\r\n]*[^ \t\r\n])", b);
-        if server == "" && type_of(m) == "array" && m.len() > 1 { server = m[1]; }
+        if server == "" && ereg("^HTTP/", b) && type_of(m) == "array" && m.len() > 1 { server = m[1]; }
       }
       #{ found: g.ok && server != "", server: server }
 
