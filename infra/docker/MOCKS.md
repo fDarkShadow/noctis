@@ -10508,6 +10508,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
 
+## uddi-http-detect-mock
+- uddi/uddi-http-detect
+
 ## uebimiau-install-stage-lfi-mock
 - uebimiau/uebimiau-install-stage-lfi
 

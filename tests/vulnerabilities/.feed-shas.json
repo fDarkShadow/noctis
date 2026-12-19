@@ -3629,6 +3629,7 @@
   "uaepd-shopping-cart/CVE-2014-1618.yaml": "579dbc1b4b28cb19a8369956186839406a80ccbc1657be119eb8e1c02a87f6f9",
   "ubiquiti-airos/airos-admin-cgi-command-injection.yaml": "2514a3b5575f9319448b184856dda1807e42aecd069132a6fd07f1deb149f233",
   "ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials.yaml": "f9c17e3538e06fbfa72cc549d2a030a0162fcdb42cc3d616fbe9026dcdd63281",
+  "uddi/uddi-http-detect.yaml": "8493a8e114d7ff393a2c755e1ed90b995526c9592ab401a7474406a98044c6cf",
   "uebimiau/CVE-2009-3199.yaml": "bf28e1d3af2f3713b4268eab5835574738862745864103c9170ddc023adb620e",
   "uebimiau/uebimiau-install-stage-lfi.yaml": "e049c15f9d56a65203b3bce94e4d7fe0603dba87fbccf04656328ceff5a3421f",
   "uebimiau/uebimiau-session-directory-listing.yaml": "aab5ea2159d166dd6ae7d26316725d75a3beab02efafddd9c3ae329d0a387b46",
