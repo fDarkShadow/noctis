@@ -4187,6 +4187,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-page-version-mock
+- cacti/CVE-2009-4032
+- cacti/CVE-2009-4112
+- cacti/CVE-2010-1431
+- cacti/CVE-2010-2092
+- cacti/CVE-2011-4824
+- cacti/CVE-2014-2326
+- cacti/CVE-2015-4634
+- cacti/cacti-0-8-7b-multiple
+- cacti/cacti-0-8-7f-multiple
+- cacti/cacti-0-8-7g-xss
+- cacti/cacti-0-8-8d-multiple
+- cacti/cacti-0-8-8g-multiple
+- cacti/cacti-0-8-8h-sqli
+
 ## http-php-backup-files-mock
 - general/http-php-backup-files
 
@@ -4203,8 +4218,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0493
 - apache-httpd/CVE-2004-0748
 - apache-httpd/CVE-2008-2364
+- apache-traffic-server/CVE-2010-2952
+- apache-traffic-server/CVE-2012-0256
+- apache-traffic-server/CVE-2014-10022
+- apache-traffic-server/CVE-2014-3624
+- couchdb/CVE-2010-0009
+- couchdb/CVE-2010-2234
+- couchdb/CVE-2010-3854
+- couchdb/CVE-2012-5641
 - general/http-server-banner
 - myserver/CVE-2008-5160
+- xerver/CVE-2009-3544
+- xerver/CVE-2009-4086
+- xerver/CVE-2009-4657
+- xerver/CVE-2009-4658
+- zope/CVE-2008-5102
+- zope/CVE-2010-1104
+- zope/CVE-2010-3198
 
 ## http-trace-mock
 - general/http-trace-enabled
