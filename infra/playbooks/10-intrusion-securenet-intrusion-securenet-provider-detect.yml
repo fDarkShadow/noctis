@@ -1,0 +1,10 @@
+---
+- name: "intrusion-securenet-provider-detect — Intrusion.com SecureNet Provider web interface detection"
+  hosts: snp_detect
+  gather_facts: false
+  vars:
+    cve_id: "intrusion-securenet-provider-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intrusion-securenet/intrusion-securenet-provider-detect.yaml"
+  roles:
+    - common_docker

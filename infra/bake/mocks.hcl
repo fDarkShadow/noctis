@@ -1452,6 +1452,7 @@ group "default" {
     "interspire-iem-mock",
     "interworx-2035-mock",
     "intramaps-application-xss-mock",
+    "intrusion-securenet-provider-mock",
     "inverseflow-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
@@ -16948,6 +16949,15 @@ target "intramaps-application-xss-mock" {
   context    = "../docker/intramaps-application-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intramaps-application-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intrusion-securenet-provider-mock" {
+  name       = "intrusion-securenet-provider-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intrusion-securenet-provider-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intrusion-securenet-provider-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

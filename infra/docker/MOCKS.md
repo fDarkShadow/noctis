@@ -4485,6 +4485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intramaps-application-xss-mock
 - intramaps/intramaps-application-aspx-xss
 
+## intrusion-securenet-provider-mock
+- intrusion-securenet/intrusion-securenet-provider-detect
+
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
