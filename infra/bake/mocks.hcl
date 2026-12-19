@@ -3349,6 +3349,7 @@ group "default" {
     "torrenttrader-mock",
     "torrentvolve-mock",
     "toshiba-estudio-topaccess-mock",
+    "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
@@ -33909,6 +33910,15 @@ target "toshiba-estudio-topaccess-mock" {
   context    = "../docker/toshiba-estudio-topaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-printer-http-detect-mock" {
+  name       = "toshiba-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
