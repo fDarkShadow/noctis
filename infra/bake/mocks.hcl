@@ -2106,6 +2106,7 @@ group "default" {
     "nakivo-mock",
     "nameko-webmail-mock",
     "nanocms-pagesdata-mock",
+    "napster-detect-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
     "nas4free-detect-mock",
@@ -22824,6 +22825,14 @@ target "nanocms-pagesdata-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nanocms-pagesdata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "napster-detect-mock" {
+  name       = "napster-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/napster-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/napster-detect-mock:${variant}"]
 }
 
 target "narcissus-mock" {

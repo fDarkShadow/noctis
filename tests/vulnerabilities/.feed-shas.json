@@ -2269,6 +2269,7 @@
   "nakivo/CVE-2024-48248.yaml": "6dea7003a815f9427761b16af9d5e066ec555a7b341e22a2aec1f4cfe74331f1",
   "nameko-webmail/nameko-webmail-fontsize-xss.yaml": "c220923acaf59e1bfff83fe09861c6ba73d574b25585b6788936fd2bf9124dcb",
   "nanocms/nanocms-pagesdata-password-hash-disclosure.yaml": "a3e2e9c09081c99b17b7a57185fbb61280d1db199753bff1e375fa636402c036",
+  "napster/napster-detect.yaml": "70069d097e58080d6ffcfc2aa7d0fb42667e7085b37108f63ed08dd33f82d22a",
   "narcissus/CVE-2012-10033.yaml": "2fd4b70eeec531970b3c81901c4f1c9d69895c8cf0c93a8611aec9dd213ea6ae",
   "nas4free/nas4free-default-credentials.yaml": "c04a48e812085fc8d6dc76f429136bfefe81f8dcf06567cc20f8f80e0e14cfbe",
   "nas4free/nas4free-detect.yaml": "df29fce24767fec83c937fc225c5b34acc3a571a8a0c3ddf6dac4d211b9bb5e3",

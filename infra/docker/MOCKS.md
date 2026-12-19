@@ -6478,6 +6478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
 
+## napster-detect-mock
+- napster/napster-detect
+
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
