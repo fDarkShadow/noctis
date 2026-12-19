@@ -1,0 +1,60 @@
+# Inter-Asterisk eXchange (IAX2) service detection (UDP 4569, no CVE)
+#
+# An IAX2 endpoint (Asterisk and compatible VoIP PBXs) answers an IAX POKE control frame with a 12-byte PONG or ACK
+# frame: full-frame header followed by frame type 6 (IAX) and subclass 3 (PONG) or 4 (ACK).
+#
+# Detection (QoD 70, read-only): send the 12-byte POKE frame 8000 0000 00000000 00 00 06 1e and read the reply. The
+# reply must be exactly 12 bytes long, byte 10 must be 6 and byte 11 must be 3 or 4. A reflector that echoes the
+# request (subclass 0x1e) is not reported. Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL iax2_detection.nasl (GPL-2.0-only).
+uid: b76b0ed8-cb71-4592-a0e4-9b78f42cabe1
+name: "IAX2 service detection"
+description: |
+  An Inter-Asterisk eXchange (IAX2) VoIP service, used by Asterisk and compatible PBXs, is listening on UDP.
+
+  This check sends an IAX POKE control frame and reports the service when the reply is a 12-byte IAX frame whose type is 6 (IAX) and whose subclass is 3 (PONG) or 4 (ACK). Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [iax2, asterisk, voip, udp, exposure, detection]
+services: [iax2, iax]
+ports: [4569]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-iax
+    action: set_var
+    var_name: iax
+    var_value: {responded: false, response_hex: ""}
+
+  - id: poke
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "80000000000000000000061e"
+    timeout_secs: 5
+    store_as: iax
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(iax.response_hex) == "string" { iax.response_hex } else { "" };
+      let ok = iax.responded == true && h.len() == 24 && substr(h, 20, 21) == "06" && (substr(h, 22, 23) == "03" || substr(h, 22, 23) == "04");
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IAX2 service detection"
+        description: "The UDP service answered an IAX POKE frame with an IAX PONG/ACK frame: an Inter-Asterisk eXchange (IAX2) service is reachable."
+        remediation: "Restrict the IAX2 port (default UDP 4569) to the peers and trunks that need it, or disable IAX2 when it is unused."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "IAX reply: {{iax.response_hex}}"
