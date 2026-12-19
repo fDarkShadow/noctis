@@ -1,0 +1,121 @@
+# Quicksilver Forums detection — no CVE
+#
+# Quicksilver Forums (PHP forum software) pages carry the footer credit "Powered by <a ...>Quicksilver Forums".
+# The forum is usually installed in the web root, /forum or /board.
+#
+# Detection (QoD 70, read-only): for each of those directories, GET {dir}/index.php must answer 200 with the footer
+# credit (case-insensitive); a random absent page in the web root must not carry it. When found,
+# {dir}/docs/CHANGES.txt is read to report the version.
+#
+# Ported from OpenVAS/Greenbone NASL quicksilver_forums_detect.nasl (GPL-2.0-only).
+# Differences: the NASL's extra CGI directories are not enumerated, an HTTP 200 is required and an absent-page control
+# suppresses servers that answer every path with the same page.
+uid: c0d784cb-81b2-47e6-9e55-69c49289ab86
+name: "Quicksilver Forums detected"
+description: |
+  Quicksilver Forums, a PHP forum application, is reachable from the scanner. Its pages carry a "Powered by
+  Quicksilver Forums" footer credit, which identifies the product and shows that it is exposed to this network.
+
+  For the web root, /forum and /board the test sends one GET request for index.php and reports the product when the
+  reply is HTTP 200 and carries the footer credit, while a request for a random absent page does not. The version is
+  read from docs/CHANGES.txt when it is published. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [quicksilver-forums, forum, php, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.quicksilverforums.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/board"]
+
+  - id: init-rel
+    action: set_var
+    var_name: rel
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    store_as: res
+    code: |
+      let re = "Powered by <a [^>]+>Quicksilver Forums";
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let has = eregmatch(re, b, true).len() > 0;
+      let ctl_has = eregmatch(re, c, true).len() > 0;
+      #{ hit: page.status == 200 && has && ctl.status > 0 && !ctl_has }
+
+  - id: changelog
+    action: http_request
+    method: GET
+    path: "{{dir}}/docs/CHANGES.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "res.hit"
+    store_as: rel
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let b = if type_of(rel.body) == "string" { rel.body } else { "" };
+      let m = eregmatch("Changes for ([0-9.]+)", b, true);
+      #{ v: if res.hit && rel.status == 200 && m.len() > 1 { m[1] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Quicksilver Forums detected"
+        description: "{{dir}}/index.php carries the Quicksilver Forums footer credit, while a random absent page does not: the forum is reachable (version: {{ver.v}})."
+        remediation: "Restrict access to the forum to the users who need it; Quicksilver Forums is no longer maintained, consider migrating to a supported forum."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned HTTP 200 with the Quicksilver Forums credit on port {{port}}; version {{ver.v}}"
+      stop: true

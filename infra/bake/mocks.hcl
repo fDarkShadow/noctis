@@ -2775,6 +2775,7 @@ group "default" {
     "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
+    "quicksilver-forums-detect-mock",
     "quicksilver-forums-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
@@ -28740,6 +28741,15 @@ target "quickshare-mock" {
   context    = "../docker/quickshare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quickshare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quicksilver-forums-detect-mock" {
+  name       = "quicksilver-forums-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksilver-forums-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksilver-forums-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

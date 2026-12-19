@@ -1,0 +1,10 @@
+---
+- name: "quicksilver-forums-detect — Quicksilver Forums detected"
+  hosts: qsd_detect
+  gather_facts: false
+  vars:
+    cve_id: "quicksilver-forums-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/quicksilver-forums/quicksilver-forums-detect.yaml"
+  roles:
+    - common_docker
