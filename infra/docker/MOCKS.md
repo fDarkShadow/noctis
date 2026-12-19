@@ -10308,6 +10308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-micro-imss-console-mock
 - trend-micro-imss/trend-micro-imss-console-detect
 
+## trend-micro-iwss-console-mock
+- trend-micro-iwss/trend-micro-iwss-console-detect
+
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
 
