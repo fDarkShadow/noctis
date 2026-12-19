@@ -5519,6 +5519,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
 - wordpress-my-calendar/CVE-2019-15713
+- wordpress-nextgen-gallery/CVE-2016-10889
+- wordpress-nextgen-gallery/CVE-2016-6565
+- wordpress-nextgen-gallery/CVE-2020-35942
+- wordpress-nextgen-gallery/CVE-2020-35943
+- wordpress-nextgen-gallery/CVE-2022-38468
+- wordpress-nextgen-gallery/CVE-2023-3154
+- wordpress-nextgen-gallery/CVE-2023-3155
+- wordpress-nextgen-gallery/CVE-2023-3279
+- wordpress-nextgen-gallery/CVE-2023-48328
 - wordpress-ninja-forms/CVE-2021-24381
 - wordpress-ocean-extra/CVE-2019-16250
 - wordpress-ocean-extra/CVE-2021-25104
@@ -5526,6 +5535,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ocean-extra/CVE-2023-0749
 - wordpress-ocean-extra/CVE-2023-49164
 - wordpress-ocean-extra/CVE-2024-3167
+- wordpress-optinmonster/CVE-2021-39341
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
 - wordpress-photo-gallery/CVE-2019-14798
@@ -5705,6 +5715,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2861
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
+- wordpress-wpcf7-redirect/CVE-2021-24278
+- wordpress-wpcf7-redirect/CVE-2021-24279
+- wordpress-wpcf7-redirect/CVE-2021-24280
+- wordpress-wpcf7-redirect/CVE-2021-24281
+- wordpress-wpcf7-redirect/CVE-2021-24282
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
 - wordpress-wpforo/CVE-2018-16613
