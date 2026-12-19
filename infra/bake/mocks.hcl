@@ -2879,6 +2879,7 @@ group "default" {
     "sahana-xml-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
+    "samba-swat-detect-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
     "sambar-search-xss-mock",
@@ -29683,6 +29684,15 @@ target "saltstack-16846-mock" {
   context    = "../docker/saltstack-16846-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saltstack-16846-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samba-swat-detect-mock" {
+  name       = "samba-swat-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samba-swat-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samba-swat-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

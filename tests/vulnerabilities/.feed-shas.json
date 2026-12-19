@@ -3080,6 +3080,7 @@
   "sahana/sahana-xml-sel-sqli.yaml": "f71e16e0988205ca607d50b385eeee714b287d5a38a0cb7d3666233723f7b91b",
   "salescart/salescart-login-sqli.yaml": "b3a926d5e07e577189b5c9a34f17177d7c5380bd65383237514caf246e490763",
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
+  "samba/samba-swat-detect.yaml": "018d365236a3801665ba3578859bc1f911299b59f4cc6a89801f50c3c2f01694",
   "sambar/CVE-2001-1010.yaml": "97b612f6e8386ec89b8c9d74c2f18938c0c634a15e9c621ff407145ab68593dd",
   "sambar/CVE-2003-1284.yaml": "89e7e744bbc3e48416b5bdf17fb9c9e6cc77301e24e5006aafb53d0275540c6b",
   "sambar/sambar-default-accounts.yaml": "978832d30c9cfdc7c1eec20735752857e1959ce98748f0b486b9fa9b9088549a",
