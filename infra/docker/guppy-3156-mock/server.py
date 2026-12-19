@@ -5,12 +5,12 @@ GP3156_MODE:
   vuln     POST <dir>/printfaq.php with pg=/../..../<file>%00 includes that file (etc/passwd, windows/win.ini,
            winnt/win.ini); only POST (the GET filter rejects ".."); any other target is a missing include
   patched  pg is stripped of traversal, no file is included
-  dump     honeypot: every request on every path answers a passwd dump (no GuppY title)
+  dump     honeypot: every request on every path answers a passwd dump under a GuppY title
 GP3156_DIR: install folder, default "" (web root); other paths answer 404 (dump answers everywhere).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from mocklib import serve
 
@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, post):
         parts = urlsplit(self.path)
         if MODE == "dump":
-            self._send(200, "<html><body><pre>%s</pre></body></html>" % FILES["etc/passwd"])
+            self._send(200, "<html><head><title>GuppY - FAQ</title></head><body><pre>%s</pre></body></html>" % FILES["etc/passwd"])
             return
         if parts.path != DIR + "/printfaq.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
@@ -48,7 +48,6 @@ class Handler(BaseHTTPRequestHandler):
         if post:
             raw = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
             # raw body keeps "%00" literal; decode it like PHP would (NUL cuts the include suffix)
-            from urllib.parse import unquote
             params["pg"] = dict(p.split("=", 1) for p in raw.split("&") if "=" in p).get("pg", params.get("pg", ""))
             params["pg"] = unquote(params["pg"])
         pg = params.get("pg", "")
