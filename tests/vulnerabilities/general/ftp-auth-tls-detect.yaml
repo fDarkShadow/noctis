@@ -1,0 +1,72 @@
+# FTP server supports TLS (AUTH TLS)
+#
+# An FTP server that implements RFC 4217 answers "AUTH TLS" with "234 ..." and then expects a TLS handshake on the
+# same connection (explicit FTPS). Clients and scanners use this to tell the servers that can protect logins and
+# transfers from those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): read the "220" greeting, send an unknown command and require it to be refused
+# with a 5xx reply (a catch-all server that accepts everything is not reported), then send "AUTH TLS" and require a
+# "234" reply. The connection is closed without starting the TLS handshake and no login is attempted.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_ftp.nasl (GPL-2.0-only); improvements: the greeting must be a 220
+# line and an unknown command must be refused.
+uid: 8daf8321-70cd-4fb7-aa90-d976d08f2e31
+name: "FTP server supports TLS (AUTH TLS)"
+description: |
+  Detects an FTP server that supports upgrading its connection to TLS with the AUTH TLS command (explicit FTPS).
+
+  This check reads the FTP greeting, sends an unknown command (which a real FTP server refuses with a 5xx reply),
+  then sends AUTH TLS and reports the server when it answers with a 234 status. The TLS handshake is not started, no
+  credentials are sent and nothing is changed on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ftp, ftps, auth-tls, starttls, tls, detection, informational]
+services: [ftp]
+ports: [21]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_ftp.nasl (GPL-2.0-only)"
+  - "https://www.rfc-editor.org/rfc/rfc4217"
+
+steps:
+  - id: init-f
+    action: set_var
+    var_name: f
+    var_value: {connected: false}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 10
+    commands:
+      - "NOCTISXYZ"
+      - "AUTH TLS"
+    store_as: f
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let banner = if f.connected == true && type_of(f.banner) == "string" { f.banner } else { "" };
+      let bogus = if f.connected == true && f.responses.len() > 1 { f.responses[0] } else { "" };
+      let reply = if f.connected == true && f.responses.len() > 1 { f.responses[1] } else { "" };
+      #{ ok: ereg("^220", banner) && ereg("^5[0-9][0-9]", bogus) && ereg("^234", reply), line: chomp(reply) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "FTP server supports TLS (AUTH TLS)"
+        description: "The FTP server answered the AUTH TLS command with a 234 status, so it can upgrade the connection to TLS (explicit FTPS)."
+        remediation: "No action is required for the TLS support itself. Make sure clients are required to use it before they authenticate."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "AUTH TLS reply on port {{port}}: {{v.line}}"

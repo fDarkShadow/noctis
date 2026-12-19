@@ -1,0 +1,10 @@
+---
+- name: "ftp-auth-tls-detect — FTP server supports TLS (AUTH TLS)"
+  hosts: ftpauth_detect
+  gather_facts: false
+  vars:
+    cve_id: "ftp-auth-tls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ftp-auth-tls-detect.yaml"
+  roles:
+    - common_docker

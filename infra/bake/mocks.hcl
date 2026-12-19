@@ -1139,6 +1139,7 @@ group "default" {
     "frontaccounting-mock",
     "froxlor-mock",
     "fsp-service-mock",
+    "ftp-auth-tls-detect-mock",
     "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
@@ -14251,6 +14252,15 @@ target "fsp-service-mock" {
   context    = "../docker/fsp-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fsp-service-mock:${variant}"]
+}
+
+target "ftp-auth-tls-detect-mock" {
+  name       = "ftp-auth-tls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-auth-tls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-auth-tls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ftp-cleartext-login-mock" {

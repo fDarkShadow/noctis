@@ -3528,6 +3528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fsp-service-mock
 - general/fsp-service
 
+## ftp-auth-tls-detect-mock
+- general/ftp-auth-tls-detect
+
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
 
