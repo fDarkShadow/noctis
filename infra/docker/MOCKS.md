@@ -10720,6 +10720,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-nsx-detect-mock
 - vmware-nsx/vmware-nsx-detect
 
+## vmware-vcenter-detect-mock
+- vmware-vcenter/vmware-vcenter-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 

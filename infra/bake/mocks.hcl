@@ -3481,6 +3481,7 @@ group "default" {
     "vmware-5331-mock",
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
+    "vmware-vcenter-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -35079,6 +35080,15 @@ target "vmware-nsx-detect-mock" {
   context    = "../docker/vmware-nsx-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-nsx-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-vcenter-detect-mock" {
+  name       = "vmware-vcenter-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-vcenter-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-vcenter-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
