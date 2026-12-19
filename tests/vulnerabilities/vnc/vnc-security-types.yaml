@@ -76,7 +76,7 @@ steps:
         let list = [];
         if major == 3 && minor >= 3 && minor < 7 {
           if strlen(r) >= 8 { list.push(u32be(substr(r, 0, 7))); }
-        } else if major > 3 || minor >= 7 {
+        } else if major > 3 || (major == 3 && minor >= 7) {
           if strlen(r) >= 2 {
             let n = u8(substr(r, 0, 1));
             let i = 0;
