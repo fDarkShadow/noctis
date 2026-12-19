@@ -9031,6 +9031,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
 
+## sap-db-vserver-detect-mock
+- sap-maxdb/sap-db-vserver-detect
+
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
 

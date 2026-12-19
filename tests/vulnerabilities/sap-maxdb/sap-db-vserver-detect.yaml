@@ -1,0 +1,95 @@
+# SAP DB vserver (x_server) detected (no CVE)
+#
+# The SAP DB / MaxDB "vserver" (x_server) listens on TCP 7210 and answers a connection request from any client before
+# authentication. A session request that names the client program "pdbmsrv" is answered with a packet whose first bytes
+# are 40 00 00 00 03 5c 00 (reply to the request type 0x5b).
+#
+# Detection (QoD 70, read-only): send the session request, wait for the reply (read again when the first read is empty,
+# a slow server answers late) and require the reply to start with the 7 bytes 40000000035c00. A reply that merely repeats
+# the request (an echo service) starts with the request header and is not reported. No login is attempted and nothing is
+# changed on the server.
+#
+# Ported from OpenVAS/Greenbone NASL sapdb_detect.nasl (GPL-2.0-only); same request and same reply prefix as the original.
+# Improvements: a late reply is read, and the check also runs on any port whose service is named sapdb/maxdb.
+uid: 0f80631c-1ce5-43a9-9b89-638f54c551f0
+name: "SAP DB vserver (x_server) detected"
+description: |
+  A SAP DB / MaxDB vserver (x_server) is reachable on this TCP port. The service answers its binary session protocol to any client before authentication.
+
+  This check opens the connection, sends the x_server session request for the database manager program and reports the service when the reply starts with the x_server reply header (hex 40000000035c00). No login is attempted and nothing is changed on the server.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [sap, sapdb, maxdb, vserver, database, detection, exposure, informational]
+services: [sapdb, maxdb]
+ports: [7210]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-a-late
+    action: set_var
+    var_name: a_late
+    var_value: {responded: false, response_hex: null}
+
+  - id: open
+    action: tcp_open
+    handle: sapdbv
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: conn
+
+  - id: session
+    action: tcp_send
+    handle: sapdbv
+    condition: "conn.connected == true"
+    send_hex: "51000000035b00000100000000000000000004005100000000023900040b0000d03f0000d03f000000400000700000004e4553535553202020202020202020200849323335333300097064626d73727600"
+    timeout_secs: 5
+    store_as: a
+
+  - id: wait-a
+    action: sleep
+    duration_ms: 1500
+    condition: "conn.connected == true && a.responded == false"
+
+  - id: read-a
+    action: tcp_send
+    handle: sapdbv
+    send: ""
+    timeout_secs: 3
+    condition: "conn.connected == true && a.responded == false"
+    store_as: a_late
+
+  - id: close
+    action: tcp_close
+    handle: sapdbv
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(a.response_hex) == "string" { h += a.response_hex; }
+      if type_of(a_late.response_hex) == "string" { h += a_late.response_hex; }
+      h = tolower(h);
+      #{ ok: strlen(h) >= 14 && substr(h, 0, 13) == "40000000035c00" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SAP DB vserver (x_server) detected"
+        description: "The TCP service answered the SAP DB x_server session request with the x_server reply header, so a SAP DB / MaxDB vserver is reachable without authentication."
+        remediation: "Restrict the x_server port (7210) to the hosts that administer the database with a firewall, and keep SAP DB / MaxDB up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "x_server answered the pdbmsrv session request with the reply header 40000000035c00"

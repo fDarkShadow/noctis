@@ -3140,6 +3140,7 @@
   "santafox/CVE-2010-3463.yaml": "6168128533500252f825904b81f37e2659c91d2f0de3ce5f7226a3ca5d99a603",
   "sanyo/default-credentials.yaml": "4d83daa8a2e23c73af2539333b6dd297d03976906ee86078974b65d5a81c26a9",
   "sap-diag/sap-diag-detect.yaml": "309fc2e2f18c349918ff805b385cdbc314918c23fd75ac407c16c414345acd7c",
+  "sap-maxdb/sap-db-vserver-detect.yaml": "3799640be94f36c3929766f73a8b815b8cadce357258d7b3810a961178dbc4d7",
   "sap-maxdb/sap-maxdb-detect.yaml": "5ebdb5ea2085e861170dd2039e13a5d7e6517444120331745847b736cee05800",
   "sap-message-server/sap-message-server-detect.yaml": "47b7acad6cecb779d9d683ca18ee36b4f14b06980ab6efa5ca5678be9585343c",
   "sap-netweaver/CVE-2025-31324.yaml": "b7419f08de11de0330a4d5fc6e47fdd6113a8795b964f2226513ead5d7b2fa62",
