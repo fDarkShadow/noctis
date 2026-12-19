@@ -5497,6 +5497,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2017-17827
 - piwigo/CVE-2017-5608
 - piwigo/CVE-2017-9452
+- piwigo/CVE-2017-9463
 - piwigo/CVE-2017-9836
 - piwigo/CVE-2018-5692
 - piwigo/CVE-2018-6883
@@ -5527,6 +5528,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2022-26267
 - piwigo/CVE-2022-32297
 - piwigo/CVE-2022-37183
+- piwigo/CVE-2023-26876
+- piwigo/CVE-2023-27233
+- piwigo/CVE-2023-34626
+- piwigo/CVE-2023-37270
+- piwigo/CVE-2024-43018
+- piwigo/CVE-2024-46605
+- piwigo/CVE-2024-46606
+- piwigo/CVE-2024-48928
+- piwigo/CVE-2026-27634
+- piwigo/CVE-2026-27833
+- piwigo/CVE-2026-27834
+- piwigo/CVE-2026-27885
 - prestashop/CVE-2020-5250
 - prestashop/CVE-2020-5264
 - prestashop/CVE-2020-5265
