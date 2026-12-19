@@ -3137,6 +3137,7 @@ group "default" {
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
+    "spring-boot-error-json-detect-mock",
     "spring-cloud-function-mock",
     "spring-cloud-gateway-actuator-detect-mock",
     "spring-cloud-gateway-mock",
@@ -32011,6 +32012,15 @@ target "splunk-pg-mock" {
   context    = "../docker/splunk-pg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-pg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spring-boot-error-json-detect-mock" {
+  name       = "spring-boot-error-json-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spring-boot-error-json-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spring-boot-error-json-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

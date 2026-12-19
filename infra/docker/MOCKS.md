@@ -9653,6 +9653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-pg-mock
 - splunk/CVE-2026-20253
 
+## spring-boot-error-json-detect-mock
+- spring-boot/spring-boot-error-json-detect
+
 ## spring-cloud-function-mock
 - spring-cloud-function/CVE-2022-22963
 
