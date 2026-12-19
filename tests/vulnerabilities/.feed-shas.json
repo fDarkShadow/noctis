@@ -1359,6 +1359,7 @@
   "glpi/glpi-0837-ajax-lfi.yaml": "df68f9b0ad64f146feb6ec4139863c32e411dd5b4ec984b296e3c64fe4d32ecf",
   "gnat-tgp/CVE-2010-1272.yaml": "c217e78ac79d0d673eb28740a5429dd9f787d8d470056a47ab28414c848bb9d3",
   "gnew/gnew-2013-1-traversal-xss.yaml": "d42e22e7c440d78d039d493312308c268c31b068d621ca2dddccd82fce4415e8",
+  "gnutella/gnutella-servent-detect.yaml": "b2c05892f1ccacad054769d48cf2ed5c44324b19ce226c3048e8465c8ee5c350",
   "gnutella/gnutella-servent-export-exposure.yaml": "d03d241adcef545409e10d3fd8eb1492e336c6e43f97d1c4cb08a564be34ff76",
   "goahead/CVE-2002-1603.yaml": "db2a497e9e4df9c7b4c9d39407d55f3cf6b2dc091ba31855a806c370b40a8065",
   "goahead/CVE-2014-9707.yaml": "ca8ba54282a41857cb7904cb952bc8b6039bcf14f34ac7cd53867b6669bbab6f",
