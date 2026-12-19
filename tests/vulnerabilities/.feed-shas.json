@@ -1213,6 +1213,7 @@
   "general/discard-service-tcp.yaml": "c59728ac4860a90f86ee6469e1a0d6e25d59f78e493324e0287f817fb2d546a8",
   "general/dnp3-detect.yaml": "b76d507e452c77724eadc8f63b973025c0a952d2570ffa7e876899939b3d3a9f",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",
+  "general/dns-internal-hostname-disclosure.yaml": "8ba5df014ae8a193241650c465252b56aab5728528e065bd5ddef75dd9f75e33",
   "general/dns-open-resolver.yaml": "403e3e42722f99784d627946a4004d0011e6482ac0c88fe8e1c17aacff80e00c",
   "general/dns-server-detect-tcp.yaml": "c16aa43ae16a125c0ec8f7d922c054a6d6bb403729da63b62d9e91413ca12a5c",
   "general/dns-server-detect-udp.yaml": "101e62005b7879d3a7f12a77caf785c413208ef1e1b3fb1327e0080520782e25",

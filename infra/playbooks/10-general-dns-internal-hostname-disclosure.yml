@@ -1,0 +1,10 @@
+---
+- name: "dns-internal-hostname-disclosure — DNS SOA internal host name disclosure"
+  hosts: dnshost_detect
+  gather_facts: false
+  vars:
+    cve_id: "dns-internal-hostname-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dns-internal-hostname-disclosure.yaml"
+  roles:
+    - common_docker

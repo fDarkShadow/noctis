@@ -834,6 +834,7 @@ group "default" {
     "dnp3-detect-mock",
     "dns-axfr-mock",
     "dns-cache-snooping-mock",
+    "dns-internal-hostname-disclosure-mock",
     "dns-mock",
     "dns-server-detect-mock",
     "doc-browsable-mock",
@@ -11542,6 +11543,14 @@ target "dns-cache-snooping-mock" {
   context    = "../docker/dns-cache-snooping-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-cache-snooping-mock:${variant}"]
+}
+
+target "dns-internal-hostname-disclosure-mock" {
+  name       = "dns-internal-hostname-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-internal-hostname-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-internal-hostname-disclosure-mock:${variant}"]
 }
 
 target "dns-mock" {
