@@ -1,0 +1,78 @@
+# BSD talk daemon (ntalk) on UDP 518 detection (no CVE)
+#
+# The talk daemon (talkd/ntalkd) lets users on different hosts open an interactive chat session. It is a legacy
+# service that discloses logged-in users and tty names and has a history of memory-corruption and spoofing bugs, so it
+# should not be reachable from untrusted networks.
+#
+# Detection (QoD 70, read-only): send one 84-byte talk (protocol version 1) LOOK_UP control message for the user
+# root, with zero addresses and a random message id, in a single UDP datagram, and require a 24-byte control response
+# for protocol version 1 and message type LOOK_UP with a valid answer code (0-8). A LOOK_UP never rings a terminal
+# and nothing is announced or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL ntalk_detect.nasl (GPL-2.0-only).
+# Differences: the reply length, version, type and answer code are checked, the request carries no addresses of the
+# scanner, and the datagram goes to the matched port instead of only 518.
+uid: 1b56b605-bdc8-4402-8453-6d95c7e451e1
+name: "BSD talk daemon (ntalk) detection (UDP)"
+description: |
+  Detects a BSD talk daemon (ntalk protocol version 1) answering on UDP port 518.
+
+  The test sends one LOOK_UP control message for the user root with a random message id, which only asks the daemon
+  whether an invitation exists and never announces a talk request. The service is reported when it replies with a
+  24-byte control response of protocol version 1, message type LOOK_UP and a valid answer code. Nothing is announced
+  or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [talkd, ntalk, talk, udp, detect]
+services: [ntalk]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://man.freebsd.org/cgi/man.cgi?query=talkd&sektion=8"
+  - "OpenVAS/Greenbone NASL ntalk_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: tk
+    code: |
+      let zeros8 = "0000000000000000";
+      let addr = "0002" + "0000" + "00000000" + zeros8;
+      let names = hexstr("root") + "00000000" + "00000000" + hexstr("root") + "00000000" + "00000000" + "00000000" + "00000000" + "00000000" + "00000000";
+      #{ req: "01020000" + rand_hex(4) + addr + addr + "00000000" + names }
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{tk.req}}"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      strlen(h) == 48 && substr(h, 0, 1) == "01" && substr(h, 2, 3) == "02" && u8(substr(h, 4, 5)) <= 8
+        && substr(h, 6, 7) == "00"
+
+  - id: report
+    action: match
+    source: reply.response_hex
+    pattern: "^0102"
+    condition: "v"
+    on_match:
+      finding:
+        title: "BSD talk daemon (ntalk) detection (UDP)"
+        description: "The port answered a talk LOOK_UP control message with a well-formed control response: a talk daemon is reachable."
+        remediation: "Disable talkd/ntalkd if it is not needed, or restrict UDP port 518 to trusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "talk control response on port {{port}}: {{reply.response_hex}}"
