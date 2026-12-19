@@ -1619,6 +1619,7 @@
   "CVE-2021-34623": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2021-34624": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2022-45083": {"primary":[7.2],"secondary":[6.6]},
+  "CVE-2024-2867": {"primary":[5.4],"secondary":[6.4]},
   "CVE-2022-4697": {"primary":[4.8],"secondary":[5.5]},
   "CVE-2022-4698": {"primary":[4.8],"secondary":[5.5]},
   "CVE-2022-47444": {"primary":[6.1],"secondary":[7.1]},
