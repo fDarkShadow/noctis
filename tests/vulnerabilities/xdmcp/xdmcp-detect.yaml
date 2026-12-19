@@ -1,0 +1,63 @@
+# X Display Manager Control Protocol (XDMCP) detection (UDP 177, no CVE)
+#
+# An X display manager (xdm, gdm, kdm, lightdm...) with XDMCP enabled listens on UDP 177 and answers a QUERY packet
+# with WILLING (opcode 4) or UNWILLING (opcode 5). An XDMCP service reachable from the network lets remote hosts
+# request graphical sessions and, in many configurations, exchange unencrypted X traffic.
+#
+# Detection (QoD 70, read-only): send a QUERY (version 1, opcode 2, length 1, no authentication names). A reply that
+# starts with version 1 and opcode 4 or 5 is an XDMCP display manager. Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL xdmcp.nasl (GPL-2.0-only);
+# improvement: the reply opcode is validated (WILLING or UNWILLING), so a reflector that sends the QUERY back
+# (opcode 2) is not reported.
+uid: 1c49433a-c14b-407f-ae6e-37c2d22a19a4
+name: "XDMCP service detection"
+description: |
+  An X Display Manager Control Protocol (XDMCP) service is listening on UDP.
+
+  This check sends an XDMCP QUERY packet and reports the service when the reply carries protocol version 1 and the WILLING or UNWILLING opcode. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [xdmcp, xdm, x11, udp, exposure, detection]
+services: [xdmcp]
+ports: [177]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-x
+    action: set_var
+    var_name: x
+    var_value: {responded: false, response_hex: ""}
+
+  - id: query
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "0001000200010000"
+    timeout_secs: 5
+    store_as: x
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(x.response_hex) == "string" { x.response_hex } else { "" };
+      let ok = x.responded == true && strlen(h) >= 8 && (substr(h, 0, 7) == "00010004" || substr(h, 0, 7) == "00010005");
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "XDMCP service detection"
+        description: "The UDP service answered an XDMCP QUERY with a WILLING or UNWILLING packet: an X display manager is reachable over XDMCP."
+        remediation: "Disable XDMCP on the display manager, or restrict UDP port 177 to the hosts that need remote X sessions."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "XDMCP reply (hex): {{x.response_hex}}"
+      stop: true
