@@ -1,0 +1,87 @@
+# WebNMS Framework web interface detection (no CVE)
+#
+# WebNMS Framework (Zoho) is a network management framework whose login page is served at /LoginPage.do, normally on port 9090.
+#
+# Detection (QoD 70, read-only): POST /LoginPage.do must return HTTP 200 with "<title>WebNMS Framework" and either "webnms.com" or "Default login details". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but one POST and one GET
+# request.
+#
+# Ported from OpenVAS/Greenbone NASL gb_webnms_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 7292201a-e14b-42ae-bfdc-19baa1960feb
+name: "WebNMS Framework web interface detection"
+description: |
+  Detects the WebNMS Framework network management login page.
+
+  Reported when the login page identifies itself as WebNMS Framework. The check is read-only: it submits only the browser-support form field the login page itself sends.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["webnms", "zoho", "nms", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/LoginPage.do"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "supportedBrowser=yes"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>WebNMS Framework") && (b.contains("webnms.com") || b.contains("Default login details")) && ctl.status > 0 && !(c.contains("<title>WebNMS Framework")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WebNMS Framework web interface detection"
+        description: "The WebNMS Framework web interface is reachable on this port."
+        remediation: "Restrict access to the WebNMS web interface to the management networks that need it, change the default login details and keep the product up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /LoginPage.do returned the WebNMS Framework login page"
+      stop: true
