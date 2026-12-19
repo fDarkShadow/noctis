@@ -3,7 +3,7 @@
 
 YMSG_MODE:
   vuln     answers a YMSG request with a YMSG packet
-  slow     like vuln, the reply is 6.5 s late (after the 5 s read timeout)
+  slow     like vuln, the reply is 5.5 s late (after the 4 s read timeout)
   patched  accepts the connection and answers nothing
   echo     sends the received bytes back (honeypot, must not be reported)
   other    answers with an unrelated text greeting
@@ -31,7 +31,7 @@ def handle(c):
             c.sendall(b"220 hello\r\n")
         elif MODE in ("vuln", "slow") and data[:4] == b"YMSG":
             if MODE == "slow":
-                time.sleep(6.5)
+                time.sleep(5.5)
             c.sendall(REPLY)
         time.sleep(0.5)
     except OSError:
