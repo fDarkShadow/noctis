@@ -3515,6 +3515,7 @@
   "teampass/CVE-2022-26980.yaml": "c89e74b59b17defa1a2b9973f389b1446a123cacbaefb97951beb59fc9ee0dfc",
   "teampass/teampass-default-admin-credentials.yaml": "18c9adafaf95da9af026afbfa5ed21ea5ce8d8b896a0cba2b0ccbbf3cf113f40",
   "teampass/teampass-downloadfile-htaccess-disclosure.yaml": "cd562b2fe72f5bd44a6255a5ad9c6e80600c77b196cec7159c3d3ff4a163d30e",
+  "teamspeak/teamspeak3-udp-detect.yaml": "bc5692b0f581210359d26ed972ebb8ea16ce4f0976bbad0b9477badc5e0b3cee",
   "techboard-syac/backdoor-7339.yaml": "b64ffec76dedce8097abd1d1e953a806489143b8180e272404a3a68c97ad512a",
   "tecomat-foxtrot/tecomat-foxtrot-default-credentials.yaml": "c415bcc76e5e4a43cece9f543199c9063fe7dfd1bedac88de383bcb2806a6fcf",
   "teekai-tracking-online/CVE-2002-2055.yaml": "6815cfcb755262159e7df0dc2432938e19913bf8a9d00e4988c3eaaca914eaa5",
