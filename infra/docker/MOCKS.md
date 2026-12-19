@@ -9496,6 +9496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonos-status-topology-disclosure-mock
 - sonos/sonos-status-topology-disclosure
 
+## sony-ipela-engine-camera-detect-mock
+- sony/sony-ipela-engine-camera-detect
+
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
 
