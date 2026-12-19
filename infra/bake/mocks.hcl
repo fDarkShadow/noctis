@@ -1343,6 +1343,7 @@ group "default" {
     "huawei-vrp-http-detect-mock",
     "huawei-vrp-telnet-mock",
     "hudson-autodiscovery-detect-mock",
+    "hudson-ci-detect-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -15995,6 +15996,15 @@ target "hudson-autodiscovery-detect-mock" {
   context    = "../docker/hudson-autodiscovery-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hudson-autodiscovery-detect-mock:${variant}"]
+}
+
+target "hudson-ci-detect-mock" {
+  name       = "hudson-ci-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hudson-ci-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hudson-ci-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hudson-groovy-console-mock" {
