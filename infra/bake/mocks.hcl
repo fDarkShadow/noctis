@@ -1353,6 +1353,7 @@ group "default" {
     "humax-hg100r-mock",
     "hybris-mock",
     "hyperip-detect-mock",
+    "iax2-poke-detect-mock",
     "iball-baton-default-mock",
     "iball-baton-detect-mock",
     "iball-baton-mock",
@@ -16115,6 +16116,15 @@ target "hyperip-detect-mock" {
   context    = "../docker/hyperip-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hyperip-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iax2-poke-detect-mock" {
+  name       = "iax2-poke-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iax2-poke-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iax2-poke-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
