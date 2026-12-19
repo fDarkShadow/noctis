@@ -1,0 +1,10 @@
+---
+- name: "jira-6-0-5-directory-traversal — Atlassian JIRA before 6.0.5 Importers and Issue Collector plugin directory traversal (CVE-2014-2313, CVE-2014-2314, vulnerable version)"
+  hosts: jira_6_0_5_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "jira-6-0-5-directory-traversal"
+    expected_cves: [CVE-2014-2313, CVE-2014-2314]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jira/jira-6-0-5-directory-traversal.yaml"
+  roles:
+    - common_docker

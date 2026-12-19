@@ -1,0 +1,10 @@
+---
+- name: "openfire-3-6-2-multiple — Openfire 3.6.2 admin console cross-site scripting and log.jsp directory traversal (CVE-2009-0496, CVE-2009-0497, vulnerable version)"
+  hosts: openfire_3_6_2_multiple
+  gather_facts: false
+  vars:
+    cve_id: "openfire-3-6-2-multiple"
+    expected_cves: [CVE-2009-0496, CVE-2009-0497]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openfire/openfire-3-6-2-multiple.yaml"
+  roles:
+    - common_docker
