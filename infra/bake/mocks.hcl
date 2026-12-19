@@ -2844,6 +2844,7 @@ group "default" {
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
+    "rdp-detect-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -29443,6 +29444,15 @@ target "rconfig-sqli-mock" {
   context    = "../docker/rconfig-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rconfig-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rdp-detect-mock" {
+  name       = "rdp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rdp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rdp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
