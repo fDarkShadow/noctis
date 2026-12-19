@@ -1,0 +1,61 @@
+# TeamSpeak 3 server detection (UDP 9987, no CVE)
+#
+# A TeamSpeak 3 voice server listens on UDP 9987 and answers the first packet of the client handshake, a
+# "TS3INIT1" packet, with a 16 or 32 byte "TS3INIT1" reply.
+#
+# Detection (QoD 70, read-only): send the 34-byte TS3INIT1 handshake packet; a reply of exactly 16 or 32 bytes
+# containing "TS3INIT1" is a TeamSpeak 3 server. Nothing is written or changed on the target and no session is opened.
+#
+# Ported from OpenVAS/Greenbone NASL gb_teamspeak_server_udp_detect.nasl (GPL-2.0-only);
+# improvement: the reply must begin with the TS3INIT1 magic rather than merely contain it.
+uid: c1f1a197-2ae5-4f5f-8e4b-fef012542175
+name: "TeamSpeak 3 server detection (UDP)"
+description: |
+  A TeamSpeak 3 voice-chat server is listening on UDP.
+
+  This check sends the first TS3INIT1 handshake packet of a TeamSpeak 3 client and reports the server when the reply is 16 or 32 bytes long and begins with "TS3INIT1". Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [teamspeak, teamspeak3, voip, udp, exposure, detection]
+services: [ts3, teamspeak]
+ports: [9987]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ts
+    action: set_var
+    var_name: ts
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "545333494e495431006500008807954b40005897092df7bbb2120000000000000000"
+    timeout_secs: 5
+    store_as: ts
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ts.response_hex) == "string" { ts.response_hex } else { "" };
+      let n = strlen(h);
+      #{ ok: ts.responded == true && (n == 32 || n == 64) && substr(h, 0, 15) == "545333494e495431" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TeamSpeak 3 server detection (UDP)"
+        description: "The UDP service answered the TeamSpeak 3 TS3INIT1 handshake: a TeamSpeak 3 voice server is reachable."
+        remediation: "Restrict the TeamSpeak 3 voice port (default UDP 9987) to the users that need it, or remove the server if it is unused."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TS3INIT1 reply (hex): {{ts.response_hex}}"
+      stop: true

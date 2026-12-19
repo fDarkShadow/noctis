@@ -3213,6 +3213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
+## fake-identd-mock
+- general/fake-identd
+
 ## famd-mock
 - general/famd-service
 
@@ -3903,6 +3906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hfs-mock
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
+
+## hidden-www-server-mock
+- general/hidden-www-server
 
 ## hikvision-36260-mock
 - hikvision/CVE-2021-36260
@@ -4741,6 +4747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jenkins-default-credentials-mock
 - jenkins/jenkins-default-credentials
+
+## jenkins-detect-mock
+- jenkins/jenkins-detect
 
 ## jenkins-mock
 - general/jenkins-anonymous
@@ -8399,6 +8408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pop3-mock
 - general/pop3-cleartext-auth
 
+## pop3-starttls-detect-mock
+- general/pop3-starttls-detect
+
 ## poprelayd-mock
 - sendmail/CVE-2001-1075
 
@@ -8744,6 +8756,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-sqli-mock
 - rconfig/rconfig-search-sqli
 
+## rdp-detect-mock
+- general/rdp-detect
+
+## rdp-starttls-detect-mock
+- general/rdp-starttls-detect
+
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
@@ -8920,6 +8938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## roxen-counter-mock
 - roxen/roxen-counter-module-enabled
+
+## rpcbind-dump-detect-mock
+- general/rpcbind-dump-detect
 
 ## rpi-cam-control-mock
 - rpi-cam-control/rpi-cam-control-preview-file-read
@@ -10074,6 +10095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## talkd-detect-mock
+- general/talkd-detect
+
 ## tandberg-telnet-mock
 - tandberg/default-telnet-password
 
@@ -10140,6 +10164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teampass-mock
 - teampass/CVE-2014-3772
+
+## teamspeak3-udp-detect-mock
+- teamspeak/teamspeak3-udp-detect
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
@@ -10642,6 +10669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
+
+## ubnt-discovery-detect-mock
+- ubiquiti-airos/ubnt-discovery-protocol-detect
 
 ## uddi-http-detect-mock
 - uddi/uddi-http-detect
@@ -12234,6 +12264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yacy-2651-mock
 - yacy/CVE-2004-2651
+
+## yahoo-messenger-detect-mock
+- yahoo-messenger/yahoo-messenger-detect
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370

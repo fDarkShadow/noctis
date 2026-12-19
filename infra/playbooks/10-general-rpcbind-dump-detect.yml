@@ -1,0 +1,10 @@
+---
+- name: "rpcbind-dump-detect — RPC portmapper (rpcbind) registered program list disclosed"
+  hosts: rpcbind_dump_detect
+  gather_facts: false
+  vars:
+    cve_id: "rpcbind-dump-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/rpcbind-dump-detect.yaml"
+  roles:
+    - common_docker
