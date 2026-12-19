@@ -1879,6 +1879,7 @@
   "laravel/CVE-2021-3129.yaml": "503009ab371b704452af3d5a1ba60142d2c6d9d36817e3ff0c457db9a09ee637",
   "laravel/laravel-http-detect.yaml": "3c165669a025bb9d23c3175ac4fc5aa3c7bd24b6640588befbb391f942674553",
   "lasernet-cms/index-id-sqli.yaml": "c927e962180fcbff2a372f7627a9ea3db1416d00b0e3a07ddb94ff5deff80088",
+  "lcdproc/lcdproc-detect.yaml": "4848b667365f505570ad52795886a7d17d82d73f48845843f77a7d8bb5c3b1be",
   "ldap-account-manager/login-selfservicesaveok-xss.yaml": "f2b3f7f91258e04c002382368edfe7b1dbda9f3480f4049c81cdc03a34b6197c",
   "lead-capture-page-system/CVE-2012-0932.yaml": "d4b932fb9e5867063967a6f83ebc6f7dfb599193404bdd17756d4fa54fad9413",
   "leaguemanager/CVE-2013-1852.yaml": "7295d1ba2357b21e7f7e2f272e7e623e229b984ed2d66261208e03d5068ce586",
