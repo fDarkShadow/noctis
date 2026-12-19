@@ -1,0 +1,104 @@
+# VMware vCenter Server detection — no CVE
+#
+# VMware vCenter Server answers the vSphere Web Services SDK endpoint /sdk. A RetrieveServiceContent call on the
+# ServiceInstance object is unauthenticated and returns the service content, whose fullName element names the
+# product and its version ("VMware vCenter Server 7.0.3 build-...").
+#
+# Detection (QoD 70, read-only): POST /sdk with the standard RetrieveServiceContent SOAP envelope must answer with
+# a RetrieveServiceContentResponse whose fullName starts with "VMware vCenter Server". Control: the same request
+# to a random absent path must not (a server answering every POST with the response is not reported).
+# The call only reads the product description; nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NVT gb_vmware_vcenter_server_http_detect.nasl (GPL-2.0-only);
+# improvements: HTTP client with a proper Content-Length, a 2xx requirement and an absent-path control request.
+uid: 667070a4-ddbb-407f-802a-5e2ca953a204
+name: "VMware vCenter Server web services detected"
+description: |
+  The vSphere Web Services SDK of a VMware vCenter Server is reachable from the scanner. An unauthenticated
+  RetrieveServiceContent call on /sdk returns the product name and version of the server, which shows that the
+  vCenter management interface is exposed to this network.
+
+  The test sends one SOAP RetrieveServiceContent request to /sdk and reports the server when the reply contains a
+  RetrieveServiceContentResponse with a fullName beginning with "VMware vCenter Server", while the same request to
+  a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vmware, vcenter, vsphere, soap, detection, informational]
+services: [https, http]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developer.broadcom.com/xapis/vsphere-web-services-api/latest/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "/sdk"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: "urn:vim25/6.0"
+    body: '<env:Envelope xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><env:Body><RetrieveServiceContent xmlns="urn:vim25"><_this type="ServiceInstance">ServiceInstance</_this></RetrieveServiceContent></env:Body></env:Envelope>'
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/xml; charset=UTF-8"
+      SOAPAction: "urn:vim25/6.0"
+    body: '<env:Envelope xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:env="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><env:Body><RetrieveServiceContent xmlns="urn:vim25"><_this type="ServiceInstance">ServiceInstance</_this></RetrieveServiceContent></env:Body></env:Envelope>'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let pat = "<fullName>VMware vCenter Server";
+      let m = eregmatch("<fullName>(VMware vCenter Server[^<]*)</fullName>", b);
+      let full = if m.len() > 1 { m[1] } else { "" };
+      #{ ok: r.status == 200 && b.contains("RetrieveServiceContentResponse") && b.contains(pat) && ctl.status > 0 && !c.contains(pat), full: full }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "VMware vCenter Server web services detected"
+        description: "An unauthenticated RetrieveServiceContent call on /sdk returned a VMware vCenter Server product description, while a random absent path did not: the vCenter management interface is reachable."
+        remediation: "Restrict access to the vCenter Server management interface to administration networks and keep the server updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /sdk RetrieveServiceContent on port {{port}} returned fullName: {{v.full}}"
+      stop: true

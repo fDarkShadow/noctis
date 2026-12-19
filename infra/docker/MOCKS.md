@@ -1397,6 +1397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-gaia-portal-detect-mock
 - checkpoint/checkpoint-gaia-portal-detect
 
+## checkpoint-interspect-detect-mock
+- checkpoint/checkpoint-interspect-detect
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
@@ -4232,6 +4235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-security-network-protection-detect-mock
 - ibm-network-protection/ibm-security-network-protection-detect
+
+## ibm-siteprotector-deploymgr-mock
+- ibm-siteprotector/ibm-siteprotector-deployment-manager-detect
 
 ## ibm-storwize-detect-mock
 - ibm-storwize/ibm-storwize-detect
@@ -10720,6 +10726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-nsx-detect-mock
 - vmware-nsx/vmware-nsx-detect
 
+## vmware-vcenter-detect-mock
+- vmware-vcenter/vmware-vcenter-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 
@@ -12084,6 +12093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-popup-bitem-sqli-mock
 - zabbix/popup-bitem-itemid-sqli
+
+## zabbix-tcp-detect-mock
+- zabbix/zabbix-tcp-detect
 
 ## zavio-ip-camera-mock
 - zavio/zavio-ip-camera-default-credentials

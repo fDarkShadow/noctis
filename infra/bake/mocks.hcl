@@ -452,6 +452,7 @@ group "default" {
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-gaia-portal-detect-mock",
+    "checkpoint-interspect-detect-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "checkpoint-secureplatform-mock",
@@ -1369,6 +1370,7 @@ group "default" {
     "ibm-sametime-4747-mock",
     "ibm-sametime-detect-mock",
     "ibm-security-network-protection-detect-mock",
+    "ibm-siteprotector-deploymgr-mock",
     "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
@@ -3481,6 +3483,7 @@ group "default" {
     "vmware-5331-mock",
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
+    "vmware-vcenter-detect-mock",
     "vnc-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -3931,6 +3934,7 @@ group "default" {
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
+    "zabbix-tcp-detect-mock",
     "zavio-ip-camera-mock",
     "zavio-mock",
     "zebra-printserver-default-credentials-mock",
@@ -8024,6 +8028,15 @@ target "checkpoint-gaia-portal-detect-mock" {
   context    = "../docker/checkpoint-gaia-portal-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-gaia-portal-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-interspect-detect-mock" {
+  name       = "checkpoint-interspect-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-interspect-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-interspect-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16221,6 +16234,15 @@ target "ibm-security-network-protection-detect-mock" {
   context    = "../docker/ibm-security-network-protection-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-siteprotector-deploymgr-mock" {
+  name       = "ibm-siteprotector-deploymgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-siteprotector-deploymgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-siteprotector-deploymgr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35083,6 +35105,15 @@ target "vmware-nsx-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vmware-vcenter-detect-mock" {
+  name       = "vmware-vcenter-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-vcenter-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-vcenter-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vnc-mock" {
   name       = "vnc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39124,6 +39155,14 @@ target "zabbix-popup-bitem-sqli-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-tcp-detect-mock" {
+  name       = "zabbix-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-tcp-detect-mock:${variant}"]
 }
 
 target "zavio-ip-camera-mock" {
