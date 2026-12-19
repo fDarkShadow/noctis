@@ -1,0 +1,10 @@
+---
+- name: "lighttpd-1-4-20-multiple — lighttpd before 1.4.20 URI pattern and mod_userdir bypasses (CVE-2008-4359, CVE-2008-4360, vulnerable version)"
+  hosts: lighttpd_1_4_20_multiple
+  gather_facts: false
+  vars:
+    cve_id: "lighttpd-1-4-20-multiple"
+    expected_cves: ["CVE-2008-4359", "CVE-2008-4360"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lighttpd/lighttpd-1-4-20-multiple.yaml"
+  roles:
+    - common_docker
