@@ -1,0 +1,10 @@
+---
+- name: "sun-directory-server-detect — Sun Java System Directory Server detection (LDAP)"
+  hosts: sun_directory_server_detect
+  gather_facts: false
+  vars:
+    cve_id: "sun-directory-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sun-directory-server/sun-directory-server-detect.yaml"
+  roles:
+    - common_docker

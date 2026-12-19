@@ -1342,6 +1342,7 @@ group "default" {
     "http-security-headers-inventory-mock",
     "http-server-banner-mock",
     "http-trace-mock",
+    "http-version-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
@@ -1432,6 +1433,7 @@ group "default" {
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
+    "imap-starttls-detect-mock",
     "impresspages-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
@@ -2184,6 +2186,7 @@ group "default" {
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
+    "netop-detect-tcp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -3237,6 +3240,7 @@ group "default" {
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
     "sun-cobalt-adaptive-firewall-exposed-mock",
+    "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-detect-mock",
@@ -3492,6 +3496,7 @@ group "default" {
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
+    "upnp-ssdp-detect-mock",
     "uptime-firsttime-mock",
     "urcs-mock",
     "usvn-4719-mock",
@@ -16066,6 +16071,15 @@ target "http-trace-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-version-mock" {
+  name       = "http-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "httpcombiner-mock" {
   name       = "httpcombiner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16868,6 +16882,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "imap-starttls-detect-mock" {
+  name       = "imap-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imap-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imap-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "impresspages-mock" {
@@ -23571,6 +23594,15 @@ target "netoffice-dwins-mock" {
   context    = "../docker/netoffice-dwins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netoffice-dwins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netop-detect-tcp-mock" {
+  name       = "netop-detect-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32964,6 +32996,14 @@ target "sun-cobalt-adaptive-firewall-exposed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sun-directory-server-detect-mock" {
+  name       = "sun-directory-server-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-directory-server-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-directory-server-detect-mock:${variant}"]
+}
+
 target "sun-portal-4187-mock" {
   name       = "sun-portal-4187-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35243,6 +35283,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upnp-ssdp-detect-mock" {
+  name       = "upnp-ssdp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upnp-ssdp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upnp-ssdp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
