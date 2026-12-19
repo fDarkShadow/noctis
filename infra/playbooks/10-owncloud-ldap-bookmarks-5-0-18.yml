@@ -1,0 +1,10 @@
+---
+- name: "ldap-bookmarks-5-0-18 — ownCloud < 5.0.18 / 6.0.6 / 7.0.3 getUrlContent, LDAP and bookmarks flaws"
+  hosts: ldap_bookmarks_5_0_18
+  gather_facts: false
+  vars:
+    cve_id: "ldap-bookmarks-5-0-18"
+    expected_cves: ["CVE-2014-9046", "CVE-2014-9043", "CVE-2014-9042", "CVE-2014-9041"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/ldap-bookmarks-5-0-18.yaml"
+  roles:
+    - common_docker
