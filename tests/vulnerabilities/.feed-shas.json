@@ -1279,6 +1279,7 @@
   "general/mqtt-anonymous.yaml": "d53a634bab5effa82c02b49540fe7ed69e229af6bfe14b91fddc9f234820dc2c",
   "general/mqtt-detect.yaml": "9bbd1130f81a1d7dfcb08cb54a2aa53e9092546e3e4d72d3d2e65ecfb20b5e48",
   "general/netop-detect-tcp.yaml": "f2201d0b9e085adcfc08e0175ec91e2e05636ee4de4a848eb93d0d10067a9090",
+  "general/netop-detect-udp.yaml": "be6ff0a59b43f0b2a98c558b9d855e3d63681e196900f106393cf60f7a5f1987",
   "general/netstat-service.yaml": "0ad35028ce4693e807820397a087dec9cefa45a5400bb60d48f9fe20b5df3780",
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
   "general/nfs-world-readable-export.yaml": "94ea87f9bf1eb31b0c29d630e6e9584e6d928b5de22f66ec785dded250b13c05",

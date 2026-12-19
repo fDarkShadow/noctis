@@ -2186,6 +2186,7 @@ group "default" {
     "netobserve-mock",
     "netoffice-dwins-mock",
     "netop-detect-tcp-mock",
+    "netop-detect-udp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -23593,6 +23594,14 @@ target "netop-detect-tcp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netop-detect-udp-mock" {
+  name       = "netop-detect-udp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-udp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-udp-mock:${variant}"]
 }
 
 target "netpet-cms-mock" {
