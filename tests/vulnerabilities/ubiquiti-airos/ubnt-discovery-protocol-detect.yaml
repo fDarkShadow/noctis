@@ -22,7 +22,7 @@ category: exposure
 severity: info
 confidence_base: 0.30
 tags: [ubiquiti, ubnt, discovery, udp, exposure, detection]
-services: [ubnt-discovery, ubnt, unknown]
+services: [ubnt-discovery, ubnt]
 ports: [10001]
 author: noctis
 version: "1.0.0"
