@@ -4176,6 +4176,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-page-version-mock
+- cacti/CVE-2009-4032
+- cacti/CVE-2009-4112
+- cacti/CVE-2010-1431
+- cacti/CVE-2010-2092
+- cacti/CVE-2011-4824
+- cacti/CVE-2014-2326
+- cacti/CVE-2015-4634
+- cacti/cacti-0-8-7b-multiple
+- cacti/cacti-0-8-7f-multiple
+- cacti/cacti-0-8-7g-xss
+- cacti/cacti-0-8-8d-multiple
+- cacti/cacti-0-8-8g-multiple
+- cacti/cacti-0-8-8h-sqli
+
 ## http-php-backup-files-mock
 - general/http-php-backup-files
 
