@@ -5,6 +5,6 @@
   vars:
     cve_id: "wisegiga-nas-detect"
     expected_cves: []
-    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wisegiga/wisegiga-nas-detect.yaml"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wisegiga-nas/wisegiga-nas-detect.yaml"
   roles:
     - common_docker

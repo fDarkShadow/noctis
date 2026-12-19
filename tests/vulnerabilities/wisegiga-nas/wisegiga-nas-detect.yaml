@@ -77,9 +77,9 @@ steps:
     on_match:
       finding:
         title: "WiseGiga NAS web interface detection"
-        description: "/ returned the WiseGiga NAS front page, while a random absent path did not: the product is reachable."
+        description: "/ returned the WiseGiga NAS front page. The WiseGiga NAS web interface is reachable on this port."
         remediation: "Restrict access to the NAS web interface to the networks that need it and keep the firmware up to date."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET / returned HTTP 200 with the WiseGiga NAS front markers; a random absent path did not"
+        evidence: "GET / returned HTTP 200 with the WiseGiga NAS front page markers"
       stop: true
