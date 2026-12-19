@@ -1833,6 +1833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfortable-mexican-sofa-default-credentials-mock
 - comfortable-mexican-sofa/comfy-default-credentials
 
+## comfortable-mexican-sofa-detect-mock
+- comfortable-mexican-sofa/comfortable-mexican-sofa-detect
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 

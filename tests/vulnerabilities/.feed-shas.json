@@ -615,6 +615,7 @@
   "comersus/CVE-2004-0681.yaml": "099e5acb665cf1f73da5665ea3f3574a2c544e09e60275b388ae91b3aca6bea5",
   "comersus/CVE-2005-0301.yaml": "67898182fd53972dc366336a5f2307a58ac87ed030d2bc41be3ef22c9ba13ab3",
   "cometchat/cometchat-phpinfo-exposure.yaml": "7d9f3fe874463c562fec86047cc5f008d84c3b83f950ef45660c4015e9a12c72",
+  "comfortable-mexican-sofa/comfortable-mexican-sofa-detect.yaml": "3e9b7e9d9d96918f927da90dfe281b91a743ef9b8f4b321db20d804dbc4d145b",
   "comfortable-mexican-sofa/comfy-default-credentials.yaml": "8d88ed31a16aa5f2e09e6948a8fd279415c03356e345030e8c1d2243c9d9b68b",
   "comicshout/CVE-2008-6425.yaml": "31c04c51fd0ffb4e31acd277e8a0bc4d652ad0ae195e9731a244ef692c72027c",
   "communigate-pro/communigate-pro-detect.yaml": "e434956fb867ed9bf6c4c8c67767384a4ab5ed8a44d46a6164dcce707bfd0cd7",
