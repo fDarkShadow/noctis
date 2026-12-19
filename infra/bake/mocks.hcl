@@ -2435,6 +2435,7 @@ group "default" {
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
+    "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
@@ -25738,6 +25739,15 @@ target "p1-wimax-modem-login-mock" {
   context    = "../docker/p1-wimax-modem-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/p1-wimax-modem-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "packeteer-packetshaper-detect-mock" {
+  name       = "packeteer-packetshaper-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/packeteer-packetshaper-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/packeteer-packetshaper-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

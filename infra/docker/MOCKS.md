@@ -7490,6 +7490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
+## packeteer-packetshaper-detect-mock
+- packeteer/packeteer-packetshaper-login-detect
+
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
 
