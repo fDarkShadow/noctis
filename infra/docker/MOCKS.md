@@ -4005,6 +4005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
 
+## hp-ilo-http-detect-mock
+- hp-ilo/hp-ilo-http-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
@@ -6098,6 +6101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mitel-enterprise-manager-detect-mock
 - mitel-em/mitel-enterprise-manager-detect
+
+## mldonkey-http-detect-mock
+- mldonkey/mldonkey-http-detect
 
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753

@@ -1295,6 +1295,7 @@ group "default" {
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-ggw-detect-mock",
+    "hp-ilo-http-detect-mock",
     "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
@@ -1983,6 +1984,7 @@ group "default" {
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
+    "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -15588,6 +15590,15 @@ target "hp-ggw-detect-mock" {
   tags       = ["noctis/hp-ggw-detect-mock:${variant}"]
 }
 
+target "hp-ilo-http-detect-mock" {
+  name       = "hp-ilo-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ilo-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ilo-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-ip-console-switch-default-credentials-mock" {
   name       = "hp-ip-console-switch-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21723,6 +21734,15 @@ target "mitel-enterprise-manager-detect-mock" {
   context    = "../docker/mitel-enterprise-manager-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mitel-enterprise-manager-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mldonkey-http-detect-mock" {
+  name       = "mldonkey-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mldonkey-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mldonkey-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
