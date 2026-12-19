@@ -1452,6 +1452,7 @@ group "default" {
     "interspire-iem-mock",
     "interworx-2035-mock",
     "intramaps-application-xss-mock",
+    "intrusion-securenet-provider-mock",
     "inverseflow-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
@@ -16939,6 +16940,15 @@ target "intramaps-application-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "intrusion-securenet-provider-mock" {
+  name       = "intrusion-securenet-provider-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intrusion-securenet-provider-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intrusion-securenet-provider-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "inverseflow-mock" {
   name       = "inverseflow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31689,6 +31699,7 @@ target "sophos-xg-firewall-user-detect-mock" {
   context    = "../docker/sophos-xg-firewall-user-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sourcebans-xajax-mock" {
