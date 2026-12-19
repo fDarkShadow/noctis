@@ -7278,6 +7278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-idm-forgotpassword-mock
 - oracle-identity-management/oracle-idm-forgotpassword-xss
 
+## oracle-ilom-web-detect-mock
+- oracle-ilom/oracle-ilom-web-detect
+
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
@@ -10305,6 +10308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-micro-imss-console-mock
 - trend-micro-imss/trend-micro-imss-console-detect
 
+## trend-micro-iwss-console-mock
+- trend-micro-iwss/trend-micro-iwss-console-detect
+
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
 
@@ -11823,6 +11829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wso2-carbon-detect-mock
+- wso2/wso2-carbon-detect
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
