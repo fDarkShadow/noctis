@@ -4579,6 +4579,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextcloud/CVE-2024-52518
 - nextcloud/CVE-2024-52519
 - nextcloud/CVE-2024-52520
+- nextcloud/CVE-2024-52521
+- nextcloud/CVE-2024-52523
+- nextcloud/CVE-2024-52525
+- nextcloud/CVE-2025-47790
+- nextcloud/CVE-2025-47791
+- nextcloud/CVE-2025-47794
+- nextcloud/CVE-2025-59788
+- nextcloud/CVE-2025-66510
+- nextcloud/CVE-2025-66512
+- nextcloud/CVE-2025-66547
+- nextcloud/CVE-2025-66552
 - otrs/CVE-2018-11563
 - otrs/CVE-2019-10065
 - otrs/CVE-2019-10066
