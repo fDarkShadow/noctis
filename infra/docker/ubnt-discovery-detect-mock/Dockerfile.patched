@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV UBNT_MODE=patched
+EXPOSE 10001/udp
+CMD ["python3", "/app/server.py"]

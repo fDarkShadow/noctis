@@ -1,0 +1,70 @@
+# POP3 server supporting SSL/TLS through the STLS command (no CVE)
+#
+# A POP3 server that offers TLS on its cleartext port (RFC 2595) accepts the STLS command with a "+OK" reply and
+# then expects a TLS handshake on the same connection.
+#
+# Detection (QoD 70, read-only): read the "+OK" greeting, send an unknown command and require it to be refused
+# with "-ERR" (a catch-all server that answers "+OK" to everything is not reported), then send STLS and require a
+# "+OK" reply. The connection is
+# closed without starting the TLS handshake and no login is attempted. A server that answers "-ERR" (no TLS support)
+# or does not greet like POP3 is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_pop3.nasl (GPL-2.0-only).
+uid: 547d9048-246e-4ddc-bada-9573682d5614
+name: "POP3 server supports SSL/TLS (STLS command)"
+description: |
+  Detects a POP3 server that supports upgrading its connection to SSL/TLS with the STLS command (RFC 2595).
+
+  This check reads the POP3 greeting, sends an unknown command (which a real POP3 server refuses with "-ERR"), then sends STLS and reports the server when it answers with a "+OK" status. The TLS handshake is not started, no credentials are sent and nothing is changed on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [pop3, stls, starttls, tls, detection, informational]
+services: [pop3]
+ports: [110]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_pop3.nasl (GPL-2.0-only)"
+  - "https://www.rfc-editor.org/rfc/rfc2595"
+
+steps:
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false}
+
+  - id: stls
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 10
+    commands:
+      - "NOCTISXYZ"
+      - "STLS"
+    store_as: p
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let banner = if p.connected == true && type_of(p.banner) == "string" { p.banner } else { "" };
+      let bogus = if p.connected == true && p.responses.len() > 1 { p.responses[0] } else { "" };
+      let reply = if p.connected == true && p.responses.len() > 1 { p.responses[1] } else { "" };
+      #{ ok: ereg("^\\+OK", banner) && ereg("^-ERR", bogus) && ereg("^\\+OK", reply) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "POP3 server supports SSL/TLS (STLS command)"
+        description: "The POP3 server answered the STLS command with a +OK status, so it can upgrade the connection to SSL/TLS."
+        remediation: "No action is required for the STLS support itself. Make sure clients are required to use it (or use the implicit-TLS port) before they authenticate."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POP3 greeting on port {{port}}: {{p.banner}}; replies: {{p.responses}}"

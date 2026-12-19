@@ -1,0 +1,10 @@
+---
+- name: "hidden-www-server — web server name disclosed despite a hidden Server header"
+  hosts: hidden_www_server
+  gather_facts: false
+  vars:
+    cve_id: "hidden-www-server"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/hidden-www-server.yaml"
+  roles:
+    - common_docker

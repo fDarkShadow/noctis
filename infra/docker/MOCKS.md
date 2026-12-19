@@ -3907,6 +3907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
 
+## hidden-www-server-mock
+- general/hidden-www-server
+
 ## hikvision-36260-mock
 - hikvision/CVE-2021-36260
 
@@ -4130,11 +4133,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-php-backup-files-mock
 - general/http-php-backup-files
 
+## http-proxy-detect-mock
+- general/http-proxy-detect
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
 ## http-security-headers-inventory-mock
 - general/http-security-headers-inventory
+
+## http-server-banner-mock
+- general/http-server-banner
 
 ## http-trace-mock
 - general/http-trace-enabled
@@ -6819,6 +6828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nntp-server-detect-mock
 - general/nntp-server-detect
 
+## nntp-starttls-detect-mock
+- general/nntp-starttls-detect
+
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
 
@@ -8404,6 +8416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pop3-mock
 - general/pop3-cleartext-auth
+
+## pop3-starttls-detect-mock
+- general/pop3-starttls-detect
 
 ## poprelayd-mock
 - sendmail/CVE-2001-1075
@@ -10663,6 +10678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
+
+## ubnt-discovery-detect-mock
+- ubiquiti-airos/ubnt-discovery-protocol-detect
 
 ## uddi-http-detect-mock
 - uddi/uddi-http-detect
