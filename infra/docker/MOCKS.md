@@ -8924,6 +8924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## rtsp-detect-mock
+- general/rtsp-detect
+
 ## rtwebalbum-mock
 - rtwebalbum/CVE-2009-1910
 
