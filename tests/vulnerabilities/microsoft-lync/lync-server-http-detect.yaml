@@ -1,0 +1,62 @@
+# Microsoft Lync Server detection (HTTP) (no CVE)
+#
+# Microsoft Lync Server (Office Communications Server) web components answer HTTP(S) requests with a Server header of the form RTC/5.0 or RTC/6.0.
+#
+# Detection (QoD 70, read-only): GET / (any status) must return a Server response header starting with RTC/5.0 or
+# RTC/6.0. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL sw_ms_lync_server_remote_detect.nasl (GPL-2.0-only);
+# improvement: the header is anchored at the start of the Server value.
+uid: 00f888ee-dc8c-4cd5-8c02-11c0c906afc4
+name: "Microsoft Lync Server detection (HTTP)"
+description: |
+  Detects Microsoft Lync Server by the Server response header (RTC/5.0 or RTC/6.0) that its web components return.
+
+  This check requests / and reports the product when the Server response header of the reply starts with RTC/5.0 or
+  RTC/6.0. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["lync", "microsoft", "rtc", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.status > 0 && r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: r.status > 0 && ereg("^RTC/[56]\\.0", h), server: h }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft Lync Server detection (HTTP)"
+        description: "/ answered with a Server header of RTC/5.0 or RTC/6.0, which identifies Microsoft Lync Server."
+        remediation: "Restrict access to the Lync Server web components to the networks that need them and keep the server patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header: {{v.server}}"
+      stop: true

@@ -5619,6 +5619,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
 
+## lync-server-http-detect-mock
+- microsoft-lync/lync-server-http-detect
+
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 

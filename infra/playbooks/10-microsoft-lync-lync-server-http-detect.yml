@@ -1,0 +1,10 @@
+---
+- name: "lync-server-http-detect — Microsoft Lync Server detection (HTTP)"
+  hosts: lync_detect
+  gather_facts: false
+  vars:
+    cve_id: "lync-server-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-lync/lync-server-http-detect.yaml"
+  roles:
+    - common_docker

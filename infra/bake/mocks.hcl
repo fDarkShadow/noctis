@@ -1824,6 +1824,7 @@ group "default" {
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "luxcal-sqli-mock",
+    "lync-server-http-detect-mock",
     "lyris-5188-mock",
     "machform-detect-mock",
     "machform-mock",
@@ -20282,6 +20283,15 @@ target "luxcal-sqli-mock" {
   context    = "../docker/luxcal-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/luxcal-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lync-server-http-detect-mock" {
+  name       = "lync-server-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lync-server-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lync-server-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
