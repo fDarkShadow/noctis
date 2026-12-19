@@ -1,0 +1,10 @@
+---
+- name: "WHMCS detection"
+  hosts: whmcs_detect
+  gather_facts: false
+  vars:
+    cve_id: "whmcs-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/whmcs/whmcs-detect.yaml"
+  roles:
+    - common_docker

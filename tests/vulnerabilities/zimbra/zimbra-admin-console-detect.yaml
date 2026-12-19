@@ -1,0 +1,86 @@
+# Zimbra Administration Console web interface detection (no CVE)
+#
+# The Zimbra Collaboration administration console is served under /zimbraAdmin/ (HTTPS port 7071 by default).
+#
+# Detection (QoD 70, read-only): GET /zimbraAdmin/ must return HTTP 200 with "<title>Zimbra Administration" and "appContextPath". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_zimbra_admin_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 407ff3e0-7ebe-4e4a-8215-2f42cd91cc3f
+name: "Zimbra Administration Console web interface detection"
+description: |
+  Detects the Zimbra Collaboration administration console, normally listening on HTTPS port 7071.
+
+  This check requests /zimbraAdmin/ and reports the product when the reply is HTTP 200 and carries "<title>Zimbra Administration" and "appContextPath", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["zimbra", "admin-console", "detection"]
+services: [http, https]
+ports: [7071]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/zimbraAdmin/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Zimbra Administration") && b.contains("appContextPath") && ctl.status > 0 && !(c.contains("<title>Zimbra Administration")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zimbra Administration Console web interface detection"
+        description: "/zimbraAdmin/ returned the Zimbra Administration console page, while a random absent path did not: the product is reachable."
+        remediation: "Do not expose the administration console (port 7071) to untrusted networks; restrict it to administrators and keep Zimbra patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /zimbraAdmin/ returned HTTP 200 with the Zimbra Administration console markers; a random absent path did not"
+      stop: true

@@ -1833,6 +1833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfortable-mexican-sofa-default-credentials-mock
 - comfortable-mexican-sofa/comfy-default-credentials
 
+## comfortable-mexican-sofa-detect-mock
+- comfortable-mexican-sofa/comfortable-mexican-sofa-detect
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -10739,6 +10742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-webserv-mock
 - wago/wago-webserv-default-credentials
 
+## wampserver-detect-mock
+- wampserver/wampserver-detect
+
 ## wampserver-mock
 - wampserver/CVE-2010-0700
 
@@ -11043,6 +11049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-cart-templatefile-traversal-mock
 - whmcs/whmcs-cart-templatefile-traversal
 
+## whmcs-detect-mock
+- whmcs/whmcs-detect
+
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
@@ -11103,6 +11112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login
+
+## wisegiga-nas-detect-mock
+- wisegiga-nas/wisegiga-nas-detect
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
@@ -12096,6 +12108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
 
+## zimbra-admin-console-detect-mock
+- zimbra/zimbra-admin-console-detect
+
 ## zimbra-mock
 - zimbra/CVE-2024-45519
 
@@ -12113,6 +12128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
+
+## znc-web-detect-mock
+- znc/znc-web-detect
 
 ## zoneminder-5367-mock
 - zoneminder/CVE-2017-5367

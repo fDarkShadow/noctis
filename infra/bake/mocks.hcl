@@ -595,6 +595,7 @@ group "default" {
     "comersus-0681-mock",
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
+    "comfortable-mexican-sofa-detect-mock",
     "comicshout-mock",
     "communigate-detect-mock",
     "community-cms-mock",
@@ -3487,6 +3488,7 @@ group "default" {
     "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
+    "wampserver-detect-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -3587,6 +3589,7 @@ group "default" {
     "whd-mock",
     "whizzy-cms-index-traversal-mock",
     "whmcs-cart-templatefile-traversal-mock",
+    "whmcs-detect-mock",
     "whmcs-dl-mock",
     "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
@@ -3607,6 +3610,7 @@ group "default" {
     "wing-ftp-web-detect-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
+    "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
     "wodwebserver-mock",
@@ -3933,12 +3937,14 @@ group "default" {
     "zimbra-7091-mock",
     "zimbra-9621-mock",
     "zimbra-9670-mock",
+    "zimbra-admin-console-detect-mock",
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zksoftware-webserver-mock",
     "zml-cgi-mock",
+    "znc-web-detect-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zookeeper-mock",
@@ -9264,6 +9270,15 @@ target "comfortable-mexican-sofa-default-credentials-mock" {
   context    = "../docker/comfortable-mexican-sofa-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comfortable-mexican-sofa-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comfortable-mexican-sofa-detect-mock" {
+  name       = "comfortable-mexican-sofa-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfortable-mexican-sofa-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfortable-mexican-sofa-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35096,6 +35111,15 @@ target "wago-webserv-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wampserver-detect-mock" {
+  name       = "wampserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wampserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wampserver-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wampserver-mock" {
   name       = "wampserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35996,6 +36020,15 @@ target "whmcs-cart-templatefile-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "whmcs-detect-mock" {
+  name       = "whmcs-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "whmcs-dl-mock" {
   name       = "whmcs-dl-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36172,6 +36205,15 @@ target "winsatan-ftp-mock" {
   context    = "../docker/winsatan-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winsatan-ftp-mock:${variant}"]
+}
+
+target "wisegiga-nas-detect-mock" {
+  name       = "wisegiga-nas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisegiga-nas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisegiga-nas-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "wisegiga-nas-mock" {
@@ -39106,6 +39148,15 @@ target "zimbra-9670-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zimbra-admin-console-detect-mock" {
+  name       = "zimbra-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-admin-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zimbra-mock" {
   name       = "zimbra-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39156,6 +39207,15 @@ target "zml-cgi-mock" {
   context    = "../docker/zml-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zml-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "znc-web-detect-mock" {
+  name       = "znc-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/znc-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/znc-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
