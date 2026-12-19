@@ -10749,6 +10749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## upnp-ssdp-detect-mock
+- upnp/upnp-ssdp-udp-detect
+
 ## uptime-firsttime-mock
 - uptime/uptime-firsttimelogin-auth-bypass
 

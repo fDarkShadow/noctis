@@ -3710,6 +3710,7 @@
   "upb/upb-chat-send-css-xss.yaml": "0269cc63fa8497d5808cab3368768bfc0e119bb6e55aa46e2c739b4eaf9b67a8",
   "upb/upb-users-dat-disclosure.yaml": "441e6eb464a140e03d5595e8962fb5e518aade85923bdb92592ca51891ae1365",
   "upb/upb-viewforum-xss-path-disclosure.yaml": "3abf91c7b1a532b659503da7e4906e2355b0346f855bc5be93b051d3b98f05d3",
+  "upnp/upnp-ssdp-udp-detect.yaml": "d1db7f43a5f7b75f2d1c9ec762f370635aa873e7b287466dcba1ca22d79549be",
   "uptime/uptime-firsttimelogin-auth-bypass.yaml": "7757cf2c6d35d99da402b9dd235c9506a37154abfaf34c73b5ab2d08936c65d7",
   "urcs/urcs-server-backdoor.yaml": "114445f856caf4ec71931e33ac96ae6ded1ab82dee28a6f8dbf62a66c41d035e",
   "user-friendly-svn/CVE-2014-4719.yaml": "278b4a450f1b688f48837cfbb2514afb23e7a99355dc44129d18ed8b0f632660",
