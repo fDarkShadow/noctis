@@ -3096,6 +3096,7 @@ group "default" {
     "sophos-utm-blocked-xss-mock",
     "sophos-web-appliance-detect-mock",
     "sophos-web-appliance-mock",
+    "sophos-xg-firewall-admin-detect-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -31581,6 +31582,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-xg-firewall-admin-detect-mock" {
+  name       = "sophos-xg-firewall-admin-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-xg-firewall-admin-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-xg-firewall-admin-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

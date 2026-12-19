@@ -9530,6 +9530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
 
+## sophos-xg-firewall-admin-detect-mock
+- sophos-xg/sophos-xg-firewall-admin-detect
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
