@@ -4773,6 +4773,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2023-4007
 - phpmyfaq/CVE-2023-5863
 - phpmyfaq/CVE-2023-5865
+- wordpress-accelerated-mobile-pages/CVE-2021-23150
+- wordpress-ad-inserter/CVE-2019-15323
+- wordpress-ad-inserter/CVE-2023-4668
+- wordpress-addon-elements-for-elementor-page-builder/CVE-2021-24259
+- wordpress-advanced-cf7-db/CVE-2019-13571
+- wordpress-advanced-database-cleaner/CVE-2021-24141
+- wordpress-advanced-nocaptcha-recaptcha/CVE-2022-2184
+- wordpress-ajax-search-for-woocommerce/CVE-2022-1469
+- wordpress-all-in-one-seo-pack/CVE-2021-25037
+- wordpress-aryo-activity-log/CVE-2022-27858
+- wordpress-autoptimize/CVE-2020-24948
+- wordpress-backup-backup/CVE-2023-6553
+- wordpress-better-font-awesome/CVE-2022-4512
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
