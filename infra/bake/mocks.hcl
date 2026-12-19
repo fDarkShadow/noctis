@@ -1746,6 +1746,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limesurvey-detect-mock",
     "limewire-mock",
     "limny-5343-mock",
     "limny-mock",
@@ -3487,6 +3488,7 @@ group "default" {
     "wago-plc-detect-mock",
     "wago-telnet-mock",
     "wago-webserv-mock",
+    "wampserver-detect-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -3932,6 +3934,7 @@ group "default" {
     "zimbra-7091-mock",
     "zimbra-9621-mock",
     "zimbra-9670-mock",
+    "zimbra-admin-console-detect-mock",
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
@@ -19541,6 +19544,15 @@ target "limbo-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "limesurvey-detect-mock" {
+  name       = "limesurvey-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limesurvey-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limesurvey-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "limewire-mock" {
   name       = "limewire-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35095,6 +35107,15 @@ target "wago-webserv-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wampserver-detect-mock" {
+  name       = "wampserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wampserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wampserver-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wampserver-mock" {
   name       = "wampserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39093,6 +39114,15 @@ target "zimbra-9670-mock" {
   context    = "../docker/zimbra-9670-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-9670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zimbra-admin-console-detect-mock" {
+  name       = "zimbra-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-admin-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

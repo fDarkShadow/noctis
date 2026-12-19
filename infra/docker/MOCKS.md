@@ -5384,6 +5384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
 
+## limesurvey-detect-mock
+- limesurvey/limesurvey-detect
+
 ## limewire-mock
 - limewire/limewire-gnutella-res-file-access
 
@@ -10739,6 +10742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-webserv-mock
 - wago/wago-webserv-default-credentials
 
+## wampserver-detect-mock
+- wampserver/wampserver-detect
+
 ## wampserver-mock
 - wampserver/CVE-2010-0700
 
@@ -12092,6 +12098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
+
+## zimbra-admin-console-detect-mock
+- zimbra/zimbra-admin-console-detect
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
