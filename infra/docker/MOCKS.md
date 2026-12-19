@@ -4934,6 +4934,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2023-41274
 - qnap-qts/CVE-2023-41275
 - qnap-qts/CVE-2023-41276
+- splunk/CVE-2014-8302
+- splunk/CVE-2014-8303
+- splunk/CVE-2015-7604
+- splunk/CVE-2016-10126
+- splunk/CVE-2016-4856
+- splunk/CVE-2016-4857
+- splunk/CVE-2016-4858
+- splunk/CVE-2016-4859
+- splunk/CVE-2017-5607
+- splunk/CVE-2017-5880
 - webmin/CVE-2009-4568
 - webmin/CVE-2011-1937
 - webmin/CVE-2014-0339
