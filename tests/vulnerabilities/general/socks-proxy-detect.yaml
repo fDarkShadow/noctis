@@ -1,0 +1,154 @@
+# SOCKS proxy server reachable
+#
+# A SOCKS4 or SOCKS5 server relays TCP connections for any client that is allowed to use it. Left reachable (and above
+# all without authentication) it can be used to pivot into the network behind it or to hide the origin of traffic.
+#
+# Detection (QoD 70): two short exchanges on the port.
+#   SOCKS4: a BIND request (version 4, command 2, port 65535, address 10.10.10.10, user "root"); a SOCKS4 server
+#           answers 8 bytes starting with 00 and a status 90..93 (granted / rejected / ident failures).
+#   SOCKS5: the method negotiation (version 5, methods none/GSSAPI/password); a SOCKS5 server answers 05 followed by
+#           the chosen method (00, 01, 02) or ff when none is acceptable. When "no authentication" is chosen, a
+#           BIND request follows to read the external address of the proxy.
+# No connection is made through the proxy to any other host.
+#
+# Ported from OpenVAS/Greenbone NASL socks.nasl (GPL-2.0-only).
+uid: 4fd92cd5-8d1f-46a7-96b0-8a55a4be8310
+name: "SOCKS proxy server running"
+description: |
+  Detects a SOCKS4 or SOCKS5 proxy server and reports its version and, for SOCKS5, the authentication method it
+  prefers.
+
+  The test sends a SOCKS4 BIND request and a SOCKS5 method negotiation and reports the service when the reply has the
+  SOCKS4 shape (8 bytes, a zero byte then a status between 90 and 93) or the SOCKS5 shape (05 then the chosen method
+  00, 01, 02 or ff). A SOCKS5 server that selects "no authentication" also gets a BIND request so that its external
+  address can be reported. Nothing is relayed to another host; a BIND request only makes the proxy open a listening socket that is closed with the connection, and no setting is changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [socks, socks4, socks5, proxy, exposure]
+services: [socks, socks4, socks5]
+ports: [1080]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1928"
+  - "OpenVAS/Greenbone NASL socks.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-c4
+    action: set_var
+    var_name: c4
+    var_value: {connected: false}
+
+  - id: init-r4
+    action: set_var
+    var_name: r4
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-c5
+    action: set_var
+    var_name: c5
+    var_value: {connected: false}
+
+  - id: init-r5
+    action: set_var
+    var_name: r5
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-b5
+    action: set_var
+    var_name: b5
+    var_value: {responded: false, response_hex: ""}
+
+  # SOCKS4 BIND request: 04 02 ffff 0a0a0a0a "root" 00
+  - id: open4
+    action: tcp_open
+    handle: socks4
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c4
+
+  - id: ask4
+    action: tcp_send
+    handle: socks4
+    send_hex: "0402ffff0a0a0a0a726f6f7400"
+    condition: "c4.connected == true"
+    timeout_secs: 5
+    store_as: r4
+
+  - id: close4
+    action: tcp_close
+    handle: socks4
+
+  # SOCKS5 method negotiation: 05 03 00 01 02
+  - id: open5
+    action: tcp_open
+    handle: socks5
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: c5
+
+  - id: ask5
+    action: tcp_send
+    handle: socks5
+    send_hex: "0503000102"
+    condition: "c5.connected == true"
+    timeout_secs: 5
+    store_as: r5
+
+  # SOCKS5 BIND request (only when the server chose "no authentication"): 05 02 00 01 0a0a0a0a ffff
+  - id: bind5
+    action: tcp_send
+    handle: socks5
+    send_hex: "050200010a0a0a0affff"
+    condition: "r5.responded == true && ereg(\"^0500\", r5.response_hex)"
+    timeout_secs: 5
+    store_as: b5
+
+  - id: close5
+    action: tcp_close
+    handle: socks5
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h4 = if type_of(r4.response_hex) == "string" { r4.response_hex } else { "" };
+      let h5 = if type_of(r5.response_hex) == "string" { r5.response_hex } else { "" };
+      let hb = if type_of(b5.response_hex) == "string" { b5.response_hex } else { "" };
+      let is4 = ereg("^00(5a|5b|5c|5d)[0-9a-f]{12}$", h4);
+      let is5 = ereg("^05(00|01|02|ff)$", h5);
+      let text = "";
+      if is4 {
+        text = "SOCKS4 server (reply code " + u8(substr(h4, 2, 3)) + ")";
+        if ereg("^005a", h4) {
+          text += ", external address " + u8(substr(h4, 8, 9)) + "." + u8(substr(h4, 10, 11)) + "." + u8(substr(h4, 12, 13)) + "." + u8(substr(h4, 14, 15));
+        }
+      }
+      if is5 {
+        let m = u8(substr(h5, 2, 3));
+        let auth = if m == 0 { "no authentication" } else if m == 1 { "GSSAPI authentication" } else if m == 2 { "username/password authentication" } else { "no acceptable standard method" };
+        if text != "" { text += "; " }
+        text += "SOCKS5 server (" + auth + ")";
+        if ereg("^05000001[0-9a-f]{12}", hb) {
+          text += ", external address " + u8(substr(hb, 8, 9)) + "." + u8(substr(hb, 10, 11)) + "." + u8(substr(hb, 12, 13)) + "." + u8(substr(hb, 14, 15));
+        }
+      }
+      #{ ok: is4 || is5, text: text }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "SOCKS proxy server running"
+        description: "The port answered a SOCKS handshake: a SOCKS proxy server is reachable and can relay connections for clients it accepts."
+        remediation: "Restrict the SOCKS service to the clients that need it with a firewall, and require authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "port {{port}}: {{v.text}}"

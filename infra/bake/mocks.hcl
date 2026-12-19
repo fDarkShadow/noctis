@@ -2407,6 +2407,7 @@ group "default" {
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
+    "oracle-tnslsnr-detect-mock",
     "oracle-tnslsnr-no-password-mock",
     "oracle-web-admin-mock",
     "oracle-web-listener-mock",
@@ -3113,6 +3114,7 @@ group "default" {
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
+    "socks-proxy-detect-mock",
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
@@ -3943,6 +3945,7 @@ group "default" {
     "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xdmcp-detect-mock",
     "xedus-1645-mock",
     "xedus-mock",
     "xenforo-detect-mock",
@@ -25550,6 +25553,14 @@ target "oracle-sjs-3514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-tnslsnr-detect-mock" {
+  name       = "oracle-tnslsnr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-tnslsnr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-tnslsnr-detect-mock:${variant}"]
+}
+
 target "oracle-tnslsnr-no-password-mock" {
   name       = "oracle-tnslsnr-no-password-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31835,6 +31846,15 @@ target "soappy-3242-mock" {
   context    = "../docker/soappy-3242-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soappy-3242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "socks-proxy-detect-mock" {
+  name       = "socks-proxy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/socks-proxy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/socks-proxy-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39280,6 +39300,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xdmcp-detect-mock" {
+  name       = "xdmcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xdmcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xdmcp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

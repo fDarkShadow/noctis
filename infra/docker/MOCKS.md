@@ -7404,6 +7404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-sjs-3514-mock
 - oracle-iplanet/CVE-2010-3514
 
+## oracle-tnslsnr-detect-mock
+- oracle-tnslsnr/oracle-tnslsnr-detect
+
 ## oracle-tnslsnr-no-password-mock
 - oracle-tnslsnr/oracle-tnslsnr-no-password
 
@@ -9578,6 +9581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
+
+## socks-proxy-detect-mock
+- general/socks-proxy-detect
 
 ## sockso-mock
 - sockso/CVE-2012-10061
@@ -12114,6 +12120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xclassified-mock
 - xclassified/CVE-2014-4741
+
+## xdmcp-detect-mock
+- xdmcp/xdmcp-detect
 
 ## xedus-1645-mock
 - xedus/CVE-2004-1645
