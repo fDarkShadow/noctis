@@ -5143,6 +5143,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2023-5864
 - phpmyfaq/CVE-2023-5865
 - phpmyfaq/CVE-2023-5866
+- phpmyfaq/CVE-2023-5867
+- phpmyfaq/CVE-2023-6889
+- phpmyfaq/CVE-2023-6890
+- phpmyfaq/CVE-2024-22202
+- phpmyfaq/CVE-2024-22208
+- phpmyfaq/CVE-2024-24574
+- phpmyfaq/CVE-2024-55889
+- phpmyfaq/CVE-2024-56199
+- phpmyfaq/CVE-2025-62519
+- phpmyfaq/CVE-2025-68951
+- phpmyfaq/CVE-2025-69200
 - piwigo/CVE-2016-10083
 - piwigo/CVE-2016-10084
 - piwigo/CVE-2016-10085
