@@ -4773,6 +4773,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2023-4007
 - phpmyfaq/CVE-2023-5863
 - phpmyfaq/CVE-2023-5865
+- qnap-qts/CVE-2023-23355
+- qnap-qts/CVE-2023-23362
+- qnap-qts/CVE-2023-23363
+- qnap-qts/CVE-2023-23367
+- qnap-qts/CVE-2023-23368
+- qnap-qts/CVE-2023-23372
+- qnap-qts/CVE-2023-32968
+- qnap-qts/CVE-2023-32969
+- qnap-qts/CVE-2023-32970
+- qnap-qts/CVE-2023-32971
+- qnap-qts/CVE-2023-32972
+- qnap-qts/CVE-2023-32973
+- qnap-qts/CVE-2023-32974
+- qnap-qts/CVE-2023-32975
+- qnap-qts/CVE-2023-34971
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
