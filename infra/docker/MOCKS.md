@@ -5337,6 +5337,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-by-rank-math/CVE-2024-2536
 - wordpress-seo-by-rank-math/CVE-2024-9161
 - wordpress-seo-by-rank-math/CVE-2024-9314
+- wordpress-tablepress/CVE-2017-10889
+- wordpress-tablepress/CVE-2024-23825
+- wordpress-tablepress/CVE-2024-4354
+- wordpress-tablepress/CVE-2024-9595
 - wordpress-ultimate-member/CVE-2018-0585
 - wordpress-ultimate-member/CVE-2018-13136
 - wordpress-ultimate-member/CVE-2018-17866
@@ -5362,6 +5366,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24436
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
+- wordpress-wordpress-popular-posts/CVE-2021-20746
+- wordpress-wordpress-popular-posts/CVE-2021-36872
+- wordpress-wordpress-popular-posts/CVE-2021-42362
+- wordpress-wordpress-popular-posts/CVE-2022-43468
+- wordpress-wordpress-popular-posts/CVE-2023-45607
 - wordpress-wp-all-import/CVE-2018-20978
 - wordpress-wp-all-import/CVE-2022-2268
 - wordpress-wp-all-import/CVE-2022-2711
@@ -5448,6 +5457,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-3210
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
+- wordpress-wps-hide-login/CVE-2019-15823
+- wordpress-wps-hide-login/CVE-2019-15824
+- wordpress-wps-hide-login/CVE-2019-15825
+- wordpress-wps-hide-login/CVE-2019-15826
+- wordpress-wps-hide-login/CVE-2021-24917
+- wordpress-wps-hide-login/CVE-2021-3332
 - wordpress/CVE-2014-6412
 - wordpress/CVE-2016-9263
 - wordpress/CVE-2017-1000600
