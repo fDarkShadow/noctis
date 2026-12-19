@@ -1,0 +1,94 @@
+# Sun/Oracle Integrated Lights Out Manager (ILOM) web interface detection (no CVE)
+#
+# The embedded web server of the Sun/Oracle Integrated Lights Out Manager (service processor of Sun and Oracle servers)
+# identifies itself as Sun-ILOM-Web-Server or Oracle-ILOM-Web-Server in the Server response header.
+#
+# Detection (QoD 70, read-only): GET / must answer with a Server header starting with Sun-ILOM-Web-Server or
+# Oracle-ILOM-Web-Server. When it does, GET /about/frame-content.asp is requested once to read the firmware version
+# from its "Version x.y.z" line (the version is evidence only). Nothing is sent but these GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_sun_oracle_ilo_detect.nasl (GPL-2.0-only);
+# improvements: HTTPS is covered too and the version is read over the same HTTP client.
+uid: 62da2a63-44b6-40a1-bc4a-4108463a0a03
+name: "Sun/Oracle Integrated Lights Out Manager web interface detection"
+description: |
+  Detects the web interface of a Sun or Oracle Integrated Lights Out Manager (ILOM) service processor exposed over
+  HTTP or HTTPS.
+
+  This check requests / and reports the product when the Server response header names the Sun or Oracle ILOM web
+  server. It then reads the firmware version from the about page when one is shown. Nothing is written or changed on
+  the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["oracle", "sun", "ilom", "service-processor", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-about
+    action: set_var
+    var_name: about
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: header
+    action: script
+    store_as: hdr
+    code: |
+      let s = if type_of(r.headers) == "map" && r.headers.contains("server") { r.headers["server"] } else { "" };
+      #{ ok: r.status > 0 && ereg("(?i)^(Sun|Oracle)-ILOM-Web-Server", s), banner: s }
+
+  - id: probe-about
+    action: http_request
+    method: GET
+    path: "/about/frame-content.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: about
+    condition: "hdr.ok"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = hdr.banner;
+      let ver = "unknown";
+      if about.status == 200 && type_of(about.body) == "string" {
+        let m = eregmatch("Version ([^<]+)</div>", about.body);
+        if m.len() >= 2 { ver = m[1]; }
+      }
+      #{ ok: hdr.ok, version: ver, banner: s }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sun/Oracle Integrated Lights Out Manager web interface detection"
+        description: "The Server header of the web server identifies it as the Sun/Oracle ILOM web server (firmware version: {{v.version}})."
+        remediation: "Keep the service processor on a dedicated management network, restrict access to its web interface and keep its firmware updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{v.banner}}; firmware version {{v.version}}"
+      stop: true

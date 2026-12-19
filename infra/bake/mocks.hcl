@@ -2365,6 +2365,7 @@ group "default" {
     "oracle-forms-mock",
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
+    "oracle-ilom-web-detect-mock",
     "oracle-iplanet-mock",
     "oracle-isqlplus-xss-mock",
     "oracle-jsp-mock",
@@ -3846,6 +3847,7 @@ group "default" {
     "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
+    "wso2-carbon-detect-mock",
     "wu-imapd-1782-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -25096,6 +25098,15 @@ target "oracle-idm-forgotpassword-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-ilom-web-detect-mock" {
+  name       = "oracle-ilom-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-ilom-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-ilom-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-iplanet-mock" {
   name       = "oracle-iplanet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38343,6 +38354,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-carbon-detect-mock" {
+  name       = "wso2-carbon-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-carbon-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-carbon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
