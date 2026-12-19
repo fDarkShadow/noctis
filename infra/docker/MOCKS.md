@@ -6924,7 +6924,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql-enterprise-monitor/mysql-enterprise-monitor-detect
 
 ## mysql-mock
+- mysql/CVE-2010-1848
+- mysql/CVE-2010-1849
+- mysql/CVE-2010-1850
+- mysql/CVE-2010-3677
+- mysql/CVE-2010-3682
+- mysql/CVE-2010-3833
+- mysql/CVE-2010-3836
+- mysql/CVE-2010-3837
+- mysql/CVE-2010-3838
 - mysql/CVE-2012-2122
+- mysql/CVE-2012-2749
+- mysql/CVE-2012-3163
+- mysql/CVE-2012-5612
 - mysql/CVE-2017-3599
 - scrutinizer/CVE-2012-3951
 
