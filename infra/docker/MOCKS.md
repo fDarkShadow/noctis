@@ -4192,8 +4192,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0493
 - apache-httpd/CVE-2004-0748
 - apache-httpd/CVE-2008-2364
+- apache-traffic-server/CVE-2010-2952
+- apache-traffic-server/CVE-2012-0256
+- apache-traffic-server/CVE-2014-10022
+- apache-traffic-server/CVE-2014-3624
+- couchdb/CVE-2010-0009
+- couchdb/CVE-2010-2234
+- couchdb/CVE-2010-3854
+- couchdb/CVE-2012-5641
 - general/http-server-banner
 - myserver/CVE-2008-5160
+- xerver/CVE-2009-3544
+- xerver/CVE-2009-4086
+- xerver/CVE-2009-4657
+- xerver/CVE-2009-4658
+- zope/CVE-2008-5102
+- zope/CVE-2010-1104
+- zope/CVE-2010-3198
 
 ## http-trace-mock
 - general/http-trace-enabled
