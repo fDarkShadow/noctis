@@ -4002,6 +4002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
 
+## hp-ilo-http-detect-mock
+- hp-ilo/hp-ilo-http-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 

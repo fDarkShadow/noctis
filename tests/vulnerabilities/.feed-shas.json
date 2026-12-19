@@ -1446,6 +1446,7 @@
   "hotex-billing-manager/CVE-2015-2781.yaml": "6f1e8aeb63981c89870cd314ff47b7ec0c878d5a99b16c73c8d1a0c6c5e68d73",
   "hp-data-protector/CVE-2016-2004.yaml": "49f3e59cf3226798283c8d4e8c920d9e93b742dbcaf25d7c9e1ad8fe14268a77",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
+  "hp-ilo/hp-ilo-http-detect.yaml": "b6adc0f2a485d52dbe79cc47b58074dc0b1b4d736b0a23ca04a010d9de4e1556",
   "hp-ip-console-switch/default-credentials.yaml": "3028f1f2067421a5cfac50a0fd578be86ac2539163092f457e791e2d2cb18bc2",
   "hp-mpa/hp-managed-printing-admin-multi.yaml": "87f257694de15885e28c7fc1fb241c89baddc59cd56a5324f163aec151a1db45",
   "hp-ovpi/CVE-2011-0276.yaml": "8ff670082957156c2fe0f5e062965c44ed1a7b209a3d7f9a8fad3efaa1e663d2",
