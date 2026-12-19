@@ -3339,6 +3339,7 @@ group "default" {
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
     "trend-iwsva-detect-mock",
+    "trend-micro-imss-console-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trend-scanmail-databases-mock",
@@ -33769,6 +33770,15 @@ target "trend-iwsva-detect-mock" {
   context    = "../docker/trend-iwsva-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-iwsva-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-imss-console-mock" {
+  name       = "trend-micro-imss-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-imss-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-imss-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
