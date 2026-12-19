@@ -1249,6 +1249,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "hcl-domino-detect-mock",
+    "healthd-detect-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
@@ -15145,6 +15146,15 @@ target "hcl-domino-detect-mock" {
   context    = "../docker/hcl-domino-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hcl-domino-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "healthd-detect-mock" {
+  name       = "healthd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/healthd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/healthd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

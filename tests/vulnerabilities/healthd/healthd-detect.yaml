@@ -1,0 +1,94 @@
+# FreeBSD Health Daemon (HealthD) reachable
+#
+# HealthD is a small hardware-monitoring daemon that listens on TCP 1281 and answers every unknown command with a
+# fixed error line. It exposes machine sensor data and should only be reachable from the monitoring hosts.
+#
+# Detection (QoD 70, read-only): send the arbitrary word "foobar" and require the reply "ERROR: Unsupported command".
+# A second request ("VER d") reads the version string when the daemon provides one. Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL healthd_detect.nasl (GPL-2.0-only).
+uid: 5d0e7f0c-2b44-4a8e-9c3f-0b6a1d2e7c91
+name: "FreeBSD Health Daemon (HealthD) running"
+description: |
+  Detects a FreeBSD Health Daemon (HealthD) listening on TCP 1281.
+
+  The test connects, sends an arbitrary command and reports the service when the reply is the daemon's "ERROR:
+  Unsupported command" line. It then asks for the version and adds the reply to the evidence when it is not an error.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [healthd, freebsd, monitoring, exposure]
+services: [healthd]
+ports: [1281]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL healthd_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: hd
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: hd
+    send: "foobar"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {responded: false, response: ""}
+
+  - id: ask-version
+    action: tcp_send
+    handle: hd
+    send: "VER d"
+    condition: "type_of(reply.response) == \"string\" && reply.response.contains(\"ERROR: Unsupported command\")"
+    timeout_secs: 3
+    store_as: ver
+
+  - id: close
+    action: tcp_close
+    handle: hd
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(reply.response) == "string" { reply.response } else { "" };
+      let w = if type_of(ver.response) == "string" { ver.response } else { "" };
+      let version = if w != "" && !w.contains("ERROR: Unsupported command") { w } else { "" };
+      #{ ok: reply.responded == true && r.contains("ERROR: Unsupported command"), version: version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "FreeBSD Health Daemon (HealthD) running"
+        description: "The port answered an unknown command with the HealthD error line \"ERROR: Unsupported command\": a FreeBSD Health Daemon is reachable and exposes hardware monitoring data."
+        remediation: "Restrict TCP port 1281 to the monitoring hosts that need it, with a firewall or the daemon's access settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply on port {{port}}: {{reply.response}} version reply: {{v.version}}"

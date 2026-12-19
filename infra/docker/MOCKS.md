@@ -3864,6 +3864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hcl-domino-detect-mock
 - lotus-domino/hcl-domino-http-detect
 
+## healthd-detect-mock
+- healthd/healthd-detect
+
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
