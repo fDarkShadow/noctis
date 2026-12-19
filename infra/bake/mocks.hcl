@@ -3989,6 +3989,7 @@ group "default" {
     "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
     "xmpp-detect-mock",
+    "xmpp-starttls-detect-mock",
     "xoda-mock",
     "xoops-2756-mock",
     "xoops-3822-mock",
@@ -39714,6 +39715,15 @@ target "xmpp-detect-mock" {
   context    = "../docker/xmpp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xmpp-detect-mock:${variant}"]
+}
+
+target "xmpp-starttls-detect-mock" {
+  name       = "xmpp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xmpp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xmpp-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xoda-mock" {

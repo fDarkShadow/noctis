@@ -1,0 +1,106 @@
+# XMPP server supports STARTTLS
+#
+# An XMPP server that implements RFC 6120 section 5 answers a <starttls/> request with <proceed/> and then expects a TLS
+# handshake on the same connection. Clients and scanners use this to tell the XMPP services (client-to-server on 5222,
+# server-to-server on 5269) that can be protected from those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): open a stream with the jabber:client namespace and, when the server rejects it with a
+# stream error (a server-to-server port), again with jabber:server. Then send <starttls/> and require <proceed/>. The
+# connection is closed right after; no TLS handshake is started and no stanza is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_xmpp.nasl (GPL-2.0-only); improvement: <proceed/> must be the
+# answer to our <starttls/> and the stream must not have been rejected, and each namespace is tried only where the
+# server accepts it.
+uid: 90404be1-f3d8-499f-b37d-012e76a06916
+name: "XMPP server supports STARTTLS"
+description: |
+  Detects an XMPP server (client-to-server or server-to-server) that supports upgrading the connection to TLS with
+  the STARTTLS extension.
+
+  The test opens an XMPP stream with the jabber:client namespace and, if the server answers with a stream error,
+  repeats it with the jabber:server namespace. When the stream is accepted it sends one <starttls/> request and reports
+  the service when the reply is <proceed/>. The connection is closed without starting a TLS handshake. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [xmpp, jabber, starttls, tls, exposure]
+services: [xmpp-client, xmpp-server]
+ports: [5222, 5269]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6120#section-5"
+  - "OpenVAS/Greenbone NASL gb_starttls_xmpp.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: "", responses: []}
+
+  - id: probe-client
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    line_ending: ""
+    timeout_secs: 6
+    commands:
+      - "<stream:stream xmlns='jabber:client' xmlns:stream='http://etherx.jabber.org/streams' version='1.0' to='{{target_host}}'>"
+      - "<starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>"
+    store_as: c
+
+  - id: gate
+    action: script
+    store_as: g
+    code: |
+      let r = if c.responses.len() > 0 { c.responses[0] } else { "" };
+      #{ need_server: c.connected == true && ereg("stream:error", r) }
+
+  - id: init-s
+    action: set_var
+    var_name: s
+    var_value: {connected: false, banner: "", responses: []}
+
+  - id: probe-server
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    line_ending: ""
+    timeout_secs: 6
+    condition: "g.need_server"
+    commands:
+      - "<stream:stream xmlns='jabber:server' xmlns:stream='http://etherx.jabber.org/streams' version='1.0' to='{{target_host}}'>"
+      - "<starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>"
+    store_as: s
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let ok = false;
+      let ns = "";
+      for p in [#{ n: "jabber:client", r: c }, #{ n: "jabber:server", r: s }] {
+        let h = if p.r.responses.len() > 0 { p.r.responses[0] } else { "" };
+        let t = if p.r.responses.len() > 1 { p.r.responses[1] } else { "" };
+        if !ok && p.r.connected == true && ereg("<stream:stream", h) && !ereg("stream:error", h) && ereg("^<proceed", t) {
+          ok = true;
+          ns = p.n;
+        }
+      }
+      #{ ok: ok, ns: ns }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "XMPP server supports STARTTLS"
+        description: "The XMPP server accepted a stream and answered the <starttls/> request with <proceed/>: connections can be upgraded to TLS."
+        remediation: "No action needed for the capability itself; require STARTTLS (or use direct TLS on port 5223) for client and server connections."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STARTTLS accepted on port {{port}} ({{v.ns}} stream)"
