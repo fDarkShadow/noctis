@@ -3954,6 +3954,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
+    "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
@@ -39373,6 +39374,14 @@ target "xoops-myheader-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xot-detect-mock" {
+  name       = "xot-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xot-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xot-detect-mock:${variant}"]
 }
 
 target "xplode-search-xss-mock" {
