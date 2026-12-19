@@ -9220,6 +9220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shopzilla-search-xss-mock
 - shopzilla/shopzilla-search-xss
 
+## shttp-detect-mock
+- general/shttp-detect
+
 ## sicunet-lfi-mock
 - sicunet-access-controller/sicunet-access-controller-file-read
 
