@@ -3211,6 +3211,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "symfony-detect-mock",
     "symphony-retrieve-password-mock",
     "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-detect-mock",
@@ -32664,6 +32665,15 @@ target "symantec-web-security-mock" {
   context    = "../docker/symantec-web-security-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-web-security-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symfony-detect-mock" {
+  name       = "symfony-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symfony-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symfony-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
