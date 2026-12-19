@@ -1,0 +1,10 @@
+---
+- name: "wowza-engine-manager-web-detect — Wowza Streaming Engine Manager web interface detection"
+  hosts: wsm_detect
+  gather_facts: false
+  vars:
+    cve_id: "wowza-engine-manager-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wowza-streaming-engine/wowza-engine-manager-web-detect.yaml"
+  roles:
+    - common_docker
