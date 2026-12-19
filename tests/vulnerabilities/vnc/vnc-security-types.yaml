@@ -1,0 +1,113 @@
+# VNC (RFB) supported security types detection (no CVE)
+#
+# After the ProtocolVersion exchange a VNC server announces which security types it accepts: "None" (no password),
+# "VNC authentication" (DES challenge, weak password hashing), vendor types (Tight, Ultra, RA2) or TLS wrappers. The list
+# shows how the desktop is protected and which clients can connect, so it is useful inventory and flags "None" servers.
+#
+# Detection (QoD 70, read-only): read the server greeting "RFB xxx.yyy", send it back unchanged as the client version
+# and read the security types: a 4-byte type for RFB 3.3 to 3.6, a count followed by the types from RFB 3.7. The service
+# is reported when the greeting is a well-formed RFB version of major version 3 or more and at least one type is
+# announced. The connection is closed right after, no security type is selected and no authentication is attempted.
+#
+# Ported from OpenVAS/Greenbone NASL vnc_security_types.nasl (GPL-2.0-only).
+# Differences: types are matched on the hex of the reply, and a server that rejects the connection (count 0) is not reported.
+uid: 93963995-14fd-43ee-812f-5a009252ffca
+name: "VNC supported security types detection"
+description: |
+  Lists the security types announced by a VNC (RFB) server.
+
+  The test reads the RFB greeting, echoes the same protocol version back and reads the security types the server
+  offers (None, VNC authentication, Tight, Ultra, RA2, TLS and others). The finding reports the types seen. The
+  connection is closed without choosing a type or authenticating, so no session is opened.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vnc, rfb, security-types, detect]
+services: [vnc]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc6143#section-7.1.2"
+  - "OpenVAS/Greenbone NASL vnc_security_types.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-hello
+    action: set_var
+    var_name: hello
+    var_value: {connected: false, banner: "", banner_hex: ""}
+
+  - id: init-sec
+    action: set_var
+    var_name: sec
+    var_value: {sent: false, responded: false, response_hex: ""}
+
+  - id: hello
+    action: tcp_open
+    handle: vnc
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: hello
+
+  - id: types
+    action: tcp_send
+    handle: vnc
+    send_hex: "{{hello.banner_hex}}"
+    condition: "hello.connected && type_of(hello.banner) == \"string\" && substr(hello.banner, 0, 3) == \"RFB \""
+    timeout_secs: 5
+    store_as: sec
+
+  - id: close
+    action: tcp_close
+    handle: vnc
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(hello.banner) == "string" { hello.banner } else { "" };
+      let r = if type_of(sec.response_hex) == "string" { sec.response_hex } else { "" };
+      let names = #{"1": "None", "2": "VNC authentication", "5": "RA2", "6": "RA2ne", "16": "Tight", "17": "Ultra", "18": "TLS"};
+      let out = #{ ok: false, types: "" };
+      if strlen(b) >= 11 && substr(b, 0, 3) == "RFB " && substr(b, 7, 7) == "." {
+        let major = int(substr(b, 4, 6));
+        let minor = int(substr(b, 8, 10));
+        let list = [];
+        if major == 3 && minor >= 3 && minor < 7 {
+          if strlen(r) >= 8 { list.push(u32be(substr(r, 0, 7))); }
+        } else if major > 3 || minor >= 7 {
+          if strlen(r) >= 2 {
+            let n = u8(substr(r, 0, 1));
+            let i = 0;
+            while i < n && strlen(r) >= 4 + 2 * i {
+              list.push(u8(substr(r, 2 + 2 * i, 3 + 2 * i)));
+              i += 1;
+            }
+          }
+        }
+        let s = "";
+        for t in list {
+          if t > 0 {
+            let key = "" + t;
+            let name = if key in names { names[key] } else { "type " + key };
+            s = if s == "" { name } else { s + ", " + name };
+          }
+        }
+        if s != "" { out = #{ ok: true, types: s, version: substr(b, 4, 10) }; }
+      }
+      out
+
+  - id: report
+    action: match
+    source: v.types
+    pattern: ".+"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "VNC supported security types detection"
+        description: "The VNC server announced its supported RFB security types during the handshake."
+        remediation: "Do not offer the None type, prefer VNC over an SSH tunnel or VPN, and restrict the VNC port to trusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RFB {{v.version}} security types: {{v.types}}"

@@ -10921,6 +10921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## vnc-security-types-mock
+- vnc/vnc-security-types
+
 ## vnc-server-detect-mock
 - vnc/vnc-server-detect
 
