@@ -1832,6 +1832,7 @@
   "kaseya-vsa/CVE-2015-2863.yaml": "bb7b92ce14da068bf3aa291b8956ab3a55a514fa621f96b1e940eb157d7eec61",
   "kaseya-vsa/install-page-info-disclosure.yaml": "1e998ff20d6b13fa2b9a410ab183f90369d869caf075aeea9671ecf9b141dda7",
   "kayako/CVE-2004-1412.yaml": "96392ffd4552f82c96416363cafe6654d9bf941811b883d9d6c1546b110c88ff",
+  "kazaa/kazaa-morpheus-detect.yaml": "2174572ec4ffb0012b71a1d444dbe7f0e75eadbe7c87ec42548acca2f50affea",
   "kbpublisher/kbpublisher-sid-xss.yaml": "38a15751864ed47acae365d0ee2f6a5ba9959b40a2fbf3d77b1dec776e590ed6",
   "keene-dms/keene-kspx-xss.yaml": "e43747fce59583c6f6b7ac16050fc18fac0443edad9d88aed3a0f147d6964b8c",
   "kentico/CVE-2019-10068.yaml": "9a946be49108437942d049c1f26f1f7d232c19c448905b0f103034ac35418f17",
