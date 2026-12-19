@@ -1,0 +1,86 @@
+# Microsoft WSUS administration console detection (no CVE)
+#
+# The Windows Server Update Services (WSUS) administration web console serves a browser-settings error page under /WsusAdmin/ (usually on TCP 8530/8531) that identifies the product.
+#
+# Detection (QoD 70, read-only): GET /WsusAdmin/Errors/BrowserSettings.aspx must return HTTP 200 with "<title>Windows Server Update Services error</title>" and "href="/WsusAdmin/Common/Common.css"". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL microsoft_wsus_admin_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: bde0c50e-4683-47d3-bcb5-e6ac6f7798a7
+name: "Microsoft WSUS administration console detection"
+description: |
+  Detects the Microsoft Windows Server Update Services (WSUS) administration web console, which exposes an error page under /WsusAdmin/ that names the product. WSUS administration should be reachable only from management networks.
+
+  This check requests /WsusAdmin/Errors/BrowserSettings.aspx and reports the product when the reply is HTTP 200 and carries "<title>Windows Server Update Services error</title>" and "href="/WsusAdmin/Common/Common.css"", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wsus", "microsoft", "windows", "detection", "exposure"]
+services: [http, https]
+ports: [8530, 8531]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/WsusAdmin/Errors/BrowserSettings.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Windows Server Update Services error</title>") && b.contains("href=\"/WsusAdmin/Common/Common.css\"") && ctl.status > 0 && !(c.contains("<title>Windows Server Update Services error</title>")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft WSUS administration console detection"
+        description: "/WsusAdmin/Errors/BrowserSettings.aspx returned the WSUS administration console error page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the WSUS administration console (TCP 8530/8531) to management networks and keep the server patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /WsusAdmin/Errors/BrowserSettings.aspx returned HTTP 200 with the WSUS administration console error markers; a random absent path did not"
+      stop: true
