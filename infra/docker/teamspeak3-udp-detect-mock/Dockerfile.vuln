@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV TS3_MODE=vuln
+EXPOSE 9987/udp
+CMD ["python3", "/app/server.py"]

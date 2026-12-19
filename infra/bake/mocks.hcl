@@ -3292,6 +3292,7 @@ group "default" {
     "teampass-default-admin-mock",
     "teampass-downloadfile-mock",
     "teampass-mock",
+    "teamspeak3-udp-detect-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
@@ -33438,6 +33439,15 @@ target "teampass-mock" {
   context    = "../docker/teampass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teamspeak3-udp-detect-mock" {
+  name       = "teamspeak3-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teamspeak3-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teamspeak3-udp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
