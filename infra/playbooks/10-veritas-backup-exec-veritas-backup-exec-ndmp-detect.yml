@@ -1,0 +1,10 @@
+---
+- name: "veritas-backup-exec-ndmp-detect — Veritas Backup Exec Remote Agent detected (NDMP)"
+  hosts: veritas_backup_exec_ndmp_detect
+  gather_facts: false
+  vars:
+    cve_id: "veritas-backup-exec-ndmp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/veritas-backup-exec/veritas-backup-exec-ndmp-detect.yaml"
+  roles:
+    - common_docker

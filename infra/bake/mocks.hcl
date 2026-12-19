@@ -3527,6 +3527,7 @@ group "default" {
     "veeam-mock",
     "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
+    "veritas-backup-exec-ndmp-detect-mock",
     "verizon-fios-mock",
     "verizon-fios-router-detect-mock",
     "versa-concerto-mock",
@@ -35561,6 +35562,14 @@ target "verax-nms-1350-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/verax-nms-1350-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "veritas-backup-exec-ndmp-detect-mock" {
+  name       = "veritas-backup-exec-ndmp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/veritas-backup-exec-ndmp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/veritas-backup-exec-ndmp-detect-mock:${variant}"]
 }
 
 target "verizon-fios-mock" {
