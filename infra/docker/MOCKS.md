@@ -5423,7 +5423,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2024-55879
 - xwiki/CVE-2024-56158
 - xwiki/CVE-2025-29926
-- xwiki/CVE-2025-32968
 - xwiki/CVE-2025-32969
 - xwiki/CVE-2025-32971
 - xwiki/CVE-2025-32973
