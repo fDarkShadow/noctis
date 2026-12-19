@@ -2148,5 +2148,17 @@
   "CVE-2012-5666": {"primary":[],"secondary":[]},
   "CVE-2013-0201": {"primary":[],"secondary":[]},
   "CVE-2013-1850": {"primary":[],"secondary":[]},
-  "CVE-2013-1851": {"primary":[],"secondary":[]}
+  "CVE-2013-1851": {"primary":[],"secondary":[]},
+  "CVE-2007-6738": {"primary":[],"secondary":[]},
+  "CVE-2007-6736": {"primary":[],"secondary":[]},
+  "CVE-2008-7262": {"primary":[],"secondary":[]},
+  "CVE-2008-7263": {"primary":[],"secondary":[]},
+  "CVE-2009-5010": {"primary":[],"secondary":[]},
+  "CVE-2009-5011": {"primary":[],"secondary":[]},
+  "CVE-2009-4593": {"primary":[],"secondary":[]},
+  "CVE-2017-16892": {"primary":[7.5],"secondary":[]},
+  "CVE-2020-6835": {"primary":[9.8],"secondary":[]},
+  "CVE-2003-1327": {"primary":[],"secondary":[]},
+  "CVE-2004-0185": {"primary":[],"secondary":[]},
+  "CVE-2000-0573": {"primary":[],"secondary":[]}
 }

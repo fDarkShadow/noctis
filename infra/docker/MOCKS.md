@@ -907,12 +907,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-ftp-mock
 - 3com-nbx/CVE-2002-2300
+- bftpd/CVE-2009-4593
+- bftpd/CVE-2017-16892
+- bftpd/CVE-2020-6835
 - flash-ftp/CVE-2004-1783
 - ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
 - golden-ftp/CVE-2006-6576
 - guildftpd/CVE-2001-0767
 - microsoft-iis/CVE-2009-3023
+- pyftpdlib/CVE-2007-6736
+- pyftpdlib/CVE-2007-6738
+- pyftpdlib/CVE-2008-7262
+- pyftpdlib/CVE-2008-7263
+- pyftpdlib/CVE-2009-5010
+- pyftpdlib/CVE-2009-5011
 - sami-ftp/CVE-2008-5105
 - smallftpd/CVE-2004-0299
 - surgeftp/CVE-2010-1068
@@ -925,6 +934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
 - warftpd/CVE-2006-5789
+- wu-ftpd/CVE-2000-0573
+- wu-ftpd/CVE-2003-1327
+- wu-ftpd/CVE-2004-0185
 - xm-easy-ftp/CVE-2008-5626
 
 ## banner-mail-mock
