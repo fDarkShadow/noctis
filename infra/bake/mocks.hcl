@@ -275,6 +275,7 @@ group "default" {
     "axis-devices-default-credentials-mock",
     "axis-devices-detection-mock",
     "axis2-mock",
+    "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
@@ -6453,6 +6454,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis2-web-services-detect-mock" {
+  name       = "axis2-web-services-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-web-services-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-web-services-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

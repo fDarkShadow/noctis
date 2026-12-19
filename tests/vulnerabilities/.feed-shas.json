@@ -289,6 +289,7 @@
   "axis-camera/axis-devices-detection.yaml": "353809644a7c29ba7dce767e4c58da997d41ca4af6d0ca9a67539829d4f5f2f1",
   "axis-commerce/axis-commerce-search-result-xss.yaml": "c4ce449be4f4c3d9873bebb78397e9fdf7fcfc622769f19931db476cc396b933",
   "axis2/CVE-2010-0219.yaml": "a75525813f22da5b542c4b9e3bd7126a43d0c2b7728deb2ba62488d89e6e6c7e",
+  "axis2/axis2-web-services-detect.yaml": "e8a08bd327aa28c917fc7feff77537c7c0fe4e0316ca103111b82e368d514365",
   "axis2/xsd-config-disclosure.yaml": "a4c7a68a9f7b81391af6c6e772da0dfeacbec772f060ab4c1bbbcda7df0b6a21",
   "aztek-forum/CVE-2004-2725.yaml": "2e1f20da6ee840651d5e42ec87f097d4cbdef65cd7f49941a78afb448d5c61da",
   "b2epms/post-msg-phone-sqli.yaml": "95afdebbe80d294b1c2fcae3206bc901b8b035a043e7b1d6d2d50baccc593da3",
