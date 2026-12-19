@@ -5419,6 +5419,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2024-22202
 - phpmyfaq/CVE-2024-22208
 - phpmyfaq/CVE-2024-24574
+- phpmyfaq/CVE-2024-27299
+- phpmyfaq/CVE-2024-27300
+- phpmyfaq/CVE-2024-28105
+- phpmyfaq/CVE-2024-28106
+- phpmyfaq/CVE-2024-28107
+- phpmyfaq/CVE-2024-28108
+- phpmyfaq/CVE-2024-29179
+- phpmyfaq/CVE-2024-29196
 - phpmyfaq/CVE-2024-55889
 - phpmyfaq/CVE-2024-56199
 - phpmyfaq/CVE-2025-62519
