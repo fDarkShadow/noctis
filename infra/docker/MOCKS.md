@@ -4213,6 +4213,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/cacti-0-8-8d-multiple
 - cacti/cacti-0-8-8g-multiple
 - cacti/cacti-0-8-8h-sqli
+- cups/CVE-2008-5183
+- cups/CVE-2008-5184
+- cups/CVE-2009-0163
+- cups/CVE-2009-0164
+- cups/CVE-2009-0949
+- cups/CVE-2009-2820
+- cups/CVE-2010-0302
+- cups/cups-1-3-9-filters
+- cups/cups-1-4-4-multiple
+- mediawiki/CVE-2009-0737
+- mediawiki/CVE-2010-1189
+- mediawiki/mediawiki-1-13-3-disclosure
+- mediawiki/mediawiki-1-13-3-xss-csrf
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files

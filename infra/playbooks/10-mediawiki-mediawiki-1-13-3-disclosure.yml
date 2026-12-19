@@ -1,0 +1,10 @@
+---
+- name: "mediawiki-1-13-3-disclosure — MediaWiki before 1.13.3 information disclosure (CVE-2008-5687, CVE-2008-5688, vulnerable version)"
+  hosts: mediawiki_1_13_3_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "mediawiki-1-13-3-disclosure"
+    expected_cves: ["CVE-2008-5687", "CVE-2008-5688"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mediawiki/mediawiki-1-13-3-disclosure.yaml"
+  roles:
+    - common_docker
