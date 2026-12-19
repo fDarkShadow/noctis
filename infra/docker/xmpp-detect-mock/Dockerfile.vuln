@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV XMPP_MODE=vuln
+EXPOSE 5222 5269
+CMD ["python3", "/app/server.py"]

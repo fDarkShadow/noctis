@@ -1,0 +1,122 @@
+# XMPP (Jabber) service exposed (TCP 5222 / 5269)
+#
+# An XMPP server answers the opening <stream:stream> header of a client (jabber:client, TCP 5222) or of another
+# server (jabber:server, TCP 5269) with a stream header of its own that names the same namespace.
+#
+# Detection (QoD 70, read-only): open a TCP connection and send one stream header for jabber:client and, when that
+# is not recognised, one for jabber:server. The service is reported when its reply carries "xmlns:stream=" and the
+# requested namespace and a stream id (an echo service reflecting the header is not reported). No account is registered and nothing is authenticated.
+#
+# Ported from OpenVAS/Greenbone NASL xmpp_detect.nasl (GPL-2.0-only);
+# improvement: the account-removal request of the original is not sent (read-only probe).
+uid: 984cf787-1a19-454b-ba06-590220e577c1
+name: "XMPP (Jabber) service exposed"
+description: |
+  An XMPP (Jabber) server answers the opening stream header of a client (jabber:client, port 5222) or of another
+  server (jabber:server, port 5269) with a stream header of its own.
+
+  This check opens a TCP connection, sends one stream header and reports the service when the reply is an XMPP stream
+  header for the same namespace. Nothing is registered, authenticated or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [xmpp, jabber, chat, exposure, detection]
+services: [xmpp, xmpp-client, xmpp-server, jabber]
+ports: [5222, 5269]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6120"
+# Source: OpenVAS/Greenbone NASL xmpp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-client
+    action: set_var
+    var_name: client
+    var_value: {responded: false, response: ""}
+
+  - id: init-server
+    action: set_var
+    var_name: server
+    var_value: {responded: false, response: ""}
+
+  - id: open-client
+    action: tcp_open
+    port: "{{port}}"
+    handle: "client"
+    timeout_secs: 5
+    store_as: sock-client
+
+  - id: stream-client
+    action: tcp_send
+    handle: "client"
+    send: "<stream:stream xmlns='jabber:client' xmlns:stream='http://etherx.jabber.org/streams' version='1.0' to='{{target_host}}'>"
+    timeout_secs: 5
+    store_as: client
+
+  - id: close-client
+    action: tcp_close
+    handle: "client"
+
+  - id: verdict-client
+    action: script
+    store_as: vclient
+    code: |
+      let b = if type_of(client.response) == "string" { client.response } else { "" };
+      #{ ok: strstr(b, "xmlns:stream=") != "" && strstr(b, " id=") != "" && strstr(b, "jabber:client") != "" }
+
+  - id: report-client
+    action: match
+    source: vclient.ok
+    pattern: "^true$"
+    condition: "vclient.ok"
+    on_match:
+      finding:
+        title: "XMPP client-to-server service exposed"
+        description: "The TCP service answered an XMPP stream header (jabber:client) with an XMPP stream header of its own, so an XMPP client-to-server service is reachable from the network."
+        remediation: "Restrict the XMPP ports (5222 client, 5269 server-to-server) to the hosts and networks that need them with a firewall, and require TLS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply to the jabber:client stream header carried xmlns:stream and jabber:client"
+      stop: true
+
+  - id: open-server
+    action: tcp_open
+    port: "{{port}}"
+    handle: "server"
+    timeout_secs: 5
+    store_as: sock-server
+
+  - id: stream-server
+    action: tcp_send
+    handle: "server"
+    send: "<stream:stream xmlns='jabber:server' xmlns:stream='http://etherx.jabber.org/streams' version='1.0' to='{{target_host}}'>"
+    timeout_secs: 5
+    store_as: server
+
+  - id: close-server
+    action: tcp_close
+    handle: "server"
+
+  - id: verdict-server
+    action: script
+    store_as: vserver
+    code: |
+      let b = if type_of(server.response) == "string" { server.response } else { "" };
+      #{ ok: strstr(b, "xmlns:stream=") != "" && strstr(b, " id=") != "" && strstr(b, "jabber:server") != "" }
+
+  - id: report-server
+    action: match
+    source: vserver.ok
+    pattern: "^true$"
+    condition: "vserver.ok"
+    on_match:
+      finding:
+        title: "XMPP server-to-server service exposed"
+        description: "The TCP service answered an XMPP stream header (jabber:server) with an XMPP stream header of its own, so an XMPP server-to-server service is reachable from the network."
+        remediation: "Restrict the XMPP ports (5222 client, 5269 server-to-server) to the hosts and networks that need them with a firewall, and require TLS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply to the jabber:server stream header carried xmlns:stream and jabber:server"
+      stop: true

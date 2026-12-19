@@ -2408,6 +2408,7 @@ group "default" {
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
+    "oracle-tnslsnr-detect-mock",
     "oracle-tnslsnr-no-password-mock",
     "oracle-web-admin-mock",
     "oracle-web-listener-mock",
@@ -3389,6 +3390,7 @@ group "default" {
     "torrenttrader-mock",
     "torrentvolve-mock",
     "toshiba-estudio-topaccess-mock",
+    "toshiba-printer-finger-detect-mock",
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
@@ -3534,6 +3536,7 @@ group "default" {
     "vmturbo-mock",
     "vmware-3733-mock",
     "vmware-5331-mock",
+    "vmware-authd-detect-mock",
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
     "vmware-vcenter-detect-mock",
@@ -3955,6 +3958,7 @@ group "default" {
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
+    "xmpp-detect-mock",
     "xoda-mock",
     "xoops-2756-mock",
     "xoops-3822-mock",
@@ -25556,6 +25560,14 @@ target "oracle-sjs-3514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-tnslsnr-detect-mock" {
+  name       = "oracle-tnslsnr-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-tnslsnr-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-tnslsnr-detect-mock:${variant}"]
+}
+
 target "oracle-tnslsnr-no-password-mock" {
   name       = "oracle-tnslsnr-no-password-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34307,6 +34319,14 @@ target "toshiba-estudio-topaccess-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "toshiba-printer-finger-detect-mock" {
+  name       = "toshiba-printer-finger-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-printer-finger-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-printer-finger-detect-mock:${variant}"]
+}
+
 target "toshiba-printer-http-detect-mock" {
   name       = "toshiba-printer-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35605,6 +35625,15 @@ target "vmware-5331-mock" {
   context    = "../docker/vmware-5331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-5331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-authd-detect-mock" {
+  name       = "vmware-authd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-authd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-authd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39388,6 +39417,14 @@ target "xm-events-diary-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xm-events-diary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xmpp-detect-mock" {
+  name       = "xmpp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xmpp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xmpp-detect-mock:${variant}"]
 }
 
 target "xoda-mock" {

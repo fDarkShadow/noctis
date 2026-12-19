@@ -7407,6 +7407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-sjs-3514-mock
 - oracle-iplanet/CVE-2010-3514
 
+## oracle-tnslsnr-detect-mock
+- oracle-tnslsnr/oracle-tnslsnr-detect
+
 ## oracle-tnslsnr-no-password-mock
 - oracle-tnslsnr/oracle-tnslsnr-no-password
 
@@ -10427,6 +10430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## toshiba-estudio-topaccess-mock
 - toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
 
+## toshiba-printer-finger-detect-mock
+- toshiba-estudio/toshiba-printer-finger-detect
+
 ## toshiba-printer-http-detect-mock
 - toshiba-estudio/toshiba-printer-http-detect
 
@@ -10878,6 +10884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vmware-5331-mock
 - vmware/CVE-2016-5331
+
+## vmware-authd-detect-mock
+- vmware/vmware-authd-detect
 
 ## vmware-nsx-default-credentials-mock
 - vmware-nsx/vmware-nsx-default-credentials
@@ -12151,6 +12160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xm-events-diary-mock
 - xm-events-diary/CVE-2008-5925
 - xm-events-diary/xm-events-diary-cat-sqli
+
+## xmpp-detect-mock
+- xmpp/xmpp-detect
 
 ## xoda-mock
 - xoda/CVE-2012-10045
