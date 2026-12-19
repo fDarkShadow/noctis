@@ -4205,6 +4205,7 @@
   "zoom-telephonics/zoom-telephonics-toolbox-auth-bypass.yaml": "7327b055df40e17483001d38ac27af3c7f41745240e038d3f102bb02cd87fccd",
   "zope/zope-error-page-path-disclosure.yaml": "7adefab0a5c0cbb837982c8ba04f2ace1bca72d2801d4348e277623d7ec68a8f",
   "zpanel/CVE-2013-2097.yaml": "11481d2b04ece51c4833ae87f60ebe1a2198bed6395e00ee1a7091773646239a",
+  "zpanel/zpanel-detect.yaml": "bf96961ce22834f601e05b9cb9ae76645fbd00615fda2fb1545000039da1ea04",
   "zte-f460-f660/CVE-2014-2321.yaml": "1f3b3298bc65e289df2ab916fe3d170a27af6078ec9b1f200c52d9a42fd3b08e",
   "zte-zxdsl/CVE-2014-9183.yaml": "5fb89398536508f4bed9d6a73b9fa648ea940447b1b8144515cbfcaff8aa7958",
   "zte-zxdsl/CVE-2017-16953.yaml": "16fdcd571674ad96501c7509cf255173a3fc78828e19aa8f73a7d39784efe79c",

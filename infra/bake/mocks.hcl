@@ -3936,6 +3936,7 @@ group "default" {
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
     "zope-error-page-path-disclosure-mock",
+    "zpanel-detect-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -39119,6 +39120,15 @@ target "zope-error-page-path-disclosure-mock" {
   context    = "../docker/zope-error-page-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zope-error-page-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zpanel-detect-mock" {
+  name       = "zpanel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zpanel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zpanel-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
