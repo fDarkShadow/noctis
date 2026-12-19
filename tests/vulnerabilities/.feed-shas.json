@@ -1888,7 +1888,7 @@
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
   "lil-http-server/CVE-2002-1009.yaml": "a5b2d3b52743e549f6816862e8a2696f7ef5d8d8a683a7104a8ba23041ea27eb",
   "limbo-cms/CVE-2005-4317.yaml": "f24cb67cd0ee9af3585abb9c4c890bc966cdc51aca16d50a29f8f234421058db",
-  "limesurvey/limesurvey-detect.yaml": "d2a2e932d6d5a03e2a6d44d826f2f13d43b46e7a89995d219dc235cafd008fb9",
+  "limesurvey/limesurvey-detect.yaml": "bfb3fc3cd238fea885b562f866aa1c20ffe6234093042e46a4750616fb3befcf",
   "limewire/limewire-gnutella-res-file-access.yaml": "42729d09efdb234d11fe3b2a2a624c2658548f7e50c1a0e28360b510861ac7ad",
   "limny/CVE-2011-5210.yaml": "ff043317344e92922af5d285797e0f4767cd3da5a95158ee3a299458d995e938",
   "limny/CVE-2012-5343.yaml": "f15a64a8aee8ffef81204defc82f7a49179db6b83d2c44ed01c964217f140a44",

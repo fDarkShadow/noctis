@@ -18,7 +18,7 @@ MODE = os.environ.get("LSD_MODE", "patched")
 FRONT = ('<html><head><meta name="generator" content="LimeSurvey http://www.limesurvey.org" />'
          "<title>LimeSurvey</title></head><body>Welcome</body></html>")
 OLD = "<html><body>You have not provided a survey identification number</body></html>"
-NOTES = "Changes from 2.06lts build 160310 to 2.50+ build 160426\n- fixed issue\n"
+NOTES = "Changes from 2.06lts build 160310 to 2.50+ build 160426\n- fixed issue\n\nChanges from 2.05 to 2.06\n- upgrade to 5\n"
 
 
 class Handler(BaseHTTPRequestHandler):

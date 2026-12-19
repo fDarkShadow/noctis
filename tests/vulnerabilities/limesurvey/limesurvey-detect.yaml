@@ -109,7 +109,7 @@ steps:
     store_as: ver
     code: |
       let b = if type_of(rel.body) == "string" { rel.body } else { "" };
-      let m = eregmatch("Changes from [^)]+\\)? to ([0-9.]+)", b);
+      let m = eregmatch("Changes from [^\\n]* to ([0-9][0-9.]*)", b);
       #{ v: if res.hit && rel.status == 200 && m.len() > 1 { m[1] } else { "unknown" } }
 
   - id: report
