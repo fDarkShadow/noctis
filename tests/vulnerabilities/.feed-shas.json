@@ -2397,6 +2397,7 @@
   "netscaler/CVE-2026-3055.yaml": "249ea4802a517a6052ad2e7f974cdafaef09f90afb88008bdb29060ff9528544",
   "netscaler/citrix-netscaler-detect.yaml": "3e6cbc11d0cbab2625f1f8659f4284b0f806c93b2badd391fc9a1046c0f0f048",
   "netscaler/netscaler-default-credentials.yaml": "c497ee5c2930144756e2d295f3013bb4421670d38ddb170e117dee59e968bbf0",
+  "netscaler/netscaler-web-login.yaml": "10adb5c67e927659957c2d641b01d5d4ba9500d48fc0495f8adc5fc05d23f7b6",
   "netscape-enterprise/netscape-perf-accessible.yaml": "356aa1ae7df99e0d3d8e47db96b62042daa3d190f2216f3115fa99e090cf2445",
   "netsweeper/CVE-2014-9612.yaml": "a569fbe39a9eb093d16918be6362cb4b7731f910ea552d359f103c9ae8deec82",
   "netsynt/crd-telnet-default-password.yaml": "a03f8d0014a35cf987762778bc219ffaa010cb8934f77e91d597dd970bc12f9f",

@@ -2206,6 +2206,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscaler-web-login-mock",
     "netscape-enterprise-mock",
     "netscape-perf-mock",
     "netstat-service-mock",
@@ -23781,6 +23782,15 @@ target "netscaler-saml-mock" {
   context    = "../docker/netscaler-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscaler-web-login-mock" {
+  name       = "netscaler-web-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-web-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-web-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
