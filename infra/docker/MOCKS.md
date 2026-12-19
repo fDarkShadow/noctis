@@ -4773,6 +4773,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2023-4007
 - phpmyfaq/CVE-2023-5863
 - phpmyfaq/CVE-2023-5865
+- wordpress-photo-gallery/CVE-2017-12977
+- wordpress-photo-gallery/CVE-2019-14313
+- wordpress-photo-gallery/CVE-2019-14798
+- wordpress-photo-gallery/CVE-2020-9335
+- wordpress-photo-gallery/CVE-2021-24139
+- wordpress-photo-gallery/CVE-2021-24291
+- wordpress-photo-gallery/CVE-2021-24310
+- wordpress-photo-gallery/CVE-2021-24362
+- wordpress-photo-gallery/CVE-2021-24363
+- wordpress-photo-gallery/CVE-2021-25041
+- wordpress-photo-gallery/CVE-2022-0169
+- wordpress-photo-gallery/CVE-2022-1281
+- wordpress-photo-gallery/CVE-2022-1282
+- wordpress-photo-gallery/CVE-2022-4058
+- wordpress-photo-gallery/CVE-2023-1427
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
