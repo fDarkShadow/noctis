@@ -2,7 +2,7 @@
 """Synology BeeStation (BSM) web interface mock (no CVE).
 
 SBSD_MODE
-  vuln     / carries the BeeStation login page; the SessionData API answers too
+  vuln     / carries the BeeStation login page (the SessionData API does not answer)
   patched  nothing recognisable (404)
   api      / is not the page, only the SessionData API script answers (second detection branch)
   echo     every path returns the BeeStation page (control must suppress it)

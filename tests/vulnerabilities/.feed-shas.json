@@ -3439,7 +3439,7 @@
   "synology/beestation-sa-24-23.yaml": "6394d4b1a239132160616d5741bbd06841a1e7953ff9365a6841e5359f5fe32a",
   "synology/dsm-sa-17-29.yaml": "818785f30dd7d874293c6c5ca31007b0523b358dfaa9e76aaa44d7c0706639da",
   "synology/dsm-uistrings-lang-lfi.yaml": "e70c5f0520e248611d3672cd2cc85f1c5576fa07441e0d5ae0030209835c03bf",
-  "synology/synology-beestation-http-detect.yaml": "4b70797d144c3d2faf2345f588d6f62d829c5f4caefe50347a5c7ec2292b9ce3",
+  "synology/synology-beestation-http-detect.yaml": "f1b772dccd20bfa6648a0417e5dbf7d0badaceacc81b558155853989916470d1",
   "synology/synology-photo-station-detect.yaml": "74da135c0100925e9157de865f453865de64b63d8deef03d5b54480638fa743a",
   "synology/synology-srm-http-detect.yaml": "d9e3ce6828f17219e454c50062d8e31ce6112c15b8ccf80ee0282c62d7e1d73e",
   "syntax-desktop/CVE-2009-0448.yaml": "0cb4743d53f7e4684acb43ad89ed7ddbaa646a0c248893a167e4a35dc5a7db71",

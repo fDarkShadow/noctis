@@ -25,6 +25,7 @@ category: exposure
 confidence_base: 0.30
 tags: ["synology", "beestation", "bsm", "detection"]
 services: [http, https]
+ports: [6600]
 author: noctis
 version: "1.0.0"
 
