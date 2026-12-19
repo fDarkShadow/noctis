@@ -4365,5 +4365,17 @@
   "CVE-2019-2800": {"primary":[7.1],"secondary":[]},
   "CVE-2019-2801": {"primary":[4.9],"secondary":[]},
   "CVE-2019-2802": {"primary":[4.9],"secondary":[]},
-  "CVE-2019-2803": {"primary":[4.9],"secondary":[]}
+  "CVE-2019-2803": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2805": {"primary":[6.5],"secondary":[]},
+  "CVE-2019-2808": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2810": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2811": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2812": {"primary":[6.5],"secondary":[]},
+  "CVE-2019-2814": {"primary":[2.2],"secondary":[]},
+  "CVE-2019-2815": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2819": {"primary":[5.5],"secondary":[]},
+  "CVE-2019-2826": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2830": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2834": {"primary":[6.5],"secondary":[]},
+  "CVE-2019-2879": {"primary":[4.9],"secondary":[]}
 }
