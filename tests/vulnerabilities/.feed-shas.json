@@ -4213,6 +4213,7 @@
   "xm-easy-ftp/xm-easy-ftp-multiple-command-buffer-overflow.yaml": "3e5621516f484c4fe69e6229f4f347c75804438845eab4e41deed6d589e74b56",
   "xm-events-diary/CVE-2008-5925.yaml": "eae14c02fd9334eeeaef1f3055d808687339e626a7370709530799dac0827ff1",
   "xm-events-diary/xm-events-diary-cat-sqli.yaml": "15f86a8abd763daf8180d6e1cc43df2a8761f6170592a9f5b8ddb5d494681ccd",
+  "xmpp/xmpp-detect.yaml": "d8ee1a9d596ecdfd8feb7e52a6a4e4dfa2f05d393f7db94ec2ee65021a7b0305",
   "xoda/CVE-2012-10045.yaml": "cf2a2ee8c90a4d4336b7608fca5163d4e484420912c383a5a962e0982a04ad25",
   "xoops/CVE-2004-2756.yaml": "ead9c3890cd24962ce5427bfb80e146b96c6fad535e72047ab093b4d50a4c652",
   "xoops/CVE-2009-4360.yaml": "4de2ff6be2d53761dafc4c5e701f1a827bdb5703ef3cc4c3f6896fdbee09b129",

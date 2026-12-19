@@ -12152,6 +12152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xm-events-diary/CVE-2008-5925
 - xm-events-diary/xm-events-diary-cat-sqli
 
+## xmpp-detect-mock
+- xmpp/xmpp-detect
+
 ## xoda-mock
 - xoda/CVE-2012-10045
 
