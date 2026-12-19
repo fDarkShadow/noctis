@@ -2911,6 +2911,7 @@ group "default" {
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
+    "rsh-service-detect-mock",
     "rstatd-mock",
     "rsync-detect-mock",
     "rsync-mock",
@@ -30053,6 +30054,14 @@ target "rsa-authentication-agent-1118-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsa-authentication-agent-1118-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsh-service-detect-mock" {
+  name       = "rsh-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsh-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsh-service-detect-mock:${variant}"]
 }
 
 target "rstatd-mock" {

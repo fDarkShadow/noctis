@@ -1,0 +1,10 @@
+---
+- name: "rsh-service-detect — rsh service detected"
+  hosts: rsh_detect
+  gather_facts: false
+  vars:
+    cve_id: "rsh-service-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/rsh-service-detect.yaml"
+  roles:
+    - common_docker
