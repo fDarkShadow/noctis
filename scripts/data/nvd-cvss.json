@@ -4452,5 +4452,20 @@
   "CVE-2019-2826": {"primary":[4.9],"secondary":[]},
   "CVE-2019-2830": {"primary":[4.9],"secondary":[]},
   "CVE-2019-2834": {"primary":[6.5],"secondary":[]},
-  "CVE-2019-2879": {"primary":[4.9],"secondary":[]}
+  "CVE-2019-2879": {"primary":[4.9],"secondary":[]},
+  "CVE-2016-0502": {"primary":[6.5],"secondary":[]},
+  "CVE-2016-0594": {"primary":[],"secondary":[]},
+  "CVE-2016-0595": {"primary":[],"secondary":[]},
+  "CVE-2016-0596": {"primary":[],"secondary":[]},
+  "CVE-2016-0597": {"primary":[],"secondary":[]},
+  "CVE-2016-0598": {"primary":[],"secondary":[]},
+  "CVE-2016-0599": {"primary":[],"secondary":[]},
+  "CVE-2016-0600": {"primary":[],"secondary":[]},
+  "CVE-2016-0601": {"primary":[],"secondary":[]},
+  "CVE-2016-0605": {"primary":[],"secondary":[]},
+  "CVE-2016-0606": {"primary":[],"secondary":[]},
+  "CVE-2016-0608": {"primary":[],"secondary":[]},
+  "CVE-2016-0609": {"primary":[],"secondary":[]},
+  "CVE-2016-0610": {"primary":[],"secondary":[]},
+  "CVE-2016-0616": {"primary":[],"secondary":[]}
 }
