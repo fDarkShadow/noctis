@@ -1,0 +1,10 @@
+---
+- name: "mediawiki-1-23-11-multiple — MediaWiki before 1.23.11, 1.24.4 and 1.25.3 multiple vulnerabilities (CVE-2015-8001 to CVE-2015-8005, vulnerable version)"
+  hosts: mediawiki_1_23_11_multiple
+  gather_facts: false
+  vars:
+    cve_id: "mediawiki-1-23-11-multiple"
+    expected_cves: ["CVE-2015-8001", "CVE-2015-8002", "CVE-2015-8003", "CVE-2015-8004", "CVE-2015-8005"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mediawiki/mediawiki-1-23-11-multiple.yaml"
+  roles:
+    - common_docker
