@@ -3704,6 +3704,7 @@
   "wampserver/CVE-2010-0700.yaml": "2ff1c23a783b22516b7ebcb5a8819d8dc56eff614ca3d8b4e9abaabc1205506d",
   "wanem/CVE-2012-10041.yaml": "d99642dc28207b7366ac46cb791aa67af289d3cd8c6a093a7d6c3a3ccec75607",
   "wanscam/CVE-2017-11510.yaml": "188c8b5add3d8d6d62fd35805ae5408e576bad614c73d128078db52ab4d17cb4",
+  "watchguard-firebox/watchguard-firebox-web-detect.yaml": "e467073e194ba93353554b14f32f182a67e29863d2aa5ecc9cb8df73e2fd7e44",
   "watson-management-console/watson-management-console-lfi.yaml": "6e3048f4dda6958931ce0e1da00f0d3542414a873c6fc64cd439f49e95b7a742",
   "wd-mybooklive/CVE-2018-18472.yaml": "16c8eb0d0a4a3bc145e6ec0c37c3500304a73cbc910c777b51bcb7b5fda14af7",
   "wd-mycloud/CVE-2017-17560.yaml": "8dda9186b5f1222f271262583b091fc862cdebe71489bc875224e9844ed0d4d7",

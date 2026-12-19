@@ -3483,6 +3483,7 @@ group "default" {
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
+    "watchguard-firebox-web-detect-mock",
     "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
@@ -35042,6 +35043,15 @@ target "wanscam-mock" {
   context    = "../docker/wanscam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wanscam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "watchguard-firebox-web-detect-mock" {
+  name       = "watchguard-firebox-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watchguard-firebox-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watchguard-firebox-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
