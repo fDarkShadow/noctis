@@ -919,6 +919,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typsoft-ftp/CVE-2002-0558
 - typsoft-ftp/CVE-2004-0325
 - typsoft-ftp/CVE-2009-1668
+- vsftpd/CVE-2011-0762
+- vsftpd/CVE-2015-1419
 - warftpd/CVE-1999-0256
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
@@ -928,6 +930,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - exchange/CVE-2002-0698
+- exim/CVE-2017-16943
+- exim/CVE-2018-6789
+- exim/CVE-2019-10149
+- exim/CVE-2019-13917
+- exim/CVE-2019-15846
+- exim/CVE-2019-16928
+- exim/CVE-2020-12783
 - helix-server/CVE-2003-0725
 - helix-server/CVE-2010-1317
 - helix-server/CVE-2010-4235
@@ -937,6 +946,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - inn/CVE-2000-0360
 - leafnode/CVE-2002-1661
 - qpopper/CVE-2001-1046
+- sendmail/CVE-2009-1490
+- sendmail/CVE-2009-4565
 - softalk-mail-server/CVE-2008-4041
 - ssh-legacy/CVE-2000-0992
 - ssh-legacy/CVE-2001-0361
@@ -4220,14 +4231,43 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0493
 - apache-httpd/CVE-2004-0748
 - apache-httpd/CVE-2008-2364
+- apache-traffic-server/CVE-2010-2952
+- apache-traffic-server/CVE-2012-0256
+- apache-traffic-server/CVE-2014-10022
+- apache-traffic-server/CVE-2014-3624
+- couchdb/CVE-2010-0009
+- couchdb/CVE-2010-2234
+- couchdb/CVE-2010-3854
+- couchdb/CVE-2012-5641
 - general/http-server-banner
 - myserver/CVE-2008-5160
+- xerver/CVE-2009-3544
+- xerver/CVE-2009-4086
+- xerver/CVE-2009-4657
+- xerver/CVE-2009-4658
+- zope/CVE-2008-5102
+- zope/CVE-2010-1104
+- zope/CVE-2010-3198
 
 ## http-trace-mock
 - general/http-trace-enabled
 
 ## http-version-mock
 - general/http-version
+
+## http-version-page-mock
+- owncloud/CVE-2013-1822
+- owncloud/CVE-2013-2043
+- owncloud/CVE-2013-2045
+- owncloud/CVE-2013-2149
+- owncloud/CVE-2014-2585
+- owncloud/CVE-2014-4929
+- owncloud/addressbookprovider-sqli-xss
+- owncloud/contacts-import-blacklist
+- owncloud/login-api-permissions-5-0-6
+- owncloud/xss-0202-0203
+- owncloud/xss-config-5-0-6
+- owncloud/xss-traversal-files-view
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure

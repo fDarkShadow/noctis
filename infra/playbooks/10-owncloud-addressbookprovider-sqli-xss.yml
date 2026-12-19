@@ -1,0 +1,10 @@
+---
+- name: "addressbookprovider-sqli-xss — ownCloud < 5.0.1 addressbookprovider SQL injection and bookmarks cross-site scripting"
+  hosts: addressbookprovider_sqli_xss
+  gather_facts: false
+  vars:
+    cve_id: "addressbookprovider-sqli-xss"
+    expected_cves: ["CVE-2013-1893", "CVE-2013-1890"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/addressbookprovider-sqli-xss.yaml"
+  roles:
+    - common_docker
