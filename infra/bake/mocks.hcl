@@ -2183,6 +2183,7 @@ group "default" {
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
     "netoffice-dwins-mock",
+    "netop-detect-tcp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -23556,6 +23557,15 @@ target "netoffice-dwins-mock" {
   context    = "../docker/netoffice-dwins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netoffice-dwins-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netop-detect-tcp-mock" {
+  name       = "netop-detect-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netop-detect-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netop-detect-tcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
