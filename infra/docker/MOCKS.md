@@ -7478,6 +7478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
+## packeteer-version-mock
+- packeteer/packeteer-web-version
+
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
 

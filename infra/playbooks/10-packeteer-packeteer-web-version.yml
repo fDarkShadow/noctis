@@ -1,0 +1,10 @@
+---
+- name: "packeteer-web-version — Packeteer PacketShaper web interface version (authenticated)"
+  hosts: pkt_version
+  gather_facts: false
+  vars:
+    cve_id: "packeteer-web-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/packeteer/packeteer-web-version.yaml"
+  roles:
+    - common_docker
