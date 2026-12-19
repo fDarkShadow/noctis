@@ -5834,6 +5834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-epo-console-mock
 - mcafee-epo/epo-console-detect
 
+## mcafee-intrushield-console-mock
+- mcafee-intrushield/mcafee-intrushield-console-detect
+
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect
 
@@ -11005,6 +11008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webmin-mock
 - webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
+
+## webnms-framework-detect-mock
+- webnms/webnms-framework-detect
 
 ## webnms-mock
 - webnms/CVE-2016-6601

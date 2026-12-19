@@ -1895,6 +1895,7 @@ group "default" {
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
+    "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -3575,6 +3576,7 @@ group "default" {
     "webmaid-mock",
     "webmedia-explorer-mock",
     "webmin-mock",
+    "webnms-framework-detect-mock",
     "webnms-mock",
     "weborf-mock",
     "webpagetest-gettext-mock",
@@ -20906,6 +20908,15 @@ target "mcafee-epo-console-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcafee-intrushield-console-mock" {
+  name       = "mcafee-intrushield-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-intrushield-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-intrushield-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcafee-mycio-detect-mock" {
   name       = "mcafee-mycio-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35915,6 +35926,15 @@ target "webmin-mock" {
   context    = "../docker/webmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webnms-framework-detect-mock" {
+  name       = "webnms-framework-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webnms-framework-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webnms-framework-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
