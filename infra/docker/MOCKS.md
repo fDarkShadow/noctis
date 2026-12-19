@@ -8357,6 +8357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
 
+## policyd-weight-detect-mock
+- general/policyd-weight-detect
+
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
