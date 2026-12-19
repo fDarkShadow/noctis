@@ -8598,6 +8598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raja-guestbook-lfi-mock
 - raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
+## raptor-fw-detect-mock
+- raptor-fw/raptor-fw-detect
+
 ## raritan-poweriq-detect-mock
 - raritan-poweriq/raritan-poweriq-detect
 

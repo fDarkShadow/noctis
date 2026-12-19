@@ -2796,6 +2796,7 @@ group "default" {
     "rails-mock",
     "rainloop-mock",
     "raja-guestbook-lfi-mock",
+    "raptor-fw-detect-mock",
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
@@ -28941,6 +28942,14 @@ target "raja-guestbook-lfi-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raptor-fw-detect-mock" {
+  name       = "raptor-fw-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raptor-fw-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raptor-fw-detect-mock:${variant}"]
 }
 
 target "raritan-poweriq-detect-mock" {
