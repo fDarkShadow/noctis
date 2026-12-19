@@ -3815,6 +3815,7 @@
   "winmail-server/winmail-chgpwd-error-disclosure.yaml": "c1b23c9e9d1e9ad001e947e39e416e356da607bcd5551aa12f38f374704993da",
   "winsatan/winsatan-backdoor-ftp-login.yaml": "60407c40bc1200b93369b9f2fb051b37e9762563d4c68d3c7903293ce901b465",
   "wisegiga-nas/wisegiga-nas-default-guest-login.yaml": "d0e09a3917a1020426792d44e3b8b006d37a5c1b71de55f037d86c5154357032",
+  "wisegiga/wisegiga-nas-detect.yaml": "17d1c54661f0ceaa7bea7515c0bdcea91481ccb6f63f6cb5de0890ccd868ffb1",
   "wiser-sip/wiser-sip-backup-disclosure.yaml": "49b22f4c0c03c1605f34d36770ae577f9d694fca4243feb95493b61075b59c47",
   "wodwebserver/wodwebserver-dir-traversal.yaml": "9e87358525dfebfb5ed200dafa1621793f2f89b350d09186f4b40bb6f8b12517",
   "woltlab-burning-board/burning-board-dereferrer-xss.yaml": "39bdfd6e1579778b99424d75505c734cca3b8718452601efce42032dedc1fb90",
