@@ -3385,6 +3385,7 @@
   "sybase-easerver/sybase-easerver-xxe-file-read.yaml": "a016979271b487253288046f3dde0e99521db187594408204ea8604f1e09b0c0",
   "symantec-message-filter/CVE-2012-0300.yaml": "e9354675211ceaf39351af73fe135c2bcd71c7d688da89dd2eaf68d126ec4cbc",
   "symantec-messaging-gateway/CVE-2016-5312.yaml": "14af263599c87f87e8f12f944ea9bc62b788bc23e2578f56527f23b67c17acfd",
+  "symantec-messaging-gateway/symantec-messaging-gateway-web-detect.yaml": "9b794ceb7598922a61c3d4c1cf576cffa764f29a12205236142a3d345fa02ecf",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
   "symantec-sepm/CVE-2014-3437.yaml": "25be51315b8c0326d65f617ff13c317e3abb028a3c0191f925c2ab1dc17fa164",
   "symantec-web-gateway/CVE-2012-0296.yaml": "acd338f537eda37cdd18dbf56e1c84340015a2760598d685f1e9361d50453790",

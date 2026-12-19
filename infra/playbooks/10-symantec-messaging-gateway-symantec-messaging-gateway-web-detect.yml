@@ -1,0 +1,10 @@
+---
+- name: "symantec-messaging-gateway-web-detect — Symantec Messaging Gateway web console detection"
+  hosts: smg_detect
+  gather_facts: false
+  vars:
+    cve_id: "symantec-messaging-gateway-web-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/symantec-messaging-gateway/symantec-messaging-gateway-web-detect.yaml"
+  roles:
+    - common_docker
