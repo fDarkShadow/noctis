@@ -3034,6 +3034,7 @@ group "default" {
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
+    "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
     "skadate-blogs-xss-mock",
@@ -31082,6 +31083,15 @@ target "sitescope-1726-mock" {
   context    = "../docker/sitescope-1726-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitescope-1726-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitescope-admin-server-mock" {
+  name       = "sitescope-admin-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitescope-admin-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitescope-admin-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
