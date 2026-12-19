@@ -3426,6 +3426,7 @@ group "default" {
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
+    "vibnode-detect-mock",
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -34529,6 +34530,15 @@ target "viart-shop-mock" {
   context    = "../docker/viart-shop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viart-shop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vibnode-detect-mock" {
+  name       = "vibnode-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vibnode-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vibnode-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

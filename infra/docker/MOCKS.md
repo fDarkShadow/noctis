@@ -10553,6 +10553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viart-shop-mock
 - viart-shop/sips-response-rce
 
+## vibnode-detect-mock
+- pruftechnik-vibnode/vibnode-detect
+
 ## vicftps-mock
 - vicftps/vicftps-ftp-dir-traversal
 
