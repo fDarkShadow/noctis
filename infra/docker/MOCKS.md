@@ -11006,6 +11006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
 
+## webnms-framework-detect-mock
+- webnms/webnms-framework-detect
+
 ## webnms-mock
 - webnms/CVE-2016-6601
 
