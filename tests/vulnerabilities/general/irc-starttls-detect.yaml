@@ -1,0 +1,69 @@
+# IRC server supports STARTTLS
+#
+# An IRC server that implements the IRCv3 tls extension (or the older STARTTLS command of several daemons) answers
+# "STARTTLS" with a "670" numeric: ":STARTTLS successful, go ahead with TLS handshake", and then expects a TLS
+# handshake on the same connection. Clients and scanners use this to tell the servers that can protect the
+# connection from those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): send "STARTTLS" and require a reply line containing ":STARTTLS successful". The
+# connection is closed without starting the TLS handshake; no nick is registered and nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_irc.nasl (GPL-2.0-only).
+uid: 013c72c7-2f0c-47a1-a23f-5cf795f714ba
+name: "IRC server supports STARTTLS"
+description: |
+  Detects an IRC server that supports upgrading the connection to TLS with the STARTTLS command.
+
+  The test sends one STARTTLS command and reports the service when a reply line carries the ":STARTTLS successful"
+  text. The connection is closed without starting a TLS handshake. No nick or user is registered and nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [irc, starttls, tls, detection, informational]
+services: [irc]
+ports: [6667]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_irc.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-irc
+    action: set_var
+    var_name: irc
+    var_value: {connected: false, responses: []}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "STARTTLS"
+    store_as: irc
+
+  - id: judge
+    action: script
+    condition: "irc.connected == true"
+    store_as: v
+    code: |
+      let reply = if irc.responses.len() > 0 { irc.responses[0] } else { "" };
+      let line = egrep(":STARTTLS successful", reply);
+      #{ ok: line != "", line: chomp(line) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "IRC server supports STARTTLS"
+        description: "The IRC server answered the STARTTLS command with a 'STARTTLS successful' numeric: connections can be upgraded to TLS."
+        remediation: "No action needed for the capability itself; make sure clients use STARTTLS or an implicit-TLS port (6697) instead of cleartext."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STARTTLS reply on port {{port}}: {{v.line}}"
