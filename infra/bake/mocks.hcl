@@ -3850,6 +3850,7 @@ group "default" {
     "xataface-dataface-lfi-mock",
     "xboard-view-post-lfi-mock",
     "xcart-5455-mock",
+    "xceedium-xsuite-detect-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xedus-1645-mock",
@@ -38358,6 +38359,15 @@ target "xcart-5455-mock" {
   context    = "../docker/xcart-5455-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xcart-5455-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xceedium-xsuite-detect-mock" {
+  name       = "xceedium-xsuite-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xceedium-xsuite-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xceedium-xsuite-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,85 @@
+# Xceedium Xsuite web interface detection (no CVE)
+#
+# Xceedium Xsuite is a privileged access management appliance; its web front page is a login form titled Xceedium Xsuite.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "<title>Xceedium Xsuite" and "User:" and "Password:". Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_xceedium_xsuite_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 30e8386e-4c00-438e-86b3-daf6d5ced373
+name: "Xceedium Xsuite web interface detection"
+description: |
+  Detects the Xceedium Xsuite privileged access management login page.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries "<title>Xceedium Xsuite" and "User:" and "Password:", while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["xceedium", "xsuite", "pam", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("<title>Xceedium Xsuite") && b.contains("User:") && b.contains("Password:") && ctl.status > 0 && !(c.contains("<title>Xceedium Xsuite")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Xceedium Xsuite web interface detection"
+        description: "/ returned the Xceedium Xsuite login page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the Xsuite web interface to the management networks that need it and keep the appliance software up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Xceedium Xsuite login markers; a random absent path did not"
+      stop: true
