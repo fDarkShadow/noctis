@@ -21,7 +21,7 @@ description: |
   The test sends a SOCKS4 BIND request and a SOCKS5 method negotiation and reports the service when the reply has the
   SOCKS4 shape (8 bytes, a zero byte then a status between 90 and 93) or the SOCKS5 shape (05 then the chosen method
   00, 01, 02 or ff). A SOCKS5 server that selects "no authentication" also gets a BIND request so that its external
-  address can be reported. Nothing is relayed to another host and nothing is changed on the target.
+  address can be reported. Nothing is relayed to another host; a BIND request only makes the proxy open a listening socket that is closed with the connection, and no setting is changed on the target.
 cves: []
 severity: low
 category: exposure
