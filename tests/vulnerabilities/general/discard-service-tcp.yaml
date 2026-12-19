@@ -1,0 +1,92 @@
+# Discard service (TCP port 9) exposed
+#
+# The discard service (RFC 863) reads whatever a client sends and throws it away without ever replying. It is an
+# inetd leftover with no use on a production host and can be abused to soak up traffic.
+#
+# Detection (QoD 70, read-only): on the discovered discard service (nmap name "discard", or TCP port 9) send two
+# random text lines 300 ms apart. The service is reported when the connection is accepted, neither line draws a
+# reply and the connection is still writable for the second line (a port that closes at once is not a discard
+# service).
+#
+# Ported from OpenVAS/Greenbone NASL shn_discard_tcp_detect.nasl (GPL-2.0-only);
+# improvement: the second write proves the peer keeps the connection open, so a port that closes immediately is not
+# reported.
+uid: 5c2a0f7e-6d3b-4f0a-9b8e-2f1c7a4d9e63
+name: "Discard service exposed (TCP)"
+description: |
+  The discard service (RFC 863) accepts data and silently drops it. It is a leftover of the inetd defaults and can
+  be abused to absorb or relay unwanted traffic.
+
+  This check connects to the discard port, sends two short random lines 300 ms apart and reports the issue when the
+  service never replies and keeps the connection open for both writes. Nothing is stored on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [discard, inetd, tcp, exposure]
+services: [discard]
+ports: [9]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc863"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {sent: false, responded: false}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {sent: false, responded: false}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "disc"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send-1
+    action: tcp_send
+    handle: "disc"
+    send: "noctis-discard-{{oob_token}}\r\n\r\n"
+    timeout_secs: 2
+    store_as: a
+
+  - id: pause
+    action: sleep
+    duration_ms: 300
+
+  - id: send-2
+    action: tcp_send
+    handle: "disc"
+    send: "noctis-discard-two-{{oob_token}}\r\n\r\n"
+    timeout_secs: 2
+    store_as: b
+
+  - id: close
+    action: tcp_close
+    handle: "disc"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: sock.connected && a.sent && !a.responded && b.sent && !b.responded }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Discard service exposed (TCP)"
+        description: "The service on this TCP port accepts data and never replies while keeping the connection open, which is the behaviour of the discard service (RFC 863)."
+        remediation: "Disable the discard service (inetd/xinetd) and firewall port 9."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Two random lines were accepted without any reply"
