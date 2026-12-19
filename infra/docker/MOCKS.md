@@ -4253,6 +4253,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-security-headers-inventory
 
 ## http-server-banner-mock
+- aiohttp/CVE-2023-37276
+- aiohttp/CVE-2023-47627
+- aiohttp/CVE-2023-47641
+- aiohttp/CVE-2024-23334
+- aiohttp/CVE-2024-23829
+- aiohttp/CVE-2024-27306
+- aiohttp/CVE-2024-30251
+- aiohttp/CVE-2024-42367
+- aiohttp/CVE-2024-52303
+- aiohttp/CVE-2024-52304
+- aiohttp/CVE-2025-53643
 - akka-http/CVE-2017-1000118
 - akka-http/CVE-2018-16131
 - apache-httpd/CVE-2004-0493
@@ -4284,6 +4295,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - couchdb/CVE-2010-3854
 - couchdb/CVE-2012-5641
 - general/http-server-banner
+- h2o/CVE-2017-10868
+- h2o/CVE-2017-10869
+- h2o/CVE-2017-10908
+- h2o/CVE-2018-0608
 - mongoose/CVE-2017-2891
 - mongoose/CVE-2017-2892
 - mongoose/CVE-2017-2893
