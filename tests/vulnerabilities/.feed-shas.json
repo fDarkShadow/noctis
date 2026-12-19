@@ -3462,6 +3462,7 @@
   "sxdesign-sipd/sxdesign-sipd-status-server-detect.yaml": "f84c983901004f9716922d56b6e9f145a9199e42c6772caef33ee6b920185b06",
   "sybase-asa/sybase-asa-udp-ping-disclosure.yaml": "e12859c9aa23ab1b7426858f57b5c0ae1a1e073d48e789fe5f1090a00440bec8",
   "sybase-ase/sybase-ase-sa-blank-password.yaml": "547b67624a6a36c20727fab771ec8fe8581479e340258685470bee57ec15dd4a",
+  "sybase-ase/sybase-ase-tcp-listener-detect.yaml": "5cac6cd8e8c2b121f3371805ec6a49de340fccde5570c05101b7e8f3feac95b3",
   "sybase-easerver/CVE-2011-2474.yaml": "1bf8fbe39600bba5fda59341e6f7707098bf20d2068222a6e4d4757f02e7b0f4",
   "sybase-easerver/sybase-easerver-xxe-file-read.yaml": "a016979271b487253288046f3dde0e99521db187594408204ea8604f1e09b0c0",
   "symantec-encryption/symantec-encryption-ldap-detect.yaml": "cacb45be8d8f55f68671460c895d69e7c570fca09d2634b39523029a74d8babb",
