@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-18-multiple — MantisBT before 1.2.18 multiple vulnerabilities (CVE-2014-9280, CVE-2014-8554, CVE-2014-9089 and others) (vulnerable version)"
+  hosts: mantis_1_2_18_multiple
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-18-multiple"
+    expected_cves: ["CVE-2014-6316", "CVE-2014-8553", "CVE-2014-8554", "CVE-2014-9089", "CVE-2014-9117", "CVE-2014-9280", "CVE-2014-9281", "CVE-2014-9388", "CVE-2014-9506"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-18-multiple.yaml"
+  roles:
+    - common_docker
