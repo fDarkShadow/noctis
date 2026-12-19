@@ -3023,6 +3023,7 @@ group "default" {
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
+    "slp-tcp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -3430,6 +3431,7 @@ group "default" {
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
+    "vicon-camera-detect-mock",
     "vicon-mock",
     "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
@@ -30926,6 +30928,14 @@ target "slideshow-gallery-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "slp-tcp-detect-mock" {
+  name       = "slp-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
+}
+
 target "smallftpd-mock" {
   name       = "smallftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34566,6 +34576,15 @@ target "vicidial-mock" {
   context    = "../docker/vicidial-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicidial-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vicon-camera-detect-mock" {
+  name       = "vicon-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicon-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicon-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
