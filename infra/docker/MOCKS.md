@@ -8557,6 +8557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
+## qmtp-detect-mock
+- qmtp/qmtp-detect
+
 ## qmtp-open-relay-mock
 - general/qmtp-open-relay
 

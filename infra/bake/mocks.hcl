@@ -2785,6 +2785,7 @@ group "default" {
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
+    "qmtp-detect-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
     "qnap-nas-web-detect-mock",
@@ -28904,6 +28905,14 @@ target "qlik-sense-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qmtp-detect-mock" {
+  name       = "qmtp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qmtp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qmtp-detect-mock:${variant}"]
 }
 
 target "qmtp-open-relay-mock" {
