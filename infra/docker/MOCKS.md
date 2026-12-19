@@ -4133,11 +4133,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-php-backup-files-mock
 - general/http-php-backup-files
 
+## http-proxy-detect-mock
+- general/http-proxy-detect
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
 ## http-security-headers-inventory-mock
 - general/http-security-headers-inventory
+
+## http-server-banner-mock
+- general/http-server-banner
 
 ## http-trace-mock
 - general/http-trace-enabled
@@ -6821,6 +6827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nntp-server-detect-mock
 - general/nntp-server-detect
+
+## nntp-starttls-detect-mock
+- general/nntp-starttls-detect
 
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
