@@ -3381,6 +3381,7 @@ group "default" {
     "torrenttrader-mock",
     "torrentvolve-mock",
     "toshiba-estudio-topaccess-mock",
+    "toshiba-printer-finger-detect-mock",
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
@@ -34228,6 +34229,14 @@ target "toshiba-estudio-topaccess-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-printer-finger-detect-mock" {
+  name       = "toshiba-printer-finger-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-printer-finger-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-printer-finger-detect-mock:${variant}"]
 }
 
 target "toshiba-printer-http-detect-mock" {
