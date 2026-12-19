@@ -1,0 +1,81 @@
+# Sun Java System Directory Server detection (LDAP)
+#
+# Sun Java System Directory Server (also shipped as Oracle/Sun DSEE) announces itself in the vendor attributes of the
+# LDAP search result for an anonymous query on the empty base object, with a string "Sun-Directory-Server/<version>".
+#
+# Detection (QoD 70, read-only): send one anonymous LDAP searchRequest on the empty base for (objectClass=*) and
+# report the server when the reply contains "Sun-Directory-Server/". The version that follows is added to the
+# evidence. Nothing is bound, written or changed.
+#
+# Ported from OpenVAS/Greenbone NASL sun_dir_server_detect.nasl (GPL-2.0-only).
+uid: 0b7d93c4-52e1-4a6f-9d08-4c3a8e17f5b2
+name: "Sun Java System Directory Server detected (LDAP)"
+description: |
+  Detects a Sun Java System Directory Server through its LDAP service and reads its version.
+
+  The test sends a single anonymous LDAP search request on the empty base object and reports the server when the
+  reply contains the "Sun-Directory-Server/<version>" vendor string. No bind with credentials is made and nothing is
+  changed on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ldap, sun, directory-server, dsee, detection]
+services: [ldap]
+ports: [389]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: sun_dir_server_detect.nasl
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, response_hex: ""}
+
+  - id: search
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 8
+    # searchRequest (messageID 1), base "", wholeSubtree, filter present(objectClass), no attributes
+    send_hex: "3025020101632004000a01000a0100020100020100010100870b6f626a656374436c6173733000"
+    store_as: r
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let marker = "53756e2d4469726563746f72792d5365727665722f";
+      let m = eregmatch("04([0-9a-f][0-9a-f])" + marker, h);
+      let ver = "";
+      if m.len() > 1 {
+        let vlen = u8(m[1]) - 21;
+        let pos = stridx(h, marker) + marker.len();
+        if vlen > 0 && vlen < 40 && pos + vlen * 2 <= h.len() {
+          let s = h.sub_string(pos, vlen * 2);
+          let i = 0;
+          while i + 1 < s.len() {
+            let p = s.sub_string(i, 2);
+            ver += if p == "2e" { "." } else { p.sub_string(1, 1) };
+            i += 2;
+          }
+        }
+      }
+      #{ ok: stridx(h, hexstr("Sun-Directory-Server/")) >= 0, version: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sun Java System Directory Server detected (LDAP)"
+        description: "The LDAP service on port {{port}} identifies itself as Sun Java System Directory Server (version {{v.version}})."
+        remediation: "Restrict anonymous LDAP access to the root DSE and limit the directory port to the hosts that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Anonymous LDAP search on the empty base returned Sun-Directory-Server/{{v.version}}"
+      stop: true
