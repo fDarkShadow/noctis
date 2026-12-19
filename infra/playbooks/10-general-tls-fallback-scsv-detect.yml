@@ -1,0 +1,10 @@
+---
+- name: "tls-fallback-scsv-detect — TLS service supports TLS_FALLBACK_SCSV"
+  hosts: scsv_detect
+  gather_facts: false
+  vars:
+    cve_id: "tls-fallback-scsv-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-fallback-scsv-detect.yaml"
+  roles:
+    - common_docker

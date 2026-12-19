@@ -1344,6 +1344,7 @@
   "general/tls-client-cert-required.yaml": "2b034794ea105370ffb4852e738ef9ae6f57c2359e5214939093a0e232d86550",
   "general/tls-crime.yaml": "81d9173792459edcd94088e9e18955751c9d2ee5b4f5c881639f01a5cd38ecb6",
   "general/tls-dh-weak-group.yaml": "fcb71149bce9ef48775c9d473e452eb417d26100662bf054a7a28f191d4872ce",
+  "general/tls-fallback-scsv-detect.yaml": "15c4c6747a58d1dd54a1b54e645f1101038cd88be0aa42797dfe50c22c15f677",
   "general/tls-sweet32-ciphers.yaml": "8583b32e94bb4e37dd103c93e53b3e053f339e2d7d77f4b66629433c9341e0e6",
   "general/tls-weak-config.yaml": "dfa11e9c0d426fd1f859699625127c354527f627116273dddd69755a607f9de4",
   "general/ultravnc-dsm-detect.yaml": "07c0f7b8e58fed7bd5628588a59f22c65813cce6004cc0163a375986181979ac",
