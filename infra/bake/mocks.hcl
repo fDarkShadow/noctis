@@ -758,6 +758,7 @@ group "default" {
     "directory-manager-mock",
     "directory-php-mock",
     "dirphp-mock",
+    "discard-service-tcp-mock",
     "discloser-mock",
     "discourse-detect-mock",
     "discuz-mock",
@@ -10794,6 +10795,14 @@ target "dirphp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dirphp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discard-service-tcp-mock" {
+  name       = "discard-service-tcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discard-service-tcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discard-service-tcp-mock:${variant}"]
 }
 
 target "discloser-mock" {

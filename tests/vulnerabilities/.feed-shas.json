@@ -1208,6 +1208,7 @@
   "general/dhcp-server-detect.yaml": "2b515928d4e2200d63c81fb950b9acd0fcecd42c2110a5802a957387e0c40a41",
   "general/direct-connect-hub.yaml": "f159aa59d1034d2ad8f46d9146ea56062fe48688a93b0ec27adaf0d30a48d05b",
   "general/directory-listing.yaml": "855e865758f80a15801b3b923ebcd5b8cd3c1d456be98556ab5e9f8309ccce7d",
+  "general/discard-service-tcp.yaml": "c59728ac4860a90f86ee6469e1a0d6e25d59f78e493324e0287f817fb2d546a8",
   "general/dnp3-detect.yaml": "b76d507e452c77724eadc8f63b973025c0a952d2570ffa7e876899939b3d3a9f",
   "general/dns-cache-snooping.yaml": "20478d4211c5eb7ab88903d4886aa5acd21a4b6ea56f87b690a2d6d3c1d7ba91",
   "general/dns-open-resolver.yaml": "403e3e42722f99784d627946a4004d0011e6482ac0c88fe8e1c17aacff80e00c",
