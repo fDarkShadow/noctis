@@ -8682,6 +8682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## radius-detect-mock
+- general/radius-detect
+
 ## radmin-detect-mock
 - radmin/radmin-detect
 
