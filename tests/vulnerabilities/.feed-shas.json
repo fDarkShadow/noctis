@@ -2969,6 +2969,7 @@
   "qianbo/qianbo-search-keyword-xss.yaml": "29e3bae496d0dc8d460bdd417718de9b13dd48aaceea0ae19c6df701ca2d7669",
   "qianbo/qianbo-search-xss.yaml": "1502597f7f05eb581b5525b064a7e12fe8ed4f662f1b5d46d1bda327f4e94d08",
   "qlik-sense/CVE-2023-41266.yaml": "9838770cd99197666574b442e77f1a2396b58a2e803e3b85474fbf1fe14f0a3f",
+  "qmtp/qmtp-detect.yaml": "430c14da44b3f3bb07bcdb10110aa95290b11c9d0674f4fa9f4fb4bfa34ce00f",
   "qnap-qts/CVE-2017-6361.yaml": "435c6413d0b80e19efea0cb2c94870b839c15aa8fc7e27bda77467711b59acef",
   "qnap-qts/CVE-2019-7192.yaml": "a0876d63dd648e284392bc300ca0762657fc92754939954395c9dbc341c96718",
   "qnap-qts/CVE-2019-7195.yaml": "6852a27f61effcea5724f0f91fc5f82443c3e48d92ccc4a0205285d766c6694c",

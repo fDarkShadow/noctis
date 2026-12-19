@@ -1,0 +1,91 @@
+# QMTP / QMQP mail transport detection (no CVE)
+#
+# qmail's QMTP (TCP 209) and QMQP (TCP 628) services take a mail message framed as netstrings and answer with a
+# netstring whose first byte is K (accepted), Z (temporary failure) or D (permanent failure).
+#
+# Detection (QoD 70): a one-recipient test message addressed to the reserved example.com domain is sent in QMTP
+# framing (wrapped once more in a netstring on port 628, QMQP) and the reply must look like "<len>:K|Z|D". The
+# message carries an explicit "noctis is probing this server" line. A server that accepts it may queue one message
+# for example.com, which cannot be delivered.
+#
+# Ported from OpenVAS/Greenbone NASL qmtp_detect.nasl (GPL-2.0-only).
+uid: 071a0a48-e59b-4348-bae8-2e6392e4fe60
+name: "QMTP / QMQP mail service detection"
+description: |
+  Detects a qmail QMTP (TCP 209) or QMQP (TCP 628) service.
+
+  The test sends one small mail message, framed as netstrings, from a noctis address to postmaster@example.com (a
+  reserved domain that cannot be delivered), and reports the service when the reply is a netstring whose payload
+  starts with K, Z or D. A server that accepts the message may queue it. Any other reply, or none, is not reported.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [qmtp, qmqp, qmail, mail, detection, intrusive]
+services: [qmtp, qmqp]
+ports: [209, 628]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build
+    action: script
+    store_as: q
+    code: |
+      let ns = |s| s.len().to_string() + ":" + s + ",";
+      let tag = rand_hex(4);
+      let msg_text = "\nMessage-ID: <1234567890.666." + tag + "@example.org>\nFrom: noctis" + tag + "@example.org\nTo: postmaster@example.com\nnoctis is probing this server.";
+      let msg = ns.call(msg_text) + ns.call("noctis" + tag + "@example.org") + ns.call(ns.call("postmaster@example.com"));
+      if port.to_string() == "628" { msg = ns.call(msg); }
+      #{ msg: msg }
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: qm
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: c
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {responded: false, response: ""}
+
+  - id: send
+    action: tcp_send
+    handle: qm
+    send: "{{q.msg}}"
+    condition: "c.connected == true"
+    timeout_secs: 8
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: qm
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let t = if type_of(r.response) == "string" { r.response } else { "" };
+      #{ ok: r.responded == true && ereg("^[1-9][0-9]*:[KZD]", t), reply: t }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "QMTP / QMQP mail service detection"
+        description: "The port answered a netstring-framed mail message with a K, Z or D netstring reply: a qmail QMTP or QMQP service is reachable."
+        remediation: "Restrict TCP ports 209 and 628 to the mail hosts that need them, with a firewall or the tcpserver access rules."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply on port {{port}}: {{v.reply}}"
+      stop: true
