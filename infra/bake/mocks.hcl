@@ -3260,6 +3260,7 @@ group "default" {
     "sxdesign-sipd-status-server-detect-mock",
     "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
+    "sybase-ase-listener-detect-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
     "symantec-encryption-ldap-detect-mock",
@@ -33173,6 +33174,14 @@ target "sybase-ase-blank-password-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sybase-ase-blank-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-ase-listener-detect-mock" {
+  name       = "sybase-ase-listener-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-ase-listener-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-ase-listener-detect-mock:${variant}"]
 }
 
 target "sybase-easerver-61358-mock" {

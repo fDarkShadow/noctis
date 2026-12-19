@@ -10026,6 +10026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
 
+## sybase-ase-listener-detect-mock
+- sybase-ase/sybase-ase-tcp-listener-detect
+
 ## sybase-easerver-61358-mock
 - sybase-easerver/sybase-easerver-xxe-file-read
 
