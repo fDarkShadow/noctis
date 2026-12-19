@@ -13,8 +13,7 @@ name: "Xceedium Xsuite web interface detection"
 description: |
   Detects the Xceedium Xsuite privileged access management login page.
 
-  This check requests / and reports the product when the reply is HTTP 200 and carries "<title>Xceedium Xsuite" and "User:" and "Password:", while a request
-  for a random absent path does not. Nothing is written or changed on the target.
+  Reported when the front page identifies itself as Xceedium Xsuite and presents the login form. The check is read-only.
 cves: []
 severity: info
 category: exposure
@@ -77,9 +76,9 @@ steps:
     on_match:
       finding:
         title: "Xceedium Xsuite web interface detection"
-        description: "/ returned the Xceedium Xsuite login page, while a random absent path did not: the product is reachable."
+        description: "The Xceedium Xsuite web interface is reachable on this port."
         remediation: "Restrict access to the Xsuite web interface to the management networks that need it and keep the appliance software up to date."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET / returned HTTP 200 with the Xceedium Xsuite login markers; a random absent path did not"
+        evidence: "GET / returned the Xceedium Xsuite login page"
       stop: true
