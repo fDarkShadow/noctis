@@ -10801,6 +10801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vpet-engine-mock
 - vpet-engine/vpet-engine-game-sqli
 
+## vqserver-admin-detect-mock
+- vqserver/vqserver-admin-detect
+
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect
 
