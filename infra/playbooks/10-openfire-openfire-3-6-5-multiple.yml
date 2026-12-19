@@ -1,0 +1,10 @@
+---
+- name: "openfire-3-6-5-multiple — Openfire before 3.6.5 password change policy bypass (CVE-2009-1595, CVE-2009-1596, vulnerable version)"
+  hosts: openfire_3_6_5_multiple
+  gather_facts: false
+  vars:
+    cve_id: "openfire-3-6-5-multiple"
+    expected_cves: [CVE-2009-1595, CVE-2009-1596]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openfire/openfire-3-6-5-multiple.yaml"
+  roles:
+    - common_docker
