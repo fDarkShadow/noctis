@@ -3943,6 +3943,7 @@ group "default" {
     "zkbiosecurity-tomcat-manager-mock",
     "zksoftware-webserver-mock",
     "zml-cgi-mock",
+    "znc-web-detect-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zookeeper-mock",
@@ -39196,6 +39197,15 @@ target "zml-cgi-mock" {
   context    = "../docker/zml-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zml-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "znc-web-detect-mock" {
+  name       = "znc-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/znc-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/znc-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

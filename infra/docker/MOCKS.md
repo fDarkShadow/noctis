@@ -12126,6 +12126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
 
+## znc-web-detect-mock
+- znc/znc-web-detect
+
 ## zoneminder-5367-mock
 - zoneminder/CVE-2017-5367
 
