@@ -1,0 +1,86 @@
+# wePresent WiPG wireless presentation device web interface detection (no CVE)
+#
+# wePresent WiPG wireless presentation devices serve a welcome page whose title and login links identify the product and its model.
+#
+# Detection (QoD 70, read-only): GET /cgi-bin/web_index.cgi?lang=en&src=AwWelcome.html must return HTTP 200 with the "<title>wePresent" title and the trainer and administrator login links (or the "AwLoginBS.html" link). Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_wepresent_wipg_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 6d510bc6-9d45-4a81-be07-b307db9237f7
+name: "wePresent WiPG wireless presentation device web interface detection"
+description: |
+  Detects a wePresent WiPG device from its web welcome page.
+
+  This check requests /cgi-bin/web_index.cgi?lang=en&src=AwWelcome.html and reports the product when the reply is HTTP 200 and carries the "<title>wePresent" title and the trainer and administrator login links (or the "AwLoginBS.html" link), while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["wepresent", "wipg", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/cgi-bin/web_index.cgi?lang=en&src=AwWelcome.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let id = b.contains("<title>wePresent") && ((b.contains("AwLoginTrainer.html") && b.contains("AwLoginAdmin.html")) || b.contains("AwLoginBS.html"));
+      #{ ok: r.status == 200 && id && ctl.status > 0 && !(c.contains("<title>wePresent")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "wePresent WiPG wireless presentation device web interface detection"
+        description: "/cgi-bin/web_index.cgi?lang=en&src=AwWelcome.html returned the wePresent WiPG welcome page, while a random absent path did not: the product is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/web_index.cgi?lang=en&src=AwWelcome.html returned HTTP 200 with the wePresent WiPG welcome markers; a random absent path did not"
+      stop: true

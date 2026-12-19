@@ -10974,6 +10974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## wepresent-wipg-detect-mock
+- wepresent-wipg/wepresent-wipg-detect
+
 ## wepresent-wipg-mock
 - wepresent-wipg/wepresent-wipg-login-cgi-file-read
 
