@@ -59,8 +59,8 @@ steps:
         let m = eregmatch("Jenkins ver\\. ([0-9.]+)", b);
         if m.len() > 1 { ver = m[1]; }
       }
-      let hit = r.status > 0 && r.status < 500 && (hv != "" || hv2 != ""
-                || stridx(b, "<title>Dashboard [Jenkins]</title>") >= 0 || stridx(b, "Welcome to Jenkins!") >= 0);
+      let page = (r.status == 200 || r.status == 403) && (stridx(b, "<title>Dashboard [Jenkins]</title>") >= 0 || stridx(b, "Welcome to Jenkins!") >= 0);
+      let hit = (r.status > 0 && r.status < 500 && (hv != "" || hv2 != "")) || page;
       #{ ok: hit, ver: ver }
     store_as: res
 
@@ -77,3 +77,4 @@ steps:
         confidence_delta: 0.40
         qod: 70
         evidence: "Jenkins at {{jdir}}/ (version: {{res.ver}})"
+      stop: true
