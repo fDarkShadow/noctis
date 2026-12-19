@@ -12178,6 +12178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xrms-mock
 - xrms/CVE-2008-3664
 
+## xtel-detect-mock
+- xtel/xtel-detect
+
 ## xtreamerpro-traversal-mock
 - xtreamer/xtreamerpro-download-directory-traversal
 
