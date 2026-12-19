@@ -1048,6 +1048,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "facilcms-albums-mock",
+    "fake-identd-mock",
     "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
@@ -13421,6 +13422,14 @@ target "facilcms-albums-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/facilcms-albums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fake-identd-mock" {
+  name       = "fake-identd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fake-identd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fake-identd-mock:${variant}"]
 }
 
 target "famd-mock" {
