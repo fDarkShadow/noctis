@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV XDMCP_MODE=patched
+EXPOSE 177/udp
+CMD ["python3", "/app/server.py"]
