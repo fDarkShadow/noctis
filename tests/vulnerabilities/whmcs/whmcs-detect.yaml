@@ -1,0 +1,106 @@
+# WHMCS (WHMCompleteSolution) detection — no CVE
+#
+# WHMCS is a PHP web hosting billing and client management application. Its client area is served by
+# index.php from the web root or from a sub directory such as /whmcs, /cart, /shop, /bill, /support or
+# /management, and carries a "whmcsBaseUrl" JavaScript variable or a "WHMCompleteSolution" tag, or sets a
+# session cookie named WHMCS followed by twelve characters.
+#
+# Detection (QoD 70, read-only): for each directory above, GET <dir>/index.php must answer 2xx with one of
+# those markers. Control: a random absent path must not carry them (a server that answers every path with the
+# page is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NVT gb_whmcs_http_detect.nasl (GPL-2.0-only);
+# improvements: a 2xx requirement and an absent-path control request.
+uid: 2f0caaae-48b4-4039-b458-ac6e0db408a4
+name: "WHMCS (WHMCompleteSolution) detected"
+description: |
+  WHMCS, a web hosting billing and client management application, is reachable from the scanner. Its client
+  area is served by index.php and identifies the product, which shows that the application is exposed to this
+  network.
+
+  For the web root and the directories /cart, /shop, /whmcs, /bill, /support and /management, the test sends
+  one GET request for index.php and reports the application when the reply is a 2xx page carrying the
+  "whmcsBaseUrl" variable or the "WHMCompleteSolution" tag, or sets a WHMCS session cookie, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [whmcs, php, billing, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.whmcs.com/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: ctl-verdict
+    action: script
+    store_as: cv
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ck = if type_of(ctl.headers) == "map" && ctl.headers.contains("set-cookie") { ctl.headers["set-cookie"] } else { "" };
+      #{ answered: ctl.status > 0, marked: b.contains("whmcsBaseUrl") || b.contains(">WHMCompleteSolution<") || ereg("WHMCS[0-9A-Za-z]{12}=", ck) }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cart", "/shop", "/whmcs", "/bill", "/support", "/management"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let ck = if type_of(page.headers) == "map" && page.headers.contains("set-cookie") { page.headers["set-cookie"] } else { "" };
+      let hit = b.contains("whmcsBaseUrl") || b.contains(">WHMCompleteSolution<") || ereg("WHMCS[0-9A-Za-z]{12}=", ck);
+      #{ hit: page.status >= 200 && page.status < 300 && hit && cv.answered && !cv.marked }
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "WHMCS (WHMCompleteSolution) detected"
+        description: "{{dir}}/index.php returned a WHMCS client area page, while a random absent path did not: the WHMCS application is reachable."
+        remediation: "Restrict access to the WHMCS application to the users who need it and keep it updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php returned a page carrying WHMCS markers on port {{port}}"
+      stop: true

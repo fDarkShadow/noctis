@@ -3801,6 +3801,7 @@
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
   "whizzy-cms/whizzy-cms-index-traversal.yaml": "8c48a7f00058f9838f11aafda8293e8816e15db10e863d98ff5c38a25cc8bd89",
   "whmcs/whmcs-cart-templatefile-traversal.yaml": "a265296d871a93af1e65988f5c6d858f9e6f3b092c15a57e393017c775cdbff5",
+  "whmcs/whmcs-detect.yaml": "cdb9955df22c03679ef669f2e81c9a03f008ba9cd1bf3e70ccdabd4177146c6f",
   "whmcs/whmcs-dl-invoice-id-sqli.yaml": "c03c68edf5c5f93bfa9518640006e3874759727bd49630ba65f58dc58aeb5af5",
   "wiccle-web-builder/CVE-2010-3208.yaml": "d5dfa865b70f253c28059794140086d23dde79efd5a9fd960f89169751cb70ef",
   "wiccle-web-builder/wiccle-member-search-xss.yaml": "c04e9d56e4b3f03624371c62342191b6fda09ec43366d2f14b4f4a3b1570af17",
