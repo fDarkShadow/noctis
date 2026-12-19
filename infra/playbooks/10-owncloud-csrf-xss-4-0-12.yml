@@ -1,0 +1,10 @@
+---
+- name: "csrf-xss-4-0-12 — ownCloud < 4.0.12 / 4.5.7 cross-site request forgery and cross-site scripting"
+  hosts: csrf_xss_4_0_12
+  gather_facts: false
+  vars:
+    cve_id: "csrf-xss-4-0-12"
+    expected_cves: ["CVE-2013-0307", "CVE-2013-0299", "CVE-2013-0297"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/csrf-xss-4-0-12.yaml"
+  roles:
+    - common_docker
