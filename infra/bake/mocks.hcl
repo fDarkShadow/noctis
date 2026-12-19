@@ -1924,6 +1924,7 @@ group "default" {
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
     "mdaemon-detect-mock",
+    "mdns-detect-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "media-in-spot-page-lfi-mock",
@@ -21264,6 +21265,14 @@ target "mdaemon-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mdaemon-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mdns-detect-mock" {
+  name       = "mdns-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mdns-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mdns-detect-mock:${variant}"]
 }
 
 target "mdpro-mock" {

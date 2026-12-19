@@ -1274,6 +1274,7 @@
   "general/ldap-ntds-info.yaml": "2b9834294fa78f99f12ddd8de57038469868ebb5dff96169a8a2df3ffb784b94",
   "general/ldap-null-base.yaml": "73d428e8df8c46e5bf48a49b02927a5d415866a04ed9d92090384ec455b7c7d0",
   "general/lmtp-detect.yaml": "01734705da4b01b591b219db30276ab6bf12cf1f661636af4d63d68aa137d0d0",
+  "general/mdns-detect.yaml": "61cc81adb429b33ce47a1fb4b39ddc6f0e180b3d0b3e98f720b57337a9cfe0dd",
   "general/memcached-tcp-exposed.yaml": "35aa6a798ab53dc33358d6693f9c6db47f70e9a6df8623b680d3175a4f1ec607",
   "general/memcached-udp-exposed.yaml": "1748bfa4eb3679ccafdf505e4585087bc5624d34e219603d6a5077c6587b1524",
   "general/modbus-detect.yaml": "28ac9ae0107d82e673c7a085511521e57ebca6e4c66f29b19ee39dd5690a6984",

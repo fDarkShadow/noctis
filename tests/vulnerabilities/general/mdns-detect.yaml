@@ -1,0 +1,63 @@
+# Multicast DNS (mDNS) responder detection (UDP)
+#
+# Hosts that run an mDNS / DNS-SD responder (Avahi, Bonjour, many printers, media players and IoT devices) answer a
+# legacy unicast query on UDP 5353 and advertise the services and the name of the host to anyone who can reach the
+# port. Exposed beyond the local link it discloses the device name and the list of its network services.
+#
+# Detection (QoD 70, read-only): send one DNS query (id 0x004a, PTR _services._dns-sd._udp.local) to UDP 5353 and
+# require a reply that is a DNS response (QR bit set), echoes the query id and carries at least one answer record. A
+# silent port, or a peer that sends the query back unchanged, is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL mdns_service_detection.nasl (GPL-2.0-only);
+# improvement: the reply must be a well-formed answer that echoes the query id.
+uid: 7962481a-4fbb-4372-b315-8c5b314589aa
+name: "Multicast DNS (mDNS) responder reachable"
+description: |
+  Detects a Multicast DNS (mDNS / DNS-SD) responder on UDP port 5353.
+
+  The test sends one standard DNS query (a PTR question for _services._dns-sd._udp.local) and reports the service when
+  the reply is a DNS response that echoes the query id and holds at least one answer record. Only that single
+  read-only query is sent.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [mdns, dns-sd, bonjour, avahi, udp, exposure, detection]
+services: [mdns]
+ports: [5353]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6762"
+  - "OpenVAS/Greenbone NASL mdns_service_detection.nasl (GPL-2.0-only)"
+
+steps:
+  - id: query
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "004a00000001000000000000095f7365727669636573075f646e732d7364045f756470056c6f63616c00000c0001"
+    timeout_secs: 5
+    store_as: mdns
+
+  - id: is-answer
+    action: script
+    store_as: ok
+    code: |
+      let h = "";
+      if type_of(mdns.response_hex) == "string" { h = mdns.response_hex; }
+      if h.len() >= 24 && substr(h, 0, 3) == "004a" && (u8(substr(h, 4, 5)) & 128) != 0 && u16be(substr(h, 12, 15)) > 0 { "yes" } else { "no" }
+
+  - id: detected
+    action: match
+    condition: "mdns.responded == true"
+    source: ok
+    pattern: "^yes$"
+    on_match:
+      stop: true
+      finding:
+        title: "Multicast DNS (mDNS) responder reachable"
+        description: "An mDNS / DNS-SD responder answers a unicast query on this UDP port, which discloses the name of the host and the services it advertises."
+        remediation: "Block UDP 5353 from networks other than the local link, or disable the mDNS responder (Avahi, Bonjour) if it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "mDNS response (hex): {{mdns.response_hex}}"
