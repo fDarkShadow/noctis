@@ -22,7 +22,7 @@ severity: info
 category: exposure
 confidence_base: 0.30
 tags: [vmware, authd, esx, banner, detection]
-services: [vmware_auth]
+services: [vmware-auth, vmware_auth]
 ports: [902, 912]
 author: noctis
 version: "1.0.0"
