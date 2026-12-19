@@ -3345,6 +3345,7 @@ group "default" {
     "traq-plugin-injection-mock",
     "trend-iwsva-detect-mock",
     "trend-micro-imss-console-mock",
+    "trend-micro-iwss-console-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trend-scanmail-databases-mock",
@@ -31679,6 +31680,7 @@ target "sophos-xg-firewall-user-detect-mock" {
   context    = "../docker/sophos-xg-firewall-user-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sourcebans-xajax-mock" {
@@ -33835,6 +33837,15 @@ target "trend-micro-imss-console-mock" {
   context    = "../docker/trend-micro-imss-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-imss-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-iwss-console-mock" {
+  name       = "trend-micro-iwss-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-iwss-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-iwss-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

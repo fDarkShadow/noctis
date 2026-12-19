@@ -3551,6 +3551,7 @@
   "transform-foundation-server/CVE-2014-2577.yaml": "69b81843d752bc94f871b292f38b5b53b5032102872f9a726a80fd8ffaddc8d1",
   "traq/traq-admincp-plugin-code-injection.yaml": "c38a676c0cd94cbe26c09fdcc4be0caf277dffc56e9a36b1f4613d09e4239353",
   "trend-micro-imss/trend-micro-imss-console-detect.yaml": "cd7321628d960dab75899fdea8767a5b85c000131325444c60b09c51ff752993",
+  "trend-micro-iwss/trend-micro-iwss-console-detect.yaml": "5f2cd618e83fadbdb3f4146a9e7ae3c53507085b5e599a3e161b639a95810fff",
   "trend-micro-iwsva/default-credentials.yaml": "771a49bd031dcf576bc07b9d9cebcd7413f74c91fa562fa030460eef716a5667",
   "trend-micro-iwsva/trend-micro-iwsva-detect.yaml": "d8c58a5471a8f7e80b6dd8559aa8d15bcc6fd8ae9187405457471cc6534e373a",
   "trend-micro-officescan/CVE-2017-14085.yaml": "a0d3563778133c439f205f272c6f212d25f36c2db48964101150f331f7d51b46",
