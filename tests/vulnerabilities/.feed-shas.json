@@ -3333,7 +3333,7 @@
   "splunk/CVE-2014-8380.yaml": "70d2b0809df64a18bfbda24ffdb586147bef223ded391785e63c74b29c3c3bec",
   "splunk/CVE-2026-20253.yaml": "18772ab7249cc90a37484233e981b3997ca33a77fda164fdb8801f442c5c8aac",
   "splunk/splunk-multiple-vuln.yaml": "6fcea025dc3ea32a43615409832a56690d1d68c5a0b0d63eff4732c20a775687",
-  "spring-boot/spring-boot-error-json-detect.yaml": "0c4491434f397a253bb2a742e41e8b629eedb3b3a18dc6a06637a72181d9a952",
+  "spring-boot/spring-boot-error-json-detect.yaml": "540e8b3c680e7b4647c0d3057cc268f8e848dc06d6db112a76b4205f870f621e",
   "spring-cloud-function/CVE-2022-22963.yaml": "92eb0e300b99bf322dd286ed634d975fe7c545395e915a781441550a12fce6d4",
   "spring-cloud-gateway/CVE-2022-22947.yaml": "61efb9613b4b42bd8e6c553f1126440a14272d1c78627f163ff4f15a4acbc946",
   "spring-cloud-gateway/spring-cloud-gateway-actuator-detect.yaml": "359e14c993a163f0ff9b9270b42a3e45c2be3260e2e10b200997858c8839db5c",

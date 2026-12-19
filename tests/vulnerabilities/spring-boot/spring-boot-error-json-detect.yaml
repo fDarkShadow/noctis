@@ -5,7 +5,7 @@
 #
 # Detection (QoD 70, read-only): GET /, /error, /tenant-app-api/ and a random absent .html path. A reply is
 # the Spring Boot error document when it carries Content-Type application/json and its body is either
-# {"timestamp":"...","status":404,"error":"Not Found",["message":"No message available",]"path":"<requested path>"}
+# {"timestamp":"...","status":404,"error":"Not Found",["message":"...",]"path":"<requested path>"}
 # on HTTP 404, or {"timestamp":"...","status":999,"error":"None"} on HTTP 500. Because the document must name the
 # requested path, a server returning one fixed JSON for every URL is not reported. Four GET requests are sent.
 #
@@ -105,10 +105,10 @@ steps:
         if !("content-type" in r.headers) { return false; }
         if !r.headers["content-type"].to_lower().contains("application/json") { return false; }
         if r.status == 500 {
-          return ereg("^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":999,\"error\":\"None\"\\}", r.body);
+          return ereg("^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":999,\"error\":\"None\"(,\"(message|path)\":\"[^\"]*\")*[,}]", r.body);
         }
         if r.status == 404 {
-          let p = "^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":404,\"error\":\"Not Found\",(\"message\":\"No message available\",)?\"path\":\"" + path + "\"\\}";
+          let p = "^\\s*\\{\"timestamp\":\"[^\"]+\",\"status\":404,\"error\":\"Not Found\",(\"message\":\"[^\"]*\",)?\"path\":\"" + path + "\"\\}";
           return ereg(p, r.body);
         }
         false
