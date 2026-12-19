@@ -1394,6 +1394,7 @@
   "greymatter/CVE-2005-2816.yaml": "34b0b6b48712d014e14a16f36e3bf151f3191a164b3260fab54619714c9cc784",
   "gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml": "97c59b9746f5be53d9e48d95ba6a7a2803be4cb5874a39e7c5c2f4f28ca2e693",
   "guppy/CVE-2005-2853.yaml": "0050a3d89517d17d6c595b5e7ce6eed84829d28a66ee40e467a4f05698e7321a",
+  "guppy/CVE-2005-3156.yaml": "6c7b6a5d9bdc4268c33b3f227dd654b858150c77c00d01653de1e3c1efdbdfcd",
   "gw-security/gw-security-camera-default-credentials.yaml": "baf52c829a141de5429f32c5496bf6f0c8b0083a31b517068826c8bf3968c645",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
   "ha-bridge/ha-bridge-detect.yaml": "6d25329518dd11d69ed9d1b74463028db43a3e34ce08a37385431b44588208fc",
