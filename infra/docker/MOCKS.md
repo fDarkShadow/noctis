@@ -4425,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## imap-mock
 - general/imap-cleartext-auth
 
+## imap-starttls-detect-mock
+- general/imap-starttls-detect
+
 ## impresspages-mock
 - impresspages/CVE-2011-4932
 

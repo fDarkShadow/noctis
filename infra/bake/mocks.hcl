@@ -1432,6 +1432,7 @@ group "default" {
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
+    "imap-starttls-detect-mock",
     "impresspages-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
@@ -16864,6 +16865,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "imap-starttls-detect-mock" {
+  name       = "imap-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/imap-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/imap-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "impresspages-mock" {
