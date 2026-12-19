@@ -2903,6 +2903,7 @@ group "default" {
     "roundcube-http-detect-mock",
     "roundcube-mock",
     "roxen-counter-mock",
+    "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
@@ -29975,6 +29976,14 @@ target "roxen-counter-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roxen-counter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rpcbind-dump-detect-mock" {
+  name       = "rpcbind-dump-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rpcbind-dump-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rpcbind-dump-detect-mock:${variant}"]
 }
 
 target "rpi-cam-control-mock" {

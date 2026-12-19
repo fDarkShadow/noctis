@@ -1301,6 +1301,7 @@
   "general/rexec-service-detect.yaml": "b57b1a0cf0cbb037de08d0a418b5810d1b38445bd5457695e76b223b12086d56",
   "general/rip-routing-table-exposed.yaml": "62b93bace122d0867f3d3a20688cb4e3ecac27f53cc0f8c4d7e000ddf025d2ee",
   "general/robots-txt-exposed.yaml": "e3607e50f407ac26110e30669c8d50162576535fee5da41863741c4b2e38a035",
+  "general/rpcbind-dump-detect.yaml": "f7ec57bd0c67636253eb5efa466b4ed0408ff75b79d35ec7fbcacf6ef3062012",
   "general/rsync-anonymous-list.yaml": "7373e8582159b5127526c97da11499a79a94efe2d55226abc2532efae0c1f97f",
   "general/rtsp-detect.yaml": "1e2947b989f3abaa8e6515d4f70e6cca088219558ff32005cb2c3017898c11c7",
   "general/s3-bucket-public-listing.yaml": "351fd40f002904953fbe128098b62974c7f2c052298bc4dab3561a0565babf21",
