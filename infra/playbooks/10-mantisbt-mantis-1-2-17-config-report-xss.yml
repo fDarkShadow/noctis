@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-17-config-report-xss — MantisBT 1.2.13 to 1.2.17 configuration report XSS (CVE-2014-8986, CVE-2014-8987, vulnerable version)"
+  hosts: mantis_1_2_17_config_report_xss
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-17-config-report-xss"
+    expected_cves: ["CVE-2014-8986", "CVE-2014-8987"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-17-config-report-xss.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-16-sqli — MantisBT before 1.2.16 SOAP SQL injection (CVE-2014-1608, CVE-2014-1609) (vulnerable version)"
+  hosts: mantis_1_2_16_sqli
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-16-sqli"
+    expected_cves: ["CVE-2014-1608", "CVE-2014-1609"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-16-sqli.yaml"
+  roles:
+    - common_docker

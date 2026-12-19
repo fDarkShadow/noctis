@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-8-multiple — MantisBT before 1.2.8 file inclusion and cross-site scripting (CVE-2011-3356, CVE-2011-3357, CVE-2011-3358, CVE-2011-3578) (vulnerable version)"
+  hosts: mantis_1_2_8_multiple
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-8-multiple"
+    expected_cves: ["CVE-2011-3356", "CVE-2011-3357", "CVE-2011-3358", "CVE-2011-3578"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-8-multiple.yaml"
+  roles:
+    - common_docker
