@@ -1,0 +1,110 @@
+# Synology BeeStation (BeeStation OS / BSM) web interface detection (no CVE)
+#
+# The BeeStation OS (BSM) web interface serves a login page titled "BeeStation" on its management port (6600 by
+# default, also 80/443) and a session-data API script naming the bee-AdminCenter desktop.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with "Synology" and "<title>BeeStation" or
+# content="BeeStation", or with both "bee-AdminCenter" and "SYNO.SDS.Bee.Instance". Otherwise
+# GET /webapi/entry.cgi?api=SYNO.Core.Desktop.SessionData&version=1&method=getjs must return HTTP 200 with
+# "bee-AdminCenter" and "bsm_login_enabled": true. Control: a random absent path must not carry the BeeStation
+# markers (a server answering every path with the page is not reported).
+#
+# Ported from OpenVAS/Greenbone NASL gb_synology_bsm_http_detect.nasl (GPL-2.0-only);
+# improvement: an absent-path control request.
+uid: 8fe55d31-740f-4137-937a-df661a8f2f4e
+name: "Synology BeeStation web interface detection"
+description: |
+  Detects the web interface of a Synology BeeStation running BeeStation OS (BSM).
+
+  This check requests the root page and, when it is not recognisable, the desktop session-data API script, and
+  reports the product when the reply is HTTP 200 and carries the BeeStation page markers or the bee-AdminCenter
+  session data, while a request for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["synology", "beestation", "bsm", "detection"]
+services: [http, https]
+ports: [6600]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: probe-api
+    action: http_request
+    method: GET
+    path: "/webapi/entry.cgi?api=SYNO.Core.Desktop.SessionData&version=1&method=getjs"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let ab = if type_of(a.body) == "string" { a.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let page = r.status == 200 && ((b.contains("Synology") && (b.contains("<title>BeeStation") || b.contains("content=\"BeeStation")))
+                 || (b.contains("bee-AdminCenter") && b.contains("SYNO.SDS.Bee.Instance")));
+      let api = a.status == 200 && ab.contains("bee-AdminCenter") && ereg("\"bsm_login_enabled\"\\s*:\\s*true", ab);
+      let ctl_hit = c.contains("BeeStation") || c.contains("bee-AdminCenter");
+      #{ ok: (page || api) && ctl.status > 0 && !ctl_hit, via: if page { "/" } else { "/webapi/entry.cgi (SessionData)" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Synology BeeStation web interface detection"
+        description: "{{v.via}} returned the Synology BeeStation (BeeStation OS) web interface markers, while a random absent path did not: the device is reachable."
+        remediation: "Restrict access to the BeeStation management interface to the networks that need it and keep BeeStation OS up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.via}} returned the BeeStation web interface markers with HTTP 200; a random absent path did not"
+      stop: true
