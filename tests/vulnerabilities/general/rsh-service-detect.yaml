@@ -1,0 +1,104 @@
+# rsh service detected (TCP 514, no CVE)
+#
+# A BSD rsh daemon (rshd, default TCP port 514) executes a command for a client that supplies a local user, a remote
+# user and the command. When it refuses the client it answers with a short error text such as "Permission denied.";
+# when the client is trusted without password it answers with the command output.
+#
+# Detection (QoD 70, read-only): open the connection from a reserved source port (rshd only serves clients bound to
+# 512-1023; this needs root or CAP_NET_BIND_SERVICE in the scanner and otherwise the daemon drops the connection, so the
+# check reports nothing and never a false positive) and send the rsh frame "0" NUL "root" NUL "root" NUL "id" NUL.
+# The service is reported when the reply contains "Permission denied", a "getnameinfo: Temporary failure in name
+# resolution" error or the output of id (uid=N ... gid=N). The first read ends after 500 ms of silence and rshd may
+# answer late (reverse DNS), so the check waits and reads again unless the proof is already there. The only command
+# ever sent is id, which only prints the user and group ids.
+#
+# Ported from OpenVAS/Greenbone NASL rsh.nasl (GPL-2.0-only); the frame and reply markers are the same as in the
+# original check.
+uid: 19d0ff77-7e46-4a71-94d5-9d05732e835d
+name: "rsh service detected"
+description: |
+  A BSD rsh (remote shell) service is reachable on this TCP port. rsh sends commands and session data in clear text and relies on source addresses and reserved ports for trust, so it should not be exposed on a network.
+
+  This check opens the connection from a reserved source port, sends the rsh frame (user root, remote user root, command id) and reports the service when the reply is a "Permission denied" error, a name resolution error of the daemon, or the output of the id command. The only command ever sent is id, which prints the user and group ids and changes nothing on the target.
+cves: []
+category: exposure
+severity: low
+confidence_base: 0.30
+tags: [rsh, rshd, r-services, tcp, detection, exposure, cleartext]
+services: [shell, rsh]
+ports: [514]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1282"
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: rsh
+    port: "{{port}}"
+    tls: false
+    reserved_source_port: true
+    timeout_secs: 10
+    store_as: conn
+
+  # "0" NUL "root" NUL "root" NUL "id" NUL
+  - id: start
+    action: tcp_send
+    handle: rsh
+    condition: "conn.connected == true"
+    send_hex: "3000726f6f7400726f6f7400696400"
+    timeout_secs: 10
+    store_as: r1
+
+  - id: first-complete
+    action: script
+    condition: "conn.connected == true"
+    store_as: r1_done
+    code: |
+      type_of(r1.response) == "string" && (strstr(r1.response, "Permission denied") != "" || strstr(r1.response, "getnameinfo:") != "" || ereg("uid=[0-9]+.*gid=[0-9]+", r1.response))
+
+  - id: wait-reply
+    action: sleep
+    condition: "conn.connected == true && r1_done == false"
+    duration_ms: 2000
+
+  - id: read-more
+    action: tcp_send
+    handle: rsh
+    condition: "conn.connected == true && r1_done == false"
+    send: ""
+    timeout_secs: 10
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: rsh
+
+  - id: verdict
+    action: script
+    condition: "conn.connected == true"
+    store_as: v
+    code: |
+      let out = "";
+      if type_of(r1.response) == "string" { out += r1.response; }
+      if r1_done == false && type_of(r2.response) == "string" { out += "\n" + r2.response; }
+      let kind = "";
+      if strstr(out, "Permission denied") != "" { kind = "connection refused by rshd (Permission denied)"; }
+      else if strstr(out, "getnameinfo:") != "" { kind = "rshd name resolution error"; }
+      else if ereg("uid=[0-9]+.*gid=[0-9]+", out) { kind = "command accepted without password"; }
+      #{ ok: kind != "", kind: kind }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "conn.connected == true && v.ok"
+    on_match:
+      finding:
+        title: "rsh service detected"
+        description: "The TCP service answered an rsh request with the error text or the command output of a BSD rsh daemon, so a remote shell service is reachable. rsh sends commands and data in clear text and trusts clients by source address."
+        remediation: "Disable the rsh daemon and use SSH instead; if it must stay, restrict the port to trusted hosts with a firewall and remove .rhosts and hosts.equiv trust entries."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "rsh reply: {{v.kind}}"

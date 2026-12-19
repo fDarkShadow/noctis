@@ -8924,6 +8924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
 
+## rsh-service-detect-mock
+- general/rsh-service-detect
+
 ## rstatd-mock
 - rstatd/CVE-1999-0624
 
