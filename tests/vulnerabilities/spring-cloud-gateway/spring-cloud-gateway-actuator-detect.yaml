@@ -1,0 +1,85 @@
+# Spring Cloud Gateway actuator routes endpoint detection (no CVE)
+#
+# Spring Cloud Gateway lists its configured routes (predicates, filters, order) at /actuator/gateway/routes when the gateway actuator endpoint is reachable.
+#
+# Detection (QoD 70, read-only): GET /actuator/gateway/routes must return HTTP 200 with the JSON keys predicate, filters and order. Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_vmware_spring_cloud_gateway_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 3985e3bc-a6fe-4cd6-8a51-aa1e2488aab9
+name: "Spring Cloud Gateway actuator routes endpoint detection"
+description: |
+  Detects VMware Spring Cloud Gateway through its gateway actuator routes endpoint.
+
+  This check requests /actuator/gateway/routes and reports the product when the reply is HTTP 200 and carries the JSON keys predicate, filters and order, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["spring", "spring-cloud-gateway", "actuator", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/actuator/gateway/routes"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && b.contains("[{\"predicate\":") && b.contains("\"filters\":") && b.contains("\"order\":") && ctl.status > 0 && !(c.contains("[{\"predicate\":")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Spring Cloud Gateway actuator routes endpoint detection"
+        description: "/actuator/gateway/routes returned the Spring Cloud Gateway routes page, while a random absent path did not: the product is reachable."
+        remediation: "Do not expose the Spring actuator endpoints; restrict them to administrative networks or disable the gateway actuator endpoint."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /actuator/gateway/routes returned HTTP 200 with the Spring Cloud Gateway routes markers; a random absent path did not"
+      stop: true

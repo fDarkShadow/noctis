@@ -3131,6 +3131,7 @@ group "default" {
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
+    "spring-cloud-gateway-actuator-detect-mock",
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
@@ -31941,6 +31942,15 @@ target "spring-cloud-function-mock" {
   context    = "../docker/spring-cloud-function-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring-cloud-function-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spring-cloud-gateway-actuator-detect-mock" {
+  name       = "spring-cloud-gateway-actuator-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spring-cloud-gateway-actuator-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spring-cloud-gateway-actuator-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
