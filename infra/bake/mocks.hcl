@@ -3985,6 +3985,7 @@ group "default" {
     "xzeres-442sr-mock",
     "yabb-mock",
     "yacy-2651-mock",
+    "yahoo-messenger-detect-mock",
     "yap-blog-mock",
     "yapig-mock",
     "yapig-version-mock",
@@ -39659,6 +39660,14 @@ target "yacy-2651-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yacy-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yahoo-messenger-detect-mock" {
+  name       = "yahoo-messenger-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yahoo-messenger-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yahoo-messenger-detect-mock:${variant}"]
 }
 
 target "yap-blog-mock" {
