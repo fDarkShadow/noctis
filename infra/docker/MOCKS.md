@@ -6734,6 +6734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netop-detect-tcp-mock
 - general/netop-detect-tcp
 
+## netop-detect-udp-mock
+- general/netop-detect-udp
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
