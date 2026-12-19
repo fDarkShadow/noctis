@@ -1,0 +1,10 @@
+---
+- name: "xceedium-xsuite-detect — Xceedium Xsuite web interface detection"
+  hosts: xsuite_detect
+  gather_facts: false
+  vars:
+    cve_id: "xceedium-xsuite-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xceedium-xsuite/xceedium-xsuite-detect.yaml"
+  roles:
+    - common_docker
