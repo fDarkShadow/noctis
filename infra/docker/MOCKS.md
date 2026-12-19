@@ -12112,6 +12112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xoops-myheader-xss-mock
 - xoops/xoops-mylinks-myheader-url-xss
 
+## xot-detect-mock
+- xot/xot-detect
+
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss
 

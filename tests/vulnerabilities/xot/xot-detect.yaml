@@ -1,0 +1,66 @@
+# XOT (X.25 over TCP) service detected (no CVE)
+#
+# XOT (RFC 1613) carries X.25 packets over TCP; Cisco routers listen for it on TCP 1998. Each XOT message is a
+# 4-byte header (2 bytes version = 0, 2 bytes length of the X.25 packet) followed by the X.25 packet.
+#
+# Detection (QoD 70, read-only): send one XOT message holding an X.25 data packet on the reserved logical channel 0,
+# which a conforming X.25 stack answers with a packet of its own (a diagnostic or restart). The reply must be a
+# well-formed XOT message (version 0, length matching the data received) and must not be a copy of the request, so
+# an echo service is not reported. No call is set up.
+#
+# Ported from OpenVAS/Greenbone NASL xot_detect.nasl (GPL-2.0-only); improvement: a reply that merely echoes the
+# request is rejected.
+uid: cd7ff89c-696a-41fb-8fd3-a47a7fe20d00
+name: "XOT (X.25 over TCP) service detected"
+description: |
+  Detects an XOT (X.25 over TCP, RFC 1613) service, normally listening on TCP 1998 of a router or X.25 gateway.
+
+  This check sends one XOT message containing an X.25 data packet on the reserved logical channel 0 and reports the service when the reply is a well-formed XOT message (version 0, length field matching the bytes received) that differs from the request. No X.25 call is set up and nothing is changed on the device.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [xot, x25, router, detection, informational]
+services: [xot, x25-svc-port]
+ports: [1998]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL xot_detect.nasl (GPL-2.0-only)"
+  - "https://www.rfc-editor.org/rfc/rfc1613"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "0000000720000000000000"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.connected == true && type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let framed = h.len() >= 8 && ereg("^[0-9a-f]+$", h) && substr(h, 0, 3) == "0000" && (u16be(substr(h, 4, 7)) * 2 + 8) == h.len();
+      #{ ok: framed && h != "0000000720000000000000" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "XOT (X.25 over TCP) service detected"
+        description: "The TCP service answered an XOT message with a well-formed XOT message of its own, so an X.25-over-TCP service is reachable from the network."
+        remediation: "Restrict access to the XOT port (TCP 1998) to the X.25 peers that need it, or disable XOT on the device."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "XOT reply received on port {{port}}: {{r.response_hex}}"
