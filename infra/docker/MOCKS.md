@@ -11083,6 +11083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
 
+## wing-ftp-web-detect-mock
+- wing-ftp/wing-ftp-web-detect
+
 ## winmail-server-mock
 - winmail-server/winmail-chgpwd-error-disclosure
 
