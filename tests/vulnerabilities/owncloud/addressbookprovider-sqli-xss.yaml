@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (before 5.0.1).
 # CVSS: NVD publishes only a CVSS v2 base score for these CVEs (highest of the group, used as is): 6.5.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_mult_xss_n_sql_inj_vuln.nasl (GPL-2.0-only).
-uid: 4257fd01-e608-5adc-b117-566d97ef26de
+uid: 4257fd01-e608-4adc-b117-566d97ef26de
 name: "ownCloud < 5.0.1 addressbookprovider SQL injection and bookmarks cross-site scripting (CVE-2013-1893, CVE-2013-1890)"
 description: |
   A SQL injection flaw in addressbookprovider.php (contacts application) lets a remote authenticated user run arbitrary SQL commands, and cross-site scripting flaws in apps/bookmarks/ajax/renameTag.php and apps/contacts/ajax/ let a remote attacker inject script or HTML. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 5.0.1.

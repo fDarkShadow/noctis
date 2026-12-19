@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (4.5.5, 4.0.10 and earlier).
 # CVSS: NVD CVSS v3.x base score: 6.1.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_mult_xss_vuln01_apr14.nasl (GPL-2.0-only).
-uid: 7cdae6d3-db6b-55b5-9f8d-b2e0e56abed0
+uid: 7cdae6d3-db6b-45b5-9f8d-b2e0e56abed0
 name: "ownCloud <= 4.0.10 / 4.5.5 cross-site scripting (CVE-2013-0202, CVE-2013-0203)"
 description: |
   Cross-site scripting flaws in core/ajax/sharing.php (action parameter), apps/calendar/ajax/event/new.php and apps/bookmarks/ajax/addBookmark.php let a remote attacker inject script or HTML. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is 4.5.5, 4.0.10 and earlier.

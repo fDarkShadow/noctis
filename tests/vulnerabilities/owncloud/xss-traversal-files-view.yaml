@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (before 4.0.15, 4.5.x before 4.5.11, or 5.0.x before 5.0.6).
 # CVSS: NVD publishes only a CVSS v2 base score for these CVEs (highest of the group, used as is): 4.0.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_mult_xss_dir_trav_vuln.nasl (GPL-2.0-only).
-uid: b304e7bd-5824-55ea-a79b-13e393690080
+uid: b304e7bd-5824-45ea-a79b-13e393690080
 name: "ownCloud < 4.0.15 / 4.5.11 / 5.0.6 files view traversal and bookmarks cross-site scripting (CVE-2013-2040, CVE-2013-2039, CVE-2013-2042)"
 description: |
   A directory traversal flaw in lib/files/view.php lets a remote authenticated user access arbitrary files, and cross-site scripting flaws (including the url parameter of apps/bookmarks/ajax/addBookmark.php and editBookmark.php) let an authenticated user inject script or HTML. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.15, 4.5.x before 4.5.11, or 5.0.x before 5.0.6.

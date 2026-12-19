@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (before 5.0.6).
 # CVSS: NVD publishes only a CVSS v2 base score for these CVEs (highest of the group, used as is): 6.5.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_mult_vuln01_may14.nasl (GPL-2.0-only).
-uid: bcaccf20-618e-5c66-8a9c-ea2e4d86627a
+uid: bcaccf20-618e-4c66-8a9c-ea2e4d86627a
 name: "ownCloud < 5.0.6 permission checks and login page (CVE-2013-2044 and 4 more)"
 description: |
   ownCloud does not properly check permissions, which lets a remote authenticated user run arbitrary API commands; the login page redirects to a URL given in redirect_url and leaves password autocomplete on; apps/files_trashbin/index.php allows directory traversal; and an incomplete upload blacklist lets an authenticated user run PHP code. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 5.0.6.

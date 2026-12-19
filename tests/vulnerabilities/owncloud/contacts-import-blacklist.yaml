@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (before 4.0.13, or 4.5.x before 4.5.8).
 # CVSS: NVD publishes only a CVSS v2 base score for these CVEs (highest of the group, used as is): 6.5.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_code_exec_n_file_disc_vuln_may14.nasl (GPL-2.0-only).
-uid: a06cc664-df4e-5784-8d20-3d19831c8ba2
+uid: a06cc664-df4e-4784-8d20-3d19831c8ba2
 name: "ownCloud < 4.0.13 / 4.5.8 contacts import blacklist bypass (CVE-2013-1850, CVE-2013-1851)"
 description: |
   Incomplete upload blacklists in the contacts application (import.php and ajax/uploadimport.php) let a remote authenticated user run PHP code by uploading a .htaccess file, and, when the user_migrate application is enabled, an incomplete blacklist in lib/migrate.php lets a remote authenticated user import arbitrary files into their account. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is before 4.0.13, or 4.5.x before 4.5.8.

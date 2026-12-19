@@ -6,7 +6,7 @@
 # Range: aligned on the NVD description (5.0.x before 5.0.6).
 # CVSS: NVD publishes only a CVSS v2 base score for these CVEs (highest of the group, used as is): 5.0.
 # Credit: logic adapted from OpenVAS/Greenbone NASL 2014/gb_owncloud_mult_vuln01_may14.nasl (GPL-2.0-only).
-uid: 177d261d-a704-5f22-8052-67f50c373603
+uid: 177d261d-a704-4f22-8052-67f50c373603
 name: "ownCloud 5.0.x < 5.0.6 cross-site scripting and configuration loader disclosure (CVE-2013-2041, CVE-2013-2086)"
 description: |
   Cross-site scripting flaws in apps/bookmarks/ajax/addBookmark.php (tag parameter) and apps/files/ajax/newfile.php (dir parameter) let an authenticated user inject script or HTML, and the configuration loader lets a remote attacker read CSRF tokens by fetching an unspecified JavaScript file. The feed sends one GET request to /status.php and reports ownCloud when the version it announces is 5.0.x before 5.0.6.
