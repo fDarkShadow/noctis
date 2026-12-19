@@ -6,7 +6,8 @@
 # The regex is anchored on the product token followed by its version field.
 #
 # Ranges: the builds below the MS10-024 fix of each branch (2000 5.0.2195.7381, Server 2003 / XP x64 6.0.3790.4675,
-# XP SP2 6.0.2600.3680, XP SP3 6.0.2600.5949, Server 2008 R2 7.5.7600.16544 / 7.5.7600.20660); the Server 2008 and
+# XP SP2 6.0.2600.3680, XP SP3 6.0.2600.5949, Server 2008 R2 7.5.7600.16544 / 7.5.7600.20660); the 2000 and 2003 branches flag every build below the fix (NVD names only Windows 2000 SP4 and Server 2003 SP2; the older builds are unsupported and
+# plausibly affected); the Server 2008 and
 # Exchange 2007/2010 builds of NVD are not covered because the banner form of their fixed build is not documented.
 # Credit: range taken from the NVD affected-version list and the vendor/advisory banner form; logic adapted
 # from OpenVAS/Greenbone NASL 2010/gb_ms10_024.nasl (GPL-2.0-only).
