@@ -46,7 +46,7 @@ steps:
     code: |
       let s = if r.status > 0 && r.headers.contains("server") { r.headers["server"] } else { "" };
       let a = if r.status > 0 && r.headers.contains("www-authenticate") { r.headers["www-authenticate"] } else { "" };
-      #{ ok: ereg("^vqServer", s) && ereg("^Basic realm=/?$", a), server: s }
+      #{ ok: ereg("^vqServer", s) && ereg("^Basic realm=\"?/\"?\\s*$", a), server: s }
 
   - id: report
     action: match
