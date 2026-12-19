@@ -2680,6 +2680,7 @@ group "default" {
     "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
+    "pligg-cms-detect-mock",
     "pligg-mock",
     "pligg-search-xss-mock",
     "plone-gpg-services-mock",
@@ -27903,6 +27904,15 @@ target "plesk-sitebuilder-4155-mock" {
   context    = "../docker/plesk-sitebuilder-4155-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-sitebuilder-4155-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pligg-cms-detect-mock" {
+  name       = "pligg-cms-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pligg-cms-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pligg-cms-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
