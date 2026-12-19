@@ -3112,6 +3112,7 @@ group "default" {
     "smc2804wbr-mock",
     "smc8024l2-mock",
     "smtp-mock",
+    "smtp-starttls-detect-mock",
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
@@ -31848,6 +31849,15 @@ target "smtp-mock" {
   context    = "../docker/smtp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smtp-mock:${variant}"]
+}
+
+target "smtp-starttls-detect-mock" {
+  name       = "smtp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smtp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smtp-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "smtp-starttls-mock" {

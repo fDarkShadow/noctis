@@ -1323,6 +1323,7 @@
   "general/smb-signing-not-required.yaml": "9a40b1d4becac4c2def1ff31c40c99c9d8352f4efff13ccfd2b61b959c8cfefd",
   "general/smbv1-enabled.yaml": "93878081a9453454bac40300552a9323ec6a4df5001d92cfadbd5240099f9387",
   "general/smtp-open-relay.yaml": "8c2a536579b0ecb10bef7b947d72b9ed4b182efa6015cc09a03f0225e171327a",
+  "general/smtp-starttls-detect.yaml": "5eea67ec059941892d619ad10f3ba887fca6fb37f2995d5d84025659c847b4b2",
   "general/smtp-vrfy-expn.yaml": "3c09b201b05bf13f87d4cebe8019b8ae06f54b4ef914a92a802c39e9e28eaf75",
   "general/snmp-default-community.yaml": "2a94e14ae642d17ad455e6bdffbf225edd90a0f540916a84aa77833bb809657f",
   "general/socks-proxy-detect.yaml": "3a9813872c2505965215c05801342579367d34e6bb26740c9550e273b4149f6a",

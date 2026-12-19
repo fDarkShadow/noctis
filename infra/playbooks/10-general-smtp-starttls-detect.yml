@@ -1,0 +1,10 @@
+---
+- name: "smtp-starttls-detect — SMTP server supports STARTTLS"
+  hosts: smtpst_detect
+  gather_facts: false
+  vars:
+    cve_id: "smtp-starttls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/smtp-starttls-detect.yaml"
+  roles:
+    - common_docker
