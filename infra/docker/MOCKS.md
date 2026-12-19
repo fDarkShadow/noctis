@@ -4612,6 +4612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## irc-server-detect-mock
 - general/irc-server-detect
 
+## irc-starttls-detect-mock
+- general/irc-starttls-detect
+
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 

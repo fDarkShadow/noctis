@@ -1494,6 +1494,7 @@ group "default" {
     "ipp-detect-mock",
     "iq-invision-oidtable-mock",
     "irc-server-detect-mock",
+    "irc-starttls-detect-mock",
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
@@ -17427,6 +17428,15 @@ target "irc-server-detect-mock" {
   context    = "../docker/irc-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/irc-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "irc-starttls-detect-mock" {
+  name       = "irc-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/irc-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/irc-starttls-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
