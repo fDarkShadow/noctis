@@ -3025,6 +3025,7 @@ group "default" {
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
+    "slp-udp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -30950,6 +30951,14 @@ target "slp-tcp-detect-mock" {
   context    = "../docker/slp-tcp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
+}
+
+target "slp-udp-detect-mock" {
+  name       = "slp-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-udp-detect-mock:${variant}"]
 }
 
 target "smallftpd-mock" {
