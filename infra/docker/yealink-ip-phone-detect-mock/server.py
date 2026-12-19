@@ -18,14 +18,16 @@ MODE = os.environ.get("YEALINKD_MODE", "patched")
 
 
 class Handler(BaseHTTPRequestHandler):
+    # the default Server header is the only one sent: "yealink" in vuln mode, a generic one otherwise
+    server_version = "yealink" if MODE == "vuln" else "httpd"
+    sys_version = ""
+
     def log_message(self, *args):
         pass
 
     def _send(self, code, body, server=None):
         body = body.encode()
         self.send_response(code)
-        if server:
-            self.send_header("Server", server)
         self.send_header("Content-Type", "text/html")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -40,7 +42,6 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "partial":
                 return self._send(200, "<html><head><title>Welcome</title></head><body>Yealink dealer</body></html>")
         self._send(404, "Not found")
-
 
 
 
