@@ -5030,7 +5030,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2023-45040
 - qnap-qts/CVE-2024-13086
 - qnap-qts/CVE-2024-21900
-- qnap-qts/CVE-2024-21901
 - qnap-qts/CVE-2024-21902
 - qnap-qts/CVE-2024-21904
 - qnap-qts/CVE-2024-21905
@@ -5040,7 +5039,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2024-27129
 - qnap-qts/CVE-2024-27130
 - qnap-qts/CVE-2024-32763
-- qnap-qts/CVE-2024-32765
+- qnap-qts/CVE-2024-37041
+- qnap-qts/CVE-2024-37042
 - qnap-qts/CVE-2024-38638
 - qnap-qts/CVE-2024-38641
 - webmin/CVE-2009-4568
