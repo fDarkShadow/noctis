@@ -1,0 +1,69 @@
+# UPnP / SSDP detection (UDP 1900, no CVE)
+#
+# A UPnP device (router, media server, printer, IP camera...) answers an SSDP M-SEARCH discovery request on UDP 1900
+# with an HTTP-over-UDP "200 OK" response carrying ST (search target), USN (unique service name), LOCATION (device
+# description URL) and usually a SERVER header. The service discloses the device type and software, and UPnP exposed to
+# untrusted networks is a known amplification and port-mapping risk.
+#
+# Detection (QoD 70, read-only): send a unicast M-SEARCH with "ST: ssdp:all"; a reply that starts with "HTTP/1." and
+# carries an ST or USN header is a UPnP/SSDP responder. A reflector sending the request back is not reported. Nothing
+# is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_upnp_udp_detect.nasl (GPL-2.0-only);
+# improvement: the reply must be an HTTP response carrying an SSDP header, not merely contain "HTTP/".
+uid: 22e49953-624c-4a35-b243-adc12673ff08
+name: "UPnP SSDP service detection (UDP)"
+description: |
+  A UPnP device answers SSDP discovery requests on UDP 1900.
+
+  This check sends a unicast SSDP M-SEARCH request and reports the service when the reply is an HTTP response carrying an ST or USN header. The evidence includes the SERVER and LOCATION headers when present. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [upnp, ssdp, udp, exposure, detection]
+services: [upnp, ssdp]
+ports: [1900]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-s
+    action: set_var
+    var_name: s
+    var_value: {responded: false, response: ""}
+
+  - id: search
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "4d2d534541524348202a20485454502f312e310d0a484f53543a203233392e3235352e3235352e3235303a313930300d0a4d414e3a2022737364703a646973636f766572220d0a4d583a20320d0a53543a20737364703a616c6c0d0a0d0a"
+    timeout_secs: 5
+    store_as: s
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(s.response) == "string" { s.response } else { "" };
+      let low = tolower(r);
+      let ok = s.responded == true && low.starts_with("http/1.") && (stridx(low, "\r\nst:") >= 0 || stridx(low, "\r\nusn:") >= 0);
+      let srv = "";
+      for line in split(r, "\r\n") {
+        if tolower(line).starts_with("server:") { srv = line; }
+      }
+      #{ ok: ok, server: srv }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "UPnP SSDP service detection (UDP)"
+        description: "The UDP service answered an SSDP M-SEARCH request: a UPnP device is reachable and discloses its device type and software."
+        remediation: "Restrict UDP port 1900 to the local network, disable UPnP on the device if it is unused, and never expose it to the Internet."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SSDP reply: {{s.response}}"
+      stop: true

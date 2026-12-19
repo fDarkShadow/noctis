@@ -1,0 +1,104 @@
+# Danware NetOp (Remote Control / School) listener reachable over TCP
+#
+# NetOp Remote Control Host, Guest and the NetOp School Student / Teacher modules talk a binary protocol on TCP 6502
+# (remote control) and 1971 (school). A listener answers the 288-byte "hello" packet with a header that starts with 0xD6,
+# repeats the byte 0x81 twice and, for a full banner, carries the string "Corsair" at offset 11. A remote-control host
+# that is reachable from untrusted networks can be attacked through its authentication and has had many flaws.
+#
+# Detection (QoD 70, read-only): send the hello packet and parse the reply as the NASL does: more than 23 bytes, first
+# byte 0xD6, bytes 1 and 2 equal and either byte 7 = 0xF8 with at least 32 bytes and "Corsair" at offset 11, or byte 7
+# and byte 5 both 0xF9. When the reply is the full banner a short "quit" packet closes the session cleanly.
+#
+# Ported from OpenVAS/Greenbone NASL netop_detect_tcp.nasl (GPL-2.0-only).
+uid: a9669664-8c43-4c54-8a3d-f8b6a641ad51
+name: "Danware NetOp listener running (TCP)"
+description: |
+  Detects a Danware NetOp Remote Control or NetOp School service and reports the module kind when the banner
+  carries it.
+
+  The test sends the NetOp hello packet (288 bytes) and reports the service when the reply has the NetOp header: more
+  than 23 bytes starting with 0xD6, bytes 1 and 2 equal, and either the full banner (byte 7 = 0xF8, at least 32 bytes,
+  "Corsair" at offset 11) or the short quit-style answer (bytes 5 and 7 = 0xF9). After a full banner the test sends
+  the NetOp quit packet to end the session. No login is attempted and nothing is changed on the target.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [netop, danware, remote-control, exposure]
+services: [netop-rc, netop-sch, netop-guest, netop-teacher, netop-any]
+ports: [6502, 1971]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL netop_detect_tcp.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: netop
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: netop
+    send_hex: "d6818106010000f73e4e010400000000000001436f7273616972ff010000870120202020202020202020202020202020202020202020202020202020202020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: r
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let n = h.len() / 2;
+      let hdr = n > 23 && ereg("^d6", h) && substr(h, 2, 3) == substr(h, 4, 5);
+      let full = hdr && substr(h, 14, 15) == "f8" && n >= 32 && substr(h, 22, 35) == "436f7273616972";
+      let quit = hdr && substr(h, 14, 15) == "f9" && substr(h, 10, 11) == "f9";
+      let kind = "";
+      if full {
+        let f = u8(substr(h, 62, 63));
+        kind = if (f & 8) != 0 { "NetOp School Student" } else if (f & 16) != 0 { "NetOp School Teacher" } else if (f & 4) != 0 { "NetOp Remote Control Guest" } else if (f & 2) != 0 { "NetOp Remote Control Host" } else { "NetOp (module not identified)" };
+      } else if quit {
+        kind = "NetOp (short answer)";
+      }
+      #{ ok: full || quit, full: full, kind: kind }
+
+  - id: quit
+    action: tcp_send
+    handle: netop
+    send_hex: "d681810000f900f9eee300000000000000000000000000000000"
+    condition: "v.full == true"
+    timeout_secs: 2
+    store_as: qr
+
+  - id: close
+    action: tcp_close
+    handle: netop
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Danware NetOp listener running (TCP)"
+        description: "The port answered the NetOp hello packet with a NetOp header: a Danware NetOp Remote Control or NetOp School service is reachable."
+        remediation: "Restrict the NetOp ports (TCP 6502 and 1971) to the networks that need remote control, and keep the NetOp modules patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "port {{port}}: {{v.kind}}"

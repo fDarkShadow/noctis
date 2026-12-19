@@ -1,0 +1,71 @@
+# IMAP server supports STARTTLS
+#
+# An IMAP server that implements RFC 3501 section 6.2.1 answers "STARTTLS" with a tagged OK ("Begin TLS negotiation
+# now") and then expects a TLS handshake on the same connection. Clients and scanners use this to tell the services
+# that can be protected from those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): read the "* OK" / "* PREAUTH" greeting, send "A01 STARTTLS" and require a tagged
+# "A01 OK" reply. The connection is closed right after; no TLS handshake is started and nothing else is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_imap.nasl (GPL-2.0-only); improvement: the greeting must be an
+# IMAP greeting.
+uid: f1895f9a-f340-4f00-808b-67988d1b70e3
+name: "IMAP server supports STARTTLS"
+description: |
+  Detects an IMAP server that supports upgrading the connection to TLS with the STARTTLS command.
+
+  The test connects, reads the greeting, sends one STARTTLS command and reports the service when the greeting is an
+  IMAP greeting and the tagged reply is OK. The connection is closed without starting a TLS handshake. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [imap, mail, starttls, tls, exposure]
+services: [imap]
+ports: [143]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_imap.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-imap
+    action: set_var
+    var_name: imap
+    var_value: {connected: false, banner: "", responses: []}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "A01 STARTTLS"
+    store_as: imap
+
+  - id: judge
+    action: script
+    condition: "imap.connected == true"
+    store_as: v
+    code: |
+      let banner = if type_of(imap.banner) == "string" { imap.banner } else { "" };
+      let reply = if imap.responses.len() > 0 { imap.responses[0] } else { "" };
+      let greeting = ereg("^\\* (OK|PREAUTH)", banner, true);
+      let line = egrep("^A01 OK", reply);
+      #{ ok: greeting && line != "", line: chomp(line) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "IMAP server supports STARTTLS"
+        description: "The IMAP server answered the STARTTLS command with a tagged OK: connections can be upgraded to TLS."
+        remediation: "No action needed for the capability itself; require STARTTLS (LOGINDISABLED until TLS) or use the implicit-TLS port 993."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STARTTLS reply on port {{port}}: {{v.line}}"
