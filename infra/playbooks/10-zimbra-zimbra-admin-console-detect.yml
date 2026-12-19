@@ -1,0 +1,10 @@
+---
+- name: "zimbra-admin-console-detect — Zimbra Administration Console web interface detection"
+  hosts: zimadm_detect
+  gather_facts: false
+  vars:
+    cve_id: "zimbra-admin-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zimbra/zimbra-admin-console-detect.yaml"
+  roles:
+    - common_docker
