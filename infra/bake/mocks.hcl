@@ -3412,6 +3412,7 @@ group "default" {
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbexperience-sortorder-xss-mock",
@@ -34441,6 +34442,15 @@ target "vanderbilt-chklogin-mock" {
   context    = "../docker/vanderbilt-chklogin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanderbilt-chklogin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanderbilt-ip-camera-detect-mock" {
+  name       = "vanderbilt-ip-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanderbilt-ip-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanderbilt-ip-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
