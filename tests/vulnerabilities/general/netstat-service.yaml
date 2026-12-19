@@ -1,0 +1,71 @@
+# Netstat service (TCP port 15) exposed
+#
+# The netstat service lists the active network connections of the host to anyone who connects (inetd leftover). The
+# list reveals which hosts the machine talks to and which ports it serves.
+#
+# Detection (QoD 70, read-only): send "TEST" CR LF CR LF to the discovered port and report it when the reply is a
+# netstat listing ("Active Internet connections", "Active connections", or TCP lines in the ESTABLISHED state).
+#
+# Ported from OpenVAS/Greenbone NASL sw_netstat_service_detect.nasl (GPL-2.0-only).
+uid: fe26c982-2d85-4d15-9bd9-0354582e537c
+name: "Netstat service exposed"
+description: |
+  The netstat service (TCP port 15) answers any connection with the list of active network connections of the host. It is a leftover of the inetd defaults and discloses the host's peers and listening ports.
+
+  This check sends a short text line to the service port and reports the issue when the reply is a netstat listing. Nothing is written to the target.
+cves: []
+category: exposure
+severity: low
+confidence_base: 0.30
+tags: [netstat, inetd, tcp, exposure, detection]
+services: [netstat]
+ports: [15]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ns
+    action: set_var
+    var_name: ns
+    var_value: {sent: false, responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "ns"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send
+    action: tcp_send
+    handle: "ns"
+    send: "TEST\r\n\r\n"
+    timeout_secs: 5
+    store_as: ns
+
+  - id: close
+    action: tcp_close
+    handle: "ns"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(ns.response) == "string" { ns.response } else { "" };
+      let hit = r.contains("Active Internet connections") || r.contains("Active connections")
+        || (r.contains("ESTABLISHED") && r.contains("TCP"));
+      #{ ok: hit, len: strlen(r) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Netstat service exposed"
+        description: "The service on this TCP port answered with a netstat listing of the active network connections of the host."
+        remediation: "Disable the netstat service (inetd/xinetd) and firewall TCP port 15."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service answered a text line with a netstat listing of {{v.len}} bytes"

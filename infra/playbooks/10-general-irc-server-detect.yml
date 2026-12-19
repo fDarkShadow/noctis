@@ -1,0 +1,10 @@
+---
+- name: "irc-server-detect — IRC server running"
+  hosts: irc_detect
+  gather_facts: false
+  vars:
+    cve_id: "irc-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/irc-server-detect.yaml"
+  roles:
+    - common_docker

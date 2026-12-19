@@ -1,0 +1,69 @@
+# Ingres database (iigcd Communications Server) detection (TCP 21071, no CVE)
+#
+# The Ingres Communications Server (iigcd) listens on TCP 21071 (II7) and answers a Global Communications
+# Architecture connection-initiation frame with a reply whose first little-endian 16-bit word is the length of the
+# whole reply and which carries the protocol tag "DMML".
+#
+# Detection (QoD 70, read-only): send the 35-byte connection-initiation frame (JCTLCR ... DMML ...) and read the
+# reply. The reply must be at least 6 bytes long, its first little-endian word must equal its own length, it must
+# contain "DMML", and it must differ from the frame sent (a server echoing the request is not reported). No
+# credentials are sent and nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL ingres_db_detect.nasl (GPL-2.0-only);
+# improvement: an echoed request is rejected.
+uid: 5d496453-ec75-490d-b0c2-d719dbb71dbd
+name: "Ingres database communications server detection"
+description: |
+  An Ingres database Communications Server (iigcd, default TCP port 21071) is listening and answers the Ingres connection-initiation handshake.
+
+  This check sends the Ingres connection-initiation frame and reports the service when the reply carries its own length in the first little-endian word and the protocol tag DMML, and is not a copy of the request. No credentials are sent and nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [ingres, database, exposure, detection]
+services: [iigcd, unknown]
+ports: [21071]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: ig
+    var_value: {response_hex: ""}
+
+  - id: hello
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "23004a43544c435201010202010f0604444d4d4c030d0101060308b897c4df0789e3f1"
+    timeout_secs: 5
+    store_as: ig
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ig.response_hex) == "string" { ig.response_hex } else { "" };
+      let ok = false;
+      if h.len() >= 12 {
+        let n = u16le(substr(h, 0, 3));
+        let i = stridx(h, "444d4d4c");
+        ok = n == h.len() / 2 && i >= 0 && i % 2 == 0 && h != "23004a43544c435201010202010f0604444d4d4c030d0101060308b897c4df0789e3f1";
+      }
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Ingres database communications server detection"
+        description: "The TCP service answered the Ingres connection-initiation frame with a DMML reply: an Ingres Communications Server (iigcd) is reachable."
+        remediation: "Restrict the Ingres communications port (default TCP 21071) to the clients and servers that need it with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Ingres reply: {{ig.response_hex}}"

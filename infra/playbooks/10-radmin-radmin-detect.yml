@@ -1,0 +1,10 @@
+---
+- name: "radmin-detect — Radmin server on TCP 4899"
+  hosts: radmin_detect
+  gather_facts: false
+  vars:
+    cve_id: "radmin-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/radmin/radmin-detect.yaml"
+  roles:
+    - common_docker

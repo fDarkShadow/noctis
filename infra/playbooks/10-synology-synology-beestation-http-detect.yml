@@ -1,0 +1,10 @@
+---
+- name: "synology-beestation-http-detect — Synology BeeStation web interface detection"
+  hosts: sbsd_detect
+  gather_facts: false
+  vars:
+    cve_id: "synology-beestation-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/synology/synology-beestation-http-detect.yaml"
+  roles:
+    - common_docker

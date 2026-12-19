@@ -1,0 +1,62 @@
+# Kazaa / Morpheus peer-to-peer server exposed (no CVE)
+#
+# Kazaa and Morpheus file-sharing clients answer HTTP requests on TCP 1214 and announce the user name of the node in an X-Kazaa-Username response header.
+#
+# Detection (QoD 70, read-only): GET / and require a non-empty X-Kazaa-Username response header, whatever the
+# HTTP status. The user name is added to the evidence. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL kazaa_morpheus_detect.nasl (GPL-2.0-only).
+uid: 9c537702-dfa8-4159-8dd0-a4af5c15cb38
+name: "Kazaa / Morpheus peer-to-peer server exposed"
+description: |
+  Detects a Kazaa or Morpheus peer-to-peer node on TCP 1214 from its X-Kazaa-Username response header.
+
+  This check requests / and reports the node when the reply carries a non-empty X-Kazaa-Username header, which the
+  client uses to announce its user name. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["kazaa", "morpheus", "p2p", "exposure"]
+services: [http, https]
+ports: [1214]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let u = if r.status > 0 && "x-kazaa-username" in r.headers { r.headers["x-kazaa-username"] } else { "" };
+      #{ ok: u != "", user: u }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Kazaa / Morpheus peer-to-peer server exposed"
+        description: "/ answered with an X-Kazaa-Username header: a Kazaa / Morpheus peer-to-peer node is reachable and announces its user name."
+        remediation: "Block TCP port 1214 and remove the peer-to-peer client from the host."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "X-Kazaa-Username on port {{port}}: {{v.user}}"
+      stop: true

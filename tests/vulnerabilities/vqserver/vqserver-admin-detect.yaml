@@ -1,0 +1,64 @@
+# vqServer administrative port detection (no CVE)
+#
+# The vqServer web server exposes its administration interface (default TCP 9090) behind HTTP Basic authentication; its
+# 401 reply names the product in the Server header and uses the realm "/".
+#
+# Detection (QoD 70, read-only): GET / must return a Server header starting with vqServer together with a
+# WWW-Authenticate header of Basic realm=/. Nothing is sent but one GET request.
+#
+# Ported from OpenVAS/Greenbone NASL vqServer_admin_detect.nasl (GPL-2.0-only);
+# improvement: both headers are anchored and the version is reported in the evidence.
+uid: ec9b09d5-322a-4ac3-a4e4-225844283fff
+name: "vqServer administrative port detection"
+description: |
+  Detects the administration interface of the vqServer web server (default TCP 9090). Its reply to an unauthenticated request carries a vqServer Server header and a Basic authentication challenge for the realm "/".
+
+  This check requests / and reports the product when the Server response header starts with vqServer and the WWW-Authenticate header is a Basic challenge for the realm "/". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["vqserver", "detection", "exposure", "admin"]
+services: [http, https]
+ports: [9090]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let s = if r.status > 0 && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let a = if r.status > 0 && r.headers.contains("www-authenticate") { r.headers["www-authenticate"] } else { "" };
+      #{ ok: ereg("^vqServer", s) && ereg("^Basic realm=\"?/\"?\\s*$", a), server: s }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "vqServer administrative port detection"
+        description: "/ answered with a vqServer Server header and a Basic authentication challenge for the realm /: the vqServer administration interface is reachable."
+        remediation: "Restrict access to the vqServer administration port to management networks, or disable the administration interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header: {{v.server}}"
+      stop: true

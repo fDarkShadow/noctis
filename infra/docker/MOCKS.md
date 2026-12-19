@@ -4005,6 +4005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
 
+## hp-ilo-http-detect-mock
+- hp-ilo/hp-ilo-http-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
@@ -4422,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingate-siparator-detect-mock
 - ingate-siparator/ingate-siparator-detect
 
+## ingres-iigcd-detect-mock
+- ingres/ingres-iigcd-detect
+
 ## ingreslock-mock
 - ingreslock/ingreslock-backdoor
 
@@ -4566,6 +4572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
+
+## irc-server-detect-mock
+- general/irc-server-detect
 
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
@@ -5183,6 +5192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kayako-mock
 - kayako/CVE-2004-1412
 
+## kazaa-morpheus-detect-mock
+- kazaa/kazaa-morpheus-detect
+
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
 
@@ -5304,6 +5316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
+
+## landesk-management-agent-detect-mock
+- landesk/landesk-management-agent-detect
 
 ## langflow-mock
 - langflow/CVE-2025-3248
@@ -6472,6 +6487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
 
+## napster-detect-mock
+- napster/napster-detect
+
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
@@ -6703,6 +6721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netscape-perf-mock
 - netscape-enterprise/netscape-perf-accessible
+
+## netstat-service-mock
+- general/netstat-service
 
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
@@ -8622,6 +8643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## radmin-detect-mock
+- radmin/radmin-detect
+
 ## raidenftpd-get-traversal-mock
 - raidenftpd/raidenftpd-get-traversal
 
@@ -9947,6 +9971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-9553-mock
 - synology/dsm-sa-17-29
 
+## synology-beestation-http-detect-mock
+- synology/synology-beestation-http-detect
+
 ## synology-dsm-http-detect-mock
 - synology/synology-dsm-http-detect
 
@@ -10364,6 +10391,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tp-link-router-http-detect-mock
 - tp-link/tp-link-router-http-detect
+
+## tp-link-wireless-ap-detect-mock
+- tp-link/tp-link-wireless-ap-detect
 
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
@@ -10792,6 +10822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmware-vcenter-detect-mock
 - vmware-vcenter/vmware-vcenter-detect
 
+## vnc-java-viewer-http-detect-mock
+- vnc/vnc-java-viewer-http-detect
+
 ## vnc-mock
 - general/vnc-no-auth
 
@@ -10809,6 +10842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vpet-engine-mock
 - vpet-engine/vpet-engine-game-sqli
+
+## vqserver-admin-detect-mock
+- vqserver/vqserver-admin-detect
 
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect
