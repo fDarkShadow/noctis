@@ -7502,6 +7502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## p1-wimax-modem-login-mock
 - p1-wimax/p1-wimax-modem-default-credentials
 
+## packeteer-packetshaper-detect-mock
+- packeteer/packeteer-packetshaper-login-detect
+
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
 
@@ -9343,6 +9346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
+
+## sitescope-admin-server-mock
+- hp-sitescope/sitescope-admin-server-detect
 
 ## sitescope-mgmt-mock
 - hp-sitescope/sitescope-management-server-exposed
@@ -11889,6 +11895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
+
+## wsus-admin-console-detect-mock
+- microsoft-wsus/wsus-admin-console-detect
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782

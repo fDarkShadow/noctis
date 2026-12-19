@@ -2439,6 +2439,7 @@ group "default" {
     "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
+    "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
@@ -3036,6 +3037,7 @@ group "default" {
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
+    "sitescope-admin-server-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
     "skadate-blogs-xss-mock",
@@ -3868,6 +3870,7 @@ group "default" {
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wso2-carbon-detect-mock",
+    "wsus-admin-console-detect-mock",
     "wu-imapd-1782-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -25785,6 +25788,15 @@ target "p1-wimax-modem-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "packeteer-packetshaper-detect-mock" {
+  name       = "packeteer-packetshaper-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/packeteer-packetshaper-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/packeteer-packetshaper-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "packeteer-version-mock" {
   name       = "packeteer-version-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31106,6 +31118,15 @@ target "sitescope-1726-mock" {
   context    = "../docker/sitescope-1726-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitescope-1726-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitescope-admin-server-mock" {
+  name       = "sitescope-admin-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitescope-admin-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitescope-admin-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38565,6 +38586,15 @@ target "wso2-carbon-detect-mock" {
   context    = "../docker/wso2-carbon-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-carbon-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wsus-admin-console-detect-mock" {
+  name       = "wsus-admin-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wsus-admin-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wsus-admin-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
