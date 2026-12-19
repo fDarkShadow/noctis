@@ -13,13 +13,14 @@ name: "WebNMS Framework web interface detection"
 description: |
   Detects the WebNMS Framework network management login page.
 
-  Reported when the login page identifies itself as WebNMS Framework. The check is read-only: it submits only the browser-support form field the login page itself sends.
+  Reported when the login page identifies itself as WebNMS Framework. WebNMS Framework is a network management platform whose web console is normally served on port 9090; an exposed console gives access to the management login. The check is read-only.
 cves: []
 severity: info
 category: exposure
 confidence_base: 0.30
 tags: ["webnms", "zoho", "nms", "detection"]
 services: [http, https]
+ports: [9090]
 author: noctis
 version: "1.0.0"
 
@@ -79,9 +80,9 @@ steps:
     on_match:
       finding:
         title: "WebNMS Framework web interface detection"
-        description: "The WebNMS Framework web interface is reachable on this port."
+        description: "The WebNMS Framework network management console is reachable on this port."
         remediation: "Restrict access to the WebNMS web interface to the management networks that need it, change the default login details and keep the product up to date."
         confidence_delta: 0.40
         qod: 70
-        evidence: "POST /LoginPage.do returned the WebNMS Framework login page"
+        evidence: "WebNMS Framework login page served"
       stop: true
