@@ -1,0 +1,73 @@
+# Microsoft SQL Server Browser service reachable (UDP 1434)
+#
+# The SQL Server Browser (SSRP) service answers a one-byte "CLNT_BCAST_EX" request (0x02) with a list of the SQL Server
+# instances on the host: server name, instance names, clustering, version and the TCP port or named pipe of each.
+# Anyone who reaches UDP 1434 learns where the database listens and which version it runs.
+#
+# Detection (QoD 70, read-only): send the single byte 0x02 and require a reply that starts with 0x05 (SVR_RESP), whose
+# 16-bit little-endian length field equals the rest of the datagram and which carries a "ServerName;" list. The version
+# is extracted from the reply when present. Nothing is written to the target.
+#
+# Ported from OpenVAS/Greenbone NASL mssql_ping.nasl (GPL-2.0-only);
+# improvements: the SSRP header and its length field are checked, not only the "Server" substring.
+uid: a5354d74-c7c4-46cd-82c7-4b5008ee584d
+name: "Microsoft SQL Server Browser service exposed (UDP 1434)"
+description: |
+  The Microsoft SQL Server Browser service answers on UDP port 1434 to requests from any client and lists the SQL
+  Server instances of the host with their versions and TCP ports.
+
+  This check sends the one-byte SSRP instance enumeration request and reports the issue when the reply is a well-formed
+  SSRP response (type 0x05, matching length field) that carries a "ServerName;" instance list. Nothing is written to
+  the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [mssql, sql-server, ssrp, browser, udp, exposure]
+services: [ms-sql-m, mssql-m]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/openspecs/windows_protocols/mc-sqlr/"
+# Source: OpenVAS/Greenbone NASL mssql_ping.nasl (GPL-2.0-only)
+
+steps:
+  - id: ping
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "02"
+    timeout_secs: 5
+    store_as: ssrp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(ssrp.response_hex) == "string" { ssrp.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      let ok = ssrp.responded == true && n >= 4 && substr(h, 0, 1) == "05" && u16le(substr(h, 2, 5)) == n - 3;
+      let listed = ok && substr(h, 6, 27) == "5365727665724e616d653b";
+      let vm = eregmatch("56657273696f6e3b((?:3[0-9]|2e)+)", h);
+      let version = "";
+      if vm.len() > 1 {
+        let hv = vm[1];
+        for i in range(0, strlen(hv) / 2) {
+          let pair = substr(hv, i * 2, i * 2 + 1);
+          version += if pair == "2e" { "." } else { substr(pair, 1, 1) };
+        }
+      }
+      #{ ok: listed, version: version }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft SQL Server Browser service exposed (UDP 1434)"
+        description: "The UDP service answered the SSRP instance enumeration request with a well-formed response listing SQL Server instances, so the SQL Server Browser is reachable from this network."
+        remediation: "Block UDP 1434 at the firewall, or stop the SQL Server Browser service when no named instances need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SQL Server Browser on UDP {{port}} answered the SSRP request with an instance list, version {{v.version}}"

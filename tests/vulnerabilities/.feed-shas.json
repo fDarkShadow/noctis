@@ -2212,6 +2212,7 @@
   "mrtg/CVE-2002-0232.yaml": "7daf742cd8d388eaaa80520b64e9fc6eeb6a7efea5b7f6d008e8160a9b4f0a7b",
   "ms4w/CVE-2012-2950.yaml": "2e9e80f1c9951cdda7bcd16785ad8cb8ba9008f84768c26a5a5bd89e53a8c4cb",
   "mssql/CVE-2000-1209.yaml": "0fab0d917955b03004d028e51b80a7c0febeb75c2d7dc52be555fe99306a3bb3",
+  "mssql/mssql-browser-udp-detect.yaml": "aa2b84c81a27a89cb7213d8f9ececad136f1b9b4b4e3898f557da32a76f364d6",
   "mssql/mssql-default-credentials.yaml": "3b29369e8516fa9715d7b390d9caadff3678a5be96082e3f5f2a734f2199b9d3",
   "mssql/mssql-tcp-listener-detect.yaml": "31edb323edd748fa123e60d8f0ee8f82c14398e46918e7fa89712ddc106c5d86",
   "multicms/multicms-lng-local-file-inclusion.yaml": "410f133fe41add1f64b7fddbbbe517f932f43a81e525ca06f593f01e6f971e5b",
