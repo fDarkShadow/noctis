@@ -72,7 +72,7 @@ steps:
       let m = eregmatch("^HTTP/(1\\.[01]) ([1-5][0-9][0-9])", b);
       let ver = if type_of(m) == "array" && m.len() > 2 { m[1] } else { "" };
       let st = if type_of(m) == "array" && m.len() > 2 { m[2] } else { "" };
-      #{ found: ver != "" && !ereg("^50[0-4]$", st), version: ver, status: st }
+      #{ found: ver != "" && !ereg("^5[0-9][0-9]$", st), version: ver, status: st }
 
   - id: finding
     action: match
