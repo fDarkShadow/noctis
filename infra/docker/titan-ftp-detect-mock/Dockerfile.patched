@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV TITAN_FTP_DETECT_MODE=patched

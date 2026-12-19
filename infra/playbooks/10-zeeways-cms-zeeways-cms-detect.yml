@@ -1,0 +1,10 @@
+---
+- name: "zeeways-cms-detect — Zeeways CMS admin login detection"
+  hosts: zeewaysdet_detect
+  gather_facts: false
+  vars:
+    cve_id: "zeeways-cms-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zeeways-cms/zeeways-cms-detect.yaml"
+  roles:
+    - common_docker
