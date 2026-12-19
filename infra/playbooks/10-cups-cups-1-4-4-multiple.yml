@@ -1,0 +1,10 @@
+---
+- name: "cups-1-4-4-multiple — CUPS before 1.4.4 texttops, cache file and authentication flaws (CVE-2010-0542, CVE-2010-2431, CVE-2010-2432, vulnerable version)"
+  hosts: cups_1_4_4_multiple
+  gather_facts: false
+  vars:
+    cve_id: "cups-1-4-4-multiple"
+    expected_cves: ["CVE-2010-0542", "CVE-2010-2431", "CVE-2010-2432"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cups/cups-1-4-4-multiple.yaml"
+  roles:
+    - common_docker
