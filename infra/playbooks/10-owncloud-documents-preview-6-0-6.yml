@@ -1,0 +1,10 @@
+---
+- name: "documents-preview-6-0-6 — ownCloud 6.x < 6.0.6 / 7.x < 7.0.3 documents and preview flaws"
+  hosts: documents_preview_6_0_6
+  gather_facts: false
+  vars:
+    cve_id: "documents-preview-6-0-6"
+    expected_cves: ["CVE-2014-9047", "CVE-2014-9048", "CVE-2014-9049"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/documents-preview-6-0-6.yaml"
+  roles:
+    - common_docker
