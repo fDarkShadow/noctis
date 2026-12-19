@@ -5246,6 +5246,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2023-23367
 - qnap-qts/CVE-2023-23368
 - qnap-qts/CVE-2023-23372
+- qnap-qts/CVE-2023-32967
 - qnap-qts/CVE-2023-32968
 - qnap-qts/CVE-2023-32969
 - qnap-qts/CVE-2023-32970
@@ -5274,6 +5275,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2023-41278
 - qnap-qts/CVE-2023-41279
 - qnap-qts/CVE-2023-41280
+- qnap-qts/CVE-2023-41281
 - qnap-qts/CVE-2023-41283
 - qnap-qts/CVE-2023-41292
 - qnap-qts/CVE-2023-45025
@@ -5285,6 +5287,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2023-45037
 - qnap-qts/CVE-2023-45039
 - qnap-qts/CVE-2023-45040
+- qnap-qts/CVE-2023-45041
+- qnap-qts/CVE-2023-45042
 - qnap-qts/CVE-2024-13086
 - qnap-qts/CVE-2024-14026
 - qnap-qts/CVE-2024-21897
@@ -5399,6 +5403,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2025-59385
 - qnap-qts/CVE-2025-59386
 - qnap-qts/CVE-2025-62847
+- qnap-qts/CVE-2025-62848
+- qnap-qts/CVE-2025-62849
+- qnap-qts/CVE-2025-62850
+- qnap-qts/CVE-2025-62852
+- qnap-qts/CVE-2025-62858
+- qnap-qts/CVE-2025-66273
+- qnap-qts/CVE-2025-66274
+- qnap-qts/CVE-2025-66277
+- qnap-qts/CVE-2025-66279
+- qnap-qts/CVE-2025-66280
+- qnap-qts/CVE-2025-66281
 - qnap-qts/CVE-2025-9110
 - qnap-qts/CVE-2026-22893
 - qnap-qts/CVE-2026-24716
