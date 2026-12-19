@@ -1,0 +1,10 @@
+---
+- name: "bugzilla-4-4-11-multiple — Bugzilla before 4.2.16, 4.3.x and 4.4.x before 4.4.11 and 4.5.x and 5.0.x before 5.0.2 showdependencygraph.cgi XSS and CSV information disclosure (CVE-2015-8508, CVE-2015-8509, vulnerable version)"
+  hosts: bugzilla_4_4_11_multiple
+  gather_facts: false
+  vars:
+    cve_id: "bugzilla-4-4-11-multiple"
+    expected_cves: [CVE-2015-8508, CVE-2015-8509]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugzilla/bugzilla-4-4-11-multiple.yaml"
+  roles:
+    - common_docker
