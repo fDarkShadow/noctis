@@ -7122,6 +7122,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql-enterprise-monitor/mysql-enterprise-monitor-detect
 
 ## mysql-mock
+- mariadb/CVE-2022-27376
+- mariadb/CVE-2022-27377
+- mariadb/CVE-2022-27378
+- mariadb/CVE-2022-27379
+- mariadb/CVE-2022-27380
+- mariadb/CVE-2022-27381
+- mariadb/CVE-2022-27382
+- mariadb/CVE-2022-27383
+- mariadb/CVE-2022-27384
+- mariadb/CVE-2022-27385
+- mariadb/CVE-2022-27386
+- mariadb/CVE-2022-27387
 - mysql/CVE-2010-1848
 - mysql/CVE-2010-1849
 - mysql/CVE-2010-1850
