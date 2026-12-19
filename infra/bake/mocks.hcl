@@ -1263,6 +1263,7 @@ group "default" {
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
+    "hidden-www-server-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
@@ -15348,6 +15349,15 @@ target "hfs-mock" {
   context    = "../docker/hfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hidden-www-server-mock" {
+  name       = "hidden-www-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hidden-www-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hidden-www-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

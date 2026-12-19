@@ -1240,6 +1240,7 @@
   "general/ftp-client-config-files-exposed.yaml": "056075c7a0f0a96c4aa0848b005e78657a4a9b56e30854b856a9feda6c518929",
   "general/ftp-no-command-answers.yaml": "575984fba6a23ddb18e48e14725d474e49822b52e5de3fd32b0e913ad4b86de1",
   "general/hadoop-yarn-exposed.yaml": "f5d3943d5fbde8d525e63135b3239d3efee813e42385092b64893b0d5675214c",
+  "general/hidden-www-server.yaml": "cd9bfcb20c9075cbf0283a2430b5cc34e29baf7883e5497af04cc33c2b86dda0",
   "general/home-folder-ssh-files-exposed.yaml": "0986a6c2e997422ffa4c2581cbce50207bfaf1c22d4241ff7d7a6604fd0cabc5",
   "general/hpkp-detect.yaml": "b701592d80affd04f1e93ebb3f16241b062d3453d95d2dfb38464a31d4bd0005",
   "general/hpkp-hsts-on-http.yaml": "1f1d8696e10b6b676184dea9693b81ed0428aed9a7936f6166c3d27f41453b37",
