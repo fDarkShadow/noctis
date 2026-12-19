@@ -1,0 +1,85 @@
+# Yealink IP phone web interface detection (no CVE)
+#
+# Yealink IP phones serve a web management interface that identifies itself with a Yealink Server header or page title.
+#
+# Detection (QoD 70, read-only): GET /servlet?m=mod_listener&p=login&q=loginForm and GET /. The phone is reported when
+# a reply carries a "Server: yealink" header (any status: a locked-out phone answers 403 with it) or an HTTP 200 page
+# titled "Yealink". Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_yealink_ip_phone_http_detect.nasl (GPL-2.0-only);
+# improvement: the page-title branch requires HTTP 200.
+uid: 8ac1cb36-2d91-44ae-804f-cc7bfd09f56b
+name: "Yealink IP phone web interface detection"
+description: |
+  Detects a Yealink IP phone from its web management interface.
+
+  This check requests the phone's login servlet and its front page and reports the product when a reply carries a
+  "Server: yealink" header, or is an HTTP 200 page titled "Yealink". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["yealink", "voip", "phone", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe-servlet
+    action: http_request
+    method: GET
+    path: "/servlet?m=mod_listener&p=login&q=loginForm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: a
+
+  - id: probe-root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: b
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = false;
+      for pg in [a, b] {
+        if pg.status > 0 {
+          let body = if type_of(pg.body) == "string" { pg.body } else { "" };
+          let srv = if type_of(pg.headers) == "map" && type_of(pg.headers["server"]) == "string" { tolower(pg.headers["server"]) } else { "" };
+          if srv.contains("yealink") || (pg.status == 200 && body.contains("<title>Yealink")) { ok = true; }
+        }
+      }
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Yealink IP phone web interface detection"
+        description: "The phone's web interface answered with the Yealink identity: the product is reachable."
+        remediation: "Restrict access to the phone web interface to the networks that need it and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header yealink, or HTTP 200 with a Yealink page title"
+      stop: true

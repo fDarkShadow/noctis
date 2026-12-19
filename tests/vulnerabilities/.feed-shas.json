@@ -4150,6 +4150,7 @@
   "yawcam/CVE-2017-17662.yaml": "b04f29875d088ef632e47663a8f7d5e11d1ef8705f3f08f4bde77aaecd562e3e",
   "yaws/CVE-2009-4495.yaml": "65ca8f35b275ab8313a938b305462dd66b90507da5818ae4ff1f01ff7ca7f4eb",
   "yaws/CVE-2010-4181.yaml": "bd23cc700260d4cf613bfb4c7a4448be61a6d521ca1d1031a372e85dd7e5574c",
+  "yealink/yealink-ip-phone-detect.yaml": "4f83a61a2449bbb7bdb25fcd8d712810b3cd4f42f6391f8b3210ac7510a316c6",
   "yealink/yealink-ip-phone-servlet-default-credentials.yaml": "c2c244d91f4921f69aa38d750f537a69d7b560d1884e939f23dfb2a6700cb09c",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
   "yii2/CVE-2024-58136.yaml": "cd89c436153efe82fadc69649dd47f2d459020b848b445ad1d7f6cdbea5a1327",
