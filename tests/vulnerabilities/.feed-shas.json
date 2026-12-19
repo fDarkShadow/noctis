@@ -5194,7 +5194,7 @@
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-html5-maps/CVE-2019-5983.yaml": "2bc6a6111acccadc80f9adfa62b731c15f11d757e636beb094eabae14ec13cdd",
   "wordpress-iframe-admin-pages/iframe-admin-pages-url-xss.yaml": "9652d242ff4ec9220e1d0f66d00b37acc81f348078da0797d0e172ad3be847f4",
-  "wordpress-iframe/CVE-2020-12696.yaml": "de860805ec063a3f9612ceded999a10a306650f8ac7ae7f9e09c4070c90c235c",
+  "wordpress-iframe/CVE-2020-12696.yaml": "5bba5305531d4a0dfaa1164a1ca880a5170747d89af4147631bab662b377b6ab",
   "wordpress-image-export/wordpress-image-export-download-traversal.yaml": "32c32055db1ca77330b9ec59c45a2987f1b8e1707f62d1da93a5addc42ee0c59",
   "wordpress-import-csv/wordpress-import-csv-fichier-traversal.yaml": "62b4a2500d6baf7e671820dd4deddfa64dd0953ed8f174ce81076a58a50d4576",
   "wordpress-import-users-from-csv-with-meta/CVE-2019-14683.yaml": "d883e45859190c716c6f4f9e9ac589e02b05fb4d817232aa4249e3f68c308b1a",
