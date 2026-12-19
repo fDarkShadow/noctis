@@ -907,8 +907,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-ftp-mock
 - flash-ftp/CVE-2004-1783
+- ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
+- golden-ftp/CVE-2006-6576
 - guildftpd/CVE-2001-0767
+- microsoft-iis/CVE-2009-3023
+- sami-ftp/CVE-2008-5105
+- smallftpd/CVE-2004-0299
+- surgeftp/CVE-2010-1068
 - typsoft-ftp/CVE-2002-0558
 - typsoft-ftp/CVE-2004-0325
 - typsoft-ftp/CVE-2009-1668
@@ -916,6 +922,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
 - warftpd/CVE-2006-5789
+- xm-easy-ftp/CVE-2008-5626
+
+## banner-mail-mock
+- ability-mail-server/CVE-2009-3445
+- qpopper/CVE-2001-1046
+- softalk-mail-server/CVE-2008-4041
 
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
