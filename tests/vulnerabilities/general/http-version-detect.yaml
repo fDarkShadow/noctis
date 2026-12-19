@@ -1,0 +1,89 @@
+# HTTP protocol version detection — no CVE
+#
+# Knowing whether a web service speaks HTTP/1.1 or only HTTP/1.0 tells which request features (virtual hosts, persistent
+# connections, chunked bodies) it can be asked to use.
+#
+# Detection (QoD 70, read-only): GET / HTTP/1.1 with a Host header; the version in the status line of the reply is the
+# supported version. When the reply is not an HTTP status line the request is repeated as a bare GET / HTTP/1.0. A reply
+# with a 5xx status is not trusted (the front end is broken or overloaded) and nothing is reported.
+#
+# Ported from OpenVAS/Greenbone NASL httpver.nasl (GPL-2.0-only).
+uid: 48eb5bbb-940d-4b4b-81ea-3af3c1e21f96
+name: "HTTP protocol version supported by the web service"
+description: |
+  Reports which HTTP protocol version a web service answers with: HTTP/1.1 or HTTP/1.0.
+
+  The test sends GET / HTTP/1.1 with a Host header and reads the version from the status line of the reply. When the
+  reply is not an HTTP status line, it sends a bare GET / HTTP/1.0 request and reads the version from that reply.
+  Services answering with a 5xx status, or not answering with HTTP at all, are not reported. Only one or two short
+  read-only requests are sent.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [http, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc9112"
+  - "OpenVAS/Greenbone NASL httpver.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-r11
+    action: set_var
+    var_name: r11
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-11
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.1\r\nHost: {{target_host}}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+    timeout_secs: 5
+    store_as: r11
+
+  - id: gate
+    action: script
+    store_as: g
+    code: |
+      let b = if type_of(r11.banner) == "string" { r11.banner } else { "" };
+      #{ need10: r11.connected == true && !ereg("^HTTP/1\\.[01] [1-5][0-9][0-9]", b) }
+
+  - id: init-r10
+    action: set_var
+    var_name: r10
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-10
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\n\r\n"
+    timeout_secs: 5
+    condition: "g.need10"
+    store_as: r10
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b11 = if type_of(r11.banner) == "string" { r11.banner } else { "" };
+      let b10 = if type_of(r10.banner) == "string" { r10.banner } else { "" };
+      let b = if ereg("^HTTP/1\\.[01] [1-5][0-9][0-9]", b11) { b11 } else { b10 };
+      let m = eregmatch("^HTTP/(1\\.[01]) ([1-5][0-9][0-9])", b);
+      let ver = if type_of(m) == "array" && m.len() > 2 { m[1] } else { "" };
+      let st = if type_of(m) == "array" && m.len() > 2 { m[2] } else { "" };
+      #{ found: ver != "" && !ereg("^50[0-4]$", st), version: ver, status: st }
+
+  - id: finding
+    action: match
+    source: v.version
+    pattern: "^1\\.[01]$"
+    condition: "v.found"
+    on_match:
+      finding:
+        title: "HTTP protocol version supported: HTTP/{{v.version}}"
+        description: "The web service answers requests with HTTP/{{v.version}} status lines."
+        remediation: "Informational, no action needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Status line version: HTTP/{{v.version}} (status {{v.status}})"

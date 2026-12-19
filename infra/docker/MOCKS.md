@@ -4142,6 +4142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-trace-mock
 - general/http-trace-enabled
 
+## http-version-mock
+- general/http-version-detect
+
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
 

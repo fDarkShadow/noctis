@@ -1,0 +1,10 @@
+---
+- name: "http-version-detect — HTTP protocol version detection"
+  hosts: http_version_detect
+  gather_facts: false
+  vars:
+    cve_id: "http-version-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-version-detect.yaml"
+  roles:
+    - common_docker
