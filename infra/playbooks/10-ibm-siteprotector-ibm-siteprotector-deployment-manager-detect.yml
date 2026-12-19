@@ -1,0 +1,10 @@
+---
+- name: "ibm-siteprotector-deployment-manager-detect — IBM Security SiteProtector Deployment Manager detection"
+  hosts: sitep_detect
+  gather_facts: false
+  vars:
+    cve_id: "ibm-siteprotector-deployment-manager-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-siteprotector/ibm-siteprotector-deployment-manager-detect.yaml"
+  roles:
+    - common_docker
