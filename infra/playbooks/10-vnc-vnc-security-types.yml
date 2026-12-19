@@ -1,0 +1,10 @@
+---
+- name: "vnc-security-types — supported security types"
+  hosts: vnc_sectypes
+  gather_facts: false
+  vars:
+    cve_id: "vnc-security-types"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vnc/vnc-security-types.yaml"
+  roles:
+    - common_docker
