@@ -1,0 +1,92 @@
+# Napster server detection (no CVE)
+#
+# A Napster-protocol server (OpenNap and similar) listens on TCP 6699. It greets a new connection with a short
+# text starting with "1", stays silent on a bare "GET" line, and answers "GET /" with "FILE NOT SHARED".
+#
+# Detection (QoD 70, read-only): the greeting must contain "1", a "GET" line must get no reply, and the following
+# "GET /" line must be answered with a reply containing "FILE NOT SHARED". Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL napster_detect.nasl (GPL-2.0-only).
+uid: 79873e11-2d36-43b6-a9bc-5b29cf15aa6c
+name: "Napster server detection"
+description: |
+  Detects a Napster-protocol file sharing server listening on TCP 6699.
+
+  The test opens a connection and requires a greeting containing "1", then sends a bare GET line, which must stay
+  unanswered, and a "GET /" line, which must be answered with "FILE NOT SHARED". Any other behaviour is not reported.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [napster, p2p, detection]
+services: [napster]
+ports: [6699]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: open
+    action: tcp_open
+    handle: nap
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    store_as: conn
+
+  - id: init-bare
+    action: set_var
+    var_name: bare
+    var_value: {responded: true}
+
+  - id: bare-get
+    action: tcp_send
+    handle: nap
+    send: "GET\r\n"
+    condition: "conn.connected == true && type_of(conn.banner) == \"string\" && conn.banner.contains(\"1\")"
+    timeout_secs: 2
+    store_as: bare
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: slash-get
+    action: tcp_send
+    handle: nap
+    send: "GET /\r\n"
+    condition: "bare.sent == true && bare.responded == false"
+    timeout_secs: 3
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: nap
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let t = if type_of(reply.response) == "string" { reply.response } else { "" };
+      reply.responded == true && t.contains("FILE NOT SHARED")
+
+  - id: report
+    action: match
+    source: reply.response
+    pattern: "FILE NOT SHARED"
+    condition: "v"
+    on_match:
+      finding:
+        title: "Napster server detection"
+        description: "The port greeted the connection, ignored a bare GET line and answered GET / with FILE NOT SHARED: a Napster-protocol server is listening."
+        remediation: "Close the port or restrict it to the hosts that need it; file sharing servers are normally not wanted on production systems."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "reply to GET / on port {{port}}: {{reply.response}}"
+      stop: true
