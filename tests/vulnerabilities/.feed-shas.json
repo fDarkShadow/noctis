@@ -1869,6 +1869,7 @@
   "labwiki/labwiki-recentchanges-page-no-xss.yaml": "87561be15586c78854456442a51829b43390c14a19071a3856705fe5cc19c6b6",
   "lancom/lancom-detect.yaml": "910c6d9d7191b054aecf2a60e46cc880a7acfec0c7ef2daec393d1aea18001db",
   "land-down-under/CVE-2005-2675.yaml": "7674f52a0d164f59be9efb7669ef733660c865d6679ed6dc056fcac619d27bda",
+  "landesk/landesk-management-agent-detect.yaml": "a96793826b824e5c1ff6b2b7f5775499ebf4eb8806f85b6d9e944e58f00af223",
   "langflow/CVE-2025-3248.yaml": "cdda69977007296a4b90bdfdfe7b64a306813e08ce340221c7585b2a844e821e",
   "lanproxy/CVE-2021-3019.yaml": "493b14f3008038965416fab4c73571cea933ea38c02481151660edb6c426da98",
   "lantronix/CVE-2018-12925.yaml": "a9f8c12a3869e09ff43574ad2105ad621cda942db36ac540bb70b113a624d77f",
