@@ -1,0 +1,10 @@
+---
+- name: "login-api-permissions-5-0-6 — ownCloud < 5.0.6 permission checks and login page"
+  hosts: login_api_permissions_5_0_6
+  gather_facts: false
+  vars:
+    cve_id: "login-api-permissions-5-0-6"
+    expected_cves: ["CVE-2013-2044", "CVE-2013-2047", "CVE-2013-2048", "CVE-2013-2085", "CVE-2013-2089"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/login-api-permissions-5-0-6.yaml"
+  roles:
+    - common_docker

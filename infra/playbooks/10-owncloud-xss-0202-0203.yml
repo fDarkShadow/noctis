@@ -1,0 +1,10 @@
+---
+- name: "xss-0202-0203 — ownCloud <= 4.0.10 / 4.5.5 cross-site scripting"
+  hosts: xss_0202_0203
+  gather_facts: false
+  vars:
+    cve_id: "xss-0202-0203"
+    expected_cves: ["CVE-2013-0202", "CVE-2013-0203"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/xss-0202-0203.yaml"
+  roles:
+    - common_docker

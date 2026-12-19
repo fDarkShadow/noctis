@@ -1,0 +1,10 @@
+---
+- name: "contacts-import-blacklist — ownCloud < 4.0.13 / 4.5.8 contacts import blacklist bypass"
+  hosts: contacts_import_blacklist
+  gather_facts: false
+  vars:
+    cve_id: "contacts-import-blacklist"
+    expected_cves: ["CVE-2013-1850", "CVE-2013-1851"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/contacts-import-blacklist.yaml"
+  roles:
+    - common_docker

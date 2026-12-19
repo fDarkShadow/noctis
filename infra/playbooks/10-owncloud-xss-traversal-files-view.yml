@@ -1,0 +1,10 @@
+---
+- name: "xss-traversal-files-view — ownCloud < 4.0.15 / 4.5.11 / 5.0.6 files view traversal and bookmarks cross-site scripting"
+  hosts: xss_traversal_files_view
+  gather_facts: false
+  vars:
+    cve_id: "xss-traversal-files-view"
+    expected_cves: ["CVE-2013-2040", "CVE-2013-2039", "CVE-2013-2042"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/xss-traversal-files-view.yaml"
+  roles:
+    - common_docker

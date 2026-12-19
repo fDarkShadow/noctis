@@ -4231,6 +4231,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-version-mock
 - general/http-version
 
+## http-version-page-mock
+- owncloud/CVE-2013-1822
+- owncloud/CVE-2013-2043
+- owncloud/CVE-2013-2045
+- owncloud/CVE-2013-2149
+- owncloud/CVE-2014-2585
+- owncloud/CVE-2014-4929
+- owncloud/addressbookprovider-sqli-xss
+- owncloud/contacts-import-blacklist
+- owncloud/login-api-permissions-5-0-6
+- owncloud/xss-0202-0203
+- owncloud/xss-config-5-0-6
+- owncloud/xss-traversal-files-view
+
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
 
