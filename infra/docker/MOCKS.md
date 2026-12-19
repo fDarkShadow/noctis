@@ -6942,12 +6942,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2026-33229
 - xwiki/CVE-2026-40104
 - zabbix/CVE-2009-4499
+- zabbix/CVE-2009-4500
 - zabbix/CVE-2009-4501
 - zabbix/CVE-2010-1277
 - zabbix/CVE-2010-2790
 - zabbix/CVE-2010-5049
 - zabbix/CVE-2011-2904
+- zabbix/CVE-2011-3264
 - zabbix/CVE-2011-3265
+- zabbix/CVE-2011-4615
+- zabbix/CVE-2011-5027
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
