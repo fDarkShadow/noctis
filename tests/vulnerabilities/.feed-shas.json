@@ -1296,6 +1296,7 @@
   "general/scm-files-accessible-http.yaml": "2bdc3323258714df63f85c89e1690670bee5337ca544e6febfc16051235b63b7",
   "general/security-txt-detect.yaml": "b334acdd7d3f6a90ad0a61574dbfd1f688ce7b600cb725348ce082f7d3c6ac89",
   "general/securitydbdata-xml-disclosure.yaml": "e0c3908bb884750837843fccc1d4e88bee28f39649ea9efea1f061e562e375ab",
+  "general/shttp-detect.yaml": "acfdb284edc4821ce8fd11fa2cfe6cc9ef48c75cd4b0896c24c566d81164aa60",
   "general/slp-tcp-detect.yaml": "5d2c68af400274412fcfcb180b3d55d562908d36a8b756b41873ba05e05df4d5",
   "general/slp-udp-detect.yaml": "3afa48b80c60a808e20de1893cfb6cfba63d886d66b478a15fabc0615e61a7cf",
   "general/smb-signing-not-required.yaml": "9a40b1d4becac4c2def1ff31c40c99c9d8352f4efff13ccfd2b61b959c8cfefd",

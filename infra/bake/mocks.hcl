@@ -3000,6 +3000,7 @@ group "default" {
     "shellshock-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
+    "shttp-detect-mock",
     "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
@@ -30810,6 +30811,15 @@ target "shopzilla-search-xss-mock" {
   context    = "../docker/shopzilla-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopzilla-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shttp-detect-mock" {
+  name       = "shttp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shttp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shttp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
