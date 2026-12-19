@@ -3663,6 +3663,7 @@
   "vegadns/vegadns-axfr-get-command-injection.yaml": "571853c1ebfa56399c95bab98f168fbc2f2bc553212fca7f27ba4558578de756",
   "verax-nms/CVE-2013-1350.yaml": "a7ac7c25601a905ddf7e5ab3e75280eed50009443efe307bca62035b1454a4a3",
   "verizon-fios/fios-g1100-password-salt-disclosure.yaml": "c44af9df14558a4828ff5d8a94d3bdb155d8c19eb10b5aa559e2490e71894da6",
+  "verizon-fios/verizon-fios-router-detect.yaml": "176c802256f67e315f28d457542d79fdf526158dc648e543728f0db7cf00de78",
   "versa-concerto/CVE-2025-34026.yaml": "a1025a7b7517062f0628fbdabe69324334f2708abe2f2293f628e460a1af20ac",
   "vertrigoserv/CVE-2012-5102.yaml": "ca604ba3d6598e1169a9bc2f7adf0523ed0ac2f4bd92cfc5acaaa5b4d94c4740",
   "viart-shop/sips-response-rce.yaml": "c2b9887cbdbdfa6478037da0fc93ceec798373034bb39190d503f9e2a8c564e0",

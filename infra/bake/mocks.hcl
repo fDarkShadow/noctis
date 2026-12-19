@@ -3444,6 +3444,7 @@ group "default" {
     "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
     "verizon-fios-mock",
+    "verizon-fios-router-detect-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
     "viart-cms-version-mock",
@@ -34737,6 +34738,15 @@ target "verizon-fios-mock" {
   context    = "../docker/verizon-fios-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/verizon-fios-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "verizon-fios-router-detect-mock" {
+  name       = "verizon-fios-router-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verizon-fios-router-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verizon-fios-router-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
