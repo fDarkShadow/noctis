@@ -2742,6 +2742,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pptp-detect-mock",
     "pqi-air-pen-express-detect-mock",
     "pqi-air-pen-mock",
     "prado-functional-tests-mock",
@@ -28527,6 +28528,14 @@ target "pppblog-search-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pptp-detect-mock" {
+  name       = "pptp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pptp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pptp-detect-mock:${variant}"]
 }
 
 target "pqi-air-pen-express-detect-mock" {
