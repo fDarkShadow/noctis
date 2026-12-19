@@ -1,0 +1,10 @@
+---
+- name: "mcafee-intrushield-console-detect — McAfee IntruShield Manager console detection"
+  hosts: intrushield_detect
+  gather_facts: false
+  vars:
+    cve_id: "mcafee-intrushield-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mcafee-intrushield/mcafee-intrushield-console-detect.yaml"
+  roles:
+    - common_docker

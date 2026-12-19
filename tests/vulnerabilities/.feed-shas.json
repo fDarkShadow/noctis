@@ -2047,6 +2047,7 @@
   "mbedthis-appweb/CVE-2007-3008.yaml": "47921dd6188590ea0aa3fc8177c86d5cc08e574c17f2a15a61f2c23b5a4e6b6d",
   "mbedthis-appweb/appweb-ejs-path-xss.yaml": "7f2767bb7d8357553a039f5d90203f737c5049b052311a475c52ab2d0bf52bc3",
   "mcafee-epo/epo-console-detect.yaml": "f532b28a6aeb5b24bb087806adcb81055052992e2c7c21b335a74c7a04b1ccc6",
+  "mcafee-intrushield/mcafee-intrushield-console-detect.yaml": "c464065a5e33da5cea9079a92ccbab340ed3df0ba803cbeaa300023303e8274c",
   "mcafee-mycio/CVE-2001-1144.yaml": "18166898a43e6ac9dbe2365a46857ceb6cf38b2e0d8e10d52f7aca79001945f9",
   "mcafee-mycio/mcafee-mycio-detect.yaml": "4414b6b75739561ce09a08c16bb09cd2d568d138e6230c2cca2e2678f1520515",
   "mcshoutbox/mcshoutbox-multiple-vulns.yaml": "ad9ca164acef9b68f53134e65e39cb7f09ec2fcacbaa46f8975e46aaffce5337",
