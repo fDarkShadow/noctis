@@ -6611,6 +6611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netbilling-2732-mock
 - netbilling/CVE-2004-2732
 
+## netbios-ns-name-detect-mock
+- general/netbios-ns-name-detect
+
 ## netcat-cms-redir-open-redirect-mock
 - netcat-cms/netcat-cms-redir-open-redirect
 

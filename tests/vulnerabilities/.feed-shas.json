@@ -1281,6 +1281,7 @@
   "general/mongodb-unauth.yaml": "2ea4e944ba5b62cd84b98f8bbb76494587338b94db5f44699513c24841e1546f",
   "general/mqtt-anonymous.yaml": "d53a634bab5effa82c02b49540fe7ed69e229af6bfe14b91fddc9f234820dc2c",
   "general/mqtt-detect.yaml": "9bbd1130f81a1d7dfcb08cb54a2aa53e9092546e3e4d72d3d2e65ecfb20b5e48",
+  "general/netbios-ns-name-detect.yaml": "e94edbc98ad938054b9d9f382c3b435f5d716e75d9f5a4f6e5d2aa35b6ca1e2c",
   "general/netop-detect-tcp.yaml": "f2201d0b9e085adcfc08e0175ec91e2e05636ee4de4a848eb93d0d10067a9090",
   "general/netstat-service.yaml": "0ad35028ce4693e807820397a087dec9cefa45a5400bb60d48f9fe20b5df3780",
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
