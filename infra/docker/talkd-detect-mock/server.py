@@ -25,7 +25,7 @@ def main():
     s.bind(("0.0.0.0", PORT))
     while True:
         data, peer = s.recvfrom(1024)
-        if len(data) != 84 or data[0] != 1:
+        if len(data) != 84 or data[0] != 1 or data[1] != 2:  # only LOOK_UP (2)
             continue
         if MODE == "vuln":
             s.sendto(response(data), peer)

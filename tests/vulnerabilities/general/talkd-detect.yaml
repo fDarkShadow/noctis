@@ -41,7 +41,7 @@ steps:
       let zeros8 = "0000000000000000";
       let addr = "0002" + "0000" + "00000000" + zeros8;
       let names = hexstr("root") + "00000000" + "00000000" + hexstr("root") + "00000000" + "00000000" + "00000000" + "00000000" + "00000000" + "00000000";
-      #{ req: "01010000" + rand_hex(4) + addr + addr + "00000000" + names }
+      #{ req: "01020000" + rand_hex(4) + addr + addr + "00000000" + names }
 
   - id: init-reply
     action: set_var
@@ -60,13 +60,13 @@ steps:
     store_as: v
     code: |
       let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
-      strlen(h) == 48 && substr(h, 0, 1) == "01" && substr(h, 2, 3) == "01" && u8(substr(h, 4, 5)) <= 8
+      strlen(h) == 48 && substr(h, 0, 1) == "01" && substr(h, 2, 3) == "02" && u8(substr(h, 4, 5)) <= 8
         && substr(h, 6, 7) == "00"
 
   - id: report
     action: match
     source: reply.response_hex
-    pattern: "^0101"
+    pattern: "^0102"
     condition: "v"
     on_match:
       finding:
