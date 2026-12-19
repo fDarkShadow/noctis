@@ -1,0 +1,10 @@
+---
+- name: "nessusd-detect — Nessus daemon (nessusd) running"
+  hosts: nessusd_detect
+  gather_facts: false
+  vars:
+    cve_id: "nessusd-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nessus/nessusd-detect.yaml"
+  roles:
+    - common_docker

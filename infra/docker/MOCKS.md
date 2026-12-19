@@ -6506,6 +6506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## nessusd-detect-mock
+- nessus/nessusd-detect
+
 ## net2ftp-errormessage-xss-mock
 - net2ftp/login-small-errormessage-xss
 
@@ -7325,6 +7328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-one-hour-install-mock
 - oracle-one-hour-install/one-hour-install-exposed
+
+## oracle-opensso-mock
+- opensso/oracle-opensso-detect
 
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
@@ -9929,6 +9935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-9553-mock
 - synology/dsm-sa-17-29
 
+## synology-dsm-http-detect-mock
+- synology/synology-dsm-http-detect
+
 ## synology-dsm-uistrings-mock
 - synology/dsm-uistrings-lang-lfi
 
@@ -9983,6 +9992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tcexam-mock
 - tcexam/CVE-2010-2153
+
+## tcpbx-detect-mock
+- tcpbx/tcpbx-detect
 
 ## tcpbx-lang-mock
 - tcpbx/tcpbx-lang-cookie-lfi

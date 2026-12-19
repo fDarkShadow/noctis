@@ -1,0 +1,120 @@
+# Sun/Oracle OpenSSO web interface detection (no CVE)
+#
+# Sun/Oracle OpenSSO serves its login page with an X-DSAMEVersion response header.
+#
+# Detection (QoD 70, read-only): GET /UI/Login.jsp, /opensso/UI/Login.jsp and /sso/UI/Login.jsp; one must return HTTP 200 with "OpenSSO" and an X-DSAMEVersion header. Control: a random absent path must
+# not carry the X-DSAMEVersion header (a server answering every path with the page is not reported). Nothing is sent but
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL secpod_sun_opensso_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 08222c68-8437-42d9-80e3-92a8da92bd6a
+name: "Sun/Oracle OpenSSO web interface detection"
+description: |
+  Detects Sun/Oracle OpenSSO from its login page.
+
+  This check requests /UI/Login.jsp, /opensso/UI/Login.jsp and /sso/UI/Login.jsp and reports the product when a reply is HTTP 200, carries "OpenSSO" and an X-DSAMEVersion header, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["opensso", "oracle", "sso", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/UI/Login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/opensso/UI/Login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/sso/UI/Login.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = false;
+      for r in [r0, r1, r2] {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let dsame = type_of(r.headers) == "map" && r.headers.contains("x-dsameversion");
+        if r.status == 200 && dsame && (b.contains("OpenSSO") || r.headers["x-dsameversion"].contains("OpenSSO")) { hit = true; }
+      }
+      let cdsame = type_of(ctl.headers) == "map" && ctl.headers.contains("x-dsameversion");
+      #{ ok: hit && ctl.status > 0 && !cdsame }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Sun/Oracle OpenSSO web interface detection"
+        description: "The login page of Sun/Oracle OpenSSO is reachable: it returned HTTP 200 with an X-DSAMEVersion header, while a random absent path did not."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET */UI/Login.jsp returned HTTP 200 with the OpenSSO markers and an X-DSAMEVersion header; a random absent path did not"
+      stop: true

@@ -2115,6 +2115,7 @@ group "default" {
     "nec-isp-mock",
     "neobill-install-lfi-mock",
     "nessus-mock",
+    "nessusd-detect-mock",
     "net2ftp-errormessage-xss-mock",
     "net2ftp-mock",
     "netapp-ontap-detect-mock",
@@ -2381,6 +2382,7 @@ group "default" {
     "oracle-micros-pos-detect-mock",
     "oracle-oam-mock",
     "oracle-one-hour-install-mock",
+    "oracle-opensso-mock",
     "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -3226,6 +3228,7 @@ group "default" {
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
+    "synology-dsm-http-detect-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
     "synology-photo-station-detect-mock",
@@ -3242,6 +3245,7 @@ group "default" {
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcpbx-detect-mock",
     "tcpbx-lang-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
@@ -22894,6 +22898,15 @@ target "nessus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nessusd-detect-mock" {
+  name       = "nessusd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nessusd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nessusd-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "net2ftp-errormessage-xss-mock" {
   name       = "net2ftp-errormessage-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25270,6 +25283,15 @@ target "oracle-one-hour-install-mock" {
   context    = "../docker/oracle-one-hour-install-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-one-hour-install-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-opensso-mock" {
+  name       = "oracle-opensso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-opensso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-opensso-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32813,6 +32835,15 @@ target "synology-9553-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-dsm-http-detect-mock" {
+  name       = "synology-dsm-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-dsm-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-dsm-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-dsm-uistrings-mock" {
   name       = "synology-dsm-uistrings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32954,6 +32985,15 @@ target "tcexam-mock" {
   context    = "../docker/tcexam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcpbx-detect-mock" {
+  name       = "tcpbx-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcpbx-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcpbx-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
