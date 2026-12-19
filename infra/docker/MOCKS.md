@@ -4232,17 +4232,29 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- owncloud/CVE-2013-0302
+- owncloud/CVE-2013-0304
 - owncloud/CVE-2013-1822
 - owncloud/CVE-2013-2043
 - owncloud/CVE-2013-2045
 - owncloud/CVE-2013-2149
+- owncloud/CVE-2013-2150
+- owncloud/CVE-2014-2057
 - owncloud/CVE-2014-2585
+- owncloud/CVE-2014-3832
+- owncloud/CVE-2014-3963
 - owncloud/CVE-2014-4929
 - owncloud/addressbookprovider-sqli-xss
 - owncloud/contacts-import-blacklist
+- owncloud/csrf-xss-4-5-7-calendar
+- owncloud/gallery-external-permissions
+- owncloud/ldap-xxe-5-0-15
 - owncloud/login-api-permissions-5-0-6
+- owncloud/permissions-csrf-6-0-3
+- owncloud/php-code-exec-settings-translations
 - owncloud/xss-0202-0203
 - owncloud/xss-config-5-0-6
+- owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 
 ## httpcombiner-mock

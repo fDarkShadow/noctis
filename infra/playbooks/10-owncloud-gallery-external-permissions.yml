@@ -1,0 +1,10 @@
+---
+- name: "gallery-external-permissions — ownCloud < 5.0.16 / 6.0.3 gallery cross-site scripting and permission checks"
+  hosts: gallery_external_permissions
+  gather_facts: false
+  vars:
+    cve_id: "gallery-external-permissions"
+    expected_cves: ["CVE-2014-3833", "CVE-2014-3835", "CVE-2014-3838"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/gallery-external-permissions.yaml"
+  roles:
+    - common_docker
