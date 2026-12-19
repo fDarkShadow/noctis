@@ -1252,6 +1252,7 @@
   "general/ident-service.yaml": "311635fc549f85dd5e07704feb0dbee341cbe81124a215850c6a2d455bf119a8",
   "general/ike-isakmp-detect.yaml": "81115f2798cccc3e979c954a47a48fad374bcd33358df6175217b17e7beb18e4",
   "general/imap-cleartext-auth.yaml": "d69ab4823b01fae3a3dfefa4c0fb603cf580fedbc02eabae849aafa100f10516",
+  "general/irc-server-detect.yaml": "4603b2b0006d181d7b4bc948d787c484f7299fdc169e6eeca6c1e952cabbd252",
   "general/jdwp-detect.yaml": "5436a72ea5052af8394949d80a77e29888f0510b884ff5c09b1d6e70df6e9aaf",
   "general/jenkins-anonymous.yaml": "618a040c2be541020f71a30b9e75506580b9cb7f424b85fef6a466d37644e3b9",
   "general/jupyter-no-auth.yaml": "8a3d3e0d54ee3e854abeb4c03810127797e3516fc4117896366e142b54ba259a",

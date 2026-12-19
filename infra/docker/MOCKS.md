@@ -4570,6 +4570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
 
+## irc-server-detect-mock
+- general/irc-server-detect
+
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 
