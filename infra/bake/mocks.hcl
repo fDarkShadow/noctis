@@ -3534,6 +3534,7 @@ group "default" {
     "vmturbo-mock",
     "vmware-3733-mock",
     "vmware-5331-mock",
+    "vmware-authd-detect-mock",
     "vmware-nsx-default-credentials-mock",
     "vmware-nsx-detect-mock",
     "vmware-vcenter-detect-mock",
@@ -35605,6 +35606,15 @@ target "vmware-5331-mock" {
   context    = "../docker/vmware-5331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-5331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-authd-detect-mock" {
+  name       = "vmware-authd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-authd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-authd-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
