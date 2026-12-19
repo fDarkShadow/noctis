@@ -4837,6 +4837,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2017-9064
 - wordpress/CVE-2017-9065
 - wordpress/CVE-2017-9066
+- wordpress/CVE-2020-11027
+- wordpress/CVE-2020-11028
+- wordpress/CVE-2020-28032
+- wordpress/CVE-2020-28035
+- wordpress/CVE-2020-28036
+- wordpress/CVE-2020-28037
+- wordpress/CVE-2020-28039
+- wordpress/CVE-2020-4046
+- wordpress/CVE-2021-29447
+- wordpress/CVE-2022-21661
+- wordpress/CVE-2022-21664
+- wordpress/CVE-2022-43504
+- wordpress/CVE-2023-2745
+- wordpress/CVE-2024-31211
+- wordpress/CVE-2024-4439
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
