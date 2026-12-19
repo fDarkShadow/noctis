@@ -10586,6 +10586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verizon-fios-mock
 - verizon-fios/fios-g1100-password-salt-disclosure
 
+## verizon-fios-router-detect-mock
+- verizon-fios/verizon-fios-router-detect
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
