@@ -3087,6 +3087,7 @@ group "default" {
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
+    "sony-ipela-engine-camera-detect-mock",
     "sony-network-camera-default-credentials-mock",
     "sony-snc-http-detect-mock",
     "sophos-cyberoam-central-console-detect-mock",
@@ -31499,6 +31500,15 @@ target "sonos-status-topology-disclosure-mock" {
   context    = "../docker/sonos-status-topology-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonos-status-topology-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-ipela-engine-camera-detect-mock" {
+  name       = "sony-ipela-engine-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-ipela-engine-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-ipela-engine-camera-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
