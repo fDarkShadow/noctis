@@ -1521,6 +1521,7 @@
   "ibm-sametime/CVE-2011-1106.yaml": "22b4ec70ab3b2cb61de2d2a54307aca163ba6a568bb1605fe853da1ef98aa739",
   "ibm-sametime/CVE-2014-4747.yaml": "f041173311ddbb424865bd8a11e3dff718c263d26314cbda546297df2235a57f",
   "ibm-sametime/ibm-sametime-detect.yaml": "d8dff180c7ae91e0965dccd5504ed2b71aceb2c8076c4bd8cddb35c0faa8c29e",
+  "ibm-siteprotector/ibm-siteprotector-deployment-manager-detect.yaml": "33ff6fb8710b9bc193fc65797ba541133fac35a366153d66e2de4e09b6646695",
   "ibm-storwize/ibm-storwize-detect.yaml": "c77a910d80ae99e8f7eaf37033e19a256994f70d93097cada6f21b9df591f287",
   "ibm-tivoli-endpoint-manager/CVE-2014-6113.yaml": "171d46d3b371990b4104d67bfa264e90b7d29cc67a0970ed4c28f48d6760a494",
   "ibm-tivoli-endpoint-manager/ibm-endpoint-manager-mdm-detect.yaml": "27c1aa899bb1ff5823c7374137cde6d29f5de09f8fe3602db85a358f1ce2b1e6",

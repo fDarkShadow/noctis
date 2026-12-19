@@ -1370,6 +1370,7 @@ group "default" {
     "ibm-sametime-4747-mock",
     "ibm-sametime-detect-mock",
     "ibm-security-network-protection-detect-mock",
+    "ibm-siteprotector-deploymgr-mock",
     "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
@@ -16231,6 +16232,15 @@ target "ibm-security-network-protection-detect-mock" {
   context    = "../docker/ibm-security-network-protection-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-security-network-protection-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-siteprotector-deploymgr-mock" {
+  name       = "ibm-siteprotector-deploymgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-siteprotector-deploymgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-siteprotector-deploymgr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

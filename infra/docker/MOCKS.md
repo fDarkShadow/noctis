@@ -4236,6 +4236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-security-network-protection-detect-mock
 - ibm-network-protection/ibm-security-network-protection-detect
 
+## ibm-siteprotector-deploymgr-mock
+- ibm-siteprotector/ibm-siteprotector-deployment-manager-detect
+
 ## ibm-storwize-detect-mock
 - ibm-storwize/ibm-storwize-detect
 
