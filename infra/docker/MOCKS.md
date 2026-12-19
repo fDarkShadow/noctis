@@ -1833,6 +1833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfortable-mexican-sofa-default-credentials-mock
 - comfortable-mexican-sofa/comfy-default-credentials
 
+## comfortable-mexican-sofa-detect-mock
+- comfortable-mexican-sofa/comfortable-mexican-sofa-detect
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -11046,6 +11049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-cart-templatefile-traversal-mock
 - whmcs/whmcs-cart-templatefile-traversal
 
+## whmcs-detect-mock
+- whmcs/whmcs-detect
+
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
@@ -12122,6 +12128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
+
+## znc-web-detect-mock
+- znc/znc-web-detect
 
 ## zoneminder-5367-mock
 - zoneminder/CVE-2017-5367
