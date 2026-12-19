@@ -3208,6 +3208,7 @@ group "default" {
     "synology-9553-mock",
     "synology-dsm-uistrings-mock",
     "synology-mock",
+    "synology-photo-station-detect-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
@@ -31678,6 +31679,7 @@ target "sophos-xg-firewall-user-detect-mock" {
   context    = "../docker/sophos-xg-firewall-user-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-xg-firewall-user-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sourcebans-xajax-mock" {
@@ -32606,6 +32608,15 @@ target "synology-mock" {
   context    = "../docker/synology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-photo-station-detect-mock" {
+  name       = "synology-photo-station-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-photo-station-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-photo-station-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
