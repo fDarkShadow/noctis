@@ -3023,6 +3023,7 @@ group "default" {
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
+    "slp-tcp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -3087,6 +3088,7 @@ group "default" {
     "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
     "sony-snc-http-detect-mock",
+    "sophos-cyberoam-central-console-detect-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-utm-blocked-xss-mock",
@@ -3329,6 +3331,7 @@ group "default" {
     "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
+    "trend-iwsva-detect-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trend-scanmail-databases-mock",
@@ -3427,6 +3430,7 @@ group "default" {
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
+    "vicon-camera-detect-mock",
     "vicon-mock",
     "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
@@ -3510,6 +3514,7 @@ group "default" {
     "webcookbook-xss-mock",
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
+    "webedition-detect-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
     "weberp-pathprefix-lfi-mock",
@@ -30923,6 +30928,14 @@ target "slideshow-gallery-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "slp-tcp-detect-mock" {
+  name       = "slp-tcp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-tcp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
+}
+
 target "smallftpd-mock" {
   name       = "smallftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31491,6 +31504,15 @@ target "sony-snc-http-detect-mock" {
   context    = "../docker/sony-snc-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sony-snc-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-cyberoam-central-console-detect-mock" {
+  name       = "sophos-cyberoam-central-console-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-cyberoam-central-console-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-cyberoam-central-console-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33660,6 +33682,15 @@ target "traq-plugin-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trend-iwsva-detect-mock" {
+  name       = "trend-iwsva-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-iwsva-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-iwsva-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trend-micro-iwsva-mock" {
   name       = "trend-micro-iwsva-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34539,6 +34570,15 @@ target "vicidial-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vicon-camera-detect-mock" {
+  name       = "vicon-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicon-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicon-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicon-mock" {
   name       = "vicon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35279,6 +35319,15 @@ target "webdiscount-eshop-mock" {
   context    = "../docker/webdiscount-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webdiscount-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webedition-detect-mock" {
+  name       = "webedition-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

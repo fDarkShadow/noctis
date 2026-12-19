@@ -9305,6 +9305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
 
+## slp-tcp-detect-mock
+- general/slp-tcp-detect
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 
@@ -9501,6 +9504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sony-snc-http-detect-mock
 - sony/sony-snc-http-detect
+
+## sophos-cyberoam-central-console-detect-mock
+- cyberoam-ccc/sophos-cyberoam-central-console-detect
 
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
@@ -10248,6 +10254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
 
+## trend-iwsva-detect-mock
+- trend-micro-iwsva/trend-micro-iwsva-detect
+
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
 
@@ -10556,6 +10565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
+## vicon-camera-detect-mock
+- vicon/vicon-network-camera-detect
+
 ## vicon-mock
 - vicon/CVE-2018-14019
 
@@ -10809,6 +10821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
+
+## webedition-detect-mock
+- webedition/webedition-detect
 
 ## webedition-mock
 - webedition/CVE-2009-1222

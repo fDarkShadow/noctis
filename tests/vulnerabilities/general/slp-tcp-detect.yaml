@@ -1,0 +1,98 @@
+# Service Location Protocol (SLP) on TCP 427 detection (no CVE)
+#
+# An SLP service agent or directory agent (OpenSLP slpd, VMware ESXi, many printers and appliances) answers SLPv2
+# requests on TCP/UDP 427 from any client. The service reveals the services a host advertises and has been abused for
+# reflection attacks and, in some implementations, code execution; it should not be reachable from untrusted networks.
+#
+# Detection (QoD 70, read-only): send an SLPv2 service request for the service type "service:service-agent" in the
+# "default" scope with a random XID, and require a well-formed SLPv2 reply (version 2, function SrvRply or SAAdvert,
+# length field equal to the number of bytes received, XID equal to the request XID or 0). Nothing is registered.
+#
+# Ported from OpenVAS/Greenbone NASL gb_slp_tcp_detect.nasl (GPL-2.0-only).
+# Difference: the reply length field must match the received bytes, so a reflector or an unrelated service that
+# merely starts with 0x02 is not reported; the follow-up service-type request is not sent.
+uid: 522d3241-f52e-42e3-9d26-ccc4ee4e0e93
+name: "Service Location Protocol (SLP) detection (TCP)"
+description: |
+  Detects a Service Location Protocol (SLP) service answering on TCP port 427.
+
+  The test sends one SLPv2 service request (service type service:service-agent, scope default, random transaction
+  identifier) on a new connection. The service is reported when the reply is a well-formed SLPv2 service reply or
+  service-agent advertisement whose length field matches the bytes received and whose transaction identifier is the
+  one sent (or 0). Nothing is registered or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [slp, svrloc, service-location, detect]
+services: [svrloc]
+ports: [427]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2608"
+  - "OpenVAS/Greenbone NASL gb_slp_tcp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: slp
+    code: |
+      let xid = rand_hex(2);
+      let body = "0000" + "0015" + hexstr("service:service-agent") + "0007" + hexstr("default") + "0000" + "0000";
+      let hdr_tail = "0000" + "000000" + xid + "0002" + hexstr("en");
+      let n = 5 + strlen(hdr_tail) / 2 + strlen(body) / 2;
+      #{ xid: xid, req: "0201" + "0000" + p8(n) + hdr_tail + body }
+
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: slp
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: tcp_send
+    handle: slp
+    send_hex: "{{slp.req}}"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: slp
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      n >= 18 && substr(h, 0, 1) == "02" && (substr(h, 2, 3) == "02" || substr(h, 2, 3) == "0b")
+        && u16be(substr(h, 6, 9)) == n && substr(h, 4, 5) == "00"
+        && (substr(h, 20, 23) == slp.xid || substr(h, 20, 23) == "0000")
+
+  - id: report
+    action: match
+    source: reply.response_hex
+    pattern: "^02(02|0b)"
+    condition: "v"
+    on_match:
+      finding:
+        title: "Service Location Protocol (SLP) detection (TCP)"
+        description: "The port answered an SLPv2 service request with a well-formed service reply: a Service Location Protocol service is reachable."
+        remediation: "Disable SLP if it is not needed, or restrict TCP and UDP port 427 to trusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SLPv2 reply on port {{port}}: {{reply.response_hex}}"
