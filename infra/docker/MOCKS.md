@@ -10841,6 +10841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
 
+## veritas-backup-exec-ndmp-detect-mock
+- veritas-backup-exec/veritas-backup-exec-ndmp-detect
+
 ## verizon-fios-mock
 - verizon-fios/fios-g1100-password-salt-disclosure
 

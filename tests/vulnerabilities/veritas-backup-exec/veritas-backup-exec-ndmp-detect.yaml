@@ -1,0 +1,120 @@
+# Veritas Backup Exec Remote Agent detected over NDMP (no CVE)
+#
+# The Veritas / Symantec Backup Exec Remote Agent speaks NDMP on TCP 10000. As for any NDMP server, it sends a
+# record-marked NDMP_NOTIFY_CONNECTED message (message code 0x0502) as soon as a client connects, and it answers the
+# NDMP_CONFIG_GET_HOST_INFO request (message code 0x0108) with a host description that names the vendor ("VERITAS").
+#
+# Detection (QoD 70, read-only): read the greeting and require message code 0x0502, send one
+# NDMP_CONFIG_GET_HOST_INFO request (a 24-byte message without any argument) and require "VERITAS" in the record-marked
+# reply, which must not be a copy of the request. The product text of the reply is added to the evidence. No
+# connection to a tape or a backup job is made and nothing is changed on the server.
+#
+# Ported from OpenVAS/Greenbone NASL gb_veritas_backup_exec_remote_agent_ndmp_detect.nasl (GPL-2.0-only); same two
+# messages. Improvement: the reply is read late when the first read is empty.
+uid: 062f33a0-3c1a-4458-a21b-ea334bf85737
+name: "Veritas Backup Exec Remote Agent detected (NDMP)"
+description: |
+  A Veritas (Symantec) Backup Exec Remote Agent is listening on this NDMP port. The agent announces itself with an NDMP greeting and describes its host, including the vendor name, to any client that asks.
+
+  This check reads the NDMP greeting, sends one NDMP_CONFIG_GET_HOST_INFO request and reports the service when the reply names VERITAS; the text of the reply is added to the evidence. No login is attempted and nothing is changed on the server.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [veritas, backup-exec, symantec, ndmp, backup, detection, exposure, informational]
+services: [ndmp, unknown]
+ports: [10000]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {connected: false, banner_hex: null}
+
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: init-a-late
+    action: set_var
+    var_name: a_late
+    var_value: {responded: false, response_hex: null, response: null}
+
+  - id: open
+    action: tcp_open
+    handle: ndmp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    store_as: g
+
+  - id: check-greeting
+    action: script
+    store_as: gr
+    code: |
+      let h = "";
+      if type_of(g.banner_hex) == "string" { h = tolower(g.banner_hex); }
+      // record marker (last fragment), body of 24+ bytes, message code 0x00000502 at body offset 12
+      #{ ok: strlen(h) >= 32 && substr(h, 0, 1) == "80" && substr(h, 8 + 24, 8 + 31) == "00000502" }
+
+  - id: host-info
+    action: tcp_send
+    handle: ndmp
+    condition: "gr.ok == true"
+    send_hex: "80000018000000000000000000000000000001080000000000000000"
+    timeout_secs: 5
+    store_as: a
+
+  - id: wait-a
+    action: sleep
+    duration_ms: 1500
+    condition: "gr.ok == true && a.responded == false"
+
+  - id: read-a
+    action: tcp_send
+    handle: ndmp
+    send: ""
+    timeout_secs: 3
+    condition: "gr.ok == true && a.responded == false"
+    store_as: a_late
+
+  - id: close
+    action: tcp_close
+    handle: ndmp
+
+  - id: verdict
+    action: script
+    condition: "gr.ok == true"
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(a.response_hex) == "string" { h += a.response_hex; }
+      if type_of(a_late.response_hex) == "string" { h += a_late.response_hex; }
+      h = tolower(h);
+      let t = "";
+      if type_of(a.response) == "string" { t += a.response; }
+      if type_of(a_late.response) == "string" { t += a_late.response; }
+      // reply: record marker, then a message of type reply (word 2 = 1) with code 0x0108 and the VERITAS vendor text
+      let ok = strlen(h) >= 8 + 48 && substr(h, 0, 1) == "80" && substr(h, 8 + 16, 8 + 23) == "00000001"
+        && substr(h, 8 + 24, 8 + 31) == "00000108" && stridx(h, "56455249544153") >= 0;
+      let m = eregmatch("(VERITAS[ -~]{0,60})", t);
+      let prod = "VERITAS";
+      if type_of(m) == "array" && m.len() > 1 { prod = m[1]; }
+      #{ ok: ok, product: prod }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "gr.ok == true && v.ok"
+    on_match:
+      finding:
+        title: "Veritas Backup Exec Remote Agent detected (NDMP)"
+        description: "The NDMP service sent its greeting and answered the NDMP_CONFIG_GET_HOST_INFO request with a host description naming VERITAS, so a Veritas Backup Exec Remote Agent is reachable."
+        remediation: "Restrict the NDMP port (TCP 10000) to the backup servers with a firewall and keep the Backup Exec agent up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NDMP host info reply: {{v.product}}"
