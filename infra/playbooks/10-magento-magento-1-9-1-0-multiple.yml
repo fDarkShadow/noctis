@@ -1,0 +1,10 @@
+---
+- name: "magento-1-9-1-0-multiple — Magento Community Edition 1.9.1.0 and Enterprise Edition 1.14.1.0 SQL injection, directory traversal, file inclusion and authentication bypass (CVE-2015-1397, CVE-2015-1398, CVE-2015-1399 and others, vulnerable version)"
+  hosts: magento_1_9_1_0_multiple
+  gather_facts: false
+  vars:
+    cve_id: "magento-1-9-1-0-multiple"
+    expected_cves: [CVE-2015-1397, CVE-2015-1398, CVE-2015-1399, CVE-2015-3457, CVE-2015-3458]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/magento/magento-1-9-1-0-multiple.yaml"
+  roles:
+    - common_docker
