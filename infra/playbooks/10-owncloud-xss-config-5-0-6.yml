@@ -1,0 +1,10 @@
+---
+- name: "xss-config-5-0-6 — ownCloud 5.0.x < 5.0.6 cross-site scripting and configuration loader disclosure"
+  hosts: xss_config_5_0_6
+  gather_facts: false
+  vars:
+    cve_id: "xss-config-5-0-6"
+    expected_cves: ["CVE-2013-2041", "CVE-2013-2086"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/xss-config-5-0-6.yaml"
+  roles:
+    - common_docker
