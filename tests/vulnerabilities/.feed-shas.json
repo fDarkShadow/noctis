@@ -3567,6 +3567,7 @@
   "tp-link/CVE-2015-3035.yaml": "7205a66cedff2713a60b2317bf7615c99b603a960143cfb00850d4fc93d7a08a",
   "tp-link/CVE-2018-3949.yaml": "5b63fae7ec2461803b3366de89419fcd05e86b1bb200e3b1cee60acefcccfe1d",
   "tp-link/tp-link-config-bin-disclosure.yaml": "f134b63f8631534c04766463df7f6f7ba390c85975b97efaa58065fbfb8e3cb1",
+  "tp-link/tp-link-router-http-detect.yaml": "20677219a0643b539887b737954b7babc77116329af29d5498b2775a507af08f",
   "tp-link/tplink-megapixel-default-credentials.yaml": "0340a20706998665538b721ef489587ce5be870c4c378f61ef26c9524eed4c20",
   "tp-link/tplink-td-w8951nd-referer-xss.yaml": "e361713d6ef2fe1618ea736d92b887551395d18e67f8e037f8bffd744e91f607",
   "trac/CVE-2005-3980.yaml": "b0dde8a320af8a03e0f3cb0cfaec092931c02ec4a007de87e47d7046bf007569",
