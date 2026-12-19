@@ -9926,6 +9926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-9553-mock
 - synology/dsm-sa-17-29
 
+## synology-beestation-http-detect-mock
+- synology/synology-beestation-http-detect
+
 ## synology-dsm-uistrings-mock
 - synology/dsm-uistrings-lang-lfi
 
