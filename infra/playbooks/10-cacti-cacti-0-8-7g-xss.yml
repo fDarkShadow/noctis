@@ -1,0 +1,10 @@
+---
+- name: "cacti-0-8-7g-xss — Cacti before 0.8.7g cross-site scripting (CVE-2010-2543, CVE-2010-2544, CVE-2010-2545, vulnerable version)"
+  hosts: cacti_0_8_7g_xss
+  gather_facts: false
+  vars:
+    cve_id: "cacti-0-8-7g-xss"
+    expected_cves: ["CVE-2010-2543", "CVE-2010-2544", "CVE-2010-2545"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cacti/cacti-0-8-7g-xss.yaml"
+  roles:
+    - common_docker
