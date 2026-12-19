@@ -3480,7 +3480,7 @@
   "support-incident-tracker/CVE-2012-2235.yaml": "99e5e79e5e10f9f0418bef77687c621d741cf0678f2e3cc3f8d7bfdd72f32e90",
   "support-incident-tracker/sit-feedback-ax-xss.yaml": "a49345651259e5b3ffdef96484bb0a729c461d43ed148256c722b5e278ff6ff3",
   "support-incident-tracker/sit-portal-kb-start-sqli.yaml": "3503200aea0a67c4add82c70512cde2c990b8f7d76e8ac6e0ad45594e1f0ad2f",
-  "surgeftp/CVE-2010-1068.yaml": "21daecd8a06bbf9afbe215c114f30165e253258e89023f73ccae5e4cb23a3332",
+  "surgeftp/CVE-2010-1068.yaml": "b0353a0098fde56efbb86a58e96c504df8038937ba3bea8bf8c858d7d76efd15",
   "surgeldap/CVE-2004-2253.yaml": "b46b6e6181ba59dcef87bb011ff9d59e1397fb75f9afffd7802e72f4b30a5970",
   "surgemail/CVE-2010-3201.yaml": "30c7aa0580191ec177800d40c03f03b3dda3abaa4a690f17500a6fc2dc1eb4b6",
   "surgemail/surgemail-web-interface-detect.yaml": "1f061161c7e52ce7ff910e42c513d1eece8c932e0983ea6043c3aaf338111357",
