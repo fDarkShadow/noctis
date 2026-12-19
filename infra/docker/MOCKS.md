@@ -5333,6 +5333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
 
+## lcdproc-detect-mock
+- lcdproc/lcdproc-detect
+
 ## ldap-mock
 - general/ldap-anonymous-bind
 
