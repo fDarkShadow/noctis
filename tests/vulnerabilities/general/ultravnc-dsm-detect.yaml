@@ -1,0 +1,127 @@
+# UltraVNC with the DSM encryption plugin (no CVE)
+#
+# UltraVNC can tunnel the RFB protocol through the DSM plugin, an RC4-encrypted stream. Such a server does not send the
+# clear-text "RFB 003.xxx" banner: on connect it sends 12 pseudo-random bytes (the same ones every time), ignores
+# anything but the matching reply, and answers when the client echoes those 12 bytes back with another 12 random-looking
+# bytes. The remote desktop is therefore reachable, protected only by the plugin's key.
+#
+# Detection (QoD 70, read-only): connect and read 12 bytes that are not an "RFB nn.nnn" banner; send the 12 ASCII
+# characters 012345678901 and require no reply; connect again, require the very same 12 bytes, echo them back and
+# require a reply of at least 12 bytes whose first 12 bytes hold between 24 and 72 set bits (random-looking data).
+#
+# Ported from OpenVAS/Greenbone NASL ultravnc_dsm_detect.nasl (GPL-2.0-only).
+uid: bdd49763-6a60-4147-9964-9156947069bd
+name: "UltraVNC with DSM encryption plugin"
+description: |
+  Detects an UltraVNC server protected by the DSM encryption plugin, which tunnels RFB inside an RC4 stream.
+
+  The test reads the 12 bytes the service sends on connect (not a clear-text RFB banner), sends a short dummy line and
+  expects silence, reconnects and checks that the same 12 bytes are sent again, then echoes them back and expects a
+  reply of random-looking bytes. Only those short exchanges are performed and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vnc, ultravnc, dsm, rfb, exposure, detection]
+services: [vnc]
+ports: [5900]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://uvnc.com/"
+  - "OpenVAS/Greenbone NASL ultravnc_dsm_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-b1
+    action: set_var
+    var_name: b1
+    var_value: {connected: false, banner_hex: ""}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-b2
+    action: set_var
+    var_name: b2
+    var_value: {connected: false, banner_hex: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open1
+    action: tcp_open
+    port: "{{port}}"
+    handle: dsm1
+    read_banner: true
+    timeout_secs: 5
+    store_as: b1
+
+  - id: dummy
+    action: tcp_send
+    handle: dsm1
+    send: "012345678901"
+    condition: "b1.connected == true"
+    timeout_secs: 3
+    store_as: r1
+
+  - id: close1
+    action: tcp_close
+    handle: dsm1
+
+  - id: open2
+    action: tcp_open
+    port: "{{port}}"
+    handle: dsm2
+    read_banner: true
+    timeout_secs: 5
+    condition: "b1.connected == true && type_of(b1.banner_hex) == \"string\" && b1.banner_hex.len() == 24"
+    store_as: b2
+
+  - id: echo
+    action: tcp_send
+    handle: dsm2
+    send_hex: "{{b2.banner_hex}}"
+    condition: "b2.connected == true && type_of(b2.banner_hex) == \"string\" && b2.banner_hex.len() == 24"
+    timeout_secs: 3
+    store_as: r2
+
+  - id: close2
+    action: tcp_close
+    handle: dsm2
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h1 = if type_of(b1.banner_hex) == "string" { b1.banner_hex } else { "" };
+      let h2 = if type_of(b2.banner_hex) == "string" { b2.banner_hex } else { "" };
+      let rr = if type_of(r2.response_hex) == "string" { r2.response_hex } else { "" };
+      let ok = h1.len() == 24 && h2 == h1 && !(h1.starts_with("52464220")) && r1.responded != true && r2.responded == true && rr.len() >= 24;
+      let bits = 0;
+      if ok {
+        for i in 0..12 {
+          let z = u8(substr(rr, i * 2, i * 2 + 1));
+          for j in 0..8 {
+            if (z & (1 << j)) != 0 { bits += 1; }
+          }
+        }
+      }
+      #{ ok: ok && bits >= 24 && bits <= 72, bits: bits }
+
+  - id: finding
+    action: match
+    source: b1.banner_hex
+    pattern: "^[0-9a-f]{24}$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "UltraVNC with DSM encryption plugin"
+        description: "The service sends 12 fixed non-RFB bytes on connect, ignores a dummy line and answers a replay of those bytes with random-looking data, which is how UltraVNC with the DSM encryption plugin behaves."
+        remediation: "Make sure the remote desktop is meant to be reachable from this network; restrict the VNC port to trusted hosts or tunnel it over a VPN or SSH."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "connect banner (hex): {{b1.banner_hex}}; reply to replay: {{r2.response_hex}}"

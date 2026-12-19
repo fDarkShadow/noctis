@@ -10739,6 +10739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
 
+## ultravnc-dsm-mock
+- general/ultravnc-dsm-detect
+
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
 
