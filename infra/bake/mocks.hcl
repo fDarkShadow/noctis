@@ -3593,6 +3593,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "wing-ftp-web-detect-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
@@ -36030,6 +36031,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wing-ftp-web-detect-mock" {
+  name       = "wing-ftp-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wing-ftp-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wing-ftp-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
