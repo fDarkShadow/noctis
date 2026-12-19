@@ -2213,6 +2213,7 @@ group "default" {
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
@@ -23794,6 +23795,15 @@ target "niteserver-ftp-mock" {
   context    = "../docker/niteserver-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nntp-detect-mock" {
+  name       = "nntp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
