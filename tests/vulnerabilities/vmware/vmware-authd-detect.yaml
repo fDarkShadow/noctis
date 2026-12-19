@@ -1,0 +1,69 @@
+# VMware Authentication Daemon detection (no CVE)
+#
+# The VMware Authentication Daemon (vmware-authd, TCP 902 or 912) is the remote console and management endpoint of
+# VMware Workstation, Server and ESX/GSX hosts. It greets each client with a status line such as
+# "220 VMware Authentication Daemon Version 1.10: SSL Required, ..." before anything is sent.
+#
+# Detection (QoD 70, read-only): connect and read the greeting; it must contain "VMware Authentication Daemon Version",
+# and the version number is reported. Nothing is sent to the server.
+#
+# Ported from OpenVAS/Greenbone NASL vmware_server_detect.nasl (GPL-2.0-only);
+# difference: the greeting is only read, the unneeded probe line the original sends first is omitted.
+uid: 45879c4a-aa53-4f9d-a140-dd685a157ead
+name: "VMware Authentication Daemon detection"
+description: |
+  Detects the VMware Authentication Daemon, the remote console and management endpoint of VMware Workstation, Server
+  and ESX/GSX hosts, and reports the daemon version it announces.
+
+  The test connects to the port, reads the greeting and reports the service when it contains
+  "VMware Authentication Daemon Version". Nothing is sent, written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vmware, authd, esx, banner, detection]
+services: [vmware_auth]
+ports: [902, 912]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: open
+    action: tcp_open
+    handle: authd
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: close
+    action: tcp_close
+    handle: authd
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      let line = split(b, "\n")[0];
+      #{ ok: ereg("^[0-9]{3} VMware Authentication Daemon Version [0-9]", line), line: line }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "VMware Authentication Daemon detection"
+        description: "The port greeted with a VMware Authentication Daemon version line: the remote console and management endpoint of a VMware host is reachable."
+        remediation: "Restrict the VMware authentication daemon ports (902/912) to the management networks and clients that need them, with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "VMware Authentication Daemon greeting on port {{port}}: {{v.line}}"
