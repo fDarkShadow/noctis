@@ -1,0 +1,10 @@
+---
+- name: "mantis-1-2-19-multiple — MantisBT before 1.2.19 install page exposure, SQL injection and XSS (CVE-2014-9572, CVE-2014-9573, CVE-2014-9571, CVE-2014-9701, CVE-2014-9624) (vulnerable version)"
+  hosts: mantis_1_2_19_multiple
+  gather_facts: false
+  vars:
+    cve_id: "mantis-1-2-19-multiple"
+    expected_cves: ["CVE-2014-9571", "CVE-2014-9572", "CVE-2014-9573", "CVE-2014-9624", "CVE-2014-9701"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/mantis-1-2-19-multiple.yaml"
+  roles:
+    - common_docker
