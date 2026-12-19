@@ -1,0 +1,61 @@
+# Radmin remote control server detection (no CVE)
+#
+# Radmin (Remote Administrator) listens on TCP 4899 and answers its connection handshake with a fixed
+# six-byte header.
+#
+# Detection (QoD 70, read-only): send the ten-byte handshake request 01 00 00 00 01 00 00 00 08 08 and require a
+# reply carrying 01 00 00 00 25 00 or 01 00 00 00 25 01. No credentials are sent and no session is opened.
+#
+# Ported from OpenVAS/Greenbone NASL radmin_detect.nasl (GPL-2.0-only).
+uid: daae03fd-8610-4bc2-9b25-583fb41640f5
+name: "Radmin remote control server detection"
+description: |
+  Detects a Radmin remote administration server listening on TCP 4899.
+
+  The test sends the Radmin handshake request on a new connection and reports the service when the reply starts with
+  the fixed Radmin response header (01 00 00 00 25 00 or 01 00 00 00 25 01). No credentials are sent and no session
+  is established.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [radmin, remote-control, detection]
+services: [radmin]
+ports: [4899]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-hs
+    action: set_var
+    var_name: hs
+    var_value: {connected: false, response_hex: ""}
+
+  - id: handshake
+    action: tcp_dialogue
+    port: "{{port}}"
+    send_hex: "01000000010000000808"
+    timeout_secs: 5
+    store_as: hs
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(hs.response_hex) == "string" { hs.response_hex } else { "" };
+      #{ ok: hs.connected == true && (h.contains("010000002500") || h.contains("010000002501")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Radmin remote control server detection"
+        description: "The port answered the Radmin handshake with the fixed Radmin response header: a Radmin remote administration server is reachable."
+        remediation: "Restrict TCP port 4899 to the administrators' hosts with a firewall or a VPN, and use strong Radmin credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "handshake reply on port {{port}}: {{hs.response_hex}}"
+      stop: true

@@ -4425,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingate-siparator-detect-mock
 - ingate-siparator/ingate-siparator-detect
 
+## ingres-iigcd-detect-mock
+- ingres/ingres-iigcd-detect
+
 ## ingreslock-mock
 - ingreslock/ingreslock-backdoor
 
@@ -4572,6 +4575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iq-invision-oidtable-mock
 - iq-invision/oidtable-command-injection
+
+## irc-server-detect-mock
+- general/irc-server-detect
 
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
@@ -5188,6 +5194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kayako-mock
 - kayako/CVE-2004-1412
+
+## kazaa-morpheus-detect-mock
+- kazaa/kazaa-morpheus-detect
 
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
@@ -6715,6 +6724,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netscape-perf-mock
 - netscape-enterprise/netscape-perf-accessible
+
+## netstat-service-mock
+- general/netstat-service
 
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
@@ -8633,6 +8645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
+
+## radmin-detect-mock
+- radmin/radmin-detect
 
 ## raidenftpd-get-traversal-mock
 - raidenftpd/raidenftpd-get-traversal
@@ -10827,6 +10842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vpet-engine-mock
 - vpet-engine/vpet-engine-game-sqli
+
+## vqserver-admin-detect-mock
+- vqserver/vqserver-admin-detect
 
 ## vrealize-automation-detect-mock
 - vmware/vrealize-automation-detect

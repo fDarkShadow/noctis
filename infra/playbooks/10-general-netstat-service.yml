@@ -1,0 +1,10 @@
+---
+- name: "netstat-service — netstat service exposed"
+  hosts: netstat_service
+  gather_facts: false
+  vars:
+    cve_id: "netstat-service"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/netstat-service.yaml"
+  roles:
+    - common_docker
