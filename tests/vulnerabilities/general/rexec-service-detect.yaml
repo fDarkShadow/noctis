@@ -16,7 +16,7 @@ category: exposure
 severity: info
 confidence_base: 0.30
 tags: ["rexec", "rexecd", "r-services", "tcp", "detection"]
-services: [rexec]
+services: [rexec, exec]
 ports: [512]
 author: noctis
 version: "1.0.0"
@@ -50,7 +50,8 @@ steps:
     store_as: v
     code: |
       let b = if type_of(r.response) == "string" { r.response } else { "" };
-      #{ ok: b.contains("too long") || b.contains("Where are you?"), len: strlen(b) }
+      let hx = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      #{ ok: hx.starts_with("01") && (b.contains("too long") || b.contains("Where are you?")), len: strlen(b) }
 
   - id: report
     action: match
