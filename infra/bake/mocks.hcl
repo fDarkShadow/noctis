@@ -3088,6 +3088,7 @@ group "default" {
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
+    "sony-ipela-engine-camera-detect-mock",
     "sony-network-camera-default-credentials-mock",
     "sony-snc-http-detect-mock",
     "sophos-cyberoam-central-console-detect-mock",
@@ -3484,12 +3485,14 @@ group "default" {
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
+    "watchguard-firebox-web-detect-mock",
     "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
     "wd-mycloud-default-creds-mock",
+    "wd-mycloud-detect-mock",
     "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
@@ -3567,6 +3570,7 @@ group "default" {
     "webwasher-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
@@ -3860,6 +3864,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
     "xplode-search-xss-mock",
+    "xpolog-center-detect-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
@@ -31510,6 +31515,15 @@ target "sonos-status-topology-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sony-ipela-engine-camera-detect-mock" {
+  name       = "sony-ipela-engine-camera-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-ipela-engine-camera-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-ipela-engine-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sony-network-camera-default-credentials-mock" {
   name       = "sony-network-camera-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35055,6 +35069,15 @@ target "wanscam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "watchguard-firebox-web-detect-mock" {
+  name       = "watchguard-firebox-web-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watchguard-firebox-web-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watchguard-firebox-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "watson-lfi-mock" {
   name       = "watson-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35106,6 +35129,15 @@ target "wd-mycloud-default-creds-mock" {
   context    = "../docker/wd-mycloud-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-detect-mock" {
+  name       = "wd-mycloud-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35799,6 +35831,15 @@ target "wedgeos-ssgimages-mock" {
   context    = "../docker/wedgeos-ssgimages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wepresent-wipg-detect-mock" {
+  name       = "wepresent-wipg-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wepresent-wipg-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wepresent-wipg-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38432,6 +38473,15 @@ target "xplode-search-xss-mock" {
   context    = "../docker/xplode-search-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xplode-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xpolog-center-detect-mock" {
+  name       = "xpolog-center-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xpolog-center-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xpolog-center-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
