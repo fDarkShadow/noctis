@@ -1,0 +1,10 @@
+---
+- name: "limesurvey-detect — LimeSurvey detected"
+  hosts: lsd_detect
+  gather_facts: false
+  vars:
+    cve_id: "limesurvey-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/limesurvey/limesurvey-detect.yaml"
+  roles:
+    - common_docker
