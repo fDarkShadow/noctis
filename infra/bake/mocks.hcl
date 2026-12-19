@@ -2135,6 +2135,7 @@ group "default" {
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
+    "netasq-detect-mock",
     "netatalk-mock",
     "netautor-mock",
     "netbilling-2732-mock",
@@ -2269,6 +2270,7 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "obby-service-detect-mock",
     "obm-mock",
     "ocean12-membership-mock",
     "ocportal-mock",
@@ -23097,6 +23099,15 @@ target "netartmedia-websiteadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netasq-detect-mock" {
+  name       = "netasq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netasq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netasq-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netatalk-mock" {
   name       = "netatalk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24288,6 +24299,14 @@ target "nuuo-nvrmini2-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "obby-service-detect-mock" {
+  name       = "obby-service-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/obby-service-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/obby-service-detect-mock:${variant}"]
 }
 
 target "obm-mock" {

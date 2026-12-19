@@ -6566,6 +6566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
 
+## netasq-detect-mock
+- netasq/netasq-detect
+
 ## netatalk-mock
 - netatalk/CVE-2018-1160
 
@@ -6974,6 +6977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
+
+## obby-service-detect-mock
+- general/obby-service-detect
 
 ## obm-mock
 - obm/CVE-2011-5144

@@ -1,0 +1,95 @@
+# NETASQ IPS-Firewall administration service reachable
+#
+# NETASQ (Stormshield) IPS-Firewall appliances run a line-based administration service on TCP 1300 that the
+# management tools use. It answers numbered status lines of the form "<code> code=<hex> msg=...".
+#
+# Detection (QoD 70, read-only): send "VT-TEST" and require a reply starting with "200 code=<n> msg=", then send
+# "QUIT" and require a reply starting with "103 code=<n> msg=" and ending the message with "...". Nothing is changed
+# on the target.
+#
+# Ported from OpenVAS/Greenbone NASL netasq.nasl (GPL-2.0-only).
+uid: 6f63797f-d6a3-4a7b-bbc9-06e0ff81dc07
+name: "NETASQ IPS-Firewall administration service running"
+description: |
+  Detects the administration service of a NETASQ IPS-Firewall appliance on TCP 1300.
+
+  The test connects, sends the "VT-TEST" command and requires the "200 code=... msg=..." status line, then sends
+  "QUIT" and requires the "103 code=... msg=..." status line, whose message ends with an ellipsis. Both replies must match for the service to be
+  reported. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [netasq, stormshield, firewall, exposure]
+services: [netasq]
+ports: [1300]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL netasq.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: na
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-test
+    action: set_var
+    var_name: vt
+    var_value: {responded: false, response: ""}
+
+  - id: vt-test
+    action: tcp_send
+    handle: na
+    send: "VT-TEST\r\n"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: vt
+
+  - id: init-quit
+    action: set_var
+    var_name: qt
+    var_value: {responded: false, response: ""}
+
+  - id: quit
+    action: tcp_send
+    handle: na
+    send: "QUIT\r\n"
+    condition: "vt.responded == true && vt.response.starts_with(\"200 code=\")"
+    timeout_secs: 5
+    store_as: qt
+
+  - id: close
+    action: tcp_close
+    handle: na
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(vt.response) == "string" { vt.response } else { "" };
+      let b = if type_of(qt.response) == "string" { qt.response } else { "" };
+      #{ ok: ereg("^200 code=[0-9a-fA-F]+ msg=", a) && ereg("^103 code=[0-9a-fA-F]+ msg=.*[.][.][.]", b) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NETASQ IPS-Firewall administration service running"
+        description: "The port answered the VT-TEST and QUIT commands with the numbered status lines of the NETASQ administration protocol: a NETASQ IPS-Firewall management service is reachable."
+        remediation: "Restrict TCP port 1300 to the management hosts with a firewall rule or the appliance's administration access list."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "VT-TEST reply: {{vt.response}} QUIT reply: {{qt.response}}"
