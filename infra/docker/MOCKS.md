@@ -7287,6 +7287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
 
+## oracle-enterprise-manager-mock
+- oracle-enterprise-manager/oracle-enterprise-manager-console-detect
+
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
