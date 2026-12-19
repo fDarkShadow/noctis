@@ -926,8 +926,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
+- inn/CVE-2000-0360
+- leafnode/CVE-2002-1661
 - qpopper/CVE-2001-1046
 - softalk-mail-server/CVE-2008-4041
+- ssh-legacy/CVE-2000-0992
+- ssh-legacy/CVE-2001-0361
+- windows-nntp/CVE-2004-0574
 
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
