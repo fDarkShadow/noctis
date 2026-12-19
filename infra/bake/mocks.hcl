@@ -1203,6 +1203,7 @@ group "default" {
     "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "gnutella-servent-detect-mock",
     "gnutella-servent-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
@@ -14784,6 +14785,14 @@ target "gnew-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnew-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gnutella-servent-detect-mock" {
+  name       = "gnutella-servent-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnutella-servent-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnutella-servent-detect-mock:${variant}"]
 }
 
 target "gnutella-servent-mock" {

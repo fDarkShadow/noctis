@@ -1,0 +1,95 @@
+# Gnutella servent detection (TCP 6346, no CVE)
+#
+# A Gnutella servent (LimeWire, BearShare, Shareaza and others) listens on TCP 6346 and answers the Gnutella 0.4
+# connection handshake "GNUTELLA CONNECT/0.4" with "GNUTELLA OK". Servents also speak HTTP on the same port and
+# many name themselves in the response headers.
+#
+# Detection: (1) send "GNUTELLA CONNECT/0.4\r\n\r\n" and read the reply; a reply holding "GNUTELLA OK" is a
+# confirmed servent (QoD 70). (2) Otherwise send "GET / HTTP/1.0" and look for "Gnutella" or "BearShare" in the
+# response headers only (QoD 50: the service did not speak Gnutella 0.4, it might be a servent). A page body that
+# merely mentions Gnutella is not reported. Nothing is written or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gnutella_detect.nasl (GPL-2.0-only);
+# improvement: the HTTP fallback inspects the headers, not the page body.
+uid: e18abb1b-394b-4a62-9dab-3602cd1c6279
+name: "Gnutella servent detection"
+description: |
+  A Gnutella peer-to-peer file-sharing servent is listening on the TCP port.
+
+  This check performs the Gnutella 0.4 handshake and reports a servent when the reply holds "GNUTELLA OK". When the service does not answer the handshake, it sends an HTTP GET and reports a possible servent when the response headers name Gnutella or BearShare. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [gnutella, p2p, file-sharing, exposure, detection]
+services: [gnutella]
+ports: [6346]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-hs
+    action: set_var
+    var_name: hs
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ht
+    action: set_var
+    var_name: ht
+    var_value: {connected: false, banner: ""}
+
+  - id: handshake
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GNUTELLA CONNECT/0.4\r\n\r\n"
+    timeout_secs: 5
+    store_as: hs
+
+  - id: http
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\n\r\n"
+    timeout_secs: 5
+    store_as: ht
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(hs.banner) == "string" { hs.banner } else { "" };
+      let b = if type_of(ht.banner) == "string" { ht.banner } else { "" };
+      let proto = a.contains("GNUTELLA OK");
+      let cut = stridx(b, "\r\n\r\n");
+      let head = if cut >= 0 { substr(b, 0, cut - 1) } else { b };
+      let via_http = !proto && b.starts_with("HTTP/") && ereg("(Gnutella|BearShare)", head);
+      #{ proto: proto, http: via_http }
+
+  - id: report-proto
+    action: match
+    source: v.proto
+    pattern: "^true$"
+    condition: "v.proto"
+    on_match:
+      finding:
+        title: "Gnutella servent detection"
+        description: "The TCP service answered the Gnutella 0.4 handshake with GNUTELLA OK: a Gnutella peer-to-peer servent is reachable."
+        remediation: "Block peer-to-peer file sharing on the network and remove the Gnutella servent, or restrict its port to the hosts that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Handshake reply: {{hs.banner}}"
+      stop: true
+
+  - id: report-http
+    action: match
+    source: v.http
+    pattern: "^true$"
+    condition: "v.http"
+    on_match:
+      finding:
+        title: "Possible Gnutella servent detection"
+        description: "The service did not answer the Gnutella 0.4 handshake, but its HTTP response headers name Gnutella or BearShare: it might be a Gnutella servent."
+        remediation: "Block peer-to-peer file sharing on the network and remove the Gnutella servent, or restrict its port to the hosts that need it."
+        confidence_delta: 0.20
+        qod: 50
+        evidence: "HTTP reply: {{ht.banner}}"
+      stop: true
