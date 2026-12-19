@@ -4191,6 +4191,7 @@
   "zabbix/locales-extlang-code-injection.yaml": "9a9706c4c631bd40d21c4be5cff58ca99c9a6e7c3511ccb681b31df4e61002fb",
   "zabbix/popup-bitem-itemid-sqli.yaml": "1563918b798dedf1a56032ebc65ce7c814edfa31b164d14f356814678fd829c2",
   "zabbix/zabbix-guest-account-dashboard.yaml": "cfd2f4619da4b2eef019a8eaacbfc78e3a6a954a1b859d0cb1e9e5806a927e55",
+  "zabbix/zabbix-tcp-detect.yaml": "77597c075732f881a22140d4909ca1b29b526a9eb089df7a4733400a83bbe580",
   "zavio/CVE-2013-2567.yaml": "454f8416edf69c921b16061858429d7cd1f1ffb3b95b5af6ba77cb678d3aaef7",
   "zavio/zavio-ip-camera-default-credentials.yaml": "8224f8fb176f4c38aa8396c7d683db0f362efedb06559c0ca42ab43f3daaad5f",
   "zebra-printserver/zebra-printserver-default-credentials.yaml": "4907b9a06979abd1cdeacf08093c1a6c1087873fc8e976dbfeb0a46bb0ae73cc",

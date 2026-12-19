@@ -1,0 +1,75 @@
+# Zabbix server / agent service exposed (TCP 10050, 10051)
+#
+# Zabbix agents (10050) and servers/trappers (10051) speak a framed protocol whose replies start with the "ZBXD"
+# header. A reachable agent or server shows that monitoring infrastructure is exposed to the network.
+#
+# Detection (QoD 70, read-only): send the legacy agent request "ZBX_GET_HISTORY_LAST_ID"; newer versions ignore it,
+# so a second connection sends an "active checks" request for an arbitrary host name. Either reply must start with
+# "ZBXD". Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_zabbix_detect.nasl (GPL-2.0-only).
+uid: 9af2e854-6e62-42a3-90dc-f4b5762de63e
+name: "Zabbix server or agent service exposed"
+description: |
+  Zabbix agents (TCP 10050) and servers (TCP 10051) answer requests with a reply that starts with the "ZBXD" protocol header.
+  A reachable service shows that Zabbix monitoring infrastructure is accessible from the network.
+
+  The check sends a legacy agent request and, for newer versions, an active-checks request. Reading the "ZBXD" header from the reply identifies the service; nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [zabbix, monitoring, exposure, detection]
+services: [zabbix]
+ports: [10050, 10051]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.zabbix.com/documentation/current/en/manual/appendix/protocols/header_datalen"
+# Source: OpenVAS/Greenbone NASL gb_zabbix_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: legacy
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "5a42585f4745545f484953544f52595f4c4153545f4944"
+    timeout_secs: 5
+    store_as: zl
+
+  - id: legacy-report
+    action: match
+    source: zl.response_hex
+    pattern: '^5a425844'
+    condition: "zl.connected == true && type_of(zl.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Zabbix server or agent service exposed"
+        description: "The TCP service answered with a Zabbix protocol header, which shows that a Zabbix agent or server accepts requests from the network."
+        remediation: "Restrict the Zabbix agent (10050) and server (10051) ports to the Zabbix hosts that need them with a firewall or the Server/Allow settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Zabbix protocol header in the reply: {{zl.response_hex}}"
+      stop: true
+
+  - id: active
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "7b2272657175657374223a2261637469766520636865636b73222c22686f7374223a226e6f63746973227d"
+    timeout_secs: 5
+    store_as: za
+
+  - id: active-report
+    action: match
+    source: za.response_hex
+    pattern: '^5a425844'
+    condition: "za.connected == true && type_of(za.response_hex) == \"string\""
+    on_match:
+      finding:
+        title: "Zabbix server or agent service exposed"
+        description: "The TCP service answered with a Zabbix protocol header, which shows that a Zabbix agent or server accepts requests from the network."
+        remediation: "Restrict the Zabbix agent (10050) and server (10051) ports to the Zabbix hosts that need them with a firewall or the Server/Allow settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Zabbix protocol header in the reply: {{za.response_hex}}"
