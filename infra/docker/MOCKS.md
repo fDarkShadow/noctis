@@ -5831,6 +5831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-epo-console-mock
 - mcafee-epo/epo-console-detect
 
+## mcafee-intrushield-console-mock
+- mcafee-intrushield/mcafee-intrushield-console-detect
+
 ## mcafee-mycio-detect-mock
 - mcafee-mycio/mcafee-mycio-detect
 

@@ -1894,6 +1894,7 @@ group "default" {
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
+    "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -20893,6 +20894,15 @@ target "mcafee-epo-console-mock" {
   context    = "../docker/mcafee-epo-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcafee-epo-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-intrushield-console-mock" {
+  name       = "mcafee-intrushield-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-intrushield-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-intrushield-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
