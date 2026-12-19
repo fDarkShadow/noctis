@@ -24,7 +24,6 @@ category: exposure
 confidence_base: 0.30
 tags: [mdns, dns-sd, bonjour, avahi, udp, exposure, detection]
 services: [mdns]
-ports: [5353]
 author: noctis
 version: "1.0.0"
 references:
