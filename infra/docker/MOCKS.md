@@ -3907,6 +3907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
 
+## hidden-www-server-mock
+- general/hidden-www-server
+
 ## hikvision-36260-mock
 - hikvision/CVE-2021-36260
 

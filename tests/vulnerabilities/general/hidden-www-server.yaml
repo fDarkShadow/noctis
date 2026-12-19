@@ -1,0 +1,130 @@
+# Web server hiding its Server header (no CVE)
+#
+# A web server can omit the Server header from the reply to a normal GET while still revealing it in the reply to a
+# less common request (HEAD without a version, HTTP/1.0 or 1.1 HEAD, a bare HELP line). Hiding the header is a
+# hardening measure, so a server that still leaks its name on those requests defeats it.
+#
+# Detection (QoD 70, read-only): GET / HTTP/1.0 must succeed and carry no Server header; then HEAD / HTTP/1.0,
+# HEAD / HTTP/1.1 (with Host), HEAD / (no version) and HELP are sent one after the other, and the first reply carrying a
+# Server header is reported with its value. A server that already sends Server on the normal GET, or none at all, is
+# not reported.
+#
+# Ported from OpenVAS/Greenbone NASL www_server_name.nasl (GPL-2.0-only).
+uid: cd3997a1-b0a5-4607-89dc-d55724204d0b
+name: "Web server name disclosed despite a hidden Server header"
+description: |
+  Detects a web server that omits the Server header from a normal GET / reply but discloses it in the reply to a
+  different request.
+
+  The test first sends GET / and proceeds only when the reply has no Server header. It then sends HEAD / HTTP/1.0,
+  HEAD / HTTP/1.1, HEAD / without a protocol version and a bare HELP line, and reports the server when one of the
+  replies carries a Server header, quoting its value. Only short read-only requests are sent.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [http, server-banner, information-disclosure, hardening]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL www_server_name.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-n
+    action: set_var
+    var_name: n
+    var_value: {connected: false, banner: ""}
+
+  - id: normal
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 5
+    store_as: n
+
+  - id: init-gate
+    action: script
+    store_as: g
+    code: |
+      let b = if type_of(n.banner) == "string" { n.banner } else { "" };
+      #{ ok: n.connected == true && ereg("^HTTP/", b) && !ereg("(?im)^Server:[ \t]*[^ \t\r\n]", b) }
+
+  - id: init-head10
+    action: set_var
+    var_name: head10
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-head10
+    action: tcp_connect
+    port: "{{port}}"
+    send: "HEAD / HTTP/1.0\r\n\r\n"
+    timeout_secs: 5
+    condition: "g.ok"
+    store_as: head10
+
+  - id: init-head11
+    action: set_var
+    var_name: head11
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-head11
+    action: tcp_connect
+    port: "{{port}}"
+    send: "HEAD / HTTP/1.1\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 5
+    condition: "g.ok"
+    store_as: head11
+
+  - id: init-head09
+    action: set_var
+    var_name: head09
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-head09
+    action: tcp_connect
+    port: "{{port}}"
+    send: "HEAD / \r\n\r\n"
+    timeout_secs: 5
+    condition: "g.ok"
+    store_as: head09
+
+  - id: init-help
+    action: set_var
+    var_name: help
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-help
+    action: tcp_connect
+    port: "{{port}}"
+    send: "HELP\r\n\r\n"
+    timeout_secs: 5
+    condition: "g.ok"
+    store_as: help
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rs = [head10, head11, head09, help];
+      let server = "";
+      for r in rs {
+        let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+        let m = eregmatch("(?im)^Server:[ \t]*([^\r\n]*[^ \t\r\n])", b);
+        if server == "" && type_of(m) == "array" && m.len() > 1 { server = m[1]; }
+      }
+      #{ found: g.ok && server != "", server: server }
+
+  - id: finding
+    action: match
+    source: v.server
+    pattern: "."
+    condition: "v.found"
+    on_match:
+      finding:
+        title: "Web server name disclosed despite a hidden Server header"
+        description: "The server sends no Server header in the reply to a normal GET / request but reveals one in the reply to a different request, so hiding the header has no effect."
+        remediation: "Configure the web server to suppress or genericise the Server header for every kind of request, or place a reverse proxy that rewrites it in front."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header: {{v.server}}"
