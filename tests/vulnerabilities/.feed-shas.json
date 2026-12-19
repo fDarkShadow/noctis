@@ -2918,7 +2918,7 @@
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
   "prowiki/prowiki-id-xss.yaml": "bf0d5361b2b94763dccf46b2eda2e406dcdcae8186fdc96101927376d5a711cf",
   "prtg/login-errormsg-xss.yaml": "d790c329c57d4b9ba6ff80ff84e1ca009ff9a52eb3007c8dece3065d2a2f30ba",
-  "pruftechnik-vibnode/vibnode-detect.yaml": "dd5eea43e9c97c1e9318f2ab8a06f33dd8a94d78a587ecb76257911b5f84c7d0",
+  "pruftechnik-vibnode/vibnode-detect.yaml": "3613da1c036e7cd3a415e004b2f1659c68aa23064c38e4bdf2516a25800b83ed",
   "psnews/CVE-2004-1665.yaml": "462214f92328ca91acfa36d008648c6e37f2c23b9ca4016dee4e90a9b8e7303a",
   "psychoblogger/psychoblogger-shouts-sqli.yaml": "16b497a7bbd0ceccba47b20936ec581ef827f722b9ae1f11c978d9c9e1035ee3",
   "psychostats/CVE-2004-1417.yaml": "39eb78d245c925cde85087e088b7d914c421aa406a6a4670639c7b5c680b6079",

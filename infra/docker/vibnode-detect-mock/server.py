@@ -9,7 +9,6 @@ VIBDET_MODE
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit
 
 from mocklib import serve
 

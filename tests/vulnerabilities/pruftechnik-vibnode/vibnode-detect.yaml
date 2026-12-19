@@ -1,6 +1,6 @@
 # PRUFTECHNIK VIBNODE web interface detection — no CVE
 #
-# The VIBNODE condition-monitoring device protects its web interface with Basic authentication and
+# The VIBNODE vibration monitoring device protects its web interface with Basic authentication and
 # announces the realm "VibNode" in the challenge of the 401 reply.
 #
 # Detection (QoD 70, read-only): GET / must answer 401 with a WWW-Authenticate header for the Basic realm
@@ -54,7 +54,7 @@ steps:
       finding:
         title: "PRUFTECHNIK VIBNODE web interface detected"
         description: "The root page answered 401 with the Basic authentication realm VibNode, which identifies the PRUFTECHNIK VIBNODE web interface."
-        remediation: "Do not expose the VIBNODE web interface to untrusted networks; restrict access to the engineers who need it and change the default credentials."
+        remediation: "Do not expose the VIBNODE web interface to untrusted networks; restrict access to the engineers who need it."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET / returned 401 with a WWW-Authenticate challenge for the realm VibNode on port {{port}}"
