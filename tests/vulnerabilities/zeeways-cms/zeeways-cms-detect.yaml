@@ -78,7 +78,7 @@ steps:
       finding:
         title: "Zeeways CMS admin login detection"
         description: "/admin/index.php returned the Zeeways CMS admin login page, while a random absent path did not: the product is reachable."
-        remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the software up to date."
         confidence_delta: 0.40
         qod: 70
         evidence: "GET /admin/index.php returned HTTP 200 with the Zeeways CMS admin login markers; a random absent path did not"
