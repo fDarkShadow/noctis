@@ -9956,6 +9956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sun-cobalt-adaptive-firewall-exposed-mock
 - sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
+## sun-directory-server-detect-mock
+- sun-directory-server/sun-directory-server-detect
+
 ## sun-portal-4187-mock
 - sun-portal-server/CVE-2009-4187
 

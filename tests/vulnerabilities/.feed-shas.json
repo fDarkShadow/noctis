@@ -3442,6 +3442,7 @@
   "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "10106816ababbccc459902773534c077654645070aeb211991854942c598cc8e",
   "sun-cobalt/cobalt-web-admin-detect.yaml": "059246ef9b5fb5008309fc5898798ff74e3db8a41592f0a578f8caf2905bc48f",
   "sun-cobalt/sun-cobalt-adaptive-firewall-exposed.yaml": "4084c6e6bc26e2a93c80179ffe926ee5b5cd535a4da5b1596cae408c21205f4b",
+  "sun-directory-server/sun-directory-server-detect.yaml": "a785b7d183b143ab2b25ae5f825e48105a7dc58646ece78e0c390c1233d818db",
   "sun-portal-server/CVE-2009-4187.yaml": "a8801377e0e107e5e67eed84af6d1e03a3cf55b597ad20efaca88e53de56f688",
   "sunftp/CVE-2000-0856.yaml": "e6fba0d2744bb98d4f297e9979e13c150a3f1f5b1f330df65ba0110f9ae458b1",
   "sunftp/CVE-2001-0283.yaml": "41ada46c3e1767352ff0b405f5f2aeb1ecac4ae7c92bccdac48de33992d4c9c9",
