@@ -2719,6 +2719,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "podcast-generator-xss-mock",
+    "policyd-weight-detect-mock",
     "poll-it-mock",
     "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
@@ -28328,6 +28329,14 @@ target "podcast-generator-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/podcast-generator-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "policyd-weight-detect-mock" {
+  name       = "policyd-weight-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/policyd-weight-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/policyd-weight-detect-mock:${variant}"]
 }
 
 target "poll-it-mock" {
