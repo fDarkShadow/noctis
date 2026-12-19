@@ -3301,6 +3301,7 @@ group "default" {
     "terramaster-upload-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
+    "tetrinet-detect-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
     "textpattern-q-xss-mock",
@@ -33500,6 +33501,15 @@ target "testlink-sqli-mock" {
   context    = "../docker/testlink-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/testlink-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tetrinet-detect-mock" {
+  name       = "tetrinet-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tetrinet-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tetrinet-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
