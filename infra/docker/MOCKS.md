@@ -928,6 +928,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
 - exchange/CVE-2002-0698
+- helix-server/CVE-2003-0725
+- helix-server/CVE-2010-1317
+- helix-server/CVE-2010-4235
+- helix-server/CVE-2010-4596
+- helix-server/CVE-2012-0942
+- helix-server/helix-agentx-receive-overflow
 - inn/CVE-2000-0360
 - leafnode/CVE-2002-1661
 - qpopper/CVE-2001-1046
@@ -4183,7 +4189,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-security-headers-inventory
 
 ## http-server-banner-mock
+- apache-httpd/CVE-2004-0493
+- apache-httpd/CVE-2004-0748
+- apache-httpd/CVE-2008-2364
 - general/http-server-banner
+- myserver/CVE-2008-5160
 
 ## http-trace-mock
 - general/http-trace-enabled

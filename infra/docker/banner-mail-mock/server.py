@@ -5,7 +5,7 @@ Raw TCP (no HTTP): sends $MAIL_BANNER as the greeting and answers the few
 commands a probe may send with a refusal. Nothing else is modelled — the feeds
 only read the greeting.
 
-MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110) | nntp (TCP/119) | ssh (TCP/22) | smtp (TCP/25)
+MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110) | nntp (TCP/119) | ssh (TCP/22) | smtp (TCP/25) | rtsp (TCP/554)
 MAIL_BANNER  full greeting line, e.g. "* OK IMAP4 ready", "+OK POP3 ready", "200 NNTP ready" or "SSH-1.99-OpenSSH_3.1p1"
 MAIL_MODE    vuln | patched — only selects the default greeting.
 """
@@ -15,7 +15,7 @@ import threading
 
 PROTO = os.environ.get("MAIL_PROTO", "imap")
 MODE = os.environ.get("MAIL_MODE", "patched")
-PORT = int(os.environ.get("MAIL_PORT", {"pop3": "110", "nntp": "119", "ssh": "22", "smtp": "25"}.get(PROTO, "143")))
+PORT = int(os.environ.get("MAIL_PORT", {"pop3": "110", "nntp": "119", "ssh": "22", "smtp": "25", "rtsp": "554"}.get(PROTO, "143")))
 OK = {"pop3": "+OK", "nntp": "200", "smtp": "220"}.get(PROTO, "* OK")
 DEFAULT = {
     "vuln": OK + " Noctis banner mock ready (vulnerable build 1.0)",
@@ -28,6 +28,11 @@ def handle(conn):
     conn.settimeout(10)
     f = conn.makefile("rb")
     try:
+        if PROTO == "rtsp":
+            # no greeting: answer every request with an RTSP reply whose Server header is $MAIL_BANNER
+            f.readline(4096)
+            conn.sendall(("RTSP/1.0 200 OK\r\nCSeq: 1\r\nPublic: OPTIONS, DESCRIBE, SETUP, PLAY, TEARDOWN\r\nServer: " + BANNER + "\r\n\r\n").encode("latin-1"))
+            return
         conn.sendall((BANNER + "\r\n").encode("latin-1"))
         while True:
             raw = f.readline(4096)

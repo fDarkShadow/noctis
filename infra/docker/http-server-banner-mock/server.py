@@ -4,6 +4,7 @@
 HSB_MODE:
   vuln     answers every request with a Server: Apache/2.4.41 (Ubuntu) header
   patched  answers without a Server header
+HSB_SERVER  when set, every mode answers with this Server header value
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -11,6 +12,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("HSB_MODE", "patched")
+# HSB_SERVER: announce this exact Server header value (any mode), for version-banner feeds
+SERVER = os.environ.get("HSB_SERVER", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -21,12 +24,14 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def version_string(self):
+        if SERVER:
+            return SERVER
         return "Apache/2.4.41 (Ubuntu)" if MODE == "vuln" else ""
 
     def send_response(self, code, message=None):
         self.log_request(code)
         self.send_response_only(code, message)
-        if MODE == "vuln":
+        if MODE == "vuln" or SERVER:
             self.send_header("Server", self.version_string())
 
     def do_GET(self):

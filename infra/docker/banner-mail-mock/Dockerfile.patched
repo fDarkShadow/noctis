@@ -1,4 +1,4 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
 ENV MAIL_MODE=patched
-EXPOSE 22 25 110 119 143
+EXPOSE 22 25 110 119 143 554
