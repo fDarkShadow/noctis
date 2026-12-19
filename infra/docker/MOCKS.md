@@ -5065,7 +5065,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2021-34622
 - wordpress-wp-user-avatar/CVE-2021-34623
 - wordpress-wp-user-avatar/CVE-2021-34624
-- wordpress-wp-user-avatar/CVE-2022-45083
 - wordpress-wp-user-avatar/CVE-2022-4697
 - wordpress-wp-user-avatar/CVE-2022-4698
 - wordpress-wp-user-avatar/CVE-2022-47444
@@ -5074,6 +5073,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2023-23996
 - wordpress-wp-user-avatar/CVE-2023-41953
 - wordpress-wp-user-avatar/CVE-2023-41954
+- wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress/CVE-2014-6412
 - wordpress/CVE-2017-1001000
 - wordpress/CVE-2017-14722
