@@ -8,7 +8,7 @@
 # Detection (QoD 70, read-only): send one DNS SOA query (recursion desired) for 0.in-addr.arpa and, when that gives
 # nothing, for 127.in-addr.arpa. A reply is used when it is a response with the same ID and RCODE 0 whose first
 # SOA record (answer or authority section) names a primary name server. The name is reported unless it is
-# localhost, "invalid", or a name under arpa. Only DNS queries are sent.
+# localhost, "invalid", a name under arpa, or an IANA / AS112 name (what a resolver without local reverse zones returns). Only DNS queries are sent.
 #
 # Ported from OpenVAS/Greenbone NASL msdns-server-hostname-disclosure.nasl (GPL-2.0-only).
 uid: 96644e28-7d90-441c-a3a7-4ba7d41e8e47
@@ -126,7 +126,7 @@ steps:
             rr += 1;
           }
           let low = tolower(name);
-          if name != "" && strstr(low, "localhost") == "" && low != "invalid" && low != "arpa" && !ereg("arpa$", low) && ereg("^[a-z0-9]", low) { found = name; }
+          if name != "" && strstr(low, "localhost") == "" && low != "invalid" && low != "arpa" && !ereg("arpa$", low) && !ereg("(iana|icann)[.]org$", low) && strstr(low, "as112") == "" && strstr(low, ".") != "" && ereg("^[a-z0-9]", low) { found = name; }
         }
       }
       #{ ok: found != "", name: found }
