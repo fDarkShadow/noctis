@@ -1,0 +1,10 @@
+---
+- name: "intrusion-securenet-sensor-detect — Intrusion.com SecureNet sensor web interface detection"
+  hosts: sns_detect
+  gather_facts: false
+  vars:
+    cve_id: "intrusion-securenet-sensor-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intrusion-securenet/intrusion-securenet-sensor-detect.yaml"
+  roles:
+    - common_docker

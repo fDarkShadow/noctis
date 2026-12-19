@@ -4488,6 +4488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intrusion-securenet-provider-mock
 - intrusion-securenet/intrusion-securenet-provider-detect
 
+## intrusion-securenet-sensor-mock
+- intrusion-securenet/intrusion-securenet-sensor-detect
+
 ## inverseflow-mock
 - inverseflow/xss-ticketview
 
