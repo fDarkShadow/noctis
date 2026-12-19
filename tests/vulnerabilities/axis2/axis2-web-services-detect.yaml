@@ -111,9 +111,6 @@ steps:
       fn hit(r) {
         if type_of(r.status) != "i64" || r.status != 200 { return false; }
         let b = if type_of(r.body) == "string" { r.body } else { "" };
-        let h = if type_of(r.headers) == "map" { r.headers } else { #{} };
-        let www = if h.contains("www-authenticate") { h["www-authenticate"] } else { "" };
-        let srv = if h.contains("server") { h["server"] } else { "" };
         return b.contains("<title>Axis2: Services</title>") || b.contains("<title>List Services</title>");
       }
       #{ ok: (hit(r0) || hit(r1) || hit(r2) || hit(r3)) && ctl.status > 0 && !hit(ctl) }
@@ -127,7 +124,7 @@ steps:
       finding:
         title: "Apache Axis2 web services listing detection"
         description: "The Axis2 services listing page was served, while a random absent path did not return it: Apache Axis2 is reachable and publishes its deployed web services."
-        remediation: "Disable the Axis2 services listing page (disableREST / hide the listServices servlet) and restrict the Axis2 web application to the clients that need it."
+        remediation: "Remove the Axis2 web application or restrict access to its services listing page to trusted networks and the clients that need it."
         confidence_delta: 0.40
         qod: 70
         evidence: "The Axis2 services listing page was returned (title Axis2: Services / List Services)"
