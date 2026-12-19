@@ -1,0 +1,10 @@
+---
+- name: "comfortable-mexican-sofa-detect — ComfortableMexicanSofa CMS Engine detected"
+  hosts: comfydet_detect
+  gather_facts: false
+  vars:
+    cve_id: "comfortable-mexican-sofa-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/comfortable-mexican-sofa/comfortable-mexican-sofa-detect.yaml"
+  roles:
+    - common_docker
