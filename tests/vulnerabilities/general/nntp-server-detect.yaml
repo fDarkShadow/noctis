@@ -1,0 +1,70 @@
+# NNTP (Usenet news) server reachable
+#
+# An NNTP server greets every client with a status line: "200" or "201" (posting allowed / not allowed) followed by
+# the server software name, or "100" with a list of commands. A reachable news server discloses its software and
+# should only be exposed to the clients it serves.
+#
+# Detection (QoD 70, read-only): connect and read the greeting; require a "200 " or "201 " line naming NNTP or NNRP,
+# or a "100 " line naming "commands". Nothing is sent to the server.
+#
+# Ported from OpenVAS/Greenbone NASL nntpserver_detect.nasl (GPL-2.0-only).
+uid: e85dfa52-354a-49c3-a9ed-c1eb35115e35
+name: "NNTP server running"
+description: |
+  Detects an NNTP (Usenet news) server and reports its greeting banner.
+
+  The test connects to the port, reads the greeting line and reports the service when it is a 200 or 201 status line
+  naming NNTP or NNRP, or a 100 line naming the available commands. Nothing is sent, written or changed on the
+  target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [nntp, news, usenet, banner, exposure]
+services: [nntp]
+ports: [119]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL nntpserver_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: open
+    action: tcp_open
+    handle: nntp
+    port: "{{port}}"
+    tls: false
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: close
+    action: tcp_close
+    handle: nntp
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      let line = split(b, "\n")[0];
+      #{ ok: ereg("^20[01] .*(NNTP|NNRP)", line) || ereg("^100 .*commands", line), line: line }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NNTP server running"
+        description: "The port greeted with an NNTP status line: an NNTP (Usenet news) server is reachable and discloses its banner."
+        remediation: "Restrict TCP port 119 to the clients that need it, with a firewall or the server's access settings."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "NNTP banner on port {{port}}: {{v.line}}"

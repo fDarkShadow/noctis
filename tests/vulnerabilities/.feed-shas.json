@@ -1270,6 +1270,7 @@
   "general/mqtt-detect.yaml": "9bbd1130f81a1d7dfcb08cb54a2aa53e9092546e3e4d72d3d2e65ecfb20b5e48",
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
   "general/nfs-world-readable-export.yaml": "94ea87f9bf1eb31b0c29d630e6e9584e6d928b5de22f66ec785dded250b13c05",
+  "general/nntp-server-detect.yaml": "6e11926c806bb95d0e509df9a792c6c3d975c97e124a8ddc410fe77aba996d85",
   "general/ntp-monlist.yaml": "afc76feabcf801d493678dc3a8b2e86a2dbc441797a457f614e8380f6d1bd913",
   "general/pagespeed-admin-pages.yaml": "06595db0e1aca511b42042b485628324724bbfe12fc92d2217c8883bb039951f",
   "general/pcanywhere-data-tcp.yaml": "c918799e781b16398ee7d687617201f343d04a05f7ceeed300552d4d1d1e575f",

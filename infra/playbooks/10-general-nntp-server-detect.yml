@@ -1,0 +1,10 @@
+---
+- name: "nntp-server-detect — NNTP server running"
+  hosts: nntp_detect
+  gather_facts: false
+  vars:
+    cve_id: "nntp-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/nntp-server-detect.yaml"
+  roles:
+    - common_docker
