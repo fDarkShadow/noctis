@@ -5,7 +5,7 @@
 #
 # Detection (QoD 70, read-only): send the same 512-byte TDS 4.2 login frame as sybase-ase-sa-blank-password (user and
 # password "noctis", both lengths 6) followed by the 71-byte language packet and read the first reply. The service is
-# reported when the reply contains "Login failed". No valid credential is used and no query is run.
+# reported when the reply contains "Login failed." (the period tells it from the "Login failed for user" text of SQL Server). No valid credential is used and no query is run.
 #
 # Ported from OpenVAS/Greenbone NASL gb_sybase_tcp_listen_detect.nasl (GPL-2.0-only), frames built from its
 # sybase_func.inc include.
@@ -63,7 +63,7 @@ steps:
     condition: "conn.connected == true"
     store_as: v
     code: |
-      #{ ok: type_of(r.response) == "string" && strstr(r.response, "Login failed") != "" }
+      #{ ok: type_of(r.response) == "string" && strstr(r.response, "Login failed.") != "" }
 
   - id: report
     action: match
