@@ -3608,6 +3608,7 @@ group "default" {
     "wing-ftp-web-detect-mock",
     "winmail-server-mock",
     "winsatan-ftp-mock",
+    "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
     "wodwebserver-mock",
@@ -36182,6 +36183,15 @@ target "winsatan-ftp-mock" {
   context    = "../docker/winsatan-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winsatan-ftp-mock:${variant}"]
+}
+
+target "wisegiga-nas-detect-mock" {
+  name       = "wisegiga-nas-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisegiga-nas-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisegiga-nas-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "wisegiga-nas-mock" {

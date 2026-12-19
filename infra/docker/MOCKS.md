@@ -11107,6 +11107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login
 
+## wisegiga-nas-detect-mock
+- wisegiga-nas/wisegiga-nas-detect
+
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
 
