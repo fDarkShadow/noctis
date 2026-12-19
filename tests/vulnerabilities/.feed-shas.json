@@ -3478,6 +3478,7 @@
   "telepark-wiki/CVE-2009-4088.yaml": "7cc17f1371a6c4c08dcde183fd72d5b85e08ddfaf5fcc87507d4d8461857c8b2",
   "telerik-report/CVE-2024-4358.yaml": "7358fab708e1f28517fd4846bb6956c71ff4543712f1f0730e6d46c2a9ccd706",
   "teles/teles-voip-default-credentials.yaml": "1d2c6ef860e08ae25cc892ae337a634e0daf6a7b82e93421a5a615e90d82787e",
+  "telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-detect.yaml": "adb07a410d99358fce6174f14f081a0d29a0ab9e3b92342c5c90876415d2a5ce",
   "telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure.yaml": "39d487ceb94861c57e7eb0731312311933e3f84a419b368892d43c26b9bfbc49",
   "telestar/CVE-2019-13473.yaml": "83460d236951b146713d35145871b3e61745fc30d717789bd3c5ae324d189851",
   "telestar/CVE-2019-13474.yaml": "95326d3c66e6d8fb7801214b7dfc0dcb8bfa05fb97117810d7ddfc0da09bc4be",
