@@ -11916,6 +11916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
 
+## yealink-ip-phone-detect-mock
+- yealink/yealink-ip-phone-detect
+
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
 

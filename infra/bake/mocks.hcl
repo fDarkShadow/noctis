@@ -3875,6 +3875,7 @@ group "default" {
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
+    "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
     "yii2-mock",
@@ -38568,6 +38569,15 @@ target "yaws-4495-mock" {
   context    = "../docker/yaws-4495-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yaws-4495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-ip-phone-detect-mock" {
+  name       = "yealink-ip-phone-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-ip-phone-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-ip-phone-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
