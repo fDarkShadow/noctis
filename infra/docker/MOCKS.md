@@ -9909,6 +9909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-photo-station-detect-mock
 - synology/synology-photo-station-detect
 
+## synology-srm-http-detect-mock
+- synology/synology-srm-http-detect
+
 ## syntax-desktop-mock
 - syntax-desktop/CVE-2009-0448
 
