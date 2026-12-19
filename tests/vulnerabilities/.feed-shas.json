@@ -2555,6 +2555,7 @@
   "oracle-ats/oracle-application-testing-suite-detect.yaml": "f0ef4ea79babddc29b216f049401f03f583a574388cb7adbaac8a4dfe4c87986",
   "oracle-ats/oracle-ats-auth-bypass-upload.yaml": "34e07e7a00fa596721bb01a048ecda4ac7bde880b93b95332e75f01b16598716",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",
+  "oracle-enterprise-manager/oracle-enterprise-manager-console-detect.yaml": "27955771d794fe2930ea4a64a8c42ae6c4e083752453fcfa08fd11747073791f",
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
   "oracle-http-server/oracle-http-server-expect-header-xss.yaml": "ed18373ef5feaa50b0ef0f80eedabfa35d734c1331dda0a9f5bb536c6ca24386",
   "oracle-identity-management/oracle-idm-forgotpassword-xss.yaml": "9938d273d279bbd7dd357c5c7c05442a92100dc85df03824030e6d3d84bbd8b8",

@@ -2369,6 +2369,7 @@ group "default" {
     "oracle-application-testing-suite-detect-mock",
     "oracle-ats-mock",
     "oracle-ebs-mock",
+    "oracle-enterprise-manager-mock",
     "oracle-forms-mock",
     "oracle-http-server-expect-header-xss-mock",
     "oracle-idm-forgotpassword-mock",
@@ -25156,6 +25157,15 @@ target "oracle-ebs-mock" {
   context    = "../docker/oracle-ebs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-ebs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-enterprise-manager-mock" {
+  name       = "oracle-enterprise-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-enterprise-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-enterprise-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
