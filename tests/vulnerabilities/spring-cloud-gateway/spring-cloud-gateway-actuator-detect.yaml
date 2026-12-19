@@ -2,7 +2,7 @@
 #
 # Spring Cloud Gateway lists its configured routes (predicates, filters, order) at /actuator/gateway/routes when the gateway actuator endpoint is reachable.
 #
-# Detection (QoD 70, read-only): GET /actuator/gateway/routes must return HTTP 200 with "[{"predicate":" and ""filters":" and ""order":". Control: a random absent path must
+# Detection (QoD 70, read-only): GET /actuator/gateway/routes must return HTTP 200 with the JSON keys predicate, filters and order. Control: a random absent path must
 # not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
 # GET requests.
 #
@@ -13,7 +13,7 @@ name: "Spring Cloud Gateway actuator routes endpoint detection"
 description: |
   Detects VMware Spring Cloud Gateway through its gateway actuator routes endpoint.
 
-  This check requests /actuator/gateway/routes and reports the product when the reply is HTTP 200 and carries "[{"predicate":" and ""filters":" and ""order":", while a request
+  This check requests /actuator/gateway/routes and reports the product when the reply is HTTP 200 and carries the JSON keys predicate, filters and order, while a request
   for a random absent path does not. Nothing is written or changed on the target.
 cves: []
 severity: info
