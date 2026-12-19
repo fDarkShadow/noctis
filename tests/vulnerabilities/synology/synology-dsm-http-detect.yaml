@@ -1,0 +1,85 @@
+# Synology DiskStation Manager (DSM) web interface detection (no CVE)
+#
+# Synology NAS devices run DiskStation Manager (DSM), whose login desktop is served by the web interface without authentication.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with a Synology DiskStation title/branding marker and a DSM desktop marker (SYNO.SDS.Session, SYNO.Core.Desktop or the product description meta tag). Control: a random absent path must
+# not carry the first marker (a server answering every path with the page is not reported). Nothing is sent but two
+# GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL 2018/gb_synology_dsm_http_detect.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and an absent-path control request.
+uid: 4470b68f-80a7-4535-80e6-3045119e4d5c
+name: "Synology DiskStation Manager (DSM) web interface detection"
+description: |
+  Detects a Synology NAS running DiskStation Manager (DSM) or VirtualDSM by the page of its web desktop.
+
+  This check requests / and reports the product when the reply is HTTP 200 and carries a Synology DiskStation branding marker and a DSM desktop marker, while a request
+  for a random absent path does not. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["synology", "dsm", "diskstation", "nas", "detection", "exposure"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: r.status == 200 && (b.contains("Synology DiskStation") || b.contains("Synology&nbsp;DiskStation") || (b.contains("synology.com") && (b.contains("content=\"DiskStation") || b.contains("synoSDSjslib/")))) && (b.contains("SYNO.SDS.Session") || b.contains("SYNO.Core.Desktop") || b.contains("content=\"VirtualDSM provides a full-featured") || b.contains("content=\"Synology NAS provides a full-featured") || b.contains("content=\"DiskStation provides a full-featured")) && ctl.status > 0 && !(c.contains("DiskStation")) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Synology DiskStation Manager (DSM) web interface detection"
+        description: "/ returned the Synology DiskStation Manager page, while a random absent path did not: the product is reachable."
+        remediation: "Do not expose the DiskStation Manager interface to untrusted networks and keep DSM up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with the Synology DiskStation Manager markers; a random absent path did not"
+      stop: true

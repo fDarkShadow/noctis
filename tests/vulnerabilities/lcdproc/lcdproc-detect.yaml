@@ -1,0 +1,82 @@
+# LCDproc server (LCDd) reachable
+#
+# LCDd is the display server of LCDproc, which drives LCD/VFD panels and shows system information. It listens on
+# TCP 13666 and has no authentication, so any client that can reach the port can read the display state and
+# change what is shown.
+#
+# Detection (QoD 70, read-only): send "hello" and require a reply starting with "connect LCDproc <version>
+# protocol ...". The version and the display geometry are read from that greeting. Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL lcdproc_detect.nasl (GPL-2.0-only).
+uid: 4c5bc9b1-c508-42c8-853c-16c00aec04a4
+name: "LCDproc server (LCDd) running"
+description: |
+  Detects an LCDproc display server (LCDd) listening on TCP 13666.
+
+  The test connects, sends the protocol greeting "hello" and reports the service when the reply is the server's
+  "connect LCDproc <version> protocol <version> lcd ..." line, which also gives the LCDproc version. Nothing is
+  written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [lcdproc, lcdd, display, exposure]
+services: [lcdproc]
+ports: [13666]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL lcdproc_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: lcd
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: hello
+    action: tcp_send
+    handle: lcd
+    send: "hello\n"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: lcd
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(reply.response) == "string" { reply.response } else { "" };
+      let m = eregmatch("connect LCDproc ([0-9][0-9A-Za-z.+~-]*) protocol", r);
+      #{ ok: reply.responded == true && m.len() > 1, version: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "LCDproc server (LCDd) running"
+        description: "The port answered the greeting \"hello\" with an LCDproc \"connect LCDproc\" line: an LCDproc display server is reachable. The protocol has no authentication."
+        remediation: "Set Bind=127.0.0.1 in the [server] section of LCDd.conf or restrict TCP port 13666 with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "LCDproc version {{v.version}} on port {{port}}: {{reply.response}}"

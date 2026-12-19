@@ -1,0 +1,10 @@
+---
+- name: "tcpbx-detect — tcPbX VoIP web interface detection"
+  hosts: tcpbx_detect
+  gather_facts: false
+  vars:
+    cve_id: "tcpbx-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tcpbx/tcpbx-detect.yaml"
+  roles:
+    - common_docker
