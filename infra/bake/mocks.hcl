@@ -2903,6 +2903,7 @@ group "default" {
     "rstatd-mock",
     "rsync-detect-mock",
     "rsync-mock",
+    "rtsp-detect-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
     "ruby-webrick-mock",
@@ -29961,6 +29962,15 @@ target "rsync-mock" {
   context    = "../docker/rsync-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsync-mock:${variant}"]
+}
+
+target "rtsp-detect-mock" {
+  name       = "rtsp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rtsp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rtsp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "rtwebalbum-mock" {
