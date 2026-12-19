@@ -1,0 +1,127 @@
+# Packeteer / Blue Coat PacketShaper web interface version — no CVE
+#
+# The PacketShaper (Packeteer) management interface authenticates with a CHAP-style login: login.htm embeds a
+# 32-hex challenge and a chapID; the client answers with MD5(chr(chapID) + password + challenge bytes) on /Login and
+# receives a PSpcV310 session cookie. Once logged in, info.htm lists the software version through a makeState call.
+#
+# Detection (QoD 70, authenticated, read-only): with the credentials supplied on the scan request, GET /login.htm
+# (it must carry the challenge and chapID), answer the challenge on /Login, then GET /info.htm with the session cookie
+# and read the "Software Version" entry.
+#
+# Ported from OpenVAS/Greenbone NASLs packeteer_web_login.nasl and packeteer_web_version.nasl (GPL-2.0-only).
+# Differences: the login and the version read are one self-contained feed, the product gate is the challenge page
+# itself, and the feed is skipped when the scan request carries no credentials.
+uid: 1ef8c8a9-7da8-4514-87b4-b912bdccf4d6
+name: "Packeteer PacketShaper web interface version"
+description: |
+  A Packeteer (Blue Coat) PacketShaper management web interface is reachable and its software version can be read
+  with the supplied credentials. The interface answers a CHAP-style challenge on its login page, and the version is
+  listed on its information page once logged in.
+
+  The test requests /login.htm, computes the challenge response from the supplied credentials, logs in on /Login and
+  reads the "Software Version" entry of /info.htm with the session cookie it receives. It reports the version when
+  all steps succeed. It only runs when the scan request carries credentials, and it writes nothing on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+requires_credentials: true
+tags: [packeteer, packetshaper, bluecoat, version, authenticated, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-lp
+    action: set_var
+    var_name: lp
+    var_value: {status: 0, body: ""}
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    path: "/login.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: lp
+
+  - id: chap
+    action: script
+    store_as: chap
+    code: |
+      let b = if type_of(lp.body) == "string" { lp.body } else { "" };
+      let m = eregmatch("(?s)challenge *= *\"([0-9A-Fa-f]{32})\".{1,80}chapID *= *\"([0-9]*)\"", b);
+      if lp.status == 200 && m.len() > 2 && m[2] != "" {
+        let id = int(m[2]);
+        let resp = md5_hex(p8(id) + hexstr(cred_password) + tolower(m[1]));
+        #{ ok: true, challenge: m[1], id: m[2], response: resp, user: if cred_username.len() > 0 { cred_username } else { "" } }
+      } else {
+        #{ ok: false, challenge: "", id: "", response: "", user: "" }
+      }
+
+  - id: login
+    action: http_request
+    method: GET
+    path: "/Login?LOGIN.CHALLENGE={{chap.challenge}}&LOGIN.CHAPID={{chap.id}}&LOGIN.RESPONSE={{chap.response}}&LOGIN.USERNAME={{chap.user}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "chap.ok"
+    store_as: login
+
+  - id: session
+    action: script
+    store_as: sess
+    code: |
+      let sc = if "set-cookie" in login.headers { login.headers["set-cookie"] } else { "" };
+      let m = eregmatch("PSpcV310=[0-9a-f]{32}", sc);
+      #{ cookie: if m.len() > 0 { m[0] } else { "" } }
+
+  - id: info
+    action: http_request
+    method: GET
+    path: "/info.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'sess.cookie != ""'
+    headers:
+      Cookie: "{{sess.cookie}}"
+    store_as: info
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let b = if type_of(info.body) == "string" { info.body } else { "" };
+      let m = eregmatch("makeState\\(\"Software(.nbsp.| )Version:\", *\"([0-9A-Za-z.]+)", b);
+      #{ ok: info.status == 200 && sess.cookie != "" && m.len() > 2, v: if m.len() > 2 { m[2] } else { "unknown" } }
+
+  - id: report
+    action: match
+    source: ver.ok
+    pattern: "^true$"
+    condition: "ver.ok"
+    on_match:
+      finding:
+        title: "Packeteer PacketShaper web interface version {{ver.v}}"
+        description: "The Packeteer PacketShaper web interface accepted the supplied credentials and reports software version {{ver.v}}."
+        remediation: "Restrict access to the PacketShaper management interface to administration networks and keep the software updated."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "info.htm on port {{port}} lists Software Version {{ver.v}}"
+      stop: true
