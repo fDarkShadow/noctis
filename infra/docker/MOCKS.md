@@ -9311,6 +9311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## slp-tcp-detect-mock
 - general/slp-tcp-detect
 
+## slp-udp-detect-mock
+- general/slp-udp-detect
+
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
 
@@ -9501,6 +9504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonos-status-topology-disclosure-mock
 - sonos/sonos-status-topology-disclosure
+
+## sony-ipela-engine-camera-detect-mock
+- sony/sony-ipela-engine-camera-detect
 
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
@@ -10562,6 +10568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viart-shop-mock
 - viart-shop/sips-response-rce
 
+## vibnode-detect-mock
+- pruftechnik-vibnode/vibnode-detect
+
 ## vicftps-mock
 - vicftps/vicftps-ftp-dir-traversal
 
@@ -10747,6 +10756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-mycloud-default-creds-mock
 - wd-mycloud/wd-mycloud-default-credentials
+
+## wd-mycloud-detect-mock
+- wd-mycloud/wd-mycloud-detect
 
 ## wd-mycloud-dropbox-4163-mock
 - wd-mycloud/wd-mycloud-dropbox-rce
@@ -11070,6 +11082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## wing-ftp-web-detect-mock
+- wing-ftp/wing-ftp-web-detect
 
 ## winmail-server-mock
 - winmail-server/winmail-chgpwd-error-disclosure
@@ -11871,6 +11886,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xplode-search-xss-mock
 - xplode/xplode-module-wrapper-search-xss
+
+## xpolog-center-detect-mock
+- xpolog/xpolog-center-detect
 
 ## xrms-mock
 - xrms/CVE-2008-3664
