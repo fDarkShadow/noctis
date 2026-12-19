@@ -10132,6 +10132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## testlink-sqli-mock
 - testlink/testlink-projectnodes-sqli
 
+## tetrinet-detect-mock
+- tetrinet/tetrinet-detect
+
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 

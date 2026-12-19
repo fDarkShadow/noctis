@@ -1,0 +1,81 @@
+# TetriNET game server reachable
+#
+# TetriNET servers (tetrinet, tetrinetx, gtetrinet-compatible daemons) host the multiplayer falling-block game on
+# TCP 31457. The protocol has no authentication: any client can register a player name and join the lobby.
+#
+# Detection (QoD 70, read-only): send the protocol's initial client login frame (a fixed, pre-encoded login string
+# as sent by public clients) and require a reply that starts with the "winlist" message the server sends
+# right after accepting a client. The connection is closed right after the first reply.
+#
+# Ported from OpenVAS/Greenbone NASL tetrinet_detect.nasl (GPL-2.0-only).
+uid: 897d9641-c54e-4295-aed6-e6af631ad593
+name: "TetriNET game server running"
+description: |
+  Detects a TetriNET multiplayer game server listening on TCP 31457.
+
+  The test connects, sends the fixed initial login frame of the TetriNET protocol and reports the service when the
+  server answers with its "winlist" message (the high-score list every TetriNET server sends to a new client).
+  Nothing is written or changed on the target and the connection is closed right after the first reply.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [tetrinet, game, exposure]
+services: [tetrinet]
+ports: [31457]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL tetrinet_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false}
+
+  - id: open
+    action: tcp_open
+    handle: tet
+    port: "{{port}}"
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response: ""}
+
+  - id: login
+    action: tcp_send
+    handle: tet
+    send_hex: "30303436394632434141323241373246394243383044423345373636453732383643393638453842384646323132ff"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: tet
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let r = if type_of(reply.response) == "string" { reply.response } else { "" };
+      #{ ok: reply.responded == true && ereg("^winlist ?", r) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TetriNET game server running"
+        description: "The port answered the TetriNET login frame with a \"winlist\" message: a TetriNET game server is reachable. The protocol has no authentication."
+        remediation: "Restrict TCP port 31457 with a firewall to the players who need it, or stop the game server if it is not intended to run."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TetriNET server on port {{port}} answered: {{reply.response}}"

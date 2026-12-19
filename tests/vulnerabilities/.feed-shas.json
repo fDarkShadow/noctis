@@ -3507,6 +3507,7 @@
   "terramaster/terramaster-tos-nasips-info-disclosure.yaml": "05dbffdc9ab4a59392856dae8f49cc5e25e3ff5a8271227e8f43e980dc345560",
   "testlink/CVE-2018-7668.yaml": "abd13a7252ae5a32bf62fb73b75a9ac43ebed0e88cef179001c02408dca95966",
   "testlink/testlink-projectnodes-sqli.yaml": "33493ae0f0a4003e0f76538d25a8329ba01c25cd1ec48acf57438551e12891c9",
+  "tetrinet/tetrinet-detect.yaml": "59a5b017547e586d5813b4b27b91ad2467063b0e877b92b9ab8a7e90dc5acbd9",
   "textor-listrec/CVE-2001-0997.yaml": "9fc941149afb984482e27332ee50d1ec9f409d9c9322c8f292a8f295902c249c",
   "textpattern/CVE-2014-4737.yaml": "9f862bff49d491560f49ee3285b9995014b8708cbc9367a8807bb7b920ca7d37",
   "textpattern/textpattern-q-parameter-xss.yaml": "b2cfe469f92af3a333f1018a1a7b2bec773a6707f20b28d19dbd8ad0b42008bd",
