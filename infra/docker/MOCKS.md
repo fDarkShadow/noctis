@@ -9576,6 +9576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smtp-mock
 - general/smtp-open-relay
 
+## smtp-starttls-detect-mock
+- general/smtp-starttls-detect
+
 ## smtp-starttls-mock
 - smtp-starttls/smtp-starttls-plaintext-injection
 

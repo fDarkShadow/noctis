@@ -1,0 +1,74 @@
+# SMTP server supports STARTTLS
+#
+# An SMTP server that implements RFC 3207 answers "STARTTLS" with a 220 reply ("Ready to start TLS") and then expects a
+# TLS handshake on the same connection. Clients and scanners use this to tell the mail services that can be protected
+# from those that only offer cleartext.
+#
+# Detection (QoD 70, read-only): read the 220 greeting, send "EHLO", require a 250 reply, send "STARTTLS" and require a
+# 220 reply. The connection is closed right after (QUIT); no TLS handshake is started and no mail is sent.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_smtp.nasl (GPL-2.0-only); improvement: the greeting and the EHLO
+# reply must be real SMTP replies, so a service answering 220 to every line is not reported.
+uid: bf95b183-6003-46d5-b4ac-fbeb46b26850
+name: "SMTP server supports STARTTLS"
+description: |
+  Detects an SMTP server that supports upgrading the connection to TLS with the STARTTLS command.
+
+  The test connects, reads the greeting, sends EHLO and then one STARTTLS command. It reports the service when the
+  greeting is a 220 line, the EHLO reply is a 250 line and the STARTTLS reply is a 220 line. The connection is closed
+  with QUIT without starting a TLS handshake. No mail is sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [smtp, mail, starttls, tls, exposure]
+services: [smtp]
+ports: [25, 587]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc3207"
+  - "OpenVAS/Greenbone NASL gb_starttls_smtp.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-smtp
+    action: set_var
+    var_name: smtp
+    var_value: {connected: false, banner: "", responses: []}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "EHLO noctis.local"
+      - "STARTTLS"
+      - "QUIT"
+    store_as: smtp
+
+  - id: judge
+    action: script
+    condition: "smtp.connected == true"
+    store_as: v
+    code: |
+      let banner = if type_of(smtp.banner) == "string" { smtp.banner } else { "" };
+      let ehlo = if smtp.responses.len() > 0 { smtp.responses[0] } else { "" };
+      let tls = if smtp.responses.len() > 1 { smtp.responses[1] } else { "" };
+      let line = egrep("^220[ -]", tls);
+      #{ ok: ereg("^220[ -]", banner) && ereg("^250[ -]", ehlo) && line != "", line: chomp(line) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "SMTP server supports STARTTLS"
+        description: "The SMTP server answered the STARTTLS command with a 220 reply: connections can be upgraded to TLS."
+        remediation: "No action needed for the capability itself; require STARTTLS for authentication and relay, or offer implicit TLS on port 465."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "STARTTLS reply on port {{port}}: {{v.line}}"
