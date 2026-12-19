@@ -12,7 +12,7 @@
 uid: 101a96f2-a51f-469c-ae5b-41d0008a2004
 name: "CUPS before 1.4.4 texttops, cache file and authentication flaws (CVE-2010-0542, CVE-2010-2431, CVE-2010-2432, vulnerable version)"
 description: |
-  CUPS before 1.4.4 does not check the return values of calloc in the texttops filter (denial of service or possible code execution through a crafted file, CVE-2010-0542), follows symlinks when opening its cache files (CVE-2010-2431), and mishandles a demand for authorization in cupsDoAuthentication when GSSAPI is omitted (CVE-2010-2432). The feed requests the CUPS web interface home page (port 631 and any HTTP port) with one read-only GET, reads the CUPS version it announces and reports it when it falls in the affected range (before 1.4.4). Nothing is exploited.
+  CUPS before 1.4.4 does not check the return values of calloc in the texttops filter (denial of service or possible code execution through a crafted file, CVE-2010-0542), follows symlinks when opening its cache files (CVE-2010-2431), and mishandles a demand for authorization in cupsDoAuthentication when GSSAPI is omitted (CVE-2010-2432). Only the first one is plausibly reachable remotely: CVE-2010-2431 needs local access (lp group) and CVE-2010-2432 affects the client library, so the finding reflects the announced version, not proof that each flaw is reachable. The feed requests the CUPS web interface home page (port 631 and any HTTP port) with one read-only GET, reads the CUPS version it announces and reports it when it falls in the affected range (before 1.4.4). Nothing is exploited.
 category: rce
 cves: [CVE-2010-0542, CVE-2010-2431, CVE-2010-2432]
 cvss: 6.8

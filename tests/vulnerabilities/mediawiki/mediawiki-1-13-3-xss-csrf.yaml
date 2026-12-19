@@ -116,7 +116,7 @@ steps:
       finding:
         title: "MediaWiki announces a version affected by cross-site scripting and CSRF flaws fixed in December 2008"
         description: "The MediaWiki Special:Version page announces a version before 1.6.11, or 1.12.x before 1.12.2, or 1.13.x before 1.13.3, affected by cross-site scripting and CSRF flaws."
-        remediation: "Upgrade MediaWiki to 1.13.3, 1.12.2 or 1.6.11 (or later) or later."
+        remediation: "Upgrade MediaWiki to 1.13.3, 1.12.2 or 1.6.11 or later."
         confidence_delta: 0.45
         qod: 70
         evidence: "MediaWiki page {{ver.path}} announces version {{ver.version}}"
