@@ -1,0 +1,67 @@
+# Obby collaborative editing server detected (TCP 6522)
+#
+# Obby is the network protocol of the Gobby collaborative text editor; its server listens on TCP 6522 and greets every client with an obby_welcome message.
+#
+# Detection (QoD 70, read-only): send TEST CR LF CR LF to the discovered port and report it when the reply contains the obby_welcome greeting.
+#
+# Ported from OpenVAS/Greenbone NASL sw_obby_detect.nasl (GPL-2.0-only).
+uid: 965d4bed-7ca5-464f-a5cc-9a973e8cefc2
+name: "Obby collaborative editing server detected"
+description: |
+  Detects an Obby (Gobby collaborative editor) server by its protocol greeting on TCP port 6522.
+
+  This check sends a short text line to the port and reports the service when the reply carries the obby_welcome greeting. Nothing is written to the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: ["obby", "gobby", "tcp", "detection"]
+services: [obby]
+ports: [6522]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {sent: false, responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: "s"
+    timeout_secs: 5
+    store_as: sock
+
+  - id: send
+    action: tcp_send
+    handle: "s"
+    send: "TEST\r\n\r\n"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: "s"
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(r.response) == "string" { r.response } else { "" };
+      #{ ok: b.contains("obby_welcome"), len: strlen(b) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Obby collaborative editing server detected"
+        description: "The service on this TCP port answered with an obby_welcome greeting, which is the behaviour of an Obby (Gobby) collaborative editing server."
+        remediation: "Expose the Obby server only to the users who need it, and firewall TCP port 6522 otherwise."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service answered with an obby_welcome greeting of {{{{v.len}}}} bytes"
