@@ -4269,6 +4269,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- foreman/CVE-2016-3728
+- foreman/CVE-2016-4451
+- foreman/CVE-2016-4475
+- foreman/CVE-2016-4995
+- foreman/CVE-2016-5390
+- foreman/CVE-2016-6319
+- foreman/CVE-2016-6320
+- foreman/CVE-2016-8639
+- magento/CVE-2009-0541
+- magento/CVE-2011-5240
+- magento/CVE-2016-2212
+- magento/magento-1-9-1-0-multiple
 - mantisbt/CVE-2009-2802
 - mantisbt/CVE-2010-2574
 - mantisbt/CVE-2010-2802
@@ -4297,6 +4309,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/mediawiki-1-15-4-xss-csrf
 - mediawiki/mediawiki-1-19-10-multiple
 - mediawiki/mediawiki-1-23-11-multiple
+- moodle/CVE-2009-1171
+- moodle/moodle-1-9-8-multiple
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
