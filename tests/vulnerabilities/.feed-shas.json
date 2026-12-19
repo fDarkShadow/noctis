@@ -1347,6 +1347,7 @@
   "general/web-inf-lowdot-webxml-disclosure.yaml": "627d521e6a5789f4f4e9a5ebdc03be8476e53582f1a0fae7173bdf676060d722",
   "general/writesrv-exposed.yaml": "ec50a3c0bfadf13531a9bd599c0301852ff7b1a759fb54c218a54f2409b7cb9e",
   "general/x11-open.yaml": "90e434a5326a58456da73cad8962f4d6a95b682900e53529022c6ef206fd4fd1",
+  "general/xmpp-starttls-detect.yaml": "5cb1588dcac55ce33d10bff912b038fa938b996d3824425831fa798392d0208b",
   "general/zookeeper-4lw-exposed.yaml": "75d4276844060cda1b6b89fcae4af6bb8585b5484bd5a0d14469fd5a353f8335",
   "generic-http/generic-http-param-dir-traversal.yaml": "8f69f89633ae346c74b8b8d3007e32176b2bfa864d88241ba6a42980ef665c4b",
   "generic-http/generic-xss-unknown-page.yaml": "ef54de12f139e8f2f2aec314d530df8a12ee46cd5cfdf3cfe2a05d115cdca94e",
