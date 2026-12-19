@@ -8930,6 +8930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## roxen-counter-mock
 - roxen/roxen-counter-module-enabled
 
+## rpcbind-dump-detect-mock
+- general/rpcbind-dump-detect
+
 ## rpi-cam-control-mock
 - rpi-cam-control/rpi-cam-control-preview-file-read
 
