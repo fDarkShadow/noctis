@@ -4011,5 +4011,20 @@
   "CVE-2019-2539": {"primary":[4.9],"secondary":[]},
   "CVE-2019-2566": {"primary":[4.9],"secondary":[]},
   "CVE-2019-2580": {"primary":[4.9],"secondary":[]},
-  "CVE-2019-2581": {"primary":[4.9],"secondary":[]}
+  "CVE-2019-2581": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2584": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2585": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2587": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2589": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2592": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2593": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2596": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2606": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2607": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2614": {"primary":[4.4],"secondary":[]},
+  "CVE-2019-2617": {"primary":[4.4],"secondary":[]},
+  "CVE-2019-2620": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2623": {"primary":[5.3],"secondary":[]},
+  "CVE-2019-2624": {"primary":[4.9],"secondary":[]},
+  "CVE-2019-2625": {"primary":[4.9],"secondary":[]}
 }
