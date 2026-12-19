@@ -1,0 +1,10 @@
+---
+- name: "interchange-server-detect — Interchange application server detection"
+  hosts: icsrv_detect
+  gather_facts: false
+  vars:
+    cve_id: "interchange-server-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/interchange/interchange-server-detect.yaml"
+  roles:
+    - common_docker

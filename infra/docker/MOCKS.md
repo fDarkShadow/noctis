@@ -4482,6 +4482,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interchange-detect-mock
 - interchange/interchange-detect
 
+## interchange-server-detect-mock
+- interchange/interchange-server-detect
+
 ## interleave-xss-mock
 - interleave/basicstats-xss
 
