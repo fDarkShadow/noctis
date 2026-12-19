@@ -4748,6 +4748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-default-credentials-mock
 - jenkins/jenkins-default-credentials
 
+## jenkins-detect-mock
+- jenkins/jenkins-detect
+
 ## jenkins-mock
 - general/jenkins-anonymous
 - jenkins/CVE-2017-1000353
@@ -10080,6 +10083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## talkd-detect-mock
+- general/talkd-detect
+
 ## tandberg-telnet-mock
 - tandberg/default-telnet-password
 
@@ -10146,6 +10152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teampass-mock
 - teampass/CVE-2014-3772
+
+## teamspeak3-udp-detect-mock
+- teamspeak/teamspeak3-udp-detect
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
@@ -12240,6 +12249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yacy-2651-mock
 - yacy/CVE-2004-2651
+
+## yahoo-messenger-detect-mock
+- yahoo-messenger/yahoo-messenger-detect
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370
