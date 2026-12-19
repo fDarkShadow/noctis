@@ -1686,7 +1686,6 @@
   "grafana/CVE-2023-22462.yaml": "0780e91b28d521cbad08bc26bf7981e08276d796d1007aaf4e2f9feab7ab98e4",
   "grafana/CVE-2023-2801.yaml": "5169d9a7af6f53fcd86dd0738a67d7eb14743cef6387809ddb3570a301d5bbcd",
   "grafana/CVE-2023-3128.yaml": "2d2345c1e0a2561cb571fcf07869d036e27978507d21c45cf33497563429c27f",
-  "grafana/CVE-2023-4822.yaml": "75a3b1027ec907f9acfbebd57bd0a04350be7d52afc311d8bb0956273f75b73b",
   "grandstream-gxp/grandstream-gxp-default-credentials.yaml": "4b14e7e58986e7d58c1eb7aed8e5704687585bc5c8c6821daeb7843051e088b1",
   "grandstream-gxp/grandstream-gxp-http-detect.yaml": "8a024496fd7de59e6d4e3d0e0e7a2c9e31c76f124ffbae47f717e8c70ffd599e",
   "grandstream-gxp/grandstream-web-default-credentials.yaml": "dab8d3582732541d5888b2d8073e614c34a76ac6ad9652b1facd21b37c3c76ca",
