@@ -76,7 +76,7 @@ steps:
       finding:
         title: "LCDproc server (LCDd) running"
         description: "The port answered the greeting \"hello\" with an LCDproc \"connect LCDproc\" line: an LCDproc display server is reachable. The protocol has no authentication."
-        remediation: "Bind LCDd to localhost (Server/Bind in LCDd.conf) or restrict TCP port 13666 with a firewall."
+        remediation: "Set Bind=127.0.0.1 in the [server] section of LCDd.conf or restrict TCP port 13666 with a firewall."
         confidence_delta: 0.40
         qod: 70
         evidence: "LCDproc version {{v.version}} on port {{port}}: {{reply.response}}"
