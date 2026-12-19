@@ -1,0 +1,58 @@
+# HTTP protocol version detection (no CVE)
+#
+# Reports which HTTP version a web service answers with on a plain request.
+#
+# Detection (QoD 70, read-only): "GET / HTTP/1.1" with a Host header and Connection: close is sent over a raw TCP
+# (or TLS) connection. A status line "HTTP/1.1 <code>" reports HTTP/1.1, "HTTP/1.0 <code>" reports HTTP/1.0.
+# Replies with a 500-504 status are not reported (a broken or gateway-failing server). Nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NASL httpver.nasl (GPL-2.0-only);
+# improvement: the HTTP/0.9 fallback request of the reference is not sent, only the standard request is.
+uid: 7c97d37f-ffab-4600-9abd-aa7e2e2fb405
+name: "HTTP protocol version detection"
+description: |
+  Reports the HTTP protocol version (HTTP/1.0 or HTTP/1.1) that a web service uses in the status line of its
+  answer to a standard request, which helps tell modern servers from minimal embedded ones.
+
+  This check sends "GET / HTTP/1.1" with a Host header and reports the version found in the status line of the
+  reply. Replies with a 500 to 504 status are ignored. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: ["http", "version", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.1\r\nHost: {{target_host}}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: hv
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(hv.banner) == "string" { hv.banner } else { "" };
+      let v = "";
+      if ereg("^HTTP/1\\.1 [1-4][0-9][0-9]", b) || ereg("^HTTP/1\\.1 50[5-9]", b) { v = "HTTP/1.1"; }
+      else if ereg("^HTTP/1\\.0 [1-4][0-9][0-9]", b) || ereg("^HTTP/1\\.0 50[5-9]", b) { v = "HTTP/1.0"; }
+      #{ ok: hv.connected == true && v != "", ver: v }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "HTTP protocol version detection"
+        description: "The service answered a standard HTTP request with an HTTP status line and reveals the protocol version it speaks."
+        remediation: "No action is required; this is informational. Prefer servers that speak HTTP/1.1 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Status line version: {{res.ver}}"
