@@ -7527,7 +7527,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysql-mock
 - mariadb/CVE-2017-15365
+- mariadb/CVE-2021-2154
+- mariadb/CVE-2021-2166
+- mariadb/CVE-2021-2180
+- mariadb/CVE-2021-2389
 - mariadb/CVE-2021-27928
+- mariadb/CVE-2021-35604
 - mariadb/CVE-2021-46657
 - mariadb/CVE-2021-46658
 - mariadb/CVE-2021-46659
@@ -7540,6 +7545,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mariadb/CVE-2021-46667
 - mariadb/CVE-2021-46668
 - mariadb/CVE-2021-46669
+- mariadb/CVE-2022-21427
+- mariadb/CVE-2022-21451
 - mariadb/CVE-2022-27376
 - mariadb/CVE-2022-27377
 - mariadb/CVE-2022-27378
@@ -7574,6 +7581,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mariadb/CVE-2022-32089
 - mariadb/CVE-2022-32091
 - mariadb/CVE-2022-47015
+- mariadb/CVE-2023-22084
+- mariadb/CVE-2023-52968
 - mysql/CVE-2010-1848
 - mysql/CVE-2010-1849
 - mysql/CVE-2010-1850
