@@ -1,0 +1,69 @@
+# PPTP VPN service exposed (TCP 1723)
+#
+# The Point-to-Point Tunneling Protocol (PPTP) control channel listens on TCP 1723. Answering a Start-Control-Connection
+# Request with a Start-Control-Connection-Reply identifies a PPTP server and discloses its host name, vendor string and
+# firmware revision. PPTP is an obsolete VPN protocol whose MS-CHAPv2 authentication is broken.
+#
+# Detection (QoD 70, read-only): send one 156-byte Start-Control-Connection-Request and require a reply of the same
+# length that carries the PPTP magic cookie and message type 2 (Start-Control-Connection-Reply). The connection is closed
+# without establishing a tunnel.
+#
+# Ported from OpenVAS/Greenbone NASL pptp_detect.nasl (GPL-2.0-only);
+# improvement: the PPTP magic cookie of the reply is checked too.
+uid: b24b6bd9-0868-429a-972e-2ef4126e0319
+name: "PPTP VPN service exposed"
+description: |
+  The PPTP control channel (TCP 1723) answers a Start-Control-Connection-Request with a Start-Control-Connection-Reply
+  that carries the protocol magic cookie. PPTP is an obsolete VPN protocol with broken MS-CHAPv2 authentication.
+
+  This check sends one Start-Control-Connection-Request and reports the service when the reply is a
+  Start-Control-Connection-Reply. No tunnel is established and nothing is changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [pptp, vpn, tcp, exposure, detection]
+services: [pptp]
+ports: [1723]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc2637"
+# Source: OpenVAS/Greenbone NASL pptp_detect.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {connected: false}
+
+  - id: scc-request
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "009c00011a2b3c4d00010000010000000000000100000001000008700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    timeout_secs: 5
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(resp.response_hex) == "string" { resp.response_hex } else { "" };
+      let ok = strlen(h) >= 312 && ereg("^[0-9a-f]{4}00011a2b3c4d0002", h);
+      #{ ok: ok, rev: if ok { u16be(substr(h, 52, 55)) } else { 0 } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PPTP VPN service exposed"
+        description: "The TCP service answered a PPTP Start-Control-Connection-Request with a Start-Control-Connection-Reply, so a PPTP VPN server accepts connections from the network. PPTP is obsolete and its MS-CHAPv2 authentication can be broken."
+        remediation: "Replace PPTP with a modern VPN protocol (IPsec/IKEv2, OpenVPN, WireGuard) and restrict TCP 1723 and GRE to trusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Start-Control-Connection-Reply received (protocol revision / firmware revision field: {{v.rev}})"
+      stop: true
