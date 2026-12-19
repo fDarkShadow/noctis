@@ -2337,5 +2337,17 @@
   "CVE-2015-6500": {"primary":[],"secondary":[]},
   "CVE-2018-3761": {"primary":[8.1],"secondary":[]},
   "CVE-2019-5449": {"primary":[4.3],"secondary":[]},
-  "CVE-2019-15618": {"primary":[4.8],"secondary":[]}
+  "CVE-2019-15618": {"primary":[4.8],"secondary":[]},
+  "CVE-2019-15613": {"primary":[8.0],"secondary":[]},
+  "CVE-2020-8154": {"primary":[7.7],"secondary":[]},
+  "CVE-2020-8119": {"primary":[4.3],"secondary":[]},
+  "CVE-2019-15621": {"primary":[6.5],"secondary":[]},
+  "CVE-2019-15612": {"primary":[5.9],"secondary":[]},
+  "CVE-2020-8117": {"primary":[4.3],"secondary":[]},
+  "CVE-2019-15623": {"primary":[5.3],"secondary":[]},
+  "CVE-2020-8139": {"primary":[6.5],"secondary":[]},
+  "CVE-2019-15624": {"primary":[4.9],"secondary":[]},
+  "CVE-2020-8155": {"primary":[5.4],"secondary":[]},
+  "CVE-2020-8138": {"primary":[6.5],"secondary":[]},
+  "CVE-2020-8118": {"primary":[5.0],"secondary":[]}
 }
