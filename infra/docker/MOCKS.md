@@ -4986,6 +4986,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2019-8942
 - wordpress/CVE-2019-8943
 - wordpress/CVE-2019-9787
+- wordpress/CVE-2020-11027
+- wordpress/CVE-2020-11028
+- wordpress/CVE-2020-28032
+- wordpress/CVE-2020-28035
+- wordpress/CVE-2020-28036
+- wordpress/CVE-2020-28037
+- wordpress/CVE-2020-28039
+- wordpress/CVE-2020-4046
+- wordpress/CVE-2021-29447
+- wordpress/CVE-2022-21661
+- wordpress/CVE-2022-21664
+- wordpress/CVE-2022-43504
+- wordpress/CVE-2023-2745
+- wordpress/CVE-2024-31211
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
@@ -7433,7 +7447,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql/CVE-2017-3648
 - mysql/CVE-2017-3649
 - mysql/CVE-2017-3652
+- mysql/CVE-2017-3653
 - mysql/CVE-2018-2562
+- mysql/CVE-2018-2565
+- mysql/CVE-2018-2573
+- mysql/CVE-2018-2576
+- mysql/CVE-2018-2586
+- mysql/CVE-2018-2590
+- mysql/CVE-2018-2591
+- mysql/CVE-2018-2600
+- mysql/CVE-2018-2622
+- mysql/CVE-2018-2640
+- mysql/CVE-2018-2645
+- mysql/CVE-2018-2646
+- mysql/CVE-2018-2665
+- mysql/CVE-2018-2667
+- mysql/CVE-2018-2668
 - mysql/CVE-2018-2755
 - scrutinizer/CVE-2012-3951
 
