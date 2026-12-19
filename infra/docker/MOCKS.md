@@ -8685,6 +8685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## radius-detect-mock
+- general/radius-detect
+
 ## radmin-detect-mock
 - radmin/radmin-detect
 
@@ -8933,6 +8936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## rtsp-detect-mock
+- general/rtsp-detect
+
 ## rtwebalbum-mock
 - rtwebalbum/CVE-2009-1910
 
@@ -9042,6 +9048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
+
+## sap-db-vserver-detect-mock
+- sap-maxdb/sap-db-vserver-detect
 
 ## sap-diag-detect-mock
 - sap-diag/sap-diag-detect
@@ -10417,6 +10426,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## toshiba-estudio-topaccess-mock
 - toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
+
+## toshiba-printer-finger-detect-mock
+- toshiba-estudio/toshiba-printer-finger-detect
 
 ## toshiba-printer-http-detect-mock
 - toshiba-estudio/toshiba-printer-http-detect
@@ -12180,6 +12192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xtel-detect-mock
+- xtel/xtel-detect
 
 ## xtreamerpro-traversal-mock
 - xtreamer/xtreamerpro-download-directory-traversal

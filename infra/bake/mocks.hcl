@@ -2826,6 +2826,7 @@ group "default" {
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
+    "radius-detect-mock",
     "radmin-detect-mock",
     "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
@@ -2903,6 +2904,7 @@ group "default" {
     "rstatd-mock",
     "rsync-detect-mock",
     "rsync-mock",
+    "rtsp-detect-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
     "ruby-webrick-mock",
@@ -2939,6 +2941,7 @@ group "default" {
     "santafox-mock",
     "sanyo-camera-mock",
     "sap-configservlet-mock",
+    "sap-db-vserver-detect-mock",
     "sap-diag-detect-mock",
     "sap-management-console-detect-mock",
     "sap-maxdb-detect-mock",
@@ -3386,6 +3389,7 @@ group "default" {
     "torrenttrader-mock",
     "torrentvolve-mock",
     "toshiba-estudio-topaccess-mock",
+    "toshiba-printer-finger-detect-mock",
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
@@ -3964,6 +3968,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
+    "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
     "xuezhuli-filesharing-mock",
     "xuezhuli-filesharing-web-detect-mock",
@@ -29281,6 +29286,14 @@ target "rabbitwiki-title-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "radius-detect-mock" {
+  name       = "radius-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/radius-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/radius-detect-mock:${variant}"]
+}
+
 target "radmin-detect-mock" {
   name       = "radmin-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29962,6 +29975,15 @@ target "rsync-mock" {
   tags       = ["noctis/rsync-mock:${variant}"]
 }
 
+target "rtsp-detect-mock" {
+  name       = "rtsp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rtsp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rtsp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rtwebalbum-mock" {
   name       = "rtwebalbum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30283,6 +30305,14 @@ target "sap-configservlet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-configservlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-db-vserver-detect-mock" {
+  name       = "sap-db-vserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-db-vserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-db-vserver-detect-mock:${variant}"]
 }
 
 target "sap-diag-detect-mock" {
@@ -34275,6 +34305,14 @@ target "toshiba-estudio-topaccess-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-printer-finger-detect-mock" {
+  name       = "toshiba-printer-finger-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-printer-finger-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-printer-finger-detect-mock:${variant}"]
 }
 
 target "toshiba-printer-http-detect-mock" {
@@ -39465,6 +39503,14 @@ target "xrms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtel-detect-mock" {
+  name       = "xtel-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtel-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtel-detect-mock:${variant}"]
 }
 
 target "xtreamerpro-traversal-mock" {

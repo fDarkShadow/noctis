@@ -1,0 +1,10 @@
+---
+- name: "radius-detect — RADIUS server on UDP 1812"
+  hosts: rad_detect
+  gather_facts: false
+  vars:
+    cve_id: "radius-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/radius-detect.yaml"
+  roles:
+    - common_docker

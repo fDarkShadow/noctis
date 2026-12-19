@@ -1,0 +1,51 @@
+# RTSP server detection (no CVE)
+#
+# The Real Time Streaming Protocol (RTSP, RFC 2326) is spoken by IP cameras, media servers and streaming
+# appliances. A server answers "OPTIONS * RTSP/1.0" with an "RTSP/1.x <status>" line and RTSP headers.
+#
+# Detection (QoD 70, read-only): one "OPTIONS * RTSP/1.0" request is sent over a plain TCP connection; the reply
+# must start with an "RTSP/1.<n> " status line and carry a CSeq, Public or Server header. The Server and
+# WWW-Authenticate headers, when present, are reported. Nothing is stored on the target.
+#
+# Ported from OpenVAS/Greenbone NASL rtsp_detect.nasl (GPL-2.0-only);
+# improvement: the status line is matched at the start of the reply and the header check is anchored on a line
+# start, so a body that merely mentions the words is ignored.
+uid: 7a71a93d-4caa-457b-b34a-ff1c82436377
+name: "RTSP server detection"
+description: |
+  Detects a service that speaks the Real Time Streaming Protocol (RTSP, RFC 2326), such as an IP camera or a
+  streaming server, and reports its Server banner and authentication realm when it sends them.
+
+  This check sends the request "OPTIONS * RTSP/1.0" and reports the service when the reply starts with an
+  "RTSP/1.<n>" status line and holds a CSeq, Public or Server header. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["rtsp", "streaming", "camera", "detection"]
+services: [rtsp]
+ports: [554, 8554]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "OPTIONS * RTSP/1.0\r\nCSeq: 1\r\n\r\n"
+    timeout_secs: 10
+    store_as: rt
+
+  - id: report
+    action: match
+    source: rt.banner
+    pattern: '^RTSP/1\.[0-9]+ [0-9]{3}(?s:.*)(?mi:^(CSeq|Public|Server):)'
+    condition: "rt.connected == true && type_of(rt.banner) == \"string\""
+    on_match:
+      finding:
+        title: "RTSP server detection"
+        description: "The service answered an RTSP OPTIONS request with an RTSP status line and RTSP headers: it implements the Real Time Streaming Protocol."
+        remediation: "Make sure the RTSP service is meant to be reachable, restrict it to trusted networks and require authentication on the streams it serves."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Reply: {{rt.banner}}"
