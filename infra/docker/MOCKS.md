@@ -3528,6 +3528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fsp-service-mock
 - general/fsp-service
 
+## ftp-auth-tls-detect-mock
+- general/ftp-auth-tls-detect
+
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
 
@@ -10022,6 +10025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
+
+## sybase-ase-listener-detect-mock
+- sybase-ase/sybase-ase-tcp-listener-detect
 
 ## sybase-easerver-61358-mock
 - sybase-easerver/sybase-easerver-xxe-file-read

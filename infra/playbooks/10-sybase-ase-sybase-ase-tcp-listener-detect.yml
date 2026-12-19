@@ -1,0 +1,10 @@
+---
+- name: "sybase-ase-tcp-listener-detect — Sybase TCP/IP listener detection"
+  hosts: sybase_ase_tcp_listener_detect
+  gather_facts: false
+  vars:
+    cve_id: "sybase-ase-tcp-listener-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sybase-ase/sybase-ase-tcp-listener-detect.yaml"
+  roles:
+    - common_docker
