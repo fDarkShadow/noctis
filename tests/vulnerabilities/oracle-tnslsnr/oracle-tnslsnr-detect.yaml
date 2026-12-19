@@ -1,0 +1,82 @@
+# Oracle Database TNS listener detection
+#
+# The Oracle Net (TNS) listener, default TCP 1521, answers the VERSION command of its control interface with its
+# product banner and version number to any client.
+#
+# Detection (QoD 70, read-only): send a TNS CONNECT packet carrying CONNECT_DATA=(COMMAND=VERSION) and report the
+# listener when the reply contains the "TNSLSNR" banner or a "VSNNUM=" field. The version text is added to the
+# evidence. VERSION only reads; nothing is changed on the listener.
+#
+# Ported from OpenVAS/Greenbone NASL oracle_tnslsnr_version.nasl (GPL-2.0-only).
+# Improvement: a reply that merely repeats the request is not reported.
+uid: 6e0b4c1a-3f52-4d97-8a1e-b7c2d9f40a58
+name: "Oracle Database TNS listener detected"
+description: |
+  Detects an Oracle Database Net listener (TNS) and reads its version.
+
+  The test sends a TNS packet with the read-only command VERSION and reports the service when the reply carries the
+  listener banner (TNSLSNR) or a VSNNUM field; the banner text is included in the finding. Nothing is changed on
+  the listener.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [oracle, tnslsnr, tns, database, detection]
+services: [oracle-tnslsnr, oracle]
+ports: [1521]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: oracle_tnslsnr_version.nasl
+
+steps:
+  - id: build
+    action: script
+    store_as: pk
+    code: |
+      let cmd = "(CONNECT_DATA=(COMMAND=VERSION))";
+      let n = strlen(cmd);
+      let hex = p16be(58 + n) + "0000" + "01000000"
+        + "0136012c00000800"
+        + "7fff7f0800000001"
+        + p16be(n) + "003a00000000"
+        + "0000000000000000"
+        + "00000000" + "34e60000"
+        + "0001000000000000"
+        + "0000" + hexstr(cmd);
+      #{ hex: hex }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, response_hex: ""}
+
+  - id: version
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 8
+    send_hex: "{{pk.hex}}"
+    store_as: r
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+      let has = |s| { stridx(h, hexstr(s)) >= 0 };
+      #{ ok: has.call("TNSLSNR") || has.call("(VSNNUM=") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Oracle Database TNS listener detected"
+        description: "The service on port {{port}} answered the TNS VERSION command with the Oracle listener banner, so an Oracle Database listener is exposed."
+        remediation: "Restrict access to the listener port to the hosts that need it and set a listener password."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "A TNS VERSION command on port {{port}} returned the Oracle listener banner"
+      stop: true

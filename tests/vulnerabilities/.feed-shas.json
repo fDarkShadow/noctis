@@ -2596,6 +2596,7 @@
   "oracle-opera/oracle-opera-multiple-vulns-2016.yaml": "e94c9f14d3985eb670ba256c8ad5030d7c3f601630c0bbc275d0adf1d43587ea",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
   "oracle-reports/CVE-2012-3153.yaml": "aec9a63f480faf2719e0658ca8ab88f2352dbb2a89b91e9073b616d96bbfa9bb",
+  "oracle-tnslsnr/oracle-tnslsnr-detect.yaml": "66e2f36cb805d6d3d5338dbf91b87e295ca6b427d3164b849c52f19cd1026371",
   "oracle-tnslsnr/oracle-tnslsnr-no-password.yaml": "b200c568700c2d9c064f9628e36a3e3cdef8a43a83ffcacafd297d89922f2598",
   "oracle-web-listener/CVE-2000-0169.yaml": "abb454fc451fe1cf6c25aedc079399cc1fdb809e5feb2423a104f9bab3e33455",
   "oracle-web-listener/oracle-web-admin-server-detect.yaml": "6e281203bf88f36d7d33ea4cb15d7ff585062aef46fb4fa85c627b97275b9e25",
