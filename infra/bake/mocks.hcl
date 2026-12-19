@@ -3025,6 +3025,7 @@ group "default" {
     "skybox-view-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
+    "slp-udp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -3430,6 +3431,7 @@ group "default" {
     "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
+    "vibnode-detect-mock",
     "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -30953,6 +30955,14 @@ target "slp-tcp-detect-mock" {
   tags       = ["noctis/slp-tcp-detect-mock:${variant}"]
 }
 
+target "slp-udp-detect-mock" {
+  name       = "slp-udp-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slp-udp-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slp-udp-detect-mock:${variant}"]
+}
+
 target "smallftpd-mock" {
   name       = "smallftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34575,6 +34585,15 @@ target "viart-shop-mock" {
   context    = "../docker/viart-shop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viart-shop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vibnode-detect-mock" {
+  name       = "vibnode-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vibnode-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vibnode-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

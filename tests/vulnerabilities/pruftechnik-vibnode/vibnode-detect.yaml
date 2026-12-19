@@ -1,0 +1,61 @@
+# PRUFTECHNIK VIBNODE web interface detection — no CVE
+#
+# The VIBNODE vibration monitoring device protects its web interface with Basic authentication and
+# announces the realm "VibNode" in the challenge of the 401 reply.
+#
+# Detection (QoD 70, read-only): GET / must answer 401 with a WWW-Authenticate header for the Basic realm
+# "VibNode". One request, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT gb_vibnode_http_detect.nasl (GPL-2.0-only).
+# Difference: the realm is read from the parsed WWW-Authenticate header rather than the raw header block.
+uid: 8c1f6a52-6b0e-4d52-9a4e-2f3f0a7d9e11
+name: "PRUFTECHNIK VIBNODE web interface detected"
+description: |
+  A PRUFTECHNIK VIBNODE vibration monitoring device exposes its web interface to the scanner. The device answers
+  an unauthenticated request for the root page with HTTP 401 and a Basic authentication challenge for the realm
+  "VibNode", which identifies the product.
+
+  The test sends one GET request for / and reports the device when the reply is a 401 with that challenge.
+  Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [vibnode, pruftechnik, ics, detection, informational]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: verdict
+    action: script
+    code: |
+      let auth = "";
+      if type_of(page.headers) == "map" && page.headers.contains("www-authenticate") { auth = "" + page.headers["www-authenticate"]; }
+      #{ hit: page.status == 401 && ereg("(?i)^\\s*Basic\\s+realm\\s*=\\s*\"VibNode\"", auth) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "PRUFTECHNIK VIBNODE web interface detected"
+        description: "The root page answered 401 with the Basic authentication realm VibNode, which identifies the PRUFTECHNIK VIBNODE web interface."
+        remediation: "Do not expose the VIBNODE web interface to untrusted networks; restrict access to the engineers who need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned 401 with a WWW-Authenticate challenge for the realm VibNode on port {{port}}"
+      stop: true
