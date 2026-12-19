@@ -10709,6 +10709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanscam-mock
 - wanscam/CVE-2017-11510
 
+## watchguard-firebox-web-detect-mock
+- watchguard-firebox/watchguard-firebox-web-detect
+
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
