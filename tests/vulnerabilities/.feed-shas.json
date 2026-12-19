@@ -3048,6 +3048,7 @@
   "roundcube/CVE-2020-12641.yaml": "6f0c764f8309dec44a5c2392a72c27beb1ef9f337919196148a93e0301441eb7",
   "roundcube/CVE-2023-43770.yaml": "ffc642f0d0b270e520a97719c5a297eb05a414889ff819c2e30c0aa79cc4d9de",
   "roundcube/CVE-2025-49113.yaml": "708c38d544b75b3332e581c0672b582d0d6abb06bcfee9303874cf8997b51aa0",
+  "roundcube/roundcube-http-detect.yaml": "be7299221d3b7c883a04fd172f9975df33ad5c86a6d70d2905381dcb9656d01e",
   "roxen/roxen-counter-module-enabled.yaml": "cadce83460745cda7f8fefd755ec5999a317ce157a9ac0eeacc6af9946b9d3b3",
   "rpi-cam-control/rpi-cam-control-preview-file-read.yaml": "9449a8ea6a09cb5f1e801ebd76887c1c60fcbe6f13e356c2a362efe8e7ee367e",
   "rsa-authentication-agent/CVE-2005-1118.yaml": "2f4a6955f96a957fce48b91049c982a245f6e3b2e843dc35e09092ffd1d5bb32",

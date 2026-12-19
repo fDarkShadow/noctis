@@ -2847,6 +2847,7 @@ group "default" {
     "rompager-rom0-mock",
     "room-juice-display-xss-mock",
     "roundcube-12641-mock",
+    "roundcube-http-detect-mock",
     "roundcube-mock",
     "roxen-counter-mock",
     "rpi-cam-control-mock",
@@ -29357,6 +29358,15 @@ target "roundcube-12641-mock" {
   context    = "../docker/roundcube-12641-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-12641-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "roundcube-http-detect-mock" {
+  name       = "roundcube-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/roundcube-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/roundcube-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
