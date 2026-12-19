@@ -1,0 +1,10 @@
+---
+- name: "smf-1-1-13-multiple — Simple Machines Forum before 1.1.13 guest access, brute force and search flaws (CVE-2011-1127, CVE-2011-1128, CVE-2011-1129 and others, vulnerable version)"
+  hosts: smf_1_1_13_multiple
+  gather_facts: false
+  vars:
+    cve_id: "smf-1-1-13-multiple"
+    expected_cves: [CVE-2011-1127, CVE-2011-1128, CVE-2011-1129, CVE-2011-1130, CVE-2011-1131]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smf/smf-1-1-13-multiple.yaml"
+  roles:
+    - common_docker
