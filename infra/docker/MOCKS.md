@@ -7329,6 +7329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-one-hour-install-mock
 - oracle-one-hour-install/one-hour-install-exposed
 
+## oracle-opensso-mock
+- opensso/oracle-opensso-detect
+
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
 
