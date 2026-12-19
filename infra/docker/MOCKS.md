@@ -4332,6 +4332,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2016-9838
 - joomla/joomla-3-6-4-multiple
 - joomla/joomla-3-6-5-multiple
+- kibana/CVE-2015-4093
+- kibana/CVE-2015-8131
 - magento/CVE-2009-0541
 - magento/CVE-2011-5240
 - magento/CVE-2016-2212
@@ -4378,6 +4380,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- smf/CVE-2008-6741
+- smf/CVE-2008-6971
+- smf/smf-1-1-13-multiple
+- smf/smf-1-1-7-multiple
+- smf/smf-2-0-3-file-disclosure
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -4590,6 +4597,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextcloud/CVE-2025-66512
 - nextcloud/CVE-2025-66547
 - nextcloud/CVE-2025-66552
+- otrs/CVE-2018-11563
+- otrs/CVE-2019-10065
+- otrs/CVE-2019-10066
+- otrs/CVE-2019-12746
+- otrs/CVE-2019-13457
+- otrs/CVE-2019-13458
+- otrs/CVE-2019-16375
+- otrs/CVE-2019-18179
+- otrs/CVE-2019-18180
+- otrs/CVE-2019-9753
+- otrs/CVE-2020-1767
+- otrs/CVE-2020-1768
+- otrs/CVE-2020-1774
+- otrs/CVE-2020-1775
+- otrs/CVE-2020-1777
 - owncloud/CVE-2013-0301
 - owncloud/CVE-2013-0302
 - owncloud/CVE-2013-0304
@@ -6964,9 +6986,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql-enterprise-monitor/mysql-enterprise-monitor-detect
 
 ## mysql-mock
+- mysql/CVE-2010-1848
+- mysql/CVE-2010-1849
+- mysql/CVE-2010-1850
+- mysql/CVE-2010-3677
+- mysql/CVE-2010-3682
+- mysql/CVE-2010-3833
+- mysql/CVE-2010-3836
+- mysql/CVE-2010-3837
+- mysql/CVE-2010-3838
 - mysql/CVE-2012-2122
+- mysql/CVE-2012-2749
+- mysql/CVE-2012-3163
 - mysql/CVE-2012-4414
 - mysql/CVE-2012-5611
+- mysql/CVE-2012-5612
 - mysql/CVE-2012-5627
 - mysql/CVE-2013-1861
 - mysql/CVE-2013-3783
