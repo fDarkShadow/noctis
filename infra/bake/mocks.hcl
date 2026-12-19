@@ -1263,6 +1263,7 @@ group "default" {
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
+    "hidden-www-server-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
@@ -1336,8 +1337,10 @@ group "default" {
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-php-backup-files-mock",
+    "http-proxy-detect-mock",
     "http-put-delete-mock",
     "http-security-headers-inventory-mock",
+    "http-server-banner-mock",
     "http-trace-mock",
     "httpcombiner-mock",
     "httpdasm-mock",
@@ -2218,6 +2221,7 @@ group "default" {
     "niteserver-ftp-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
+    "nntp-starttls-detect-mock",
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
@@ -2734,6 +2738,7 @@ group "default" {
     "polyfill-cdn-mock",
     "pop2-mock",
     "pop3-mock",
+    "pop3-starttls-detect-mock",
     "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
@@ -2903,6 +2908,7 @@ group "default" {
     "roundcube-http-detect-mock",
     "roundcube-mock",
     "roxen-counter-mock",
+    "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
@@ -3464,6 +3470,7 @@ group "default" {
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
+    "ubnt-discovery-detect-mock",
     "uddi-http-detect-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
@@ -3549,6 +3556,7 @@ group "default" {
     "vmware-vcenter-detect-mock",
     "vnc-java-viewer-http-detect-mock",
     "vnc-mock",
+    "vnc-security-types-mock",
     "vnc-server-detect-mock",
     "voipnow-mock",
     "vordel-traversal-mock",
@@ -15349,6 +15357,15 @@ target "hfs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hidden-www-server-mock" {
+  name       = "hidden-www-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hidden-www-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hidden-www-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hikvision-36260-mock" {
   name       = "hikvision-36260-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16002,6 +16019,15 @@ target "http-php-backup-files-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-proxy-detect-mock" {
+  name       = "http-proxy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-proxy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-proxy-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-put-delete-mock" {
   name       = "http-put-delete-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16017,6 +16043,15 @@ target "http-security-headers-inventory-mock" {
   context    = "../docker/http-security-headers-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-security-headers-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-server-banner-mock" {
+  name       = "http-server-banner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-server-banner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-server-banner-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23866,6 +23901,15 @@ target "nntp-server-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nntp-starttls-detect-mock" {
+  name       = "nntp-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nntp-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nntp-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodebb-9286-mock" {
   name       = "nodebb-9286-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28487,6 +28531,14 @@ target "pop3-mock" {
   tags       = ["noctis/pop3-mock:${variant}"]
 }
 
+target "pop3-starttls-detect-mock" {
+  name       = "pop3-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pop3-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pop3-starttls-detect-mock:${variant}"]
+}
+
 target "poprelayd-mock" {
   name       = "poprelayd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29976,6 +30028,14 @@ target "roxen-counter-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roxen-counter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rpcbind-dump-detect-mock" {
+  name       = "rpcbind-dump-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rpcbind-dump-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rpcbind-dump-detect-mock:${variant}"]
 }
 
 target "rpi-cam-control-mock" {
@@ -34989,6 +35049,15 @@ target "ubiquiti-unifi-video-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ubnt-discovery-detect-mock" {
+  name       = "ubnt-discovery-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubnt-discovery-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubnt-discovery-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uddi-http-detect-mock" {
   name       = "uddi-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35747,6 +35816,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vnc-security-types-mock" {
+  name       = "vnc-security-types-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vnc-security-types-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vnc-security-types-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vnc-server-detect-mock" {

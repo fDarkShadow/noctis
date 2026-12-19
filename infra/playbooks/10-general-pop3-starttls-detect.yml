@@ -1,0 +1,10 @@
+---
+- name: "pop3-starttls-detect — POP3 server supports SSL/TLS (STLS command)"
+  hosts: pop3_starttls_detect
+  gather_facts: false
+  vars:
+    cve_id: "pop3-starttls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/pop3-starttls-detect.yaml"
+  roles:
+    - common_docker

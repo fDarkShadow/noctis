@@ -1,0 +1,97 @@
+# RPC portmapper (rpcbind) program list disclosed (no CVE)
+#
+# The RPC portmapper / rpcbind (TCP and UDP 111) answers the DUMP procedure to any client: the reply lists every RPC
+# program registered on the host (NFS, mountd, statd, NIS, ...) with its version, transport and port. The list tells
+# an attacker which RPC services to target next.
+#
+# Detection (QoD 70, read-only): send the PMAPPROC_DUMP call (program 100000, version 2, procedure 4, AUTH_NULL) over
+# TCP with RFC 5531 record marking, and require an accepted REPLY that echoes the request xid and carries at least
+# one registration, among which the portmapper itself (program 100000). A reply that repeats the request is not
+# a REPLY and is not reported. The program names, versions, protocols and ports are listed in the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL rpcinfo.nasl (GPL-2.0-only); same DUMP request. Improvements: strict RPC reply
+# validation (xid, REPLY, ACCEPTED, SUCCESS) and the registrations are decoded in the evidence.
+uid: ef2bea41-05e8-4933-82dd-f888448a03c5
+name: "RPC portmapper (rpcbind) registered program list disclosed"
+description: |
+  The RPC portmapper (rpcbind) on this host answers the DUMP procedure to any client and returns the list of every RPC program registered on the machine, with its version, transport protocol and port. The list exposes which RPC services (NFS, mountd, statd, NIS and others) are running and where.
+
+  This check sends one PMAPPROC_DUMP call over TCP and reports the host when the reply is a valid accepted RPC reply listing at least the portmapper itself; the decoded list is added to the evidence. Nothing is registered, called or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [rpc, rpcbind, portmapper, sunrpc, detection, exposure, informational]
+services: [rpcbind, sunrpc]
+ports: [111]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc1833"
+  - "https://www.rfc-editor.org/rfc/rfc5531"
+
+steps:
+  - id: init-d
+    action: set_var
+    var_name: d
+    var_value: {connected: false, response_hex: null}
+
+  # PMAPPROC_DUMP (100000 v2 proc 4), AUTH_NULL cred and verifier, xid "NOC\x10".
+  - id: dump
+    action: tcp_dialogue
+    port: "{{port}}"
+    tls: false
+    read_banner: false
+    timeout_secs: 8
+    send_hex: "800000284e4f43100000000000000002000186a0000000020000000400000000000000000000000000000000"
+    store_as: d
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(d.response_hex) == "string" { h = tolower(d.response_hex); }
+      let ok = false;
+      let list = "";
+      let n = strlen(h);
+      if n >= 56 && substr(h, 8, 15) == "4e4f4310" && u32be(substr(h, 16, 23)) == 1 && u32be(substr(h, 24, 31)) == 0 {
+        let vl = u32be(substr(h, 40, 47));
+        let off = 48 + vl * 2;
+        if vl <= 400 && n >= off + 8 && u32be(substr(h, off, off + 7)) == 0 {
+          off += 8;
+          let names = #{ "100000": "portmapper", "100003": "nfs", "100005": "mountd", "100021": "nlockmgr", "100024": "status", "100011": "rquotad", "100004": "ypserv", "100007": "ypbind", "100001": "rstatd", "100002": "rusersd", "100227": "nfs_acl" };
+          let count = 0;
+          let portmapper = false;
+          while off + 8 <= n && u32be(substr(h, off, off + 7)) == 1 && count < 200 && off + 48 <= n {
+            let prog = u32be(substr(h, off + 8, off + 15));
+            let ver = u32be(substr(h, off + 16, off + 23));
+            let pr = u32be(substr(h, off + 24, off + 31));
+            let pt = u32be(substr(h, off + 32, off + 39));
+            if prog == 100000 { portmapper = true; }
+            let nm = prog.to_string();
+            if names.contains(nm) { nm = names[nm]; }
+            let proto = if pr == 6 { "tcp" } else if pr == 17 { "udp" } else { pr.to_string() };
+            if count < 40 { list += nm + " v" + ver + " " + proto + "/" + pt + "; "; }
+            count += 1;
+            off += 40;
+          }
+          ok = portmapper && count > 0;
+          list = count.to_string() + " registrations: " + list;
+        }
+      }
+      #{ ok: ok, list: list }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RPC portmapper (rpcbind) registered program list disclosed"
+        description: "The portmapper answered the DUMP procedure and returned the list of RPC programs registered on the host, which tells a remote client which RPC services to target."
+        remediation: "Restrict access to the portmapper (TCP/UDP 111) with a firewall to the hosts that need it, or stop rpcbind where no RPC service is used."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "rpcbind DUMP reply: {{v.list}}"

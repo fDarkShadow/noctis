@@ -1,0 +1,10 @@
+---
+- name: "http-server-banner — HTTP server banner disclosure"
+  hosts: http_server_banner
+  gather_facts: false
+  vars:
+    cve_id: "http-server-banner"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-server-banner.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,65 @@
+# Ubiquiti (UBNT) Discovery Protocol detection (UDP 10001, no CVE)
+#
+# Ubiquiti devices (airMAX, UniFi, EdgeRouter...) answer the UBNT discovery query, a 4-byte packet 01 00 00 00, on
+# UDP 10001 with a TLV record that carries the device MAC address, IP address, firmware, hostname and model.
+# The service discloses that inventory data to anyone who can reach the port.
+#
+# Detection (QoD 70, read-only): send the discovery query; a reply whose first three bytes are 01 00 00, whose
+# fourth byte is the length of the TLV body and whose total size is exactly 4 + that length is a UBNT discovery
+# answer. An empty body (a reflector sending the query back has length 0) is not reported. Nothing is written or
+# changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ubnt_discovery_protocol_detect.nasl (GPL-2.0-only);
+# improvement: the declared length must match the datagram, and an empty record is rejected.
+uid: 9af2cf23-be03-4e84-a42d-2e0c9a24db1f
+name: "Ubiquiti Discovery Protocol detection (UDP)"
+description: |
+  A Ubiquiti (UBNT) device answers the UBNT discovery protocol on UDP 10001 and discloses its device inventory record.
+
+  This check sends the 4-byte discovery query and reports the service when the reply starts with 01 00 00, declares a TLV body length in its fourth byte and is exactly that long. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [ubiquiti, ubnt, discovery, udp, exposure, detection]
+services: [ubnt-discovery, ubnt]
+ports: [10001]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-u
+    action: set_var
+    var_name: u
+    var_value: {responded: false, response_hex: ""}
+
+  - id: query
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "01000000"
+    timeout_secs: 5
+    store_as: u
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(u.response_hex) == "string" { u.response_hex } else { "" };
+      let n = strlen(h);
+      let l = if n >= 8 { u8(substr(h, 6, 7)) } else { 0 };
+      #{ ok: u.responded == true && n >= 10 && substr(h, 0, 5) == "010000" && l >= 1 && n == 8 + 2 * l }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Ubiquiti Discovery Protocol detection (UDP)"
+        description: "The UDP service answered the UBNT discovery query with a device record: the device discloses its MAC address, IP address, firmware and model to the network."
+        remediation: "Block UDP port 10001 from untrusted networks, or disable the discovery service on the device."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UBNT discovery reply (hex): {{u.response_hex}}"
+      stop: true
