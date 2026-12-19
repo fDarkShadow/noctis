@@ -1,0 +1,151 @@
+# TLS_FALLBACK_SCSV support — no CVE
+#
+# TLS_FALLBACK_SCSV (RFC 7507) is a signalling cipher suite value a client adds to its ClientHello when it retries a
+# connection with a lower protocol version. A server that supports a higher version than the one offered and implements
+# the extension aborts with the fatal alert inappropriate_fallback (86), which stops downgrade attacks such as POODLE.
+#
+# Detection (QoD 70, read-only): send a ClientHello that offers TLS 1.1 (then TLS 1.0, then SSL 3.0 while no answer was
+# conclusive) and carries the 0x5600 value, and read the first record of the reply. A fatal alert with description 86
+# means the service supports TLS_FALLBACK_SCSV. A ServerHello or any other alert is not reported. Nothing is sent after
+# the ClientHello.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tls_fallback_scsv_enabled.nasl (GPL-2.0-only); improvement: the downgraded
+# versions are tried from TLS 1.1 down, because a server that disabled SSL 3.0 answers a protocol_version alert to the
+# SSL 3.0 hello before it looks at the fallback value.
+uid: 505a5378-981d-4211-b81f-308e98329a2f
+name: "TLS service supports TLS_FALLBACK_SCSV"
+description: |
+  Detects a TLS service that implements TLS_FALLBACK_SCSV (RFC 7507) and so refuses protocol downgrade attempts.
+
+  The test sends a TLS ClientHello that offers an older protocol version (TLS 1.1, then TLS 1.0 and SSL 3.0 when the
+  earlier ones were not conclusive) together with the TLS_FALLBACK_SCSV signalling value, and reports the service when
+  the first record of the reply is the fatal alert inappropriate_fallback. No handshake is completed and nothing is
+  changed on the target.
+cves: []
+severity: info
+category: hardening
+confidence_base: 0.30
+tags: [tls, ssl, downgrade, poodle, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc7507"
+  - "OpenVAS/Greenbone NASL gb_tls_fallback_scsv_enabled.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: r_a
+    var_value: {sent: false, response_hex: ""}
+
+  - id: open-a
+    action: tcp_open
+    handle: scsv_a
+    tls: false
+    timeout_secs: 5
+    store_as: c_a
+
+  - id: hello-a
+    action: tcp_send
+    handle: scsv_a
+    condition: "c_a.connected == true"
+    send_hex: "16030200350100003103026e6f637469732d66616c6c6261636b2d70726f62652d3031323334353637616200000ac013c014002f003556000100"
+    timeout_secs: 5
+    store_as: r_a
+
+  - id: close-a
+    action: tcp_close
+    handle: scsv_a
+
+  - id: judge-a
+    action: script
+    store_as: j_a
+    code: |
+      let h = if type_of(r_a.response_hex) == "string" { tolower(r_a.response_hex) } else { "" };
+      #{ ok: r_a.sent == true && strlen(h) >= 14 && substr(h, 0, 1) == "15" && substr(h, 2, 3) == "03" && substr(h, 10, 11) == "02" && substr(h, 12, 13) == "56" }
+
+  - id: init-b
+    action: set_var
+    var_name: r_b
+    var_value: {sent: false, response_hex: ""}
+
+  - id: open-b
+    action: tcp_open
+    handle: scsv_b
+    tls: false
+    condition: "j_a.ok != true"
+    timeout_secs: 5
+    store_as: c_b
+
+  - id: hello-b
+    action: tcp_send
+    handle: scsv_b
+    condition: "j_a.ok != true && c_b.connected == true"
+    send_hex: "16030100350100003103016e6f637469732d66616c6c6261636b2d70726f62652d3031323334353637616200000ac013c014002f003556000100"
+    timeout_secs: 5
+    store_as: r_b
+
+  - id: close-b
+    action: tcp_close
+    handle: scsv_b
+
+  - id: judge-b
+    action: script
+    store_as: j_b
+    code: |
+      let h = if type_of(r_b.response_hex) == "string" { tolower(r_b.response_hex) } else { "" };
+      #{ ok: r_b.sent == true && strlen(h) >= 14 && substr(h, 0, 1) == "15" && substr(h, 2, 3) == "03" && substr(h, 10, 11) == "02" && substr(h, 12, 13) == "56" }
+
+  - id: init-c
+    action: set_var
+    var_name: r_c
+    var_value: {sent: false, response_hex: ""}
+
+  - id: open-c
+    action: tcp_open
+    handle: scsv_c
+    tls: false
+    condition: "j_b.ok != true"
+    timeout_secs: 5
+    store_as: c_c
+
+  - id: hello-c
+    action: tcp_send
+    handle: scsv_c
+    condition: "j_b.ok != true && c_c.connected == true"
+    send_hex: "16030000350100003103006e6f637469732d66616c6c6261636b2d70726f62652d3031323334353637616200000ac013c014002f003556000100"
+    timeout_secs: 5
+    store_as: r_c
+
+  - id: close-c
+    action: tcp_close
+    handle: scsv_c
+
+  - id: judge-c
+    action: script
+    store_as: j_c
+    code: |
+      let h = if type_of(r_c.response_hex) == "string" { tolower(r_c.response_hex) } else { "" };
+      #{ ok: r_c.sent == true && strlen(h) >= 14 && substr(h, 0, 1) == "15" && substr(h, 2, 3) == "03" && substr(h, 10, 11) == "02" && substr(h, 12, 13) == "56" }
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ver = if j_a.ok { "TLS 1.1" } else if j_b.ok { "TLS 1.0" } else if j_c.ok { "SSL 3.0" } else { "" };
+      #{ ok: ver != "", ver: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "TLS service supports TLS_FALLBACK_SCSV"
+        description: "The service answered a ClientHello offering an older protocol version together with the TLS_FALLBACK_SCSV value with the fatal alert inappropriate_fallback, so protocol downgrade attempts are refused."
+        remediation: "No action needed; keep the TLS library up to date and disable legacy protocol versions that are not required."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "inappropriate_fallback alert (86) on port {{port}} for a {{v.ver}} ClientHello"

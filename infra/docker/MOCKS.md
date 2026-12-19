@@ -10432,6 +10432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tls-dh-weak-group-mock
 - general/tls-dh-weak-group
 
+## tls-fallback-scsv-mock
+- general/tls-fallback-scsv-detect
+
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
 
@@ -10744,6 +10747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
+
+## ultravnc-dsm-mock
+- general/ultravnc-dsm-detect
 
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi

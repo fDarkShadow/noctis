@@ -3391,6 +3391,7 @@ group "default" {
     "tls-client-cert-required-mock",
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
+    "tls-fallback-scsv-mock",
     "tls-sweet32-mock",
     "todoyu-detect-mock",
     "todoyu-jscalendar-xss-mock",
@@ -3492,6 +3493,7 @@ group "default" {
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
+    "ultravnc-dsm-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -34350,6 +34352,15 @@ target "tls-dh-weak-group-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tls-fallback-scsv-mock" {
+  name       = "tls-fallback-scsv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-fallback-scsv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-fallback-scsv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tls-sweet32-mock" {
   name       = "tls-sweet32-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35256,6 +35267,14 @@ target "ultraseek-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultraseek-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultravnc-dsm-mock" {
+  name       = "ultravnc-dsm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultravnc-dsm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultravnc-dsm-mock:${variant}"]
 }
 
 target "ungallery-source-pic-lfi-mock" {
