@@ -112,7 +112,7 @@ steps:
     on_match:
       finding:
         title: "Sun/Oracle OpenSSO web interface detection"
-        description: "The OpenSSO login page returned the OpenSSO login page, while a random absent path did not: the product is reachable."
+        description: "The login page of Sun/Oracle OpenSSO is reachable: it returned HTTP 200 with an X-DSAMEVersion header, while a random absent path did not."
         remediation: "Restrict access to the web interface to the networks that need it and keep the device patched."
         confidence_delta: 0.40
         qod: 70
