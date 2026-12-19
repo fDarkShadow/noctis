@@ -10153,6 +10153,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-mock
 - teampass/CVE-2014-3772
 
+## teamspeak3-udp-detect-mock
+- teamspeak/teamspeak3-udp-detect
+
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
 
@@ -12246,6 +12249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yacy-2651-mock
 - yacy/CVE-2004-2651
+
+## yahoo-messenger-detect-mock
+- yahoo-messenger/yahoo-messenger-detect
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370

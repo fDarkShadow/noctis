@@ -1,0 +1,93 @@
+# Yahoo Messenger peer-to-peer listener detected (no CVE)
+#
+# The Yahoo Messenger client opens a peer-to-peer (file sharing) listener, TCP 5101 by default, that speaks the YMSG
+# protocol. A YMSG peer-to-peer request is answered with a packet that starts with the "YMSG" signature.
+#
+# Detection (QoD 70, read-only): send one YMSG peer-to-peer request (service 0x4d, version 16, a fixed test user name
+# and the PEERTOPEER key) and require a reply that starts with the "YMSG" signature and holds a full 20-byte header. A reply that repeats
+# the request (it carries the test user name) is not reported (echo services). Nothing is stored or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL yahoo_msg_running.nasl (GPL-2.0-only); same request bytes as the original.
+# Improvements: a late reply is read, and an echo of the request is rejected.
+uid: 591f6b42-2a3e-4f45-a50e-573dc84b08b9
+name: "Yahoo Messenger peer-to-peer listener detected"
+description: |
+  A Yahoo Messenger client is listening for peer-to-peer (file sharing) connections on this TCP port and answers the YMSG protocol to any client. The client can be used to chat and to exchange files with other users.
+
+  This check sends one YMSG peer-to-peer request and reports the service when the reply starts with the YMSG signature and is not a copy of the request. Nothing is stored or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [yahoo, messenger, ymsg, instant-messaging, detection, exposure, informational]
+services: [unknown]
+ports: [5101]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {responded: false, response_hex: null}
+
+  - id: init-a-late
+    action: set_var
+    var_name: a_late
+    var_value: {responded: false, response_hex: null}
+
+  - id: open
+    action: tcp_open
+    handle: ymsg
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: conn
+
+  - id: probe
+    action: tcp_send
+    handle: ymsg
+    condition: "conn.connected == true"
+    send_hex: "594d534700100000003d004d000000000000000034c080626c6164796a6f6b6572c080323431c08030c08035c080626c6164796a6f6b6572c0803133c08035c0803439c08050454552544f50454552c080"
+    timeout_secs: 4
+    store_as: a
+
+  - id: wait-a
+    action: sleep
+    duration_ms: 1500
+    condition: "conn.connected == true && a.responded == false"
+
+  - id: read-a
+    action: tcp_send
+    handle: ymsg
+    send: ""
+    timeout_secs: 3
+    condition: "conn.connected == true && a.responded == false"
+    store_as: a_late
+
+  - id: close
+    action: tcp_close
+    handle: ymsg
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = "";
+      if type_of(a.response_hex) == "string" { h += a.response_hex; }
+      if type_of(a_late.response_hex) == "string" { h += a_late.response_hex; }
+      h = tolower(h);
+      #{ ok: strlen(h) >= 40 && substr(h, 0, 7) == "594d5347" && stridx(h, "626c6164796a6f6b6572") < 0 && stridx(h, "594d534700100000003d004d000000000000000034c080626c6164796a6f6b6572c080323431c08030c08035c080626c6164796a6f6b6572c0803133c08035c0803439c08050454552544f50454552c080") < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Yahoo Messenger peer-to-peer listener detected"
+        description: "The TCP service answered a YMSG peer-to-peer request with the YMSG signature, so a Yahoo Messenger client is listening for peer-to-peer connections."
+        remediation: "Block inbound access to the Yahoo Messenger peer-to-peer port (TCP 5101) at the firewall, or uninstall the client where instant messaging and file sharing are not allowed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP service answered the YMSG peer-to-peer request with the YMSG signature"
