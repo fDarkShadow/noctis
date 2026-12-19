@@ -4425,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingate-siparator-detect-mock
 - ingate-siparator/ingate-siparator-detect
 
+## ingres-iigcd-detect-mock
+- ingres/ingres-iigcd-detect
+
 ## ingreslock-mock
 - ingreslock/ingreslock-backdoor
 
