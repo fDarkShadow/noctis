@@ -6798,6 +6798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
 
+## nntp-detect-mock
+- nntp/nntp-detect
+
 ## nntp-server-detect-mock
 - general/nntp-server-detect
 
