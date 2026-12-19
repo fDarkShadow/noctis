@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-web-services-detect-mock
+- axis2/axis2-web-services-detect
+
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
@@ -4002,6 +4005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
 
+## hp-ilo-http-detect-mock
+- hp-ilo/hp-ilo-http-detect
+
 ## hp-ip-console-switch-default-credentials-mock
 - hp-ip-console-switch/default-credentials
 
@@ -5302,6 +5308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 
+## landesk-management-agent-detect-mock
+- landesk/landesk-management-agent-detect
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 
@@ -5335,6 +5344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
+
+## lcdproc-detect-mock
+- lcdproc/lcdproc-detect
 
 ## ldap-mock
 - general/ldap-anonymous-bind
@@ -6090,6 +6102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mitel-enterprise-manager-detect-mock
 - mitel-em/mitel-enterprise-manager-detect
 
+## mldonkey-http-detect-mock
+- mldonkey/mldonkey-http-detect
+
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
 
@@ -6463,6 +6478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
 
+## napster-detect-mock
+- napster/napster-detect
+
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
@@ -6755,6 +6773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
+
+## nntp-server-detect-mock
+- general/nntp-server-detect
 
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
@@ -9935,6 +9956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-9553-mock
 - synology/dsm-sa-17-29
 
+## synology-beestation-http-detect-mock
+- synology/synology-beestation-http-detect
+
 ## synology-dsm-http-detect-mock
 - synology/synology-dsm-http-detect
 
@@ -10350,6 +10374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tp-link-range-extender-detect-mock
 - tp-link/tp-link-wireless-range-extender-detect
 
+## tp-link-router-http-detect-mock
+- tp-link/tp-link-router-http-detect
+
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
 
@@ -10522,6 +10549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
+
+## uddi-http-detect-mock
+- uddi/uddi-http-detect
 
 ## uebimiau-install-stage-lfi-mock
 - uebimiau/uebimiau-install-stage-lfi

@@ -1,0 +1,97 @@
+# TP-Link wireless router web interface detection (HTTP) (no CVE)
+#
+# TP-Link wireless routers either ask for HTTP Basic authentication on / with a realm naming the product, or
+# serve a home page that identifies the vendor and the device model.
+#
+# Detection (QoD 70, read-only): GET / matches one of two shapes. (1) A WWW-Authenticate header with a Basic realm
+# "TP-Link ... Wireless ... Router". (2) An HTTP 200 page carrying a vendor link to www.tp-link.com and the word
+# "Router" together with a modelName variable, or the "o-network-router" marker with the TP-Link company banner.
+# Control: a random absent path must match neither shape (a server answering every path the same way is not
+# reported). Nothing is sent but two GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tp_link_routers_http_detect.nasl (GPL-2.0-only), first two detection
+# branches; improvements: an absent-path control request.
+uid: 3ee010ec-d5ff-435d-a5c9-cdb825383e26
+name: "TP-Link wireless router web interface detection (HTTP)"
+description: |
+  Detects a TP-Link wireless router from the Basic-authentication realm or the home page served on /.
+
+  This check requests / and reports the product when the reply carries a Basic realm naming a TP-Link wireless
+  router, or an HTTP 200 page that identifies TP-Link and a router model, while a request for a random absent path
+  matches neither. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["tp-link", "router", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let m = |s, h, b| {
+        let a = if "www-authenticate" in h { h["www-authenticate"] } else { "" };
+        let realm = ereg("Basic realm=\"TP-Link.*Wireless.*Router", a) || ereg("Basic realm=\"TP-LINK.*Wireless.*Router", a);
+        let page = s == 200 && (
+          (b.contains("o-network-router") && ereg("<div class=\"company\">TP-Link (Corporation Limited|Technologies Co\\., Ltd)", b))
+          || (b.contains("<a href=\"http://www.tp-link.com\">") && b.contains("Router") && ereg("var modelName\\s*=\\s*\"[^\"]+\";", b)));
+        realm || page
+      };
+      let rb = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.call(r.status, r.headers, rb) && ctl.status > 0 && !m.call(ctl.status, ctl.headers, cb) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TP-Link wireless router web interface detection (HTTP)"
+        description: "/ returned a TP-Link wireless router login realm or home page, while a random absent path did not: the device web interface is reachable."
+        remediation: "Restrict access to the router web interface to the management network and keep the firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned a TP-Link wireless router realm or home page; a random absent path did not"
+      stop: true

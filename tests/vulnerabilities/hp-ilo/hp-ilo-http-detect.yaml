@@ -1,0 +1,126 @@
+# HP Integrated Lights-Out (iLO) web interface detection (no CVE)
+#
+# Detection (QoD 70, read-only): GET / and recognise the iLO management web interface from the login page
+# (title + Hewlett-Packard / HPE copyright, iLO javascript helpers) or from the iLO server header. For the page-body
+# variants a random absent path must not carry the same markers (a server answering every path with the page is not
+# reported). When recognised, /xmldata?item=All is read to add the firmware revision and iLO generation to the evidence.
+#
+# Ported from OpenVAS/Greenbone NASL ilo_detect.nasl (GPL-2.0-only);
+# improvements: an absent-path control request for the body markers.
+uid: 9fd43a37-b1b1-4bd1-bc06-998b0508f038
+name: "HP Integrated Lights-Out (iLO) web interface detection"
+description: |
+  Detects the web interface of an HP / HPE Integrated Lights-Out (iLO) out-of-band management controller.
+
+  This check requests / and reports the product when the reply carries the iLO login page markers (an iLO
+  title together with the Hewlett-Packard or Hewlett Packard Enterprise copyright, the "HP Integrated Lights-Out"
+  banner text, or the iLO javascript helpers) while a request for a random absent path does not, or when the HTTP
+  Server header is HP-iLO-Server / HPE-iLO-Server. It then reads /xmldata?item=All to report the firmware revision and
+  the iLO generation when available. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["hp", "hpe", "ilo", "bmc", "detect"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hits = [];
+      for x in [r, ctl] {
+        let b = if type_of(x.body) == "string" { x.body } else { "" };
+        let hp = b.contains("Hewlett-Packard Development Company");
+        let hit = (ereg("(<title>HP iLO Login</title>|<title>iLO [0-9]+</title>)", b) && hp)
+          || (b.contains("HP Integrated Lights-Out") && ereg("Copyright .+ Hewlett-Packard Development Company", b))
+          || (b.contains("<title>HP Remote Insight<") && hp)
+          || (ereg(">HP Integrated Lights-Out [0-9]+ Login<", b) && ereg("Copyright.*Hewlett Packard Enterprise Development", b))
+          || (b.contains("iLO.getSVG") && b.contains("iLO.getCookie"))
+          || (b.contains("EVT_ILO_RESET_PULSE") && b.contains("iLOGlobal"));
+        hits.push(hit);
+      }
+      let srv = if r.headers.contains("server") { r.headers["server"] } else { "" };
+      let hdr = srv == "HP-iLO-Server" || srv.starts_with("HP-iLO-Server/") || srv == "HPE-iLO-Server" || srv.starts_with("HPE-iLO-Server/");
+      #{ ok: r.status > 0 && ((hits[0] && ctl.status > 0 && !hits[1]) || hdr) }
+
+  - id: init-x
+    action: set_var
+    var_name: x
+    var_value: {status: 0, body: ""}
+    condition: "v.ok"
+
+  - id: xmldata
+    action: http_request
+    method: GET
+    path: "/xmldata?item=All"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: x
+    condition: "v.ok"
+
+  - id: info
+    action: script
+    store_as: info
+    code: |
+      let b = if type_of(x.body) == "string" { x.body } else { "" };
+      let fw = eregmatch("<FWRI>([^<]+)</FWRI>", b);
+      let gen = eregmatch("<PN>Integrated Lights-Out ([0-9]+)", b);
+      #{ fw: if fw.len() > 1 { fw[1] } else { "unknown" }, gen: if gen.len() > 1 { gen[1] } else { "unknown" } }
+    condition: "v.ok"
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HP Integrated Lights-Out (iLO) web interface detected"
+        description: "The web server identifies as an HP / HPE iLO management controller (iLO generation {{info.gen}}, firmware {{info.fw}}). Out-of-band management interfaces should only be reachable from a dedicated management network."
+        remediation: "Restrict access to the iLO web interface to a dedicated management network and keep the iLO firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "iLO web interface markers on / (iLO generation {{info.gen}}, firmware {{info.fw}})"
+      stop: true

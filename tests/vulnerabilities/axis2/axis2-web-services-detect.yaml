@@ -1,0 +1,131 @@
+# Apache Axis2 web services listing detection (no CVE)
+#
+# Apache Axis2 serves the list of its deployed web services at /services/ (or /services/listServices), under /axis2 when deployed as a web application.
+#
+# Detection (QoD 70, read-only): GET /services/, /axis2/services/, /services/listServices or /axis2/services/listServices must answer HTTP 200 with a page titled "Axis2: Services" or "List Services". A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL sw_apache_axis2_web_services_http_detect.nasl (GPL-2.0-only);
+# improvements: The four usual locations are probed without needing a prior product detection, and a random absent path is requested as a control.
+uid: a2947356-a100-469b-88b5-5742c83fde05
+name: "Apache Axis2 web services listing detection"
+description: |
+  Detects Apache Axis2 and its deployed web services list exposed over HTTP or HTTPS.
+
+  Detection rule: GET /services/, /axis2/services/, /services/listServices or /axis2/services/listServices must answer HTTP 200 with a page titled "Axis2: Services" or "List Services". Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["apache", "axis2", "web-services", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r0
+    action: set_var
+    var_name: r0
+    var_value: {status: 0, body: ""}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/services/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r0
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: ""}
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/axis2/services/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: ""}
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/services/listServices"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {status: 0, body: ""}
+
+  - id: probe3
+    action: http_request
+    method: GET
+    path: "/axis2/services/listServices"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r3
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      fn hit(r) {
+        if type_of(r.status) != "i64" || r.status != 200 { return false; }
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        return b.contains("<title>Axis2: Services</title>") || b.contains("<title>List Services</title>");
+      }
+      #{ ok: (hit(r0) || hit(r1) || hit(r2) || hit(r3)) && ctl.status > 0 && !hit(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache Axis2 web services listing detection"
+        description: "The Axis2 services listing page was served, while a random absent path did not return it: Apache Axis2 is reachable and publishes its deployed web services."
+        remediation: "Remove the Axis2 web application or restrict access to its services listing page to trusted networks and the clients that need it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The Axis2 services listing page was returned (title Axis2: Services / List Services)"
+      stop: true
