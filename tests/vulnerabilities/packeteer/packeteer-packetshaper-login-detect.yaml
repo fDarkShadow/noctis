@@ -2,7 +2,7 @@
 #
 # The web management interface of Packeteer / Blue Coat PacketShaper appliances serves a PacketShaper login page from an embedded httpd and sets a PScfgstr cookie.
 #
-# Detection (QoD 70, read-only): GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1., a Set-Cookie header carrying a PScfgstr cookie and a page titled "PacketShaper Login". A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests.
+# Detection (QoD 70, read-only): GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1. and a page titled "PacketShaper Login". A random absent path is requested as a control and must not match, so a server answering every path alike is not reported. Nothing is sent but GET requests. The PScfgstr cookie of the reference check is not required: only one Set-Cookie header per reply is kept by the HTTP client.
 #
 # Ported from OpenVAS/Greenbone NASL packeteer_web_detect.nasl (GPL-2.0-only);
 # improvements: HTTPS is covered too and a random absent path is requested as a control.
@@ -11,7 +11,7 @@ name: "Packeteer/Blue Coat PacketShaper web management interface detection"
 description: |
   Detects the web management interface of a Packeteer / Blue Coat PacketShaper traffic-management appliance exposed over HTTP or HTTPS.
 
-  Detection rule: GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1., a Set-Cookie header carrying a PScfgstr cookie and a page titled "PacketShaper Login". Nothing is written or changed on the target.
+  Detection rule: GET /login.htm must answer HTTP 200 with a Server header starting with httpd/1. and a page titled "PacketShaper Login". Nothing is written or changed on the target.
 cves: []
 severity: info
 category: exposure
@@ -69,7 +69,7 @@ steps:
         let srv = if h.contains("server") { h["server"] } else { "" };
         let www = if h.contains("www-authenticate") { h["www-authenticate"] } else { "" };
         let ck = if h.contains("set-cookie") { h["set-cookie"] } else { "" };
-        return ereg("(?i)^httpd/1\\.", srv) && ereg("(?i)(^|[^a-z0-9])PScfgstr=", ck) && ereg("(?i)PacketShaper Login</title>", b);
+        return ereg("(?i)^httpd/1\\.", srv) && ereg("(?i)PacketShaper Login</title>", b);
       }
       #{ ok: hit(r) && ctl.status > 0 && !hit(ctl) }
 
@@ -81,9 +81,9 @@ steps:
     on_match:
       finding:
         title: "Packeteer/Blue Coat PacketShaper web management interface detection"
-        description: "/login.htm returned the PacketShaper login page with its httpd Server header and PScfgstr cookie, while a random absent path did not: the Packeteer/Blue Coat PacketShaper management interface is reachable."
+        description: "/login.htm returned the PacketShaper login page with its httpd Server header, while a random absent path did not: the Packeteer/Blue Coat PacketShaper management interface is reachable."
         remediation: "Restrict access to the PacketShaper management interface to the administration network and keep the appliance firmware updated."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /login.htm returned the PacketShaper Login page with Server httpd/1.x and a PScfgstr cookie"
+        evidence: "GET /login.htm returned the PacketShaper Login page with Server httpd/1.x"
       stop: true
