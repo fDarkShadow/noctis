@@ -1592,6 +1592,7 @@
   "intellio-visus/default-credentials.yaml": "cac0a7d1067331d61811b85df2a8a22ca53dc379301e6d26475eca50671a094b",
   "interactive-story/CVE-2001-0804.yaml": "60c8bfe4ee36bcdc68749aed0c9d9ed02d4e1f40fa376103b62608a8bc03ce69",
   "interchange/interchange-detect.yaml": "bf7be7f1d7a848b433e0cfd02cd2f54a6a8d96cd54f7a3c03744b2b1dee3f8f7",
+  "interchange/interchange-server-detect.yaml": "e75614e14cdcd9350b6faaa97e72a013ed8e49ebe03675c4c7e2cbc4673d7699",
   "interleave/basicstats-xss.yaml": "f39bbc51f129cc4f17f387ee8060aeaaf5491f392c1864f8f07961e89866134f",
   "interlogix-truvision/default-credentials.yaml": "03fe7e44f3518615cde77c9c1631d5ad3598679cbce50b13d44ebb0b2e0b2be4",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
