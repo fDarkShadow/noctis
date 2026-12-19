@@ -64,4 +64,4 @@ steps:
         remediation: "Expose the Obby server only to the users who need it, and firewall TCP port 6522 otherwise."
         confidence_delta: 0.40
         qod: 70
-        evidence: "The service answered with an obby_welcome greeting of {{{{v.len}}}} bytes"
+        evidence: "The service answered with an obby_welcome greeting of {{v.len}} bytes"
