@@ -1,0 +1,76 @@
+# Microsoft SMTP service MX record parsing denial of service and reply memory disclosure, MS10-024 (vulnerable version)
+#
+# Remote banner check (QoD 70): the SMTP greeting is read and the announced version is compared with the
+# affected range; nothing is sent to the server. No benign exploitation proof exists for this flaw,
+# so a banner match is the strongest non-intrusive evidence.
+# The regex is anchored on the product token followed by its version field.
+#
+# Ranges: the builds below the MS10-024 fix of each branch (2000 5.0.2195.7381, Server 2003 / XP x64 6.0.3790.4675,
+# XP SP2 6.0.2600.3680, XP SP3 6.0.2600.5949, Server 2008 R2 7.5.7600.16544 / 7.5.7600.20660); the Server 2008 and
+# Exchange 2007/2010 builds of NVD are not covered because the banner form of their fixed build is not documented.
+# Credit: range taken from the NVD affected-version list and the vendor/advisory banner form; logic adapted
+# from OpenVAS/Greenbone NASL 2010/gb_ms10_024.nasl (GPL-2.0-only).
+# NVD publishes only a CVSS v2 base score for these CVEs; it is used as is.
+uid: 4762dbba-9ddb-44fc-96c5-0268a72efa86
+name: "Microsoft SMTP service MX parsing DoS and reply memory disclosure, MS10-024 (vulnerable version)"
+description: |
+  The SMTP component of Windows 2000, XP, Server 2003 and Server 2008 R2 and of Exchange Server 2000 and 2003 does not parse MX records correctly, which lets a remote DNS server stop the service (CVE-2010-0024), and does not allocate memory for command replies correctly, which lets a remote attacker read fragments of e-mail (CVE-2010-0025). The feed reads the SMTP greeting and reports a Microsoft SMTP service whose announced build is older than the MS10-024 fix of its branch. Nothing is sent to the server.
+category: exposure
+cves: [CVE-2010-0024, CVE-2010-0025]
+cvss: 5.0
+severity: medium
+confidence_base: 0.30
+tags: [microsoft, smtp, windows, exchange, ms10-024, version-check]
+services: [smtp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-0024"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-0025"
+  - "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-024"
+
+steps:
+  # Read the greeting only — nothing is sent.
+  - id: greeting
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 10
+    store_as: bn
+
+  - id: version
+    action: script
+    condition: "bn.connected == true"
+    store_as: ver
+    code: |
+      let b = bn.banner;
+      if type_of(b) != "string" { b = ""; }
+      let m = eregmatch("^220[ -][^\r\n]*Microsoft ESMTP MAIL Service, Version: ([0-9]+(\\.[0-9]+){3})", b);
+      let v = "";
+      let vuln = false;
+      if type_of(m) == "array" && m.len() >= 2 {
+        v = m[1];
+        let p = [];
+        for s in split(v, ".") { p.push(int(s)); }
+        if p.len() == 4 {
+          // [major, minor, build, first vulnerable revision, fixed revision] per branch
+          let rs = [[5,0,2195,0,7381],[6,0,3790,0,4675],[6,0,2600,0,3680],[6,0,2600,5000,5949],[7,5,7600,16000,16544],[7,5,7600,20000,20660]];
+          for r in rs {
+            if p[0] == r[0] && p[1] == r[1] && p[2] == r[2] && p[3] >= r[3] && p[3] < r[4] { vuln = true; }
+          }
+        }
+      }
+      #{ ok: v != "", vuln: vuln, version: v }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "Microsoft SMTP service vulnerable to MX parsing denial of service and reply memory disclosure (MS10-024)"
+        description: "The SMTP greeting announces a Microsoft SMTP service build older than the MS10-024 fix of its branch."
+        remediation: "Install the MS10-024 security update for the Windows or Exchange version in use."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "SMTP greeting: {{bn.banner}}"
