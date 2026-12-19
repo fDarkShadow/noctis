@@ -9579,6 +9579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
 
+## socks-proxy-detect-mock
+- general/socks-proxy-detect
+
 ## sockso-mock
 - sockso/CVE-2012-10061
 

@@ -3113,6 +3113,7 @@ group "default" {
     "snort-report-mock",
     "snowfox-cms-mock",
     "soappy-3242-mock",
+    "socks-proxy-detect-mock",
     "sockso-mock",
     "softbb-mock",
     "softbiz-classifieds-mock",
@@ -31837,6 +31838,15 @@ target "soappy-3242-mock" {
   context    = "../docker/soappy-3242-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/soappy-3242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "socks-proxy-detect-mock" {
+  name       = "socks-proxy-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/socks-proxy-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/socks-proxy-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
