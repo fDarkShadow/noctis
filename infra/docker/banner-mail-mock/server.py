@@ -5,7 +5,7 @@ Raw TCP (no HTTP): sends $MAIL_BANNER as the greeting and answers the few
 commands a probe may send with a refusal. Nothing else is modelled — the feeds
 only read the greeting.
 
-MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110) | nntp (TCP/119) | ssh (TCP/22)
+MAIL_PROTO   imap (default, TCP/143) | pop3 (TCP/110) | nntp (TCP/119) | ssh (TCP/22) | smtp (TCP/25)
 MAIL_BANNER  full greeting line, e.g. "* OK IMAP4 ready", "+OK POP3 ready", "200 NNTP ready" or "SSH-1.99-OpenSSH_3.1p1"
 MAIL_MODE    vuln | patched — only selects the default greeting.
 """
@@ -15,8 +15,8 @@ import threading
 
 PROTO = os.environ.get("MAIL_PROTO", "imap")
 MODE = os.environ.get("MAIL_MODE", "patched")
-PORT = int(os.environ.get("MAIL_PORT", {"pop3": "110", "nntp": "119", "ssh": "22"}.get(PROTO, "143")))
-OK = {"pop3": "+OK", "nntp": "200"}.get(PROTO, "* OK")
+PORT = int(os.environ.get("MAIL_PORT", {"pop3": "110", "nntp": "119", "ssh": "22", "smtp": "25"}.get(PROTO, "143")))
+OK = {"pop3": "+OK", "nntp": "200", "smtp": "220"}.get(PROTO, "* OK")
 DEFAULT = {
     "vuln": OK + " Noctis banner mock ready (vulnerable build 1.0)",
     "patched": OK + " Noctis banner mock ready (fixed build 9.9)",
@@ -38,7 +38,12 @@ def handle(conn):
                 continue
             if PROTO == "ssh":
                 break
-            if PROTO == "nntp":
+            if PROTO == "smtp":
+                if parts[0].upper() == "QUIT":
+                    conn.sendall(b"221 closing connection\r\n")
+                    break
+                conn.sendall(b"502 command not implemented\r\n")
+            elif PROTO == "nntp":
                 if parts[0].upper() == "QUIT":
                     conn.sendall(b"205 closing connection\r\n")
                     break

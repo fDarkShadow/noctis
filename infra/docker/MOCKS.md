@@ -906,6 +906,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-bamboo/CVE-2016-5229
 
 ## banner-ftp-mock
+- 3com-nbx/CVE-2002-2300
 - flash-ftp/CVE-2004-1783
 - ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
@@ -926,6 +927,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
+- exchange/CVE-2002-0698
 - inn/CVE-2000-0360
 - leafnode/CVE-2002-1661
 - qpopper/CVE-2001-1046
@@ -933,6 +935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ssh-legacy/CVE-2000-0992
 - ssh-legacy/CVE-2001-0361
 - windows-nntp/CVE-2004-0574
+- windows-smtp/CVE-2004-0840
+- windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory
+- xlight-ftp/CVE-2010-2695
 
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868

@@ -1,0 +1,10 @@
+---
+- name: "MS10-024 — Microsoft SMTP service MX parsing denial of service and reply memory disclosure (vulnerable version)"
+  hosts: ms10_024
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-0024 / CVE-2010-0025"
+    expected_cves: ["CVE-2010-0024", "CVE-2010-0025"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory.yaml"
+  roles:
+    - common_docker
