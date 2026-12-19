@@ -2732,6 +2732,7 @@ group "default" {
     "polyfill-cdn-mock",
     "pop2-mock",
     "pop3-mock",
+    "pop3-starttls-detect-mock",
     "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
@@ -28461,6 +28462,14 @@ target "pop3-mock" {
   context    = "../docker/pop3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pop3-mock:${variant}"]
+}
+
+target "pop3-starttls-detect-mock" {
+  name       = "pop3-starttls-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pop3-starttls-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pop3-starttls-detect-mock:${variant}"]
 }
 
 target "poprelayd-mock" {
