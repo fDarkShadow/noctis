@@ -1,0 +1,68 @@
+# Remote Desktop Protocol (RDP) service with TLS security negotiation (no CVE)
+#
+# RDP (MS-RDPBCGR) starts with an X.224 Connection Request carrying an RDP Negotiation Request that lists the
+# security protocols the client supports. A server that supports TLS (or CredSSP, which runs inside TLS) answers
+# with an RDP Negotiation Response (type 0x02) whose selectedProtocol is 1 (TLS) or 2 (CredSSP/NLA).
+#
+# Detection (QoD 70, read-only): send the 19-byte X.224 Connection Request with a negotiation request for
+# TLS + CredSSP and require a 19-byte reply that is a negotiation response (type 2, length 8) selecting protocol 1
+# or 2. No credentials are sent and the connection is closed right after the reply.
+#
+# Ported from OpenVAS/Greenbone NASL gb_starttls_rdp.nasl (GPL-2.0-only).
+uid: 8303956c-575f-43f0-bfb5-0f5815fcc9bd
+name: "RDP service with TLS security negotiation detected"
+description: |
+  Detects a Remote Desktop Protocol (RDP) service, normally on TCP 3389, that negotiates TLS-protected security (TLS or CredSSP/NLA).
+
+  This check sends an X.224 Connection Request containing an RDP Negotiation Request for TLS and CredSSP and reports the service when the reply is a well-formed RDP Negotiation Response (type 2, length 8) that selects TLS (1) or CredSSP (2). No credentials are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [rdp, ms-wbt-server, tls, nla, detection, informational]
+services: [ms-wbt-server, rdp]
+ports: [3389]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL gb_starttls_rdp.nasl (GPL-2.0-only)"
+  - "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rdpbcgr/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false}
+
+  - id: negotiate
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "030000130ee000000000000100080003000000"
+    store_as: r
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = if r.connected == true && type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let framed = h.len() == 38 && ereg("^[0-9a-f]+$", h);
+      let typ = if framed { u8(substr(h, 22, 23)) } else { -1 };
+      let len = if framed { u16le(substr(h, 26, 29)) } else { -1 };
+      let sel = if framed { u32le(substr(h, 30, 37)) } else { -1 };
+      #{ ok: framed && substr(h, 0, 3) == "0300" && typ == 2 && len == 8 && (sel == 1 || sel == 2), proto: if sel == 1 { "TLS" } else { "CredSSP (NLA)" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok == true"
+    on_match:
+      finding:
+        title: "RDP service with TLS security negotiation detected"
+        description: "The TCP service answered an RDP Negotiation Request with a Negotiation Response selecting TLS or CredSSP, so a Remote Desktop service is reachable from the network."
+        remediation: "Restrict access to the Remote Desktop port (TCP 3389) to the networks and VPNs that need it, and require Network Level Authentication."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RDP negotiation response on port {{port}} selected {{v.proto}}"

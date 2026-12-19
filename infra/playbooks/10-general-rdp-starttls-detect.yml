@@ -1,0 +1,10 @@
+---
+- name: "rdp-starttls-detect — RDP service with TLS security negotiation detected"
+  hosts: rdp_starttls_detect
+  gather_facts: false
+  vars:
+    cve_id: "rdp-starttls-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/rdp-starttls-detect.yaml"
+  roles:
+    - common_docker
