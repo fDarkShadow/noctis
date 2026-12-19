@@ -1,0 +1,10 @@
+---
+- name: "sap-db-vserver-detect — SAP DB vserver (x_server) detected"
+  hosts: sap_db_vserver_detect
+  gather_facts: false
+  vars:
+    cve_id: "sap-db-vserver-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-maxdb/sap-db-vserver-detect.yaml"
+  roles:
+    - common_docker

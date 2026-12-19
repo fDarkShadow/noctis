@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV SAPDBV_MODE=vuln
+EXPOSE 7210
+CMD ["python3", "/app/server.py"]

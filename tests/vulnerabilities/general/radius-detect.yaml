@@ -1,0 +1,81 @@
+# RADIUS server on UDP 1812 detection (no CVE)
+#
+# A RADIUS server (FreeRADIUS, Microsoft NPS, Cisco ISE, appliances) listens on UDP 1812 for Access-Request packets
+# from network access devices. A server that answers a client it does not know leaks its presence and can be probed
+# for shared secrets, so the port should only be reachable from the devices that authenticate against it.
+#
+# Detection (QoD 70, read-only): send one Access-Request (code 1, random identifier and Request Authenticator,
+# User-Name "noctis", a random 16-byte User-Password, NAS-Port 0) in a single UDP datagram and require a reply that
+# is an Access-Reject (3), Access-Accept (2) or Access-Challenge (11), whose identifier equals the one sent and whose
+# length field equals the bytes received. The random credentials never authenticate; nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL radius_detect.nasl (GPL-2.0-only).
+# Differences: random identifier / authenticator / password instead of fixed bytes, the reply identifier and length
+# are checked, and the datagram goes to the matched port instead of only 1812.
+uid: cbd6bf30-2b56-4aa1-b36e-b347ab74786e
+name: "RADIUS server detection (UDP)"
+description: |
+  Detects a RADIUS authentication server answering on UDP port 1812.
+
+  The test sends one Access-Request with a random identifier, a random Request Authenticator, the user name noctis and
+  a random password. The server is reported when it replies with an Access-Reject, Access-Accept or Access-Challenge
+  whose identifier is the one sent and whose length field matches the bytes received. The credentials are random, so
+  no session is opened and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [radius, aaa, udp, detect]
+services: [radius]
+ports: [1812]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc2865"
+  - "OpenVAS/Greenbone NASL radius_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: build
+    action: script
+    store_as: rad
+    code: |
+      let id = rand_hex(1);
+      let attrs = "0108" + hexstr("noctis") + "0212" + rand_hex(16) + "05060000" + "0000";
+      let n = 20 + strlen(attrs) / 2;
+      #{ id: id, req: "01" + id + p16be(n) + rand_hex(16) + attrs }
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: ask
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{rad.req}}"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let n = strlen(h) / 2;
+      let code = substr(h, 0, 1);
+      n >= 20 && (code == "03" || code == "02" || code == "0b") && substr(h, 2, 3) == rad.id
+        && u16be(substr(h, 4, 7)) == n
+
+  - id: report
+    action: match
+    source: reply.response_hex
+    pattern: "^0[23b]"
+    condition: "v"
+    on_match:
+      finding:
+        title: "RADIUS server detection (UDP)"
+        description: "The port answered a RADIUS Access-Request with a well-formed reply carrying the request identifier: a RADIUS server is reachable."
+        remediation: "Restrict UDP port 1812 to the network access devices that authenticate against the server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RADIUS reply on port {{port}}: {{reply.response_hex}}"
