@@ -1,0 +1,10 @@
+---
+- name: "sophos-cyberoam-central-console-detect — Sophos Cyberoam Central Console web interface detection"
+  hosts: ccc_detect
+  gather_facts: false
+  vars:
+    cve_id: "sophos-cyberoam-central-console-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cyberoam-ccc/sophos-cyberoam-central-console-detect.yaml"
+  roles:
+    - common_docker

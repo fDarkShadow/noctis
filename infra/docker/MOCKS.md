@@ -9505,6 +9505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sony-snc-http-detect-mock
 - sony/sony-snc-http-detect
 
+## sophos-cyberoam-central-console-detect-mock
+- cyberoam-ccc/sophos-cyberoam-central-console-detect
+
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
 
@@ -10251,6 +10254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
 
+## trend-iwsva-detect-mock
+- trend-micro-iwsva/trend-micro-iwsva-detect
+
 ## trend-micro-iwsva-mock
 - trend-micro-iwsva/default-credentials
 
@@ -10745,6 +10751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-sharespace-config-mock
 - wd-sharespace/wd-sharespace-config-xml-disclosure
 
+## wd-sharespace-web-detect-mock
+- wd-sharespace/wd-sharespace-web-detect
+
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
@@ -10809,6 +10818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
+
+## webedition-detect-mock
+- webedition/webedition-detect
 
 ## webedition-mock
 - webedition/CVE-2009-1222
@@ -10953,6 +10965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
 
+## wedgeos-management-console-detect-mock
+- wedgeos/wedgeos-management-console-detect
+
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
@@ -11061,6 +11076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## wondercms-detect-mock
+- wondercms/wondercms-detect
 
 ## wondercms-page-lfi-mock
 - wondercms/wondercms-page-lfi
