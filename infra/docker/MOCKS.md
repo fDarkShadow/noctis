@@ -8744,6 +8744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-sqli-mock
 - rconfig/rconfig-search-sqli
 
+## rdp-starttls-detect-mock
+- general/rdp-starttls-detect
+
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
