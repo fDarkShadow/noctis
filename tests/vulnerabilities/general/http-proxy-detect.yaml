@@ -6,7 +6,7 @@
 #
 # Detection (QoD 70): GET http://example.com/<random>-proxy-test (absolute URI, as sent to a proxy) must be answered
 # by a proxy: a Via / X-Cache / X-Cache-Lookup / X-Squid-Error / Proxy-Agent header that a plain origin-form request
-# for the same path does not carry, or a body that quotes the absolute URL (proxy error page), or the example.com
+# for the same path does not carry, or a proxy error page that quotes the absolute URL (Squid-style "ERR_..." / "could not be retrieved" text), or the example.com
 # page itself. The control request is a plain GET of the same path.
 #
 # Ported from OpenVAS/Greenbone NASL proxy_use.nasl (GPL-2.0-only);
@@ -18,7 +18,7 @@ description: |
 
   The test sends GET http://example.com/<random>-proxy-test as a proxy request and, on the same port, a plain GET of
   the same path as a control. The service is reported when the proxy request is answered by a proxy: a Via, X-Cache,
-  X-Cache-Lookup, X-Squid-Error or Proxy-Agent header that the control reply does not carry, an error page quoting
+  X-Cache-Lookup, X-Squid-Error or Proxy-Agent header that the control reply does not carry, a proxy error page quoting
   the absolute URL, or the example.com page itself. A server that sends the same headers on every reply (a reverse
   proxy or CDN in front of its own site) is not reported. The proxy may fetch the example.com URL; nothing else is
   sent and nothing is changed on the target.
@@ -62,7 +62,7 @@ steps:
   - id: control-request
     action: tcp_connect
     port: "{{port}}"
-    send: "GET /{{g.tok}} HTTP/1.0\r\nHost: {{target_host}}\r\nAccept: */*\r\n\r\n"
+    send: "GET /{{g.tok}} HTTP/1.0\r\nHost: example.com\r\nAccept: */*\r\n\r\n"
     timeout_secs: 10
     store_as: c
 
@@ -82,7 +82,7 @@ steps:
       let ch_hdr = egrep(pat, ch);
       let http = ereg("^http/1\\.[01] [0-9]{3}", ph) && ereg("^http/1\\.[01] [0-9]{3}", ch);
       let by_header = ph_hdr != "" && ch_hdr == "";
-      let by_url = stridx(body, "http://example.com/" + g.tok) >= 0 && stridx(cb, "http://example.com/" + g.tok) < 0;
+      let by_url = stridx(body, "http://example.com/" + g.tok) >= 0 && stridx(cb, "http://example.com/" + g.tok) < 0 && ereg("(ERR_[A-Z_]+|[Tt]he requested URL could not be retrieved|[Ww]hile trying to retrieve the URL|[Ww]hile retrieving the URL)", body);
       let by_page = ereg("^http/1\\.[01] 200", ph) && stridx(body, "Example Domain") >= 0 && stridx(cb, "Example Domain") < 0;
       let how = if by_header { "proxy headers: " + chomp(ph_hdr) } else if by_url { "error page quoting the requested URL" } else if by_page { "the example.com page was relayed" } else { "" };
       #{ ok: http && how != "", how: how }

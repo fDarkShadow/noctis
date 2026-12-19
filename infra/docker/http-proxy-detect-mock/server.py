@@ -7,6 +7,7 @@ HTTPPROXY_MODE
   deny     proxy that refuses: absolute-URI request gets 403 with an error page quoting the URL (still a proxy)
   reverse  CDN / reverse proxy: Via and X-Cache on every reply, absolute URIs treated like any path (control must
            suppress it)
+  echo     origin server printing the raw request line in its 404 page (not a proxy)
   patched  plain origin server: 404 for everything, no proxy headers
 """
 import os
@@ -43,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "deny" and absolute:
             return self._send(403, '<html><body>ERR_ACCESS_DENIED while retrieving the URL: <a href="%s">%s</a></body></html>'
                               % (self.path, self.path))
+        if MODE == "echo":
+            return self._send(404, "Not found: GET %s" % self.path)
         self._send(404, "Not found")
 
 
