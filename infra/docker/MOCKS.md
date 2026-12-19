@@ -10156,6 +10156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinywebgallery-admin-mock
 - tinywebgallery/tinywebgallery-admin-xss-lfi
 
+## tippingpoint-sms-detect-mock
+- tippingpoint-sms/tippingpoint-sms-detect
+
 ## titan-ftp-detect-mock
 - titan-ftp/titan-ftp-detect
 
