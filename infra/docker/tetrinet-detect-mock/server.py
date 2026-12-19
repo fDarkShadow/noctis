@@ -2,7 +2,7 @@
 """TetriNET game server mock (TCP 31457, no CVE).
 
 TETRINET_MODE
-  vuln     answers the login frame (ends with 0xff) with a "winlist" message
+  vuln     answers the login frame (ends with 0xff) with playernum + winlist messages
   patched  closes the connection without a reply
   other    another service: answers every request with an HTTP error
   silent   accepts the connection and sends nothing
@@ -36,7 +36,7 @@ def handle(conn):
             buf += data
             if b"\xff" in buf:
                 buf = b""
-                conn.sendall(b"winlist p1;12 t2;7\xff")
+                conn.sendall(b"playernum 1\xffwinlist p1;12 t2;7\xff")
     except OSError:
         pass
     finally:
