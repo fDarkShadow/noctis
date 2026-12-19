@@ -1312,6 +1312,7 @@
   "general/smtp-open-relay.yaml": "8c2a536579b0ecb10bef7b947d72b9ed4b182efa6015cc09a03f0225e171327a",
   "general/smtp-vrfy-expn.yaml": "3c09b201b05bf13f87d4cebe8019b8ae06f54b4ef914a92a802c39e9e28eaf75",
   "general/snmp-default-community.yaml": "2a94e14ae642d17ad455e6bdffbf225edd90a0f540916a84aa77833bb809657f",
+  "general/socks-proxy-detect.yaml": "3a9813872c2505965215c05801342579367d34e6bb26740c9550e273b4149f6a",
   "general/spark-master-exposed.yaml": "270d69f3e864ed45833cc279d310ee3f1c2e3ad64ab790772c5d5d450337b2d1",
   "general/ssh-default-credentials.yaml": "6a72bc7cbd49c535ec5638a3f520c4de5af2062f5e939477396286daa6205f92",
   "general/ssh-weak-auth.yaml": "f04c2510dbc0de632984da21b86e43549231a08582b8c406b04b66d7bf2bdb2d",
