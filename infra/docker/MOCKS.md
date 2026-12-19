@@ -1397,6 +1397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-gaia-portal-detect-mock
 - checkpoint/checkpoint-gaia-portal-detect
 
+## checkpoint-interspect-detect-mock
+- checkpoint/checkpoint-interspect-detect
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
