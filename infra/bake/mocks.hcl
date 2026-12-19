@@ -2940,6 +2940,7 @@ group "default" {
     "santafox-mock",
     "sanyo-camera-mock",
     "sap-configservlet-mock",
+    "sap-db-vserver-detect-mock",
     "sap-diag-detect-mock",
     "sap-management-console-detect-mock",
     "sap-maxdb-detect-mock",
@@ -30294,6 +30295,14 @@ target "sap-configservlet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-configservlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-db-vserver-detect-mock" {
+  name       = "sap-db-vserver-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-db-vserver-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-db-vserver-detect-mock:${variant}"]
 }
 
 target "sap-diag-detect-mock" {
