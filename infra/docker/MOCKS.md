@@ -7057,7 +7057,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-maintenance-mode/CVE-2018-20156
 - wordpress-wp-noexternallinks/CVE-2017-15863
 - wordpress-wp-piwik/CVE-2015-9405
-- wordpress-wp-popup-banners/CVE-2023-1471
 - wordpress-wp-reset/CVE-2021-24424
 - wordpress-wp-retina-2x/CVE-2018-20983
 - wordpress-wp-retina-2x/CVE-2023-44982
