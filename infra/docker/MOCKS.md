@@ -10701,6 +10701,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql/CVE-2023-22007
 - mysql/CVE-2023-22015
 - mysql/CVE-2023-22026
+- mysql/CVE-2023-22028
+- mysql/CVE-2023-22064
+- mysql/CVE-2023-22065
+- mysql/CVE-2023-22079
+- mysql/CVE-2023-22092
+- mysql/CVE-2023-22104
+- mysql/CVE-2023-22110
+- mysql/CVE-2023-22111
+- mysql/CVE-2023-22112
+- mysql/CVE-2023-22113
+- mysql/CVE-2023-22115
 - mysql/CVE-2024-20961
 - mysql/CVE-2024-20963
 - mysql/CVE-2024-20965
