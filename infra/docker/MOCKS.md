@@ -2854,6 +2854,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - isc-bind/CVE-2012-4244
 - isc-bind/CVE-2012-5166
 - isc-bind/CVE-2014-8680
+- isc-bind/CVE-2016-1286
+- isc-bind/CVE-2016-2088
+- isc-bind/CVE-2016-8864
+- isc-bind/CVE-2018-5745
+- isc-bind/CVE-2019-6465
+- isc-bind/CVE-2019-6475
+- isc-bind/CVE-2019-6476
+- isc-bind/CVE-2020-8619
+- isc-bind/CVE-2020-8620
+- isc-bind/CVE-2020-8621
+- isc-bind/CVE-2020-8622
+- isc-bind/CVE-2021-25214
+- isc-bind/CVE-2021-25215
 
 ## doc-browsable-mock
 - general/CVE-1999-0678
