@@ -4290,6 +4290,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-cookie-secure-attribute
 
 ## http-page-version-mock
+- atlassian-crowd/CVE-2016-10740
+- atlassian-crowd/CVE-2017-18105
+- atlassian-crowd/CVE-2017-18106
+- atlassian-crowd/CVE-2017-18108
+- atlassian-crowd/CVE-2017-18109
+- atlassian-crowd/CVE-2017-18110
+- atlassian-crowd/CVE-2018-20238
+- atlassian-crowd/CVE-2019-20902
+- atlassian-crowd/CVE-2020-36240
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
@@ -4326,12 +4335,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2017-18084
 - confluence/CVE-2017-18085
 - confluence/CVE-2017-18086
+- confluence/CVE-2017-7415
 - confluence/CVE-2017-9505
+- confluence/CVE-2018-13389
 - confluence/CVE-2018-20237
+- confluence/CVE-2019-20102
 - confluence/CVE-2019-3394
 - confluence/CVE-2019-3398
 - confluence/CVE-2020-14175
 - confluence/CVE-2020-29444
+- confluence/CVE-2020-29445
 - confluence/CVE-2020-29448
 - confluence/CVE-2020-29450
 - confluence/CVE-2020-36290
@@ -4340,9 +4353,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2021-26085
 - confluence/CVE-2021-39114
 - confluence/CVE-2023-22503
+- confluence/CVE-2023-22504
 - confluence/CVE-2023-22505
 - confluence/CVE-2023-22508
 - confluence/CVE-2023-22512
+- confluence/CVE-2023-22522
 - confluence/CVE-2023-22526
 - confluence/CVE-2024-21677
 - confluence/CVE-2026-21577
