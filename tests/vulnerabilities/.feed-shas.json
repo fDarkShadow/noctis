@@ -1025,7 +1025,7 @@
   "cms-made-simple/CVE-2024-27622.yaml": "a7fcc7d4582ce7c61a1ace25d9881a527c6698e44c35cfd1772650d8a3df9ba2",
   "cms-made-simple/CVE-2024-27623.yaml": "4b7621d03fa20928a405f325a84b7c2dbff0c814688de9f327efd6c1a13587c0",
   "cms-made-simple/CVE-2024-27625.yaml": "3cc60a199b58d0aefc666dad630cb5b515e9f9807b019fd3302ff1050a690b68",
-  "cms-made-simple/CVE-2025-5153.yaml": "aa7331465b3038e6981a59b7729193303aa668532fb9e50339245999ac8498e6",
+  "cms-made-simple/CVE-2025-5153.yaml": "1e3be08f5b49f962ef4d30a5434ad445aa13e8173e10e37509abaac775590805",
   "cms-made-simple/cms-made-simple-printing-local-file-inclusion.yaml": "061611ab7d36b6d91475ef0c1cc57b40a4297a18f3193645d2f48e7a7ed55a46",
   "cmscout/CVE-2010-2154.yaml": "f4f18762485a0597a3f5a1f5b1de8310a227b122df77b76ba5aa3abab67f114d",
   "cmscout/cmscout-ibrowser-lang-lfi.yaml": "bb4d8cb199d603112fab125cbefe985fee312238c80281b0d119560d5820c6fd",
