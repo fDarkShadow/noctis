@@ -74,6 +74,37 @@ def load_actions() -> list[str]:
     return sorted(set(found))
 
 
+def check_docnav() -> list[str]:
+    """The layouts read docs/_data/docnav.yml instead of filtering site.pages (which made the
+    Jekyll build quadratic). Verify its (url, title) order against the pages' front matter."""
+    import glob
+    pages = []
+    for path in glob.glob(os.path.join(ROOT, "docs", "*.md")) + [os.path.join(ROOT, "docs", "index.html")]:
+        with open(path, encoding="utf-8") as fh:
+            m = re.match(r"---\n(.*?)\n---", fh.read(), re.S)
+        if not m:
+            continue
+        fm = m.group(1)
+        order = re.search(r"^nav_order:\s*([\d.]+)", fm, re.M)
+        if not order:
+            continue
+        title = re.search(r'^nav_title:\s*"?(.*?)"?\s*$', fm, re.M)
+        perm = re.search(r"^permalink:\s*(\S+)", fm, re.M)
+        base = os.path.splitext(os.path.basename(path))[0]
+        url = perm.group(1) if perm else f"/{base}.html"
+        pages.append((float(order.group(1)), url, title.group(1) if title else ""))
+    # The generated catalog index (gen_feed_catalog.py: nav_order=4.5, permalink /feeds/)
+    # is not on disk.
+    pages.append((4.5, "/feeds/", "Feed catalog"))
+    expected = [(u, t) for _, u, t in sorted(pages)]
+    with open(os.path.join(ROOT, "docs", "_data", "docnav.yml"), encoding="utf-8") as fh:
+        got = [(m.group(1), m.group(2).strip('"')) for m in
+               re.finditer(r"url:\s*(\S+?),\s*title:\s*(\"[^\"]*\"|[^,}]+)", fh.read())]
+    if got != expected:
+        return [f"docs/_data/docnav.yml {got} != nav_order front matter {expected}"]
+    return []
+
+
 def main() -> int:
     actions = load_actions()
     if not actions:
@@ -102,6 +133,9 @@ def main() -> int:
         for needle, why in FORBIDDEN:
             if needle in text:
                 problems.append(f"{d}: contains removed/renamed `{needle}` — {why}")
+
+    # 3. docs/_data/docnav.yml (tabs + pager) must match the pages' nav_order.
+    problems += check_docnav()
 
     if problems:
         print("check_docs: documentation is out of sync with the engine:", file=sys.stderr)
