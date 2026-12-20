@@ -5233,6 +5233,27 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- apache-jspwiki/CVE-2018-20242
+- apache-jspwiki/CVE-2021-40369
+- apache-jspwiki/CVE-2021-44140
+- apache-jspwiki/CVE-2022-24947
+- apache-jspwiki/CVE-2022-24948
+- apache-jspwiki/CVE-2022-28730
+- apache-jspwiki/CVE-2022-28731
+- apache-jspwiki/CVE-2022-28732
+- apache-jspwiki/CVE-2022-34158
+- apache-jspwiki/CVE-2022-46907
+- apache-tika/CVE-2018-11761
+- apache-tika/CVE-2018-11796
+- apache-tika/CVE-2018-1338
+- apache-tika/CVE-2018-1339
+- apache-tika/CVE-2018-17197
+- apache-tika/CVE-2018-8017
+- apache-tika/CVE-2020-1950
+- apache-tika/CVE-2020-1951
+- apache-tika/CVE-2022-25169
+- apache-tika/CVE-2022-30126
+- apache-tika/CVE-2022-33879
 - chamilo/CVE-2020-23126
 - chamilo/CVE-2021-32925
 - chamilo/CVE-2021-34187
