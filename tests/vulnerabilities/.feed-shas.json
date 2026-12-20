@@ -2544,7 +2544,7 @@
   "hp-sitescope/sitescope-soap-getfileinternal.yaml": "e2cac68b7d5f663c2f63d335dcf0995359b3065b7c4c58969fd89c9b9b92fa19",
   "hp-sitescope/sitescope-soap-getsitescopeconfiguration.yaml": "e8c8d3a10a7141de79fbd526823e6f7b9cdd19abdc97bb130ff5f93021d7f828",
   "hp-sitescope/sitescope-soap-loadfilecontent-file-read.yaml": "a464fd1a37221ebf919ae4ee84fb36527c19697df00d5050ea558d202f29d872",
-  "hp-smh/CVE-2006-1023.yaml": "49e942b04e9ffb47a490298a0f78b28c2c9931fd37e24764333fab4db435609d",
+  "hp-smh/CVE-2006-1023.yaml": "3b8b39a7f2ec852b59c18a62f1bb7da0a519fa596ccac1f4c4eb850391d64175",
   "hp-smh/CVE-2007-3062.yaml": "1d0415fbfe900b94e577627a0ddaba0fc31b29bdb0ffbfc0f66a35c32bb55218",
   "hp-smh/CVE-2008-1663.yaml": "ed075f0a4413b63266bf989c35f998f0770ae2cafe3ca549d280e018715058d6",
   "hp-smh/CVE-2008-4411.yaml": "83339f212dfe8c6d0389db6b921131e38600f9b92a38754d4cdfbd1305e12efd",
