@@ -10144,6 +10144,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql/CVE-2021-35646
 - mysql/CVE-2021-35647
 - mysql/CVE-2021-35648
+- mysql/CVE-2024-20961
+- mysql/CVE-2024-20963
+- mysql/CVE-2024-20965
+- mysql/CVE-2024-20967
+- mysql/CVE-2024-20969
+- mysql/CVE-2024-20971
+- mysql/CVE-2024-20973
+- mysql/CVE-2024-20975
+- mysql/CVE-2024-20977
+- mysql/CVE-2024-20981
+- mysql/CVE-2024-20983
+- mysql/CVE-2024-20985
+- mysql/CVE-2024-20996
+- mysql/CVE-2024-21047
+- mysql/CVE-2024-21050
 - scrutinizer/CVE-2012-3951
 
 ## mysql-starttls-detect-mock
