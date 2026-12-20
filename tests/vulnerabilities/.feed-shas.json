@@ -6828,7 +6828,7 @@
   "wordpress-email-subscribers/CVE-2019-19980.yaml": "b798862cea80b1e27b5472a0a6b7c5afccb104fe1221c79789ac7df1eb01a11f",
   "wordpress-email-subscribers/CVE-2019-19981.yaml": "6b2dc0785276113815a46a7e701f2279f14d410874d03df203e254d335e54681",
   "wordpress-email-subscribers/CVE-2019-19982.yaml": "4a310f05391fa65fdf9a6b85098bce39867354fa2dbf3791689e3fa6267fbf2a",
-  "wordpress-email-subscribers/CVE-2019-19985.yaml": "1605dc498bd05477506f3cb9599b3db3bc4f428532f0e39c124e884fef89e04c",
+  "wordpress-email-subscribers/CVE-2019-19985.yaml": "1a37c5daa52bc903d8003fcac7b69d85b15f092e77d74061da10c38c1970e822",
   "wordpress-email-subscribers/wordpress-email-subscribers-export.yaml": "d9bd0ca9cd396021109e295e807bde7d91693ca93fc5785d8adbb9e3fe1ee718",
   "wordpress-enable-media-replace/CVE-2022-2554.yaml": "5ac285f06e380c25cfaa879f10612d84a40aa66ef18c2d0ef99d8d1d137f0faf",
   "wordpress-enable-media-replace/CVE-2023-0255.yaml": "6afbfbde39d59d8aefa872747978cca82a69388232f4512462868ed5b975b31e",
