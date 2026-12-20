@@ -6480,6 +6480,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-4402
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-ewww-image-optimizer/CVE-2023-40600
+- wordpress-export-all-urls/CVE-2022-0892
 - wordpress-facebook-for-woocommerce/CVE-2019-15840
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
@@ -6507,7 +6508,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2021-24315
 - wordpress-give/CVE-2021-24524
 - wordpress-give/CVE-2021-25099
+- wordpress-give/CVE-2021-25100
+- wordpress-give/CVE-2022-0252
 - wordpress-give/CVE-2022-2117
+- wordpress-give/CVE-2022-2215
+- wordpress-give/CVE-2022-2260
+- wordpress-give/CVE-2022-28700
+- wordpress-give/CVE-2022-31475
 - wordpress-give/CVE-2022-40312
 - wordpress-give/CVE-2022-4448
 - wordpress-give/CVE-2023-23668
@@ -6515,6 +6522,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2023-32513
 - wordpress-give/CVE-2023-51415
 - wordpress-give/CVE-2024-5932
+- wordpress-give/CVE-2024-8353
 - wordpress-google-document-embedder/CVE-2016-10880
 - wordpress-google-language-translator/CVE-2021-24594
 - wordpress-googleanalytics/CVE-2021-24438
@@ -6526,6 +6534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-iframe/CVE-2020-12696
+- wordpress-igniteup/CVE-2019-17235
+- wordpress-igniteup/CVE-2019-17236
+- wordpress-igniteup/CVE-2019-17237
 - wordpress-import-users-from-csv-with-meta/CVE-2019-14683
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15326
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15327
@@ -6554,6 +6565,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-50550
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
+- wordpress-loginizer/CVE-2017-12650
+- wordpress-loginizer/CVE-2017-12651
+- wordpress-loginizer/CVE-2022-45079
+- wordpress-loginizer/CVE-2022-45084
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
 - wordpress-maintenance/CVE-2021-24533
