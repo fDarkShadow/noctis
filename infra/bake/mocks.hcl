@@ -3083,6 +3083,7 @@ group "default" {
     "simpnews-mock",
     "sinecms-mock",
     "singapore-adminusers-mock",
+    "sip-server-banner-mock",
     "sit-2235-mock",
     "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
@@ -31607,6 +31608,14 @@ target "singapore-adminusers-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/singapore-adminusers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sip-server-banner-mock" {
+  name       = "sip-server-banner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sip-server-banner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sip-server-banner-mock:${variant}"]
 }
 
 target "sit-2235-mock" {
