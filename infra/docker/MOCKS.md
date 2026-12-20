@@ -7166,6 +7166,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-smtp/CVE-2023-3178
 - wordpress-post-smtp/CVE-2023-3179
 - wordpress-post-smtp/CVE-2023-5958
+- wordpress-post-smtp/CVE-2023-6620
+- wordpress-post-smtp/CVE-2023-6621
+- wordpress-post-smtp/CVE-2023-6629
+- wordpress-post-smtp/CVE-2023-6875
+- wordpress-post-smtp/CVE-2023-7027
 - wordpress-post-views-counter/CVE-2021-24613
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
 - wordpress-premium-addons-for-elementor/CVE-2024-24831
@@ -7174,8 +7179,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-quick-event-manager/CVE-2023-23491
+- wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
+- wordpress-quiz-master-next/CVE-2019-9575
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
+- wordpress-real-time-find-and-replace/CVE-2020-13641
+- wordpress-redux-framework/CVE-2021-38312
+- wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
 - wordpress-relevanssi/CVE-2017-1000038
 - wordpress-remove-footer-credit/CVE-2021-24446
