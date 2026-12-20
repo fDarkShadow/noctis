@@ -91,11 +91,20 @@ jobs:
       # tag, links to the catalog) rather than on the first changelog group.
       - name: Assemble release notes
         env:
-          CHANGELOG: ${{ steps.cliff.outputs.content }}
+          CHANGELOG_FILE: ${{ steps.cliff.outputs.changelog }}
         run: |
           python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
           python3 scripts/release_highlights.py --tag "$GITHUB_REF_NAME" > RELEASE_NOTES.md
-          printf '%s\n' "$CHANGELOG" >> RELEASE_NOTES.md
+          # The changelog goes through a file, not an env var (a big release overflows
+          # the 128 KiB per-variable limit: "Argument list too long"), and is cut at a
+          # line boundary under GitHub's 125,000-character release body limit.
+          if [ "$(wc -c < "$CHANGELOG_FILE")" -gt 100000 ]; then
+            head -c 100000 "$CHANGELOG_FILE" | sed '$d' >> RELEASE_NOTES.md
+            printf '\n…\n\nThe full list of changes is in [CHANGELOG.md](https://github.com/%s/blob/%s/CHANGELOG.md).\n' \
+              "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" >> RELEASE_NOTES.md
+          else
+            cat "$CHANGELOG_FILE" >> RELEASE_NOTES.md
+          fi
 
       # The feed set for `noctis feeds update` (the crates.io package is the
       # engine only): the tests/ tree, same layout as /feeds in the image.
