@@ -5242,7 +5242,7 @@
   "phpgroupware/phpgroupware-sqli-lfi.yaml": "c44a1b7a69926eb8283c113008a9a993e9731498267fce9cceae6bee20aea1dd",
   "phpip-management/CVE-2008-0538.yaml": "2fea956dde4f9b0abaadbea8b7cb9de41f0264aa123356c4b166e599b28514bc",
   "phpip-management/phpip-management-detect.yaml": "52987923ad043b2b8a49ee7b14722c10b39d1733aa7c5fe06ef25fead58c800e",
-  "phpipam/CVE-2018-1000860.yaml": "a7c2727f0f19cac15d461fcc70c73955196c1e5e419f50358f478df1d429462e",
+  "phpipam/CVE-2018-1000860.yaml": "cfc21f84956eac9800bcf2f0e75e11675ecaba75109c2ac315791f578a3db56f",
   "phpipam/CVE-2018-1000869.yaml": "31900c83f909f665544c38a40c83614f5c79df7aac04550f769dcbd80570965c",
   "phpipam/CVE-2018-1000870.yaml": "4c09e608c6862eff85e831558cdc13646e301fbbcfeb177ef794f7208467e578",
   "phpipam/CVE-2019-1000010.yaml": "0b52a31d2d470b5d30044229f4f3d6213526e9e8fe783fcbd288d77662a040eb",
