@@ -9237,6 +9237,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2023-29211
 - xwiki/CVE-2023-29212
 - xwiki/CVE-2023-29213
+- xwiki/CVE-2023-29506
 - xwiki/CVE-2023-29507
 - xwiki/CVE-2023-29508
 - xwiki/CVE-2023-29509
@@ -9333,6 +9334,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2025-29926
 - xwiki/CVE-2025-32429
 - xwiki/CVE-2025-32430
+- xwiki/CVE-2025-32783
 - xwiki/CVE-2025-32969
 - xwiki/CVE-2025-32970
 - xwiki/CVE-2025-32971
@@ -9354,6 +9356,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xwiki/CVE-2025-58049
 - xwiki/CVE-2025-66472
 - xwiki/CVE-2025-66473
+- xwiki/CVE-2026-24128
+- xwiki/CVE-2026-26000
 - xwiki/CVE-2026-33229
 - xwiki/CVE-2026-40104
 - zabbix/CVE-2009-4499
