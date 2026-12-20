@@ -44,11 +44,12 @@ means and how scans are driven:
   **QoD score** (Quality of Detection, borrowed from OpenVAS): 50 to 70 for a banner or version match, 75 for
   response analysis such as an LFI that returns `/etc/passwd`, 97 for an out-of-band callback
   or confirmed code execution. Triage and CI gates can filter on it.
-- **Proof first, version when there is no safe proof.** Where a safe behavioural proof exists
-  (a file read, an unauthenticated reply, a callback) the feed observes it and reports QoD 75
-  or more. About three feeds in ten are of that kind. The others read the version the target
-  itself announces (a service greeting, a login page, a status endpoint) and report QoD 70 or
-  less. Almost every feed is tested end to end against a **vulnerable and a patched mock**, and
+- **Active tests first, remote version when there is no safe test.** Where a safe active test
+  exists (a file read, an unauthenticated reply, a callback) the feed runs it and reports QoD
+  75 or more; about three feeds in ten are of that kind, and new ones are written this way
+  whenever the bug allows. The others read the version or banner **from the target itself**
+  (a service greeting, a login page, a status endpoint), never from nmap's guess, and report
+  QoD 70 or less. Almost every feed is tested end to end against a **vulnerable and a patched mock**, and
   the patched mock must produce no finding.
 - **Out-of-band built in.** Blind bugs (Log4Shell, SSRF, XXE) call back to noctis's own HTTP
   callback server. No third-party interaction service is involved.
@@ -70,16 +71,16 @@ A template and a feed are compared side by side on the
 
 OpenVAS gives you QoD-graded findings and an enormous plugin feed, and many of its checks infer
 vulnerability from a detected version. It runs as a multi-component stack (scanner, manager,
-database, feed sync). noctis now covers a large share of the same ground: most of its feeds
-are version or banner checks too, and the rest observe the bug.
+database, feed sync). noctis covers a large share of the same ground with two kinds of feed:
+active tests that observe the bug, and remote banner tests that read the version themselves.
 
-- **Version checks that read the target, not a database.** A QoD 70 feed parses the banner or
-  page of the service itself (no nmap version, no detection plugin run first) and compares it
-  with the affected range. Like any banner check it cannot see a backported patch, which
-  is why it is graded 70 or less.
-- **Behavioural proof where it is safe.** About three feeds in ten observe the bug (an
-  unauthenticated reply, a file read, a callback) and report QoD 75 to 100. Filter on `qod >= 75`
-  to keep only those.
+- **Active tests where it is safe.** About three feeds in ten observe the bug (an
+  unauthenticated reply, a file read, a callback) and report QoD 75 to 100. They are immune to
+  backports: a patched server does not misbehave. Filter on `qod >= 75` to keep only those.
+- **Remote banner tests that read the target, not nmap.** A QoD 70 feed parses the banner or
+  page of the service itself (not nmap's version detection, no detection plugin run first) and
+  compares it with the affected range. Like any banner check it cannot see a backported patch,
+  which is why it is graded 70 or less and kept apart from the active tests.
 - **No knowledge base.** Each feed is standalone and reproducible: no shared state to prime,
   no ordering between checks.
 - **One binary.** A static, few-MB container image (`linux/amd64` and `linux/arm64`), no feed
