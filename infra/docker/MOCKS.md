@@ -4306,6 +4306,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-cookie-secure-attribute
 
 ## http-page-version-mock
+- atlassian-bamboo/CVE-2015-6576
+- atlassian-bamboo/CVE-2017-14589
+- atlassian-bamboo/CVE-2017-14590
+- atlassian-bamboo/CVE-2017-18040
+- atlassian-bamboo/CVE-2017-18041
+- atlassian-bamboo/CVE-2017-18042
+- atlassian-bamboo/CVE-2017-18080
+- atlassian-bamboo/CVE-2017-18081
+- atlassian-bamboo/CVE-2017-18082
+- atlassian-bamboo/CVE-2021-26067
+- atlassian-bamboo/CVE-2023-22516
 - atlassian-crowd/CVE-2016-10740
 - atlassian-crowd/CVE-2017-18105
 - atlassian-crowd/CVE-2017-18106
@@ -4315,6 +4326,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-crowd/CVE-2018-20238
 - atlassian-crowd/CVE-2019-20902
 - atlassian-crowd/CVE-2020-36240
+- atlassian-crowd/CVE-2022-26136
+- atlassian-crowd/CVE-2022-26137
+- atlassian-crowd/CVE-2022-43782
+- atlassian-crowd/CVE-2026-21589
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
