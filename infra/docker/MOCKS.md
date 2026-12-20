@@ -6733,6 +6733,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addons-for-elementor/CVE-2021-24260
 - wordpress-addons-for-elementor/CVE-2022-3862
 - wordpress-adrotate/CVE-2022-26366
+- wordpress-advanced-access-manager/CVE-2020-35934
 - wordpress-advanced-cf7-db/CVE-2019-13571
 - wordpress-advanced-custom-fields/CVE-2018-20986
 - wordpress-advanced-custom-fields/CVE-2022-2594
@@ -6749,10 +6750,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2021-25078
 - wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
+- wordpress-all-in-one-seo-pack/CVE-2020-35946
 - wordpress-all-in-one-seo-pack/CVE-2021-24307
 - wordpress-all-in-one-seo-pack/CVE-2021-25036
 - wordpress-all-in-one-seo-pack/CVE-2021-25037
 - wordpress-all-in-one-seo-pack/CVE-2022-38093
+- wordpress-all-in-one-seo-pack/CVE-2023-0585
+- wordpress-all-in-one-seo-pack/CVE-2023-0586
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-astra-sites/CVE-2021-42360
@@ -6761,6 +6765,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2020-24948
 - wordpress-autoptimize/CVE-2021-24332
 - wordpress-autoptimize/CVE-2022-2635
+- wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backup-backup/CVE-2023-6972
@@ -6831,6 +6836,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicate-page/CVE-2021-24681
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-easy-fancybox/CVE-2019-16524
+- wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-42699
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-elementor/CVE-2020-15020
@@ -6850,7 +6856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2019-19980
 - wordpress-email-subscribers/CVE-2019-19981
 - wordpress-email-subscribers/CVE-2019-19982
+- wordpress-email-subscribers/CVE-2019-19984
 - wordpress-email-subscribers/CVE-2019-19985
+- wordpress-email-subscribers/CVE-2020-5780
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-enable-media-replace/CVE-2022-2554
@@ -6858,6 +6866,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-enable-media-replace/CVE-2023-4643
 - wordpress-envira-gallery-lite/CVE-2020-35581
 - wordpress-envira-gallery-lite/CVE-2020-35582
+- wordpress-envira-gallery-lite/CVE-2020-9334
 - wordpress-envira-gallery-lite/CVE-2021-24126
 - wordpress-essential-addons-for-elementor-lite/CVE-2023-32243
 - wordpress-essential-blocks/CVE-2023-2083
@@ -6946,12 +6955,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15327
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15328
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15329
+- wordpress-intuitive-custom-post-order/CVE-2022-4385
+- wordpress-intuitive-custom-post-order/CVE-2022-4386
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
 - wordpress-leadin/CVE-2022-1239
+- wordpress-learnpress/CVE-2018-16173
+- wordpress-learnpress/CVE-2018-16174
+- wordpress-learnpress/CVE-2018-16175
 - wordpress-learnpress/CVE-2020-7916
 - wordpress-learnpress/CVE-2021-24702
 - wordpress-learnpress/CVE-2021-24951
@@ -6977,6 +6991,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginizer/CVE-2017-12651
 - wordpress-loginizer/CVE-2022-45079
 - wordpress-loginizer/CVE-2022-45084
+- wordpress-loginizer/CVE-2023-2296
 - wordpress-loginpress/CVE-2019-15871
 - wordpress-loginpress/CVE-2019-15872
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
