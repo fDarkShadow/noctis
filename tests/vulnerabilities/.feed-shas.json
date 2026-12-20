@@ -5714,7 +5714,7 @@
   "sap-diag/sap-diag-detect.yaml": "309fc2e2f18c349918ff805b385cdbc314918c23fd75ac407c16c414345acd7c",
   "sap-maxdb/sap-db-vserver-detect.yaml": "3799640be94f36c3929766f73a8b815b8cadce357258d7b3810a961178dbc4d7",
   "sap-maxdb/sap-maxdb-detect.yaml": "5ebdb5ea2085e861170dd2039e13a5d7e6517444120331745847b736cee05800",
-  "sap-message-server/sap-message-server-detect.yaml": "47b7acad6cecb779d9d683ca18ee36b4f14b06980ab6efa5ca5678be9585343c",
+  "sap-message-server/sap-message-server-detect.yaml": "bdd912b2097b0efd9cb4cd9b4b4e1445048a1b7ea5376198f5b45dad393f581f",
   "sap-netweaver/CVE-2025-31324.yaml": "b7419f08de11de0330a4d5fc6e47fdd6113a8795b964f2226513ead5d7b2fa62",
   "sap-netweaver/sap-configservlet-command-execution.yaml": "10421a44a4e6a159310512a9f35e635ce2c2c9cdb0d578ae7b8b2f2613110809",
   "sap-netweaver/sap-management-console-detect.yaml": "6aba6f98b0d2fa8795dd90503b2a0bc593167389d61a2d4e117bf60781c221ca",
