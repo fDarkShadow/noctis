@@ -4,7 +4,7 @@
 # and does the logon load distribution for SAP GUI and RFC. It listens on TCP 36NN or 39NN (default 3900, 3600 for the
 # system NN 00) and answers a login message with a message of the same "**MESSAGE**" format that carries its own name.
 #
-# Detection (QoD 70, read-only): on a port in 3600-3699 or 3900-3999, send one MS_LOGIN_2 message (114 bytes, an
+# Detection (QoD 70, read-only): on a port reported as sapms, or any port in 3600-3699 or 3900-3999, send one MS_LOGIN_2 message (114 bytes, an
 # anonymous client name made of spaces) and require a reply of at least 112 bytes whose bytes 4-14 are "**MESSAGE**" and that is not an echo of the request. The
 # server name (bytes 72-111 of the reply) is added to the evidence. The information dump request of the original check
 # (MS_DUMP_INFO) is not sent, so no server parameters are requested.
@@ -14,7 +14,7 @@
 uid: 84c010b2-0155-4b1b-a88d-6e9795cc00f6
 name: "SAP Message Server service exposed"
 description: |
-  A SAP Message Server, the central communication channel between the application servers of an SAP system, is listening on this TCP port (3600-3699 or 3900-3999). The Message Server answers a login message before any authentication.
+  A SAP Message Server, the central communication channel between the application servers of an SAP system, is listening on this TCP port (3600-3699 or 3900-3999 by default, any port when the service is identified as sapms). The Message Server answers a login message before any authentication.
 
   This check sends a single MS_LOGIN_2 message with an empty client name and reports the service when the reply is a well-formed message starting with the **MESSAGE** marker. The server name announced in the reply is added to the evidence. No server information or parameter dump is requested, and nothing is written or changed on the target.
 cves: []
@@ -38,7 +38,7 @@ steps:
     handle: ms
     port: "{{port}}"
     timeout_secs: 5
-    condition: "(port >= 3600 && port < 3700) || (port >= 3900 && port < 4000)"
+    condition: '("sapms" in service_ports && service_ports["sapms"] == port) || (port >= 3600 && port < 3700) || (port >= 3900 && port < 4000)'
     store_as: conn
 
   - id: login
