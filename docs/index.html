@@ -17,8 +17,8 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       <a class="badge-new" href="https://github.com/fDarkShadow/noctis/releases"><b>v0.9</b> 920+ new vulnerability tests, 3000+ CVEs covered →</a>
       <h1><span class="kicker">Open-source vulnerability scanner</span>Find vulnerabilities and see the <span class="grad">evidence</span> behind each one.</h1>
       <p class="sub">noctis is an open-source black-box scanner written in Rust. Every check is a readable
-        YAML feed that <em>observes</em> the vulnerable behaviour or reads the version the target
-        announces — and every finding is graded by how strong the evidence is.</p>
+        YAML feed that runs an active test and <em>observes</em> the vulnerable behaviour, or reads
+        the version straight from the target, never from nmap — and every finding is graded by how strong the evidence is.</p>
       <div class="cta">
         <a class="btn btn-primary" href="{{ p_install.url | relative_url }}">Get started →</a>
         <a class="btn" href="https://github.com/fDarkShadow/noctis">★ Star on GitHub</a>
@@ -52,8 +52,8 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
 <!-- ── stats ────────────────────────────────────────────── -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b class="grad"><!-- feed-stats:feeds -->10797<!-- /feed-stats --></b><span>vulnerability tests</span></div>
-    <div class="stat"><b class="grad"><!-- feed-stats:cves -->9641<!-- /feed-stats --></b><span>CVEs covered</span></div>
+    <div class="stat"><b class="grad"><!-- feed-stats:feeds -->10905<!-- /feed-stats --></b><span>vulnerability tests</span></div>
+    <div class="stat"><b class="grad"><!-- feed-stats:cves -->9749<!-- /feed-stats --></b><span>CVEs covered</span></div>
     <div class="stat"><b class="grad"><!-- feed-stats:actions -->19<!-- /feed-stats --></b><span>probe &amp; logic actions</span></div>
     <div class="stat"><b class="grad">6</b><span>protocols — HTTP to SNMP</span></div>
   </div>
@@ -80,7 +80,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       </div>
       <div class="step">
         <h3>Confirm &amp; grade</h3>
-        <p>A finding is raised when a step observes the bug or reads the version the target announces,
+        <p>A finding is raised when a step runs an active test that observes the bug, or reads the version from the target itself (never nmap),
           then graded with an OpenVAS-style Quality-of-Detection score.</p>
       </div>
     </div>
@@ -194,14 +194,14 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       <table class="cmp">
         <thead><tr><th></th><th>Version-based<br>(Nessus / OpenVAS)</th><th>Template-based<br>(Nuclei)</th><th class="us">noctis</th></tr></thead>
         <tbody>
-          <tr><td>Primary signal</td><td>version / CPE inference</td><td>request → matcher</td><td class="us">observed behaviour, or the version the target announces — graded</td></tr>
+          <tr><td>Primary signal</td><td>version / CPE inference</td><td>request → matcher</td><td class="us">active tests (observed behaviour), or the version read from the target itself, not nmap — graded</td></tr>
           <tr><td>How a check is written</td><td>compiled plugin / NASL</td><td>YAML template</td><td class="us">YAML feed</td></tr>
           <tr><td>Finding confidence</td><td>QoD (OpenVAS)</td><td class="meh">match = hit</td><td class="us">QoD 0–100 per finding</td></tr>
           <tr><td>Blind / out-of-band</td><td class="meh">limited</td><td>yes (interactsh)</td><td class="us">built-in callback server</td></tr>
           <tr><td>Protocols</td><td>broad</td><td>HTTP + TCP / DNS / SSL</td><td class="us">HTTP, TCP, UDP, TLS, SSH, SNMP</td></tr>
           <tr><td>Shared state between checks</td><td class="meh">knowledge base</td><td>none</td><td class="us">none — each feed standalone</td></tr>
           <tr><td>Runtime</td><td>appliance / agent</td><td>Go binary</td><td class="us">Rust static binary + REST API</td></tr>
-          <tr><td>Catalogue size today</td><td>tens of thousands</td><td>thousands, community-written</td><td class="us"><!-- feed-stats:feeds -->10797<!-- /feed-stats --> tests, <!-- feed-stats:cves -->9641<!-- /feed-stats --> CVEs — growing</td></tr>
+          <tr><td>Catalogue size today</td><td>tens of thousands</td><td>thousands, community-written</td><td class="us"><!-- feed-stats:feeds -->10905<!-- /feed-stats --> tests, <!-- feed-stats:cves -->9749<!-- /feed-stats --> CVEs — growing</td></tr>
         </tbody>
       </table>
     </div>
@@ -234,7 +234,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       <span class="chip hl">LDAP</span><span class="chip hl">SMBv1</span><span class="chip hl">SMB signing</span><span class="chip hl">weak TLS</span>
       <span class="chip hl">…</span>
     </div>
-    <p style="margin-top:26px"><a class="btn" href="{{ '/feeds/' | relative_url }}">Browse all <!-- feed-stats:feeds -->10797<!-- /feed-stats --> checks — search by CVE</a></p>
+    <p style="margin-top:26px"><a class="btn" href="{{ '/feeds/' | relative_url }}">Browse all <!-- feed-stats:feeds -->10905<!-- /feed-stats --> checks — search by CVE</a></p>
   </div>
 </section>
 
@@ -255,7 +255,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
         <div class="term-bar"><i></i><i></i><i></i><span>docker</span></div>
 <pre><span class="c-p">$</span> <span class="c-cmd">docker run --rm -p 8080:8080 \</span>
 <span class="c-cmd">    ghcr.io/fdarkshadow/noctis:latest</span>
-<span class="c-cm"># <!-- feed-stats:feeds -->10797<!-- /feed-stats --> feeds bundled at /feeds</span></pre>
+<span class="c-cm"># <!-- feed-stats:feeds -->10905<!-- /feed-stats --> feeds bundled at /feeds</span></pre>
       </div>
     </div>
     <p style="margin-top:28px"><a class="btn" href="{{ p_install.url | relative_url }}">All install options, including a source build →</a>

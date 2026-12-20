@@ -7,7 +7,8 @@
 <p align="center">
   <strong>Open-source black-box vulnerability scanner, written in Rust and driven by YAML checks.</strong><br>
   It detects CVEs, misconfigurations and exposed services on live hosts, and grades every finding
-  by its evidence: an observed behaviour, or the version the service announces.
+  by its evidence: an active test that observes the bug, or a version the test reads from the
+  service itself (never nmap's guess).
 </p>
 
 <p align="center">
@@ -30,9 +31,10 @@
 
 ## Why noctis?
 
-- **Evidence, graded.** Where a safe proof exists, a check *observes* the vulnerable behaviour:
-  a file read through a traversal, an unauthenticated reply, an out-of-band callback. Otherwise
-  it reads the version the target announces itself and says so with a lower score. Each finding
+- **Evidence, graded.** Where it is safe, a check runs an active test and *observes* the
+  vulnerable behaviour: a file read through a traversal, an unauthenticated reply, an
+  out-of-band callback (not affected by backported patches). Otherwise it reads the banner or page version
+  from the target itself, not from nmap, and says so with a lower score. Each finding
   carries its evidence and a Quality-of-Detection (QoD) score from 0 to 100.
 - **Each check is a readable YAML file.** One file per vulnerability. You can read it, review
   it in a pull request, or write your own without recompiling.
@@ -126,8 +128,8 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->10797<!-- /feed-stats -->**, across <!-- feed-stats:products -->2654<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->8786<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9641<!-- /feed-stats --> distinct CVEs** |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->10905<!-- /feed-stats -->**, across <!-- feed-stats:products -->2655<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->8894<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9749<!-- /feed-stats --> distinct CVEs** |
 | **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2011<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
