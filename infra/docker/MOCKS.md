@@ -6483,10 +6483,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-online-lesson-booking-system/CVE-2019-5973
 - wordpress-optinmonster/CVE-2021-39325
 - wordpress-optinmonster/CVE-2021-39341
+- wordpress-optinmonster/CVE-2023-0772
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
 - wordpress-page-scroll-to-id/CVE-2022-4449
+- wordpress-pagelayer/CVE-2020-35944
+- wordpress-pagelayer/CVE-2020-35947
+- wordpress-pagelayer/CVE-2023-4687
+- wordpress-pagelayer/CVE-2023-5087
 - wordpress-photo-gallery/CVE-2015-2324
 - wordpress-photo-gallery/CVE-2017-12977
 - wordpress-photo-gallery/CVE-2019-14313
@@ -6508,6 +6513,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pixelyoursite/CVE-2018-0578
 - wordpress-pods/CVE-2021-24338
 - wordpress-pods/CVE-2021-24339
+- wordpress-polldaddy/CVE-2023-51488
 - wordpress-popup-maker/CVE-2019-17574
 - wordpress-popup-maker/CVE-2022-1104
 - wordpress-popup-maker/CVE-2022-3690
@@ -6519,6 +6525,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-post-expirator/CVE-2021-24783
 - wordpress-post-views-counter/CVE-2021-24613
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
+- wordpress-premium-addons-for-elementor/CVE-2024-24831
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
@@ -6526,6 +6533,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
+- wordpress-related-youtube-videos/CVE-2019-5980
 - wordpress-relevanssi/CVE-2017-1000038
 - wordpress-remove-footer-credit/CVE-2021-24446
 - wordpress-remove-footer-credit/CVE-2021-25050
@@ -6616,6 +6624,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-translatepress-multilingual/CVE-2022-3141
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
+- wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
 - wordpress-ultimate-form-builder-lite/CVE-2017-15919
 - wordpress-ultimate-member/CVE-2015-8354
 - wordpress-ultimate-member/CVE-2018-0585
@@ -6660,13 +6669,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-waiting/CVE-2023-28659
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-white-label-cms/CVE-2022-4302
+- wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-woo-bulk-price-update/CVE-2023-28665
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
+- wordpress-woo-gutenberg-products-block/CVE-2023-47777
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
 - wordpress-woocommerce-payments/CVE-2023-35915
 - wordpress-woocommerce-payments/CVE-2023-35916
+- wordpress-woocommerce-payments/CVE-2023-49828
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
 - wordpress-woocommerce/CVE-2015-2329
@@ -6733,6 +6745,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-reset/CVE-2021-24424
 - wordpress-wp-retina-2x/CVE-2018-20983
+- wordpress-wp-security-audit-log/CVE-2023-2261
+- wordpress-wp-security-audit-log/CVE-2023-2286
 - wordpress-wp-security-hardening/CVE-2021-24372
 - wordpress-wp-security-hardening/CVE-2021-24373
 - wordpress-wp-seopress/CVE-2021-34641
@@ -6796,6 +6810,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2861
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
+- wordpress-wp-whatsapp-chat/CVE-2022-2361
 - wordpress-wpcf7-redirect/CVE-2021-24278
 - wordpress-wpcf7-redirect/CVE-2021-24279
 - wordpress-wpcf7-redirect/CVE-2021-24280
