@@ -6783,6 +6783,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-addons-for-elementor/CVE-2022-3862
 - wordpress-adrotate/CVE-2022-26366
 - wordpress-advanced-access-manager/CVE-2020-35934
+- wordpress-advanced-access-manager/CVE-2020-35935
 - wordpress-advanced-cf7-db/CVE-2019-13571
 - wordpress-advanced-custom-fields/CVE-2018-20986
 - wordpress-advanced-custom-fields/CVE-2022-2594
@@ -6817,6 +6818,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-back-button-widget/CVE-2023-51399
+- wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
 - wordpress-backuply/CVE-2024-0697
 - wordpress-bbpress/CVE-2020-13487
@@ -6834,9 +6836,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bold-page-builder/CVE-2021-24579
 - wordpress-bold-page-builder/CVE-2022-2089
 - wordpress-breeze/CVE-2022-29444
+- wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
 - wordpress-broken-link-checker/CVE-2022-3922
+- wordpress-broken-link-checker/CVE-2024-8981
 - wordpress-burst-statistics/CVE-2023-5761
 - wordpress-calculated-fields-form/CVE-2020-7228
 - wordpress-calendar/CVE-2018-18872
@@ -6886,8 +6890,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-wp-smtp/CVE-2020-35234
+- wordpress-easy-wp-smtp/CVE-2022-3334
 - wordpress-easy-wp-smtp/CVE-2022-42699
 - wordpress-easy-wp-smtp/CVE-2022-45829
+- wordpress-elementor/CVE-2020-13864
+- wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
 - wordpress-elementor/CVE-2020-20634
 - wordpress-elementor/CVE-2020-7109
@@ -6918,6 +6925,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envira-gallery-lite/CVE-2020-9334
 - wordpress-envira-gallery-lite/CVE-2021-24126
 - wordpress-essential-addons-for-elementor-lite/CVE-2023-32243
+- wordpress-essential-addons-for-elementor-lite/CVE-2024-2974
 - wordpress-essential-blocks/CVE-2023-2083
 - wordpress-essential-blocks/CVE-2023-2084
 - wordpress-essential-blocks/CVE-2023-2085
@@ -6926,6 +6934,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-4386
 - wordpress-essential-blocks/CVE-2023-4402
 - wordpress-events-made-easy/CVE-2023-28660
+- wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
 - wordpress-ewww-image-optimizer/CVE-2023-40600
 - wordpress-export-all-urls/CVE-2022-0892
@@ -6954,6 +6963,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2023-5119
 - wordpress-forminator/CVE-2023-6133
 - wordpress-forminator/CVE-2024-1794
+- wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
@@ -6980,6 +6990,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2023-51415
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
+- wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
 - wordpress-google-document-embedder/CVE-2016-10881
@@ -7015,6 +7026,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2018-16173
 - wordpress-learnpress/CVE-2018-16174
 - wordpress-learnpress/CVE-2018-16175
+- wordpress-learnpress/CVE-2020-11511
+- wordpress-learnpress/CVE-2020-6010
 - wordpress-learnpress/CVE-2020-7916
 - wordpress-learnpress/CVE-2021-24702
 - wordpress-learnpress/CVE-2021-24951
@@ -7038,6 +7051,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
 - wordpress-loginizer/CVE-2017-12650
 - wordpress-loginizer/CVE-2017-12651
+- wordpress-loginizer/CVE-2018-11366
+- wordpress-loginizer/CVE-2020-27615
 - wordpress-loginizer/CVE-2022-45079
 - wordpress-loginizer/CVE-2022-45084
 - wordpress-loginizer/CVE-2023-2296
