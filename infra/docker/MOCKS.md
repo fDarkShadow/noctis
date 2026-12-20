@@ -4487,6 +4487,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gallery/CVE-2006-0587
 - gallery/CVE-2006-1696
 - gallery/CVE-2006-4030
+- gitea/CVE-2018-1000803
 - gitea/CVE-2018-18926
 - gitea/CVE-2019-1000002
 - gitea/CVE-2019-1010261
@@ -4526,6 +4527,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gitea/CVE-2025-68946
 - gitea/CVE-2025-69413
 - gitea/CVE-2026-0798
+- gitea/CVE-2026-101023
+- gitea/CVE-2026-101027
+- gitea/CVE-2026-101029
+- gitea/CVE-2026-103059
+- gitea/CVE-2026-103667
+- gitea/CVE-2026-103670
+- gitea/CVE-2026-104626
+- gitea/CVE-2026-104632
+- gitea/CVE-2026-104633
+- gitea/CVE-2026-104636
+- gitea/CVE-2026-105267
+- gitea/CVE-2026-105268
 - gitea/CVE-2026-20736
 - gitea/CVE-2026-20750
 - gitea/CVE-2026-20800
@@ -4535,6 +4548,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gitea/CVE-2026-20904
 - gitea/CVE-2026-20912
 - gitea/CVE-2026-60004
+- gitea/CVE-2026-70357
 - gitea/CVE-2026-73278
 - glassfish/CVE-2009-1553
 - glassfish/CVE-2010-4438
