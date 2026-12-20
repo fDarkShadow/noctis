@@ -4970,6 +4970,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- chamilo/CVE-2020-23126
+- chamilo/CVE-2021-32925
+- chamilo/CVE-2021-34187
+- chamilo/CVE-2021-35413
+- chamilo/CVE-2021-35414
+- chamilo/CVE-2021-37389
+- chamilo/CVE-2021-37390
+- chamilo/CVE-2021-37391
+- chamilo/CVE-2021-38745
+- chamilo/CVE-2021-40662
+- chamilo/CVE-2021-43687
+- chamilo/CVE-2022-27422
+- chamilo/CVE-2022-27423
+- chamilo/CVE-2022-27425
+- chamilo/CVE-2022-27426
 - dolibarr/CVE-2017-1000509
 - dolibarr/CVE-2017-14238
 - dolibarr/CVE-2017-14239
