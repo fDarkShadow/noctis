@@ -2,7 +2,7 @@
 title: "noctis vs Nuclei vs OpenVAS — an open-source alternative"
 nav_title: "Comparison"
 nav_order: 5.5
-description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding backed by observed behaviour."
+description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding graded by its evidence."
 ---
 {% raw %}
 # noctis vs Nuclei vs OpenVAS
@@ -41,7 +41,7 @@ Both send real requests and match on what comes back. The differences are in wha
 means and how scans are driven:
 
 - **Graded findings, not hits.** A Nuclei match is a hit. Every noctis finding carries a
-  **QoD score** (Quality of Detection, borrowed from OpenVAS): 70 for a banner match, 75 for
+  **QoD score** (Quality of Detection, borrowed from OpenVAS): 50 to 70 for a banner or version match, 75 for
   response analysis such as an LFI that returns `/etc/passwd`, 97 for an out-of-band callback
   or confirmed code execution. Triage and CI gates can filter on it.
 - **Proof first, version when there is no safe proof.** Where a safe behavioural proof exists
@@ -71,11 +71,11 @@ A template and a feed are compared side by side on the
 OpenVAS gives you QoD-graded findings and an enormous plugin feed, and many of its checks infer
 vulnerability from a detected version. It runs as a multi-component stack (scanner, manager,
 database, feed sync). noctis now covers a large share of the same ground: most of its feeds
-are version checks too, and the rest prove the bug.
+are version or banner checks too, and the rest observe the bug.
 
 - **Version checks that read the target, not a database.** A QoD 70 feed parses the banner or
   page of the service itself (no nmap version, no detection plugin run first) and compares it
-  with the NVD affected range. Like any banner check it cannot see a backported patch, which
+  with the affected range. Like any banner check it cannot see a backported patch, which
   is why it is graded 70 and not higher.
 - **Behavioural proof where it is safe.** About three feeds in ten observe the bug (an
   unauthenticated reply, a file read, a callback) and report QoD 75 to 100. Filter on `qod >= 75`
@@ -97,8 +97,8 @@ noctis doesn't discover ports: you give it the services to test (`port`, `servic
 
 1. nmap (or your asset inventory) finds the open services.
 2. noctis runs the matching feeds against them and returns QoD-graded findings.
-3. Keep Nuclei or OpenVAS for breadth; use noctis where you want findings you can act on
-   without re-verifying them by hand.
+3. Keep Nuclei or OpenVAS for breadth; use noctis where you want findings graded by
+   their evidence.
 
 To run it from a pipeline, see [vulnerability scanning in CI/CD](vulnerability-scanning-ci-cd/);
 for how findings are proven, the [CVE scanner](cve-scanner/) page.

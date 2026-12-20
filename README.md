@@ -6,8 +6,8 @@
 
 <p align="center">
   <strong>Open-source black-box vulnerability scanner, written in Rust and driven by YAML checks.</strong><br>
-  It detects CVEs, misconfigurations and exposed services on live hosts, and reports a finding only
-  once it has proven the bug on the service.
+  It detects CVEs, misconfigurations and exposed services on live hosts, and grades every finding
+  by its evidence: an observed behaviour, or the version the service announces.
 </p>
 
 <p align="center">
