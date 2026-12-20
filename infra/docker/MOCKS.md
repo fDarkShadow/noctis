@@ -5256,7 +5256,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2018-1000658
 - limesurvey/CVE-2018-1000659
 - limesurvey/CVE-2018-16397
-- limesurvey/CVE-2018-7556
 - limesurvey/CVE-2019-15640
 - limesurvey/CVE-2019-16174
 - limesurvey/CVE-2019-16175
