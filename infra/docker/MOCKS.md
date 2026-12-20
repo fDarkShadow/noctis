@@ -7040,9 +7040,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-maintenance-mode/CVE-2018-20154
 - wordpress-wp-maintenance-mode/CVE-2018-20155
 - wordpress-wp-maintenance-mode/CVE-2018-20156
+- wordpress-wp-noexternallinks/CVE-2017-15863
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-reset/CVE-2021-24424
 - wordpress-wp-retina-2x/CVE-2018-20983
+- wordpress-wp-retina-2x/CVE-2023-44982
 - wordpress-wp-security-audit-log/CVE-2023-2261
 - wordpress-wp-security-audit-log/CVE-2023-2286
 - wordpress-wp-security-hardening/CVE-2021-24372
@@ -7056,8 +7058,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-slimstat/CVE-2022-45373
 - wordpress-wp-slimstat/CVE-2023-0630
 - wordpress-wp-slimstat/CVE-2023-40676
+- wordpress-wp-slimstat/CVE-2023-4597
+- wordpress-wp-slimstat/CVE-2023-4598
+- wordpress-wp-smart-import/CVE-2022-40209
 - wordpress-wp-smushit/CVE-2017-15079
 - wordpress-wp-smushit/CVE-2022-1009
+- wordpress-wp-statistics/CVE-2017-10991
 - wordpress-wp-statistics/CVE-2017-18515
 - wordpress-wp-statistics/CVE-2019-10864
 - wordpress-wp-statistics/CVE-2019-12566
@@ -7080,6 +7086,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-super-cache/CVE-2021-24329
 - wordpress-wp-user-avatar/CVE-2021-24450
 - wordpress-wp-user-avatar/CVE-2021-24522
+- wordpress-wp-user-avatar/CVE-2021-24954
+- wordpress-wp-user-avatar/CVE-2021-24955
 - wordpress-wp-user-avatar/CVE-2021-34621
 - wordpress-wp-user-avatar/CVE-2021-34622
 - wordpress-wp-user-avatar/CVE-2021-34623
@@ -7114,6 +7122,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2021-24280
 - wordpress-wpcf7-redirect/CVE-2021-24281
 - wordpress-wpcf7-redirect/CVE-2021-24282
+- wordpress-wpcf7-redirect/CVE-2022-0250
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
 - wordpress-wpdiscuz/CVE-2023-3869
@@ -7127,6 +7136,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wps-hide-login/CVE-2019-15826
 - wordpress-wps-hide-login/CVE-2021-24917
 - wordpress-wps-hide-login/CVE-2021-3332
+- wordpress-wpvivid-backuprestore/CVE-2022-2442
+- wordpress-wpvivid-backuprestore/CVE-2022-27844
+- wordpress-wpvivid-backuprestore/CVE-2022-2863
+- wordpress-wpvivid-backuprestore/CVE-2023-4274
+- wordpress-wpvivid-backuprestore/CVE-2023-5120
+- wordpress-wpvivid-backuprestore/CVE-2023-5121
+- wordpress-wpvivid-backuprestore/CVE-2023-5576
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
 - wordpress-yet-another-related-posts-plugin/CVE-2023-2433
