@@ -4390,6 +4390,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-fisheye-crucible/CVE-2021-43954
 - atlassian-fisheye-crucible/CVE-2021-43955
 - atlassian-fisheye-crucible/CVE-2021-43956
+- atlassian-fisheye-crucible/CVE-2021-43957
+- atlassian-fisheye-crucible/CVE-2021-43958
+- atlassian-fisheye-crucible/CVE-2022-26136
+- atlassian-fisheye-crucible/CVE-2022-26137
+- atlassian-fisheye-crucible/CVE-2026-21589
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
