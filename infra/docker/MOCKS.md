@@ -2846,22 +2846,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dns-version-bind-mock
 - isc-bind/CVE-2006-4096
-- isc-bind/CVE-2007-2241
-- isc-bind/CVE-2007-2925
-- isc-bind/CVE-2007-2926
 - isc-bind/CVE-2010-0218
-- isc-bind/CVE-2010-3613
 - isc-bind/CVE-2011-0414
 - isc-bind/CVE-2011-1907
 - isc-bind/CVE-2011-1910
-- isc-bind/CVE-2012-1033
-- isc-bind/CVE-2012-3817
 - isc-bind/CVE-2012-3868
 - isc-bind/CVE-2012-4244
 - isc-bind/CVE-2012-5166
-- isc-bind/CVE-2013-3919
-- isc-bind/CVE-2014-0591
-- isc-bind/CVE-2014-8500
 - isc-bind/CVE-2014-8680
 
 ## doc-browsable-mock
