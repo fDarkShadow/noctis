@@ -2,7 +2,7 @@
 title: "noctis vs Nuclei vs OpenVAS — an open-source alternative"
 nav_title: "Comparison"
 nav_order: 5.5
-description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding backed by observed behaviour."
+description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding graded by its evidence."
 ---
 {% raw %}
 # noctis vs Nuclei vs OpenVAS
@@ -21,11 +21,11 @@ The table is deliberately broad-strokes: each tool covers a wide range. It's abo
 
 | | **noctis** | Template-based<br>(Nuclei) | Version-based<br>(OpenVAS, Nessus) |
 |---|---|---|---|
-| **Primary detection signal** | **observed vulnerable behaviour** | template request → matcher | version / CPE inference |
+| **Primary detection signal** | **observed behaviour where it is safe, otherwise the version the target announces** | template request → matcher | version / CPE inference |
 | **How a check is written** | **YAML feed (plain data)** | YAML template | NASL / compiled plugin |
 | **Auditable in code review** | **easy, one file per vulnerability** | easy | hard (large DSL) |
 | **Finding confidence** | **QoD 0–100 on every finding** | match = hit | QoD (OpenVAS) |
-| **False-positive posture** | **low: a step must prove it** | low–medium | higher (version guessing) |
+| **False-positive posture** | **graded: filter on QoD (75+ = observed behaviour)** | low–medium | higher (version inference) |
 | **Blind / out-of-band** | **built-in callback server** | yes (interactsh) | limited |
 | **Protocol reach** | **HTTP, raw TCP / UDP, TLS, SSH, SNMP** | HTTP, TCP, DNS, SSL, … | broad |
 | **Shared state between checks** | **none: every feed is self-contained** | none | knowledge base |
@@ -41,13 +41,15 @@ Both send real requests and match on what comes back. The differences are in wha
 means and how scans are driven:
 
 - **Graded findings, not hits.** A Nuclei match is a hit. Every noctis finding carries a
-  **QoD score** (Quality of Detection, borrowed from OpenVAS): 70 for a banner match, 75 for
+  **QoD score** (Quality of Detection, borrowed from OpenVAS): 50 to 70 for a banner or version match, 75 for
   response analysis such as an LFI that returns `/etc/passwd`, 97 for an out-of-band callback
   or confirmed code execution. Triage and CI gates can filter on it.
-- **Proof first.** Feeds are written to observe the vulnerable behaviour, not to recognise a
-  version string. Almost every feed in the catalog (all but four generic checks) is tested end
-  to end against a **vulnerable and a patched mock**, and the patched mock must produce no
-  finding.
+- **Proof first, version when there is no safe proof.** Where a safe behavioural proof exists
+  (a file read, an unauthenticated reply, a callback) the feed observes it and reports QoD 75
+  or more. About three feeds in ten are of that kind. The others read the version the target
+  itself announces (a service greeting, a login page, a status endpoint) and report QoD 70 or
+  less. Almost every feed is tested end to end against a **vulnerable and a patched mock**, and
+  the patched mock must produce no finding.
 - **Out-of-band built in.** Blind bugs (Log4Shell, SSRF, XXE) call back to noctis's own HTTP
   callback server. No third-party interaction service is involved.
 - **A daemon, not a CLI run.** noctis runs as a REST service: `POST /scans` with the services
@@ -57,28 +59,34 @@ means and how scans are driven:
   clients would normalise), binary frames, persistent multi-round-trip sockets, UDP, TLS, SSH
   and SNMP.
 
-**Where Nuclei wins today:** catalogue size and community. Nuclei has thousands of templates
-and a large contributor base; noctis's [feed catalog](feeds/) is smaller and growing.
+**Where Nuclei wins today:** community and web-application coverage. Nuclei has a large
+contributor base and a broad set of web templates; noctis's [feed catalog](feeds/) is younger
+and still growing.
 
 A template and a feed are compared side by side on the
 [Nuclei alternative](nuclei-alternative/) page.
 
 ## noctis as an OpenVAS alternative
 
-OpenVAS gives you QoD-graded findings and an enormous plugin feed, but most of its checks infer
-vulnerability from a detected version, and it runs as a multi-component stack (scanner,
-manager, database, feed sync).
+OpenVAS gives you QoD-graded findings and an enormous plugin feed, and many of its checks infer
+vulnerability from a detected version. It runs as a multi-component stack (scanner, manager,
+database, feed sync). noctis now covers a large share of the same ground: most of its feeds
+are version or banner checks too, and the rest observe the bug.
 
-- **No version guessing.** A noctis finding is raised when a step observes the bug: an
-  unauthenticated reply, a file read, a callback. A backported patch doesn't trigger a false
-  positive the way a version banner does.
+- **Version checks that read the target, not a database.** A QoD 70 feed parses the banner or
+  page of the service itself (no nmap version, no detection plugin run first) and compares it
+  with the affected range. Like any banner check it cannot see a backported patch, which
+  is why it is graded 70 or less.
+- **Behavioural proof where it is safe.** About three feeds in ten observe the bug (an
+  unauthenticated reply, a file read, a callback) and report QoD 75 to 100. Filter on `qod >= 75`
+  to keep only those.
 - **No knowledge base.** Each feed is standalone and reproducible: no shared state to prime,
   no ordering between checks.
 - **One binary.** A static, few-MB container image (`linux/amd64` and `linux/arm64`), no feed
   sync daemon, no database.
 - **Readable checks.** A feed is plain YAML you can review in a pull request, not NASL.
 
-**Where OpenVAS wins today:** breadth. Tens of thousands of checks, authenticated local
+**Where OpenVAS wins today:** breadth and product coverage. Tens of thousands of checks, authenticated local
 security checks on hosts, compliance policies, and a full management UI. noctis is a
 black-box network scanner and does none of that.
 
@@ -89,8 +97,8 @@ noctis doesn't discover ports: you give it the services to test (`port`, `servic
 
 1. nmap (or your asset inventory) finds the open services.
 2. noctis runs the matching feeds against them and returns QoD-graded findings.
-3. Keep Nuclei or OpenVAS for breadth; use noctis where you want findings you can act on
-   without re-verifying them by hand.
+3. Keep Nuclei or OpenVAS for breadth; use noctis where you want findings graded by
+   their evidence.
 
 To run it from a pipeline, see [vulnerability scanning in CI/CD](vulnerability-scanning-ci-cd/);
 for how findings are proven, the [CVE scanner](cve-scanner/) page.
@@ -101,7 +109,7 @@ See [Getting started](getting-started.html) to run a first scan, or
 ## FAQ
 
 ### Is noctis a drop-in replacement for Nuclei?
-No. Nuclei templates don't run in noctis, and its catalogue is larger. noctis is an
+No. Nuclei templates don't run in noctis. noctis is an
 alternative when you want findings graded by evidence (QoD), a REST daemon, and checks proven
 against vulnerable and patched mocks.
 
@@ -123,7 +131,7 @@ Search the [feed catalog](feeds/) by CVE ID, product or check name.
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Is noctis a drop-in replacement for Nuclei?",
-     "acceptedAnswer": {"@type": "Answer", "text": "No. Nuclei templates don't run in noctis, and its catalogue is larger. noctis is an alternative when you want findings graded by evidence (QoD), a REST daemon, and checks proven against vulnerable and patched mocks."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Nuclei templates don't run in noctis. noctis is an alternative when you want findings graded by evidence (QoD), a REST daemon, and checks proven against vulnerable and patched mocks."}},
     {"@type": "Question", "name": "Is noctis a replacement for OpenVAS / Greenbone?",
      "acceptedAnswer": {"@type": "Answer", "text": "For black-box network detection of known CVEs and misconfigurations, it can be. For authenticated local checks, compliance policies or a management UI, no: noctis doesn't do those."}},
     {"@type": "Question", "name": "Is noctis free and open source?",

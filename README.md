@@ -6,8 +6,8 @@
 
 <p align="center">
   <strong>Open-source black-box vulnerability scanner, written in Rust and driven by YAML checks.</strong><br>
-  It detects CVEs, misconfigurations and exposed services on live hosts, and reports a finding only
-  once it has proven the bug on the service.
+  It detects CVEs, misconfigurations and exposed services on live hosts, and grades every finding
+  by its evidence: an observed behaviour, or the version the service announces.
 </p>
 
 <p align="center">
@@ -30,10 +30,10 @@
 
 ## Why noctis?
 
-- **Proof, not version guessing.** A check raises a finding only when it *observes* the
-  vulnerable behaviour: a file read through a traversal, an unauthenticated reply, an
-  out-of-band callback. Each finding carries its evidence and a Quality-of-Detection (QoD)
-  score from 0 to 100.
+- **Evidence, graded.** Where a safe proof exists, a check *observes* the vulnerable behaviour:
+  a file read through a traversal, an unauthenticated reply, an out-of-band callback. Otherwise
+  it reads the version the target announces itself and says so with a lower score. Each finding
+  carries its evidence and a Quality-of-Detection (QoD) score from 0 to 100.
 - **Each check is a readable YAML file.** One file per vulnerability. You can read it, review
   it in a pull request, or write your own without recompiling.
 - **Beyond HTTP.** Raw TCP and UDP with verbatim bytes, TLS, SSH, SNMP, binary protocols,
@@ -126,9 +126,9 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->2637<!-- /feed-stats -->**, across <!-- feed-stats:products -->1496<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->2368<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->3095<!-- /feed-stats --> distinct CVEs** |
-| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->269<!-- /feed-stats --> |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->10797<!-- /feed-stats -->**, across <!-- feed-stats:products -->2654<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->8786<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9641<!-- /feed-stats --> distinct CVEs** |
+| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2011<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
 GitLab, Jenkins…) and protocol-level exposures: unauthenticated Redis, MongoDB, Elasticsearch
@@ -175,9 +175,9 @@ action, variable and the QoD scale.
 ## How it compares
 
 noctis sits between **Nuclei** and **OpenVAS**: its checks are data-driven YAML like Nuclei
-templates, and its findings are graded with a QoD score like OpenVAS. Unlike either, a finding
-needs a step that proved the bug. Mature scanners still ship far more checks; noctis's set is
-smaller and growing. The details are in
+templates, and its findings are graded with a QoD score like OpenVAS. Unlike either, every finding
+states in its QoD whether a step observed the bug or only read a version. Mature scanners still ship more checks and broader coverage; noctis's set is
+younger and growing. The details are in
 [noctis vs Nuclei vs OpenVAS](https://noctis-scanner.dev/comparison.html).
 
 ---

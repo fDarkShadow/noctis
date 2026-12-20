@@ -389,6 +389,11 @@ def steps_html(feed: dict, limit: int = 14) -> str:
     return "".join(out)
 
 
+# A product with more feeds than this does not embed each feed's YAML source (the
+# `Feed` row links to it on GitHub): mysql alone would be a 7 MB page.
+PRODUCT_SOURCE_LIMIT = 150
+
+
 def breadcrumb(slug: str, label: str) -> str:
     items = [("Home", f"{SITE}/"), ("Feed catalog", f"{SITE}/feeds/"), (label, f"{SITE}/feeds/{slug}.html")]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -441,8 +446,8 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
     else:
         out.append(f"<p>noctis ships {checks} for {esc(label)}"
                    + (f", covering {len(cves)} CVE{'s' if len(cves) > 1 else ''}" if cves else "")
-                   + ", listed from the highest CVSS score down; each one has to <strong>observe</strong> "
-                   "the bug on the live service before it reports a finding.</p>\n")
+                   + ", listed from the highest CVSS score down; each one reports a finding only after it <strong>observed</strong> "
+                   "the bug on the live service or read the version the service announces.</p>\n")
     out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
     shown = collections.Counter(display_name(f["name"]) for f in feeds)
@@ -480,8 +485,9 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
             out += [f'<li><a href="{esc(r)}" rel="nofollow">{esc(r)}</a></li>\n'
                     for r in f["references"] if r.startswith(("http://", "https://"))]
             out.append("</ul>\n")
-        out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
-                   f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
+        if n <= PRODUCT_SOURCE_LIMIT:
+            out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
+                       f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
     out.append("{% endraw %}\n")
     return "".join(out)
 
@@ -511,7 +517,7 @@ def cve_page(cve: str, entries, modified=None) -> str:
                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     out.append(f"<h1>{esc(cve)} — {esc(display_name(lead['name']))}</h1>\n")
     out.append(f"<p>noctis detects {esc(cve)} on {esc(label)} with an open-source YAML check that "
-               f"<strong>observes</strong> the bug on the live service before it reports a finding. "
+               f"<strong>observes</strong> the bug on the live service, or reads the version it announces, before it reports a finding. "
                f'<a href="../{esc(slug)}.html">All {esc(label)} checks →</a> · {nvd_link(cve)}</p>\n')
     for slug, label, f in entries:
         heading = display_name(f["name"])
