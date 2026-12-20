@@ -1,0 +1,13 @@
+# Ordered site navigation (tabs, pager, doc-index). Kept here instead of derived from
+# `site.pages | where nav_order` in the layouts: that filter ran once per page, and with
+# ~12,500 generated catalog pages it made the Jekyll build quadratic (hours).
+# `scripts/check_docs.py` keeps it in step with the nav_order front matter.
+- {url: /, title: Home, overview: true}
+- {url: /installation.html, title: Installation, tab: true}
+- {url: /getting-started.html, title: Getting started, tab: true}
+- {url: /usage.html, title: "Usage & REST API", tab: true}
+- {url: /writing-feeds.html, title: Writing feeds, tab: true}
+- {url: /feeds/, title: Feed catalog, tab: true}
+- {url: /docker.html, title: Docker, tab: true}
+- {url: /comparison.html, title: Comparison, tab: true}
+- {url: /contributing.html, title: Contributing, tab: true}

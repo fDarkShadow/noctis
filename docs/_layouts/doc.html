@@ -5,7 +5,7 @@
 </head>
 <body class="doc-page">
 {% include nav.html %}
-{%- assign docs = site.pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
+{%- assign docs = site.data.docnav -%}
 {%- assign idx = 0 -%}
 {%- for p in docs -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign prev_i = idx | minus: 1 -%}
@@ -26,11 +26,11 @@
     <nav class="pager" aria-label="Previous and next page">
       {%- if idx > 0 -%}
       {%- assign prev = docs[prev_i] -%}
-      <a class="prev" href="{{ prev.url | relative_url }}"><span>Previous</span>{% if prev.layout == 'landing' %}Overview{% else %}{{ prev.nav_title | default: prev.title }}{% endif %}</a>
+      <a class="prev" href="{{ prev.url | relative_url }}"><span>Previous</span>{% if prev.overview %}Overview{% else %}{{ prev.title }}{% endif %}</a>
       {%- else -%}<span></span>{%- endif -%}
       {%- assign next = docs[next_i] -%}
       {%- if next -%}
-      <a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.nav_title | default: next.title }}</a>
+      <a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.title }}</a>
       {%- endif -%}
     </nav>
     {%- endif %}
