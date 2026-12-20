@@ -6753,8 +6753,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2022-43504
 - wordpress/CVE-2022-4973
 - wordpress/CVE-2023-2745
+- wordpress/CVE-2023-38000
+- wordpress/CVE-2023-39999
 - wordpress/CVE-2023-5561
+- wordpress/CVE-2024-31210
 - wordpress/CVE-2024-31211
+- wordpress/CVE-2026-60137
+- wordpress/CVE-2026-63030
 - xwiki/CVE-2020-13654
 - xwiki/CVE-2020-15171
 - xwiki/CVE-2020-15252
