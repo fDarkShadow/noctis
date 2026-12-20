@@ -5575,6 +5575,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-jspwiki/CVE-2022-28732
 - apache-jspwiki/CVE-2022-34158
 - apache-jspwiki/CVE-2022-46907
+- apache-solr/CVE-2012-6612
+- apache-solr/CVE-2013-6397
+- apache-solr/CVE-2013-6407
+- apache-solr/CVE-2013-6408
+- apache-solr/CVE-2015-8795
+- apache-solr/CVE-2017-12629
+- apache-solr/CVE-2017-3163
+- apache-solr/CVE-2017-7660
+- apache-solr/CVE-2018-1308
+- apache-solr/CVE-2018-8010
+- apache-solr/CVE-2018-8026
 - apache-tika/CVE-2018-11761
 - apache-tika/CVE-2018-11796
 - apache-tika/CVE-2018-1338
