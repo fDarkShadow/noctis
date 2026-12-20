@@ -6643,6 +6643,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2023-3460
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
+- wordpress-unyson/CVE-2022-2219
 - wordpress-updraftplus/CVE-2021-25022
 - wordpress-updraftplus/CVE-2021-25089
 - wordpress-updraftplus/CVE-2022-0864
@@ -6656,9 +6657,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24436
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
+- wordpress-waiting/CVE-2023-28659
 - wordpress-white-label-cms/CVE-2022-0422
+- wordpress-white-label-cms/CVE-2022-4302
 - wordpress-widget-logic/CVE-2019-12826
+- wordpress-woo-bulk-price-update/CVE-2023-28665
+- wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
+- wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
+- wordpress-woocommerce-payments/CVE-2023-35915
+- wordpress-woocommerce-payments/CVE-2023-35916
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010
 - wordpress-woocommerce/CVE-2015-2329
@@ -6795,6 +6803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2021-24282
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
+- wordpress-wpdiscuz/CVE-2023-3869
+- wordpress-wpdiscuz/CVE-2023-3998
+- wordpress-wpdiscuz/CVE-2023-47185
 - wordpress-wpforo/CVE-2018-16613
 - wordpress-wpfront-scroll-top/CVE-2021-24564
 - wordpress-wps-hide-login/CVE-2019-15823
@@ -6805,6 +6816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wps-hide-login/CVE-2021-3332
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
+- wordpress-yet-another-related-posts-plugin/CVE-2023-2433
+- wordpress-yikes-inc-easy-custom-woocommerce-product-tabs/CVE-2022-28666
+- wordpress-yikes-inc-easy-custom-woocommerce-product-tabs/CVE-2022-43463
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2019-15318
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2021-24985
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1323
