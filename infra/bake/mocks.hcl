@@ -2280,6 +2280,7 @@ group "default" {
     "ntopng-default-creds-mock",
     "ntopng-mock",
     "ntp-mock",
+    "ntp-version-mock",
     "ntpsec-mock",
     "nubuilder-mock",
     "nubuilder-report-lfi-mock",
@@ -24450,6 +24451,14 @@ target "ntp-mock" {
   context    = "../docker/ntp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntp-mock:${variant}"]
+}
+
+target "ntp-version-mock" {
+  name       = "ntp-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntp-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntp-version-mock:${variant}"]
 }
 
 target "ntpsec-mock" {

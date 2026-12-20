@@ -13393,6 +13393,47 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ntp-mock
 - general/ntp-monlist
 
+## ntp-version-mock
+- ntp/CVE-2014-9750
+- ntp/CVE-2015-5146
+- ntp/CVE-2015-5195
+- ntp/CVE-2015-5300
+- ntp/CVE-2015-7691
+- ntp/CVE-2015-7692
+- ntp/CVE-2015-7701
+- ntp/CVE-2015-7702
+- ntp/CVE-2015-7703
+- ntp/CVE-2015-7704
+- ntp/CVE-2015-7705
+- ntp/CVE-2015-7849
+- ntp/CVE-2015-7850
+- ntp/CVE-2015-7853
+- ntp/CVE-2015-7854
+- ntp/CVE-2015-7855
+- ntp/CVE-2015-7973
+- ntp/CVE-2015-7974
+- ntp/CVE-2015-7977
+- ntp/CVE-2015-7978
+- ntp/CVE-2015-7979
+- ntp/CVE-2015-8138
+- ntp/CVE-2016-1547
+- ntp/CVE-2016-2516
+- ntp/CVE-2016-2517
+- ntp/CVE-2016-2518
+- ntp/CVE-2016-2519
+- ntp/CVE-2016-7429
+- ntp/CVE-2016-7433
+- ntp/CVE-2016-9042
+- ntp/CVE-2016-9310
+- ntp/CVE-2016-9311
+- ntp/CVE-2018-7170
+- ntp/CVE-2018-7182
+- ntp/CVE-2018-7184
+- ntp/CVE-2018-7185
+- ntp/CVE-2018-8956
+- ntp/CVE-2019-8936
+- ntp/CVE-2020-13817
+
 ## ntpsec-mock
 - ntpsec/CVE-2014-9295
 
