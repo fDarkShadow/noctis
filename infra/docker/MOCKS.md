@@ -14782,6 +14782,26 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## singapore-adminusers-mock
 - singapore/singapore-adminusers-csv-disclosure
 
+## sip-server-banner-mock
+- asterisk/CVE-2017-16671
+- asterisk/CVE-2017-16672
+- asterisk/CVE-2017-17664
+- asterisk/CVE-2017-17850
+- asterisk/CVE-2018-12227
+- asterisk/CVE-2018-17281
+- asterisk/CVE-2018-7284
+- asterisk/CVE-2018-7285
+- asterisk/CVE-2019-15297
+- asterisk/CVE-2019-18790
+- asterisk/CVE-2019-18976
+- asterisk/CVE-2020-35652
+- asterisk/CVE-2021-26713
+- asterisk/CVE-2021-26717
+- asterisk/CVE-2021-46837
+- asterisk/CVE-2022-26498
+- asterisk/CVE-2022-26499
+- asterisk/CVE-2022-26651
+
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
 
