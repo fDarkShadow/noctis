@@ -5186,7 +5186,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-jspwiki/CVE-2022-34158
 - apache-jspwiki/CVE-2022-46907
 - apache-tika/CVE-2018-11761
-- apache-tika/CVE-2018-11762
 - apache-tika/CVE-2018-11796
 - apache-tika/CVE-2018-1338
 - apache-tika/CVE-2018-1339
