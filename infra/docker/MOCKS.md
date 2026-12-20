@@ -7293,6 +7293,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
+- wordpress-slide-anything/CVE-2022-1303
+- wordpress-slide-anything/CVE-2023-28499
 - wordpress-slideshow-gallery/CVE-2018-18017
 - wordpress-slideshow-gallery/CVE-2018-18018
 - wordpress-slideshow-gallery/CVE-2018-18019
@@ -7396,6 +7398,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
 - wordpress-waiting/CVE-2023-28659
+- wordpress-web-stories/CVE-2023-1979
+- wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
 - wordpress-webp-express/CVE-2019-15837
 - wordpress-white-label-cms/CVE-2022-0422
@@ -7411,6 +7415,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2022-35275
 - wordpress-woo-order-export-lite/CVE-2022-40128
 - wordpress-woo-smart-wishlist/CVE-2023-34386
+- wordpress-woo-variation-swatches/CVE-2021-42367
+- wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
 - wordpress-woocommerce-gateway-stripe/CVE-2023-34000
 - wordpress-woocommerce-payments/CVE-2023-35915
@@ -7501,6 +7507,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-manager/CVE-2024-1538
 - wordpress-wp-gdpr-compliance/CVE-2018-19207
 - wordpress-wp-gdpr-compliance/CVE-2022-0147
+- wordpress-wp-google-map-plugin/CVE-2018-0577
+- wordpress-wp-google-map-plugin/CVE-2022-25600
+- wordpress-wp-google-maps/CVE-2019-14792
+- wordpress-wp-google-maps/CVE-2019-9912
+- wordpress-wp-google-maps/CVE-2021-24383
+- wordpress-wp-google-maps/CVE-2021-36870
 - wordpress-wp-google-maps/CVE-2023-6627
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
@@ -7509,6 +7521,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-maintenance-mode/CVE-2018-20156
 - wordpress-wp-members/CVE-2019-15660
 - wordpress-wp-meta-seo/CVE-2023-0876
+- wordpress-wp-nested-pages/CVE-2023-49195
 - wordpress-wp-noexternallinks/CVE-2017-15863
 - wordpress-wp-optimize/CVE-2023-1119
 - wordpress-wp-piwik/CVE-2015-9405
@@ -7626,6 +7639,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1323
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-1325
 - wordpress-yikes-inc-easy-mailchimp-extender/CVE-2023-2518
+- wordpress-yop-poll/CVE-2019-9914
 - wordpress-youtube-embed-plus/CVE-2017-1000224
 - wordpress/CVE-2010-0682
 - wordpress/CVE-2012-3383
