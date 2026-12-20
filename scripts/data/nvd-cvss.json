@@ -2640,7 +2640,6 @@
   "CVE-2025-30704": {"primary":[],"secondary":[4.4]},
   "CVE-2025-30705": {"primary":[],"secondary":[4.9]},
   "CVE-2025-30715": {"primary":[],"secondary":[4.9]},
-  "CVE-2025-50076": {"primary":[],"secondary":[6.5]},
   "CVE-2025-50077": {"primary":[],"secondary":[4.9]},
   "CVE-2025-50078": {"primary":[],"secondary":[6.5]},
   "CVE-2025-50079": {"primary":[],"secondary":[4.9]},
