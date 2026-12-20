@@ -6473,6 +6473,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2019-15868
 - wordpress-affiliates-manager/CVE-2021-24844
 - wordpress-affiliates-manager/CVE-2021-25078
+- wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
 - wordpress-all-in-one-seo-pack/CVE-2021-24307
 - wordpress-all-in-one-seo-pack/CVE-2021-25036
@@ -6489,6 +6490,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backuply/CVE-2024-0697
+- wordpress-bbpress/CVE-2020-13487
+- wordpress-bbpress/CVE-2020-13693
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
@@ -6523,6 +6526,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
+- wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-custom-css-pro/CVE-2019-5984
 - wordpress-custom-facebook-feed/CVE-2021-24508
@@ -6534,6 +6538,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-custom-sidebars/CVE-2017-18510
 - wordpress-custom-sidebars/CVE-2017-18511
 - wordpress-cyr3lat/CVE-2022-4290
+- wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
+- wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
 - wordpress-download-monitor/CVE-2021-24786
 - wordpress-download-monitor/CVE-2021-36920
 - wordpress-download-monitor/CVE-2022-45354
@@ -6583,6 +6589,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
+- wordpress-foogallery/CVE-2023-44233
+- wordpress-foogallery/CVE-2023-44244
 - wordpress-forminator/CVE-2019-9567
 - wordpress-forminator/CVE-2019-9568
 - wordpress-forminator/CVE-2021-24700
@@ -6630,6 +6638,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
 - wordpress-header-footer-code-manager/CVE-2023-39989
+- wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
@@ -6678,6 +6687,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mainwp-child/CVE-2023-3132
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12077
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
+- wordpress-maxbuttons/CVE-2022-36346
+- wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-meta-box/CVE-2019-14793
@@ -6693,9 +6704,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0710
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
+- wordpress-modern-events-calendar-lite/CVE-2021-24925
+- wordpress-modern-events-calendar-lite/CVE-2021-24946
 - wordpress-modern-events-calendar-lite/CVE-2021-25046
 - wordpress-modern-events-calendar-lite/CVE-2022-0364
+- wordpress-modern-events-calendar-lite/CVE-2022-27848
 - wordpress-modern-events-calendar-lite/CVE-2022-30533
+- wordpress-modern-events-calendar-lite/CVE-2023-1400
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
