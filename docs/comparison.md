@@ -57,8 +57,9 @@ means and how scans are driven:
   clients would normalise), binary frames, persistent multi-round-trip sockets, UDP, TLS, SSH
   and SNMP.
 
-**Where Nuclei wins today:** catalogue size and community. Nuclei has thousands of templates
-and a large contributor base; noctis's [feed catalog](feeds/) is smaller and growing.
+**Where Nuclei wins today:** community and web-application coverage. Nuclei has a large
+contributor base and a broad set of web templates; noctis's [feed catalog](feeds/) is younger
+and still growing.
 
 A template and a feed are compared side by side on the
 [Nuclei alternative](nuclei-alternative/) page.

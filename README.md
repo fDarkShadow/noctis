@@ -126,9 +126,9 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->2637<!-- /feed-stats -->**, across <!-- feed-stats:products -->1496<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->2368<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->3095<!-- /feed-stats --> distinct CVEs** |
-| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->269<!-- /feed-stats --> |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->10797<!-- /feed-stats -->**, across <!-- feed-stats:products -->2654<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->8786<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9641<!-- /feed-stats --> distinct CVEs** |
+| **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2011<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
 GitLab, Jenkins…) and protocol-level exposures: unauthenticated Redis, MongoDB, Elasticsearch
@@ -176,8 +176,8 @@ action, variable and the QoD scale.
 
 noctis sits between **Nuclei** and **OpenVAS**: its checks are data-driven YAML like Nuclei
 templates, and its findings are graded with a QoD score like OpenVAS. Unlike either, a finding
-needs a step that proved the bug. Mature scanners still ship far more checks; noctis's set is
-smaller and growing. The details are in
+needs a step that proved the bug. Mature scanners still ship more checks and broader coverage; noctis's set is
+younger and growing. The details are in
 [noctis vs Nuclei vs OpenVAS](https://noctis-scanner.dev/comparison.html).
 
 ---

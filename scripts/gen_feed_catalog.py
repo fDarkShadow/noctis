@@ -389,6 +389,11 @@ def steps_html(feed: dict, limit: int = 14) -> str:
     return "".join(out)
 
 
+# A product with more feeds than this does not embed each feed's YAML source (the
+# `Feed` row links to it on GitHub): mysql alone would be a 7 MB page.
+PRODUCT_SOURCE_LIMIT = 150
+
+
 def breadcrumb(slug: str, label: str) -> str:
     items = [("Home", f"{SITE}/"), ("Feed catalog", f"{SITE}/feeds/"), (label, f"{SITE}/feeds/{slug}.html")]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -480,8 +485,9 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
             out += [f'<li><a href="{esc(r)}" rel="nofollow">{esc(r)}</a></li>\n'
                     for r in f["references"] if r.startswith(("http://", "https://"))]
             out.append("</ul>\n")
-        out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
-                   f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
+        if n <= PRODUCT_SOURCE_LIMIT:
+            out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
+                       f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
     out.append("{% endraw %}\n")
     return "".join(out)
 

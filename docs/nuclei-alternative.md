@@ -33,7 +33,7 @@ know what is the same, what is different, and where Nuclei is still the better c
 | **Out-of-band** | built-in callback server, started with `--oob` | interactsh |
 | **Check tests** | almost every feed is run end to end against a vulnerable and a patched mock | validated by the template community |
 | **Language** | Rust | Go |
-| **Catalogue** | <!-- feed-stats:feeds -->2637<!-- /feed-stats --> feeds, <!-- feed-stats:cves -->3095<!-- /feed-stats --> CVEs | thousands of community templates |
+| **Catalogue** | <!-- feed-stats:feeds -->10797<!-- /feed-stats --> feeds, <!-- feed-stats:cves -->9641<!-- /feed-stats --> CVEs | a large community template set |
 
 ### A graded finding instead of a hit
 
@@ -121,8 +121,8 @@ have dedicated actions for UDP, TLS, SSH and SNMP. Nuclei also covers non-HTTP p
 
 ## Where Nuclei is the better choice
 
-- **Catalogue size and community.** Nuclei has thousands of templates and a large contributor
-  base. The noctis [feed catalog]({{ '/feeds/' | relative_url }}) is smaller.
+- **Community and web-application coverage.** Nuclei has a large contributor base and a broad
+  set of web templates. The noctis [feed catalog]({{ '/feeds/' | relative_url }}) is younger.
 - **A one-shot command-line run.** Nuclei scans a list of URLs from a terminal. noctis is a
   daemon you send scan requests to.
 - **Web-application workflows.** Headless-browser templates and the surrounding
