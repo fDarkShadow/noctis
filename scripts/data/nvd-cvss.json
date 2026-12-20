@@ -6168,18 +6168,5 @@
   "CVE-2015-7611": {"primary":[8.1],"secondary":[]},
   "CVE-2005-0256": {"primary":[],"secondary":[]},
   "CVE-2003-1329": {"primary":[],"secondary":[]},
-  "CVE-2021-30047": {"primary":[7.5],"secondary":[]},
-  "CVE-2007-2241": {"primary":[],"secondary":[]},
-  "CVE-2007-2925": {"primary":[],"secondary":[]},
-  "CVE-2007-2926": {"primary":[],"secondary":[]},
-  "CVE-2010-3613": {"primary":[],"secondary":[]},
-  "CVE-2012-1033": {"primary":[],"secondary":[]},
-  "CVE-2012-3817": {"primary":[],"secondary":[]},
-  "CVE-2013-3919": {"primary":[],"secondary":[]},
-  "CVE-2014-0591": {"primary":[],"secondary":[]},
-  "CVE-2014-8500": {"primary":[],"secondary":[]},
-  "CVE-2015-1349": {"primary":[],"secondary":[]},
-  "CVE-2015-8704": {"primary":[6.5],"secondary":[]},
-  "CVE-2015-8705": {"primary":[7.0],"secondary":[]},
-  "CVE-2016-9131": {"primary":[7.5],"secondary":[]}
+  "CVE-2021-30047": {"primary":[7.5],"secondary":[]}
 }
