@@ -1082,6 +1082,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - erlang-otp-ssh/CVE-2025-48039
 - erlang-otp-ssh/CVE-2025-48040
 - erlang-otp-ssh/CVE-2025-48041
+- erlang-otp-ssh/CVE-2026-23942
+- erlang-otp-ssh/CVE-2026-23943
+- erlang-otp-ssh/CVE-2026-32147
+- erlang-otp-ssh/CVE-2026-48855
+- erlang-otp-ssh/CVE-2026-48859
+- erlang-otp-ssh/CVE-2026-53422
+- erlang-otp-ssh/CVE-2026-54886
 - exchange/CVE-2002-0698
 - exim/CVE-2010-4344
 - exim/CVE-2011-1407
