@@ -5157,7 +5157,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - magento/CVE-2019-7947
 - magento/CVE-2019-7950
 - magento/CVE-2019-7951
-- magento/CVE-2019-8091
 - magento/CVE-2019-8092
 - magento/CVE-2019-8093
 - magento/CVE-2019-8107
