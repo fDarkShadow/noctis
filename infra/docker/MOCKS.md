@@ -6588,16 +6588,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-back-button-widget/CVE-2023-51399
+- wordpress-backup-backup/CVE-2023-6972
 - wordpress-backuply/CVE-2024-0697
 - wordpress-bbpress/CVE-2020-13487
 - wordpress-bbpress/CVE-2020-13693
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
+- wordpress-blog2social/CVE-2019-17550
+- wordpress-blog2social/CVE-2019-9576
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
 - wordpress-bold-page-builder/CVE-2022-2089
 - wordpress-breeze/CVE-2022-29444
+- wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
 - wordpress-broken-link-checker/CVE-2022-3922
 - wordpress-burst-statistics/CVE-2023-5761
@@ -6623,6 +6627,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
@@ -6662,6 +6667,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-elementor/CVE-2025-8081
 - wordpress-elementskit-lite/CVE-2021-24258
 - wordpress-email-address-encoder/CVE-2023-48765
+- wordpress-email-subscribers/CVE-2019-13569
 - wordpress-email-subscribers/CVE-2019-19980
 - wordpress-email-subscribers/CVE-2019-19981
 - wordpress-email-subscribers/CVE-2019-19982
@@ -6672,6 +6678,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envira-gallery-lite/CVE-2020-35581
 - wordpress-envira-gallery-lite/CVE-2020-35582
 - wordpress-envira-gallery-lite/CVE-2021-24126
+- wordpress-essential-addons-for-elementor-lite/CVE-2023-32243
 - wordpress-essential-blocks/CVE-2023-2083
 - wordpress-essential-blocks/CVE-2023-2084
 - wordpress-essential-blocks/CVE-2023-2085
@@ -6682,6 +6689,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-ewww-image-optimizer/CVE-2023-40600
 - wordpress-export-all-urls/CVE-2022-0892
+- wordpress-export-all-urls/CVE-2022-0914
+- wordpress-export-all-urls/CVE-2022-29452
 - wordpress-facebook-for-woocommerce/CVE-2019-15840
 - wordpress-facebook-for-woocommerce/CVE-2019-15841
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
@@ -6690,6 +6699,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
+- wordpress-formidable/CVE-2019-15780
 - wordpress-forminator/CVE-2019-9567
 - wordpress-forminator/CVE-2019-9568
 - wordpress-forminator/CVE-2021-24700
@@ -6743,11 +6753,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-igniteup/CVE-2019-17235
 - wordpress-igniteup/CVE-2019-17236
 - wordpress-igniteup/CVE-2019-17237
+- wordpress-import-users-from-csv-with-meta/CVE-2018-20101
 - wordpress-import-users-from-csv-with-meta/CVE-2019-14683
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15326
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15327
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15328
 - wordpress-import-users-from-csv-with-meta/CVE-2019-15329
+- wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
@@ -6761,6 +6773,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2022-0377
 - wordpress-learnpress/CVE-2022-3360
 - wordpress-learnpress/CVE-2022-45808
+- wordpress-learnpress/CVE-2022-45820
 - wordpress-learnpress/CVE-2022-47615
 - wordpress-lifterlms/CVE-2019-15896
 - wordpress-lifterlms/CVE-2020-6008
@@ -6792,6 +6805,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-media-from-ftp/CVE-2018-5310
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
+- wordpress-metform/CVE-2023-0084
 - wordpress-metform/CVE-2023-0688
 - wordpress-metform/CVE-2023-0691
 - wordpress-metform/CVE-2023-0692
@@ -6801,6 +6815,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0708
 - wordpress-metform/CVE-2023-0709
 - wordpress-metform/CVE-2023-0710
+- wordpress-metform/CVE-2023-2517
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
 - wordpress-modern-events-calendar-lite/CVE-2021-24925
