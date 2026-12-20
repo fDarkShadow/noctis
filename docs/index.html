@@ -80,7 +80,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       </div>
       <div class="step">
         <h3>Confirm &amp; grade</h3>
-        <p>A finding is raised when a step observes the bug or reads the version the target announces,
+        <p>A finding is raised when a step runs an active test that observes the bug, or reads the version from the target itself (never nmap),
           then graded with an OpenVAS-style Quality-of-Detection score.</p>
       </div>
     </div>
@@ -194,7 +194,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       <table class="cmp">
         <thead><tr><th></th><th>Version-based<br>(Nessus / OpenVAS)</th><th>Template-based<br>(Nuclei)</th><th class="us">noctis</th></tr></thead>
         <tbody>
-          <tr><td>Primary signal</td><td>version / CPE inference</td><td>request → matcher</td><td class="us">observed behaviour, or the version the target announces — graded</td></tr>
+          <tr><td>Primary signal</td><td>version / CPE inference</td><td>request → matcher</td><td class="us">active tests (observed behaviour), or the version read from the target itself, not nmap — graded</td></tr>
           <tr><td>How a check is written</td><td>compiled plugin / NASL</td><td>YAML template</td><td class="us">YAML feed</td></tr>
           <tr><td>Finding confidence</td><td>QoD (OpenVAS)</td><td class="meh">match = hit</td><td class="us">QoD 0–100 per finding</td></tr>
           <tr><td>Blind / out-of-band</td><td class="meh">limited</td><td>yes (interactsh)</td><td class="us">built-in callback server</td></tr>

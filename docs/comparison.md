@@ -21,7 +21,7 @@ The table is deliberately broad-strokes: each tool covers a wide range. It's abo
 
 | | **noctis** | Template-based<br>(Nuclei) | Version-based<br>(OpenVAS, Nessus) |
 |---|---|---|---|
-| **Primary detection signal** | **observed behaviour where it is safe, otherwise the version the target announces** | template request → matcher | version / CPE inference |
+| **Primary detection signal** | **active tests where it is safe, otherwise the version read from the target itself (not nmap)** | template request → matcher | version / CPE inference |
 | **How a check is written** | **YAML feed (plain data)** | YAML template | NASL / compiled plugin |
 | **Auditable in code review** | **easy, one file per vulnerability** | easy | hard (large DSL) |
 | **Finding confidence** | **QoD 0–100 on every finding** | match = hit | QoD (OpenVAS) |
@@ -75,8 +75,8 @@ database, feed sync). noctis covers a large share of the same ground with two ki
 active tests that observe the bug, and remote banner tests that read the version themselves.
 
 - **Active tests where it is safe.** About three feeds in ten observe the bug (an
-  unauthenticated reply, a file read, a callback) and report QoD 75 to 100. They are immune to
-  backports: a patched server does not misbehave. Filter on `qod >= 75` to keep only those.
+  unauthenticated reply, a file read, a callback) and report QoD 75 to 100. They are not affected by
+  backported patches: a patched server does not misbehave. Filter on `qod >= 75` to keep only those.
 - **Remote banner tests that read the target, not nmap.** A QoD 70 feed parses the banner or
   page of the service itself (not nmap's version detection, no detection plugin run first) and
   compares it with the affected range. Like any banner check it cannot see a backported patch,

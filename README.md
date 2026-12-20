@@ -33,7 +33,7 @@
 
 - **Evidence, graded.** Where it is safe, a check runs an active test and *observes* the
   vulnerable behaviour: a file read through a traversal, an unauthenticated reply, an
-  out-of-band callback (immune to backports). Otherwise it reads the banner or page version
+  out-of-band callback (not affected by backported patches). Otherwise it reads the banner or page version
   from the target itself, not from nmap, and says so with a lower score. Each finding
   carries its evidence and a Quality-of-Detection (QoD) score from 0 to 100.
 - **Each check is a readable YAML file.** One file per vulnerability. You can read it, review
