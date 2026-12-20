@@ -10,7 +10,7 @@ description: "noctis is an open-source Nuclei alternative written in Rust: YAML 
 [Nuclei](https://github.com/projectdiscovery/nuclei) made one idea mainstream: a vulnerability
 check should be a YAML file anyone can read, not compiled plugin code. noctis keeps that idea
 and changes what a result means. A Nuclei match is a hit; a noctis finding carries a score that
-says **how the bug was proven**. This page is for people who already know Nuclei and want to
+says **how the bug was confirmed**. This page is for people who already know Nuclei and want to
 know what is the same, what is different, and where Nuclei is still the better choice.
 
 ## What is the same

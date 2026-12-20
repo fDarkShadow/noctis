@@ -63,9 +63,9 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
 <section id="how">
   <div class="wrap">
     <span class="eyebrow">How it works</span>
-    <h2>From a list of open ports to <span class="grad">proven</span> findings.</h2>
+    <h2>From a list of open ports to <span class="grad">graded</span> findings.</h2>
     <p class="lead">Feed noctis what you already know about a host — it decides which checks apply, runs
-      them against the live service, and only reports what it could actually demonstrate.
+      them against the live service, and reports each finding with the evidence behind it.
       <a href="{{ '/open-source-vulnerability-scanner/' | relative_url }}">How this open source vulnerability scanner is built →</a></p>
     <div class="steps">
       <div class="step">
@@ -79,7 +79,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
           run against the live service — HTTP, raw TCP, UDP, TLS, SSH or SNMP.</p>
       </div>
       <div class="step">
-        <h3>Prove &amp; grade</h3>
+        <h3>Confirm &amp; grade</h3>
         <p>A finding is raised when a step observes the bug or reads the version the target announces,
           then graded with an OpenVAS-style Quality-of-Detection score.</p>
       </div>
@@ -167,7 +167,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
       <span class="eyebrow">Feeds</span>
       <h2>A detection is a file you can <span class="grad">read</span>.</h2>
       <p class="lead" style="margin-bottom:0">No DSL to learn, no plugin to compile. A feed declares which
-        services it targets and the steps that prove the bug.</p>
+        services it targets and the steps that confirm it.</p>
       <ul class="notes">
         <li><b>0, 1 or many CVEs</b> per feed — misconfiguration checks and multi-CVE chains are first-class.</li>
         <li><b>Self-contained</b> — no shared knowledge base between checks, so results are reproducible.</li>
@@ -216,7 +216,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
     <span class="eyebrow">Coverage</span>
     <h2>From headline CVEs to forgotten services.</h2>
     <p class="lead">Feeds grouped by product, each verified against a vulnerable and a patched mock.
-      <a href="{{ '/cve-scanner/' | relative_url }}">How the CVE scanner proves a finding →</a></p>
+      <a href="{{ '/cve-scanner/' | relative_url }}">How the CVE scanner grades a finding →</a></p>
     <div class="chips-label">Products</div>
     <div class="chips">
       <span class="chip">Apache</span><span class="chip">Confluence</span><span class="chip">F5 BIG-IP</span>

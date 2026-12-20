@@ -446,8 +446,8 @@ def product_page(slug: str, label: str, feeds, modified=None) -> str:
     else:
         out.append(f"<p>noctis ships {checks} for {esc(label)}"
                    + (f", covering {len(cves)} CVE{'s' if len(cves) > 1 else ''}" if cves else "")
-                   + ", listed from the highest CVSS score down; each one has to <strong>observe</strong> "
-                   "the bug on the live service before it reports a finding.</p>\n")
+                   + ", listed from the highest CVSS score down; each one reports a finding only after it <strong>observed</strong> "
+                   "the bug on the live service or read the version the service announces.</p>\n")
     out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
     shown = collections.Counter(display_name(f["name"]) for f in feeds)
@@ -517,7 +517,7 @@ def cve_page(cve: str, entries, modified=None) -> str:
                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     out.append(f"<h1>{esc(cve)} — {esc(display_name(lead['name']))}</h1>\n")
     out.append(f"<p>noctis detects {esc(cve)} on {esc(label)} with an open-source YAML check that "
-               f"<strong>observes</strong> the bug on the live service before it reports a finding. "
+               f"<strong>observes</strong> the bug on the live service, or reads the version it announces, before it reports a finding. "
                f'<a href="../{esc(slug)}.html">All {esc(label)} checks →</a> · {nvd_link(cve)}</p>\n')
     for slug, label, f in entries:
         heading = display_name(f["name"])

@@ -76,7 +76,7 @@ are version or banner checks too, and the rest observe the bug.
 - **Version checks that read the target, not a database.** A QoD 70 feed parses the banner or
   page of the service itself (no nmap version, no detection plugin run first) and compares it
   with the affected range. Like any banner check it cannot see a backported patch, which
-  is why it is graded 70 and not higher.
+  is why it is graded 70 or less.
 - **Behavioural proof where it is safe.** About three feeds in ten observe the bug (an
   unauthenticated reply, a file read, a callback) and report QoD 75 to 100. Filter on `qod >= 75`
   to keep only those.
