@@ -7298,6 +7298,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-slideshow-gallery/CVE-2018-18017
 - wordpress-slideshow-gallery/CVE-2018-18018
 - wordpress-slideshow-gallery/CVE-2018-18019
+- wordpress-smart-google-code-inserter/CVE-2018-3810
+- wordpress-smart-google-code-inserter/CVE-2018-3811
 - wordpress-smart-slider-3/CVE-2021-24382
 - wordpress-smart-slider-3/CVE-2022-3357
 - wordpress-smart-slider-3/CVE-2022-45843
@@ -7345,6 +7347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
+- wordpress-ultimate-faqs/CVE-2019-15643
 - wordpress-ultimate-form-builder-lite/CVE-2017-15919
 - wordpress-ultimate-member/CVE-2015-8354
 - wordpress-ultimate-member/CVE-2018-0585
@@ -7390,6 +7393,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
+- wordpress-visualizer/CVE-2019-16931
+- wordpress-visualizer/CVE-2019-16932
 - wordpress-vk-all-in-one-expansion-unit/CVE-2023-0230
 - wordpress-vk-all-in-one-expansion-unit/CVE-2023-0937
 - wordpress-w3-total-cache/CVE-2019-6715
@@ -7411,11 +7416,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-bulk-price-update/CVE-2023-28665
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
 - wordpress-woo-gutenberg-products-block/CVE-2023-47777
+- wordpress-woo-order-export-lite/CVE-2018-11525
 - wordpress-woo-order-export-lite/CVE-2020-11727
 - wordpress-woo-order-export-lite/CVE-2022-35275
 - wordpress-woo-order-export-lite/CVE-2022-40128
 - wordpress-woo-smart-wishlist/CVE-2023-34386
-- wordpress-woo-variation-swatches/CVE-2021-42367
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
 - wordpress-woocommerce-gateway-stripe/CVE-2023-34000
@@ -7507,8 +7512,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-manager/CVE-2024-1538
 - wordpress-wp-gdpr-compliance/CVE-2018-19207
 - wordpress-wp-gdpr-compliance/CVE-2022-0147
-- wordpress-wp-google-map-plugin/CVE-2018-0577
-- wordpress-wp-google-map-plugin/CVE-2022-25600
 - wordpress-wp-google-maps/CVE-2019-14792
 - wordpress-wp-google-maps/CVE-2019-9912
 - wordpress-wp-google-maps/CVE-2021-24383
@@ -7568,6 +7571,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-super-cache/CVE-2021-24209
 - wordpress-wp-super-cache/CVE-2021-24312
 - wordpress-wp-super-cache/CVE-2021-24329
+- wordpress-wp-ultimate-recipe/CVE-2019-15836
 - wordpress-wp-user-avatar/CVE-2021-24450
 - wordpress-wp-user-avatar/CVE-2021-24522
 - wordpress-wp-user-avatar/CVE-2021-24954
