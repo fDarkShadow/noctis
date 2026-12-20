@@ -6518,6 +6518,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2022-4711
 - wordpress-royal-elementor-addons/CVE-2022-47175
 - wordpress-royal-elementor-addons/CVE-2023-3709
+- wordpress-safe-svg/CVE-2019-18854
+- wordpress-safe-svg/CVE-2019-18855
+- wordpress-safe-svg/CVE-2022-1091
+- wordpress-safe-svg/CVE-2024-8378
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
@@ -6546,6 +6550,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-slideshow-gallery/CVE-2018-18017
 - wordpress-slideshow-gallery/CVE-2018-18018
 - wordpress-slideshow-gallery/CVE-2018-18019
+- wordpress-smart-slider-3/CVE-2021-24382
 - wordpress-smart-slider-3/CVE-2022-3357
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
@@ -6554,10 +6559,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-pug/CVE-2016-10736
 - wordpress-social-rocket/CVE-2020-5611
 - wordpress-social-warfare/CVE-2019-9978
+- wordpress-speedycache/CVE-2023-49746
+- wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
+- wordpress-strong-testimonials/CVE-2020-8549
 - wordpress-strong-testimonials/CVE-2022-4717
+- wordpress-strong-testimonials/CVE-2023-52123
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-supportcandy/CVE-2019-11223
+- wordpress-survey-maker/CVE-2023-23490
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
 - wordpress-svg-support/CVE-2022-4022
@@ -6569,6 +6579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tabs-responsive/CVE-2018-5312
 - wordpress-tawkto-live-chat/CVE-2021-24914
 - wordpress-tc-custom-javascript/CVE-2020-14063
+- wordpress-templately/CVE-2023-5454
+- wordpress-the-events-calendar/CVE-2019-15109
+- wordpress-the-events-calendar/CVE-2023-6203
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
