@@ -8,6 +8,7 @@ TOSHIBADET_MODE
   patched  the page is not served (404)
   echo     every path returns the page (control must suppress it)
   partial  200 page without the markers (FP guard)
+  reflect  200 page echoing the requested path (the marker comes from the request)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        if MODE == "reflect":
+            return self._send(200, "<html><body><pre>GET " + self.path + "</pre></body></html>")
         if MODE == "echo":
             return self._send(200, PAGE)
         if path == "/TopAccess/":
