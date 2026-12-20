@@ -6398,6 +6398,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-relevanssi/CVE-2017-1000038
 - wordpress-remove-footer-credit/CVE-2021-24446
 - wordpress-remove-footer-credit/CVE-2021-25050
+- wordpress-responsive-lightbox/CVE-2023-49174
 - wordpress-responsive-menu/CVE-2017-18513
 - wordpress-responsive-menu/CVE-2022-25602
 - wordpress-royal-elementor-addons/CVE-2022-4102
@@ -6417,6 +6418,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2023-3709
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
 - wordpress-sassy-social-share/CVE-2021-39321
+- wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-seo-by-rank-math/CVE-2019-14786
 - wordpress-seo-by-rank-math/CVE-2020-11514
 - wordpress-seo-by-rank-math/CVE-2020-11515
@@ -6451,6 +6453,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-rocket/CVE-2020-5611
 - wordpress-social-warfare/CVE-2019-9978
 - wordpress-string-locator/CVE-2022-2434
+- wordpress-strong-testimonials/CVE-2022-4717
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-svg-support/CVE-2021-24686
@@ -6462,6 +6465,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tablepress/CVE-2024-4354
 - wordpress-tablepress/CVE-2024-9595
 - wordpress-tabs-responsive/CVE-2018-5312
+- wordpress-tawkto-live-chat/CVE-2021-24914
 - wordpress-tc-custom-javascript/CVE-2020-14063
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-translatepress-multilingual/CVE-2021-24610
@@ -6493,12 +6497,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2022-3966
 - wordpress-ultimate-member/CVE-2023-31216
 - wordpress-ultimate-member/CVE-2023-3460
+- wordpress-under-construction-page/CVE-2023-0831
+- wordpress-under-construction-page/CVE-2023-0832
 - wordpress-updraftplus/CVE-2021-25022
 - wordpress-updraftplus/CVE-2021-25089
 - wordpress-updraftplus/CVE-2022-0864
 - wordpress-updraftplus/CVE-2023-32960
 - wordpress-updraftplus/CVE-2023-5982
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
+- wordpress-vk-all-in-one-expansion-unit/CVE-2023-0230
+- wordpress-vk-all-in-one-expansion-unit/CVE-2023-0937
 - wordpress-w3-total-cache/CVE-2019-6715
 - wordpress-w3-total-cache/CVE-2021-24427
 - wordpress-w3-total-cache/CVE-2021-24436
@@ -6507,6 +6515,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-white-label-cms/CVE-2022-0422
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
+- wordpress-woocommerce-products-filter/CVE-2022-4489
+- wordpress-woocommerce-products-filter/CVE-2023-40010
 - wordpress-woocommerce/CVE-2015-2329
 - wordpress-woocommerce/CVE-2017-18356
 - wordpress-woocommerce/CVE-2018-20714
@@ -6571,6 +6581,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-reset/CVE-2021-24424
 - wordpress-wp-retina-2x/CVE-2018-20983
+- wordpress-wp-security-hardening/CVE-2021-24372
+- wordpress-wp-security-hardening/CVE-2021-24373
 - wordpress-wp-seopress/CVE-2021-34641
 - wordpress-wp-show-posts/CVE-2022-4459
 - wordpress-wp-sitemap-page/CVE-2021-24715
@@ -6587,6 +6599,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-statistics/CVE-2019-12566
 - wordpress-wp-statistics/CVE-2019-13275
 - wordpress-wp-statistics/CVE-2021-24340
+- wordpress-wp-statistics/CVE-2021-4333
 - wordpress-wp-statistics/CVE-2022-0513
 - wordpress-wp-statistics/CVE-2022-0651
 - wordpress-wp-statistics/CVE-2022-1005
@@ -6595,6 +6608,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-statistics/CVE-2022-25305
 - wordpress-wp-statistics/CVE-2022-25306
 - wordpress-wp-statistics/CVE-2022-25307
+- wordpress-wp-statistics/CVE-2022-38074
 - wordpress-wp-statistics/CVE-2022-4230
 - wordpress-wp-statistics/CVE-2023-0955
 - wordpress-wp-super-cache/CVE-2021-24209
