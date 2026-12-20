@@ -4829,6 +4829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hp-smh/CVE-2006-1023
+- hp-smh/CVE-2007-3062
+- hp-smh/CVE-2008-1663
 - hp-smh/CVE-2008-4411
 - hp-smh/CVE-2009-1418
 - hp-smh/CVE-2009-4185
@@ -4864,6 +4867,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/CVE-2016-1995
 - hp-smh/CVE-2016-4393
 - hp-smh/CVE-2016-4394
+- hp-smh/CVE-2016-4395
+- hp-smh/CVE-2016-4396
+- hp-smh/CVE-2017-12544
+- hp-smh/CVE-2017-12545
 - hp-smh/hp-smh-6-2-multiple
 - jenkins/CVE-2012-0785
 - jenkins/CVE-2012-4438
