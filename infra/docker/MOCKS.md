@@ -912,7 +912,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bftpd/CVE-2020-6835
 - filecopa/CVE-2009-3662
 - filecopa/CVE-2010-2112
+- filezilla-server/CVE-2005-0850
+- filezilla-server/CVE-2005-0851
+- filezilla-server/CVE-2006-6565
 - filezilla-server/CVE-2009-0884
+- filezilla-server/CVE-2015-10003
 - flash-ftp/CVE-2004-1783
 - ftpxq/CVE-2009-3545
 - globalscape-ftp/CVE-2005-1415
@@ -1031,6 +1035,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typsoft-ftp/CVE-2009-1668
 - vsftpd/CVE-2011-0762
 - vsftpd/CVE-2015-1419
+- vsftpd/CVE-2021-30047
 - warftpd/CVE-1999-0256
 - warftpd/CVE-2000-0131
 - warftpd/CVE-2001-0295
@@ -1045,7 +1050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ws-ftp-server/CVE-2008-5693
 - wu-ftpd/CVE-2000-0573
 - wu-ftpd/CVE-2003-1327
+- wu-ftpd/CVE-2003-1329
 - wu-ftpd/CVE-2004-0185
+- wu-ftpd/CVE-2005-0256
 - xm-easy-ftp/CVE-2008-5626
 
 ## banner-mail-mock
@@ -1060,6 +1067,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - alt-n-mdaemon/CVE-2021-27183
 - alt-n-mdaemon/CVE-2022-29975
 - alt-n-mdaemon/CVE-2022-29976
+- apache-james/CVE-2015-7611
 - cyrus-imap/CVE-2011-3208
 - cyrus-imap/CVE-2019-11356
 - cyrus-imap/CVE-2019-18928
@@ -1227,6 +1235,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openssh/CVE-2026-60001
 - openssh/CVE-2026-73283
 - qpopper/CVE-2001-1046
+- sendmail/CVE-2002-0906
+- sendmail/CVE-2002-1337
+- sendmail/CVE-2002-2261
+- sendmail/CVE-2003-0161
+- sendmail/CVE-2006-0058
+- sendmail/CVE-2006-1173
+- sendmail/CVE-2006-4434
 - sendmail/CVE-2009-1490
 - sendmail/CVE-2009-4565
 - sendmail/CVE-2023-51765
