@@ -15118,6 +15118,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - singapore/singapore-adminusers-csv-disclosure
 
 ## sip-server-banner-mock
+- asterisk/CVE-2007-1306
+- asterisk/CVE-2007-4103
+- asterisk/CVE-2007-5358
+- asterisk/CVE-2009-2726
+- asterisk/CVE-2009-3727
+- asterisk/CVE-2009-4055
+- asterisk/CVE-2010-1224
+- asterisk/CVE-2011-1147
+- asterisk/CVE-2011-1174
+- asterisk/CVE-2011-1175
+- asterisk/CVE-2011-1507
+- asterisk/CVE-2011-1599
+- asterisk/CVE-2011-2216
+- asterisk/CVE-2011-2529
+- asterisk/CVE-2011-2535
+- asterisk/CVE-2011-2665
 - asterisk/CVE-2015-3008
 - asterisk/CVE-2016-2232
 - asterisk/CVE-2016-2316
