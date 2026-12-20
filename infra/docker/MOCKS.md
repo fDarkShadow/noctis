@@ -949,6 +949,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mikrotik/CVE-2023-30800
 - mikrotik/CVE-2023-41570
 - mikrotik/CVE-2025-6443
+- mikrotik/CVE-2026-67276
+- mikrotik/CVE-2026-67277
+- mikrotik/CVE-2026-67278
+- mikrotik/CVE-2026-67279
+- mikrotik/CVE-2026-67281
+- mikrotik/CVE-2026-86060
 - proftpd/CVE-2009-0542
 - proftpd/CVE-2009-3639
 - proftpd/CVE-2011-4130
@@ -1094,6 +1100,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mailenable/CVE-2025-34406
 - mailenable/CVE-2025-34407
 - mailenable/CVE-2025-34408
+- mailenable/CVE-2025-34409
+- mailenable/CVE-2025-34425
+- mailenable/CVE-2026-32850
+- mailenable/CVE-2026-32851
 - openssh/CVE-2010-5107
 - openssh/CVE-2013-4548
 - openssh/CVE-2015-5600
@@ -14982,6 +14992,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - singapore/singapore-adminusers-csv-disclosure
 
 ## sip-server-banner-mock
+- asterisk/CVE-2015-3008
+- asterisk/CVE-2016-2232
+- asterisk/CVE-2016-2316
+- asterisk/CVE-2016-9937
+- asterisk/CVE-2016-9938
 - asterisk/CVE-2017-16671
 - asterisk/CVE-2017-16672
 - asterisk/CVE-2017-17664
