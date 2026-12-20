@@ -10297,6 +10297,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mariadb/CVE-2026-85745
 - mariadb/CVE-2026-85746
 - mariadb/CVE-2026-85748
+- mariadb/CVE-2026-85985
+- mariadb/CVE-2026-86047
+- mariadb/CVE-2026-92262
+- mariadb/CVE-2026-97380
 - mysql/CVE-2010-1848
 - mysql/CVE-2010-1849
 - mysql/CVE-2010-1850
