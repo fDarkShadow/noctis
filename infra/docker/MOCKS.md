@@ -2844,6 +2844,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/dns-server-detect-tcp
 - general/dns-server-detect-udp
 
+## dns-version-bind-mock
+- isc-bind/CVE-2006-4096
+- isc-bind/CVE-2010-0218
+- isc-bind/CVE-2011-0414
+- isc-bind/CVE-2011-1907
+- isc-bind/CVE-2011-1910
+- isc-bind/CVE-2012-3868
+- isc-bind/CVE-2012-4244
+- isc-bind/CVE-2012-5166
+- isc-bind/CVE-2014-8680
+
 ## doc-browsable-mock
 - general/CVE-1999-0678
 

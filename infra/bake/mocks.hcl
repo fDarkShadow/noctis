@@ -839,6 +839,7 @@ group "default" {
     "dns-internal-hostname-disclosure-mock",
     "dns-mock",
     "dns-server-detect-mock",
+    "dns-version-bind-mock",
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
@@ -11594,6 +11595,14 @@ target "dns-server-detect-mock" {
   context    = "../docker/dns-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-server-detect-mock:${variant}"]
+}
+
+target "dns-version-bind-mock" {
+  name       = "dns-version-bind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-version-bind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-version-bind-mock:${variant}"]
 }
 
 target "doc-browsable-mock" {
