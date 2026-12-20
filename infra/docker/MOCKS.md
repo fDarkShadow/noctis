@@ -973,8 +973,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - proftpd/CVE-2009-3639
 - proftpd/CVE-2011-4130
 - proftpd/CVE-2017-7418
+- proftpd/CVE-2019-12815
 - proftpd/CVE-2019-18217
 - proftpd/CVE-2019-19271
+- proftpd/CVE-2019-19272
+- proftpd/CVE-2021-46854
+- proftpd/CVE-2023-51713
+- proftpd/CVE-2026-53994
 - pyftpdlib/CVE-2007-6736
 - pyftpdlib/CVE-2007-6738
 - pyftpdlib/CVE-2008-7262
@@ -1045,6 +1050,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## banner-mail-mock
 - ability-mail-server/CVE-2009-3445
+- alt-n-mdaemon/CVE-2008-1358
+- alt-n-mdaemon/CVE-2008-2631
+- alt-n-mdaemon/CVE-2019-8983
+- alt-n-mdaemon/CVE-2019-8984
+- alt-n-mdaemon/CVE-2021-27180
+- alt-n-mdaemon/CVE-2021-27181
+- alt-n-mdaemon/CVE-2021-27182
+- alt-n-mdaemon/CVE-2021-27183
+- alt-n-mdaemon/CVE-2022-29975
+- alt-n-mdaemon/CVE-2022-29976
 - cyrus-imap/CVE-2011-3208
 - cyrus-imap/CVE-2019-11356
 - cyrus-imap/CVE-2019-18928
