@@ -6297,6 +6297,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2026-48952
 - joomla/CVE-2026-48953
 - joomla/CVE-2026-48954
+- joomla/CVE-2026-48955
+- joomla/CVE-2026-48956
+- joomla/CVE-2026-48957
+- joomla/CVE-2026-48958
+- joomla/CVE-2026-71573
+- joomla/CVE-2026-71574
+- joomla/CVE-2026-72531
+- joomla/CVE-2026-72532
+- joomla/CVE-2026-73337
+- joomla/CVE-2026-73372
+- joomla/CVE-2026-73373
 - kibana/CVE-2018-17245
 - kibana/CVE-2018-17246
 - kibana/CVE-2018-3818
