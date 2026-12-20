@@ -5364,11 +5364,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6157
 - checkmk/CVE-2023-6251
 - cms-made-simple/CVE-2016-7904
+- cms-made-simple/CVE-2017-11404
+- cms-made-simple/CVE-2017-11405
 - cms-made-simple/CVE-2017-16783
+- cms-made-simple/CVE-2017-16784
+- cms-made-simple/CVE-2017-16798
 - cms-made-simple/CVE-2017-17734
 - cms-made-simple/CVE-2017-17735
+- cms-made-simple/CVE-2017-6555
+- cms-made-simple/CVE-2017-6556
+- cms-made-simple/CVE-2017-7255
+- cms-made-simple/CVE-2017-7256
+- cms-made-simple/CVE-2017-7257
 - cms-made-simple/CVE-2017-8912
+- cms-made-simple/CVE-2017-9668
+- cms-made-simple/CVE-2018-1000092
 - cms-made-simple/CVE-2018-1000094
+- cms-made-simple/CVE-2018-1000158
 - cms-made-simple/CVE-2018-10082
 - cms-made-simple/CVE-2018-10083
 - cms-made-simple/CVE-2018-10084
@@ -5378,6 +5390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2018-10516
 - cms-made-simple/CVE-2018-10517
 - cms-made-simple/CVE-2018-10518
+- cms-made-simple/CVE-2018-10519
 - cms-made-simple/CVE-2018-10520
 - cms-made-simple/CVE-2018-10521
 - cms-made-simple/CVE-2018-10522
@@ -5389,6 +5402,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2018-5963
 - cms-made-simple/CVE-2018-5964
 - cms-made-simple/CVE-2018-5965
+- cms-made-simple/CVE-2018-7448
 - cms-made-simple/CVE-2018-7893
 - cms-made-simple/CVE-2018-8058
 - cms-made-simple/CVE-2018-9921
@@ -5398,6 +5412,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2019-10107
 - cms-made-simple/CVE-2019-11226
 - cms-made-simple/CVE-2019-11513
+- cms-made-simple/CVE-2019-17226
 - cms-made-simple/CVE-2019-9053
 - cms-made-simple/CVE-2019-9056
 - cms-made-simple/CVE-2019-9060
