@@ -5337,7 +5337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-xchange/CVE-2021-26699
 - open-xchange/CVE-2021-37402
 - open-xchange/CVE-2021-37403
+- openemr/CVE-2017-1000240
 - openemr/CVE-2017-16540
+- openemr/CVE-2017-9380
 - openemr/CVE-2018-10571
 - openemr/CVE-2018-10572
 - openemr/CVE-2018-10573
@@ -5380,6 +5382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openemr/CVE-2020-29140
 - openemr/CVE-2020-29142
 - openemr/CVE-2020-29143
+- openemr/CVE-2021-25917
 - openemr/CVE-2021-25918
 - openemr/CVE-2021-25919
 - openemr/CVE-2021-25920
@@ -5455,7 +5458,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openemr/CVE-2026-126472
 - openemr/CVE-2026-126478
 - openemr/CVE-2026-126479
+- openemr/CVE-2026-126490
 - openemr/CVE-2026-126492
+- openemr/CVE-2026-148855
+- openemr/CVE-2026-148856
+- openemr/CVE-2026-148865
+- openemr/CVE-2026-148868
 - openemr/CVE-2026-21443
 - openemr/CVE-2026-23627
 - openemr/CVE-2026-24487
@@ -5485,6 +5493,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openemr/CVE-2026-33932
 - openemr/CVE-2026-34053
 - openemr/CVE-2026-34055
+- openemr/CVE-2026-34056
 - openemr/CVE-2026-46518
 - otrs/CVE-2017-15864
 - otrs/CVE-2017-16664
