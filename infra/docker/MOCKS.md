@@ -9996,7 +9996,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mysql/CVE-2014-0430
 - mysql/CVE-2014-0431
 - mysql/CVE-2014-0433
-- mysql/CVE-2014-0437
 - mysql/CVE-2014-2419
 - mysql/CVE-2014-2430
 - mysql/CVE-2014-2431
