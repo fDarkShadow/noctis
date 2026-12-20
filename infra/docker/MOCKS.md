@@ -7168,6 +7168,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-seo-by-rank-math/CVE-2024-9314
 - wordpress-sg-security/CVE-2023-0234
 - wordpress-shapepress-dsgvo/CVE-2019-15777
+- wordpress-shortcodes-ultimate/CVE-2021-24525
+- wordpress-shortcodes-ultimate/CVE-2022-38086
+- wordpress-shortcodes-ultimate/CVE-2022-41136
+- wordpress-shortcodes-ultimate/CVE-2023-0890
+- wordpress-shortcodes-ultimate/CVE-2023-0911
+- wordpress-shortcodes-ultimate/CVE-2023-6225
+- wordpress-shortcodes-ultimate/CVE-2023-6226
+- wordpress-shortcodes-ultimate/CVE-2024-1808
+- wordpress-shortcodes-ultimate/CVE-2024-2583
+- wordpress-shortcodes-ultimate/CVE-2024-3550
 - wordpress-simple-301-redirects/CVE-2021-24352
 - wordpress-simple-301-redirects/CVE-2021-24353
 - wordpress-simple-301-redirects/CVE-2021-24354
@@ -7185,6 +7195,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2022-3357
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
+- wordpress-so-widgets-bundle/CVE-2023-6295
+- wordpress-so-widgets-bundle/CVE-2024-0961
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2019-9911
 - wordpress-social-networks-auto-poster-facebook-twitter-g/CVE-2021-38356
 - wordpress-social-pug/CVE-2016-10736
@@ -7198,6 +7210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-strong-testimonials/CVE-2023-52123
 - wordpress-sucuri-scanner/CVE-2022-29489
 - wordpress-supportcandy/CVE-2019-11223
+- wordpress-suretriggers/CVE-2023-49749
 - wordpress-survey-maker/CVE-2023-23490
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
@@ -7238,6 +7251,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-member/CVE-2020-36155
 - wordpress-ultimate-member/CVE-2020-36156
 - wordpress-ultimate-member/CVE-2020-36157
+- wordpress-ultimate-member/CVE-2020-36170
 - wordpress-ultimate-member/CVE-2020-6859
 - wordpress-ultimate-member/CVE-2021-24306
 - wordpress-ultimate-member/CVE-2022-1208
@@ -7368,6 +7382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-file-manager/CVE-2024-0761
 - wordpress-wp-file-manager/CVE-2024-1538
 - wordpress-wp-gdpr-compliance/CVE-2022-0147
+- wordpress-wp-google-maps/CVE-2023-6627
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
 - wordpress-wp-maintenance-mode/CVE-2018-20154
