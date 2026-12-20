@@ -128,8 +128,8 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->10905<!-- /feed-stats -->**, across <!-- feed-stats:products -->2655<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->8894<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9749<!-- /feed-stats --> distinct CVEs** |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->11008<!-- /feed-stats -->**, across <!-- feed-stats:products -->2656<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->8997<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9852<!-- /feed-stats --> distinct CVEs** |
 | **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2011<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
