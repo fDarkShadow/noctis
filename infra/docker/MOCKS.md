@@ -6962,6 +6962,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-autoptimize/CVE-2020-24948
 - wordpress-autoptimize/CVE-2021-24332
+- wordpress-autoptimize/CVE-2021-24376
+- wordpress-autoptimize/CVE-2021-24378
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
@@ -6974,6 +6976,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-better-font-awesome/CVE-2022-37405
 - wordpress-better-font-awesome/CVE-2022-4512
 - wordpress-better-search-replace/CVE-2022-2593
+- wordpress-blog2social/CVE-2019-13572
 - wordpress-blog2social/CVE-2019-17550
 - wordpress-blog2social/CVE-2019-9576
 - wordpress-blog2social/CVE-2021-24137
@@ -7029,7 +7032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
+- wordpress-download-monitor/CVE-2021-23174
 - wordpress-download-monitor/CVE-2021-24786
+- wordpress-download-monitor/CVE-2021-31567
 - wordpress-download-monitor/CVE-2021-36920
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
@@ -7041,6 +7046,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-3334
 - wordpress-easy-wp-smtp/CVE-2022-42699
 - wordpress-easy-wp-smtp/CVE-2022-45829
+- wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-elementor/CVE-2020-13864
 - wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
@@ -7063,6 +7069,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2019-19984
 - wordpress-email-subscribers/CVE-2019-19985
 - wordpress-email-subscribers/CVE-2020-5780
+- wordpress-email-subscribers/CVE-2022-0439
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
 - wordpress-enable-media-replace/CVE-2022-2554
@@ -7072,6 +7079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-envira-gallery-lite/CVE-2020-35582
 - wordpress-envira-gallery-lite/CVE-2020-9334
 - wordpress-envira-gallery-lite/CVE-2021-24126
+- wordpress-essential-addons-for-elementor-lite/CVE-2021-24255
+- wordpress-essential-addons-for-elementor-lite/CVE-2022-0320
+- wordpress-essential-addons-for-elementor-lite/CVE-2022-0683
 - wordpress-essential-addons-for-elementor-lite/CVE-2023-32243
 - wordpress-essential-addons-for-elementor-lite/CVE-2024-2974
 - wordpress-essential-blocks/CVE-2023-2083
@@ -7099,6 +7109,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
 - wordpress-formidable/CVE-2019-15780
+- wordpress-formidable/CVE-2021-24608
 - wordpress-formidable/CVE-2023-24419
 - wordpress-formidable/CVE-2023-2877
 - wordpress-forminator/CVE-2019-9567
@@ -7190,6 +7201,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lifterlms/CVE-2020-6008
 - wordpress-limit-login-attempts-reloaded/CVE-2023-5525
 - wordpress-litespeed-cache/CVE-2020-29172
+- wordpress-litespeed-cache/CVE-2021-24963
+- wordpress-litespeed-cache/CVE-2021-24964
 - wordpress-litespeed-cache/CVE-2022-46800
 - wordpress-litespeed-cache/CVE-2023-4372
 - wordpress-litespeed-cache/CVE-2024-44000
@@ -7206,6 +7219,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginizer/CVE-2023-2296
 - wordpress-loginpress/CVE-2019-15871
 - wordpress-loginpress/CVE-2019-15872
+- wordpress-loginpress/CVE-2022-0347
+- wordpress-loginpress/CVE-2022-41839
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
 - wordpress-maintenance/CVE-2021-24533
