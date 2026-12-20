@@ -6819,7 +6819,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
-- wordpress-otter-blocks/CVE-2023-2288
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
 - wordpress-pagelayer/CVE-2020-35947
