@@ -5043,7 +5043,7 @@
   "prestashop/CVE-2020-5285.yaml": "cff244842ee61622af08fe5b385a00647df75c362b082dc08b98454d507b94ca",
   "prestashop/CVE-2020-5286.yaml": "12c3e7147752e0a37ce27707b283055852c97512fdbc7755e743e9c3d8e1f665",
   "prestashop/CVE-2020-5287.yaml": "16f0dfa8c281f3865c58c40a188a0f68bc300f85ba43e9a2f9321b68694c0c7b",
-  "prestashop/CVE-2020-5288.yaml": "2252124af21fba3235fbda0171234f179124f5ac5e69b3c921373a37047c032f",
+  "prestashop/CVE-2020-5288.yaml": "52c33290a1c2a01f7842e799c31044029e4d0c25d00bf54532c4c6ce8673c8df",
   "prestashop/CVE-2020-5293.yaml": "88fc7fe9fcc501569d18d3a7c482d64f0f968e5977d381e8ce3592b74557608e",
   "prestashop/prestashop-bamegamenu-rce.yaml": "65c0ffccc1428a8fc46a281ab9782c8a95ce7e0575bd996241f39ea9bda0d87c",
   "presto-pagemanager/presto-pagemanager-file-read.yaml": "a8e688a9b252804de4d2fcfcc74063a7c2625d4a96ef4c66475517f682c21060",
