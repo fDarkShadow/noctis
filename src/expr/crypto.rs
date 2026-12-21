@@ -190,6 +190,10 @@ fn aes128_cbc_encrypt_hex(key_hex: &str, iv_hex: &str, data_hex: &str) -> String
 /// password to 8 bytes) — do that in the feed. `data` must be a non-empty
 /// multiple of 8 bytes (RFB: the 16-byte challenge) and at most 64 KiB; a wrong
 /// key length, data length or malformed hex yields "".
+///
+/// NOTE: DES is intentionally used here only for legacy VNC/RFB interoperability.
+/// Do not reuse this helper for general-purpose encryption.
+#[allow(clippy::disallowed_methods)]
 fn des_ecb_encrypt_hex(key_hex: &str, data_hex: &str) -> String {
     use des::cipher::{Block, BlockCipherEncrypt, KeyInit};
     let (Some(key), Some(data)) = (decode_hex_strict(key_hex), decode_hex_strict(data_hex)) else {
