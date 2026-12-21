@@ -9083,6 +9083,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-nested-pages/CVE-2023-49195
 - wordpress-wp-noexternallinks/CVE-2017-15863
 - wordpress-wp-optimize/CVE-2023-1119
+- wordpress-wp-phpmyadmin-extension/CVE-2026-135191
 - wordpress-wp-piwik/CVE-2015-9405
 - wordpress-wp-piwik/CVE-2023-33211
 - wordpress-wp-reset/CVE-2021-24424

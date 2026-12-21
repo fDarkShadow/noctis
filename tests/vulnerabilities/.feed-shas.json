@@ -10144,6 +10144,7 @@
   "wordpress-wp-nested-pages/CVE-2023-49195.yaml": "b4db63b08aff0b3706da4f0a85904af58773909f62819d7f0ef348f811d81f67",
   "wordpress-wp-noexternallinks/CVE-2017-15863.yaml": "73a514c330bbb1b8d75840a801da8fb621135d1c97ad8acb3a62f9bbd20d5d94",
   "wordpress-wp-optimize/CVE-2023-1119.yaml": "d5a936de6251db30b6109f1bf95c1b6dd40ab257a65f209d4ba0402a570da5a8",
+  "wordpress-wp-phpmyadmin-extension/CVE-2026-135191.yaml": "2fb001965658b1abe849e692f9316ac1025cbf44513da4ce3f90c3578303b3b0",
   "wordpress-wp-piwik/CVE-2015-9405.yaml": "cf85b8b4cb6f7eac0aab073e8d65fb80e46c3a142a84bf74d545358947ce5b45",
   "wordpress-wp-piwik/CVE-2023-33211.yaml": "5f5c2b6ebbd0123fe9ab16694f54c0a9799c608012e56d30650931341652c052",
   "wordpress-wp-realty/wp-realty-listing-id-xss.yaml": "3f2bb1854ecbc60605f5c5c65e0160c63aad179e4d96f1fe327d8b8d032871a9",
