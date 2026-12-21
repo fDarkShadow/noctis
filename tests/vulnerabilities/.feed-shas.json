@@ -8598,6 +8598,7 @@
   "symantec-web-gateway/CVE-2012-2977.yaml": "11f5b421ba46121a5fd7a329480f709921f700aafd7e78701d15d06b48f95413",
   "symantec-web-gateway/CVE-2013-5013.yaml": "eb62481b41f1060908e8cda72f46b221c25ddf21f03b318ea3a9204da5230774",
   "symantec-web-security/CVE-2007-0563.yaml": "7cb1c196ae5a4b2018c5bde197ef0f811600cb4aace51eff330ebdd5e7f72c51",
+  "symetrix-edge/CVE-2026-156190.yaml": "37e5a827a0de102404bacd0b66592010af908d936756b9b0e381b7d578106e78",
   "symfony/symfony-detect.yaml": "02ff21d1c7508f7ca79a305c8837e390980a94612b37c4b37899918117ebc52c",
   "symphony/symphony-retrieve-password-email-xss.yaml": "78be7e52b2f75ad50b4b726dc2acdf0beacda1cf253b82320f9cfbb71c3baae6",
   "synchrologic/synchrologic-email-accelerator-admin-exposed.yaml": "413be4165674c06b61adc24b0862f8fd6e4dd91e97699d19cd8fc0e83d380ac4",
