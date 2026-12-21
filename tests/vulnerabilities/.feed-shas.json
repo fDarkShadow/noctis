@@ -9411,6 +9411,7 @@
   "wordpress-count-per-day/CVE-2015-5533.yaml": "7ef322753b7471b20c591f341c6254c501acb5b955c77526db8c8836859c6094",
   "wordpress-count-per-day/count-per-day-download-lfi.yaml": "373af1dc4cdb978b9a7a17b65e7319e4e85bebda891ff665001ba1d807a82d18",
   "wordpress-count-per-day/count-per-day-notes-stored-xss.yaml": "c04772450da6de7b935db0deb012a4141667d6e83e3825d6f5751505d33e4025",
+  "wordpress-court-reservation/CVE-2026-127001.yaml": "8b4c3601cb1931682ac1515804a9acbc1914e9e8a38077e4899f5c29269d574e",
   "wordpress-creative-mail-by-constant-contact/CVE-2022-44740.yaml": "953b4c4019e11eb52163444d65c81f84756012c7aa073bf7c8f1b4d20844cd30",
   "wordpress-crelly-slider/CVE-2019-15866.yaml": "208a6c2be6ef1b7447ffc0d01f5c6fc00f492670694235ccbafda22c9556b5b6",
   "wordpress-custom-css-pro/CVE-2019-5984.yaml": "5864b03e132e898475d3679e204a088414a0d4398d118cb910233ea563b100b8",

@@ -8396,6 +8396,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
+- wordpress-court-reservation/CVE-2026-127001
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-crelly-slider/CVE-2019-15866
 - wordpress-custom-css-pro/CVE-2019-5984
