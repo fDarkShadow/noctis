@@ -10002,6 +10002,7 @@
   "wordpress-updraftplus/CVE-2023-32960.yaml": "7c6caadaa5df3f6c53da3bd1730ff3b5e2057bd24b5ee1265134ad2e4d3b643b",
   "wordpress-updraftplus/CVE-2023-5982.yaml": "6c9942bb8066dbe1214d00e98aeb874758aa97273ecb3389a3b23b39716fda17",
   "wordpress-use-any-font/CVE-2021-24977.yaml": "9306103a7c7b6377f738074a82c8774602a16dd8a2e75d6c0d4ad8ce24871627",
+  "wordpress-user-forms/CVE-2026-115234.yaml": "559578b8aaa43dc45fe8fb798dba446191468c8788b09b633ff84fcc2868b790",
   "wordpress-userfeedback-lite/CVE-2023-39308.yaml": "45ac039b31722d5a451d795d06fbf3f5193c0fd8bcd9a5fd668dcb61d785704d",
   "wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074.yaml": "be6d8cec543b65292f45dfe991941696e2cedad75cd418d7436e014d7efdc772",
   "wordpress-videowall/wordpress-videowall-page-id-xss.yaml": "2af075bb3c1e409cf03c30bb8eb258b46a6f03e60351201104b1afba343a0ea5",
