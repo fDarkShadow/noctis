@@ -6442,6 +6442,7 @@
   "openfire/openfire-3-6-2-multiple.yaml": "411b7a42369f89b0821617dd60ab8cec1be07fb55881388a7501e0d9980f6476",
   "openfire/openfire-3-6-5-multiple.yaml": "e22a69036b7ea70cb8a2948400fe1bb7500151993302d912b251d59f4d95e186",
   "openforum/CVE-2008-7066.yaml": "d83a317929e1ee3bb3f0c091051c20b0dbd34ce1a7f4dfb62772d2fedc861e9e",
+  "opengrok/CVE-2026-127465.yaml": "cef06c2279c978a6cbd565d95d5b6903b0c6ba03add754d0141293da5c58a110",
   "openinferno/openinferno-oiblogs-loadscripts-lfi.yaml": "ec9628ba4f5b7e9fa9e11b3efc5f6ab79ed3a98b29822e67e1a4c1dce40683fc",
   "openmairie-openannuaire/CVE-2010-1920.yaml": "ebad5560224065b06322ad9751f070c95b9241904ba97e37fa55eede4c39b17f",
   "openmairie-openannuaire/CVE-2010-1921.yaml": "1522da1bdbad4cfb940b1add6f59e39f1fd634f35976f29ef0532381d1a3730c",
