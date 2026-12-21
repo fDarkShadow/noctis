@@ -9056,6 +9056,7 @@
   "vmware/vmware-authd-detect.yaml": "0ac066323f235441c9c3a3ae3dd847797d32c5f94aac7fbc43a212f00a219378",
   "vmware/vrealize-automation-detect.yaml": "f845b8f050a9d4cb96b59cf6b60aea165f07d0d29005d336f2c04a9a86c77437",
   "vmware/vrealize-log-insight-detect.yaml": "ad43fe3b27026d92312bb0c16c304a76876df2b9e03ace5421e5e79f78ea1472",
+  "vnc/vnc-default-password.yaml": "d6c4fe0f67c0c118a836bf23f84cf1336421ae7351c298c006f5f8992c32b68f",
   "vnc/vnc-java-viewer-http-detect.yaml": "1f57bf799a08d3bb27e8fe22df52afea9f5bcf44fd21231193f64136e681f858",
   "vnc/vnc-security-types.yaml": "a992d5d00f91a95bd9a7efd67b35db00afa005908e5c53674ccd72eb7d6e3c20",
   "vnc/vnc-server-detect.yaml": "224c4a53fc428a52f86ed6ef4c3bdf7edeadddab3df3e6b30ef0268b8e1414d0",
