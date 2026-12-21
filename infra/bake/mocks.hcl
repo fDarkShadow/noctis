@@ -3310,6 +3310,7 @@ group "default" {
     "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
+    "tapflow-mock",
     "taskfreak-mock",
     "tautulli-21031-mock",
     "tautulli-mock",
@@ -33632,6 +33633,15 @@ target "tapestry-mock" {
   context    = "../docker/tapestry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tapestry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tapflow-mock" {
+  name       = "tapflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tapflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tapflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
