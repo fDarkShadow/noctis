@@ -9585,6 +9585,7 @@
   "wordpress-import-users-from-csv-with-meta/CVE-2019-15328.yaml": "aa5cc9b7f69130910317c83a19fac04524f858305bcbd0d71e5ad4cc0a00bea4",
   "wordpress-import-users-from-csv-with-meta/CVE-2019-15329.yaml": "6bb84ef3be49111116c3ae3e4eb046c20bf6247495c5f9c0569c837fb4a128f7",
   "wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss.yaml": "e30dbc1c6a470412910dd6de39fbb54b940d6720cdc9fbcd3d7b2d2b20d5cc30",
+  "wordpress-instawp-connect/CVE-2026-114428.yaml": "511e039b23c1a0338e002c0759f99b205c8227476654c81adf7c10700f541a3f",
   "wordpress-intuitive-custom-post-order/CVE-2022-4385.yaml": "4097e322fd9a7003e84b0cf8064d77d1438af020232518da8facce3072fbb125",
   "wordpress-intuitive-custom-post-order/CVE-2022-4386.yaml": "7b4de3186bacc83c9dd72f2d58afa100f642837ad0ab2f38a6866c112c6ef3fa",
   "wordpress-intuitive-custom-post-order/CVE-2023-1016.yaml": "908df809aee2828acc31ae55ede423287d020b05684377eac1c60b36b87154be",
