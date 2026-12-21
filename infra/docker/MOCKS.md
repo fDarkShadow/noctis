@@ -8087,6 +8087,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/CVE-2018-14953
 - squirrelmail/CVE-2018-14954
 - squirrelmail/CVE-2018-14955
+- symetrix-edge/CVE-2026-156190
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
 - teampass/CVE-2015-7564
