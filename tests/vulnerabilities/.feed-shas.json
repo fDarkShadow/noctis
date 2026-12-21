@@ -9606,6 +9606,7 @@
   "wordpress-learnpress/CVE-2022-45808.yaml": "c417a7826b492410fac75ff5b5be1ed8ffeaca7fbe03a15e0414003a58f0cba8",
   "wordpress-learnpress/CVE-2022-45820.yaml": "2d48d020e75093782554523e82e60f5a8f4e34be5d88b269ee7e9e2fa9d9f862",
   "wordpress-learnpress/CVE-2022-47615.yaml": "deeedf512eafaec22776cc3d7cc6d36c45a25226e53935a103329431e293d620",
+  "wordpress-library-viewer/CVE-2026-127049.yaml": "94f0f6a45b8ae1e955f8481c3d27b88089f786d5fd89f7a8694c0a795c5ed12c",
   "wordpress-lifterlms/CVE-2019-15896.yaml": "184c9010ca5ea99c8bf6af548eb3e127af499f5d6b669d2577f2dbcdaa716583",
   "wordpress-lifterlms/CVE-2020-6008.yaml": "ba231eb65883f064a96f0797ca794673ee01a4fe71fda676cb55fa54acc7159b",
   "wordpress-limit-login-attempts-reloaded/CVE-2023-5525.yaml": "ba9578de75208661d081ec8e059bc822adebc8feb3880abeb206ca2a2dafe2d3",
