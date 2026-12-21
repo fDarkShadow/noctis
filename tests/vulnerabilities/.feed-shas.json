@@ -9089,7 +9089,7 @@
   "wago/CVE-2012-4879.yaml": "0a14eb5fbed9429d0ec01c52b7d3829c3d45b1a3300c959864de4018a27235df",
   "wago/wago-plc-detect.yaml": "fe07f85e2c1c4770cb21e886741ff198cf1d55222093e3927a0705a95b4fbd95",
   "wago/wago-webserv-default-credentials.yaml": "614793a3aa695dacd888dea40064f4237e450d33598858e0193c695ba0c4f059",
-  "wallos/CVE-2026-156015.yaml": "61649a66bef65aa7335b348a26f39c93162265224bd71309d2890c944ab53b66",
+  "wallos/CVE-2026-156015.yaml": "e286a564d6dc0e00ead45313348134803e95af0d28fafc405c8721fb9b96e2c9",
   "wampserver/CVE-2010-0700.yaml": "2ff1c23a783b22516b7ebcb5a8819d8dc56eff614ca3d8b4e9abaabc1205506d",
   "wampserver/wampserver-detect.yaml": "720bb98f1c40b4edcac5b770d70d48e7c3bad9d88f0a7e6f837b5245dfbc4478",
   "wanem/CVE-2012-10041.yaml": "d99642dc28207b7366ac46cb791aa67af289d3cd8c6a093a7d6c3a3ccec75607",
