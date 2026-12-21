@@ -16,3 +16,9 @@ query-filters:
   # services with self-signed certificates (NoCertVerifier, tls_insecure).
   - exclude:
       id: rust/disabled-certificate-check
+
+  # Single DES is mandated by the RFB "VNC Authentication" security type
+  # (des_ecb_encrypt_hex builtin): the scanner must speak the weak protocol
+  # to prove a VNC server accepts a default password. Nothing is protected with it.
+  - exclude:
+      id: rust/weak-cryptographic-algorithm
