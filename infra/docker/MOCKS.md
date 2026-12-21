@@ -17750,6 +17750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-webserv-mock
 - wago/wago-webserv-default-credentials
 
+## wallos-mock
+- wallos/CVE-2026-156015
+
 ## wampserver-detect-mock
 - wampserver/wampserver-detect
 
