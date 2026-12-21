@@ -183,6 +183,37 @@ fn aes128_cbc_encrypt_hex(key_hex: &str, iv_hex: &str, data_hex: &str) -> String
     run().map(|o| to_hex(&o)).unwrap_or_default()
 }
 
+/// `des_ecb_encrypt_hex(key_hex, data_hex)` — single DES, ECB, NO padding, over
+/// raw bytes given as hex; ciphertext as hex. The key is exactly 8 bytes and is
+/// used as given: the VNC "VNC Authentication" (RFB security type 2) challenge
+/// response reverses the bits of each password byte first (pad/truncate the
+/// password to 8 bytes) — do that in the feed. `data` must be a non-empty
+/// multiple of 8 bytes (RFB: the 16-byte challenge) and at most 64 KiB; a wrong
+/// key length, data length or malformed hex yields "".
+///
+/// NOTE: DES is intentionally used here only for legacy VNC/RFB interoperability.
+/// Do not reuse this helper for general-purpose encryption.
+#[allow(clippy::disallowed_methods)]
+fn des_ecb_encrypt_hex(key_hex: &str, data_hex: &str) -> String {
+    use des::cipher::{Block, BlockCipherEncrypt, KeyInit};
+    let (Some(key), Some(data)) = (decode_hex_strict(key_hex), decode_hex_strict(data_hex)) else {
+        return String::new();
+    };
+    if key.len() != 8 || data.is_empty() || data.len() % 8 != 0 || data.len() > 65536 {
+        return String::new();
+    }
+    let Ok(cipher) = des::Des::new_from_slice(&key) else {
+        return String::new();
+    };
+    let mut out = Vec::with_capacity(data.len());
+    for chunk in data.chunks(8) {
+        let mut block = Block::<des::Des>::try_from(chunk).expect("8-byte chunk");
+        cipher.encrypt_block(&mut block);
+        out.extend_from_slice(&block);
+    }
+    to_hex(&out)
+}
+
 /// `rsa_pkcs1_encrypt_hex(msg_hex, exp_hex, mod_hex)` — RSA public-key
 /// ENCRYPTION with PKCS#1 v1.5 (type 2, random non-zero padding), every operand
 /// and the result big-endian hex, the result as long as the modulus. This is the
@@ -257,6 +288,7 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("rc4_hex", rc4_hex);
     engine.register_fn("rsa_public_le_hex", rsa_public_le_hex);
     engine.register_fn("aes128_cbc_encrypt_hex", aes128_cbc_encrypt_hex);
+    engine.register_fn("des_ecb_encrypt_hex", des_ecb_encrypt_hex);
     engine.register_fn("rsa_pkcs1_encrypt_hex", rsa_pkcs1_encrypt_hex);
     engine.register_fn("tls12_prf_hex", tls12_prf_hex);
 
@@ -394,6 +426,38 @@ mod tests {
             "d41d8cd98f00b204e9800998ecf8427e"
         );
         assert_eq!(eval_str(r#"sha1_hex("0")"#), "");
+    }
+
+    #[test]
+    fn des_ecb_known_vectors_and_bounds() {
+        // Classic DES known answer: key 133457799BBCDFF1, plaintext 0123456789ABCDEF.
+        assert_eq!(
+            eval_str(r#"des_ecb_encrypt_hex("133457799bbcdff1", "0123456789abcdef")"#),
+            "85e813540f0ab405"
+        );
+        // Two blocks encrypt independently (ECB).
+        assert_eq!(
+            eval_str(
+                r#"des_ecb_encrypt_hex("133457799bbcdff1", "0123456789abcdef0123456789abcdef")"#
+            ),
+            "85e813540f0ab40585e813540f0ab405"
+        );
+        assert_eq!(
+            eval_str(r#"des_ecb_encrypt_hex("1334", "0123456789abcdef")"#),
+            ""
+        );
+        assert_eq!(
+            eval_str(r#"des_ecb_encrypt_hex("133457799bbcdff1", "0123")"#),
+            ""
+        );
+        assert_eq!(
+            eval_str(r#"des_ecb_encrypt_hex("133457799bbcdff1", "")"#),
+            ""
+        );
+        assert_eq!(
+            eval_str(r#"des_ecb_encrypt_hex("133457799bbcdff1", "zz")"#),
+            ""
+        );
     }
 
     #[test]
