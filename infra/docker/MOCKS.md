@@ -6999,6 +6999,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/CVE-2020-35201
 - openfire/CVE-2020-35202
 - opengrok/CVE-2026-127465
+- opengrok/CVE-2026-127503
 - openmeetings/CVE-2018-1286
 - openmeetings/CVE-2021-27576
 - openmeetings/CVE-2023-28326
