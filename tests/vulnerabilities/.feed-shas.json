@@ -9558,6 +9558,7 @@
   "wordpress-googleanalytics/CVE-2021-24438.yaml": "96ee7e1badc405f58c969fda0defb85dc7b972071fc713dfbf94d1baed34ae5e",
   "wordpress-gotmls/CVE-2021-25101.yaml": "30da2bddb9142b478a242870cb6cf6b0a5c0acb15ff1f77217765205e3c69841",
   "wordpress-gotmls/CVE-2022-2599.yaml": "d4b4373ca455302fb626813b751d7263e9734b52334d610f77bd1418664c2ef5",
+  "wordpress-gravityforms/CVE-2026-118130.yaml": "d3dd321ba718544031392b3745496540caec7dbcac23d8b6db26c3aa16d75424",
   "wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal.yaml": "a2f86603c1fa66cadb2c397ed301372f5120db54c7dd06253ef46e6afe09c121",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-header-footer-code-manager/CVE-2021-24791.yaml": "411fe15cdcbc68652d84ade9c7e9772b43980229d582ca06b229b632c33ad14c",
