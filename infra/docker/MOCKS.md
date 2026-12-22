@@ -1778,6 +1778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cetil-logon-xss-mock
 - cetil/logon-senha-uid-xss
 
+## cf-auth-proxy-mock
+- cloud-foundry-log-cache/CVE-2026-40964
+
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
@@ -2683,6 +2686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
+
+## datalogics-mock
+- wordpress-datalogics/CVE-2026-39583
 
 ## datatrack-mock
 - datatrack/CVE-2010-2043
@@ -4246,6 +4252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geeklog-1470-mock
 - geeklog/CVE-2013-1470
+
+## geekybot-mock
+- wordpress-geeky-bot/CVE-2026-40772
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934
@@ -5833,6 +5842,32 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-13-multiple
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
+- spip/CVE-2016-7980
+- spip/CVE-2016-7981
+- spip/CVE-2016-7982
+- spip/CVE-2016-7998
+- spip/CVE-2016-7999
+- spip/CVE-2016-9152
+- spip/CVE-2019-11071
+- spip/CVE-2019-16391
+- spip/CVE-2019-16392
+- spip/CVE-2019-16393
+- spip/CVE-2019-16394
+- spip/CVE-2019-19830
+- spip/CVE-2021-44118
+- spip/CVE-2021-44120
+- spip/CVE-2021-44122
+- spip/CVE-2021-44123
+- spip/CVE-2022-26846
+- spip/CVE-2022-26847
+- spip/CVE-2022-28959
+- spip/CVE-2022-28960
+- spip/CVE-2022-28961
+- spip/CVE-2022-37155
+- spip/CVE-2023-24258
+- spip/CVE-2023-27372
+- spip/CVE-2023-52322
+- spip/CVE-2024-23659
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
@@ -6054,6 +6089,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-25169
 - apache-tika/CVE-2022-30126
 - apache-tika/CVE-2022-33879
+- armember/CVE-2026-5076
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -8492,6 +8528,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- wirtualna-uczelnia/CVE-2026-34906
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
@@ -8596,6 +8633,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contest-gallery/CVE-2026-40771
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
@@ -9003,6 +9041,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-recover-exit/CVE-2026-9662
+- wordpress-redsys-gateway-light/CVE-2026-40741
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
@@ -16838,6 +16877,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
 
+## speakout-mock
+- wordpress-speakout/CVE-2026-39530
+
 ## specview-mock
 - specview/CVE-2012-5972
 
@@ -18676,11 +18718,26 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
+## wordpress-40798-mock
+- wordpress-wpforo/CVE-2026-40798
+
+## wordpress-42639-mock
+- wordpress-gd-rating-system/CVE-2026-42639
+
+## wordpress-42668-mock
+- wordpress-omnisend/CVE-2026-42668
+
 ## wordpress-4527-mock
 - wordpress/CVE-2014-4527
 
+## wordpress-45439-mock
+- wordpress-realtyna-wpl/CVE-2026-45439
+
 ## wordpress-4747-mock
 - wordpress/CVE-2010-4747
+
+## wordpress-48836-mock
+- wordpress-easy-invoice/CVE-2026-48836
 
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
