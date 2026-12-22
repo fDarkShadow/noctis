@@ -3279,7 +3279,7 @@
   "jenkins/jenkins-default-credentials.yaml": "d82a8f113a654ff2d6195cd79947100adc12798b4e05d17d7eab54c24a3630f3",
   "jenkins/jenkins-detect.yaml": "8b5520e9652d14221b892e8f0df2c9c83b8de95f4ea72a7bc8fe2fe1837aecad",
   "jenkins/jenkins-script-console-exposed.yaml": "64331f4bb747a07eb8b7facab968fd1f0af3eae508fa09fbf9431342aeb7ae3c",
-  "jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure.yaml": "ef86dfce0e7f477ca4042f9559733fa9eec447693d081b8beb50ee96daacd86d",
+  "jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure.yaml": "ba7b5b4b2790c165dba8cb8903f76f63b6a05dbd9edf738d718874cde3ae31e0",
   "jetspeed/CVE-2016-0712.yaml": "a05bf33084aee41bd9893048d9a1cc317b04b5a4ec4a9d5a6f980c81b23ba1e8",
   "jetspeed/CVE-2016-2171.yaml": "fb5a2363c05592e3529f12026f9b5ee65c1422a253931b9ea943ccd94e5d4ee4",
   "jetty/CVE-2009-1523.yaml": "f1ca95eed0910804bf35c250013bf352a0326fe5789742bb61b2dab76f778ede",

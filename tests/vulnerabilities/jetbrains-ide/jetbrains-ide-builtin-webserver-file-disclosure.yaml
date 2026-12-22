@@ -264,7 +264,15 @@ steps:
         evidence: "{{ide.name}}: GET {{proof.url}} returned a system file from outside the project"
       stop: true
 
-  # --- version only
+  # --- version only (own one-iteration group, so it does not run once per leak attempt above)
+  - id: version-gate
+    action: set_var
+    var_name: vg
+    var_value: true
+    loop:
+      var: u
+      count: 1
+
   - id: version
     action: match
     source: ide.old
