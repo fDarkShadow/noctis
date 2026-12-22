@@ -1,23 +1,24 @@
-# UseBB before 1.0.11 — forum and topic RSS feeds ignore the "read" forum permission (no CVE), version check
+# UseBB 1.0.10 — forum and topic RSS feeds ignore the "read" forum permission (no CVE), version check
 #
-# The forum and topic RSS feeds of UseBB before 1.0.11 do not apply the "read" permission of a forum, so posts of restricted forums can be
-# read from a feed (fixed in 1.0.11, changelog: "Fixed security issue with forum/topic RSS feeds with read forum permission").
+# UseBB 1.0.10 added per-forum and per-topic RSS feeds that do not apply the "read" permission of a forum, so posts of restricted forums can
+# be read from a feed (changelogs: 1.0.10 "Changed RSS feed code so per forum and topic feeds can be shown", fixed in 1.0.11 "Fixed security
+# issue with forum/topic RSS feeds with read forum permission"; earlier releases only have the global feed, which checks the permission).
 # The flaw needs a restricted forum to show, so the test reads the version from the Changelog.txt that ships in the application root:
 # its first heading is "UseBB <version> Changelog" for the installed release.
 #
 # Detection (QoD 70, banner/version check): GET Changelog.txt under the web root, /usebb, /UseBB, /forum and /board, read the first
-# "UseBB x.y.z Changelog" heading and compare it numerically with 1.0.11 (every earlier release is affected).
+# "UseBB x.y.z Changelog" heading and report release 1.0.10 (earlier releases have no per-forum feed, 1.0.11 and later check the permission).
 #
 # Ported from OpenVAS/Greenbone NVT 2010/gb_usebb_43292.nasl (GPL-2.0-only).
-# Differences: the version is read from Changelog.txt by the test itself; the bound is "before 1.0.11" (the fix release), not "up to 1.0.11".
+# Differences: the version is read from Changelog.txt by the test itself; the affected release is 1.0.10 only (the bound "up to 1.0.11" includes the fixed release).
 uid: 59a893d2-2914-4934-9ac4-cfac2cc49e44
-name: "UseBB before 1.0.11 forum and topic RSS feed security bypass"
+name: "UseBB 1.0.10 forum and topic RSS feed security bypass"
 description: |
-  Detects UseBB installations older than 1.0.11, whose forum and topic RSS feeds ignore the "read" permission of a forum and
-  can disclose the posts of a restricted forum.
+  Detects UseBB 1.0.10, whose forum and topic RSS feeds ignore the "read" permission of a forum and can disclose the posts of a
+  restricted forum (fixed in 1.0.11).
 
   The test requests Changelog.txt, shipped in the application directory, under the web root, /usebb, /UseBB, /forum and
-  /board, reads the version of the first "UseBB <version> Changelog" heading and compares it numerically with 1.0.11.
+  /board, reads the version of the first "UseBB <version> Changelog" heading and reports release 1.0.10.
   Installations that removed the file are not reported. The test does not send any attack payload.
 cves: []
 severity: medium
@@ -67,15 +68,7 @@ steps:
         if type_of(m) == "array" && m.len() >= 2 && strlen(m[1]) < 24 {
           let a = [];
           for q in split(m[1], ".") { a.push(int(q)); }
-          let want = [1, 0, 11];
-          let less = false;
-          let i = 0;
-          while i < want.len() {
-            let x = if i < a.len() { a[i] } else { 0 };
-            if x < want[i] { less = true; break; }
-            if x > want[i] { break; }
-            i += 1;
-          }
+          let less = a.len() >= 3 && a.len() <= 3 && a[0] == 1 && a[1] == 0 && a[2] == 10;
           if less { out = dir + "/Changelog.txt announces UseBB " + m[1]; }
         }
       }
@@ -87,9 +80,9 @@ steps:
     pattern: 'announces UseBB [0-9]'
     on_match:
       finding:
-        title: "UseBB before 1.0.11 forum and topic RSS feed security bypass"
-        description: "Changelog.txt of the UseBB installation announces a release older than 1.0.11, whose forum and topic RSS feeds do not apply the read permission of a forum. Only the version is checked, no payload is sent."
-        remediation: "Upgrade UseBB to 1.0.11 or later (the current 1.0 release is recommended)."
+        title: "UseBB 1.0.10 forum and topic RSS feed security bypass"
+        description: "Changelog.txt of the UseBB installation announces release 1.0.10, whose forum and topic RSS feeds do not apply the read permission of a forum. Only the version is checked, no payload is sent."
+        remediation: "Upgrade UseBB to 1.0.11 or later (the current 1.0 release, 1.0.16, is recommended)."
         confidence_delta: 0.40
         qod: 70
         evidence: "{{hit}}"

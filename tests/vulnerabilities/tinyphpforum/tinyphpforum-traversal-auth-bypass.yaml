@@ -1,4 +1,4 @@
-# TinyPHPForum 3.6 / 3.6.1 and earlier — directory traversal and authentication bypass (no CVE), version check
+# TinyPHPForum 3.61 and earlier — directory traversal and authentication bypass (no CVE), version check
 #
 # TinyPHPForum stores its data in flat files and does not sanitise some request parameters, which allows directory traversal and an
 # authentication bypass in 3.6 and 3.61 (the last release, 3.61, is also affected). Exploiting the flaws needs a valid forum layout, so
@@ -10,7 +10,7 @@
 # Ported from OpenVAS/Greenbone NVT 2009/TinyPHPForum_mult_vuln.nasl (GPL-2.0-only).
 # Improvement over the NVT: the version is read from the footer by the test itself, with a catch-all control.
 uid: 9904cbbd-f4ce-4006-b0c9-9c0cea5b7b7d
-name: "TinyPHPForum 3.6.1 and earlier directory traversal and authentication bypass"
+name: "TinyPHPForum 3.61 and earlier directory traversal and authentication bypass"
 description: |
   Detects TinyPHPForum installations whose footer announces version 3.61 or earlier. These releases do not sanitise some
   request parameters, which allows directory traversal and bypass of the authentication of the forum administrator.
@@ -101,7 +101,7 @@ steps:
     condition: "ver.ok && ver.vuln"
     on_match:
       finding:
-        title: "TinyPHPForum 3.6.1 and earlier directory traversal and authentication bypass"
+        title: "TinyPHPForum 3.61 and earlier directory traversal and authentication bypass"
         description: "The forum at {{dir}}/ reports TinyPHPForum version {{ver.version}} in its footer, which is 3.61 or earlier: these releases are open to directory traversal and an authentication bypass. Only the version is checked, no payload is sent."
         remediation: "No fixed release is published for TinyPHPForum; restrict access to the forum, or replace it with a maintained forum."
         confidence_delta: 0.40

@@ -1,5 +1,5 @@
 ---
-- name: "tinyphpforum-traversal-auth-bypass — TinyPHPForum 3.6.1 and earlier directory traversal and authentication bypass"
+- name: "tinyphpforum-traversal-auth-bypass — TinyPHPForum 3.61 and earlier directory traversal and authentication bypass"
   hosts: tpf_version
   gather_facts: false
   vars:

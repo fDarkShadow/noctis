@@ -18,7 +18,7 @@ description: |
   reports the theme when the reply contains a "Fatal error" message that names the theme's index.php. No payload is sent and
   nothing is changed on the target.
 cves: []
-severity: medium
+severity: low
 category: exposure
 confidence_base: 0.30
 tags: [wordpress, wordpress-theme, i-love-it, information-disclosure]
@@ -59,7 +59,7 @@ steps:
     store_as: hit
     code: |
       let b = if type_of(page.body) == "string" { page.body } else { "" };
-      let m = eregmatch("(Fatal error</b>:[^\\n]{0,300}i-love-it[/\\\\]index\\.php)", b);
+      let m = eregmatch("(Fatal error(?:</b>)?:[^\\n]{0,300}i-love-it[/\\\\]index\\.php)", b);
       if page.status > 0 && type_of(m) == "array" && m.len() >= 2 { dir + "/wp-content/themes/i-love-it/index.php: " + m[1] } else { "" }
 
   - id: disclosed
