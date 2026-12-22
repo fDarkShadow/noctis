@@ -1,0 +1,99 @@
+# Fake FTP server that accepts any command (backlog #5756)
+#
+# Source NVT: OpenVAS/Greenbone ftpd_any_cmd.nasl (GPL-2.0-only). Same logic: log in
+# (anonymous), send a random four-letter command that is not an FTP command, and count
+# the sessions where the reply is not a 5xx error; the host is reported when more than
+# two of five sessions accept the bogus command.
+#
+# Deviation: the NVT used the scanner's FTP credentials (anonymous by default); here the
+# login is always anonymous / noctis@example.com, and a server that refuses it is not
+# reported. The random command is drawn from a letter set (QXZJKVWY) that no FTP
+# command can be written with.
+uid: ab70f874-382d-47e8-bebc-445db24805c5
+name: "Fake FTP server accepts any command"
+description: |
+  Logs in to the FTP service as anonymous, then sends a random four-letter command that
+  does not exist in FTP and reads the reply. A real FTP server answers an unknown command
+  with a 5xx error. A service that answers it with a success or intermediate reply code
+  is not a working FTP server (a honeypot, a tarpit or a broken daemon). The check
+  repeats this on five separate sessions and reports the host when three of them accept
+  the bogus command. Nothing is read or written on the server.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ftp, fake-service, honeypot, detection]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc959"
+
+steps:
+  - id: init-acc
+    action: set_var
+    var_name: acc
+    var_value: {n: 0, cmd: ""}
+
+  # One group of three steps per session (five sessions).
+  - id: init-ftp
+    action: set_var
+    var_name: ftp
+    var_value: {connected: false, banner: "", responses: [], transcript: ""}
+    loop:
+      var: i
+      count: 5
+
+  - id: pick
+    action: script
+    code: |
+      let letters = "QXZJKVWY";
+      let c = "";
+      for i in 0..4 { let k = rand_int(0, 7); c += substr(letters, k, k); }
+      c
+    store_as: cmd
+
+  - id: session
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.com"
+      - "{{cmd}}"
+    store_as: ftp
+
+  - id: tally
+    action: script
+    code: |
+      let n = acc.n;
+      let seen = "";
+      if ftp.connected && type_of(ftp.banner) == "string" && ftp.banner != ""
+         && !ereg("^[45][0-9][0-9][ -]", ftp.banner) && ftp.responses.len() >= 3 {
+        let u = "" + ftp.responses[0];
+        let p = "" + ftp.responses[1];
+        let r = "" + ftp.responses[2];
+        let logged = ereg("^230", u) || ereg("^2[0-9][0-9]", p);
+        if logged && r != "" && !ereg("^5[0-9][0-9]", r) {
+          n += 1;
+          seen = cmd + " -> " + r;
+        }
+      }
+      #{ n: n, cmd: if seen != "" { seen } else { acc.cmd } }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "acc.n >= 3"
+    source: acc.cmd
+    pattern: "."
+    on_match:
+      stop: true
+      finding:
+        title: "Fake FTP server accepts any command"
+        description: "After an anonymous login, the FTP service answered nonexistent commands with a non-error reply on at least three of five sessions, which a working FTP server never does."
+        remediation: "Check what is listening on this port. Replace the fake or faulty FTP service with a working one, or remove it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{acc.n}} of 5 sessions accepted a bogus command, for example {{acc.cmd}}"
