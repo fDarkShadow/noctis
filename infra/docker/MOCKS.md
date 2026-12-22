@@ -1315,6 +1315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 
+## beifong-mock
+- beifong/CVE-2026-29871
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
@@ -3839,6 +3842,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filemaker-tcp-detect-mock
 - filemaker/filemaker-tcp-detect
 
+## filerise-mock
+- filerise/CVE-2026-25231
+- filerise/CVE-2026-33072
+
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
@@ -4094,6 +4101,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
+
+## fuxa-mock
+- fuxa/CVE-2026-25893
+- fuxa/CVE-2026-25894
+- fuxa/CVE-2026-25895
+- fuxa/CVE-2026-25938
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
@@ -4974,6 +4987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- flowise/CVE-2026-30821
+- flowise/CVE-2026-41268
+- flowise/CVE-2026-41273
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -8074,6 +8090,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-27372
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
+- spip/CVE-2026-22205
 - splunk/CVE-2014-8302
 - splunk/CVE-2014-8303
 - splunk/CVE-2015-7604
@@ -11567,6 +11584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
+
+## metinfo-mock
+- metinfo/CVE-2026-29014
 
 ## micollab-mock
 - micollab/CVE-2024-41713
@@ -16634,6 +16654,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## spip-plugins-mock
+- spip/CVE-2026-27743
+- spip/CVE-2026-27744
+
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
@@ -17175,6 +17199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect
+
+## thingino-mock
+- thingino/CVE-2026-26213
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
@@ -18550,6 +18577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
+
+## wordpress-ipaymu-mock
+- wordpress-ipaymu-for-woocommerce/CVE-2026-0656
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
