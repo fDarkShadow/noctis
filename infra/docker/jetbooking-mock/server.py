@@ -26,8 +26,9 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, (
             "<html><head><meta name='generator' content='WordPress 6.8' />\n"
             "<script src='/wp-content/plugins/%s/assets/lib/moment/js/moment.js?ver=2.4.0'></script>\n"
+            "<link rel='stylesheet' href='/wp-content/plugins/%s/assets/css/frontend.css?ver=6.8'>\n"
             "<script src='/wp-content/plugins/%s/assets/js/actions.js?ver=%s'></script>\n"
-            "</head><body>Rooms</body></html>") % (plugin, plugin, VERSION))
+            "</head><body>Rooms</body></html>") % (plugin, plugin, plugin, VERSION))
 
 if __name__ == "__main__":
     serve(Handler, HTTPServer)
