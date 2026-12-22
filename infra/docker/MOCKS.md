@@ -3753,6 +3753,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f5-linerate-detection-mock
 - f5-linerate/f5-linerate-detection
 
+## f5-tts-mock
+- f5-tts/CVE-2026-43624
+
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
 
@@ -14375,6 +14378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
 
+## otrs-48188-mock
+- otrs/CVE-2026-48188
+
 ## otrs-default-credentials-mock
 - otrs/otrs-default-credentials
 
@@ -15154,6 +15160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## piwik-backdoor-mock
 - piwik/piwik-loader-backdoor
+
+## pixa-bank-mock
+- pixa-bank/CVE-2026-49491
 
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
