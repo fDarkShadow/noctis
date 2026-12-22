@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+COPY tomcat.ico /app/tomcat.ico
+ENV FAV_MODE=vuln

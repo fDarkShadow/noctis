@@ -3708,6 +3708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fastcgi-echo-xss-mock
 - fastcgi-samples/fastcgi-echo-xss
 
+## favicon-fingerprint-mock
+- general/favicon-fingerprint
+
 ## fckeditor-connectors-mock
 - fckeditor/fckeditor-connector-exposed
 
