@@ -1807,6 +1807,7 @@ group "default" {
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
     "linksys-tmunblock-mock",
+    "linksys-unsecured-enable-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
     "listserv-showtpl-mock",
@@ -20252,6 +20253,15 @@ target "linksys-tmunblock-mock" {
   context    = "../docker/linksys-tmunblock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-tmunblock-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-unsecured-enable-mock" {
+  name       = "linksys-unsecured-enable-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-unsecured-enable-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-unsecured-enable-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

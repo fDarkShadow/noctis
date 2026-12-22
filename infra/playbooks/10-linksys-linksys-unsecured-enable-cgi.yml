@@ -1,0 +1,10 @@
+---
+- name: "Linksys UnsecuredEnable.cgi unauthenticated settings change"
+  hosts: linksys_unsecured
+  gather_facts: false
+  vars:
+    cve_id: "linksys-unsecured-enable-cgi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-unsecured-enable-cgi.yaml"
+  roles:
+    - common_docker
