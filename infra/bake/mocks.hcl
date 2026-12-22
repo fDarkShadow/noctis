@@ -56,6 +56,7 @@ group "default" {
     "adb-mock",
     "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
+    "adforest-mock",
     "adh-web-server-variable-cgi-mock",
     "admentor-mock",
     "admidio-mock",
@@ -986,6 +987,7 @@ group "default" {
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
+    "enet-smart-home-mock",
     "enigma2-mock",
     "enip-detect-mock",
     "eocms-index-theme-lfi-mock",
@@ -1500,6 +1502,7 @@ group "default" {
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
+    "invoiceplane-23491-mock",
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
@@ -1795,6 +1798,7 @@ group "default" {
     "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
+    "lightllm-mock",
     "lightneasy-1937-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -1930,6 +1934,7 @@ group "default" {
     "manageengine-servicedesk-plus-detect-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
+    "manga-image-translator-mock",
     "mango-automation-mock",
     "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
@@ -4644,6 +4649,15 @@ target "adcon-a840-telnet-mock" {
   context    = "../docker/adcon-a840-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adcon-a840-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adforest-mock" {
+  name       = "adforest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adforest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adforest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12956,6 +12970,15 @@ target "energine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "enet-smart-home-mock" {
+  name       = "enet-smart-home-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enet-smart-home-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enet-smart-home-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "enigma2-mock" {
   name       = "enigma2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17545,6 +17568,15 @@ target "invohost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "invoiceplane-23491-mock" {
+  name       = "invoiceplane-23491-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invoiceplane-23491-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invoiceplane-23491-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ion-p-mock" {
   name       = "ion-p-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20171,6 +20203,15 @@ target "liferay-upload-progress-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lightllm-mock" {
+  name       = "lightllm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightllm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightllm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lightneasy-1937-mock" {
   name       = "lightneasy-1937-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21375,6 +21416,15 @@ target "manageupsnet-telnet-mock" {
   context    = "../docker/manageupsnet-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageupsnet-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manga-image-translator-mock" {
+  name       = "manga-image-translator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manga-image-translator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manga-image-translator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
