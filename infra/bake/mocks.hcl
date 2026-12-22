@@ -3736,6 +3736,7 @@ group "default" {
     "wikiwebhelp-links-mock",
     "wikiwebhelp-mock",
     "wikiwebhelp-revert-xss-mock",
+    "wikiwebhelp-upload-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wikyblog-detect-mock",
@@ -37458,6 +37459,15 @@ target "wikiwebhelp-revert-xss-mock" {
   context    = "../docker/wikiwebhelp-revert-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikiwebhelp-revert-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikiwebhelp-upload-mock" {
+  name       = "wikiwebhelp-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikiwebhelp-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikiwebhelp-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "Wiki Web Help uploadimage.php unauthenticated file upload"
+  hosts: wikiwebhelp_upload
+  gather_facts: false
+  vars:
+    cve_id: "wikiwebhelp-uploadimage-file-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wikiwebhelp/wikiwebhelp-uploadimage-file-upload.yaml"
+  roles:
+    - common_docker
