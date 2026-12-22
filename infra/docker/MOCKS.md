@@ -18635,6 +18635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
+## wordpress-advanced-301-redirect-mock
+- wordpress-advanced-301-redirect/CVE-2026-49067
+
 ## wordpress-ajax-category-dropdown-mock
 - wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
 
@@ -18661,6 +18664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
+
+## wordpress-cf7-salesforce-mock
+- wordpress-cf7-salesforce/CVE-2026-49109
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
@@ -18721,6 +18727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
+
+## wordpress-hippoo-mock
+- wordpress-hippoo/CVE-2026-49065
 
 ## wordpress-iframe-admin-pages-mock
 - wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
@@ -18785,6 +18794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
+## wordpress-shared-files-mock
+- wordpress-shared-files/CVE-2026-49112
+
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
 
@@ -18829,6 +18841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wpc-product-options-mock
+- wordpress-wpc-product-options/CVE-2026-49061
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
