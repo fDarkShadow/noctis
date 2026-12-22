@@ -1,0 +1,10 @@
+---
+- name: "Multiple CCTV-DVR vendors Cross Web Server command injection"
+  hosts: cctv_cross
+  gather_facts: false
+  vars:
+    cve_id: "multiple-dvr-cross-web-server-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multiple-dvr/multiple-dvr-cross-web-server-rce.yaml"
+  roles:
+    - common_docker

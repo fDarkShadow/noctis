@@ -11853,6 +11853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-10676-mock
 - multiple-dvr/CVE-2018-10676
 
+## multiple-dvr-cross-mock
+- multiple-dvr/multiple-dvr-cross-web-server-rce
+
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
