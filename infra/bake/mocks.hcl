@@ -2062,6 +2062,7 @@ group "default" {
     "mitel-enterprise-manager-detect-mock",
     "mldonkey-http-detect-mock",
     "mldonkey-mock",
+    "mlflow-0545-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
@@ -3229,6 +3230,7 @@ group "default" {
     "solarwinds-virtualization-manager-detect-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
+    "sonarr-30976-mock",
     "sonexis-backup-mock",
     "sonicwall-aventail-mock",
     "sonicwall-email-security-detect-mock",
@@ -22618,6 +22620,15 @@ target "mldonkey-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mlflow-0545-mock" {
+  name       = "mlflow-0545-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mlflow-0545-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mlflow-0545-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mnogosearch-mock" {
   name       = "mnogosearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33013,6 +33024,15 @@ target "sollae-mock" {
   context    = "../docker/sollae-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sollae-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonarr-30976-mock" {
+  name       = "sonarr-30976-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonarr-30976-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonarr-30976-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
