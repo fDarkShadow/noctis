@@ -23,7 +23,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         passwd = "root:x:0:0:root:/root:/bin/sh\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
-        # "catchall" answers every request with the file, "literal" serves literal dot segments too: neither is this flaw.
+        # "catchall" answers every request with the file, "traversal" decodes without stripping (another server): neither is this flaw.
         if MODE == "catchall":
             return self._send(200, passwd, "application/octet-stream")
         raw = self.path.split("?", 1)[0]
@@ -32,11 +32,11 @@ class Handler(BaseHTTPRequestHandler):
             decoded = unquote(rest)
             if MODE == "vuln":
                 path = unquote(rest.replace("..", ""))
-            elif MODE == "literal":
+            elif MODE == "traversal":
                 path = decoded
             else:
                 path = decoded.replace("..", "")
-            if ".." in path and path.endswith("etc/passwd"):
+            if path.startswith("../") and path.endswith("etc/passwd"):
                 return self._send(200, passwd, "application/octet-stream")
         self._send(404, "Not found")
 
