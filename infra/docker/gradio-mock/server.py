@@ -2,7 +2,7 @@
 """Gradio mock (CVE-2026-28414).
 
 GRADIO_MODE=vuln: 6.6.0 on Windows + Python 3.13. patched: 6.7.0, leading "/"
-refused. linux: 6.6.0 on Linux, /windows/win.ini is absolute and refused.
+refused. auth: like vuln with a login (401 on /config). linux: 6.6.0 on Linux, /windows/win.ini is absolute and refused.
 catchall: serves win.ini for any /static path (control must reject)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -24,13 +24,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "auth" and self.path == "/config":
+            return self._send(401, '{"detail":{"error":"Not authenticated","auth_message":null}}', "application/json")
+        if MODE == "auth" and self.path == "/":
+            return self._send(200, '<script>window.gradio_config = {"auth_required":true,"components":[]};</script>', "text/html")
         if self.path == "/config":
             version = "6.7.0" if MODE == "patched" else "6.6.0"
             return self._send(200, '{"version":"%s","api_prefix":"/gradio_api","mode":"interface","components":[]}' % version, "application/json")
         if self.path.startswith("/static//"):
             if MODE == "catchall":
                 return self._send(200, WININI)
-            if MODE != "vuln":
+            if MODE not in ("vuln", "auth"):
                 return self._send(403, '{"detail":"Forbidden"}', "application/json")
             if self.path == "/static//windows/win.ini":
                 return self._send(200, WININI)
