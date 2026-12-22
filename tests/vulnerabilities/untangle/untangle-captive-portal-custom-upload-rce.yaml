@@ -9,7 +9,7 @@
 # Detection (QoD 97, real exploitation, benign, destructive tag): POST a stored ZIP holding a fixed custom.py to
 # /capture/handler.py/custom_upload with a per-run random application id ("noctis<hex>", so no real custom page is touched),
 # then GET /capture/custom_<id>/custom.py?a=<A>&b=<B>. custom.py answers NOCTIS<A+B>END, a sum computed from two random
-# numbers that only appear in the query. The reply to the upload must carry success:true. Afterwards custom_remove empties
+# numbers that only appear in the query. Afterwards custom_remove empties
 # the directory again (an empty custom_<id> directory stays on the target).
 #
 # Ported from OpenVAS/Greenbone NASL gb_untangle_rce_07_15.nasl (GPL-2.0-only); handler source (untangle/ngfw_src,
