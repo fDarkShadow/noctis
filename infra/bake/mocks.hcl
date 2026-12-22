@@ -735,6 +735,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "deepcode-mock",
     "deepofix-mock",
     "delegate-mock",
     "dell-avamar-detection-mock",
@@ -10756,6 +10757,15 @@ target "dd-wrt-mock" {
   context    = "../docker/dd-wrt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dd-wrt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deepcode-mock" {
+  name       = "deepcode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepcode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepcode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
