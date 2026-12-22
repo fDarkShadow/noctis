@@ -1,6 +1,6 @@
 # Canon printer web interface detected (no CVE)
 #
-# The embedded web server of Canon printers and multifunction devices (Remote UI, imageRUNNER, i-SENSYS, PIXMA) names the product on its start pages.
+# The embedded web server of Canon printers and multifunction devices (Remote UI) names the product on its start pages.
 #
 # Detection (QoD 70, read-only): GET /, /index.html, /portal_top.html, /login.html (first page that matches wins) must answer HTTP 200 with the
 # product markers listed in the feed. Control: a random absent path must not carry the brand marker (a server
@@ -115,13 +115,12 @@ steps:
       let b2 = if type_of(p2.body) == "string" { tolower(p2.body) } else { "" };
       let b3 = if type_of(p3.body) == "string" { tolower(p3.body) } else { "" };
       let cb = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
-      let denied = false;
-      let m0 = (p0.status == 200) && (b0.contains("canon")) && (b0.contains("remote ui") || b0.contains("imagerunner") || b0.contains("i-sensys") || b0.contains("imageclass") || b0.contains("pixma") || b0.contains("maxify") || b0.contains("imagepress") || b0.contains("satera"));
-      let m1 = (p1.status == 200) && (b1.contains("canon")) && (b1.contains("remote ui") || b1.contains("imagerunner") || b1.contains("i-sensys") || b1.contains("imageclass") || b1.contains("pixma") || b1.contains("maxify") || b1.contains("imagepress") || b1.contains("satera"));
-      let m2 = (p2.status == 200) && (b2.contains("canon")) && (b2.contains("remote ui") || b2.contains("imagerunner") || b2.contains("i-sensys") || b2.contains("imageclass"));
-      let m3 = (p3.status == 200) && (b3.contains("canon")) && (b3.contains("remote ui") || b3.contains("imagerunner") || b3.contains("i-sensys") || b3.contains("imageclass"));
+      let m0 = (p0.status == 200) && (b0.contains("canon")) && b0.contains("remote ui");
+      let m1 = (p1.status == 200) && (b1.contains("canon")) && b1.contains("remote ui");
+      let m2 = (p2.status == 200) && (b2.contains("canon")) && b2.contains("remote ui");
+      let m3 = (p3.status == 200) && (b3.contains("canon")) && b3.contains("remote ui");
       let ctl_hit = (ctl.status == 200) && (cb.contains("canon"));
-      #{ ok: (m0 || m1 || m2 || m3) && !denied && ctl.status > 0 && !ctl_hit }
+      #{ ok: (m0 || m1 || m2 || m3) && ctl.status > 0 && !ctl_hit }
 
   - id: report
     action: match
