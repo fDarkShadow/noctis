@@ -1,0 +1,10 @@
+---
+- name: "synology-findhostd-udp-detect — Synology findhostd discovery service over UDP"
+  hosts: synology_findhostd_udp_detect
+  gather_facts: false
+  vars:
+    cve_id: "synology-findhostd-udp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/synology/synology-findhostd-udp-detect.yaml"
+  roles:
+    - common_docker

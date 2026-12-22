@@ -8621,6 +8621,7 @@
   "synology/dsm-uistrings-lang-lfi.yaml": "e70c5f0520e248611d3672cd2cc85f1c5576fa07441e0d5ae0030209835c03bf",
   "synology/synology-beestation-http-detect.yaml": "f1b772dccd20bfa6648a0417e5dbf7d0badaceacc81b558155853989916470d1",
   "synology/synology-dsm-http-detect.yaml": "45e109ab6f041f2c25e6d8cfe4961c6a1fde1cec6aab70d96dd21986b65716c1",
+  "synology/synology-findhostd-udp-detect.yaml": "ad2ad753a6a9c80066153975c977f3b83766cdfe69ff53e57e3c837ddd687aa8",
   "synology/synology-photo-station-detect.yaml": "74da135c0100925e9157de865f453865de64b63d8deef03d5b54480638fa743a",
   "synology/synology-srm-http-detect.yaml": "d9e3ce6828f17219e454c50062d8e31ce6112c15b8ccf80ee0282c62d7e1d73e",
   "syntax-desktop/CVE-2009-0448.yaml": "0cb4743d53f7e4684acb43ad89ed7ddbaa646a0c248893a167e4a35dc5a7db71",

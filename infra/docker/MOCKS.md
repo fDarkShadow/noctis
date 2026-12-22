@@ -16795,6 +16795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-dsm-uistrings-mock
 - synology/dsm-uistrings-lang-lfi
 
+## synology-findhostd-detect-mock
+- synology/synology-findhostd-udp-detect
+
 ## synology-mock
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
