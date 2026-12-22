@@ -3246,6 +3246,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
+    "spip-plugins-mock",
     "splunk-5198-mock",
     "splunk-8301-mock",
     "splunk-8380-mock",
@@ -33140,6 +33141,15 @@ target "spip-mock" {
   context    = "../docker/spip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-plugins-mock" {
+  name       = "spip-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
