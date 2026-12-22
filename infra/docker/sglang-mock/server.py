@@ -6,6 +6,7 @@ SGLANG_MODE:
   patched  broker not reachable, upload name reduced to its base name,
            version 0.5.10 and custom logit processors disabled
   no_epd   vulnerable version without encoder disaggregation
+  reflect  real identification pages, every POST and broker message reflected
   echo     answers 200 and reflects the request everywhere
   other    another product (404 everywhere)
 """
@@ -34,6 +35,13 @@ class Broker(socketserver.BaseRequestHandler):
     def handle(self):
         data = b""
         self.request.settimeout(5)
+        if MODE == "reflect":
+            try:
+                for chunk in iter(lambda: self.request.recv(4096), b""):
+                    self.request.sendall(chunk)
+            except OSError:
+                pass
+            return
         greeting = b"\xff" + b"\x00" * 8 + b"\x7f\x03\x00NULL" + b"\x00" * 16 + b"\x00" * 32
         try:
             self.request.sendall(greeting)
@@ -96,7 +104,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if MODE == "echo":
+        if MODE in ("echo", "reflect"):
             return self._send(200, raw, "text/plain")
         if MODE == "other":
             return self._send(404, {"detail": "Not Found"})
@@ -130,7 +138,10 @@ class Handler(BaseHTTPRequestHandler):
         if field and not VULN:
             return self._send(400, {"error": {"message": "The server is not configured to "
                                               "enable custom logit processor."}})
-        # The mock never deserializes: it reads the forced token from the bytes.
+        # Like the real scheduler, fail on a processor that is not built on the
+        # server's base class. The mock never deserializes: it reads the bytes.
+        if code and b".CustomLogitProcessor" not in code:
+            return self._send(500, {"error": {"message": "scheduler exception"}})
         m = re.search(rb"o\.__setitem__\(\(slice\(None\), (\d+)\), 0\.0\)", code)
         ids = [int(m.group(1))] * 4 if m else [9707, 11, 358, 1079]
         return self._send(200, {"text": "noctis", "output_ids": ids,
@@ -138,7 +149,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    if VULN:
+    if VULN or MODE == "reflect":
         broker = socketserver.ThreadingTCPServer(("0.0.0.0", BROKER_PORT), Broker)
         broker.daemon_threads = True
         threading.Thread(target=broker.serve_forever, daemon=True).start()
