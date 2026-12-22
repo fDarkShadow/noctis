@@ -1225,6 +1225,7 @@ group "default" {
     "google-doc-embedder-4915-mock",
     "goollery-2246-mock",
     "gosmart-mock",
+    "gpt4free-mcp-mock",
     "grafana-26148-mock",
     "grafana-mock",
     "grandstream-gxp-http-detect-mock",
@@ -15045,6 +15046,15 @@ target "gosmart-mock" {
   context    = "../docker/gosmart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gosmart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gpt4free-mcp-mock" {
+  name       = "gpt4free-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpt4free-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpt4free-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
