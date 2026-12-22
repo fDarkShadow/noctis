@@ -1,0 +1,10 @@
+---
+- name: "tls-sni-support — SSL/TLS service supports Server Name Indication (SNI)"
+  hosts: sni_group
+  gather_facts: false
+  vars:
+    cve_id: "tls-sni-support"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-sni-support.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV TLSP_VERSIONS=1.0,1.2,1.3 TLSP_SNI=1 TLSP_ALPN=h2,http/1.1 TLSP_NPN=spdy/3.1,http/1.1
