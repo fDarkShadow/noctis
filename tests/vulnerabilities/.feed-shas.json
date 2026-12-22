@@ -2345,6 +2345,7 @@
   "general/hpkp-detect.yaml": "b701592d80affd04f1e93ebb3f16241b062d3453d95d2dfb38464a31d4bd0005",
   "general/hpkp-hsts-on-http.yaml": "1f1d8696e10b6b676184dea9693b81ed0428aed9a7936f6166c3d27f41453b37",
   "general/hsts-detect.yaml": "07cc055989961311a3a1e3b08078d8e097f33b7ed6e216c03e54a510bc43086c",
+  "general/http-allowed-methods-enum.yaml": "dc2d0b1abd19b360682a172e310f26b05134141a17ff1d3120b703c20d9ee6b1",
   "general/http-cleartext-credentials-submit.yaml": "60bd4865ef80cde27e9946d7dcd40c795947cb7eade7d47dd6a7fb8c15f0997b",
   "general/http-client-certificate-required.yaml": "9441e27d38de1e79f3f506eb0b81616c813a15b3d7ba73660a901ee02f8d1957",
   "general/http-cookie-httponly-attribute.yaml": "b1e051dd098d3d285f5d8c925ca5ff958b77d6f7ce4097f000bd8f3e3a2931c5",

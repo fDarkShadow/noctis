@@ -4618,6 +4618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-methods-mock
+- general/http-allowed-methods-enum
+
 ## http-os-banner-detect-mock
 - general/http-os-banner-detect
 
