@@ -106,6 +106,7 @@ group "default" {
     "alchemy-eye-mock",
     "alefmentor-mock",
     "alerta-mock",
+    "alfresco-transform-mock",
     "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
@@ -3629,6 +3630,7 @@ group "default" {
     "vnc-security-types-mock",
     "vnc-server-detect-mock",
     "voipnow-mock",
+    "voltronic-mock",
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
@@ -3805,6 +3807,7 @@ group "default" {
     "wordpress-2334-mock",
     "wordpress-2640-mock",
     "wordpress-2762-mock",
+    "wordpress-28562-mock",
     "wordpress-3818-mock",
     "wordpress-4527-mock",
     "wordpress-4747-mock",
@@ -5098,6 +5101,15 @@ target "alerta-mock" {
   context    = "../docker/alerta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alerta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alfresco-transform-mock" {
+  name       = "alfresco-transform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alfresco-transform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alfresco-transform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36539,6 +36551,15 @@ target "voipnow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "voltronic-mock" {
+  name       = "voltronic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/voltronic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/voltronic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vordel-traversal-mock" {
   name       = "vordel-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38113,6 +38134,15 @@ target "wordpress-2762-mock" {
   context    = "../docker/wordpress-2762-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2762-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-28562-mock" {
+  name       = "wordpress-28562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-28562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-28562-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

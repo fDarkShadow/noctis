@@ -328,6 +328,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alerta-mock
 - alerta/CVE-2026-156577
 
+## alfresco-transform-mock
+- alfresco-transform-service/CVE-2026-26337
+- alfresco-transform-service/CVE-2026-26339
+
 ## alienform-mock
 - alienform/CVE-2002-0934
 
@@ -17821,6 +17825,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
+## voltronic-mock
+- voltronic-snmp-web-pro/CVE-2026-22192
+- voltronic-snmp-web-pro/CVE-2026-22199
+
 ## vordel-traversal-mock
 - vordel/vordel-gateway-manager-traversal
 
@@ -18363,6 +18371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
+
+## wordpress-28562-mock
+- wordpress-wpforo/CVE-2026-28562
 
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
