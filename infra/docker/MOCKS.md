@@ -535,6 +535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
+## aperisolve-mock
+- aperisolve/CVE-2026-34977
+
 ## apexis-tutk-mock
 - apexis/apexis-tutk-account-disclosure
 
@@ -2220,6 +2223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cobalt-web-admin-mock
 - sun-cobalt/cobalt-web-admin-detect
 
+## code100x-8890-mock
+- code100x/CVE-2026-8890
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
@@ -3317,6 +3323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dtls-detect-mock
 - general/dtls-detect
 
+## dumbassets-mock
+- dumbassets/CVE-2026-45230
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -4305,6 +4314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glfusion-mock
 - glfusion/CVE-2009-4796
 
+## glpi-26263-mock
+- glpi/CVE-2026-26263
+
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
 
@@ -5255,6 +5267,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hestiacp/CVE-2026-43633
 - hp-smh/CVE-2006-1023
 - hp-smh/CVE-2007-3062
 - hp-smh/CVE-2008-1663
@@ -5788,6 +5801,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -14644,6 +14659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phlymail-lite-mock
 - phlymail/phlymail-lite-derefer-open-redirect
 
+## phoenix-storybook-mock
+- phoenix-storybook/CVE-2026-8467
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
@@ -14994,6 +15012,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
+
+## phpmyfaq-35675-mock
+- phpmyfaq/CVE-2026-35675
 
 ## phpmyfaq-index-xss-mock
 - phpmyfaq/phpmyfaq-index-xss
@@ -15425,6 +15446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
+
+## prosolution-wp-client-mock
+- wordpress-prosolution-wp-client/CVE-2026-2942
 
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
@@ -17275,6 +17299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tetrinet-detect-mock
 - tetrinet/tetrinet-detect
 
+## textgen-mock
+- text-generation-webui/CVE-2026-35485
+
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
@@ -18162,6 +18189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wdr201a/CVE-2026-41922
 - wdr201a/CVE-2026-41923
 - wdr201a/CVE-2026-41924
+
+## weaver-ecology-mock
+- weaver-ecology/CVE-2026-22679
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
