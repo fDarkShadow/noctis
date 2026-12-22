@@ -2339,6 +2339,7 @@
   "general/ftp-bad-command-sequence.yaml": "8ec91b5a3ab1a33f3b7dfc9cbf3b17aac1a7cd52baab874cd24af4f9cd278c73",
   "general/ftp-cleartext-login.yaml": "a14e6ce58c74d7643a8cf0c040c6e5c21a3b74ba001f7cc9a05011a3a0f6e21f",
   "general/ftp-client-config-files-exposed.yaml": "056075c7a0f0a96c4aa0848b005e78657a4a9b56e30854b856a9feda6c518929",
+  "general/ftp-fake-server-accepts-any-command.yaml": "3252b12a1ea711ff9539e384dc408c1b524c28f2c5f284096894953555e52a8e",
   "general/ftp-no-command-answers.yaml": "575984fba6a23ddb18e48e14725d474e49822b52e5de3fd32b0e913ad4b86de1",
   "general/hadoop-yarn-exposed.yaml": "f5d3943d5fbde8d525e63135b3239d3efee813e42385092b64893b0d5675214c",
   "general/hidden-www-server.yaml": "cd9bfcb20c9075cbf0283a2430b5cc34e29baf7883e5497af04cc33c2b86dda0",

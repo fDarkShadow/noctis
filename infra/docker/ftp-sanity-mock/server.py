@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """FTP control-channel mock for the "FTP server behaves abnormally" feeds.
 
-Consumers: general/ftp-bad-command-sequence, general/ftp-no-command-answers.
+Consumers: general/ftp-bad-command-sequence, general/ftp-no-command-answers,
+general/ftp-fake-server-accepts-any-command.
 
 FTPS_MODE=normal    well-behaved server: 220 greeting, PASS before USER -> 503,
                     USER -> 331, QUIT -> 221 and the connection is closed,
@@ -11,6 +12,8 @@ FTPS_MODE=quit2     answers QUIT with 221 but keeps the session open, so a secon
                     QUIT gets a second 221.
 FTPS_MODE=mute      sends the 220 greeting and then never answers a command.
 FTPS_MODE=denied    greeting is 421 (service not available).
+FTPS_MODE=acceptall fake server: USER -> 331, PASS -> 230 and every other command
+                    (including unknown ones) -> 200.
 FTPS_PORT           listening port (default 21).
 """
 import os
@@ -51,6 +54,8 @@ def handle(c):
                     return
             elif cmd == "HELP":
                 c.sendall(b"214 The following commands are recognized: USER PASS QUIT HELP\r\n")
+            elif MODE == "acceptall":
+                c.sendall(b"200 OK\r\n")
             else:
                 c.sendall(b"500 Unknown command\r\n")
     except OSError:

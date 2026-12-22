@@ -4025,6 +4025,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftp-sanity-mock
 - general/ftp-bad-command-sequence
+- general/ftp-fake-server-accepts-any-command
 - general/ftp-no-command-answers
 
 ## ftpd-glob-mock
