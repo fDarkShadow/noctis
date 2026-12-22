@@ -12,11 +12,12 @@ use std::net::{IpAddr, Ipv4Addr, UdpSocket};
 use std::time::{Duration, Instant};
 
 use pnet::packet::ip::IpNextHeaderProtocols;
+use pnet::packet::ipv4::Ipv4Packet;
 use pnet::packet::tcp::{self, MutableTcpPacket, TcpFlags, TcpPacket};
 use pnet::packet::Packet;
-use pnet::transport::TransportChannelType::Layer4;
+use pnet::transport::TransportChannelType::{Layer3, Layer4};
 use pnet::transport::TransportProtocol::Ipv4;
-use pnet::transport::{tcp_packet_iter, transport_channel};
+use pnet::transport::{ipv4_packet_iter, transport_channel};
 use serde::{Deserialize, Serialize};
 
 use crate::error::{NoctisError, Result};
@@ -34,6 +35,10 @@ pub struct SynResult {
     /// TCP options of the reply (bytes after the 20-byte header) as hex;
     /// `None` when no reply arrived.
     pub options_hex: Option<String>,
+    /// IP identification number of the reply's IP header; `None` when no reply arrived.
+    pub ip_id: Option<u16>,
+    /// IP TTL of the reply; `None` when no reply arrived.
+    pub ttl: Option<u8>,
     pub duration_ms: u64,
 }
 
@@ -116,6 +121,28 @@ fn flags_label(flags: u8) -> String {
     parts.join(",")
 }
 
+/// Interpret one IPv4 packet as the reply to our SYN (`probe_port` -> `src_port`):
+/// `None` when it is not a TCP segment from that port to ours.
+fn parse_reply(ip: &Ipv4Packet, probe_port: u16, src_port: u16) -> Option<SynResult> {
+    if ip.get_next_level_protocol() != IpNextHeaderProtocols::Tcp {
+        return None;
+    }
+    let reply = TcpPacket::new(ip.payload())?;
+    if reply.get_source() != probe_port || reply.get_destination() != src_port {
+        return None;
+    }
+    let flags = reply.get_flags();
+    Some(SynResult {
+        state: classify(flags).into(),
+        flags: Some(flags_label(flags)),
+        src_port,
+        options_hex: Some(options_hex(&reply)),
+        ip_id: Some(ip.get_identification()),
+        ttl: Some(ip.get_ttl()),
+        duration_ms: 0,
+    })
+}
+
 /// Send a SYN and wait for the first matching reply, or time out (filtered).
 pub async fn syn_probe(
     host: &str,
@@ -146,24 +173,34 @@ pub async fn syn_probe(
 
     // pnet is blocking: run the raw-socket work on a blocking thread.
     let res = tokio::task::spawn_blocking(move || -> SynResult {
-        let (mut tx, mut rx) =
+        let classify_err = |e: std::io::Error| {
+            if e.kind() == std::io::ErrorKind::PermissionDenied {
+                "unprivileged"
+            } else {
+                "error"
+            }
+        };
+        let failed = |state: &str| SynResult {
+            state: state.into(),
+            flags: None,
+            src_port,
+            options_hex: None,
+            ip_id: None,
+            ttl: None,
+            duration_ms: start.elapsed().as_millis() as u64,
+        };
+        // Send over a Layer4 channel (the kernel builds the IP header, as before);
+        // receive over a Layer3 channel, which keeps the reply's IP header so its
+        // identification number and TTL can be read.
+        let (mut tx, _rx_tcp) =
             match transport_channel(4096, Layer4(Ipv4(IpNextHeaderProtocols::Tcp))) {
                 Ok(c) => c,
-                Err(e) => {
-                    let state = if e.kind() == std::io::ErrorKind::PermissionDenied {
-                        "unprivileged"
-                    } else {
-                        "error"
-                    };
-                    return SynResult {
-                        state: state.into(),
-                        flags: None,
-                        src_port,
-                        options_hex: None,
-                        duration_ms: start.elapsed().as_millis() as u64,
-                    };
-                }
+                Err(e) => return failed(classify_err(e)),
             };
+        let (_tx_ip, mut rx) = match transport_channel(4096, Layer3(IpNextHeaderProtocols::Tcp)) {
+            Ok(c) => c,
+            Err(e) => return failed(classify_err(e)),
+        };
 
         let mut buf = [0u8; TCP_HEADER_LEN];
         if build_syn(
@@ -181,6 +218,8 @@ pub async fn syn_probe(
                 flags: None,
                 src_port,
                 options_hex: None,
+                ip_id: None,
+                ttl: None,
                 duration_ms: start.elapsed().as_millis() as u64,
             };
         }
@@ -191,29 +230,27 @@ pub async fn syn_probe(
                 flags: None,
                 src_port,
                 options_hex: None,
+                ip_id: None,
+                ttl: None,
                 duration_ms: start.elapsed().as_millis() as u64,
             };
         }
 
-        let mut iter = tcp_packet_iter(&mut rx);
+        let mut iter = ipv4_packet_iter(&mut rx);
         loop {
             let remaining = budget.saturating_sub(start.elapsed());
             if remaining.is_zero() {
                 break;
             }
             match iter.next_with_timeout(remaining) {
-                Ok(Some((reply, addr))) => {
-                    if addr == IpAddr::V4(dst_ip)
-                        && reply.get_source() == port
-                        && reply.get_destination() == src_port
-                    {
-                        let flags = reply.get_flags();
+                Ok(Some((ip, addr))) => {
+                    if addr != IpAddr::V4(dst_ip) {
+                        continue;
+                    }
+                    if let Some(reply) = parse_reply(&ip, port, src_port) {
                         return SynResult {
-                            state: classify(flags).into(),
-                            flags: Some(flags_label(flags)),
-                            src_port,
-                            options_hex: Some(options_hex(&reply)),
                             duration_ms: start.elapsed().as_millis() as u64,
+                            ..reply
                         };
                     }
                 }
@@ -226,6 +263,8 @@ pub async fn syn_probe(
             flags: None,
             src_port,
             options_hex: None,
+            ip_id: None,
+            ttl: None,
             duration_ms: start.elapsed().as_millis() as u64,
         }
     })
@@ -276,6 +315,66 @@ mod tests {
         let mut raw = vec![0u8; 20];
         raw[12] = 5 << 4;
         assert_eq!(options_hex(&TcpPacket::new(&raw).unwrap()), "");
+    }
+
+    /// An IPv4 packet (20-byte header, `id`, `ttl`) carrying a 20-byte TCP segment.
+    fn ip_reply(id: u16, ttl: u8, proto: u8, sport: u16, dport: u16, flags: u8) -> Vec<u8> {
+        let mut raw = vec![0u8; 40];
+        raw[0] = 0x45;
+        raw[2..4].copy_from_slice(&40u16.to_be_bytes());
+        raw[4..6].copy_from_slice(&id.to_be_bytes());
+        raw[8] = ttl;
+        raw[9] = proto;
+        raw[20..22].copy_from_slice(&sport.to_be_bytes());
+        raw[22..24].copy_from_slice(&dport.to_be_bytes());
+        raw[32] = 5 << 4;
+        raw[33] = flags;
+        raw
+    }
+
+    #[test]
+    fn reply_exposes_ip_id_and_ttl() {
+        let raw = ip_reply(0xBEEF, 57, 6, 80, 40001, 0x12);
+        let ip = Ipv4Packet::new(&raw).unwrap();
+        let r = parse_reply(&ip, 80, 40001).unwrap();
+        assert_eq!(r.state, "open");
+        assert_eq!(r.flags.as_deref(), Some("SYN,ACK"));
+        assert_eq!(r.ip_id, Some(0xBEEF));
+        assert_eq!(r.ttl, Some(57));
+        assert_eq!(r.options_hex.as_deref(), Some(""));
+    }
+
+    #[test]
+    fn reply_honours_ip_header_options() {
+        // IHL 6: four bytes of IP options push the TCP segment to offset 24.
+        let base = ip_reply(0x1234, 60, 6, 80, 40001, 0x12);
+        let mut raw = base[..20].to_vec();
+        raw[0] = 0x46;
+        raw.extend_from_slice(&[1, 1, 1, 0]);
+        raw.extend_from_slice(&base[20..]);
+        let total = raw.len() as u16;
+        raw[2..4].copy_from_slice(&total.to_be_bytes());
+        let ip = Ipv4Packet::new(&raw).unwrap();
+        let r = parse_reply(&ip, 80, 40001).unwrap();
+        assert_eq!(r.state, "open");
+        assert_eq!(r.ip_id, Some(0x1234));
+    }
+
+    #[test]
+    fn reply_filters_foreign_packets() {
+        // wrong source port, wrong destination port, not TCP
+        for raw in [
+            ip_reply(1, 64, 6, 81, 40001, 0x12),
+            ip_reply(1, 64, 6, 80, 40002, 0x12),
+            ip_reply(1, 64, 17, 80, 40001, 0x12),
+        ] {
+            let ip = Ipv4Packet::new(&raw).unwrap();
+            assert!(parse_reply(&ip, 80, 40001).is_none());
+        }
+        // RST reply -> closed
+        let raw = ip_reply(2, 64, 6, 80, 40001, 0x14);
+        let ip = Ipv4Packet::new(&raw).unwrap();
+        assert_eq!(parse_reply(&ip, 80, 40001).unwrap().state, "closed");
     }
 
     #[test]
