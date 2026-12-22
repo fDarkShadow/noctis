@@ -3281,6 +3281,7 @@ group "default" {
     "svn-entries-mock",
     "swdesk-signin-mock",
     "sxdesign-sipd-status-server-detect-mock",
+    "sybase-asa-default-password-mock",
     "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
     "sybase-ase-listener-detect-mock",
@@ -33392,6 +33393,15 @@ target "sxdesign-sipd-status-server-detect-mock" {
   context    = "../docker/sxdesign-sipd-status-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sxdesign-sipd-status-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-asa-default-password-mock" {
+  name       = "sybase-asa-default-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-asa-default-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-asa-default-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
