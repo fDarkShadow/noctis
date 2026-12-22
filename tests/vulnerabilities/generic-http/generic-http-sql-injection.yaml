@@ -1,0 +1,174 @@
+# Generic error-based SQL injection in the GET parameters of crawled pages
+# (issue #4925, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT pre2008/sql_injection.nasl (GPL-2.0-only): for
+# every CGI parameter its web mirror found, it replaces the value with "poison"
+# strings and reports a database error message in the reply.
+# Here the parameters come from the scan's crawl (links with a query and GET forms,
+# at most 30 parameters). Poisons kept from the original: ' , '" , 'UNION' ,
+# 'bad_bad_value , bad_bad_value' and "9, 9, 9"; the forms with OR / 1=1, which can
+# widen an UPDATE or DELETE to every row, are left out. Error strings: the original's
+# list plus common PostgreSQL / SQL Server / Oracle / SQLite / PDO messages.
+# Better than the original: the request with the value seen is sent first and a
+# parameter is only reported when that reply does not already carry the error.
+# Off by default (`destructive`): the values reach scripts the scanner knows nothing about.
+uid: 40ffc3a3-2e32-4a10-9e3a-0f3379423c53
+name: "SQL injection in a web application parameter (database error)"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the
+  scan's crawl limits) and takes up to 30 GET parameters of its links and
+  forms. Each page is requested with the values seen, then each parameter
+  with its value replaced by a quote and other broken SQL fragments (' , '" ,
+  'UNION' , 'bad_bad_value , bad_bad_value' and 9, 9, 9). A database error
+  message (MySQL "You have an error in your SQL syntax", SQL Server
+  "Unclosed quotation mark", PostgreSQL, Oracle ORA-01756, ODBC, SQLite, PDO
+  SQLSTATE…) that appears with the broken value, twice in a row, and not with
+  the values seen shows that the parameter is put into an SQL query without
+  escaping. No OR / 1=1 payload is sent, but the values reach scripts the
+  scanner does not know, so the check runs only when the scan allows
+  destructive tests. Links and forms carrying an action word such as delete,
+  reset or logout are skipped.
+category: sqli
+cves: []
+severity: high
+confidence_base: 0.30
+tags: [http, crawler, generic, sql-injection, sqli, intrusive, destructive, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/4925
+  - https://owasp.org/www-community/attacks/SQL_Injection
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: gen
+    action: script
+    code: |
+      #{ err: `(?i)(Can't find record in|Column count doesn't match value count at row|Incorrect column name|Incorrect column specifier for column|Microsoft OLE DB Provider for ODBC Drivers error|ODBC Microsoft Access Driver|ODBC SQL Server Driver|supplied argument is not a valid MySQL result|mysql_query\(\)|Unknown table '|You have an error in your SQL syntax|Syntax error converting the varchar value|not a valid MySQL result resource|unexpected end of SQL command|mySQL error with query|Unclosed quotation mark after the character string|quoted string not properly terminated|ORA-0175[6-9]|pg_query\(\): Query failed|PostgreSQL query failed|unterminated quoted string at or near|SQLSTATE\[[0-9A-Z]{5}\]|SQLite3?::(query|exec)|near "[^"]*": syntax error|Microsoft JET Database Engine|MySqlException|valid PostgreSQL result)` }
+    store_as: sq
+
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: ""
+
+  - id: reset
+    action: set_var
+    var_name: resp
+    var_value: ""
+    loop:
+      # Per endpoint: one baseline item (values seen), then one item per
+      # (parameter, poison). `last` lets the report run once.
+      over_expr: |
+        let poisons = ["'", "'\"", "'UNION'", "'bad_bad_value", "bad_bad_value'", "9, 9, 9"];
+        let out = [];
+        let seen = #{};
+        let n = 0;
+        let ep = 0;
+        for e in crawl.endpoints {
+          ep += 1;
+          if e.method != "GET" || e.params.len() == 0 { continue; }
+          // Skip a form or link that carries a state-changing action word.
+          let risky = false;
+          for k in e.params.keys() {
+            if ereg(`(?i)^(logout|logoff|signout|sign-out|sign_out|delete|del|remove|destroy|drop|purge|reset|shutdown|reboot|restart|unsubscribe)$`, k)
+              || ereg(`(?i)^(logout|logoff|signout|sign-out|sign_out|delete|del|remove|destroy|drop|purge|reset|shutdown|reboot|restart|unsubscribe)$`, "" + e.params[k]) { risky = true; }
+          }
+          if risky { continue; }
+          let base = with_param(e.params, e.params.keys()[0], e.params[e.params.keys()[0]]);
+          let items = [];
+          for p in e.params.keys() {
+            let key = e.path + "?" + p;
+            if key in seen || n >= 30 { continue; }
+            seen[key] = true;
+            n += 1;
+            for v in poisons {
+              items.push(#{ kind: "poison", ep: ep, path: e.path, param: p, q: with_param(e.params, p, v) });
+            }
+          }
+          if items.len() > 0 {
+            out.push(#{ kind: "base", ep: ep, path: e.path, param: "", q: base });
+            out += items;
+          }
+        }
+        if out.len() > 0 { out[out.len() - 1].last = true; }
+        out
+      var: point
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{point.path}}?{{point.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  # A poison reply with a database error is requested a second time: an error
+  # seen once (a transient failure under load) is not reported.
+  - id: reset-confirm
+    action: set_var
+    var_name: again
+    var_value: ""
+
+  - id: confirm
+    action: http_request
+    condition: "point.kind == \"poison\" && type_of(resp) == \"map\" && type_of(resp.body) == \"string\" && ereg(sq.err, resp.body)"
+    method: GET
+    port: "{{port}}"
+    path: "{{point.path}}?{{point.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: again
+
+  - id: collect
+    action: script
+    code: |
+      let n = if type_of(acc) == "map" { acc.count } else { 0 };
+      let list = if type_of(acc) == "map" { acc.list } else { "" };
+      let noisy = if type_of(acc) == "map" { acc.noisy } else { #{} };
+      let hit = #{};
+      if type_of(acc) == "map" { hit = acc.hit; }
+      let body = if type_of(resp) == "map" && type_of(resp.body) == "string" { resp.body } else { "" };
+      let again = if type_of(again) == "map" && type_of(again.body) == "string" { again.body } else { "" };
+      let ep = "" + point.ep;
+      if point.kind == "base" {
+        // No reply, or the page already shows a database error: don't trust it.
+        if type_of(resp) != "map" || ereg(sq.err, body) { noisy[ep] = true; }
+      } else if !(ep in noisy) && !((point.path + "?" + point.param) in hit)
+          && ereg(sq.err, body) && ereg(sq.err, again) {
+        hit[point.path + "?" + point.param] = true;
+        n += 1;
+        let m = eregmatch(sq.err, body);
+        list += point.path + "?" + point.q + " (parameter " + point.param + "): " + m[0] + "\n";
+      }
+      #{ count: n, list: list, noisy: noisy, hit: hit, done: "last" in point }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "acc.done && acc.count > 0"
+    source: acc.list
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "SQL injection in web application parameters"
+        description: >-
+          A parameter of the web application is put into an SQL query without
+          escaping: a quote or a broken SQL fragment in the parameter makes the
+          page show a database syntax error that the normal request does not
+          show. An attacker can usually read or change the database through it.
+        remediation: >-
+          Use parameterised queries (prepared statements) for every query built
+          from request data, turn off the display of database errors to
+          visitors, and review the listed scripts and any others written the
+          same way.
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Database error after a broken value in {{acc.count}} parameter(s):\n{{acc.list}}"

@@ -1,0 +1,10 @@
+---
+- name: "generic-http-sql-injection — SQL error after broken values in crawled GET parameters"
+  hosts: generic_http_sql_injection
+  gather_facts: false
+  vars:
+    cve_id: "generic-http-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/generic-http/generic-http-sql-injection.yaml"
+  roles:
+    - common_docker
