@@ -1811,7 +1811,7 @@
   "douran-portal/CVE-2011-1569.yaml": "15144cafdd665715c6e555d64454863c300373a6d7b16bc797bfe61b308b9e9f",
   "dragonfly/CVE-2021-33564.yaml": "2f7f4ca7b345a5d80bcc1183bbc89d8ddeb9b8c8558f7d87bc9f41a8f366d0ad",
   "draytek/CVE-2020-8515.yaml": "9df1f1ad36bb3222cfcc24f44f31d47537fae97b58e9d21e391e3667f1dbe858",
-  "draytek/draytek-vigor-http-detect.yaml": "118b10665e46ad1d866f37f4a7a1ed7ecde5d31e55a9e98995ce2d5879e0eedd",
+  "draytek/draytek-vigor-http-detect.yaml": "35f7a7c9b21895079edfcacdab5b564dff2160eb74c96f8a96940aaa3c80487c",
   "dreambox/CVE-2015-4714.yaml": "da685b090ecc83adbee527ba53ab38825f74fd90ab33b1e1030dbc57616b6fb1",
   "drobo/CVE-2018-14699.yaml": "6aa8a48523981a2e023a7f68ce734026172c794753795277e38c46c39c695aa5",
   "drobo/CVE-2018-14703.yaml": "3af38309d4602c580023fa105ab6313cef3aa5d2401524ec1c8a0e83133fe809",

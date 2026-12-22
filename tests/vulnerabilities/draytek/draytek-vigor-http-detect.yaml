@@ -25,7 +25,7 @@ description: |
 
   This check requests / and /weblogin.htm. The router is recognised by the Vigor title, script path and DWS server header
   of the first page, or by the "Vigor Login Page" title and DrayTek name of the second. The model is read from the page titles; when
-  they do not carry it, the MD5 of the raw bytes of the login model picture is compared with a table of 51 known
+  they do not carry it, the MD5 of the raw bytes of the login model picture is compared with a table of 48 known
   pictures, then the router is asked for its model with a read-only request. The firmware version is read from the login page.
   Nothing is changed on the target.
 cves: []
@@ -291,8 +291,8 @@ steps:
     code: |
       let model = v.model;
       if model == "" && pic.model != "" { model = pic.model; }
-      if model == "" && type_of(ui.body) == "string" {
-        let m = eregmatch("Vigor([^\\r\\n<]+)", ui.body);
+      if model == "" && ui.status == 200 && type_of(ui.body) == "string" {
+        let m = eregmatch("^\\s*Vigor\\s*([0-9A-Za-z]+)\\s*$", ui.body);
         if m.len() >= 2 { model = m[1]; }
       }
       let text = "model " + (if model == "" { "unknown" } else { model }) + ", firmware " + (if v.version == "" { "unknown" } else { v.version });
