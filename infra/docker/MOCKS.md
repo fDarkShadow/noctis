@@ -6311,6 +6311,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-11767
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
+- joomcck/CVE-2026-154683
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595

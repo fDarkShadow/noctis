@@ -3416,6 +3416,7 @@
   "jobhut/CVE-2009-4797.yaml": "297587e8d30f977273403ca7bc6ecd29cde49abbe2d5fd8021af011620df9509",
   "jobscheduler/jobscheduler-xxe-5391-5393.yaml": "477c9004ab549f178fd2c5a9be52896f1910451ed1e2b7ba46787e6ee2d2d243",
   "jojo-cms/CVE-2013-3082.yaml": "883a1d73aaaec09fec26b3eee3aa3b76f75296e8fdca4d671ec3d06b7cc8ff3e",
+  "joomcck/CVE-2026-154683.yaml": "60a213346b0532dedc8aca43eeddb3a49ca40038ff0a487dd698511d66166d73",
   "joomla-aclassif/joomla-aclassif-query-xss.yaml": "4052c65184885e8efb0d502ea4fdaaabd858c97e8513312cb800787d4f671c18",
   "joomla-beatz/joomla-beatz-keyword-xss.yaml": "5fdb6c656d160a71347cc69d702e8a1ab6f52dd22c8f00217130e86841c28ee5",
   "joomla-com-boss/joomla-com-boss-controller-lfi.yaml": "d0fd96e23161c3177c3b85ff5b770ca16997c32aaef49f101ef32d29a9bd455c",
