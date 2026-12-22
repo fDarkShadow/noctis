@@ -16076,6 +16076,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-form-mock
 - simple-form/simple-form-mail-relaying
+- simple-form/simple-form-subject-mail-relaying
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932

@@ -1,0 +1,131 @@
+# Simple Form (s_form.cgi) < 2.3 — newlines in the subject build extra mail headers (no CVE)
+#
+# Simple Form puts the posted subject (form_email_subject) into the message headers without
+# removing newlines, so a subject such as "x\nBCC: someone@host" adds a BCC header of its own and the
+# server relays the message to that address.
+#
+# The probe submits the product's form (multipart/form-data) with such a subject whose BCC address is
+# unique per run and on the reserved ".invalid" TLD, so a target that really hands the message to its
+# mail system can only produce a bounce and never delivers it to a person. The feed is tagged
+# `destructive` and only runs when the scan request sets allow_destructive: true.
+#
+# Detection: a 200 reply, from a script that is not a soft-404 (a random .cgi name must not answer
+# 200), in which the unique BCC address starts a header line of its own ("\nBCC: <address>") in the
+# "To:/Subject:" headers or "PREVIEW of Form Submission" page the product renders. A server that strips
+# the newline leaves "BCC:" inside the Subject line and is not reported. The reply format of the real
+# product could not be checked against its source (not obtainable), so QoD is 70.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/simple_form_mail_relaying_via_subject_tags.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.14713, GPL-2.0-only).
+uid: b2ddd272-69ff-4fdd-bfea-040957934cc8
+name: "Simple Form subject newline mail header injection"
+description: |
+  Simple Form (s_form.cgi) before 2.3 does not remove newlines from the variables it uses to build
+  the message headers, so a subject containing a line break followed by "BCC:" makes the server send
+  the message to an address of the attacker's choice.
+
+  This check is destructive, because a vulnerable server may pass a message to its mail system: it
+  is skipped unless the scan request sets allow_destructive. For each usual CGI folder it requests
+  s_form.cgi and, when the script answers 200, submits the form with a subject made of a line break
+  and a BCC header naming a random address on the reserved .invalid domain (it cannot be delivered).
+  The finding is reported when the 200 reply shows that BCC header on a line of its own (and a random
+  .cgi name does not answer 200).
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [simple-form, s_form.cgi, cgi, mail-relay, header-injection, intrusive, destructive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/10104"
+  - "OpenVAS/Greenbone NASL pre2008/simple_form_mail_relaying_via_subject_tags.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ to: "postmaster@noctis.invalid", bcc: t + "@noctis.invalid", from: "noctis@noctis.invalid", title: "A Response " + t, ctl: "noctis" + rand_hex(6) + ".cgi" }
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cgi-bin", "", "/cgi", "/scripts"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/s_form.cgi"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: gate
+
+  # A server answering 200 for any path (soft 404) is not a Simple Form install.
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.ctl}}"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 10
+    condition: "gate.status == 200"
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/s_form.cgi"
+    headers:
+      Content-Type: "multipart/form-data; boundary=bound"
+      Referer: "http://{{target_host}}/"
+    body: "--bound\r\nContent-Disposition: form-data; name=\"form_response_title\"\r\n\r\n{{sc.title}}\r\n--bound\r\nContent-Disposition: form-data; name=\"form_return_url\"\r\n\r\nhttp://{{target_host}}/\r\n--bound\r\nContent-Disposition: form-data; name=\"form_return_url_title\"\r\n\r\nHome\r\n--bound\r\nContent-Disposition: form-data; name=\"form_fields\"\r\n\r\nmsg\r\n--bound\r\nContent-Disposition: form-data; name=\"required_fields\"\r\n\r\nmsg\r\n--bound\r\nContent-Disposition: form-data; name=\"admin_email_from\"\r\n\r\n{{sc.from}}\r\n--bound\r\nContent-Disposition: form-data; name=\"admin_email_to\"\r\n\r\n{{sc.to}}\r\n--bound\r\nContent-Disposition: form-data; name=\"form_email_subject\"\r\n\r\nNoctis subject test\nBCC: {{sc.bcc}}\r\n--bound\r\nContent-Disposition: form-data; name=\"msg\"\r\n\r\nThis is a mail relaying test.\r\n--bound--\r\n"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 15
+    condition: "gate.status == 200 && ctl.status != 200"
+    store_as: probe
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let shown = stridx(b, "\nBCC: " + sc.bcc) >= 0
+        && (stridx(b, "Subject: ") >= 0 || stridx(b, "PREVIEW of Form Submission") >= 0);
+      let ok = gate.status == 200 && ctl.status != 200 && probe.status == 200 && shown;
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      stop: true
+      finding:
+        title: "Simple Form subject newline mail header injection"
+        description: "s_form.cgi kept a line break in the posted subject, so an injected BCC header appears on a line of its own in the message headers and the server can be used to relay mail."
+        remediation: "Upgrade Simple Form to version 2.3 or later, or remove s_form.cgi."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{dir}}/s_form.cgi with a subject carrying a newline and BCC: {{sc.bcc}} (reserved .invalid domain) returned 200 showing the BCC header on its own line"
