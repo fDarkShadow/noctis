@@ -3,7 +3,7 @@
 
 AVADA_MODE: vuln (3.15.2, render_logics reaches call_user_func), vuln_nosystem (shell disabled: only printf runs),
 vuln_nonce_hidden (no page prints the nonce), vuln_pot (readme removed, version only in the .pot), patched (3.15.3,
-function allowlist), echo (other site that reflects the decoded payload).
+function allowlist), patched_stale_pot (patched readme, .pot still announces 3.15.2), echo (other site that reflects the decoded payload).
 AVADA_PREFIX: sub-directory WordPress is installed in (e.g. /wordpress).
 """
 import base64
@@ -17,7 +17,7 @@ from mocklib import serve
 
 MODE = os.environ.get("AVADA_MODE", "patched")
 PREFIX = os.environ.get("AVADA_PREFIX", "")
-VERSION = "3.15.3" if MODE == "patched" else "3.15.2"
+VERSION = "3.15.3" if MODE.startswith("patched") else "3.15.2"
 NONCE = "9f3c2a71bd"
 
 
@@ -56,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         plugin = "/wp-content/plugins/fusion-builder"
         if path == "/":
             return self._send(200, '<html><body><a href="%s/blog-cards/">Blog</a></body></html>' % PREFIX)
-        if path == "/blog-cards/" and MODE != "echo":
+        if path == "/blog-cards/":
             var = "" if MODE in ("vuln_nonce_hidden", "vuln_pot") else (
                 'var fusionPostCardsVars = {"ajax_load":"1","nonce":"%s"};' % NONCE)
             return self._send(200, '<html><head><script src="http://%s%s/wp-includes/js/jquery.js"></script></head>'
@@ -64,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == plugin + "/readme.txt" and MODE not in ("vuln_pot", "echo"):
             return self._send(200, "=== Avada Builder ===\nStable tag: %s\n" % VERSION, "text/plain")
         if path == plugin + "/languages/fusion-builder.pot" and MODE != "echo":
-            return self._send(200, 'msgid ""\nmsgstr ""\n"Project-Id-Version: Avada Builder %s\\n"\n' % VERSION, "text/plain")
+            return self._send(200, 'msgid ""\nmsgstr ""\n"Project-Id-Version: Avada Builder %s\\n"\n' % ("3.15.2" if MODE == "patched_stale_pot" else VERSION), "text/plain")
         self._send(404, "Not found")
 
     def do_POST(self):
@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
         if form.get("action") != "fusion_get_widget_markup" or form.get("fusion_load_nonce") != NONCE:
             return self._send(403, "-1")
         out = ""
-        if MODE != "patched" and logic.get("type") == "wp_conditional_tags":
+        if not MODE.startswith("patched") and logic.get("type") == "wp_conditional_tags":
             value = logic.get("value", {})
             out = run(value.get("function"), value.get("args", ""))
         self._send(200, out + '<div class="widget widget_recent_entries"></div>')
