@@ -8573,6 +8573,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
+- wordpress-auto-affiliate-links/CVE-2026-7330
 - wordpress-autoptimize/CVE-2020-24948
 - wordpress-autoptimize/CVE-2021-24332
 - wordpress-autoptimize/CVE-2021-24376
@@ -18205,6 +18206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vvveb-39918-mock
 - vvveb/CVE-2026-39918
 
+## vvveb-41930-mock
+- vvveb/CVE-2026-41930
+
 ## vwebserver-mock
 - vwebserver/asp-php-source-space-disclosure
 
@@ -18298,6 +18302,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-sharespace-web-detect-mock
 - wd-sharespace/wd-sharespace-web-detect
+
+## wdr201a-41922-mock
+- wdr201a/CVE-2026-41922
+- wdr201a/CVE-2026-41923
+- wdr201a/CVE-2026-41924
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679

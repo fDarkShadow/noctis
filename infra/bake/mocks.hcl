@@ -3726,6 +3726,7 @@ group "default" {
     "vtiger-service-xss-mock",
     "vtls-virtua-mock",
     "vvveb-39918-mock",
+    "vvveb-41930-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-fm-file-traversal-mock",
@@ -3757,6 +3758,7 @@ group "default" {
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
     "wd-sharespace-web-detect-mock",
+    "wdr201a-41922-mock",
     "weaver-ecology-mock",
     "web-at-all-404-url-xss-mock",
     "web-crawl-mock",
@@ -37518,6 +37520,15 @@ target "vvveb-39918-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vvveb-41930-mock" {
+  name       = "vvveb-41930-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vvveb-41930-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vvveb-41930-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vwebserver-mock" {
   name       = "vwebserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37792,6 +37803,15 @@ target "wd-sharespace-web-detect-mock" {
   context    = "../docker/wd-sharespace-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-sharespace-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wdr201a-41922-mock" {
+  name       = "wdr201a-41922-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wdr201a-41922-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wdr201a-41922-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
