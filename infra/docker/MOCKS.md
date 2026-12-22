@@ -175,6 +175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adforest-mock
+- adforest/CVE-2026-1729
+
 ## adh-web-server-variable-cgi-mock
 - adh-web-server/adh-web-server-variable-cgi-config-disclosure
 
@@ -324,6 +327,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alerta-mock
 - alerta/CVE-2026-156577
+
+## alfresco-transform-mock
+- alfresco-transform-service/CVE-2026-26337
+- alfresco-transform-service/CVE-2026-26339
 
 ## alienform-mock
 - alienform/CVE-2002-0934
@@ -3483,6 +3490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## energine-mock
 - energine/CVE-2010-4185
+
+## enet-smart-home-mock
+- enet-smart-home/CVE-2026-26366
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
@@ -8548,6 +8558,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foogallery/CVE-2023-29439
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
+- wordpress-form-maker/CVE-2026-1058
 - wordpress-formidable/CVE-2019-15780
 - wordpress-formidable/CVE-2021-24608
 - wordpress-formidable/CVE-2023-24419
@@ -10052,6 +10063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invohost-mock
 - invohost/CVE-2010-1336
 
+## invoiceplane-23491-mock
+- invoiceplane/CVE-2026-23491
+
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
@@ -10774,6 +10788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kilerrat-mock
 - kilerrat/kilerrat-trojan
 
+## kiloview-encoder-mock
+- kiloview-encoder/CVE-2026-1453
+
 ## kimai-mock
 - kimai/CVE-2013-10033
 
@@ -10953,6 +10970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
+
+## lightllm-mock
+- lightllm/CVE-2026-26220
 
 ## lightneasy-1937-mock
 - lightneasy/CVE-2009-1937
@@ -11361,6 +11381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageupsnet-telnet-mock
 - manageupsnet/manageupsnet-telnet-default-credentials
+
+## manga-image-translator-mock
+- manga-image-translator/CVE-2026-26215
 
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
@@ -13771,6 +13794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omni-secure-browse-mock
 - omni-secure/omni-secure-browsefiles-file-disclosure
 
+## omnigen2-rl-mock
+- omnigen2-rl/CVE-2026-25873
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
@@ -14417,6 +14443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pearl-ip-camera-mock
 - pearl-ip-camera/pearl-ip-camera-default-credentials
+
+## pearweb-mock
+- pearweb/CVE-2026-25241
 
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
@@ -15693,6 +15722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+
+## runtipi-mock
+- runtipi/CVE-2026-25116
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
@@ -17348,6 +17380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
 
+## trane-tracer-28254-mock
+- trane-tracer/CVE-2026-28254
+
 ## trane-tracer-sc-web-detect-mock
 - trane-tracer/trane-tracer-sc-web-detect
 
@@ -17793,6 +17828,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
+## voltronic-mock
+- voltronic-snmp-web-pro/CVE-2026-22192
+- voltronic-snmp-web-pro/CVE-2026-22199
+
 ## vordel-traversal-mock
 - vordel/vordel-gateway-manager-traversal
 
@@ -17901,6 +17940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-firebox-web-detect-mock
 - watchguard-firebox/watchguard-firebox-web-detect
+
+## watchguard-ike-mock
+- watchguard-firebox/CVE-2026-1498
 
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
@@ -18333,6 +18375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
 
+## wordpress-28562-mock
+- wordpress-wpforo/CVE-2026-28562
+
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
@@ -18485,6 +18530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-php-speedy-title-xss-mock
 - wordpress/wordpress-php-speedy-title-xss
+
+## wordpress-pix-mock
+- wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
@@ -19394,6 +19442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ztree-mock
 - ztree/ztree-getnodesforbigdata-xss
+
+## zwickroell-tdm-mock
+- zwickroell-test-data-management/CVE-2026-29522
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
