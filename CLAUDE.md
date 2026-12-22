@@ -278,6 +278,8 @@ resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)
 resp.http_version string         ← "1.1" or "2" — protocol the reply came over
+resp.body_md5    string          ← MD5 (lowercase hex) of the RAW body bytes — fingerprint a favicon/image
+                                   (`body` is lossy UTF-8, so `md5(resp.body)` is wrong for binary files)
 ```
 
 `http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
