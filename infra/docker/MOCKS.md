@@ -4276,6 +4276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gogs-25242-mock
+- gogs/CVE-2026-25242
+
 ## golabi-cms-lfi-mock
 - golabi-cms/golabi-cms-index-logged-lfi
 
@@ -14184,6 +14187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
 
+## order-up-mock
+- order-up-online-ordering/CVE-2026-24494
+
 ## orientdb-default-creds-mock
 - orientdb/orientdb-default-credentials
 
@@ -15249,6 +15255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## proconos-detect-mock
 - proconos/proconos-detect
+
+## prodigy-commerce-mock
+- wordpress-prodigy-commerce/CVE-2026-0926
 
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103
@@ -16317,6 +16326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
+
+## slider-future-mock
+- wordpress-slider-future/CVE-2026-1405
 
 ## slideshow-gallery-xss-mock
 - wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss
