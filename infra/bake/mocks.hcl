@@ -308,6 +308,7 @@ group "default" {
     "beanshell-http-mock",
     "beanshell-server-mock",
     "beanshell-telnet-mock",
+    "beifong-mock",
     "belkin-2307-mock",
     "belkin-mock",
     "belkin-n150-webproc-mock",
@@ -1981,6 +1982,7 @@ group "default" {
     "metadot-session-sqli-mock",
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
+    "metinfo-mock",
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
     "microfocus-filr-detect-mock",
@@ -3397,6 +3399,7 @@ group "default" {
     "thecartpress-postids-xss-mock",
     "theserver-mock",
     "thin-webserver-detect-mock",
+    "thingino-mock",
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
@@ -6889,6 +6892,15 @@ target "beanshell-telnet-mock" {
   context    = "../docker/beanshell-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beanshell-telnet-mock:${variant}"]
+}
+
+target "beifong-mock" {
+  name       = "beifong-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beifong-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beifong-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "belkin-2307-mock" {
@@ -21828,6 +21840,15 @@ target "meteocontrol-weblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "metinfo-mock" {
+  name       = "metinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "micollab-mock" {
   name       = "micollab-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34445,6 +34466,15 @@ target "thin-webserver-detect-mock" {
   context    = "../docker/thin-webserver-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thin-webserver-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thingino-mock" {
+  name       = "thingino-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thingino-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thingino-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

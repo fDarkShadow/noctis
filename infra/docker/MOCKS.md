@@ -1305,6 +1305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 
+## beifong-mock
+- beifong/CVE-2026-29871
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
@@ -11519,6 +11522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
 
+## metinfo-mock
+- metinfo/CVE-2026-29014
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 
@@ -17103,6 +17109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect
+
+## thingino-mock
+- thingino/CVE-2026-26213
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
