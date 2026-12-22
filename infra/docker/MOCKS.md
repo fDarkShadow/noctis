@@ -3950,6 +3950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flatpress-xss-mock
 - flatpress/comment-name-xss
 
+## flex-io-0647-mock
+- rockwell-flex-io/CVE-2026-0647
+
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
@@ -4240,6 +4243,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## genixcms-xss-mock
 - genixcms/genixcms-page-param-xss
+
+## geo-my-wp-52715-mock
+- wordpress-geo-my-wp/CVE-2026-52715
 
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
@@ -8680,6 +8686,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
+- wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
 - wordpress-give/CVE-2019-9909
@@ -8736,6 +8743,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2022-4386
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
+- wordpress-jet-engine/CVE-2026-12360
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
@@ -8965,6 +8973,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-promo-theme/CVE-2026-22325
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
 - wordpress-quiz-master-next/CVE-2019-9575
@@ -9174,6 +9183,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2092
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-2537
 - wordpress-woocommerce-pdf-invoices-packing-slips/CVE-2022-47148
+- wordpress-woocommerce-pos/CVE-2026-52711
 - wordpress-woocommerce-products-filter/CVE-2021-25085
 - wordpress-woocommerce-products-filter/CVE-2022-4489
 - wordpress-woocommerce-products-filter/CVE-2023-40010

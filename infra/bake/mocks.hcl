@@ -1123,6 +1123,7 @@ group "default" {
     "flashlight-mock",
     "flatchat-mock",
     "flatpress-xss-mock",
+    "flex-io-0647-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
@@ -1216,6 +1217,7 @@ group "default" {
     "generic-http-xss-mock",
     "genixcms-mock",
     "genixcms-xss-mock",
+    "geo-my-wp-52715-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
@@ -14255,6 +14257,15 @@ target "flatpress-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flex-io-0647-mock" {
+  name       = "flex-io-0647-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flex-io-0647-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flex-io-0647-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flexwatch-mock" {
   name       = "flexwatch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15083,6 +15094,15 @@ target "genixcms-xss-mock" {
   context    = "../docker/genixcms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/genixcms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geo-my-wp-52715-mock" {
+  name       = "geo-my-wp-52715-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geo-my-wp-52715-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geo-my-wp-52715-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
