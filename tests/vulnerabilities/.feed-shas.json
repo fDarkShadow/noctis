@@ -2386,6 +2386,7 @@
   "general/memcached-udp-exposed.yaml": "1748bfa4eb3679ccafdf505e4585087bc5624d34e219603d6a5077c6587b1524",
   "general/modbus-detect.yaml": "28ac9ae0107d82e673c7a085511521e57ebca6e4c66f29b19ee39dd5690a6984",
   "general/mongodb-unauth.yaml": "2ea4e944ba5b62cd84b98f8bbb76494587338b94db5f44699513c24841e1546f",
+  "general/moonlit-backdoor.yaml": "607011619e1f2f04c66187470dec3fec98a0806d2ac1c2347f897f97818567a9",
   "general/mqtt-anonymous.yaml": "d53a634bab5effa82c02b49540fe7ed69e229af6bfe14b91fddc9f234820dc2c",
   "general/mqtt-detect.yaml": "9bbd1130f81a1d7dfcb08cb54a2aa53e9092546e3e4d72d3d2e65ecfb20b5e48",
   "general/mysql-starttls-detect.yaml": "c40e9111eabea326d737f27cad11580add606721bc731cd493735505c4860dd2",

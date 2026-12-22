@@ -1,0 +1,100 @@
+# Backdoor.Moonlit (backlog #4436)
+#
+# The Moonlit trojan opens a TCP backdoor on a port that it derives from the IPv4 address of the infected host.
+# When a client connects, the backdoor sends a two-byte greeting.
+#
+# Detection (QoD 70): compute the backdoor port from the target IPv4 address (32-bit unsigned arithmetic: rotate
+# right by 5, add the constant 0x6D617468 with a carry correction, then fold the value into 1031..65247), connect to
+# it and report the host when the first reply is exactly two bytes long. A port that does not accept the connection,
+# or that answers with a banner of any other length, is not reported. Nothing is sent to the backdoor.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/moonlit_virus.nasl (GPL-2.0-only). The NVT computes the port with the
+# integer arithmetic of its interpreter; the feed does it explicitly on unsigned 32-bit values, as the malware's own
+# 32-bit code does. The probe runs once per scan, on the lowest discovered service port.
+uid: e31491c6-1b03-412f-bf7e-c17683fe0374
+name: "Backdoor.Moonlit trojan backdoor port open"
+description: |
+  Backdoor.Moonlit is a trojan that can download and execute files and may act as a proxy server. Its backdoor
+  listens on a TCP port computed from the IPv4 address of the infected machine.
+
+  This check computes that port from the target address, connects to it and reports the host when the service sends
+  a two-byte greeting. A target that is not an IPv4 address, or a port that is closed, is not reported. Nothing is
+  sent to the port.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [malware, backdoor, moonlit, trojan, detection]
+services: []
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-m
+    action: set_var
+    var_name: mp
+    var_value: {ok: false, port: 0}
+
+  - id: calc
+    action: script
+    code: |
+      let r = #{ ok: false, port: 0 };
+      let m = eregmatch("^([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})\\.([0-9]{1,3})$", target_host);
+      let lowest = 65536;
+      for v in service_ports.values() { if v < lowest { lowest = v; } }
+      if m.len() >= 5 && port == lowest {
+        let a = int(m[1]); let b = int(m[2]); let c = int(m[3]); let d = int(m[4]);
+        if a < 256 && b < 256 && c < 256 && d < 256 {
+          let M = 4294967295;
+          let x = (a << 24) | (b << 16) | (c << 8) | d;
+          x = ((x >> 5) | (x << 27)) & M;
+          let magic = 1835103336;
+          if x >= 2147483648 && x + magic >= 4294967296 { magic += 1; }
+          x = (x + magic) & M;
+          let p = 0;
+          if ((x << 30) & M) == 0 {
+            p = ((x >> 3) + 2951) % 64217 + 1031;
+          } else {
+            let t = ((x >> 3) | (x << 29)) & M;
+            p = t % 64217 + 1031;
+          }
+          r = #{ ok: true, port: p };
+        }
+      }
+      r
+    store_as: mp
+
+  - id: open
+    action: tcp_open
+    handle: ml
+    port: "{{mp.port}}"
+    read_banner: true
+    timeout_secs: 4
+    condition: "mp.ok"
+    store_as: g
+
+  - id: close
+    action: tcp_close
+    handle: ml
+
+  - id: verdict
+    action: script
+    condition: "mp.ok"
+    code: |
+      let h = if type_of(g.banner_hex) == "string" { g.banner_hex } else { "" };
+      #{ hit: g.connected == true && h.len() == 4, hex: h }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.hex
+    pattern: "^[0-9a-f]{4}$"
+    condition: "mp.ok && v.hit"
+    on_match:
+      finding:
+        title: "Backdoor.Moonlit backdoor port open"
+        description: "The port that Backdoor.Moonlit derives from the IPv4 address of the host ({{mp.port}}) is open and sends a two-byte greeting, which is how the trojan's backdoor answers."
+        remediation: "Treat the host as compromised: isolate it, remove the trojan and rebuild the system from a trusted source."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP port {{mp.port}} sent a two-byte greeting ({{v.hex}})"

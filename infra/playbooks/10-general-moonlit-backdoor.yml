@@ -1,0 +1,13 @@
+---
+- name: "Backdoor.Moonlit trojan backdoor port open"
+  hosts: moonlit_backdoor
+  gather_facts: false
+  # The backdoor port 64433 is published on the same fixed host port for every host
+  # (container_extra_ports): run hosts one at a time so they never collide.
+  serial: 1
+  vars:
+    cve_id: "moonlit-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/moonlit-backdoor.yaml"
+  roles:
+    - common_docker
