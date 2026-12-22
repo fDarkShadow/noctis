@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""WordPress Hippoo mock: vuln, patched, blocked (affected release, route refused), other (no Hippoo) or open (no Hippoo, data route open)."""
+"""WordPress Hippoo mock: vuln, patched, blocked (affected release, route refused), other (no Hippoo) or open (no Hippoo, data route open) or patched-open (fixed release, data route opened by something else)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("HIPPOO_MODE", "patched")
 DIR = os.environ.get("HIPPOO_DIR", "")
-VERSION = "1.9.6" if MODE == "patched" else "1.9.5"
+VERSION = "1.9.6" if MODE in ("patched", "patched-open") else "1.9.5"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == DIR + "/" and query == "rest_route=/hippoo/v1/config" and MODE not in ("other", "open"):
             self._send(200, '{"hippoo":"true","hippoo_plugin_version":"%s","lang":"en-US"}' % VERSION, ct)
         elif path == DIR + "/" and query == "rest_route=/wc/v3/data":
-            if MODE in ("vuln", "open"):
+            if MODE in ("vuln", "open", "patched-open"):
                 self._send(200, '[{"slug":"continents","description":"List of supported continents."},{"slug":"countries"},{"slug":"currencies"}]', ct)
             else:
                 self._send(401, '{"code":"woocommerce_rest_cannot_view","data":{"status":401}}', ct)
