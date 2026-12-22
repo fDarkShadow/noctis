@@ -27,7 +27,7 @@ confidence_base: 0.30
 tags: [fisheye, atlassian, xss, http, version-check]
 services: [http, https]
 author: noctis
-version: "1.0.0"
+version: "1.0.1"
 references:
   - "https://www.securityfocus.com/bid/44264"
 
@@ -76,7 +76,7 @@ steps:
       let b = "";
       if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
       let v = "";
-      let m = eregmatch("Atlassian FishEye</a>[^(]{0,80}\\(Version:\\s*([0-9]+(?:\\.[0-9]+)+)", b);
+      let m = eregmatch("software/fisheye/\">(?:Atlassian )?FishEye\\s*</a>[^(]{0,300}\\(Version:\\s*([0-9]+(?:\\.[0-9]+)+)", b);
       if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
       let cur = pv(v);
       let vuln = cur.len() > 0 && cv(cur, pv("2.3.7")) < 0;
