@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """SEPPmail Secure Email Gateway mock — CVE-2026-44128 (eval of upldd) and
-CVE-2026-44127 (attachment preview traversal). SEPPMAIL_MODE: vuln | patched |
+CVE-2026-44127 (release read from the /api.app/hello?op=env environment dump). SEPPMAIL_MODE: vuln | patched |
 other (an unrelated site answering 200 to everything)."""
+import json
 import os
 import re
 import time
@@ -11,8 +12,6 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("SEPPMAIL_MODE", "patched")
-ELF = b"\x7fELF\x02\x01\x01\x00" + b"\x00" * 56 + b"cat\x00"
-
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -31,11 +30,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "other":
             return self._send(200, "<html>Welcome</html>")
-        if url.path == "/api.app/attachment/preview":
-            ident = parse_qs(url.query).get("identifier", [""])[0]
-            if MODE == "vuln" and ident == "../bin/cat":
-                return self._send(200, ELF, "application/octet-stream")
-            return self._send(404, "Attachment not found")
+        if url.path == "/api.app/hello" and url.query == "op=env" and MODE == "vuln":
+            env = {"REQUEST_METHOD": "GET", "PATH_INFO": "/hello", "QUERY_STRING": url.query}
+            return self._send(200, json.dumps(env), "application/json")
         self._send(404, "Not found")
 
     def do_POST(self):
