@@ -1493,6 +1493,7 @@ group "default" {
     "interspire-articlelive-0881-mock",
     "interspire-iem-mock",
     "interworx-2035-mock",
+    "intrado-egw-mock",
     "intramaps-application-xss-mock",
     "intrusion-securenet-provider-mock",
     "intrusion-securenet-sensor-mock",
@@ -17490,6 +17491,15 @@ target "interworx-2035-mock" {
   context    = "../docker/interworx-2035-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interworx-2035-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intrado-egw-mock" {
+  name       = "intrado-egw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intrado-egw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intrado-egw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
