@@ -1,0 +1,6 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV MOONLIT_MODE=patched
+ENV MOONLIT_SERVICE_PORT=21
+ENV MOONLIT_PORT=64433
+EXPOSE 21 64433

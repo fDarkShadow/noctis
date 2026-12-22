@@ -11745,6 +11745,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
 
+## moonlit-backdoor-mock
+- general/moonlit-backdoor
+
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
