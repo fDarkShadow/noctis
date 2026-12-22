@@ -1,0 +1,10 @@
+---
+- name: "Feng Office ck_upload_handler.php unauthenticated file upload"
+  hosts: feng_office_upload
+  gather_facts: false
+  vars:
+    cve_id: "feng-office-ck-upload-file-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/feng-office/feng-office-ck-upload-file-upload.yaml"
+  roles:
+    - common_docker

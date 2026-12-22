@@ -3735,6 +3735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feng-office-mock
 - feng-office/CVE-2011-3738
 
+## feng-office-upload-mock
+- feng-office/feng-office-ck-upload-file-upload
+
 ## fex-0869-mock
 - fex/CVE-2012-0869
 

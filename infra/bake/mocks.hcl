@@ -1068,6 +1068,7 @@ group "default" {
     "femitter-traversal-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
+    "feng-office-upload-mock",
     "fex-0869-mock",
     "fex-3875-mock",
     "fibaro-home-center-mock",
@@ -13649,6 +13650,15 @@ target "feng-office-mock" {
   context    = "../docker/feng-office-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feng-office-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feng-office-upload-mock" {
+  name       = "feng-office-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
