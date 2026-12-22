@@ -1,0 +1,10 @@
+---
+- name: "multiple-vulnerabilities-1-1-4 — Pligg CMS before 1.1.4 multiple vulnerabilities (version check)"
+  hosts: plg114
+  gather_facts: false
+  vars:
+    cve_id: "multiple-vulnerabilities-1-1-4"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pligg/multiple-vulnerabilities-1-1-4.yaml"
+  roles:
+    - common_docker

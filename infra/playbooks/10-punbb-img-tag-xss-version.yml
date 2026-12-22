@@ -1,0 +1,10 @@
+---
+- name: "img-tag-xss-version — PunBB IMG tag cross-site scripting (1.0 and earlier)"
+  hosts: pbix
+  gather_facts: false
+  vars:
+    cve_id: "img-tag-xss-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/punbb/img-tag-xss-version.yaml"
+  roles:
+    - common_docker

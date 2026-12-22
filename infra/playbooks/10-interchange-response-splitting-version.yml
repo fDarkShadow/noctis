@@ -1,0 +1,10 @@
+---
+- name: "response-splitting-version — Interchange HTTP response splitting (version check)"
+  hosts: icrs
+  gather_facts: false
+  vars:
+    cve_id: "response-splitting-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/interchange/response-splitting-version.yaml"
+  roles:
+    - common_docker
