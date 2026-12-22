@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, re, ssl, threading, urllib.parse, urllib.request
+import os, re, ssl, threading, time, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -23,6 +23,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+
+        # CVE-2026-1281 / CVE-2026-1340: Bash evaluation of the fob URL values.
+        if path.startswith(("/mifs/c/appstore/fob/", "/mifs/c/aftstore/fob/")):
+            m = re.search(r"h=gPath\[`sleep (\d+)`\]", urllib.parse.unquote(path))
+            if VULN_MODE and m:
+                time.sleep(min(int(m.group(1)), 15))
+            self._send(404, b"Not found", "text/plain")
+            return
 
         if "featureusage" not in path:
             self._send(404, b"Not found", "text/plain")
