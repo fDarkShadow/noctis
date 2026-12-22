@@ -3406,6 +3406,7 @@ group "default" {
     "tls-crime-mock",
     "tls-dh-weak-group-mock",
     "tls-fallback-scsv-mock",
+    "tls-hello-probe-mock",
     "tls-sweet32-mock",
     "todoyu-detect-mock",
     "todoyu-jscalendar-xss-mock",
@@ -34499,6 +34500,15 @@ target "tls-fallback-scsv-mock" {
   context    = "../docker/tls-fallback-scsv-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tls-fallback-scsv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-hello-probe-mock" {
+  name       = "tls-hello-probe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-hello-probe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-hello-probe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

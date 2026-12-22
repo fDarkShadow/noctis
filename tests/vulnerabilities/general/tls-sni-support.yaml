@@ -1,0 +1,111 @@
+# SSL/TLS Server Name Indication (SNI) support — no CVE
+#
+# Detection (QoD 70, read-only): a ClientHello carrying a server_name extension is sent (TLS 1.2, then TLS 1.1 and
+# TLS 1.0 while no ServerHello came back). The service supports SNI when its ServerHello carries a server_name extension
+# (type 0), or when it refuses the name with the fatal alert unrecognized_name (112): either way it parsed the extension.
+# The name is the target host name; when the target is an IP address the fixed name sni-probe.noctis.invalid is used.
+# Nothing is sent after the ClientHello.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ssl_tls_sni_supported.nasl (GPL-2.0-only). Deviation: the NASL skips targets
+# scanned by IP address and treats unrecognized_name as "SNI not supported"; here that alert counts as support, since
+# only a server that parses SNI can reject the name. The NASL's follow-up HTTP request is not needed to detect support.
+uid: abf68552-67b3-45eb-98fc-cce615227292
+name: "SSL/TLS service supports Server Name Indication (SNI)"
+description: |
+  Detects an HTTPS service that supports the TLS Server Name Indication (SNI) extension.
+
+  The test sends a TLS ClientHello carrying a server_name extension (TLS 1.2, then TLS 1.1 and TLS 1.0 when the earlier
+  hello got no ServerHello) and reads the first records of the reply. The service is reported when its ServerHello carries
+  a server_name extension, or when it answers with the unrecognized_name alert, which also shows the extension was parsed.
+  When the target is scanned by IP address a fixed probe name is sent. No handshake is completed and nothing is changed on
+  the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [tls, ssl, detection]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6066#section-3"
+  - "OpenVAS/Greenbone NASL gb_ssl_tls_sni_supported.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: sni
+    var_value: {done: false, ver: ""}
+
+  - id: build
+    action: script
+    condition: "sni.done != true"
+    store_as: hello
+    code: |
+      let name = if ereg("^[0-9.]+$", target_host) || stridx(target_host, ":") >= 0 { "sni-probe.noctis.invalid" } else { target_host };
+      let nl = strlen(name);
+      let sn = p16be(0) + p16be(nl + 5) + p16be(nl + 3) + p8(0) + p16be(nl) + hexstr(name);
+      let exts = sn + "000a00080006001700180019" + "000b00020100" + "000d000e000c040105010601040305030603";
+      let suites = "c02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c028";
+      let body = hv.v + "6e6f637469732d746c732d70726f62652d303132333435363738616263646566" + "00" + p16be(strlen(suites) / 2) + suites + "0100" + p16be(strlen(exts) / 2) + exts;
+      let hs = "01" + substr(p32be(strlen(body) / 2), 2, 7) + body;
+      #{ hex: "160301" + p16be(strlen(hs) / 2) + hs }
+    loop:
+      var: hv
+      over:
+        - {v: "0303", n: "TLS 1.2"}
+        - {v: "0302", n: "TLS 1.1"}
+        - {v: "0301", n: "TLS 1.0"}
+
+  - id: probe
+    action: tcp_dialogue
+    condition: "sni.done != true"
+    tls: false
+    read_banner: false
+    port: "{{port}}"
+    send_hex: "{{hello.hex}}"
+    timeout_secs: 5
+    store_as: r
+
+  - id: judge
+    action: script
+    store_as: sni
+    code: |
+      let h = if type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      let done = sni.done == true;
+      let how = sni.ver;
+      if !done && strlen(h) >= 14 && substr(h, 0, 1) == "15" && substr(h, 2, 3) == "03" && substr(h, 10, 13) == "0270" {
+        done = true;
+        how = "unrecognized_name alert";
+      } else if !done && strlen(h) >= 94 && substr(h, 0, 1) == "16" && substr(h, 2, 3) == "03" && substr(h, 10, 11) == "02" {
+        done = true;
+        how = "";
+        let sid = u8(substr(h, 86, 87));
+        let p = (44 + sid) * 2;
+        if strlen(h) >= p + 10 {
+          let end = p + 10 + u16be(substr(h, p + 6, p + 9)) * 2;
+          let q = p + 10;
+          while q + 8 <= end && q + 8 <= strlen(h) {
+            let t = u16be(substr(h, q, q + 3));
+            let l = u16be(substr(h, q + 4, q + 7));
+            if t == 0 { how = "server_name extension in the ServerHello"; }
+            q += 8 + l * 2;
+          }
+        }
+      }
+      #{ done: done, ver: how }
+
+  - id: report
+    action: match
+    source: sni.ver
+    pattern: ".+"
+    condition: 'sni.ver != ""'
+    loop: {count: 1, var: once}
+    on_match:
+      finding:
+        title: "SSL/TLS service supports Server Name Indication (SNI)"
+        description: "The service answered a ClientHello carrying a server_name extension in a way that shows it parses SNI, so it can serve different certificates or virtual hosts per requested name."
+        remediation: "No action needed. Make sure scans and clients use the host name, not the IP address, to reach name-based virtual hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SNI supported on port {{port}}: {{sni.ver}}"
