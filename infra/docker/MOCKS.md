@@ -3501,6 +3501,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
+- ivanti-epmm/CVE-2026-1281
+- ivanti-epmm/CVE-2026-1340
 
 ## epractize-showimg-mock
 - epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
@@ -9818,6 +9820,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icy-phoenix-xss-mock
 - icy-phoenix/icy-phoenix-index-query-xss
+
+## idc-sfx2100-mock
+- idc-sfx2100/CVE-2026-28775
+- idc-sfx2100/CVE-2026-28776
+- idc-sfx2100/CVE-2026-28778
 
 ## idealbb-mock
 - idealbb/CVE-2004-2207

@@ -1422,6 +1422,7 @@ group "default" {
     "icingaweb2-http-detect-mock",
     "icingaweb2-mock",
     "icy-phoenix-xss-mock",
+    "idc-sfx2100-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ident-service-mock",
@@ -16845,6 +16846,14 @@ target "icy-phoenix-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icy-phoenix-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "idc-sfx2100-mock" {
+  name       = "idc-sfx2100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idc-sfx2100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idc-sfx2100-mock:${variant}"]
 }
 
 target "idealbb-mock" {
