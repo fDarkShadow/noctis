@@ -1,0 +1,10 @@
+---
+- name: "frontaccounting-before-2-3rc3-xss — FrontAccounting multiple cross-site scripting vulnerabilities (versions before 2.3RC3)"
+  hosts: frontaccounting_before_2_3rc3_xss
+  gather_facts: false
+  vars:
+    cve_id: "frontaccounting-before-2-3rc3-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/frontaccounting/frontaccounting-before-2-3rc3-xss.yaml"
+  roles:
+    - common_docker

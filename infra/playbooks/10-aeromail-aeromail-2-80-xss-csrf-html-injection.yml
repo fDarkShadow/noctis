@@ -1,0 +1,10 @@
+---
+- name: "aeromail-2-80-xss-csrf-html-injection — AeroMail 2.80 cross-site scripting, HTML injection and cross-site request forgery vulnerabilities"
+  hosts: aeromail_2_80_xss_csrf_html_injection
+  gather_facts: false
+  vars:
+    cve_id: "aeromail-2-80-xss-csrf-html-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/aeromail/aeromail-2-80-xss-csrf-html-injection.yaml"
+  roles:
+    - common_docker

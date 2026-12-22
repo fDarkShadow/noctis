@@ -1,0 +1,95 @@
+# TinyWebGallery multiple cross-site scripting vulnerabilities, versions up to 1.8.2 (no CVE, BID 45025)
+#
+# Remote banner check (QoD 70): reads the version TinyWebGallery prints on its own gallery page ({dir}/, for the web root and
+# /twg, /tinywebgallery, /gallery): the "powered by TinyWebGallery <v>" label of the footer image. The version the product itself
+# announces is parsed and compared as a version tuple with 1.8.2, the last release known to be vulnerable. No attack request is sent.
+# A version the page does not announce (hidden, customised) gives no finding.
+#
+# The label format was read on a current TinyWebGallery 2.8 demo gallery ("powered&nbsp;by&nbsp;TinyWebGallery 2.8"); a 1.8.x
+# release was not available to confirm that older builds print it the same way.
+#
+# Ported from the OpenVAS/Greenbone NVT 2010/gb_tinywebgallery_45025.nasl (GPL-2.0-only), which compared a version stored by a
+# separate detection with 1.8.2; this feed reads the version itself.
+uid: 934e679f-8de6-48b6-a731-45895199a8fa
+name: "TinyWebGallery multiple cross-site scripting vulnerabilities (versions up to 1.8.2)"
+description: |
+  TinyWebGallery 1.8.2 and earlier fail to sanitize user-supplied input and are affected by multiple cross-site scripting
+  vulnerabilities. In the web root and in the /twg, /tinywebgallery and /gallery directories the test requests the gallery
+  page, reads the version of the "powered by TinyWebGallery" label and reports the installation when that version is 1.8.2 or
+  lower. Nothing is sent that could exploit the weakness.
+category: xss
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [tinywebgallery, gallery, xss, http, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/45025"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: dir
+      over: ["", "/twg", "/tinywebgallery", "/gallery"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)$", s);
+        if type_of(m) != "array" || m.len() < 2 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let b = "";
+      if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
+      let v = "";
+      let m = eregmatch("powered(?:&nbsp;| )by(?:&nbsp;| )TinyWebGallery(?:&nbsp;| )v?([0-9]+(?:\\.[0-9]+)+)", b);
+      if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
+      let cur = pv(v);
+      let vuln = cur.len() > 0 && cv(cur, pv("1.8.2")) <= 0;
+      #{ ok: v != "", vuln: vuln, version: v, path: dir }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "TinyWebGallery announces a version affected by multiple cross-site scripting vulnerabilities"
+        description: "The TinyWebGallery page announces version 1.8.2 or earlier, which does not sanitize user-supplied input and is affected by multiple cross-site scripting vulnerabilities."
+        remediation: "Upgrade TinyWebGallery to the latest release."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "TinyWebGallery page {{ver.path}}/ announces version {{ver.version}}"
+      stop: true

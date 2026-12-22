@@ -1,0 +1,10 @@
+---
+- name: "fisheye-before-2-3-7-xss — Atlassian FishEye multiple cross-site scripting vulnerabilities (versions before 2.3.7)"
+  hosts: fisheye_before_2_3_7_xss
+  gather_facts: false
+  vars:
+    cve_id: "fisheye-before-2-3-7-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atlassian-fisheye-crucible/fisheye-before-2-3-7-xss.yaml"
+  roles:
+    - common_docker
