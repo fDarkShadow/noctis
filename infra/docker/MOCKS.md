@@ -175,6 +175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adforest-mock
+- adforest/CVE-2026-1729
+
 ## adh-web-server-variable-cgi-mock
 - adh-web-server/adh-web-server-variable-cgi-config-disclosure
 
@@ -3483,6 +3486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## energine-mock
 - energine/CVE-2010-4185
+
+## enet-smart-home-mock
+- enet-smart-home/CVE-2026-26366
 
 ## enigma2-mock
 - enigma2/CVE-2012-1024
@@ -10050,6 +10056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invohost-mock
 - invohost/CVE-2010-1336
 
+## invoiceplane-23491-mock
+- invoiceplane/CVE-2026-23491
+
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
@@ -10952,6 +10961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## lightllm-mock
+- lightllm/CVE-2026-26220
+
 ## lightneasy-1937-mock
 - lightneasy/CVE-2009-1937
 
@@ -11359,6 +11371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageupsnet-telnet-mock
 - manageupsnet/manageupsnet-telnet-default-credentials
+
+## manga-image-translator-mock
+- manga-image-translator/CVE-2026-26215
 
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
