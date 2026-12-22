@@ -107,7 +107,7 @@ steps:
       finding:
         title: "TLS service supports ALPN or NPN protocol negotiation"
         description: "The ServerHello of the service carried an ALPN extension selecting an offered application protocol or an NPN extension listing the protocols it supports."
-        remediation: "No action needed. Disable the NPN extension and SPDY, which are obsolete, and prefer ALPN with HTTP/2."
+        remediation: "Disable the NPN extension and SPDY, which are obsolete, and prefer ALPN with HTTP/2."
         confidence_delta: 0.40
         qod: 70
         evidence: "ALPN protocols: {{acc.alpn}}; NPN protocols: {{acc.npn}} (port {{port}})"
