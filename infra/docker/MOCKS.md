@@ -11030,6 +11030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landesk-management-agent-detect-mock
 - landesk/landesk-management-agent-detect
 
+## langflow-10561-mock
+- langflow/CVE-2026-10561
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 - langflow/CVE-2026-21445
@@ -18433,6 +18436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weborf-mock
 - weborf/weborf-traversal
 
+## webp-server-go-53779-mock
+- webp-server-go/CVE-2026-53779
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
@@ -18644,6 +18650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-0740-mock
 - wordpress-ninja-forms-uploads/CVE-2026-0740
 
+## wordpress-11911-mock
+- wordpress-simple-file-list/CVE-2026-11911
+
 ## wordpress-1233-mock
 - wordpress-text-to-speech-tts/CVE-2026-1233
 
@@ -18691,6 +18700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
+
+## wordpress-6858-mock
+- wordpress-transbank-webpay/CVE-2026-6858
 
 ## wordpress-7241-mock
 - wordpress/CVE-2020-7241
