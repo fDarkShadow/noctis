@@ -9158,6 +9158,7 @@
   "webid/CVE-2014-5101.yaml": "5d3f19f0a434d6cb974ae1c3a8e8ac82c1a0b03775b28eddffdef165bdda92ea",
   "webid/getthumb-file-disclosure.yaml": "3528017251de567bb34aec5c9ade798010509f9c731b710c0f845fc1f038edf8",
   "webid/webid-active-auctions-lfi.yaml": "e7ad8e909580ef354b26878e9ba7d1361e0d16837f6155283c21bd4788ec3a8d",
+  "webid/webid-converter-code-injection.yaml": "9ece27594e49d8fe7abc0c9d4930a5b1c6daeff894bb358cc230149d9886e2f5",
   "webid/webid-loader-include-path-lfi.yaml": "04b89ab58f51244a070af197452ad39417cee372befc8331c05bcf00e2280d7c",
   "webid/webid-loader-js-file-disclosure.yaml": "c6d428b5d26a8868ec4f64594f79cb0743c916ad140c1c866ea877d77c69b596",
   "webid/webid-loader-js-path-traversal.yaml": "39798957fa4034e34b730a922e646aa183bce2d97bb0ec35719d6d1f1f97823b",
