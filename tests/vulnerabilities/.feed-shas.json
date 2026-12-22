@@ -2438,6 +2438,7 @@
   "general/svn-entries-exposed.yaml": "5ee35c67effaa832780de25a135c83f6f038e2b12f69412f0cde335fd1d134dc",
   "general/talkd-detect.yaml": "1e779fb433d9b449fc53807e09990257584c21240742bfdbcbc1c15037358199",
   "general/telnet-exposed.yaml": "bc0722293482944dbaa0128a165f4e725338e05eac09202a2c480f44e56f1667",
+  "general/tls-alpn-npn-detect.yaml": "e425d4810b32aacb7fa076edf348af75298022d49aa55b2a29ce78bb35657869",
   "general/tls-client-cert-required.yaml": "2b034794ea105370ffb4852e738ef9ae6f57c2359e5214939093a0e232d86550",
   "general/tls-crime.yaml": "81d9173792459edcd94088e9e18955751c9d2ee5b4f5c881639f01a5cd38ecb6",
   "general/tls-dh-weak-group.yaml": "fcb71149bce9ef48775c9d473e452eb417d26100662bf054a7a28f191d4872ce",

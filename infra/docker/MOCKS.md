@@ -17116,6 +17116,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/tls-fallback-scsv-detect
 
 ## tls-hello-probe-mock
+- general/tls-alpn-npn-detect
 - general/tls-sni-support
 - general/tls-version-detect
 

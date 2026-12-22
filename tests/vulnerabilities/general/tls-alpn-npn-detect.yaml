@@ -1,0 +1,113 @@
+# TLS ALPN / NPN protocol negotiation support — no CVE
+#
+# Detection (QoD 70, read-only): one TLS 1.2 ClientHello per candidate application protocol (h2, http/1.1, http/1.0,
+# spdy/3.1, spdy/3, spdy/2) carrying an ALPN extension with that single protocol and an empty NPN extension (0x3374).
+# The ServerHello of a server that supports ALPN echoes the selected protocol in extension 0x0010; the one of a server
+# that supports NPN lists its protocols in extension 0x3374. Both are reported in one finding. ALPN and NPN replies of a
+# TLS 1.3 server are encrypted (EncryptedExtensions) and so are not visible; nothing is sent after the ClientHello.
+#
+# Ported from OpenVAS/Greenbone NASL gb_tls_npn_alpn_detect.nasl (GPL-2.0-only). Deviation: the protocol versions are
+# not swept; one TLS 1.2 hello per protocol is used, which keeps the ALPN selection unambiguous.
+uid: 3911ceef-44f6-490a-a9eb-fa693992d7c0
+name: "TLS service supports ALPN or NPN protocol negotiation"
+description: |
+  Detects an HTTPS service that supports the TLS Application-Layer Protocol Negotiation (ALPN) or Next Protocol
+  Negotiation (NPN) extensions and lists the application protocols it advertises.
+
+  The test sends one TLS 1.2 ClientHello per candidate protocol (h2, http/1.1, http/1.0, spdy/3.1, spdy/3, spdy/2), each
+  with an ALPN extension naming that protocol and an empty NPN extension, and reads the ServerHello. A protocol echoed in
+  the ALPN extension and the protocols listed in the NPN extension are reported. No handshake is completed and nothing is
+  changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [tls, ssl, detection]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc7301"
+  - "OpenVAS/Greenbone NASL gb_tls_npn_alpn_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: {alpn: "", npn: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    tls: false
+    read_banner: false
+    port: "{{port}}"
+    send_hex: "{{ap.hex}}"
+    timeout_secs: 4
+    store_as: r
+    loop:
+      var: ap
+      over:
+          - {p: "h2", hex: "160301007c0100007803036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000031000a00080006001700180019000b00020100000d000e000c04010501060104030503060300100005000302683233740000"}
+          - {p: "http/1.1", hex: "16030100820100007e03036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000037000a00080006001700180019000b00020100000d000e000c0401050106010403050306030010000b000908687474702f312e3133740000"}
+          - {p: "http/1.0", hex: "16030100820100007e03036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000037000a00080006001700180019000b00020100000d000e000c0401050106010403050306030010000b000908687474702f312e3033740000"}
+          - {p: "spdy/3.1", hex: "16030100820100007e03036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000037000a00080006001700180019000b00020100000d000e000c0401050106010403050306030010000b000908737064792f332e3133740000"}
+          - {p: "spdy/3", hex: "16030100800100007c03036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000035000a00080006001700180019000b00020100000d000e000c04010501060104030503060300100009000706737064792f3333740000"}
+          - {p: "spdy/2", hex: "16030100800100007c03036e6f637469732d746c732d70726f62652d30313233343536373839616263646500001ec02fc030c02bc02c009c009d003c003d002f0035000ac013c014c027c02801000035000a00080006001700180019000b00020100000d000e000c04010501060104030503060300100009000706737064792f3233740000"}
+
+  - id: judge
+    action: script
+    store_as: acc
+    code: |
+      let h = if type_of(r.response_hex) == "string" { tolower(r.response_hex) } else { "" };
+      fn pname(hx) {
+        for k in ["h2", "http/1.1", "http/1.0", "spdy/3.1", "spdy/3", "spdy/2", "spdy/1", "h2c"] {
+          if hexstr(k) == hx { return k; }
+        }
+        "unknown-" + hx
+      }
+      let alpn = acc.alpn;
+      let npn = acc.npn;
+      if strlen(h) >= 94 && substr(h, 0, 1) == "16" && substr(h, 2, 3) == "03" && substr(h, 10, 11) == "02" {
+        let sid = u8(substr(h, 86, 87));
+        let p = (44 + sid) * 2;
+        if strlen(h) >= p + 10 {
+          let end = p + 10 + u16be(substr(h, p + 6, p + 9)) * 2;
+          let q = p + 10;
+          while q + 8 <= end && q + 8 <= strlen(h) {
+            let t = u16be(substr(h, q, q + 3));
+            let l = u16be(substr(h, q + 4, q + 7));
+            let d = substr(h, q + 8, q + 7 + l * 2);
+            if t == 0x0010 && l >= 4 && u8(substr(d, 4, 5)) * 2 + 6 <= strlen(d) {
+              let sel = if substr(d, 6, 5 + u8(substr(d, 4, 5)) * 2) == hexstr(ap.p) { ap.p } else { "" };
+              if sel != "" && stridx("," + alpn + ",", "," + sel + ",") < 0 { alpn = if alpn == "" { sel } else { alpn + "," + sel }; }
+            }
+            if t == 0x3374 && l > 0 && npn == "" {
+              let o = 0;
+              while o < strlen(d) {
+                let n = u8(substr(d, o, o + 1));
+                if n == 0 || o + 2 + n * 2 > strlen(d) { break; }
+                let nm = pname(substr(d, o + 2, o + 1 + n * 2));
+                npn = if npn == "" { nm } else { npn + "," + nm };
+                o += 2 + n * 2;
+              }
+            }
+            q += 8 + l * 2;
+          }
+        }
+      }
+      #{ alpn: alpn, npn: npn }
+
+  - id: report
+    action: match
+    source: acc.alpn
+    pattern: ".*"
+    condition: 'acc.alpn != "" || acc.npn != ""'
+    loop: {count: 1, var: once}
+    on_match:
+      finding:
+        title: "TLS service supports ALPN or NPN protocol negotiation"
+        description: "The ServerHello of the service carried an ALPN extension selecting an offered application protocol or an NPN extension listing the protocols it supports."
+        remediation: "No action needed. Disable the NPN extension and SPDY, which are obsolete, and prefer ALPN with HTTP/2."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "ALPN protocols: {{acc.alpn}}; NPN protocols: {{acc.npn}} (port {{port}})"
