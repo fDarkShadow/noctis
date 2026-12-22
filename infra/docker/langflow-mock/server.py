@@ -20,6 +20,11 @@ ARITH_RE = re.compile(r"raise Exception\('NOCTIS'\+str\((\d+)\+(\d+)\)\)")
 
 
 
+# Release reported by /api/v1/version: 1.6.0 (vuln) or 1.9.0 (patched).
+VERSION = "1.6.0" if VULN_MODE else "1.9.0"
+BUILD_PUBLIC_RE = re.compile(r"^/api/v1/build_public_tmp/[0-9a-f-]{36}/flow$")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -40,6 +45,19 @@ class Handler(BaseHTTPRequestHandler):
         body = self._read_body()
         if MODE == "passwd":
             self._send(200, HONEYPOT_BODY, "text/plain")
+        elif BUILD_PUBLIC_RE.match(self.path):
+            try:
+                data = json.loads(body).get("data")
+            except (ValueError, AttributeError):
+                data = None
+            if VULN_MODE and data is not None and not isinstance(data, dict):
+                # < 1.9.0 declares "data": FastAPI validates it before the handler.
+                self._send(422, json.dumps({"detail": [{
+                    "type": "model_attributes_type", "loc": ["body", "data"],
+                    "msg": "Input should be a valid dictionary or object to extract fields from",
+                    "input": data}]}))
+            else:
+                self._send(403, '{"detail":"Flow is not public"}')
         elif self.path == "/api/v1/validate/code":
             if VULN_MODE:
                 try:
@@ -59,6 +77,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if MODE == "passwd":
             self._send(200, HONEYPOT_BODY, "text/plain")
+        elif self.path == "/api/v1/version":
+            self._send(200, json.dumps({"version": VERSION, "main_version": VERSION,
+                                        "package": "Langflow"}, separators=(",", ":")))
+        elif self.path.startswith("/api/v1/monitor/transactions?"):
+            if VULN_MODE and os.environ.get("LANGFLOW_PLAIN_LIST") == "1":
+                self._send(200, "[]")  # 1.0 / 1.1: unpaginated list
+            elif VULN_MODE:
+                self._send(200, '{"items":[],"total":0,"page":1,"size":50,"pages":0}')
+            else:
+                self._send(403, '{"detail":"No authentication credentials provided"}')
         else:
             self._send(404, '{"detail": "Not Found"}')
 
