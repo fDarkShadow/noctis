@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Pixa Bank agence-ajax.php mock — CVE-2026-49491.
 
-PIXA_MODE: vuln (quoted rib, 3 columns), patched (bound parameter), echo (another app printing the request back).
+PIXA_MODE: vuln (quoted rib, 3 columns), patched (bound parameter), echo (another app printing the request back),
+catchall (every path answers 200).
 """
 import os
 import re
@@ -32,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
         rib = parse_qs(self.rfile.read(n).decode()).get("rib", [""])[0]
+        if MODE == "catchall":
+            return self._send(200, "<html>Sign in</html>")
         if self.path != "/agence-ajax.php":
             return self._send(404, "Not found")
         if MODE == "echo":
