@@ -1,0 +1,145 @@
+# Backup copies of the site's own server-side scripts served as source code
+# (issue #5317, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT 2020/gb_http_backup_file_scan_reliable_reporting.nasl
+# (GPL-2.0-only), which reports the "reliable" hits of gb_http_backup_file_scan.nasl:
+# backup names of the files its web mirror found, whose reply matches a pattern of the
+# file's content. Here the files come from the scan's crawl, the backup names are the
+# eleven extensions of general/http-php-backup-files.yaml plus the extension replaced by
+# .bak / .old, and the pattern is the script's source code (an open tag such as <?php or
+# <%, or a #! line), which the original script never sends when it runs.
+# The NVT's CVSS 5.0 has no CVE behind it, so there is no cvss: field.
+uid: 04f084eb-6eb3-4da9-945b-4fd185e49cb9
+name: "Backup copies of crawled server-side scripts expose source code"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the
+  scan's crawl limits) and takes up to 15 server-side scripts it links to or
+  posts forms to (.php, .asp, .aspx, .jsp, .cfm, .cgi, .pl, .py, .rb, .inc…).
+  Each is requested with 13 backup names: the extensions .backup, .bak, .copy,
+  .bkp, .old, .orig, .temp, .tmp, ~, .swp and .save appended, and the
+  extension replaced by .bak and .old (search.php.bak, search.bak). A name is
+  reported when it answers 200 with the script's source code (a PHP, ASP, JSP
+  or ColdFusion open tag, or a #! interpreter line at the start), which the web
+  server normally runs instead of sending, while a random missing name does
+  not answer that way. The source often holds database credentials and keys.
+  The file content is not copied into the finding.
+category: exposure
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [http, crawler, information-disclosure, backup-files, source-code]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5317
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".php.bak",
+         src: `(?i)\A[\s\x{FEFF}]*(<\?(php|=)|<%[@=!]?|<jsp:|<cf(set|query|if|component|include|function)\b|#!/)` }
+    store_as: sc
+
+  # Control: a server answering a missing backup name with source-like content
+  # (an echo or a catch-all page that starts with "<%") proves nothing.
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: ctl
+
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: ""
+
+  - id: reset
+    action: set_var
+    var_name: resp
+    var_value: ""
+    loop:
+      # One item per (script, backup name); `last` lets the report run once.
+      over_expr: |
+        let out = [];
+        let ctl_ok = type_of(ctl) == "map" && type_of(ctl.body) == "string" && !ereg(sc.src, ctl.body);
+        if !ctl_ok { return out; }
+        let seen = #{};
+        let files = [];
+        let cands = [];
+        for p in crawl.pages { if p.status == 200 { cands.push(p.path); } }
+        for e in crawl.endpoints { cands.push(e.path); }
+        for raw in cands {
+          let p = split(raw, "?")[0];
+          if p in seen || !ereg(`(?i)/[^/]+\.(php[0-9]?|phtml|inc|asp|aspx|ascx|asmx|jsp|jspx|cfm|cfc|cgi|pl|py|rb)$`, p) { continue; }
+          seen[p] = true;
+          files.push(p);
+          if files.len() >= 15 { break; }
+        }
+        for p in files {
+          let dir = ereg_replace(`[^/]*$`, "", p);
+          let base = substr(p, dir.len());
+          let stem = ereg_replace(`\.[^.]*$`, "", base);
+          for s in [".backup", ".bak", ".copy", ".bkp", ".old", ".orig", ".temp", ".tmp", "~", ".swp", ".save"] {
+            out.push(#{ file: p, url: p + s });
+          }
+          out.push(#{ file: p, url: dir + stem + ".bak" });
+          out.push(#{ file: p, url: dir + stem + ".old" });
+        }
+        if out.len() > 0 { out[out.len() - 1].last = true; }
+        out
+      var: item
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: resp
+
+  - id: collect
+    action: script
+    code: |
+      let n = if type_of(acc) == "map" { acc.count } else { 0 };
+      let list = if type_of(acc) == "map" { acc.list } else { "" };
+      if type_of(resp) == "map" && resp.status == 200 && type_of(resp.body) == "string"
+        && ereg(sc.src, resp.body) {
+        n += 1;
+        list += item.url + " (backup of " + item.file + ")\n";
+      }
+      #{ count: n, list: list, done: "last" in item }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "acc.done && acc.count > 0"
+    source: acc.list
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Backup copies of server-side scripts served as source code"
+        description: >-
+          Backup copies of scripts of the web site are served as plain text:
+          the web server does not run them (the extension is unknown to it), so
+          anyone can read the script's source code, often including database
+          credentials, keys and internal paths.
+        remediation: >-
+          Delete the listed backup files from the web root, keep backups
+          outside it, and deny access to backup extensions (.bak, .old, ~, .swp…)
+          in the web server configuration. Change any credential or key found in
+          the exposed source.
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Backup files answering with source code ({{acc.count}}):\n{{acc.list}}"
