@@ -1298,6 +1298,7 @@ group "default" {
     "greymatter-2816-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "guardian-language-system-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
@@ -2575,6 +2576,7 @@ group "default" {
     "p1-wimax-modem-login-mock",
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
+    "pacsgear-mock",
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
@@ -15873,6 +15875,15 @@ target "gscripts-dns-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "guardian-language-system-mock" {
+  name       = "guardian-language-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guardian-language-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guardian-language-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "guppy-2853-mock" {
   name       = "guppy-2853-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27266,6 +27277,14 @@ target "packeteer-version-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/packeteer-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pacsgear-mock" {
+  name       = "pacsgear-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pacsgear-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pacsgear-mock:${variant}"]
 }
 
 target "page-layout-builder-1000141-mock" {

@@ -4490,6 +4490,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## guardian-language-system-mock
+- guardian-language-system/CVE-2026-34099
+- guardian-language-system/CVE-2026-34106
+- guardian-language-system/CVE-2026-34107
+
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
 
@@ -14585,6 +14590,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## packeteer-version-mock
 - packeteer/packeteer-web-version
+
+## pacsgear-mock
+- pacsgear-mediawriter/CVE-2026-58127
+- pacsgear-pacs-scan/CVE-2026-58126
 
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
