@@ -1529,7 +1529,7 @@
   "dahua/dahua-config-disclosure-pass-the-hash.yaml": "dd9c5f2bf75dc86008de7b546bed2b6c62270560b746e1301d0116c0ef9cb402",
   "dahua/dahua-default-credentials.yaml": "6835a39081711b45213da64285ab75e59eb6a13f9d51f33bfd3e1d7749ac95ff",
   "dahua/dahua-web-service-detect.yaml": "3ab5eebebe0283e194921b585f440d91755486f07b0e7ffa94f465347a004665",
-  "dalfox/CVE-2026-45088.yaml": "2a7c0ebaba20db577c2edc3af31aa33170bf638330dd00729662bddc1ff79da5",
+  "dalfox/CVE-2026-45088.yaml": "670de0d8a47d98a582d6ad3667905d5d4cc5bb8cefea5ac26f6d769057f0abcc",
   "dalim-es/dalim-es-password-jsp-file-read.yaml": "8c84b56971fda35e605fe4d4063fe617b62e60638805f68ee20602d81d579021",
   "daloradius/daloradius-dologin-reflected-xss.yaml": "d71ce60c664d0fc0075a32c9f1fa5cdc82caa018f016aaa9da41d0c058733d0e",
   "dameware/dameware-mini-remote-control-os-disclosure.yaml": "43faf8b8ba14993f4c52183b9e0ab18aa20a5575bbe620675c078a1799c8d56f",
