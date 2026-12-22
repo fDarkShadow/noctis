@@ -8538,6 +8538,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-7/CVE-2020-35489
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
+- wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
@@ -8653,6 +8654,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
+- wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
@@ -8791,6 +8793,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2022-30533
 - wordpress-modern-events-calendar-lite/CVE-2023-1400
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
+- wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
 - wordpress-mw-wp-form/CVE-2026-4347
@@ -8859,6 +8862,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
+- wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
 - wordpress-pagelayer/CVE-2020-35947
@@ -9188,6 +9192,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-content-copy-protector/CVE-2021-24188
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
+- wordpress-wp-data-access/CVE-2026-42665
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-duplicate-page/CVE-2022-2093
@@ -18688,6 +18693,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
+
+## wordpress-lot57-mock
+- wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
+- wordpress-motive-commerce-search/CVE-2026-42664
+- wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
