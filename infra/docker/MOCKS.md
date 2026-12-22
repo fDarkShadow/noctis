@@ -18924,6 +18924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
+## xerox-printer-http-detect-mock
+- xerox-printer/xerox-printer-http-detect
+
 ## xerver-3562-mock
 - xerver/CVE-2009-3562
 

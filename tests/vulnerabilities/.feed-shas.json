@@ -10683,6 +10683,7 @@
   "xenforo/xenforo-detect.yaml": "058653fab02dd240a06e15032014b2cb23c5abc768675fac00193e360b23cdff",
   "xenon/viewstory-id-sqli.yaml": "9058047f10caa6c526d4c2e4fe85b4c0c62f889e588aa9c4aa52bb98792d1a5a",
   "xerox-docushare/CVE-2014-3138.yaml": "48e1159fb8d24024247d641dd496bfe7b08e8bddc0c64ae0a428fabbce0c2239",
+  "xerox-printer/xerox-printer-http-detect.yaml": "c2c22006d799bf4574fe0638ae87356c57acf52dceea522828e83c83fe06b227",
   "xerver/CVE-2009-3544.yaml": "3abb9d413f08381bdfdd2a1d2ffdec7340fb1996bd76dfac20a71221a0e6d2e7",
   "xerver/CVE-2009-3561.yaml": "ccdfe4fd2ea7c0721883b5c08628207df88ab84d521443ede95f06f2e4b5314a",
   "xerver/CVE-2009-3562.yaml": "77c04a11fb916b3d2b28fdb4983791f8a681b7faa2e69332f3b59a262766cc88",

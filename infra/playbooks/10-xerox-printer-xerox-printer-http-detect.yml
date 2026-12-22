@@ -1,0 +1,10 @@
+---
+- name: "xerox-printer-http-detect — Xerox printer web interface detected"
+  hosts: xeroxprn_detect
+  gather_facts: false
+  vars:
+    cve_id: "xerox-printer-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xerox-printer/xerox-printer-http-detect.yaml"
+  roles:
+    - common_docker
