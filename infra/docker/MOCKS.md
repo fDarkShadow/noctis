@@ -1558,6 +1558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bscw-mock
 - bscw/CVE-2014-2301
 
+## budibase-mock
+- budibase/CVE-2026-35216
+
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
 
@@ -1937,6 +1940,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
+
+## cisco-sdwan-mock
+- cisco-sdwan/CVE-2026-20127
+- cisco-sdwan/CVE-2026-20182
 
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
@@ -2411,6 +2418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
+
+## cpp-http-server-mock
+- cpp-http-server/CVE-2026-24469
 
 ## cradlepoint-detect-mock
 - cradlepoint/cradlepoint-router-detect
@@ -17230,6 +17240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## timthumb-mock
 - wordpress/CVE-2014-4663
 
+## tinacms-mock
+- tinacms/CVE-2026-33949
+
 ## tine-jama-xss-mock
 - tine/tine-jama-download-xss
 
@@ -18252,6 +18265,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## weknora-mock
+- weknora/CVE-2026-30860
+- weknora/CVE-2026-30861
+
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
 
@@ -18387,6 +18404,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
+
+## wordpress-0740-mock
+- wordpress-ninja-forms-uploads/CVE-2026-0740
+
+## wordpress-1233-mock
+- wordpress-text-to-speech-tts/CVE-2026-1233
 
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
@@ -19391,6 +19414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zikula-mock
 - zikula/CVE-2016-9835
+
+## zimaos-mock
+- zimaos/CVE-2026-28798
 
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
