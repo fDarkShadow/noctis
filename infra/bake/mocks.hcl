@@ -201,6 +201,7 @@ group "default" {
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
+    "artemis-mock",
     "artica-mailattach-mock",
     "articlefr-mock",
     "articlesetup-mock",
@@ -1235,6 +1236,7 @@ group "default" {
     "goollery-2246-mock",
     "gosmart-mock",
     "gpt4free-mcp-mock",
+    "gradio-mock",
     "grafana-26148-mock",
     "grafana-mock",
     "grandstream-gxp-http-detect-mock",
@@ -3773,6 +3775,7 @@ group "default" {
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
+    "windmill-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "wing-ftp-web-detect-mock",
@@ -3957,6 +3960,7 @@ group "default" {
     "wp-recommend-7276-mock",
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
+    "wp-responsive-images-mock",
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
@@ -5933,6 +5937,14 @@ target "arsc-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "artemis-mock" {
+  name       = "artemis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artemis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artemis-mock:${variant}"]
 }
 
 target "artica-mailattach-mock" {
@@ -15170,6 +15182,15 @@ target "gpt4free-mcp-mock" {
   context    = "../docker/gpt4free-mcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gpt4free-mcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gradio-mock" {
+  name       = "gradio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gradio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gradio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37818,6 +37839,15 @@ target "wincc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "windmill-mock" {
+  name       = "windmill-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/windmill-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/windmill-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "windows-ce-telnet-mock" {
   name       = "windows-ce-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39469,6 +39499,15 @@ target "wp-related-posts-exit-popup-mock" {
   context    = "../docker/wp-related-posts-exit-popup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-related-posts-exit-popup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-responsive-images-mock" {
+  name       = "wp-responsive-images-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-responsive-images-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-responsive-images-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
