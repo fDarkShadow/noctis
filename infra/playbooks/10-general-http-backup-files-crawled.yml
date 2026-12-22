@@ -1,0 +1,10 @@
+---
+- name: "http-backup-files-crawled — backup copies of crawled scripts served as source"
+  hosts: http_backup_files_crawled
+  gather_facts: false
+  vars:
+    cve_id: "http-backup-files-crawled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-backup-files-crawled.yaml"
+  roles:
+    - common_docker
