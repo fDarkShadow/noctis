@@ -2333,7 +2333,7 @@
   "general/exposed-paths.yaml": "0f174e64569838f37c4969eb74bdec0e0e2f97a48d438e14b49211f1d358d6ba",
   "general/fake-identd.yaml": "2b7f59dd4a347f75b18fc2e568cc8afbbdddfed726200a5aedf515aa86429b17",
   "general/famd-service.yaml": "2f5655201c1b4e9ec7c5f8264382eb3e714864cd706209b14ab5aa42a76506db",
-  "general/favicon-fingerprint.yaml": "16bd44a20adfb5bfd584ae0ca14c398480e8b461004b5a4858cc4ca4d0d0f3f0",
+  "general/favicon-fingerprint.yaml": "735e030820283af5592cfbaab63045d10592183d2c507e6ef13c0e19a926a718",
   "general/finger-exposed.yaml": "9b920ba8a36081ca8c954971c489b97b04cca4a1acc0a5a0e146d9e761b5a604",
   "general/fins-tcp-detect.yaml": "799127fba7e470bce5655bb26efac3ca53fe8ca5f57d7d2a811c95fab1b3ecaf",
   "general/fins-udp-detect.yaml": "3e4aa3de071fe0109004890e9df4ede24c08fc4308eb5b70ce1a0c9f7433d3a1",
