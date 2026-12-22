@@ -1676,6 +1676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-mf-access-bypass-mock
 - canon/CVE-2018-11711
 
+## canon-printer-http-detect-mock
+- canon/canon-printer-http-detect
+
 ## carel-pcoweb-http-user-mock
 - carel-pcoweb/http-user-no-password
 
@@ -3707,6 +3710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastcgi-echo-xss-mock
 - fastcgi-samples/fastcgi-echo-xss
+
+## favicon-fingerprint-mock
+- general/favicon-fingerprint
 
 ## fckeditor-connectors-mock
 - fckeditor/fckeditor-connector-exposed
@@ -10991,6 +10997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-tmunblock-mock
 - linksys/linksys-tmunblock-ttcp-rce
 
+## linksys-unsecured-enable-mock
+- linksys/linksys-unsecured-enable-cgi
+
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 
@@ -16073,6 +16082,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-form-mock
 - simple-form/simple-form-mail-relaying
+- simple-form/simple-form-subject-mail-relaying
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
@@ -16717,6 +16727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
+
+## sunway-forcecontrol-mock
+- sunway-forcecontrol/sunway-forcecontrol-netserver-dos
 
 ## supermicro-ipmi-psblock-mock
 - supermicro-ipmi/plaintext-password-disclosure
@@ -17896,7 +17909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - web-at-all/web-at-all-404-url-xss
 
 ## web-crawl-mock
+- general/cern-httpd-access-control-bypass
 - general/coinhive-js-miner
+- general/compromised-webapp-skimmer
 - general/web-mirroring
 
 ## web-file-browser-4831-mock

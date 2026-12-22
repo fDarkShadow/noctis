@@ -429,6 +429,7 @@ group "default" {
     "canon-camera-default-credentials-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
+    "canon-printer-http-detect-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -1059,6 +1060,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
+    "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
@@ -1811,6 +1813,7 @@ group "default" {
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
     "linksys-tmunblock-mock",
+    "linksys-unsecured-enable-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
     "listserv-showtpl-mock",
@@ -3278,6 +3281,7 @@ group "default" {
     "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
+    "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
@@ -7964,6 +7968,15 @@ target "canon-mf-access-bypass-mock" {
   context    = "../docker/canon-mf-access-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-mf-access-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-printer-http-detect-mock" {
+  name       = "canon-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13588,6 +13601,15 @@ target "fastcgi-echo-xss-mock" {
   context    = "../docker/fastcgi-echo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastcgi-echo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "favicon-fingerprint-mock" {
+  name       = "favicon-fingerprint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/favicon-fingerprint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/favicon-fingerprint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20297,6 +20319,15 @@ target "linksys-tmunblock-mock" {
   context    = "../docker/linksys-tmunblock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-tmunblock-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-unsecured-enable-mock" {
+  name       = "linksys-unsecured-enable-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-unsecured-enable-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-unsecured-enable-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33377,6 +33408,14 @@ target "sunsolve-cd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunsolve-cd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunway-forcecontrol-mock" {
+  name       = "sunway-forcecontrol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunway-forcecontrol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunway-forcecontrol-mock:${variant}"]
 }
 
 target "supermicro-ipmi-psblock-mock" {

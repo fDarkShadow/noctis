@@ -1,0 +1,138 @@
+# Canon printer web interface detected (no CVE)
+#
+# The embedded web server of Canon printers and multifunction devices (Remote UI) names the product on its start pages.
+#
+# Detection (QoD 70, read-only): GET /, /index.html, /portal_top.html, /login.html (first page that matches wins) must answer HTTP 200 with the
+# product markers listed in the feed. Control: a random absent path must not carry the brand marker (a server
+# answering every path with the page is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_canon_printer_http_detect.nasl (GPL-2.0-only): the per-model page table of the NVT is
+# replaced by the public start-page fingerprints above, the model and firmware extraction is not applied, and an
+# absent-path control request is added.
+uid: a8702ab3-6050-482d-a298-65711d983327
+name: "Canon printer web interface detected"
+description: |
+  Detects the embedded web interface of a Canon printer or multifunction device.
+
+  This check requests the start pages of the web interface (/, /index.html, /portal_top.html, /login.html) and reports the product when one of them answers HTTP 200 and carries the Canon Remote UI markers, unless a request for a random absent path gets the same brand content. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["canon", "printer", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: init-p3
+    action: set_var
+    var_name: p3
+    var_value: {status: 0, body: ""}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/index.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/portal_top.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p2
+
+  - id: probe3
+    action: http_request
+    method: GET
+    path: "/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p3
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b0 = if type_of(p0.body) == "string" { tolower(p0.body) } else { "" };
+      let b1 = if type_of(p1.body) == "string" { tolower(p1.body) } else { "" };
+      let b2 = if type_of(p2.body) == "string" { tolower(p2.body) } else { "" };
+      let b3 = if type_of(p3.body) == "string" { tolower(p3.body) } else { "" };
+      let cb = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      let m0 = (p0.status == 200) && (b0.contains("canon")) && b0.contains("remote ui");
+      let m1 = (p1.status == 200) && (b1.contains("canon")) && b1.contains("remote ui");
+      let m2 = (p2.status == 200) && (b2.contains("canon")) && b2.contains("remote ui");
+      let m3 = (p3.status == 200) && (b3.contains("canon")) && b3.contains("remote ui");
+      let ctl_hit = (ctl.status == 200) && (cb.contains("canon"));
+      #{ ok: (m0 || m1 || m2 || m3) && ctl.status > 0 && !ctl_hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Canon printer web interface detected"
+        description: "A page of the device names Canon Remote UI and a random absent path does not: the printer web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "One of /, /index.html, /portal_top.html, /login.html returned HTTP 200 naming Canon Remote UI; a random absent path did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "cern-httpd-access-control-bypass — protected path served through // or /./"
+  hosts: cern_httpd_access_control_bypass
+  gather_facts: false
+  vars:
+    cve_id: "cern-httpd-access-control-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/cern-httpd-access-control-bypass.yaml"
+  roles:
+    - common_docker

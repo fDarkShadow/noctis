@@ -1,0 +1,10 @@
+---
+- name: "canon-printer-http-detect — Canon printer web interface detected"
+  hosts: canonprn_detect
+  gather_facts: false
+  vars:
+    cve_id: "canon-printer-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/canon/canon-printer-http-detect.yaml"
+  roles:
+    - common_docker
