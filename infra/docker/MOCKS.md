@@ -1322,6 +1322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 
+## beifong-mock
+- beifong/CVE-2026-29871
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
@@ -1564,6 +1567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bscw-mock
 - bscw/CVE-2014-2301
+
+## budibase-mock
+- budibase/CVE-2026-35216
 
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
@@ -1944,6 +1950,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
+
+## cisco-sdwan-mock
+- cisco-sdwan/CVE-2026-20127
+- cisco-sdwan/CVE-2026-20182
 
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
@@ -2418,6 +2428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
+
+## cpp-http-server-mock
+- cpp-http-server/CVE-2026-24469
 
 ## cradlepoint-detect-mock
 - cradlepoint/cradlepoint-router-detect
@@ -3836,6 +3849,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filemaker-tcp-detect-mock
 - filemaker/filemaker-tcp-detect
 
+## filerise-mock
+- filerise/CVE-2026-25231
+- filerise/CVE-2026-33072
+
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
@@ -4091,6 +4108,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
+
+## fuxa-mock
+- fuxa/CVE-2026-25893
+- fuxa/CVE-2026-25894
+- fuxa/CVE-2026-25895
+- fuxa/CVE-2026-25938
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
@@ -4971,6 +4994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- flowise/CVE-2026-30821
+- flowise/CVE-2026-41268
+- flowise/CVE-2026-41273
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -8071,6 +8097,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-27372
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
+- spip/CVE-2026-22205
 - splunk/CVE-2014-8302
 - splunk/CVE-2014-8303
 - splunk/CVE-2015-7604
@@ -11562,6 +11589,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
+
+## metinfo-mock
+- metinfo/CVE-2026-29014
 
 ## micollab-mock
 - micollab/CVE-2024-41713
@@ -16627,6 +16657,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## spip-plugins-mock
+- spip/CVE-2026-27743
+- spip/CVE-2026-27744
+
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
@@ -17169,6 +17203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect
 
+## thingino-mock
+- thingino/CVE-2026-26213
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -17231,6 +17268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## timthumb-mock
 - wordpress/CVE-2014-4663
+
+## tinacms-mock
+- tinacms/CVE-2026-33949
 
 ## tine-jama-xss-mock
 - tine/tine-jama-download-xss
@@ -18254,6 +18294,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## weknora-mock
+- weknora/CVE-2026-30860
+- weknora/CVE-2026-30861
+
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
 
@@ -18389,6 +18433,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
+
+## wordpress-0740-mock
+- wordpress-ninja-forms-uploads/CVE-2026-0740
+
+## wordpress-1233-mock
+- wordpress-text-to-speech-tts/CVE-2026-1233
 
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
@@ -18530,6 +18580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
+
+## wordpress-ipaymu-mock
+- wordpress-ipaymu-for-woocommerce/CVE-2026-0656
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
@@ -19393,6 +19446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zikula-mock
 - zikula/CVE-2016-9835
+
+## zimaos-mock
+- zimaos/CVE-2026-28798
 
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
