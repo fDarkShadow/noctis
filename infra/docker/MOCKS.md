@@ -17896,6 +17896,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - web-at-all/web-at-all-404-url-xss
 
 ## web-crawl-mock
+- general/cern-httpd-access-control-bypass
 - general/coinhive-js-miner
 - general/compromised-webapp-skimmer
 - general/web-mirroring

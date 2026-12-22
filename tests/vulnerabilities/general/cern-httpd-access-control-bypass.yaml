@@ -1,0 +1,204 @@
+# Access control bypass on protected paths with "//" or "/./" (issue #5339, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT pre2008/cern_httpd_access_ctrl.nasl (GPL-2.0-only):
+# for every path the web mirror saw answer 401/403, it requests the path with its leading
+# "/" replaced by "//" and "/./", then with its last "/" replaced the same way, and reports
+# the variants that answer 200 (unless that 200 is the site's not-found page).
+# Added guards: the original path is requested again the same raw way and must still
+# answer 401/403, each spelling must give a non-200 for a random missing path, and a
+# 200 holding a password field (a login page) is ignored. One finding per path.
+# Nextcloud / ownCloud /remote.php is skipped, as in the original check. CERN httpd
+# matched its protection rules on the raw URL, so /secret was protected and //secret
+# was not. The NVT's CVSS 5.0 has no CVE behind it, so there is no cvss: field.
+# Raw tcp_connect requests: reqwest would normalise "//" and "/./" away.
+uid: f929bf69-7a04-4a8f-8285-ce1778b7f2a1
+name: "Web server access control bypass with // or /./ in the path"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the
+  scan's crawl limits) and takes up to 25 paths that answered 401 or 403. Each
+  is requested again, unauthenticated, with its first "/" written as "//" or
+  "/./", then with its last "/" written the same way (/members/ becomes
+  //members/, /./members/, /members// and /members/./), next to the original
+  path sent the same way, which must still answer 401 or 403. A variant that
+  answers 200 is reported when the same spelling of a random missing path does
+  not answer 200 and the reply is not a login form: the server likely applies
+  its access rules to the raw URL and serves the protected content through an
+  equivalent path, as old CERN httpd did. Nextcloud and ownCloud remote.php,
+  which answer 200 on purpose, are skipped.
+category: exposure
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [http, crawler, access-control, auth-bypass, cern-httpd, web-server]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5339
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  # Soft-404 guards, one per spelling: a spelling that answers 200 for a missing
+  # path (a catch-all route, "//x" parsed as the home page) proves nothing.
+  - id: base-dslash
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET //noctis-missing-{{oob_token}}/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: b0
+  - id: base-dot
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET /./noctis-missing-{{oob_token}}/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: b1
+  - id: base-tail-dslash
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET /noctis-missing-{{oob_token}}// HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: b2
+  - id: base-tail-dot
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET /noctis-missing-{{oob_token}}/./ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: b3
+
+  - id: spellings
+    action: script
+    code: |
+      let ok = [];
+      for b in [b0, b1, b2, b3] {
+        ok.push(type_of(b) == "map" && type_of(b.banner) == "string"
+          && ereg(`^HTTP/[0-9.]+ +[0-9]{3}`, b.banner) && !ereg(`^HTTP/[0-9.]+ +200 `, b.banner));
+      }
+      ok
+    store_as: spell_ok
+
+  # One iteration per protected path; the replies of the previous path are reset
+  # first so that a request that gets no reply never reuses an older answer.
+  - id: reset-ctl
+    action: set_var
+    var_name: ctl
+    var_value: ""
+    loop:
+      over_expr: |
+        let seen = #{};
+        let out = [];
+        let cands = [];
+        for d in crawl.dirs { if d.status == 401 || d.status == 403 { cands.push(d.path); } }
+        for p in crawl.pages { if p.status == 401 || p.status == 403 { cands.push(p.path); } }
+        for raw in cands {
+          let path = split(raw, "?")[0];
+          if !path.starts_with("/") || path == "/" || path.contains("/remote.php") || path in seen { continue; }
+          if seen.len() >= 25 { break; }
+          seen[path] = true;
+          let rest = substr(path, 1);
+          let vs = ["//" + rest, "/./" + rest, ereg_replace(`^(.+)/`, "${1}//", path), ereg_replace(`^(.+)/`, "${1}/./", path)];
+          for i in 0..4 { if vs[i] == path || !spell_ok[i] { vs[i] = ""; } }
+          if vs.filter(|x| x != "").len() > 0 {
+            out.push(#{ orig: path, u0: vs[0], u1: vs[1], u2: vs[2], u3: vs[3] });
+          }
+        }
+        out
+      var: v
+  - id: reset-r0
+    action: set_var
+    var_name: r0
+    var_value: ""
+  - id: reset-r1
+    action: set_var
+    var_name: r1
+    var_value: ""
+  - id: reset-r2
+    action: set_var
+    var_name: r2
+    var_value: ""
+  - id: reset-r3
+    action: set_var
+    var_name: r3
+    var_value: ""
+
+  # The original path, sent the same raw way as the variants: still protected?
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET {{v.orig}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: variant-dslash
+    action: tcp_connect
+    condition: "v.u0 != \"\" && type_of(ctl) == \"map\" && type_of(ctl.banner) == \"string\" && ereg(`^HTTP/[0-9.]+ +40[13]`, ctl.banner)"
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET {{v.u0}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: r0
+  - id: variant-dot
+    action: tcp_connect
+    condition: "v.u1 != \"\" && type_of(ctl) == \"map\" && type_of(ctl.banner) == \"string\" && ereg(`^HTTP/[0-9.]+ +40[13]`, ctl.banner)"
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET {{v.u1}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: r1
+  - id: variant-tail-dslash
+    action: tcp_connect
+    condition: "v.u2 != \"\" && type_of(ctl) == \"map\" && type_of(ctl.banner) == \"string\" && ereg(`^HTTP/[0-9.]+ +40[13]`, ctl.banner)"
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET {{v.u2}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: r2
+  - id: variant-tail-dot
+    action: tcp_connect
+    condition: "v.u3 != \"\" && type_of(ctl) == \"map\" && type_of(ctl.banner) == \"string\" && ereg(`^HTTP/[0-9.]+ +40[13]`, ctl.banner)"
+    port: "{{port}}"
+    timeout_secs: 5
+    send: "GET {{v.u3}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: r3
+
+  - id: collect
+    action: script
+    code: |
+      let n = 0;
+      let urls = "";
+      let first = "";
+      let rs = [r0, r1, r2, r3];
+      let us = [v.u0, v.u1, v.u2, v.u3];
+      for i in 0..4 {
+        let r = rs[i];
+        if type_of(r) == "map" && type_of(r.banner) == "string"
+          && ereg(`^HTTP/[0-9.]+ +200 `, r.banner)
+          && !ereg(`(?i)<input[^>]+type\s*=\s*["']?password`, r.banner) {
+          if n == 0 { first = r.banner; } else { urls += ", "; }
+          urls += us[i];
+          n += 1;
+        }
+      }
+      #{ count: n, urls: urls, first: first }
+    store_as: hit
+
+  - id: report
+    action: match
+    condition: "hit.count > 0"
+    source: hit.first
+    pattern: "^HTTP/[0-9]\\.[0-9] +200 "
+    on_match:
+      finding:
+        title: "Protected path {{v.orig}} served through an equivalent URL"
+        description: >-
+          A path that answers 401 or 403 is served without authentication when
+          the same path is written with a doubled slash or a "/./" segment. The
+          server likely checks its access rules against the raw URL instead of
+          the normalised path, so anyone can read the protected content.
+        remediation: >-
+          Upgrade or replace the web server, or normalise the request path (merge
+          repeated slashes, remove "." segments) before access rules are
+          checked, and write the rules on directories so that every spelling of
+          the path is covered.
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{v.orig}} answers 401/403; answering 200: {{hit.urls}}\n{{hit.first}}"

@@ -10,6 +10,9 @@ AuthedMine (opt-in) page and a page that only names the services in its text.
 WEBCRAWL_MODE=skimmer: the vuln site, plus a checkout page loading a published
 card-skimmer script (magentocore.net) and a page that only names skimmer
 domains in its text.
+WEBCRAWL_MODE=cern: the vuln site, but its 401 /members/ area is served without
+authentication when the path is written /./members/ (access rules matched on the
+raw URL, as CERN httpd did; http.server itself folds a leading "//" to "/").
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -18,7 +21,7 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WEBCRAWL_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "coinhive", "skimmer")
+VULN_MODE = MODE in ("vuln", "coinhive", "skimmer", "cern")
 
 HOME = """<html><head><title>Example shop</title>
 <link rel="stylesheet" href="/static/site.css"></head><body>
@@ -71,6 +74,8 @@ SKIMMER_SECURITY = """<html><body><h2>Security</h2>
 <p>Our CSP blocks magentocore.net, rawgit.net and google-anaiytic.com.</p>
 <script src="/static/app.js"></script></body></html>"""
 
+MEMBERS_PAGE = "<html><body><h2>Members area</h2><p>Price list for members.</p></body></html>"
+
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
 
@@ -96,6 +101,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, STATIC_HOME)
             else:
                 self._send(404, "<h1>Not Found</h1>")
+            return
+        if MODE == "cern" and self.path == "/./members/":
+            self._send(200, MEMBERS_PAGE)
             return
         if path == "/":
             home = HOME
