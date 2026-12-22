@@ -2699,6 +2699,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
+- device42/device42-appliance-manager-ping-command-injection
 
 ## deviceexpert-traversal-mock
 - manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
@@ -4037,6 +4038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
+
+## fujifilm-printer-http-detect-mock
+- fujifilm-printer/fujifilm-printer-http-detect
 
 ## fujitsu-kvm-default-credentials-mock
 - fujitsu-kvm/default-credentials
@@ -10150,6 +10154,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
+## java-jmx-mock
+- java-rmi/java-jmx-unauthenticated-access
+
 ## java-rmi-detect-mock
 - java-rmi/java-rmi-detect
 
@@ -14546,6 +14553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
 
+## php-server-monitor-xss-mock
+- php-server-monitor/php-server-monitor-stored-xss
+
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
@@ -16707,6 +16717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## supportcenter-plus-homepage-xss-mock
 - manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
+
+## surgeftp-admin-mock
+- surgeftp/surgeftp-mirror-stored-xss
 
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253

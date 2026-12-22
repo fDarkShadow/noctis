@@ -1154,6 +1154,7 @@ group "default" {
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
+    "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
@@ -1535,6 +1536,7 @@ group "default" {
     "jaow-add-ons-mock",
     "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
+    "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
@@ -2597,6 +2599,7 @@ group "default" {
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
     "php-script-directory-mock",
+    "php-server-monitor-xss-mock",
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
@@ -3275,6 +3278,7 @@ group "default" {
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
+    "surgeftp-admin-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
@@ -14428,6 +14432,15 @@ target "ftpxq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fujifilm-printer-http-detect-mock" {
+  name       = "fujifilm-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fujifilm-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fujifilm-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fujitsu-kvm-default-credentials-mock" {
   name       = "fujitsu-kvm-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17829,6 +17842,14 @@ target "jasig-cas-openid-username-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jasig-cas-openid-username-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "java-jmx-mock" {
+  name       = "java-jmx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/java-jmx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/java-jmx-mock:${variant}"]
 }
 
 target "java-rmi-detect-mock" {
@@ -27309,6 +27330,15 @@ target "php-script-directory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-server-monitor-xss-mock" {
+  name       = "php-server-monitor-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-server-monitor-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-server-monitor-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-support-tickets-page-mock" {
   name       = "php-support-tickets-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33340,6 +33370,15 @@ target "supportcenter-plus-homepage-xss-mock" {
   context    = "../docker/supportcenter-plus-homepage-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/supportcenter-plus-homepage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgeftp-admin-mock" {
+  name       = "surgeftp-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgeftp-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgeftp-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

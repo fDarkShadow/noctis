@@ -1,0 +1,10 @@
+---
+- name: "Java JMX agent without authentication — java-rmi"
+  hosts: java_jmx_unauthenticated
+  gather_facts: false
+  vars:
+    cve_id: "java-jmx-unauthenticated-access"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/java-rmi/java-jmx-unauthenticated-access.yaml"
+  roles:
+    - common_docker
