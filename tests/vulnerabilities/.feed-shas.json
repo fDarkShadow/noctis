@@ -9800,7 +9800,7 @@
   "wordpress-metform/CVE-2023-0710.yaml": "a90834c39c8d4333975ba5ea65ada49d268d70b389839251c2ce1a95bc7808af",
   "wordpress-metform/CVE-2023-1843.yaml": "594d2afe0b07980c81bfda1a4a5e1f7f091b7a49ad76be13fe996055cd902d56",
   "wordpress-metform/CVE-2023-2517.yaml": "ae3e49890d9878f3641f8958cd82aaaa7c3c9c3579e5dc0eb4c74b406432e00d",
-  "wordpress-midi-synth/CVE-2026-1306.yaml": "cf97cd3ef80baeaa83ce87b8fbf49be8bb65949f5f454c16f08ee669169570df",
+  "wordpress-midi-synth/CVE-2026-1306.yaml": "f5377c80c36de83bbbd9afb8595e0216bca8986b6750a8b2f8964024daee1666",
   "wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss.yaml": "b8fa93aef672494025b9b4689e326ed637cfdfc52257ee535ade83bc54de7922",
   "wordpress-modern-events-calendar-lite/CVE-2020-9459.yaml": "29c82bcfd3762dd9854c9f3d62e15f01f2af983521a6a430d2c4063d11f25b72",
   "wordpress-modern-events-calendar-lite/CVE-2021-24716.yaml": "dec39bf5c19297513e750e9b1b32e791279c92d7679d9c9bcdc0d10dfdbb48f8",
