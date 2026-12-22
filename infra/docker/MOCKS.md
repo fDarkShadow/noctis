@@ -248,6 +248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agentchat-36719-mock
+- agentchat/CVE-2026-36719
+
 ## agentflow-mock
 - agentflow/CVE-2026-2095
 
@@ -534,6 +537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
+
+## aperisolve-mock
+- aperisolve/CVE-2026-34977
 
 ## apexis-tutk-mock
 - apexis/apexis-tutk-account-disclosure
@@ -2223,6 +2229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cobalt-web-admin-mock
 - sun-cobalt/cobalt-web-admin-detect
 
+## code100x-8890-mock
+- code100x/CVE-2026-8890
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
@@ -2698,6 +2707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
+
+## deepcode-mock
+- deepcode/CVE-2026-32847
 
 ## deepofix-mock
 - deepofix/CVE-2013-6796
@@ -3323,6 +3335,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dtls-detect-mock
 - general/dtls-detect
 
+## dumbassets-mock
+- dumbassets/CVE-2026-45230
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -3631,6 +3646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exagrid-default-credentials-mock
 - exagrid/default-credentials
+
+## excel-mcp-mock
+- excel-mcp-server/CVE-2026-40576
 
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
@@ -4310,6 +4328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glfusion-mock
 - glfusion/CVE-2009-4796
+
+## glpi-26263-mock
+- glpi/CVE-2026-26263
 
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
@@ -5261,6 +5282,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hestiacp/CVE-2026-43633
 - hp-smh/CVE-2006-1023
 - hp-smh/CVE-2007-3062
 - hp-smh/CVE-2008-1663
@@ -5794,6 +5816,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -8873,6 +8897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
+- wordpress-otp-login/CVE-2026-8760
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
 - wordpress-pagelayer/CVE-2020-35947
@@ -8958,6 +8983,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
+- wordpress-recover-exit/CVE-2026-9662
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
@@ -11248,6 +11274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## logscale-mock
+- logscale/CVE-2026-40050
+
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
 
@@ -11802,6 +11831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mintboard-login-xss-mock
 - mintboard/mintboard-login-name-xss
+
+## mirasvit-cache-warmer-mock
+- mirasvit-cache-warmer/CVE-2026-45247
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
@@ -14656,6 +14688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phlymail-lite-mock
 - phlymail/phlymail-lite-derefer-open-redirect
 
+## phoenix-storybook-mock
+- phoenix-storybook/CVE-2026-8467
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
@@ -15007,6 +15042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
+## phpmyfaq-35675-mock
+- phpmyfaq/CVE-2026-35675
+
 ## phpmyfaq-index-xss-mock
 - phpmyfaq/phpmyfaq-index-xss
 
@@ -15151,6 +15189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
+
+## pialert-mock
+- pialert/CVE-2026-44887
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
@@ -15437,6 +15478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
+
+## prosolution-wp-client-mock
+- wordpress-prosolution-wp-client/CVE-2026-2942
 
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
@@ -17287,6 +17331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tetrinet-detect-mock
 - tetrinet/tetrinet-detect
 
+## textgen-mock
+- text-generation-webui/CVE-2026-35485
+
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
@@ -18166,6 +18213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-sharespace-web-detect-mock
 - wd-sharespace/wd-sharespace-web-detect
+
+## weaver-ecology-mock
+- weaver-ecology/CVE-2026-22679
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
@@ -19310,6 +19360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xerox-printer-http-detect-mock
 - xerox-printer/xerox-printer-http-detect
 
+## xerte-connector-mock
+- xerte/CVE-2026-34415
+
 ## xerte-mock
 - xerte/CVE-2026-32985
 
@@ -19381,6 +19434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xstore-3326-mock
+- wordpress-xstore/CVE-2026-3326
 
 ## xtel-detect-mock
 - xtel/xtel-detect
