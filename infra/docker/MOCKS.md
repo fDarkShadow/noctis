@@ -8199,6 +8199,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5476
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
+- slah/CVE-2026-30994
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -8665,9 +8666,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5710
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718
 - wordpress-duplicate-page/CVE-2021-24681
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
+- wordpress-easy-appointments/CVE-2026-2262
 - wordpress-easy-fancybox/CVE-2019-16524
 - wordpress-easy-wp-smtp/CVE-2020-35234
 - wordpress-easy-wp-smtp/CVE-2022-3334
@@ -9400,6 +9403,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-statistics/CVE-2022-38074
 - wordpress-wp-statistics/CVE-2022-4230
 - wordpress-wp-statistics/CVE-2023-0955
+- wordpress-wp-statistics/CVE-2026-5231
 - wordpress-wp-super-cache/CVE-2021-24209
 - wordpress-wp-super-cache/CVE-2021-24312
 - wordpress-wp-super-cache/CVE-2021-24329
@@ -18925,6 +18929,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-premium-2026-mock
+- wordpress-blocksy-companion-pro/CVE-2026-39596
+- wordpress-hitek/CVE-2026-39582
+- wordpress-malmo/CVE-2026-39558
+- wordpress-mrseo/CVE-2026-39568
+- wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read
