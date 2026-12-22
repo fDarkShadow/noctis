@@ -720,6 +720,52 @@ def check_conflict_markers() -> list[str]:
     return errors
 
 
+_STRIDX_VAR_RE = re.compile(r"(?<![A-Za-z0-9_.])([A-Za-z_]\w*)\s*=(?!=)\s*(?:[\w.]+\.)?stridx\s*\(")
+_SUB_STRING_RE = re.compile(r"\.\s*sub_string\s*\(")
+
+
+def check_byte_offset_sub_string(paths: list[str]) -> list[str]:
+    """`stridx` returns a byte offset, Rhai's `sub_string` takes a character
+    offset: on text with non-ASCII bytes before the cut the slice lands further
+    down and can skip what the feed looks for (#10404: fixed WordPress plugins
+    reported vulnerable). The byte-based builtin is `substr`."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                text = f.read()
+            if "sub_string" not in text:  # cheap pre-filter: parsing 11k feeds takes a minute
+                continue
+            doc = yaml.safe_load(text)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[tuple[str, str]] = []
+
+        def visit(d):
+            for k in ("condition", "code", "over_expr"):
+                if isinstance(d.get(k), str):
+                    found.append((k, d[k]))
+
+        _walk(doc, visit)
+        for key, src in found:
+            code = _strip(src)
+            offsets = set(_STRIDX_VAR_RE.findall(code))
+            for m in _SUB_STRING_RE.finditer(code):
+                args = _call_args(code, m.end() - 1) or []
+                if any(
+                    re.search(r"\bstridx\s*\(", a) or _var_refs(a) & offsets
+                    for a in args
+                ):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `.sub_string({', '.join(args)})` with a `stridx` "
+                        f"offset — `stridx` counts bytes, `sub_string` counts characters: "
+                        f"use `substr(s, start)` / `substr(s, start, end_inclusive)`"
+                    )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -751,6 +797,7 @@ def main() -> int:
     errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
+    errors.extend(check_byte_offset_sub_string(feed_paths() + common_paths()))
     errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
@@ -764,7 +811,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, one source per loop, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, no stridx byte offsets in sub_string, one source per loop, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
     return 0
 
 

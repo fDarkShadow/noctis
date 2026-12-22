@@ -741,6 +741,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "deepcode-mock",
     "deepofix-mock",
     "delegate-mock",
     "dell-avamar-detection-mock",
@@ -1031,6 +1032,7 @@ group "default" {
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
+    "excel-mcp-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -1880,6 +1882,7 @@ group "default" {
     "logitech-slimproto-udp-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
+    "logscale-mock",
     "logsign-mock",
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
@@ -2063,6 +2066,7 @@ group "default" {
     "miniweb-mock",
     "miniwebsvr-mock",
     "mintboard-login-xss-mock",
+    "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
@@ -2778,6 +2782,7 @@ group "default" {
     "phreebooks-soap-db-lfi-mock",
     "phreedom-erp-mock",
     "phux-download-manager-mock",
+    "pialert-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
     "pineapp-4067-mock",
@@ -4110,6 +4115,7 @@ group "default" {
     "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerox-printer-http-detect-mock",
+    "xerte-connector-mock",
     "xerte-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -10844,6 +10850,15 @@ target "dd-wrt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "deepcode-mock" {
+  name       = "deepcode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepcode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepcode-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deepofix-mock" {
   name       = "deepofix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13428,6 +13443,15 @@ target "exagrid-default-credentials-mock" {
   context    = "../docker/exagrid-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exagrid-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "excel-mcp-mock" {
+  name       = "excel-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/excel-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/excel-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21002,6 +21026,15 @@ target "logrover-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logscale-mock" {
+  name       = "logscale-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logscale-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logscale-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logsign-mock" {
   name       = "logsign-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22639,6 +22672,15 @@ target "mintboard-login-xss-mock" {
   context    = "../docker/mintboard-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mintboard-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mirasvit-cache-warmer-mock" {
+  name       = "mirasvit-cache-warmer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mirasvit-cache-warmer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mirasvit-cache-warmer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29029,6 +29071,15 @@ target "phux-download-manager-mock" {
   context    = "../docker/phux-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phux-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pialert-mock" {
+  name       = "pialert-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pialert-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pialert-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40921,6 +40972,15 @@ target "xerox-printer-http-detect-mock" {
   context    = "../docker/xerox-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerte-connector-mock" {
+  name       = "xerte-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerte-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerte-connector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

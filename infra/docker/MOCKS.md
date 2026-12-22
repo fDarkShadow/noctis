@@ -2699,6 +2699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## deepcode-mock
+- deepcode/CVE-2026-32847
+
 ## deepofix-mock
 - deepofix/CVE-2013-6796
 
@@ -3634,6 +3637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exagrid-default-credentials-mock
 - exagrid/default-credentials
+
+## excel-mcp-mock
+- excel-mcp-server/CVE-2026-40576
 
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
@@ -8883,6 +8889,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
+- wordpress-otp-login/CVE-2026-8760
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
 - wordpress-pagelayer/CVE-2020-35947
@@ -11254,6 +11261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## logscale-mock
+- logscale/CVE-2026-40050
+
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
 
@@ -11808,6 +11818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mintboard-login-xss-mock
 - mintboard/mintboard-login-name-xss
+
+## mirasvit-cache-warmer-mock
+- mirasvit-cache-warmer/CVE-2026-45247
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
@@ -15160,6 +15173,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
+
+## pialert-mock
+- pialert/CVE-2026-44887
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
@@ -19335,6 +19351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xerox-printer-http-detect-mock
 - xerox-printer/xerox-printer-http-detect
+
+## xerte-connector-mock
+- xerte/CVE-2026-34415
 
 ## xerte-mock
 - xerte/CVE-2026-32985
