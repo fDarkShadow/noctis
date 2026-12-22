@@ -2412,6 +2412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
+## cpp-http-server-mock
+- cpp-http-server/CVE-2026-24469
+
 ## cradlepoint-detect-mock
 - cradlepoint/cradlepoint-router-detect
 
@@ -18246,6 +18249,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
+
+## weknora-mock
+- weknora/CVE-2026-30860
+- weknora/CVE-2026-30861
 
 ## wepresent-wipg-detect-mock
 - wepresent-wipg/wepresent-wipg-detect
