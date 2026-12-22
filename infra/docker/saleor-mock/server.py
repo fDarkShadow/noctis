@@ -9,6 +9,7 @@ from mocklib import serve
 
 # vuln: legacy guest order 3 comes back unmasked; patched: masked.
 # vuln_branch: unfixed 3.19 with no legacy order; patched_new: fixed, no legacy order;
+# patched_unicode: masked address starting with a non-ASCII letter (\\u escaped);
 # other: a GraphQL API that is not Saleor but answers with an email.
 MODE = os.environ.get("SALEOR_MODE", "patched")
 EMAIL = {"vuln": "jane.doe@example.com", "patched": "j...@example.com"}
@@ -43,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         for alias, raw in re.findall(r'(\w+):order\(id:\\?"([^"\\]+)', query):
             number = base64.b64decode(raw).decode().split(":")[1]
             email = EMAIL.get(MODE)
+            if MODE == "patched_unicode":
+                email = "\u00e9...@example.com"
             if MODE == "other":
                 email = "jane.doe@example.com"
             data[alias] = {"userEmail": email} if email and number == "3" else None
