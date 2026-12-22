@@ -741,6 +741,7 @@
   "cart-engine/cart-engine-index-xss.yaml": "431a6d3c4cfdbc37f392fdd07de2aec565f7f33a1ba367c43ba800086dcbca30",
   "cart32/CVE-2004-0675.yaml": "524db17826cc0a48026a73724df1eddcc47f768db45321ff5a900cec24be4ad6",
   "cartweaver/cartweaver-adminhelp-lfi.yaml": "a4c9c51a9ec2051fda334907ee5341380a6499be626a3ff9dd1fb2be32df9074",
+  "catdv/CVE-2026-156441.yaml": "668f17a88de43bf0d44937210fb227bea44bde734d7e1623e7755493b6c9319e",
   "cauposhop/CVE-2011-4832.yaml": "a4243cffa76a41d0e9024e7b33e88e5057bc3745c27d6331b6e143b9e889957e",
   "cctiddly/CVE-2008-5949.yaml": "ca245984c2d64c64da7820291d6351f4fe0f89bb55aa90edbb17c8332326a352",
   "celerbb/CVE-2009-0711.yaml": "62d7390bb38e3688acafa0d7b33bb3e1fc51081e379c06f225d9a2853ec6be6c",
