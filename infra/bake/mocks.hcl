@@ -1560,6 +1560,7 @@ group "default" {
     "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
+    "jetbrains-ide-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
@@ -18050,6 +18051,15 @@ target "jenkins-script-console-mock" {
   context    = "../docker/jenkins-script-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-script-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetbrains-ide-mock" {
+  name       = "jetbrains-ide-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetbrains-ide-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetbrains-ide-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

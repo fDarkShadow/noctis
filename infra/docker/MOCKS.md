@@ -10230,6 +10230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-script-console-mock
 - jenkins/jenkins-script-console-exposed
 
+## jetbrains-ide-mock
+- jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
+
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171

@@ -1,0 +1,10 @@
+---
+- name: "jetbrains-ide-builtin-webserver-file-disclosure — JetBrains IDE built-in web server local file disclosure"
+  hosts: jetbrains_ide
+  gather_facts: false
+  vars:
+    cve_id: "jetbrains-ide-builtin-webserver-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure.yaml"
+  roles:
+    - common_docker
