@@ -511,6 +511,7 @@ group "default" {
     "cisco-prime-lms-mock",
     "cisco-pvc-mock",
     "cisco-rv-mock",
+    "cisco-sdwan-mock",
     "cisco-small-business-router-detect-mock",
     "cisco-smart-install-mock",
     "cisco-smi-detect-mock",
@@ -8705,6 +8706,15 @@ target "cisco-rv-mock" {
   context    = "../docker/cisco-rv-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-rv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-sdwan-mock" {
+  name       = "cisco-sdwan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-sdwan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-sdwan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

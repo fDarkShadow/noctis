@@ -1925,6 +1925,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
 
+## cisco-sdwan-mock
+- cisco-sdwan/CVE-2026-20127
+- cisco-sdwan/CVE-2026-20182
+
 ## cisco-small-business-router-detect-mock
 - cisco-rv/cisco-small-business-router-detect
 
