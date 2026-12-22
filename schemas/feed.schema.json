@@ -303,6 +303,11 @@
     "loop_config": {
       "type": "object",
       "required": ["var"],
+      "oneOf": [
+        { "required": ["over"] },
+        { "required": ["over_expr"] },
+        { "required": ["count"] }
+      ],
       "additionalProperties": false,
       "properties": {
         "over": {

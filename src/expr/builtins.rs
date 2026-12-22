@@ -116,7 +116,6 @@ fn crap_data(n: i64, data: &str) -> String {
     data.bytes().cycle().take(n).map(|b| b as char).collect()
 }
 
-/// Register all phase-1 string/regex/byte builtins onto `engine`.
 /// Percent-encode `s` for a query string or form body: RFC 3986 unreserved characters
 /// (`A-Z a-z 0-9 - . _ ~`) are kept, every other byte becomes `%XX` (a space is `%20`).
 fn url_encode(s: &str) -> String {
@@ -144,17 +143,27 @@ fn param_text(v: &Dynamic) -> String {
 
 /// Build an encoded query string (`a=1&b=2`) from `params` (name → value) with `name`
 /// set to `value` — added when absent. Names come out sorted (Rhai maps are ordered),
-/// so the same input always yields the same request.
-fn with_param(params: Map, name: &str, value: &str) -> String {
+/// so the same input always yields the same request. An array value repeats the name
+/// (`k=a&k=b`); any other value is sent as its text.
+fn with_param(params: Map, name: &str, value: Dynamic) -> String {
     let mut params = params;
-    params.insert(name.into(), Dynamic::from(value.to_string()));
-    params
-        .iter()
-        .map(|(k, v)| format!("{}={}", url_encode(k), url_encode(&param_text(v))))
-        .collect::<Vec<_>>()
-        .join("&")
+    params.insert(name.into(), value);
+    let mut pairs = Vec::new();
+    for (k, v) in &params {
+        let key = url_encode(k);
+        match v.clone().try_cast::<Array>() {
+            Some(items) => {
+                for item in &items {
+                    pairs.push(format!("{key}={}", url_encode(&param_text(item))));
+                }
+            }
+            None => pairs.push(format!("{key}={}", url_encode(&param_text(v)))),
+        }
+    }
+    pairs.join("&")
 }
 
+/// Register all phase-1 string/regex/byte builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     // regex family — with and without the optional icase flag (default false)
     engine.register_fn("eregmatch", |p: &str, s: &str| eregmatch(p, s, false));
@@ -207,7 +216,7 @@ pub fn register(engine: &mut Engine) {
     });
 
     // Query building — for loops over discovered parameters (`loop: over_expr:`).
-    engine.register_fn("url_encode", url_encode);
+    engine.register_fn("url_encode", |v: Dynamic| url_encode(&param_text(&v)));
     engine.register_fn("with_param", with_param);
 }
 
@@ -236,6 +245,14 @@ mod tests {
     fn with_param_replaces_and_sorts() {
         let s: String = eval(r#"with_param(#{ q: "hello", page: 2, empty: () }, "q", "';x")"#);
         assert_eq!(s, "empty=&page=2&q=%27%3Bx");
+    }
+
+    #[test]
+    fn non_string_values_and_arrays() {
+        let s: String = eval(r#"url_encode(42)"#);
+        assert_eq!(s, "42");
+        let s: String = eval(r#"with_param(#{ tags: ["a b", "c"] }, "page", 5)"#);
+        assert_eq!(s, "page=5&tags=a%20b&tags=c");
     }
 
     #[test]

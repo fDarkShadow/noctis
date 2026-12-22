@@ -140,14 +140,28 @@ pub fn skip_for_missing_credentials(def: &TestDef, has_credentials: bool) -> boo
 pub(crate) const MAX_LOOP_ITEMS: usize = 10_000;
 
 /// Evaluate a `loop: over_expr:` and return the list it yields. `()` (nothing to iterate,
-/// e.g. an empty optional result) is an empty list; any other non-array value is an error,
-/// never silently a one-item loop.
+/// e.g. an empty optional result) and a reference to a variable that was never stored are
+/// an empty list; any other non-array value or error aborts the test, never silently a
+/// one-item loop.
 fn loop_items_from_expr(
     code: &str,
     vars: &std::collections::HashMap<String, Value>,
     step_id: &str,
 ) -> Result<Vec<Value>> {
-    match crate::expr::eval_value(code, vars, step_id)? {
+    let value = match crate::expr::eval_value(code, vars, step_id) {
+        Ok(v) => v,
+        // The list reads a variable that was never stored — the step meant to store it
+        // failed (port closed, timeout…), and a `condition:` cannot guard this, as it runs
+        // per item. Nothing to iterate: skip the loop, like a request that got no reply.
+        Err(crate::error::NoctisError::ExprError { message, .. })
+            if message.contains("Variable not found") =>
+        {
+            debug!(step = %step_id, "loop over_expr: {message} — nothing to iterate");
+            return Ok(Vec::new());
+        }
+        Err(e) => return Err(e),
+    };
+    match value {
         Value::Array(mut items) => {
             if items.len() > MAX_LOOP_ITEMS {
                 warn!(
@@ -426,6 +440,42 @@ steps:
             err.to_string().contains("must evaluate to an array"),
             "{err}"
         );
+    }
+
+    #[tokio::test]
+    async fn loop_over_expr_on_a_never_stored_var_is_an_empty_loop() {
+        let f = Runner::new(None)
+            .run(
+                &over_expr_feed("crawl.endpoints"),
+                "127.0.0.1",
+                Some(1),
+                "http",
+            )
+            .await
+            .unwrap();
+        assert!(f.is_empty());
+    }
+
+    #[test]
+    fn loop_items_from_expr_builds_past_the_cap() {
+        // A nested builder over a large stored list must reach the cap (and be truncated)
+        // rather than run out of Rhai operations.
+        let endpoints: Vec<Value> = (0..MAX_LOOP_ITEMS + 5)
+            .map(|i| serde_json::json!({ "path": format!("/p{i}"), "params": { "id": "1" } }))
+            .collect();
+        let vars = std::collections::HashMap::from([(
+            "site".to_string(),
+            serde_json::json!({ "endpoints": endpoints }),
+        )]);
+        let items = loop_items_from_expr(
+            "let out = []; for e in site.endpoints.filter(|e| e.params.len() > 0) { \
+             for p in e.params.keys() { out.push(#{ path: e.path, q: with_param(e.params, p, \"'\") }); } \
+             } out",
+            &vars,
+            "s",
+        )
+        .unwrap();
+        assert_eq!(items.len(), MAX_LOOP_ITEMS);
     }
 
     #[test]

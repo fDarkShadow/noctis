@@ -138,7 +138,9 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 
 `over_expr:` iterates a list computed when the loop starts: Rhai code (never
 `{{…}}`-interpolated) whose value is an array, for example a list stored by an earlier step.
-`()` iterates nothing; any other value is an error. At most 10,000 items are kept.
+A loop takes exactly one of `over`, `over_expr` and `count`. `()` iterates nothing, and so does
+a reference to a variable that was never stored (the step meant to store it failed); any other
+non-array value is an error. At most 10,000 items are kept.
 `with_param(params, name, value)` rebuilds an encoded query string (`a=1&q=%27`) from a
 name → value map with one parameter replaced, and `url_encode(s)` percent-encodes a value.
 

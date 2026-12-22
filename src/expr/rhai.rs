@@ -57,6 +57,10 @@ pub fn eval_script(
     Ok(dynamic_to_json(result))
 }
 
+/// Rhai operation budget of a `loop: over_expr:` (the default 100,000 stops a nested
+/// builder around 3,000 items).
+const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
+
 /// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
 /// `vars` without writing anything back, and return its value as JSON. Used by
 /// `loop: over_expr:`.
@@ -65,7 +69,10 @@ pub fn eval_value(
     vars: &HashMap<String, serde_json::Value>,
     step_id: &str,
 ) -> Result<serde_json::Value> {
-    let engine = build_engine();
+    let mut engine = build_engine();
+    // A list builder walks every item of a (target-sized) stored result: give it room to
+    // reach the runner's 10,000-item cap instead of failing at the default budget.
+    engine.set_max_operations(OVER_EXPR_MAX_OPERATIONS);
     let mut scope = Scope::new();
     for (key, val) in vars {
         scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
