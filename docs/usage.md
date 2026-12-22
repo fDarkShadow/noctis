@@ -100,6 +100,7 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 | `allow_destructive` | *(optional, default `false`)* run feeds tagged `destructive` — tests that write to or change the target (file upload, persistent injection, mail relay…). Skipped otherwise; see [destructive tests](#destructive-tests) |
 | `oob` | *(optional)* `enabled`, `host`, `port` — per-scan OOB callback server |
 | `credentials` | *(optional)* `username`, `password`, `token` for authenticated feeds — see below |
+| `crawl` | *(optional)* limits of the web crawl that crawler-based feeds read — see below |
 
 ### Destructive tests
 
@@ -136,6 +137,30 @@ marked `requires_credentials: true` is skipped when no credentials are sent.
 > `username:password`. Other encodings a feed builds itself are not recognised. A secret
 > under 8 bytes (a default password such as `admin`) is masked only as a whole token,
 > so `administrator` stays readable.
+
+### Web crawl
+
+Some feeds (generic web application checks) start from a crawl of the site: noctis fetches
+`/`, follows links, frames and redirects, reads `robots.txt` and `sitemap.xml` for more paths,
+and records every page, form, query parameter and directory it sees. It only sends `GET`
+requests, stays on the scanned scheme, host and port, never submits a form and never runs
+JavaScript. The crawl runs once per HTTP port and scan, and only when a selected feed needs
+it; every such feed reads the same result.
+
+```json
+"crawl": { "max_pages": 300, "time_budget_secs": 120 }
+```
+
+| Field | Default | Meaning |
+|-------|---------|---------|
+| `enabled` | `true` | `false` sends no crawl request; crawler-based feeds then find nothing |
+| `max_depth` | `3` | link hops from `/` (0–10) |
+| `max_pages` | `150` | pages requested at most (1–5000), plus `robots.txt` and up to 3 sitemaps |
+| `time_budget_secs` | `60` | wall-clock budget of the whole crawl (1–3600) |
+| `concurrency` | `4` | requests in flight at once (1–32) |
+| `request_timeout_secs` | `10` | timeout of one request (1–120) |
+| `respect_robots` | `false` | skip the paths `robots.txt` disallows for every agent (they are crawled by default, like any security scanner) |
+| `exclude` | `logout`, `logoff`, `signout`, `delete`, `remove`, `destroy`, `reset`, `shutdown`, `reboot`, `restart`… | case-insensitive substrings of path + query never requested; setting it replaces the list |
 
 ### Findings
 

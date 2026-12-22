@@ -37,6 +37,7 @@ noctis/
 │   │   └── ssh.rs          # libssh2 — banner + auth methods
 │   ├── loader/             # YAML loading + resolution (includes, glob)
 │   ├── expr/               # {{var}} templates and Rhai scripts
+│   ├── crawl/              # Web crawler behind http_crawl — one crawl per origin and scan
 │   └── oob/                # OOB callback server — HTTP + LDAP (JNDI) on one port
 ├── tests/                  # YAML feeds
 │   ├── vulnerabilities/    # <product>/<id>.yaml — one file per vulnerability, 0..N CVEs each
@@ -454,6 +455,26 @@ resp.state     string          ← "ok" | "unprivileged" | "error" (on_failure u
 resp.hops      [ {ttl, icmp_src, inner_dst} ]  ← one per ICMP time-exceeded quoting our SYN, sorted by ttl
 ```
 `inner_dst` is the destination quoted in the ICMP payload: it differs from the scanned host when a router rewrites addresses (PAT/NAT).
+
+### `http_crawl` — the scan's web crawl (#7253)
+`action: http_crawl` + `port: "{{port}}"` + `store_as: crawl`. One crawl per origin and scan
+(`src/crawl/`, cached in the `Runner`), started by the first feed that asks; the others wait
+for it. GET only, same scheme/host/port, links + frames + redirects + `robots.txt` +
+`sitemap.xml` seeds, forms recorded never submitted, no JS, static files recorded not fetched,
+state-changing paths (`logout`, `delete`…) skipped. Limits come from the request's `crawl:`
+(defaults depth 3, 150 pages, 60 s, 4 in flight; `enabled: false` sends nothing). `on_success`
+when a page answered. Page bodies only with `bodies: true` on the step (else `null`). Hostile-site
+caps: URLs > 2 KiB ignored, 16 dir levels, 1000 dirs/endpoints/assets, 500 links per page,
+values cut at 256 B; robots.txt / sitemap fetches are bounded by the time budget, not counted in
+`max_pages`. No legacy-TLS (TLS 1.0 / static RSA) fallback yet. Rhai's string limit (8 MiB)
+covers a result with 2 MiB of bodies. Read it with `loop: over_expr:` (see `docs/writing-feeds.md`):
+```
+crawl.pages      [ {path, status, content_type, depth, body, location} ]  ← body ≤ 32 KiB (bodies: true), null past 2 MiB total
+crawl.endpoints  [ {path, method, params, source} ]   ← params: name → value; source "link" | "form"
+crawl.dirs       [ {path, status} ]                   ← status null when not requested
+crawl.assets     [ path ]   crawl.external [ url ]   crawl.complete bool   crawl.enabled bool   crawl.errors int
+```
+Unit tests (`src/crawl/tests.rs`) run it against a local axum site, end to end through the runner.
 
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.

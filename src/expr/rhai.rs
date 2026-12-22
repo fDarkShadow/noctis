@@ -89,7 +89,9 @@ pub fn eval_value(
 fn build_engine() -> Engine {
     let mut engine = Engine::new();
     engine.set_max_operations(100_000);
-    engine.set_max_string_size(1024 * 1024);
+    // Rhai sums every string of an array / map against this limit: a stored crawl result
+    // with page bodies (`http_crawl` `bodies: true`, up to 2 MiB) must fit.
+    engine.set_max_string_size(8 * 1024 * 1024);
     super::builtins::register(&mut engine);
     super::crypto::register(&mut engine);
     super::binpack::register(&mut engine);

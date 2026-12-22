@@ -3,6 +3,7 @@ use std::sync::Arc;
 use serde_json::Value;
 use tracing::{debug, info, warn};
 
+use crate::crawl::{CrawlCache, CrawlConfig};
 use crate::error::Result;
 use crate::model::finding::Finding;
 use crate::model::step::{LoopConfig, Step};
@@ -19,6 +20,8 @@ pub struct Runner {
     credentials: Option<Arc<Credentials>>,
     /// Every service of the scan request, exposed to each test as `service_ports`.
     services: Arc<Vec<DiscoveredService>>,
+    /// One crawl per origin for the whole scan, shared by every `http_crawl` step.
+    crawl: Arc<CrawlCache>,
 }
 
 impl Runner {
@@ -27,7 +30,14 @@ impl Runner {
             oob_server,
             credentials: None,
             services: Arc::new(Vec::new()),
+            crawl: Arc::new(CrawlCache::new(CrawlConfig::default())),
         }
+    }
+
+    /// Crawl limits of the scan (`crawl:` of the request; see [`CrawlConfig`]).
+    pub fn with_crawl(mut self, cfg: CrawlConfig) -> Self {
+        self.crawl = Arc::new(CrawlCache::new(cfg));
+        self
     }
 
     /// Attach scan credentials (see [`Context::inject_credentials`]).
@@ -61,6 +71,7 @@ impl Runner {
         );
         ctx.inject_credentials(self.credentials.as_deref());
         ctx.inject_service_ports(&self.services);
+        ctx.crawl = Some(self.crawl.clone());
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");

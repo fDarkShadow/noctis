@@ -125,6 +125,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             credentials: None,
+            crawl: None,
         }
     }
 

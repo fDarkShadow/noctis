@@ -199,6 +199,7 @@ impl ScanManager {
         let runner = Arc::new(
             Runner::new(oob)
                 .with_credentials(request.credentials.clone())
+                .with_crawl(request.crawl.clone().unwrap_or_default())
                 .with_services(request.services.clone()),
         );
         let semaphore = Arc::new(Semaphore::new(request.concurrency));
@@ -367,6 +368,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             credentials,
+            crawl: None,
         };
         let mgr = ScanManager::new(None, None);
         let id = mgr.clone().submit(req).await.unwrap();
@@ -405,6 +407,7 @@ mod tests {
             filters: None,
             allow_destructive: false,
             credentials: None,
+            crawl: None,
         };
         matched_services(&def, &req)
     }

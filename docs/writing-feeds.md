@@ -100,6 +100,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | Action | Purpose |
 |--------|---------|
 | `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers`, `resp.http_version`, `resp.body_md5` (MD5 of the raw body bytes, for image/favicon fingerprints); `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim) |
+| `http_crawl` | The scan's crawl of the target site (one per port, shared by every feed; see [Web crawl](usage.html#web-crawl)); result: `crawl.pages`, `crawl.endpoints`, `crawl.dirs`, `crawl.assets`, `crawl.external` — see below |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
 | `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex` |
@@ -168,6 +169,53 @@ name → value map with one parameter replaced, and `url_encode(s)` percent-enco
   path: "{{point.path}}?{{point.query}}"
   ...
 ```
+
+### Crawler-based feeds
+
+`http_crawl` stores the crawl of the matched site. Loop over its lists with `over_expr:`.
+
+```
+crawl.enabled      bool            ← false when the scan disabled crawling (lists empty)
+crawl.complete     bool            ← false when a limit (pages, time) cut the crawl short
+crawl.pages        [ {path, status, content_type, depth, body, location} ]
+                                    path = path + query; body = first 32 KiB of a text reply
+                                    (only with bodies: true; null past 2 MiB of bodies);
+                                    location = redirect target
+crawl.endpoints    [ {path, method, params, source} ]
+                                    a URL with a query (source "link", GET) or a form
+                                    (source "form", GET/POST); params = name → value seen
+crawl.dirs         [ {path, status} ]   ← every directory seen; status when requested (401/403…)
+crawl.assets       [ path ]        ← scripts, styles, images, archives… on the site (not fetched)
+crawl.external     [ url ]         ← links and resources on other origins
+crawl.errors       int             ← requests that got no reply
+```
+
+```yaml
+- id: crawl
+  action: http_crawl
+  port: "{{port}}"
+  store_as: crawl
+- id: probe
+  action: http_request
+  loop:
+    over_expr: |
+      let out = [];
+      for e in crawl.endpoints.filter(|e| e.method == "GET") {
+        for p in e.params.keys() { out.push(#{ path: e.path, q: with_param(e.params, p, "'") }); }
+      }
+      out
+    var: point
+  port: "{{port}}"
+  path: "{{point.path}}?{{point.q}}"
+  tls_insecure: true
+  store_as: resp
+```
+
+`http_crawl` runs `on_success` when at least one page answered, `on_failure` otherwise.
+Page bodies (`crawl.pages[].body`) are `null` unless the step sets `bodies: true`: they weigh
+up to 2 MiB and every expression of the feed copies them. `port:` defaults to the matched
+service's port. HTTPS targets that only speak TLS 1.0/1.1 or static-RSA key exchange are not
+crawled (no legacy TLS fallback yet).
 
 ## Automatic variables
 
