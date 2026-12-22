@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Grav + Form plugin mock — CVE-2026-42845, markup and replies copied from a
 real Grav 1.7.49.5 with Form 9.0.3 / 9.1.0. GRAV_MODE: vuln | patched |
-restricted (old plugin, field accepts images only) | noform."""
+restricted (old plugin, field accepts images only) | random (old plugin,
+field with random_name) | noform."""
 import json
 import os
 import re
@@ -63,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"status": "error", "message": f"Unable to upload file {name}: File type not allowed"})
         if MODE == "restricted":
             return self._json({"status": "error", "message": f"Invalid MIME type text/markdown for {name}"})
+        if MODE == "random":
+            name = "Xk3pQ9aLm2TzB7w.md"
         self._json({"status": "success", "session": json.dumps({
             "sessionField": "aHR0cDovL2xvY2FsaG9zdC91cGxvYWQ=",
             "path": f"user/pages/02.upload/{name}", "field": "attachment",
