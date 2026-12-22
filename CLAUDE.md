@@ -37,6 +37,7 @@ noctis/
 │   │   └── ssh.rs          # libssh2 — banner + auth methods
 │   ├── loader/             # YAML loading + resolution (includes, glob)
 │   ├── expr/               # {{var}} templates and Rhai scripts
+│   ├── crawl/              # Web crawler behind http_crawl — one crawl per origin and scan
 │   └── oob/                # OOB callback server — HTTP + LDAP (JNDI) on one port
 ├── tests/                  # YAML feeds
 │   ├── vulnerabilities/    # <product>/<id>.yaml — one file per vulnerability, 0..N CVEs each
@@ -455,6 +456,26 @@ resp.hops      [ {ttl, icmp_src, inner_dst} ]  ← one per ICMP time-exceeded qu
 ```
 `inner_dst` is the destination quoted in the ICMP payload: it differs from the scanned host when a router rewrites addresses (PAT/NAT).
 
+### `http_crawl` — the scan's web crawl (#7253)
+`action: http_crawl` + `port: "{{port}}"` + `store_as: crawl`. One crawl per origin and scan
+(`src/crawl/`, cached in the `Runner`), started by the first feed that asks; the others wait
+for it. GET only, same scheme/host/port, links + frames + redirects + `robots.txt` +
+`sitemap.xml` seeds, forms recorded never submitted, no JS, static files recorded not fetched,
+state-changing paths (`logout`, `delete`…) skipped. Limits come from the request's `crawl:`
+(defaults depth 3, 150 pages, 60 s, 4 in flight; `enabled: false` sends nothing). `on_success`
+when a page answered. Page bodies only with `bodies: true` on the step (else `null`). Hostile-site
+caps: URLs > 2 KiB ignored, 16 dir levels, 1000 dirs/endpoints/assets, 500 links per page,
+values cut at 256 B; robots.txt / sitemap fetches are bounded by the time budget, not counted in
+`max_pages`. No legacy-TLS (TLS 1.0 / static RSA) fallback yet. Rhai's string limit (8 MiB)
+covers a result with 2 MiB of bodies. Read it with `loop: over_expr:` (see `docs/writing-feeds.md`):
+```
+crawl.pages      [ {path, status, content_type, depth, body, location} ]  ← body ≤ 32 KiB (bodies: true), null past 2 MiB total
+crawl.endpoints  [ {path, method, params, source} ]   ← params: name → value; source "link" | "form"
+crawl.dirs       [ {path, status} ]                   ← status null when not requested
+crawl.assets     [ path ]   crawl.external [ url ]   crawl.complete bool   crawl.enabled bool   crawl.errors int
+```
+Unit tests (`src/crawl/tests.rs`) run it against a local axum site, end to end through the runner.
+
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.
 Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `set_var`, not here.)
@@ -479,6 +500,19 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
+- **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
+  `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
+  `name` set to `value`, names sorted, an array value repeats the name; any value type)
+
+### `loop:` — `over`, `over_expr`, `count`
+A step with `loop:` runs together with every following step that has no `loop:` (up to a
+`wait_oob`) once per item, the item in scope under `var`. `over:` is a fixed list, `count:` N
+iterations, `over_expr:` Rhai code (never templated, linted like `condition:`) evaluated when the
+loop starts whose array value is iterated — a list a previous step stored, built with
+`with_param` for parameter injection. Exactly one of the three (`task feeds-check`). `()` and a
+variable that was never stored (its step failed — a `condition:` can't guard this, it runs per
+item) iterate nothing; any other non-array value or error aborts the test; more than 10,000
+items are truncated with a warning (the builder gets a 5M-operation Rhai budget to get there).
 
 ## Test infrastructure (infra/)
 

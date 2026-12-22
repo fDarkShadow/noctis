@@ -4,7 +4,7 @@ use crate::model::step::Step;
 use crate::model::test_def::TestDef;
 use serde_json::Value;
 
-use super::actions::{connect, http, logic, oob};
+use super::actions::{connect, crawl, http, logic, oob};
 use super::context::Context;
 
 /// Execute a single step (after loop unrolling and condition check).
@@ -31,6 +31,7 @@ pub async fn execute_step(
 
     match step.action.as_str() {
         "http_request" => http::run(step, def, ctx).await,
+        "http_crawl" => crawl::run(step, def, ctx).await,
         "tcp_connect" => connect::run_tcp(step, def, ctx).await,
         "tls_check" => connect::run_tls(step, def, ctx).await,
         "ssh_check" => connect::run_ssh(step, def, ctx).await,

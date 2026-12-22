@@ -4618,6 +4618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
 
+## http-os-banner-detect-mock
+- general/http-os-banner-detect
+
 ## http-page-version-mock
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
@@ -17122,6 +17125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/tls-fallback-scsv-detect
 
 ## tls-hello-probe-mock
+- general/tls-alpn-npn-detect
 - general/tls-sni-support
 - general/tls-version-detect
 
@@ -17854,6 +17858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
+
+## web-crawl-mock
+- general/web-mirroring
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831

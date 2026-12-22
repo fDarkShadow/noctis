@@ -1,0 +1,142 @@
+# HTTP-based operating system detection from the Server / X-Powered-By banner (no CVE)
+#
+# Web servers often name the operating system they run on in the Server response header ("Apache/2.4.52 (Ubuntu)",
+# "Microsoft-IIS/10.0", "nginx/1.14.0 (Ubuntu)") and PHP adds its distribution package suffix to X-Powered-By
+# ("PHP/8.1.2-1ubuntu2.9").
+#
+# Detection (QoD 70, read-only): one GET / is sent; the Server and X-Powered-By headers are matched against the known
+# OS markers (Windows via Microsoft-IIS / Microsoft-HTTPAPI / Apache Win32|Win64, Ubuntu with its release when the
+# Apache, nginx or PHP package version identifies it, Debian, Red Hat family, SunOS, BSD, generic "(Unix)").
+# Cross-platform products named in the Server header (BigIP, Oracle iPlanet, WebLogic, Lotus Domino, Kerio...) are not
+# reported. Nothing is stored or changed on the target.
+#
+# Ported from OpenVAS/Greenbone NASL sw_http_os_detection.nasl (GPL-2.0-or-later); this feed covers the Server and
+# X-Powered-By banner rules, not the default-page fingerprints.
+uid: 37e51cec-5160-428e-ae15-9e7f80e44bda
+name: "Operating system detection from the HTTP banner"
+description: |
+  Identifies the operating system (and, for Ubuntu, the release) that a web server runs on from the product tags it puts in its response headers, such as the distribution name in the Server header, the Windows-only Microsoft-IIS banner or the distribution suffix of the PHP version in X-Powered-By.
+
+  This check requests / once and reports the operating system when the Server or X-Powered-By header carries a known OS marker. Servers whose banner names a cross-platform product are not reported. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [http, os-detection, banner, detection, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://httpd.apache.org/docs/current/mod/core.html#servertokens"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: classify
+    action: script
+    store_as: res
+    code: |
+      let s = if r.status > 0 && r.headers.contains("server") { r.headers["server"] } else { "" };
+      let x = if r.status > 0 && r.headers.contains("x-powered-by") { r.headers["x-powered-by"] } else { "" };
+      let b = s + " " + x;
+      let os = "";
+      let ver = "";
+      let skip = false;
+      for c in ["Oracle-iPlanet-Web", "Sun-Java-System-Web-Server", "Sun-ONE-Web-Server", "Apereo CAS", "WebLogic", "Lotus-Domino", "Lotus Domino", "BigIP", "aMule", "Transmission", "nzbget", "Icinga", "Kerio Connect", "Kerio MailServer", "uIP/", "FNET HTTP"] {
+        if stridx(s, c) >= 0 { skip = true; }
+      }
+      if !skip && strlen(b) > 1 {
+        if stridx(s, "Apache") >= 0 && (stridx(s, "(Win32)") >= 0 || stridx(s, "(Win64)") >= 0) { os = "Microsoft Windows"; }
+        let rules = [
+        ["Microsoft-HTTPAPI", "Microsoft Windows"],
+        ["Microsoft-IIS", "Microsoft Windows"],
+        ["(SunOS", "SunOS"],
+        ["/NetBSD", "NetBSD"],
+        ["(FreeBSD)", "FreeBSD"],
+        ["-freebsd-", "FreeBSD"],
+        ["OpenBSD", "OpenBSD"],
+        ["(Rocky Linux)", "Rocky Linux"],
+        ["(rocky)", "Rocky Linux"],
+        ["(Red Hat Enterprise Linux)", "Red Hat Enterprise Linux"],
+        ["(Red Hat)", "Redhat Linux"],
+        ["(Red-Hat/Linux)", "Redhat Linux"],
+        ["(Fedora)", "Fedora"],
+        ["(CentOS)", "CentOS"],
+        ["(Oracle)", "Oracle Linux"]
+        ];
+        if os == "" {
+          for p in rules {
+            if os == "" && stridx(b, p[0]) >= 0 { os = p[1]; }
+          }
+        }
+        if os == "" && ((stridx(s, "Apache/") >= 0 && stridx(s, "Debian") >= 0) || stridx(s, "(Debian)") >= 0) { os = "Debian"; }
+        if os == "" && (ereg("\\(Ubuntu\\)", b) || (stridx(b, "PHP/") >= 0 && stridx(b, "ubuntu") >= 0)) {
+          os = "Ubuntu";
+          let ubuntu = [
+        ["Apache/2.4.58 (Ubuntu)", "24.04"],
+        ["Apache/2.4.57 (Ubuntu)", "23.10"],
+        ["PHP/8.2.10-2ubuntu2.2", "23.10"],
+        ["Apache/2.4.55 (Ubuntu)", "23.04"],
+        ["PHP/8.1.12-1ubuntu4", "23.04"],
+        ["Apache/2.4.54 (Ubuntu)", "22.10"],
+        ["PHP/8.1.7-1ubuntu3.1", "22.10"],
+        ["Apache/2.4.52 (Ubuntu)", "22.04"],
+        ["PHP/8.1.2-1ubuntu2.9", "22.04"],
+        ["Apache/2.4.48 (Ubuntu)", "21.10"],
+        ["ubuntu0.20.04", "20.04"],
+        ["nginx/1.17.10 (Ubuntu)", "20.04"],
+        ["ubuntu0.19.10", "19.10"],
+        ["nginx/1.16.1 (Ubuntu)", "19.10"],
+        ["Apache/2.4.38 (Ubuntu)", "19.04"],
+        ["ubuntu0.19.04", "19.04"],
+        ["nginx/1.15.9 (Ubuntu)", "19.04"],
+        ["Apache/2.4.34 (Ubuntu)", "18.10"],
+        ["PHP/7.2.10-0ubuntu1", "18.10"],
+        ["nginx/1.15.5 (Ubuntu)", "18.10"],
+        ["Apache/2.4.29 (Ubuntu)", "18.04"],
+        ["PHP/7.2.3-1ubuntu1", "18.04"],
+        ["nginx/1.14.0 (Ubuntu)", "18.04"],
+        ["Apache/2.2.8 (Ubuntu)", "8.04"],
+        ["PHP/5.2.4-2ubuntu5.10", "8.04"],
+        ["nginx/1.12.1 (Ubuntu)", "17.10"],
+        ["nginx/1.10.3 (Ubuntu)", "16.04"],
+        ["nginx/1.4.6 (Ubuntu)", "14.04"],
+        ["nginx/1.18.0 (Ubuntu)", "20.04"],
+        ["PHP/7.4.3-4ubuntu2", "20.04"],
+        ["Apache/2.4.18 (Ubuntu)", "16.04"],
+        ["Apache/2.4.7 (Ubuntu)", "14.04"]
+          ];
+          for p in ubuntu {
+            if ver == "" && stridx(b, p[0]) >= 0 { ver = p[1]; }
+          }
+        }
+        if os == "" && ereg("\\(Unix\\)", s) { os = "Linux/Unix"; }
+      }
+      #{ ok: os != "", os: os, ver: ver, banner: s + (if x != "" { " | " + x } else { "" }) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Operating system identified from the HTTP banner"
+        description: "The Server or X-Powered-By response header carries a marker that identifies the operating system the web server runs on, which helps an attacker target OS-specific weaknesses."
+        remediation: "Configure the web server to send a generic Server header (Apache: ServerTokens Prod, nginx: server_tokens off) and hide X-Powered-By (PHP: expose_php = Off)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "OS: {{res.os}} {{res.ver}} (banner: {{res.banner}})"

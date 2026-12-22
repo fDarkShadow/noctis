@@ -94,7 +94,7 @@
         "id": { "type": "string", "description": "Unique identifier within this feed." },
         "action": {
           "type": "string",
-          "enum": ["http_request", "tcp_connect", "tcp_dialogue", "tcp_open", "tcp_send", "tcp_starttls", "tcp_close", "tcp_syn", "tcp_syn_ttl", "udp_probe", "tls_check", "ssh_check", "ssh_exec", "snmp_get", "match", "script", "wait_oob", "set_var", "sleep"]
+          "enum": ["http_request", "http_crawl", "tcp_connect", "tcp_dialogue", "tcp_open", "tcp_send", "tcp_starttls", "tcp_close", "tcp_syn", "tcp_syn_ttl", "udp_probe", "tls_check", "ssh_check", "ssh_exec", "snmp_get", "match", "script", "wait_oob", "set_var", "sleep"]
         },
         "condition": {
           "type": "string",
@@ -113,6 +113,10 @@
           "type": "string",
           "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
           "description": "http_request only."
+        },
+        "bodies": {
+          "type": "boolean",
+          "description": "http_crawl only. Keep page bodies (crawl.pages[].body, first 32 KiB of each text page, 2 MiB in all) in the stored result. Default false: body is null."
         },
         "path": {
           "type": "string",
@@ -309,6 +313,10 @@
         "over": {
           "type": "array",
           "description": "List of values; the step runs once per element."
+        },
+        "over_expr": {
+          "type": "string",
+          "description": "Exactly one of over / over_expr / count (task feeds-check). Rhai code evaluated when the loop starts; its value (an array, or () for none) is the list to iterate, e.g. a stored result: \"crawl.endpoints.filter(|e| e.params.len() > 0)\". Never {{var}}-interpolated. Capped at 10000 items."
         },
         "count": {
           "type": "integer",

@@ -63,6 +63,10 @@ pub struct Context {
     /// `tcp_close`. Not serialized and never exposed to the Rhai/template layer.
     pub connections: HashMap<String, Conn>,
 
+    /// The scan's shared crawl results (`http_crawl`), one crawl per origin. `None`
+    /// outside a scan: the step then crawls on its own with the default limits.
+    pub crawl: Option<Arc<crate::crawl::CrawlCache>>,
+
     /// Secret values (credential password / token) scrubbed from every finding
     /// field and from logged URLs via [`Context::redact`]. Never exposed.
     secrets: Vec<String>,
@@ -120,6 +124,7 @@ impl Context {
             oob_token,
             oob_server,
             connections: HashMap::new(),
+            crawl: None,
             secrets: Vec::new(),
             secret_re: None,
             raw_secrets: Vec::new(),

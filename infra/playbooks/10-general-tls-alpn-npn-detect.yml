@@ -1,0 +1,10 @@
+---
+- name: "tls-alpn-npn-detect — TLS service supports ALPN or NPN protocol negotiation"
+  hosts: alpn_group
+  gather_facts: false
+  vars:
+    cve_id: "tls-alpn-npn-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-alpn-npn-detect.yaml"
+  roles:
+    - common_docker

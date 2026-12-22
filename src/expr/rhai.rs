@@ -57,10 +57,41 @@ pub fn eval_script(
     Ok(dynamic_to_json(result))
 }
 
+/// Rhai operation budget of a `loop: over_expr:` (the default 100,000 stops a nested
+/// builder around 3,000 items).
+const OVER_EXPR_MAX_OPERATIONS: u64 = 5_000_000;
+
+/// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
+/// `vars` without writing anything back, and return its value as JSON. Used by
+/// `loop: over_expr:`.
+pub fn eval_value(
+    code: &str,
+    vars: &HashMap<String, serde_json::Value>,
+    step_id: &str,
+) -> Result<serde_json::Value> {
+    let mut engine = build_engine();
+    // A list builder walks every item of a (target-sized) stored result: give it room to
+    // reach the runner's 10,000-item cap instead of failing at the default budget.
+    engine.set_max_operations(OVER_EXPR_MAX_OPERATIONS);
+    let mut scope = Scope::new();
+    for (key, val) in vars {
+        scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
+    }
+    let result: Dynamic = engine
+        .eval_with_scope::<Dynamic>(&mut scope, code)
+        .map_err(|e| NoctisError::ExprError {
+            step: step_id.to_string(),
+            message: e.to_string(),
+        })?;
+    Ok(dynamic_to_json(result))
+}
+
 fn build_engine() -> Engine {
     let mut engine = Engine::new();
     engine.set_max_operations(100_000);
-    engine.set_max_string_size(1024 * 1024);
+    // Rhai sums every string of an array / map against this limit: a stored crawl result
+    // with page bodies (`http_crawl` `bodies: true`, up to 2 MiB) must fit.
+    engine.set_max_string_size(8 * 1024 * 1024);
     super::builtins::register(&mut engine);
     super::crypto::register(&mut engine);
     super::binpack::register(&mut engine);

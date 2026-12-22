@@ -1,0 +1,10 @@
+---
+- name: "web-mirroring — crawl reports the CGI scripts and forms in use"
+  hosts: web_mirroring
+  gather_facts: false
+  vars:
+    cve_id: "web-mirroring"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/web-mirroring.yaml"
+  roles:
+    - common_docker

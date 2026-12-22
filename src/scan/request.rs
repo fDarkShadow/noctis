@@ -61,6 +61,12 @@ pub struct ScanRequest {
     #[validate(nested)]
     #[serde(default, skip_serializing)]
     pub credentials: Option<Credentials>,
+
+    /// Limits of the web crawl that `http_crawl` feeds read (one crawl per HTTP port,
+    /// only when such a feed runs). Absent = defaults; `enabled: false` sends nothing.
+    #[validate(nested)]
+    #[serde(default)]
+    pub crawl: Option<crate::crawl::CrawlConfig>,
 }
 
 fn default_concurrency() -> usize {
@@ -387,6 +393,37 @@ mod tests {
 
     fn parse(extra: &str) -> ScanRequest {
         serde_json::from_str(&format!("{{{BASE}{extra}}}")).unwrap()
+    }
+
+    #[test]
+    fn crawl_defaults_and_partial_override() {
+        assert!(parse("").crawl.is_none());
+        let r = parse(r#","crawl":{"max_pages":20,"respect_robots":true}"#);
+        let c = r.crawl.as_ref().unwrap();
+        assert!(c.enabled);
+        assert_eq!((c.max_pages, c.max_depth, c.concurrency), (20, 3, 4));
+        assert!(c.respect_robots);
+        assert!(c.exclude.iter().any(|x| x == "logout"));
+        assert!(r.validate().is_ok());
+        assert!(
+            !parse(r#","crawl":{"enabled":false}"#)
+                .crawl
+                .unwrap()
+                .enabled
+        );
+    }
+
+    #[test]
+    fn crawl_limits_are_validated() {
+        for bad in [
+            r#","crawl":{"max_pages":0}"#,
+            r#","crawl":{"max_depth":11}"#,
+            r#","crawl":{"concurrency":0}"#,
+            r#","crawl":{"time_budget_secs":0}"#,
+            r#","crawl":{"request_timeout_secs":121}"#,
+        ] {
+            assert!(parse(bad).validate().is_err(), "{bad}");
+        }
     }
 
     #[test]

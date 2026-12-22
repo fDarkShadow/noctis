@@ -1,6 +1,7 @@
 mod api;
 mod checks;
 mod cli;
+mod crawl;
 mod engine;
 mod error;
 mod expr;

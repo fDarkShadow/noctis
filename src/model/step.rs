@@ -45,6 +45,10 @@ pub struct Step {
     /// prior knowledge over cleartext. `http_request` only.
     #[serde(default)]
     pub http_version: Option<String>,
+    /// `http_crawl` only: keep the page bodies (`crawl.pages[].body`) in the stored
+    /// result. Off by default: bodies weigh up to 2 MiB, copied into every expression.
+    #[serde(default)]
+    pub bodies: bool,
 
     // ── TCP / SSH ─────────────────────────────────────────────────────────
     // String pour permettre les templates : port: "{{port}}"
@@ -175,6 +179,11 @@ fn default_oob_timeout() -> u64 {
 pub struct LoopConfig {
     #[serde(default)]
     pub over: Option<Vec<serde_json::Value>>,
+    /// Rhai code evaluated against the test's variables when the loop starts; its value
+    /// (an array) is the list to iterate. Lets a feed loop over a stored result, e.g.
+    /// `crawl.endpoints.filter(|e| e.params.len() > 0)`. Never `{{…}}`-interpolated.
+    #[serde(default)]
+    pub over_expr: Option<String>,
     #[serde(default)]
     pub count: Option<u64>,
     pub var: String,
