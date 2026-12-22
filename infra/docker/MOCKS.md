@@ -1676,9 +1676,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-mf-access-bypass-mock
 - canon/CVE-2018-11711
 
-## canon-printer-http-detect-mock
-- canon/canon-printer-http-detect
-
 ## carel-pcoweb-http-user-mock
 - carel-pcoweb/http-user-no-password
 
@@ -4038,9 +4035,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
-
-## fujifilm-printer-http-detect-mock
-- fujifilm-printer/fujifilm-printer-http-detect
 
 ## fujitsu-kvm-default-credentials-mock
 - fujitsu-kvm/default-credentials

@@ -429,7 +429,6 @@ group "default" {
     "canon-camera-default-credentials-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
-    "canon-printer-http-detect-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -1155,7 +1154,6 @@ group "default" {
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
-    "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
@@ -7953,15 +7951,6 @@ target "canon-mf-access-bypass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "canon-printer-http-detect-mock" {
-  name       = "canon-printer-http-detect-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/canon-printer-http-detect-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/canon-printer-http-detect-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "carel-pcoweb-http-user-mock" {
   name       = "carel-pcoweb-http-user-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14429,15 +14418,6 @@ target "ftpxq-mock" {
   context    = "../docker/ftpxq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpxq-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "fujifilm-printer-http-detect-mock" {
-  name       = "fujifilm-printer-http-detect-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/fujifilm-printer-http-detect-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/fujifilm-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
