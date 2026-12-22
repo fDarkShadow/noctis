@@ -10142,6 +10142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
+## java-jmx-mock
+- java-rmi/java-jmx-unauthenticated-access
+
 ## java-rmi-detect-mock
 - java-rmi/java-rmi-detect
 
