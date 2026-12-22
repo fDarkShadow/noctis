@@ -17,7 +17,7 @@
 #   blanket : a tarpit returning /etc/passwd for every request — the feed's
 #             absent-file control must keep it from being reported.
 # TAUTULLI_VULN_ENDPOINTS (vuln mode only)
-#   both (default) | image | proxy — which endpoint keeps the bug, so each
+#   both (default) | image | proxy | newsletter (CVE-2026-31831 only) — which endpoint keeps the bug, so each
 #   finding's CVE attribution can be checked on its own.
 # TAUTULLI_OS
 #   linux (default) | windows — which system files exist.
@@ -100,6 +100,16 @@ class Handler(BaseHTTPRequestHandler):
             target = norm(PROG_DIR + "/data/interfaces/default/" + path[len("/image/"):])
             if not self._vuln("image") and not is_subdir(target, IMAGES_DIR):
                 self._send(200, b"")  # 2.16.0: handler returns None
+                return
+            content = FILES.get(target)
+            self._send(200, content if content is not None else b"", "image/png")
+            return
+        if path.startswith("/newsletter/image/images/"):
+            # CVE-2026-31831: 2.16.x and earlier join the segments unchecked; 2.17.0
+            # adds is_subdir() and returns an empty 200.
+            target = norm(PROG_DIR + "/data/interfaces/default/" + path[len("/newsletter/image/"):])
+            if not self._vuln("newsletter") and not is_subdir(target, IMAGES_DIR):
+                self._send(200, b"")
                 return
             content = FILES.get(target)
             self._send(200, content if content is not None else b"", "image/png")
