@@ -301,6 +301,14 @@ mod tests {
     }
 
     #[test]
+    fn substr_takes_the_byte_offset_stridx_returns() {
+        // Non-ASCII text before the cut: `stridx` counts bytes, so `substr` must too (#10404).
+        let script = r#"let b = "é“⭐ é“⭐\n== Changelog ==\n= 3.0.9 =\n";
+            substr(b, stridx(tolower(b), "changelog"))"#;
+        assert_eq!(eval::<String>(script), "Changelog ==\n= 3.0.9 =\n");
+    }
+
+    #[test]
     fn string_helpers() {
         assert_eq!(eval::<i64>(r#"strlen("abc")"#), 3);
         assert_eq!(eval::<String>(r#"tolower("AbC")"#), "abc");
