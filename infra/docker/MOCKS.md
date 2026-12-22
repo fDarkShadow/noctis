@@ -2851,6 +2851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discuz-mock
 - discuz/CVE-2005-2614
 
+## discuz-x5-mock
+- discuz/CVE-2026-49952
+
 ## distcc-mock
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
@@ -8707,6 +8710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-2087
 - wordpress-essential-blocks/CVE-2023-4386
 - wordpress-essential-blocks/CVE-2023-4402
+- wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
@@ -8725,6 +8729,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
 - wordpress-form-maker/CVE-2026-1058
+- wordpress-form-maker/CVE-2026-39502
 - wordpress-formidable/CVE-2019-15780
 - wordpress-formidable/CVE-2021-24608
 - wordpress-formidable/CVE-2023-24419
@@ -9212,6 +9217,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
 - wordpress-waiting/CVE-2023-28659
+- wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-web-stories/CVE-2023-1979
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
@@ -18848,6 +18854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
+
+## wordpress-kuantokusta-mock
+- wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
