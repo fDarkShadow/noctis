@@ -3095,6 +3095,7 @@ group "default" {
     "sgallery-mock",
     "sgdynamo-htname-mock",
     "sgdynamo-mock",
+    "sglang-mock",
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
     "shade-well-known-mock",
@@ -31812,6 +31813,15 @@ target "sgdynamo-mock" {
   context    = "../docker/sgdynamo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgdynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sglang-mock" {
+  name       = "sglang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
