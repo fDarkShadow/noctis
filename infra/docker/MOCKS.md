@@ -6869,6 +6869,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2023-51704
 - mediawiki/CVE-2024-34506
 - mediawiki/CVE-2024-34507
+- mennekes-amtron/CVE-2026-8979
 - netis/CVE-2026-36540
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
