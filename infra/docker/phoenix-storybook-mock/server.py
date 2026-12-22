@@ -3,6 +3,7 @@
 
 PSB_MODE=vuln    evaluates the marker expression injected through psb-assign, as 1.0.x does
 PSB_MODE=patched returns the attribute value as escaped text, as 1.1.0 does
+PSB_SLOTS=1      the variation has slots: a self-closed component tag does not compile and the preview dies
 """
 import html
 import json
@@ -14,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
 
 VULN = os.environ.get("PSB_MODE", "patched") == "vuln"
+SLOTS = os.environ.get("PSB_SLOTS") == "1"
 CSRF = "Bx8FY0YcIzQNAil6JQ44HAEfPy89GT0m6S1W"
 ROOT_ID = "phx-GPOy77BedZPcFDSD"
 CHILD_ID = "storybook_button-playground-preview"
@@ -101,6 +103,10 @@ class Handler(BaseHTTPRequestHandler):
             elif event == "event" and payload.get("event") == "psb-assign":
                 value = str(payload.get("value", {}).get("noctis", ""))
                 found = EXPR.search(value)
+                # A tag left open cannot compile a self-closing template, a closed one cannot compile a slotted one.
+                if VULN and found and (" />" in value) == SLOTS:
+                    self._frame([join_ref, ref, topic, "phx_error", {}])
+                    return
                 if VULN and found:
                     out = "NOCTIS%dEND" % (int(found.group(1)) * int(found.group(2)))
                 else:
