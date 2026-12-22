@@ -254,6 +254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-mock
 - agora/CVE-2001-1199
 
+## ai-goofish-monitor-mock
+- ai-goofish-monitor/CVE-2026-10044
+
 ## aihs-mock
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
@@ -772,6 +775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
+
+## automad-mock
+- automad/CVE-2026-45332
 
 ## autonomic-controls-detect-mock
 - autonomic-controls/autonomic-controls-detect
@@ -6771,6 +6777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2023-51704
 - mediawiki/CVE-2024-34506
 - mediawiki/CVE-2024-34507
+- netis/CVE-2026-36540
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
 - nextcloud/CVE-2019-15613
@@ -19256,6 +19263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
+
+## xiaomusic-mock
+- xiaomusic/CVE-2026-10108
 
 ## xibo-mock
 - xibo/CVE-2013-5979
