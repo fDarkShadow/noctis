@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""JetEngine mock for CVE-2026-54187. JETENGINE_MODE: vuln | patched | readme (no asset on the home page) | other (another product only)."""
+"""JetEngine mock for CVE-2026-54187. JETENGINE_MODE: vuln | patched | readme (no asset on the home page) | wpver (patched, asset versioned by WordPress) | other (another product only)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -28,6 +28,8 @@ class Handler(BaseHTTPRequestHandler):
             head = '<meta name="generator" content="WordPress 6.8.2"><script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
             if MODE == "other":
                 head += '<link rel="stylesheet" href="/wp-content/plugins/another-plugin/assets/css/frontend.css?ver=1.0.0">'
+            elif ASSET and MODE == "wpver":
+                head = f'<link rel="stylesheet" href="{ASSET}?ver=6.8.2">'
             elif ASSET and MODE != "readme":
                 head += f'<link rel="stylesheet" href="{ASSET}?ver={VERSION}">'
             self._send(200, f"<html><head>{head}</head><body>Home</body></html>")
