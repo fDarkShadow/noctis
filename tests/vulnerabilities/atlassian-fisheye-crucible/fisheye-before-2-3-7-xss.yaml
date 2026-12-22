@@ -1,0 +1,98 @@
+# Atlassian FishEye multiple cross-site scripting vulnerabilities, versions before 2.3.7 (no CVE, BID 44264)
+#
+# Remote banner check (QoD 70): reads the version FishEye prints in the footer of its own pages (/, /fisheye/, /crucible/): the
+# "Atlassian FishEye</a>, (Version: x.y.z Build: ..." text, with the version on the line after "(Version:". The version the
+# product itself announces is parsed and compared as a version tuple (2.10 is newer than 2.9) with the fixed release 2.3.7.
+# The "Atlassian FishEye" link must precede the version, so another Atlassian product (Jira, Confluence, Bamboo) that prints a
+# version number is never reported. No attack request is sent. A version the page does not announce (hidden, customised) gives
+# no finding.
+#
+# The footer layout was read from the FishEye 2.3.6 web templates (the page decorator shipped in fisheye.jar), not from a running
+# instance.
+#
+# Ported from the OpenVAS/Greenbone NVT 2010/gb_FishEye_44264.nasl (GPL-2.0-only), which compared a version stored by a separate
+# detection with 2.3.7; this feed reads the version itself.
+uid: dfdc8108-16af-4941-abf4-46b488149248
+name: "Atlassian FishEye multiple cross-site scripting vulnerabilities (versions before 2.3.7)"
+description: |
+  Atlassian FishEye before 2.3.7 does not properly sanitize user-supplied input in several pages and is affected by multiple
+  cross-site scripting vulnerabilities. The test reads the version FishEye prints in the footer of its login page and
+  dashboard, with read-only GET requests on /, /fisheye/ and /crucible/, and reports the installation when that version is
+  lower than 2.3.7. Another Atlassian product printing a version number is ignored, and nothing is sent that could exploit the
+  weakness.
+category: xss
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [fisheye, atlassian, xss, http, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/44264"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: p
+      over: ["/", "/fisheye/", "/crucible/"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}"
+    tls_insecure: true
+    follow_redirects: true
+    timeout_secs: 15
+    store_as: r
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)$", s);
+        if type_of(m) != "array" || m.len() < 2 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let b = "";
+      if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
+      let v = "";
+      let m = eregmatch("Atlassian FishEye</a>[^(]{0,80}\\(Version:\\s*([0-9]+(?:\\.[0-9]+)+)", b);
+      if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
+      let cur = pv(v);
+      let vuln = cur.len() > 0 && cv(cur, pv("2.3.7")) < 0;
+      #{ ok: v != "", vuln: vuln, version: v, path: p }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "Atlassian FishEye announces a version affected by multiple cross-site scripting vulnerabilities"
+        description: "The FishEye page announces a version lower than 2.3.7, which does not sanitize user-supplied input and is affected by multiple cross-site scripting vulnerabilities."
+        remediation: "Upgrade Atlassian FishEye to release 2.3.7 or later."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "FishEye page {{ver.path}} announces version {{ver.version}}"
+      stop: true

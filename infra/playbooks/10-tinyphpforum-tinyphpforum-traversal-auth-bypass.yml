@@ -1,0 +1,10 @@
+---
+- name: "tinyphpforum-traversal-auth-bypass — TinyPHPForum 3.61 and earlier directory traversal and authentication bypass"
+  hosts: tpf_version
+  gather_facts: false
+  vars:
+    cve_id: "tinyphpforum-traversal-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tinyphpforum/tinyphpforum-traversal-auth-bypass.yaml"
+  roles:
+    - common_docker

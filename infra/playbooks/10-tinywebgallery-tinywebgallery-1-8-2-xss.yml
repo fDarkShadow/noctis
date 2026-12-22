@@ -1,0 +1,10 @@
+---
+- name: "tinywebgallery-1-8-2-xss — TinyWebGallery multiple cross-site scripting vulnerabilities (versions up to 1.8.2)"
+  hosts: tinywebgallery_1_8_2_xss
+  gather_facts: false
+  vars:
+    cve_id: "tinywebgallery-1-8-2-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tinywebgallery/tinywebgallery-1-8-2-xss.yaml"
+  roles:
+    - common_docker

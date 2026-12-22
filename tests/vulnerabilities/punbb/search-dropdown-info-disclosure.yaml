@@ -1,0 +1,109 @@
+# PunBB <= 1.1.4 — search dropdown lists protected forums (no CVE), version check
+#
+# The search form of PunBB 1.1.4 and earlier builds its forum dropdown without applying the read permission of the forum, so the
+# names of protected forums are shown to every visitor. The flaw is a plain information disclosure fixed in 1.1.5; it cannot be told
+# apart from a fixed board without a private forum to compare, so the test reads the version the forum prints in its footer.
+#
+# Detection (QoD 70, banner/version check; the footer of PunBB 1.x prints "Powered by PunBB <version>" when o_show_version is on):
+# GET the forum index under the web root, /punbb, /punBB and /forum, extract the version from the footer and compare it as a number
+# tuple with 1.1.4 (0.x, 1.0.x and 1.1.0 to 1.1.4 are affected). A random sibling page must NOT carry the same footer, so catch-all
+# servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/punBB_info_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NVT: the version is read from the page itself (no separate detection), compared numerically, with a catch-all control.
+uid: f7f05848-ae02-44af-bc21-e93cb3b9feac
+name: "PunBB search dropdown information disclosure (version 1.1.4 and earlier)"
+description: |
+  Detects PunBB installations whose footer reports a version up to 1.1.4, whose search form lists the forums a visitor is not
+  allowed to read in its dropdown (fixed in 1.1.5).
+
+  The test requests the forum index under the web root, /punbb, /punBB and /forum, reads the version printed in the
+  "Powered by PunBB" footer and compares it numerically with 1.1.4. A random sibling page must not carry the same
+  footer, so servers that return one page for every URL are not reported. The test does not send any attack payload;
+  boards that hide their version are not reported.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [punbb, forum, information-disclosure, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ sib: "/noctis" + rand_hex(8) + ".php" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/punbb", "/punBB", "/forum"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {ok: false, vuln: false, version: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{g.sib}}"
+    port: "{{port}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "PunBB") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let r = #{ ok: false, vuln: false, version: "" };
+      if page.status == 200 && type_of(page.body) == "string" && ctl.status > 0
+          && !(type_of(ctl.body) == "string" && stridx(ctl.body, "PunBB") >= 0) {
+        let m = eregmatch("Powered by\\s*(?:<[^>]+>\\s*){0,3}PunBB(?:</[a-z]+>){0,3}\\s*,?\\s*v?([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", page.body);
+        if m.len() > 0 {
+          let a = int(m[1]);
+          let b = int(m[2]);
+          let c = if m[4] == "" { 0 } else { int(m[4]) };
+          r.ok = strlen(m[1]) < 6 && strlen(m[2]) < 6 && strlen(m[4]) < 6;
+          r.version = m[1] + "." + m[2] + (if m[4] == "" { "" } else { "." + m[4] });
+          r.vuln = r.ok && (a == 0 || (a == 1 && (b == 0 || (b == 1 && c <= 4))));
+        }
+      }
+      r
+
+  - id: report
+    action: match
+    source: ver.version
+    pattern: "^[0-9]"
+    condition: "ver.ok && ver.vuln"
+    on_match:
+      finding:
+        title: "PunBB search dropdown information disclosure (version 1.1.4 and earlier)"
+        description: "The forum at {{dir}}/ reports PunBB version {{ver.version}} in its footer, which is 1.1.4 or earlier: the search dropdown of these releases lists forums the visitor may not read. Only the version is checked, no payload is sent."
+        remediation: "Upgrade PunBB to the latest release (1.1.5 or later fixes the dropdown)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/index.php footer reports PunBB {{ver.version}}; a random sibling page does not carry the PunBB footer"
+      stop: true

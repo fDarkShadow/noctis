@@ -1,0 +1,10 @@
+---
+- name: "phpfinance-group-sqli-version — PHPFinance 0.6 group.php SQL injection and HTML injection"
+  hosts: pfv_version
+  gather_facts: false
+  vars:
+    cve_id: "phpfinance-group-sqli-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpfinance/phpfinance-group-sqli-version.yaml"
+  roles:
+    - common_docker
