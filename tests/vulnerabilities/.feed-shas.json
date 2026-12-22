@@ -8191,6 +8191,7 @@
   "sahana/sahana-accesscontroller-approot-lfi.yaml": "b147f7996faf63e5e6576aa6050e7a9b9123541dfbc859f6d88ac93a42d86279",
   "sahana/sahana-stream-mod-lfi.yaml": "3c6ac6875e9de89f9abe639b21039e7963f7805a23f3ee94d69cae78ac9b3bb8",
   "sahana/sahana-xml-sel-sqli.yaml": "f71e16e0988205ca607d50b385eeee714b287d5a38a0cb7d3666233723f7b91b",
+  "saleor/CVE-2026-24136.yaml": "42f39215cdfae137ec74bffd3fe414728dc26abcb8bd586e7f0d2d973d228bf8",
   "salescart/salescart-login-sqli.yaml": "b3a926d5e07e577189b5c9a34f17177d7c5380bd65383237514caf246e490763",
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
   "samba/samba-swat-detect.yaml": "018d365236a3801665ba3578859bc1f911299b59f4cc6a89801f50c3c2f01694",

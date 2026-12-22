@@ -15866,6 +15866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sahana-xml-mock
 - sahana/sahana-xml-sel-sqli
 
+## saleor-mock
+- saleor/CVE-2026-24136
+
 ## salescart-login-mock
 - salescart/salescart-login-sqli
 

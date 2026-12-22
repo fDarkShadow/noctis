@@ -2627,6 +2627,7 @@
   "CVE-2026-22205": {"primary":[],"secondary":[7.5]},
   "CVE-2026-2329": {"primary":[9.8],"secondary":[]},
   "CVE-2026-23491": {"primary":[7.5],"secondary":[]},
+  "CVE-2026-24136": {"primary":[7.5],"secondary":[]},
   "CVE-2026-25055": {"primary":[8.1],"secondary":[]},
   "CVE-2026-25116": {"primary":[8.8],"secondary":[7.6]},
   "CVE-2026-25231": {"primary":[],"secondary":[7.5]},
