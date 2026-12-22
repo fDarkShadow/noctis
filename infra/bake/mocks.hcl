@@ -726,6 +726,7 @@ group "default" {
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
     "datalife-1412-mock",
+    "datalogics-mock",
     "datatrack-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
@@ -1203,6 +1204,7 @@ group "default" {
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
+    "geekybot-mock",
     "gemitel-mock",
     "geneko-confile-mock",
     "geneko-router-detect-mock",
@@ -3263,6 +3265,7 @@ group "default" {
     "spamass-milter-mock",
     "spark-mock",
     "sparkleblog-mock",
+    "speakout-mock",
     "specview-mock",
     "sphider-5211-mock",
     "sphider-mock",
@@ -10697,6 +10700,15 @@ target "datalife-1412-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalogics-mock" {
+  name       = "datalogics-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalogics-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalogics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datatrack-mock" {
   name       = "datatrack-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14950,6 +14962,15 @@ target "geeklog-1470-mock" {
   context    = "../docker/geeklog-1470-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geeklog-1470-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geekybot-mock" {
+  name       = "geekybot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geekybot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geekybot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33320,6 +33341,15 @@ target "sparkleblog-mock" {
   context    = "../docker/sparkleblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sparkleblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "speakout-mock" {
+  name       = "speakout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/speakout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/speakout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

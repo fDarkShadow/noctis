@@ -2654,6 +2654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
+## datalogics-mock
+- wordpress-datalogics/CVE-2026-39583
+
 ## datatrack-mock
 - datatrack/CVE-2010-2043
 
@@ -4201,6 +4204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geeklog-1470-mock
 - geeklog/CVE-2013-1470
+
+## geekybot-mock
+- wordpress-geeky-bot/CVE-2026-40772
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934
@@ -8539,6 +8545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contest-gallery/CVE-2026-40771
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
@@ -8944,6 +8951,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
+- wordpress-redsys-gateway-light/CVE-2026-40741
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
@@ -16727,6 +16735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
+
+## speakout-mock
+- wordpress-speakout/CVE-2026-39530
 
 ## specview-mock
 - specview/CVE-2012-5972
