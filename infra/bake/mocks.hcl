@@ -3720,6 +3720,7 @@ group "default" {
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
+    "websphere-giop-detect-mock",
     "websphere-http-detect-mock",
     "websphere-mock",
     "websphere-mq-mqi-detect-mock",
@@ -37332,6 +37333,14 @@ target "webshop-hun-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webshop-hun-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websphere-giop-detect-mock" {
+  name       = "websphere-giop-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websphere-giop-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websphere-giop-detect-mock:${variant}"]
 }
 
 target "websphere-http-detect-mock" {

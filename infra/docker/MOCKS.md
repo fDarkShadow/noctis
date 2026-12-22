@@ -18083,6 +18083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
 
+## websphere-giop-detect-mock
+- websphere/ibm-websphere-giop-detect
+
 ## websphere-http-detect-mock
 - websphere/ibm-websphere-http-detect
 

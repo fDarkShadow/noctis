@@ -9274,6 +9274,7 @@
   "webserver-4d/CVE-2002-1521.yaml": "ad3f66e93033f542278f12780c7df880f8e0a3e998b8bf3cc9c6325ddcfd8c7b",
   "webshop-hun/CVE-2015-2244.yaml": "49659af6aecde5c2bc3e98511633c8a4a253d3b8de0f61a3aaa142bf5899f92d",
   "websphere/CVE-2015-7450.yaml": "890f7f588cdc247cb1b428d71d8796ccb06dcf1d7e5a40fa5c6c27212f2a636f",
+  "websphere/ibm-websphere-giop-detect.yaml": "ca6794adfcd88ee34e3266b4066f84e52221695735876b2154816023c05d93ef",
   "websphere/ibm-websphere-http-detect.yaml": "2b0b26c28d10f1fdca24adeb15a2979ade0510d4c8051ca909d4773b8226da6d",
   "webspirs/CVE-2001-0211.yaml": "709633882e3df42e8cd72550ab91ff876dbd01160b312d72b0bbca4f05eb6757",
   "websvn/CVE-2011-5221.yaml": "359b8c161f192b01784ce2746546df32c8aa4026e2cc9718ede94d4a15b7afa5",
