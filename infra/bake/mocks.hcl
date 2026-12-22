@@ -1086,6 +1086,7 @@ group "default" {
     "f5-tts-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
+    "falkordb-browser-mock",
     "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
@@ -2927,6 +2928,7 @@ group "default" {
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
+    "quick-playground-mock",
     "quick-polls-mock",
     "quickphp-45626-mock",
     "quickphp-traversal-mock",
@@ -3681,6 +3683,7 @@ group "default" {
     "viewvc-mock",
     "vigorconnect-mock",
     "viralator-mock",
+    "visa-acceptance-mock",
     "visual-synapse-mock",
     "visualware-2043-mock",
     "vivotek-mock",
@@ -3820,6 +3823,7 @@ group "default" {
     "websphere-mock",
     "websphere-mq-mqi-detect-mock",
     "webspirs-mock",
+    "webstack-theme-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
     "webtester-phpinfo-mock",
@@ -3875,6 +3879,7 @@ group "default" {
     "wondercms-detect-mock",
     "wondercms-page-lfi-mock",
     "wonderdesk-1788-mock",
+    "woo-product-filter-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
@@ -13947,6 +13952,15 @@ target "fake-identd-mock" {
   context    = "../docker/fake-identd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fake-identd-mock:${variant}"]
+}
+
+target "falkordb-browser-mock" {
+  name       = "falkordb-browser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/falkordb-browser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/falkordb-browser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "famd-mock" {
@@ -30376,6 +30390,15 @@ target "quest-kace-4046-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quick-playground-mock" {
+  name       = "quick-playground-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quick-playground-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quick-playground-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quick-polls-mock" {
   name       = "quick-polls-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37099,6 +37122,15 @@ target "viralator-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "visa-acceptance-mock" {
+  name       = "visa-acceptance-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visa-acceptance-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visa-acceptance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "visual-synapse-mock" {
   name       = "visual-synapse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38343,6 +38375,15 @@ target "webspirs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webstack-theme-mock" {
+  name       = "webstack-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webstack-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webstack-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "websvn-1236-mock" {
   name       = "websvn-1236-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38833,6 +38874,15 @@ target "wonderdesk-1788-mock" {
   context    = "../docker/wonderdesk-1788-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wonderdesk-1788-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woo-product-filter-mock" {
+  name       = "woo-product-filter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woo-product-filter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woo-product-filter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
