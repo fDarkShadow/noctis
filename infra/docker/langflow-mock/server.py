@@ -81,7 +81,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, json.dumps({"version": VERSION, "main_version": VERSION,
                                         "package": "Langflow"}, separators=(",", ":")))
         elif self.path.startswith("/api/v1/monitor/transactions?"):
-            if VULN_MODE:
+            if VULN_MODE and os.environ.get("LANGFLOW_PLAIN_LIST") == "1":
+                self._send(200, "[]")  # 1.0 / 1.1: unpaginated list
+            elif VULN_MODE:
                 self._send(200, '{"items":[],"total":0,"page":1,"size":50,"pages":0}')
             else:
                 self._send(403, '{"detail":"No authentication credentials provided"}')
