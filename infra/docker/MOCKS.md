@@ -11085,6 +11085,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - langflow/CVE-2026-21445
 - langflow/CVE-2026-33017
 
+## language-system-34108-mock
+- guardian-language-system/CVE-2026-34108
+- guardian-language-system/CVE-2026-34109
+- guardian-language-system/CVE-2026-34110
+- guardian-language-system/CVE-2026-34111
+- guardian-language-system/CVE-2026-34112
+
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
 
