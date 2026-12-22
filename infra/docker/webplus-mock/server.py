@@ -5,6 +5,9 @@ WEBPLUS_MODE:
   vuln     /webplus.exe?script=<x> answers with the Web+ error page quoting the script path
   patched  /webplus.exe answers with a generic 404
   echo     honeypot: every .exe path answers with the Web+ error page
+  about_echo honeypot: every path with ?about answers the about page
+  about    /webplus and /webplus.exe answer ?about with the Web+ about page (version, build, host data);
+           any other query gets a 404 (the .exe path-disclosure branch is unchanged)
 WEBPLUS_DIR: folder holding webplus.exe, default "/cgi-bin".
 """
 import os
@@ -15,6 +18,24 @@ from mocklib import serve
 
 MODE = os.environ.get("WEBPLUS_MODE", "patched")
 DIR = os.environ.get("WEBPLUS_DIR", "/cgi-bin")
+
+
+ABOUT = """<html><head><title>About TalentSoft Web+</title></head><body>
+<h2>TalentSoft Web+</h2>
+<br><b>Version: </b>: 4.6.2</b>
+<br><b>Web+ Server Compile Number</b>: 4.6.2.4510
+<br><b>Web+ Client Compile Number</b>: 4.6.2.4388
+<br><b>Operating System</b>: Windows NT 4.0
+<center>Web+ Server Version <B>4.6.2</B>
+Web+ Monitor Server Version <B>4.6.2</B>
+Web+ Client Version <B>4.6.2</B>
+Release Date <B>March 1999</B>
+User Name <B><i>Noctis</i></B><BR>
+Company Name <B><i>Example Co</i></B><BR>
+Web Server IP Address <B>192.0.2.10&nbsp;</CENTER>
+Web Server Domain Name www.example.test&nbsp;</CENTER>
+</body></html>
+"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -32,6 +53,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlsplit(self.path)
         exe = u.path.rsplit("/", 1)[-1]
+        if MODE == "about_echo" and u.query == "about":
+            return self._send(200, ABOUT)
+        if MODE == "about" and exe in ("webplus", "webplus.exe") and u.query == "about":
+            if u.path.rsplit("/", 1)[0] != DIR:
+                return self._send(404, "Not found")
+            return self._send(200, ABOUT)
+        if MODE == "about":
+            return self._send(404, "Not found")
         folder = u.path[: len(u.path) - len(exe) - 1]
         if not exe.endswith(".exe") or folder != DIR:
             return self._send(404, "Not found")

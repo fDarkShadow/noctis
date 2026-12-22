@@ -18032,6 +18032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
+- webplus/webplus-version-detection
 
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure

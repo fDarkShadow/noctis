@@ -1,0 +1,10 @@
+---
+- name: "webplus-version-detection — Talentsoft Web+ version disclosure"
+  hosts: webplus_version
+  gather_facts: false
+  vars:
+    cve_id: "webplus-version-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webplus/webplus-version-detection.yaml"
+  roles:
+    - common_docker

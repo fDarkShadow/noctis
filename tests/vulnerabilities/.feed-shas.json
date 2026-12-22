@@ -9251,6 +9251,7 @@
   "weborf/weborf-traversal.yaml": "34ab55126d3f6894754dd139fa035460cb3495f4df7dc09849b24c94172be594",
   "webpagetest/webpagetest-gettext-file-read.yaml": "5ec5191da9459037925b178ef606fb1a9ae0d7e8795142f707d1b1bb3aba4e06",
   "webplus/webplus-install-path-disclosure.yaml": "058741c9fc4f7ef591e54b52b37eeb6d94f6034fda828bfd9dc4fe397fa3d931",
+  "webplus/webplus-version-detection.yaml": "cdcbfcca7c5c7e1b80f5f398667c7e5a9717495cc05fa90fd31c52582db36225",
   "websense-triton/CVE-2015-2748.yaml": "72440446d24f661ab0a29271ce0b5a43e2f890b5d633136ad4f699e2ce00543f",
   "websense-triton/websense-triton-jsp-source-disclosure.yaml": "23790dede873e3595bb2c80884680d21db7884c722629f59363e4c789ffc2628",
   "webserver-4d/CVE-2002-1521.yaml": "ad3f66e93033f542278f12780c7df880f8e0a3e998b8bf3cc9c6325ddcfd8c7b",
