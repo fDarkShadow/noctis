@@ -18739,6 +18739,21 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
+## wordpress-39492-mock
+- wordpress-wp-maps/CVE-2026-39492
+
+## wordpress-39493-mock
+- wordpress-simply-schedule-appointments/CVE-2026-39493
+
+## wordpress-39511-mock
+- wordpress/CVE-2026-39511
+
+## wordpress-39512-mock
+- wordpress-geodirectory/CVE-2026-39512
+
+## wordpress-39519-mock
+- wordpress-geekybot/CVE-2026-39519
+
 ## wordpress-40798-mock
 - wordpress-wpforo/CVE-2026-40798
 
@@ -19218,6 +19233,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
+
+## wp-lot61-mock
+- wordpress-ecommerce-product-catalog/CVE-2026-52693
+- wordpress-fastdup/CVE-2026-52703
+- wordpress-gptranslate/CVE-2026-49776
+- wordpress-inpost-gallery/CVE-2026-39574
+- wordpress-woocommerce-digital-signature/CVE-2026-52694
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
