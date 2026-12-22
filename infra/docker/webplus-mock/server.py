@@ -5,6 +5,7 @@ WEBPLUS_MODE:
   vuln     /webplus.exe?script=<x> answers with the Web+ error page quoting the script path
   patched  /webplus.exe answers with a generic 404
   echo     honeypot: every .exe path answers with the Web+ error page
+  about_echo honeypot: every path with ?about answers the about page
   about    /webplus and /webplus.exe answer ?about with the Web+ about page (version, build, host data);
            any other query gets a 404 (the .exe path-disclosure branch is unchanged)
 WEBPLUS_DIR: folder holding webplus.exe, default "/cgi-bin".
@@ -52,6 +53,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlsplit(self.path)
         exe = u.path.rsplit("/", 1)[-1]
+        if MODE == "about_echo" and u.query == "about":
+            return self._send(200, ABOUT)
         if MODE == "about" and exe in ("webplus", "webplus.exe") and u.query == "about":
             if u.path.rsplit("/", 1)[0] != DIR:
                 return self._send(404, "Not found")
