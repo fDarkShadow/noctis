@@ -8597,6 +8597,7 @@
   "sunftp/CVE-2001-0283.yaml": "41ada46c3e1767352ff0b405f5f2aeb1ecac4ae7c92bccdac48de33992d4c9c9",
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
   "sunny-webbox/sunny-webbox-detect.yaml": "29a7ea3cd74b15a53ec3b6d7ebecba773f0c47dfb11661de2564ae42a98adcf2",
+  "sunway-forcecontrol/sunway-forcecontrol-netserver-dos.yaml": "75b12ef0f8caf3aaa83f8a6b30978959093ebd82cecd7aa52608232208d7c1eb",
   "supermicro-ipmi/plaintext-password-disclosure.yaml": "56526995a49971698fae92d50c6d9e21af5a4aca81f86318db80c73567bdd3cb",
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "support-incident-tracker/CVE-2011-5073.yaml": "2262da27fc4f3ac47ff6883d7b786a82dce051da550080382d9db8adf87c967c",

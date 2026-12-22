@@ -249,6 +249,7 @@ _CATEGORY_RE = re.compile(
 # `filters.exclude_categories` only see feeds that carry a category).
 CATEGORY_EXEMPT = {
     "servu/CVE-2026-28318.yaml",  # denial of service, version check
+    "sunway-forcecontrol/sunway-forcecontrol-netserver-dos.yaml",  # denial of service, crash proof
 }
 
 

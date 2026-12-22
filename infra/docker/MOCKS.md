@@ -16721,6 +16721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
 
+## sunway-forcecontrol-mock
+- sunway-forcecontrol/sunway-forcecontrol-netserver-dos
+
 ## supermicro-ipmi-psblock-mock
 - supermicro-ipmi/plaintext-password-disclosure
 
