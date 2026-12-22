@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""WordPress + iPaymu for WooCommerce webhook mock (CVE-2026-0656): 2.0.2 (vuln) and 2.0.3 (patched) replies."""
+"""WordPress + iPaymu for WooCommerce webhook mock (CVE-2026-0656): 2.0.2 (vuln) and 2.0.3 (patched) replies.
+
+IPAYMU_MODE=catchall answers 404 "Order not found" to everything (not the plugin).
+"""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
-VULN = os.environ.get("IPAYMU_MODE", "patched") == "vuln"
+MODE = os.environ.get("IPAYMU_MODE", "patched")
+VULN = MODE == "vuln"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,7 +31,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
             payload = {}
-        if self.path != "/?wc-api=ipaymu_wc_gateway":
+        if MODE == "catchall":
+            self._send(404, "Order not found")
+        elif self.path == "/?wc-api=noctis_absent_gateway":
+            self._send(400, "-1")
+        elif self.path != "/?wc-api=ipaymu_wc_gateway":
             self._send(404, "Not found")
         elif VULN:
             if not str(payload.get("id_order", "")).isdigit():

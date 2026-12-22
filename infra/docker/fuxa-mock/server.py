@@ -55,6 +55,10 @@ class Handler(BaseHTTPRequestHandler):
     def _denied(self, message="Unauthorized!"):
         self._send(401, {"error": "unauthorized_error", "message": message})
 
+    def _gated(self):
+        """1.2.9 with Node-RED enabled: its guard sits in front of the whole server and only trusts the Referer."""
+        return MODE == "vuln" and "/fuxa" not in self.headers.get("Referer", "")
+
     def _is_admin(self):
         if MODE == "open":
             return True
@@ -62,7 +66,9 @@ class Handler(BaseHTTPRequestHandler):
         return bool(claims) and (claims.get("id") == "admin" or claims.get("groups") == -1)
 
     def do_GET(self):
-        if self.path == "/":
+        if self.path != "/nodered/settings" and self._gated():
+            self._denied("Authentication required!")
+        elif self.path == "/":
             self._send(200, "<!doctype html><html><head><title>FUXA</title></head><body></body></html>", "text/html")
         elif self.path == "/api/users":
             if self._is_admin():
@@ -70,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._denied()
         elif self.path == "/nodered/settings":
-            if MODE == "open" or (VULN and "/fuxa" in self.headers.get("Referer", "")):
+            if VULN and "/fuxa" in self.headers.get("Referer", ""):
                 self._send(200, {"httpNodeRoot": "/", "version": "4.1.1"})
             else:
                 self._denied("Authentication required!")
@@ -83,7 +89,9 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length) or b"{}")
         except ValueError:
             payload = {}
-        if self.path == "/api/heartbeat":
+        if self._gated():
+            self._denied("Authentication required!")
+        elif self.path == "/api/heartbeat":
             if MODE == "open":
                 self._send(200, "", "text/plain")
                 return
