@@ -2972,6 +2972,7 @@ group "default" {
     "sahana-mock",
     "sahana-stream-lfi-mock",
     "sahana-xml-mock",
+    "saleor-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
     "samba-swat-detect-mock",
@@ -30658,6 +30659,15 @@ target "sahana-xml-mock" {
   context    = "../docker/sahana-xml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "saleor-mock" {
+  name       = "saleor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saleor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saleor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
