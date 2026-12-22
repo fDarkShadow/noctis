@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MetInfo CMS weixin doapi mock. Modes: vuln (cache write then include),
 noplugin (no cache/weixin directory: nothing runs, version still 8.0),
-echo (reflects the request body), patched (input escaped, fixed version)."""
+echo (reflects the request body, unaffected version), patched (input escaped, fixed version)."""
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
     stored = None
 
     def do_GET(self):
-        version = "7.8" if MODE == "patched" else "8.0"
+        version = "7.8" if MODE in ("patched", "echo") else "8.0"
         self._send(200, '<html><head><meta name="generator" content="MetInfo V%s" data-variable="/"></head></html>' % version, "text/html")
 
     def do_POST(self):
