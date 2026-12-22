@@ -1,0 +1,10 @@
+---
+- name: "profile-xss-version — PunBB profile.php cross-site scripting (1.1.3 and earlier)"
+  hosts: pbpx
+  gather_facts: false
+  vars:
+    cve_id: "profile-xss-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/punbb/profile-xss-version.yaml"
+  roles:
+    - common_docker

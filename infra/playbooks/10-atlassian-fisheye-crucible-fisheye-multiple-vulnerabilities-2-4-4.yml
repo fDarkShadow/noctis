@@ -1,0 +1,10 @@
+---
+- name: "fisheye-multiple-vulnerabilities-2-4-4 — Atlassian FishEye before 2.4.4 multiple vulnerabilities (version check)"
+  hosts: fe244
+  gather_facts: false
+  vars:
+    cve_id: "fisheye-multiple-vulnerabilities-2-4-4"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atlassian-fisheye-crucible/fisheye-multiple-vulnerabilities-2-4-4.yaml"
+  roles:
+    - common_docker

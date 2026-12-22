@@ -1,0 +1,135 @@
+# Interchange 5.4.0-5.4.4 and 5.6.0-5.6.2 — HTTP response splitting (no CVE), version check
+#
+# Remote banner check (QoD 70): reads the version Interchange prints in the footer of its administration login page (<catalog>/admin/login.html,
+# default catalog /shop): "<version> &copy; <years> Interchange Development Group". Affected: 5.4.0 to 5.4.4 and 5.6.0 to 5.6.2 (fixed in 5.4.5 and 5.6.3). No attack request is sent.
+# Compared as a version tuple (a 5.10 is newer than a 5.9), never as a prefix regex. A version the page does not announce
+# (hidden, customised) gives no finding, and a server answering every path with the same page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_interchange_38960.nasl (GPL-2.0-only); improvements: numeric version compare and a control request.
+uid: b4ad3916-9cb7-4445-9045-afc3cc7ab9ff
+name: "Interchange HTTP response splitting (version check)"
+description: |
+  Interchange 5.4.0 to 5.4.4 and 5.6.0 to 5.6.2 are affected by an HTTP response splitting vulnerability. The feed reads the version printed in the footer of the Interchange administration login page (/shop/admin/login.html, /cgi-bin/admin/login.html, /admin/login.html), after checking the page title "Interchange: Log in to Administration", with read-only GETs and reports it when it is in the affected ranges. A random absent path must not carry the same page. Nothing is exploited.
+category: exposure
+cves: []
+severity: low
+confidence_base: 0.30
+tags: [interchange, icdevgroup, http-response-splitting, http, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/38960"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ sib: "/noctis" + rand_hex(8) + ".html" }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: p
+      over:
+        - "/shop/admin/login.html"
+        - "/cgi-bin/admin/login.html"
+        - "/admin/login.html"
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: gate
+    action: script
+    store_as: gate
+    code: |
+      #{ ok: r.status == 200 && type_of(r.body) == "string" && ereg("(?i)<title>Interchange: Log in to Administration", r.body) }
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{g.sib}}"
+    condition: "gate.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)$", s);
+        if type_of(m) != "array" || m.len() < 2 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let v = "";
+      if gate.ok && ctl.status > 0 && !(type_of(ctl.body) == "string" && ereg("(?i)<title>Interchange: Log in to Administration", ctl.body)) {
+      if v == "" && r.status == 200 && type_of(r.body) == "string" {
+        let m = eregmatch("([0-9]+(?:\\.[0-9]+)+)[-0-9]*\\s*(?:&copy;|&#169;|\u00a9)\\s*[0-9]{4}(?:-[0-9]{4})?\\s*Interchange Development Group", r.body);
+        if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
+      }
+      }
+      let vuln = false;
+      let cur = pv(v);
+      if cur.len() > 0 {
+        for rg in [["5.4.0", true, "5.4.4", true], ["5.6.0", true, "5.6.2", true]] {
+          let ok = true;
+          if rg[0] != "" {
+            let c = cv(cur, pv(rg[0]));
+            if c < 0 || (c == 0 && rg[1] == false) { ok = false; }
+          }
+          if rg[2] != "" {
+            let c = cv(cur, pv(rg[2]));
+            if c > 0 || (c == 0 && rg[3] == false) { ok = false; }
+          }
+          if ok { vuln = true; }
+        }
+      }
+      #{ ok: v != "", vuln: vuln, version: v }
+
+  - id: report
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "Interchange announces a version affected by HTTP response splitting"
+        description: "The Interchange administration login page announces version {{ver.version}}, in the affected ranges (5.4.0 to 5.4.4, 5.6.0 to 5.6.2): HTTP response splitting."
+        remediation: "Upgrade Interchange to 5.4.5 or 5.6.3 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Interchange administration login page announces version {{ver.version}}"
+      stop: true
