@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/cgi-bin/adm.cgi" or form.get("page") != ["reboot_time"]:
             return self._send(404, "Not found")
         out = ""
-        m = re.search(r";echo NOCTIS\$\(\((\d+)\*(\d+)\)\);", form.get("reboot_time", [""])[0])
+        m = re.search(r";echo NOCTIS\$\(\((\d+)\*(\d+)\)\);#$", form.get("reboot_time", [""])[0])
         if MODE == "vuln" and form.get("reboot_enabled") == ["1"] and m:
             out = "NOCTIS%d\n" % (int(m.group(1)) * int(m.group(2)))
         return self._send(200, out + "<script>history.back()</script>")
