@@ -40,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "Not Allowed!")
         if MODE == "patched":
             return self._send(403, '{"success":false,"data":"Security check Failed"}', "application/json")
+        if os.environ.get("GKY_MODE_DISPLAY_ERRORS") == "1":
+            return self._send(200, "<b>Fatal error</b>: Call to undefined method GEEKYBOTthemesModel::" + form.get("functionName", "") + "()")
         self._send(500, "<p>There has been a critical error on this website.</p>")
 
 if __name__ == "__main__":
