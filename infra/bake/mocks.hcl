@@ -3865,6 +3865,11 @@ group "default" {
     "wordpress-2762-mock",
     "wordpress-28562-mock",
     "wordpress-3818-mock",
+    "wordpress-39492-mock",
+    "wordpress-39493-mock",
+    "wordpress-39511-mock",
+    "wordpress-39512-mock",
+    "wordpress-39519-mock",
     "wordpress-4527-mock",
     "wordpress-4747-mock",
     "wordpress-5151-mock",
@@ -38716,6 +38721,51 @@ target "wordpress-3818-mock" {
   context    = "../docker/wordpress-3818-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-3818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-39492-mock" {
+  name       = "wordpress-39492-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-39492-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-39492-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-39493-mock" {
+  name       = "wordpress-39493-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-39493-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-39493-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-39511-mock" {
+  name       = "wordpress-39511-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-39511-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-39511-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-39512-mock" {
+  name       = "wordpress-39512-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-39512-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-39512-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-39519-mock" {
+  name       = "wordpress-39519-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-39519-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-39519-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
