@@ -260,6 +260,7 @@ group "default" {
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
     "avm-fritzbox-web-detect-mock",
+    "avms-39111-mock",
     "avocent-kvm-default-credentials-mock",
     "avotus-mm-mock",
     "avtech-avc787-login-mock",
@@ -1444,6 +1445,7 @@ group "default" {
     "icingaweb2-http-detect-mock",
     "icingaweb2-mock",
     "icy-phoenix-xss-mock",
+    "idc-sfx2100-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ident-service-mock",
@@ -1917,6 +1919,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
+    "majordomo-mock",
     "majordomo2-mock",
     "mako-detect-mock",
     "mako-server-examples-mock",
@@ -2393,6 +2396,7 @@ group "default" {
     "open-xchange-app-suite-detect-mock",
     "open-xchange-mock",
     "open-xchange-server-detect-mock",
+    "openaev-24467-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
@@ -3012,6 +3016,7 @@ group "default" {
     "sahana-mock",
     "sahana-stream-lfi-mock",
     "sahana-xml-mock",
+    "saleor-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
     "samba-swat-detect-mock",
@@ -3687,6 +3692,7 @@ group "default" {
     "vtiger-graph-mock",
     "vtiger-service-xss-mock",
     "vtls-virtua-mock",
+    "vvveb-39918-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-fm-file-traversal-mock",
@@ -6522,6 +6528,15 @@ target "avm-fritzbox-web-detect-mock" {
   context    = "../docker/avm-fritzbox-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avm-fritzbox-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avms-39111-mock" {
+  name       = "avms-39111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avms-39111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avms-39111-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17107,6 +17122,14 @@ target "icy-phoenix-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "idc-sfx2100-mock" {
+  name       = "idc-sfx2100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idc-sfx2100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idc-sfx2100-mock:${variant}"]
+}
+
 target "idealbb-mock" {
   name       = "idealbb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21316,6 +21339,15 @@ target "mailspect-login-xss-mock" {
   context    = "../docker/mailspect-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "majordomo-mock" {
+  name       = "majordomo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/majordomo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/majordomo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25561,6 +25593,15 @@ target "open-xchange-server-detect-mock" {
   context    = "../docker/open-xchange-server-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-xchange-server-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openaev-24467-mock" {
+  name       = "openaev-24467-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openaev-24467-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openaev-24467-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31080,6 +31121,15 @@ target "sahana-xml-mock" {
   context    = "../docker/sahana-xml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "saleor-mock" {
+  name       = "saleor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saleor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saleor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37106,6 +37156,15 @@ target "vtls-virtua-mock" {
   context    = "../docker/vtls-virtua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtls-virtua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vvveb-39918-mock" {
+  name       = "vvveb-39918-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vvveb-39918-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vvveb-39918-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
