@@ -18668,11 +18668,26 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
+## wordpress-40798-mock
+- wordpress-wpforo/CVE-2026-40798
+
+## wordpress-42639-mock
+- wordpress-gd-rating-system/CVE-2026-42639
+
+## wordpress-42668-mock
+- wordpress-omnisend/CVE-2026-42668
+
 ## wordpress-4527-mock
 - wordpress/CVE-2014-4527
 
+## wordpress-45439-mock
+- wordpress-realtyna-wpl/CVE-2026-45439
+
 ## wordpress-4747-mock
 - wordpress/CVE-2010-4747
+
+## wordpress-48836-mock
+- wordpress-easy-invoice/CVE-2026-48836
 
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
