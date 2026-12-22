@@ -1,0 +1,145 @@
+# Generic OS command injection in the GET parameters of crawled pages
+# (issue #4138, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT 2017/gb_http_default_command_injection.nasl
+# (GPL-2.0-only): for every CGI parameter its web mirror found, it sends
+# "system('<cmd>')" and ";<cmd>" and looks for the command's output.
+# Here the parameters come from the scan's crawl (links with a query and GET forms,
+# at most 50 parameters), the payloads are the two of the original plus "|<cmd>" and
+# "$(<cmd>)" (shell forms appended to the value seen, system() replacing it), and the command is a benign
+# `echo noctis_$((A+B))`: only a shell that ran it prints the sum, which the request
+# never contains. Off by default (`destructive`): the values are sent to parameters
+# of scripts the scanner knows nothing about.
+uid: 74042ec2-3665-44f9-8a69-6df90d734d86
+name: "OS command injection in a web application parameter"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the
+  scan's crawl limits) and takes up to 50 GET parameters of its links and
+  forms. Each is sent with the value seen followed by a shell command
+  (;cmd, |cmd and $(cmd)), then with the value replaced by system('cmd'), where the command is echo
+  with an arithmetic expression (echo noctis_$((A+B)) with random numbers).
+  A reply that holds the computed sum proves that the server ran the command
+  through a shell: the request only carries the expression. The command
+  writes nothing, but the values reach scripts the scanner does not know
+  (which may store them), so the check runs only when the scan allows
+  destructive tests. Links and forms carrying an action word such as delete,
+  reset or logout are skipped.
+category: rce
+cves: []
+severity: critical
+confidence_base: 0.30
+tags: [http, crawler, generic, command-injection, rce, intrusive, destructive, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/4138
+  - https://owasp.org/www-community/attacks/Command_Injection
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(100000, 499999);
+      let b = rand_int(100000, 499999);
+      #{ expr: "noctis_$((" + a + "+" + b + "))", marker: "noctis_" + (a + b) }
+    store_as: mk
+
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: ""
+
+  - id: reset
+    action: set_var
+    var_name: resp
+    var_value: ""
+    loop:
+      # One item per (parameter, payload form); `last` lets the report run once.
+      over_expr: |
+        let cmd = "echo " + mk.expr;
+        // Shell forms are appended to the value seen; system('…') replaces it
+        // (code evaluated as PHP / Perl takes the parameter as a whole).
+        let forms = [";" + cmd, "|" + cmd, "$(" + cmd + ")"];
+        let out = [];
+        let seen = #{};
+        let n = 0;
+        for e in crawl.endpoints {
+          if e.method != "GET" { continue; }
+          // Skip a form or link that carries a state-changing action word.
+          let risky = false;
+          for k in e.params.keys() {
+            if ereg(`(?i)^(logout|logoff|signout|sign-out|sign_out|delete|del|remove|destroy|drop|purge|reset|shutdown|reboot|restart|unsubscribe)$`, k)
+              || ereg(`(?i)^(logout|logoff|signout|sign-out|sign_out|delete|del|remove|destroy|drop|purge|reset|shutdown|reboot|restart|unsubscribe)$`, "" + e.params[k]) { risky = true; }
+          }
+          if risky { continue; }
+          for p in e.params.keys() {
+            let key = e.path + "?" + p;
+            if key in seen { continue; }
+            seen[key] = true;
+            n += 1;
+            if n > 50 { break; }
+            let orig = e.params[p];
+            for f in forms {
+              out.push(#{ path: e.path, param: p, q: with_param(e.params, p, orig + f) });
+            }
+            out.push(#{ path: e.path, param: p, q: with_param(e.params, p, "system('" + cmd + "')") });
+          }
+          if n > 50 { break; }
+        }
+        if out.len() > 0 { out[out.len() - 1].last = true; }
+        out
+      var: point
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{point.path}}?{{point.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: collect
+    action: script
+    code: |
+      let n = if type_of(acc) == "map" { acc.count } else { 0 };
+      let list = if type_of(acc) == "map" { acc.list } else { "" };
+      let hit = #{};
+      if type_of(acc) == "map" { hit = acc.hit; }
+      let key = point.path + "?" + point.param;
+      if !(key in hit) && type_of(resp) == "map" && type_of(resp.body) == "string" && resp.body.contains(mk.marker) {
+        // One line per parameter: the first payload form that worked.
+        hit[key] = true;
+        n += 1;
+        list += point.path + "?" + point.q + " (parameter " + point.param + ")\n";
+      }
+      #{ count: n, list: list, hit: hit, done: "last" in point }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "acc.done && acc.count > 0"
+    source: acc.list
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "OS command injection in web application parameters"
+        description: >-
+          A parameter of the web application is passed to a system shell: an
+          echo command with an arithmetic expression sent in the parameter came
+          back computed in the reply. An attacker can run any command on the
+          server with the rights of the web application.
+        remediation: >-
+          Never build shell commands from request data: call the program
+          directly with an argument list, or validate the value against a strict
+          allow-list. Review the listed scripts and any others written the same
+          way.
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "Command output {{mk.marker}} returned for {{acc.count}} parameter(s):\n{{acc.list}}"

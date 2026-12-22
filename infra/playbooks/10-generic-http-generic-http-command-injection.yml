@@ -1,0 +1,10 @@
+---
+- name: "generic-http-command-injection — command injection in crawled GET parameters"
+  hosts: generic_http_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "generic-http-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/generic-http/generic-http-command-injection.yaml"
+  roles:
+    - common_docker
