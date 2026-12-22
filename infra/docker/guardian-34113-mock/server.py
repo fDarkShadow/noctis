@@ -11,7 +11,7 @@ without running a shell: inside `$(...)`, `sleep N` sleeps and a curl/wget URL
 (rebuilt with empty `$()` removed) is fetched.
 
 GUARDIAN_MODE: vuln, patched (session.php exits after the redirect), tarpit
-(every job page answers late, nothing is executed), other (another application
+(nothing is executed; every request but the `sleep 0` control answers 6 s late), other (another application
 behind the same paths).
 """
 import os
@@ -77,7 +77,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(302, "", "login.php")
                 return
             if MODE == "tarpit":
-                time.sleep(6)
+                if not ident.startswith("$(sleep 0)"):
+                    time.sleep(6)
             else:
                 run_shell(ident)
             self._send(302, "<html></html>",
