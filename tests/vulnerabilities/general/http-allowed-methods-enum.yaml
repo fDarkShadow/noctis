@@ -9,9 +9,9 @@
 # Steps:
 #   1. PUT /noctis-<tok>.txt with a marker body, GET it back, then DELETE it and GET again. The marker
 #      read back proves the write (QoD 97); the final GET proves the cleanup.
-#   2. A bogus method gives a baseline status; each of GET HEAD POST PUT DELETE CONNECT OPTIONS TRACE is then
-#      sent to "/" and counts as enabled when the server answers it with something other than
-#      400, 405 or 501 and not with the baseline error. A server that answers the bogus method with a
+#   2. A bogus method gives a baseline status; each of GET HEAD POST CONNECT OPTIONS TRACE is then
+#      sent to "/" and counts as enabled when the server answers it 2xx or 3xx (PUT and DELETE are never
+#      sent to "/": they are listed from the write test). A server that answers the bogus method with a
 #      2xx/3xx answers everything: no method list is reported.
 #
 # Ported from OpenVAS/Greenbone NVT 2025/gb_http_allowed_methods_enum.nasl (OID 1.3.6.1.4.1.25623.1.0.153974,
@@ -136,7 +136,7 @@ steps:
     on_match:
       finding:
         title: "HTTP PUT lets anonymous clients write files"
-        description: "PUT /{{g.tok}}.txt stored a file that a GET returned, so anonymous clients can write to the web server. The file was removed with DELETE afterwards."
+        description: "PUT /{{g.tok}}.txt stored a file that a GET returned, so anonymous clients can write to the web server. The test deleted it with DELETE; the evidence says whether the file is gone, and /{{g.tok}}.txt must be removed by hand when it is not."
         remediation: "Disable PUT and DELETE for anonymous clients (WebDAV or script handlers) and require authentication for any write method."
         severity: high
         confidence_delta: 0.65
@@ -158,10 +158,13 @@ steps:
       if m.len() > 1 { int(m[1]) } else { 0 }
     store_as: bls
 
+  # PUT and DELETE are judged by the write test above (never sent to "/"): they join the list
+  # only when the stored file was written and removed.
   - id: init-acc
-    action: set_var
-    var_name: acc
-    var_value: ""
+    action: script
+    code: |
+      (if put_ok { "PUT(" + put_r.status + ") " } else { "" }) + (if put_ok && del_r.status >= 200 && del_r.status < 300 { "DELETE(" + del_r.status + ") " } else { "" })
+    store_as: acc
 
   - id: send-method
     action: tcp_connect
@@ -170,7 +173,7 @@ steps:
     store_as: mr
     loop:
       var: item
-      over: [GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE]
+      over: [GET, HEAD, POST, CONNECT, OPTIONS, TRACE]
 
   - id: collect
     action: script
@@ -178,7 +181,7 @@ steps:
       let b = if type_of(mr.banner) == "string" { mr.banner } else { "" };
       let m = eregmatch("^HTTP/1\\.[01] ([0-9][0-9][0-9])", b);
       let st = if m.len() > 1 { int(m[1]) } else { 0 };
-      let on = st > 0 && st != 400 && st != 405 && st != 501 && !(st >= 400 && st == bls);
+      let on = st >= 200 && st < 400;
       acc + (if on { item + "(" + st + ") " } else { "" })
     store_as: acc
 
@@ -191,7 +194,7 @@ steps:
     on_match:
       finding:
         title: "HTTP methods accepted by the web server"
-        description: "The web server answered these methods on / with a status other than 400, 405 and 501 (status in brackets): {{acc}}. PUT, DELETE, CONNECT and TRACE are not needed by most sites."
+        description: "The web server answered these methods on / with 2xx or 3xx (status in brackets; PUT and DELETE come from the write test): {{acc}}. PUT, DELETE, CONNECT and TRACE are not needed by most sites."
         remediation: "Restrict the web server to the methods the application needs (GET, HEAD, POST, OPTIONS) and refuse the others."
         severity: info
         confidence_delta: 0.40
