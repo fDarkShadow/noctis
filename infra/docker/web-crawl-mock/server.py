@@ -16,15 +16,20 @@ raw URL, as CERN httpd did; http.server itself folds a leading "//" to "/").
 WEBCRAWL_MODE=backup: the vuln site, plus backup copies left next to its files:
 /search.php.bak (PHP source served as text) and /about.html.old (an older copy
 of the page).
+WEBCRAWL_MODE=inject: the vuln site, but /cgi-bin/catalog.cgi passes its
+parameters to a shell (an echo with $((a+b)) comes back computed) and
+/search.php puts q into SQL unescaped (a quote gives a MySQL syntax error).
+Nothing is executed: the mock only imitates the replies.
 """
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from mocklib import serve
 
 MODE = os.environ.get("WEBCRAWL_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "coinhive", "skimmer", "cern", "backup")
+VULN_MODE = MODE in ("vuln", "coinhive", "skimmer", "cern", "backup", "inject")
 
 HOME = """<html><head><title>Example shop</title>
 <link rel="stylesheet" href="/static/site.css"></head><body>
@@ -91,6 +96,27 @@ $q = $_GET['q'] ?? '';
 # An older copy of /about.html, differing from the live page.
 ABOUT_OLD = ABOUT.replace("<h2>About</h2>", "<h2>About (2019 draft)</h2>")
 
+# Imitated shell: the echo of an arithmetic expansion after ; | $( or system('.
+SHELL_ECHO = re.compile(r"""(?:;|\||\$\(|system\(')\s*echo\s+(\w*)\$\(\((\d+)\+(\d+)\)\)""")
+
+
+def inject_reply(path, query):
+    """Reply of the inject mode's vulnerable scripts, or None."""
+    params = dict(parse_qsl(query, keep_blank_values=True))
+    if path == "/cgi-bin/catalog.cgi":
+        out = ""
+        for v in params.values():
+            m = SHELL_ECHO.search(v)
+            if m:
+                out += m.group(1) + str(int(m.group(2)) + int(m.group(3))) + "\n"
+        return "<html><body><pre>" + out + "</pre>No results</body></html>"
+    if path == "/search.php" and "'" in params.get("q", ""):
+        return ("<html><body><b>Warning</b>: You have an error in your SQL syntax; check the manual "
+                "that corresponds to your MySQL server version for the right syntax to use near "
+                "'\\'' at line 1</body></html>")
+    return None
+
+
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
 
@@ -120,6 +146,11 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "cern" and self.path == "/./members/":
             self._send(200, MEMBERS_PAGE)
             return
+        if MODE == "inject":
+            reply = inject_reply(path, urlsplit(self.path).query)
+            if reply is not None:
+                self._send(200, reply)
+                return
         if path == "/":
             home = HOME
             if MODE == "coinhive":
