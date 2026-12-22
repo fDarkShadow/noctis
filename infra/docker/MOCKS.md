@@ -17473,6 +17473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
 
+## untangle-custom-upload-mock
+- untangle/untangle-captive-portal-custom-upload-rce
+
 ## untangle-ng-firewall-detect-mock
 - untangle/untangle-ng-firewall-detect
 

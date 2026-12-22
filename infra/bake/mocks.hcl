@@ -3522,6 +3522,7 @@ group "default" {
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "untangle-custom-upload-mock",
     "untangle-ng-firewall-detect-mock",
     "upb-2217-mock",
     "upb-chat-xss-mock",
@@ -35546,6 +35547,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "untangle-custom-upload-mock" {
+  name       = "untangle-custom-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/untangle-custom-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/untangle-custom-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

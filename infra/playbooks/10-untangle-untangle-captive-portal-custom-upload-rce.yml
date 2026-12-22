@@ -1,0 +1,10 @@
+---
+- name: "Untangle Captive Portal custom page upload — untangle"
+  hosts: untangle_custom_upload
+  gather_facts: false
+  vars:
+    cve_id: "untangle-captive-portal-custom-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/untangle/untangle-captive-portal-custom-upload-rce.yaml"
+  roles:
+    - common_docker
