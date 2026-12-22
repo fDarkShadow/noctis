@@ -134,6 +134,63 @@ pub fn skip_for_missing_credentials(def: &TestDef, has_credentials: bool) -> boo
     false
 }
 
+/// Upper bound on the items a `loop: over_expr:` may yield. A list built from a target's
+/// reply (crawled links, parsed records) is attacker-sized: past this the tail is dropped
+/// with a warning, so one hostile site cannot pin a test in an endless loop.
+pub(crate) const MAX_LOOP_ITEMS: usize = 10_000;
+
+/// Evaluate a `loop: over_expr:` and return the list it yields. `()` (nothing to iterate,
+/// e.g. an empty optional result) and a reference to a variable that was never stored are
+/// an empty list; any other non-array value or error aborts the test, never silently a
+/// one-item loop.
+fn loop_items_from_expr(
+    code: &str,
+    vars: &std::collections::HashMap<String, Value>,
+    step_id: &str,
+) -> Result<Vec<Value>> {
+    let value = match crate::expr::eval_value(code, vars, step_id) {
+        Ok(v) => v,
+        // The list reads a variable that was never stored — the step meant to store it
+        // failed (port closed, timeout…), and a `condition:` cannot guard this, as it runs
+        // per item. Nothing to iterate: skip the loop, like a request that got no reply.
+        Err(crate::error::NoctisError::ExprError { message, .. })
+            if message.contains("Variable not found") =>
+        {
+            debug!(step = %step_id, "loop over_expr: {message} — nothing to iterate");
+            return Ok(Vec::new());
+        }
+        Err(e) => return Err(e),
+    };
+    match value {
+        Value::Array(mut items) => {
+            if items.len() > MAX_LOOP_ITEMS {
+                warn!(
+                    step = %step_id,
+                    items = items.len(),
+                    max = MAX_LOOP_ITEMS,
+                    "loop over_expr yielded too many items — truncated"
+                );
+                items.truncate(MAX_LOOP_ITEMS);
+            }
+            Ok(items)
+        }
+        Value::Null => Ok(Vec::new()),
+        other => Err(crate::error::NoctisError::ExprError {
+            step: step_id.to_string(),
+            message: format!(
+                "loop over_expr must evaluate to an array, got {}",
+                match other {
+                    Value::Bool(_) => "a boolean",
+                    Value::Number(_) => "a number",
+                    Value::String(_) => "a string",
+                    Value::Object(_) => "a map",
+                    _ => "another value",
+                }
+            ),
+        }),
+    }
+}
+
 async fn run_loop_group(
     steps: &[Step],
     cfg: &LoopConfig,
@@ -142,10 +199,12 @@ async fn run_loop_group(
 ) -> Result<bool> {
     let items: Vec<Value> = if let Some(list) = &cfg.over {
         list.clone()
+    } else if let Some(code) = &cfg.over_expr {
+        loop_items_from_expr(code, &ctx.vars, &steps[0].id)?
     } else if let Some(count) = cfg.count {
         (0..count).map(|i| Value::Number(i.into())).collect()
     } else {
-        warn!(step = %steps[0].id, "loop has neither 'over' nor 'count'");
+        warn!(step = %steps[0].id, "loop has none of 'over', 'over_expr' or 'count'");
         return Ok(false);
     };
 
@@ -299,6 +358,135 @@ steps:
             "token leaked into step error"
         );
         assert!(text.contains("<redacted>"), "expected redaction marker");
+    }
+
+    /// A feed whose loop iterates a list computed from a variable (`loop: over_expr:`),
+    /// keeping only the entries with parameters and injecting into each one.
+    fn over_expr_feed(expr: &str) -> TestDef {
+        let yaml = format!(
+            r#"
+uid: 3c4f2a9e-1b7d-4e55-8a61-0f2d9c3b7e40
+name: over-expr
+severity: info
+confidence_base: 0.5
+vars:
+  site:
+    endpoints:
+      - {{ path: "/search.php", params: {{ q: "x", page: 2 }} }}
+      - {{ path: "/static.html", params: {{}} }}
+      - {{ path: "/view.cgi", params: {{ id: "7" }} }}
+steps:
+  - id: build
+    action: script
+    loop:
+      over_expr: '{expr}'
+      var: ep
+    code: "with_param(ep.params, ep.inject, \"';x\")"
+    store_as: query
+  - id: report
+    action: match
+    source: query
+    pattern: "%27%3Bx"
+    on_match:
+      finding:
+        title: "hit"
+        evidence: "{{{{ep.path}}}}?{{{{query}}}}"
+        qod: 75
+"#
+        );
+        serde_saphyr::from_str(&yaml).expect("feed parses")
+    }
+
+    #[tokio::test]
+    async fn loop_over_expr_iterates_a_computed_list() {
+        let expr = "let out = []; for e in site.endpoints.filter(|e| e.params.len() > 0) { \
+                    for p in e.params.keys() { out.push(#{ path: e.path, params: e.params, inject: p }); } \
+                    } out";
+        let f = Runner::new(None)
+            .run(&over_expr_feed(expr), "127.0.0.1", Some(1), "http")
+            .await
+            .unwrap();
+        let evidence: Vec<String> = f
+            .iter()
+            .filter_map(|x| x.evidence.as_ref()?.response_excerpt.clone())
+            .collect();
+        assert_eq!(
+            evidence,
+            vec![
+                // Map keys iterate sorted: `page` is injected before `q`.
+                "/search.php?page=%27%3Bx&q=x".to_string(),
+                "/search.php?page=2&q=%27%3Bx".to_string(),
+                "/view.cgi?id=%27%3Bx".to_string(),
+            ]
+        );
+    }
+
+    #[tokio::test]
+    async fn loop_over_expr_unit_is_an_empty_loop() {
+        let f = Runner::new(None)
+            .run(&over_expr_feed("()"), "127.0.0.1", Some(1), "http")
+            .await
+            .unwrap();
+        assert!(f.is_empty());
+    }
+
+    #[tokio::test]
+    async fn loop_over_expr_non_array_is_an_error() {
+        let err = Runner::new(None)
+            .run(&over_expr_feed("site"), "127.0.0.1", Some(1), "http")
+            .await
+            .expect_err("a map is not a list");
+        assert!(
+            err.to_string().contains("must evaluate to an array"),
+            "{err}"
+        );
+    }
+
+    #[tokio::test]
+    async fn loop_over_expr_on_a_never_stored_var_is_an_empty_loop() {
+        let f = Runner::new(None)
+            .run(
+                &over_expr_feed("crawl.endpoints"),
+                "127.0.0.1",
+                Some(1),
+                "http",
+            )
+            .await
+            .unwrap();
+        assert!(f.is_empty());
+    }
+
+    #[test]
+    fn loop_items_from_expr_builds_past_the_cap() {
+        // A nested builder over a large stored list must reach the cap (and be truncated)
+        // rather than run out of Rhai operations.
+        let endpoints: Vec<Value> = (0..MAX_LOOP_ITEMS + 5)
+            .map(|i| serde_json::json!({ "path": format!("/p{i}"), "params": { "id": "1" } }))
+            .collect();
+        let vars = std::collections::HashMap::from([(
+            "site".to_string(),
+            serde_json::json!({ "endpoints": endpoints }),
+        )]);
+        let items = loop_items_from_expr(
+            "let out = []; for e in site.endpoints.filter(|e| e.params.len() > 0) { \
+             for p in e.params.keys() { out.push(#{ path: e.path, q: with_param(e.params, p, \"'\") }); } \
+             } out",
+            &vars,
+            "s",
+        )
+        .unwrap();
+        assert_eq!(items.len(), MAX_LOOP_ITEMS);
+    }
+
+    #[test]
+    fn loop_items_from_expr_truncates_huge_lists() {
+        let items = loop_items_from_expr(
+            &format!("let a = []; a.pad({}, 0); a", MAX_LOOP_ITEMS + 5),
+            &std::collections::HashMap::new(),
+            "s",
+        )
+        .unwrap();
+        assert_eq!(items.len(), MAX_LOOP_ITEMS);
     }
 
     /// End-to-end STARTTLS feed: cleartext greeting + `STARTTLS`, then

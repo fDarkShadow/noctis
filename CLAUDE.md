@@ -479,6 +479,19 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   and `des_ecb_encrypt_hex(key_hex, data_hex)` (single DES, ECB, no padding, 8-byte key, data a multiple of 8 bytes — the RFB "VNC Authentication" challenge; the feed reverses each password byte's bits first)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
+- **query building**: `url_encode(s)` (RFC 3986 unreserved kept, every other byte `%XX`) and
+  `with_param(params_map, name, value)` (encoded `a=1&b=2` query from a name → value map with
+  `name` set to `value`, names sorted, an array value repeats the name; any value type)
+
+### `loop:` — `over`, `over_expr`, `count`
+A step with `loop:` runs together with every following step that has no `loop:` (up to a
+`wait_oob`) once per item, the item in scope under `var`. `over:` is a fixed list, `count:` N
+iterations, `over_expr:` Rhai code (never templated, linted like `condition:`) evaluated when the
+loop starts whose array value is iterated — a list a previous step stored, built with
+`with_param` for parameter injection. Exactly one of the three (`task feeds-check`). `()` and a
+variable that was never stored (its step failed — a `condition:` can't guard this, it runs per
+item) iterate nothing; any other non-array value or error aborts the test; more than 10,000
+items are truncated with a warning (the builder gets a 5M-operation Rhai budget to get there).
 
 ## Test infrastructure (infra/)
 
