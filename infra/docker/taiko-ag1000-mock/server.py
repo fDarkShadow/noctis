@@ -43,9 +43,15 @@ OTHER_LOGIN = """<html><head><title>Edge Router</title>
 
 PAGES = {
     "/index.zhtml": "<html><body><h2>AG1000 Main</h2><a href=point.zhtml>Points</a></body></html>",
-    "/point.zhtml": "<html><body><h2>Point List</h2><table><tr><th>Point</th></tr></table></body></html>",
+    "/point.zhtml": """<html><head><script>function validate() { return true; }</script></head>
+<body><h2>Point List</h2><form onsubmit="return validate()"><table><tr><th>Point</th></tr></table>
+<input type="password" name="smtp_pw" value="mocksecret"></form></body></html>""",
     "/log.shtml": "<html><body><h2>Event Log</h2><table></table></body></html>",
 }
+# What a protected unit may answer with status 200 instead of a redirect.
+EXPIRED = ('<html><head><title>Session expired</title></head><body>'
+           '<a href="log.shtml">Event Log</a> <a href="point.zhtml">Point List</a>'
+           ' Please sign in again.</body></html>')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -68,6 +74,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, {"vuln": VULN_LOGIN, "other": OTHER_LOGIN}.get(MODE, PATCHED_LOGIN))
         elif path in PAGES and MODE != "patched":
             self._send(200, PAGES[path])
+        elif path == "/log.shtml":
+            self._send(200, EXPIRED)
         elif path in PAGES:
             self._send(302, "", {"Location": "/login.zhtml"})
         else:
