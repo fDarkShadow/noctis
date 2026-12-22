@@ -793,6 +793,7 @@ group "default" {
     "dlink-dcs-detect-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
+    "dlink-dir-alphanetworks-telnet-mock",
     "dlink-dir-detect-mock",
     "dlink-dir-session-cgi-mock",
     "dlink-dir100-7051-mock",
@@ -3171,6 +3172,7 @@ group "default" {
     "slp-udp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
+    "smartermail-24423-mock",
     "smartermail-52691-mock",
     "smartermail-http-detect-mock",
     "smartermail-mock",
@@ -11279,6 +11281,15 @@ target "dlink-dcs-mock" {
   context    = "../docker/dlink-dcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir-alphanetworks-telnet-mock" {
+  name       = "dlink-dir-alphanetworks-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir-alphanetworks-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir-alphanetworks-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32485,6 +32496,15 @@ target "smart-php-poll-auth-bypass-mock" {
   context    = "../docker/smart-php-poll-auth-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smart-php-poll-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartermail-24423-mock" {
+  name       = "smartermail-24423-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartermail-24423-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartermail-24423-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

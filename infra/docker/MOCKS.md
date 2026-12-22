@@ -2859,6 +2859,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir-alphanetworks-telnet-mock
+- dlink-dir/CVE-2026-42373
+- dlink-dir/CVE-2026-42374
+- dlink-dir/CVE-2026-42375
+- dlink-dir/CVE-2026-42376
+
 ## dlink-dir-detect-mock
 - dlink-dir/dlink-dir-detect
 
@@ -16427,6 +16433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
+
+## smartermail-24423-mock
+- smartermail/CVE-2026-24423
 
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
