@@ -17863,6 +17863,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - web-at-all/web-at-all-404-url-xss
 
 ## web-crawl-mock
+- general/coinhive-js-miner
 - general/web-mirroring
 
 ## web-file-browser-4831-mock

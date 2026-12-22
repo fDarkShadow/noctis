@@ -4,6 +4,9 @@
 WEBCRAWL_MODE=vuln: a site with links, a GET form and a POST form (CGI scripts
 with parameters) and a password-protected directory.
 WEBCRAWL_MODE=patched: one static page with no link, form or CGI.
+WEBCRAWL_MODE=coinhive: the vuln site, plus two pages embedding the Coinhive
+JavaScript miner (one plain, one with the hex-escaped "split" obfuscation), an
+AuthedMine (opt-in) page and a page that only names the services in its text.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -11,7 +14,8 @@ from urllib.parse import urlsplit
 
 from mocklib import serve
 
-VULN_MODE = os.environ.get("WEBCRAWL_MODE", "patched") == "vuln"
+MODE = os.environ.get("WEBCRAWL_MODE", "patched")
+VULN_MODE = MODE in ("vuln", "coinhive")
 
 HOME = """<html><head><title>Example shop</title>
 <link rel="stylesheet" href="/static/site.css"></head><body>
@@ -28,6 +32,28 @@ ABOUT = """<html><body><h2>About</h2>
 <input name="email"><textarea name="message"></textarea>
 <select name="topic"><option value="sales">Sales</option></select>
 </form><a href="/">Home</a></body></html>"""
+
+# Coinhive miner pages (WEBCRAWL_MODE=coinhive). The site key is a placeholder.
+COINHIVE_BLOG = """<html><head><title>Blog</title>
+<script src="https://coinhive.com/lib/coinhive.min.js"></script>
+<script>var miner = new CoinHive.Anonymous('NOCTIS-TEST-SITE-KEY'); miner.start();</script>
+</head><body><h2>Blog</h2><a href="/news.html">News</a>
+<a href="/donate.html">Donate</a> <a href="/privacy.html">Privacy</a></body></html>"""
+
+# AuthedMine asks the visitor first: reported as opt-in required.
+COINHIVE_DONATE = """<html><head><title>Donate</title>
+<script src="https://authedmine.com/lib/authedmine.min.js"></script>
+<script>var miner = new CoinHive.Anonymous('NOCTIS-TEST-SITE-KEY'); miner.start();</script>
+</head><body><h2>Donate CPU time</h2></body></html>"""
+
+# Only names the services in text: never reported.
+COINHIVE_PRIVACY = """<html><body><h2>Privacy</h2>
+<p>We block coin-hive.com, authedmine.com and coinhive.min.js on this site.</p></body></html>"""
+
+COINHIVE_NEWS = r"""<html><head><title>News</title>
+<script>var _0x3c=["\x73\x70\x6C\x69\x74","CoinHive"];
+var m=new CoinHive.User('NOCTIS-TEST-SITE-KEY','visitor');m.start();</script>
+</head><body><h2>News</h2></body></html>"""
 
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
@@ -56,7 +82,18 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(404, "<h1>Not Found</h1>")
             return
         if path == "/":
-            self._send(200, HOME)
+            home = HOME
+            if MODE == "coinhive":
+                home = home.replace('<a href="/about.html">', '<a href="/blog.html">Blog</a>\n<a href="/about.html">')
+            self._send(200, home)
+        elif MODE == "coinhive" and path == "/blog.html":
+            self._send(200, COINHIVE_BLOG)
+        elif MODE == "coinhive" and path == "/news.html":
+            self._send(200, COINHIVE_NEWS)
+        elif MODE == "coinhive" and path == "/donate.html":
+            self._send(200, COINHIVE_DONATE)
+        elif MODE == "coinhive" and path == "/privacy.html":
+            self._send(200, COINHIVE_PRIVACY)
         elif path == "/about.html":
             self._send(200, ABOUT)
         elif path in ("/cgi-bin/catalog.cgi", "/search.php", "/contact.php"):
