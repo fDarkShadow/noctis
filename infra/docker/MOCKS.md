@@ -4252,6 +4252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
 
+## gpt4free-mcp-mock
+- gpt4free/CVE-2026-156570
+
 ## grafana-26148-mock
 - grafana/CVE-2022-26148
 
