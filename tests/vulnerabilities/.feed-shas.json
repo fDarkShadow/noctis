@@ -10519,7 +10519,7 @@
   "wordpress-wpcf7-redirect/CVE-2021-24281.yaml": "0b6f6f1c3672d486a57f7008bbeaa25b0bef8c0f8d253cd5194592146f3cbc0b",
   "wordpress-wpcf7-redirect/CVE-2021-24282.yaml": "c5775bd137f48b48e0c7d8e5c158ca4e1d699b8b4ca65f82bb17028ad55b1f91",
   "wordpress-wpcf7-redirect/CVE-2022-0250.yaml": "4708d22e92ef45b3bba4a73095129b4f9e13d7ec6b4d54a2ee96052217b21e2a",
-  "wordpress-wpdatatables/CVE-2026-49080.yaml": "627576724c148d350274dc0b69d9665aa1880487277e1c151c8cf466a37ba82e",
+  "wordpress-wpdatatables/CVE-2026-49080.yaml": "80851178da71ad6f51ac5f364914d82b290e8e9f1ea0e369159eb84b7c237e8b",
   "wordpress-wpdiscuz/CVE-2020-13640.yaml": "1850e7735aae7b8ea949be62cb74d16b34d1f9ffc0d1b71d9d21b86a07e259be",
   "wordpress-wpdiscuz/CVE-2020-24186.yaml": "1d7d45e6a639cc38f2708fea70b0fac418184762d8f8b729f5523b6d981353bf",
   "wordpress-wpdiscuz/CVE-2023-3869.yaml": "417e28994aae56d7fbde3b205b79d7cd4b9c9118d49bf5227a02390afb376263",
