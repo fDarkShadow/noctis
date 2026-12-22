@@ -8724,6 +8724,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paid-memberships-pro/CVE-2023-0631
 - wordpress-paid-memberships-pro/CVE-2023-23488
 - wordpress-password-protected/CVE-2023-32580
+- wordpress-passwordfree/CVE-2026-86704
 - wordpress-personalize-woocommerce-cart-page/CVE-2019-5979
 - wordpress-peters-login-redirect/CVE-2021-24939
 - wordpress-photo-gallery/CVE-2015-2324

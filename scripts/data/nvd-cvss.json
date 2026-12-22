@@ -2623,6 +2623,7 @@
   "CVE-2026-85748": {"primary":[],"secondary":[9.9]},
   "CVE-2026-85985": {"primary":[],"secondary":[5.4]},
   "CVE-2026-86047": {"primary":[],"secondary":[7.7]},
+  "CVE-2026-86704": {"primary":[],"secondary":[9.8]},
   "CVE-2026-92262": {"primary":[],"secondary":[9.9]},
   "CVE-2026-97380": {"primary":[],"secondary":[8.8]},
   "CVE-2014-4207": {"primary":[],"secondary":[]},
