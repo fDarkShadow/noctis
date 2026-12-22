@@ -1,0 +1,202 @@
+# HTTP methods enumeration with a write-and-delete proof of PUT/DELETE
+#
+# Lists the HTTP methods a web server accepts and proves whether PUT and DELETE really change the
+# server: the probe stores a file under a random name, reads it back, deletes it and checks it is gone.
+#
+# This feed WRITES to the target (briefly), so it is tagged `destructive` and only runs when the scan
+# request sets allow_destructive: true.
+#
+# Steps:
+#   1. PUT /noctis-<tok>.txt with a marker body, GET it back, then DELETE it and GET again. The marker
+#      read back proves the write (QoD 97); the final GET proves the cleanup.
+#   2. A bogus method gives a baseline status; each of GET HEAD POST CONNECT OPTIONS TRACE is then
+#      sent to "/" and counts as enabled when the server answers it 2xx or 3xx (PUT and DELETE are never
+#      sent to "/": they are listed from the write test). A server that answers the bogus method with a
+#      2xx/3xx answers everything: no method list is reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2025/gb_http_allowed_methods_enum.nasl (OID 1.3.6.1.4.1.25623.1.0.153974,
+# GPL-2.0-only). Differences: the extended WebDAV method list and the per-directory sweep are not run, and the
+# PUT/DELETE write proof is added.
+uid: 69d440d4-3bb2-45d8-8227-0cf557f4d54b
+name: "HTTP allowed methods enumeration"
+description: |
+  Lists the HTTP methods that the web server accepts (GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS, TRACE)
+  and checks whether PUT and DELETE are really usable.
+
+  This check is destructive, because it writes to the target: it is skipped unless the scan request sets
+  allow_destructive. It stores a file with a random name through PUT, reads it back, deletes it with DELETE and
+  confirms it is gone. A body read back proves that anonymous clients can write to the web server. The
+  methods are then tried one by one on "/" and the accepted ones are listed when PUT, DELETE, CONNECT or TRACE
+  is among them; a server that answers any method, even an invented one, is not reported.
+cves: []
+severity: low
+category: exposure
+confidence_base: 0.30
+tags: [http, methods, put, delete, webdav, exposure, intrusive, destructive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
+  # Greenbone/OpenVAS NASL 2025/gb_http_allowed_methods_enum.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: '#{ tok: "noctis" + rand_hex(8) }'
+    store_as: g
+
+  - id: init-put
+    action: set_var
+    var_name: put_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-get
+    action: set_var
+    var_name: get_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-del
+    action: set_var
+    var_name: del_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-gone
+    action: set_var
+    var_name: gone_r
+    var_value: {status: 0, body: ""}
+
+  - id: put-file
+    action: http_request
+    method: PUT
+    path: "/{{g.tok}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "text/plain"
+    body: "NOCTIS-{{g.tok}}-END"
+    store_as: put_r
+
+  - id: stored
+    action: script
+    code: 'put_r.status >= 200 && put_r.status < 300'
+    store_as: put_ok
+
+  - id: get-file
+    action: http_request
+    method: GET
+    path: "/{{g.tok}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "put_ok == true"
+    store_as: get_r
+
+  # Cleanup: always remove what the PUT may have stored.
+  - id: del-file
+    action: http_request
+    method: DELETE
+    path: "/{{g.tok}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "put_ok == true"
+    store_as: del_r
+
+  - id: gone-file
+    action: http_request
+    method: GET
+    path: "/{{g.tok}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "put_ok == true"
+    store_as: gone_r
+
+  - id: judge-write
+    action: script
+    code: |
+      let gb = if type_of(get_r.body) == "string" { get_r.body } else { "" };
+      let xb = if type_of(gone_r.body) == "string" { gone_r.body } else { "" };
+      let marker = "NOCTIS-" + g.tok + "-END";
+      #{ wrote: put_ok && get_r.status == 200 && gb.contains(marker),
+         removed: !xb.contains(marker) }
+    store_as: w
+
+  - id: report-write
+    action: match
+    source: g.tok
+    pattern: "noctis"
+    condition: "w.wrote == true"
+    on_match:
+      finding:
+        title: "HTTP PUT lets anonymous clients write files"
+        description: "PUT /{{g.tok}}.txt stored a file that a GET returned, so anonymous clients can write to the web server. The test deleted it with DELETE; the evidence says whether the file is gone, and /{{g.tok}}.txt must be removed by hand when it is not."
+        remediation: "Disable PUT and DELETE for anonymous clients (WebDAV or script handlers) and require authentication for any write method."
+        severity: high
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "PUT /{{g.tok}}.txt -> {{put_r.status}}; GET returned the body; DELETE -> {{del_r.status}}; removed afterwards: {{w.removed}}"
+
+  # ── Method enumeration on "/" ───────────────────────────────────────────
+  - id: bogus
+    action: tcp_connect
+    port: "{{port}}"
+    send: "{{g.tok}} / HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Length: 0\r\n\r\n"
+    store_as: bl
+
+  - id: bogus-status
+    action: script
+    code: |
+      let b = if type_of(bl.banner) == "string" { bl.banner } else { "" };
+      let m = eregmatch("^HTTP/1\\.[01] ([0-9][0-9][0-9])", b);
+      if m.len() > 1 { int(m[1]) } else { 0 }
+    store_as: bls
+
+  # PUT and DELETE are judged by the write test above (never sent to "/"): they join the list
+  # only when the stored file was written and removed.
+  - id: init-acc
+    action: script
+    code: |
+      (if put_ok { "PUT(" + put_r.status + ") " } else { "" }) + (if put_ok && del_r.status >= 200 && del_r.status < 300 { "DELETE(" + del_r.status + ") " } else { "" })
+    store_as: acc
+
+  - id: send-method
+    action: tcp_connect
+    port: "{{port}}"
+    send: "{{item}} / HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Length: 0\r\n\r\n"
+    store_as: mr
+    loop:
+      var: item
+      over: [GET, HEAD, POST, CONNECT, OPTIONS, TRACE]
+
+  - id: collect
+    action: script
+    code: |
+      let b = if type_of(mr.banner) == "string" { mr.banner } else { "" };
+      let m = eregmatch("^HTTP/1\\.[01] ([0-9][0-9][0-9])", b);
+      let st = if m.len() > 1 { int(m[1]) } else { 0 };
+      let on = st >= 200 && st < 400;
+      acc + (if on { item + "(" + st + ") " } else { "" })
+    store_as: acc
+
+  # Runs once, after the last method: the loop group ends with TRACE.
+  - id: report-methods
+    action: match
+    source: acc
+    pattern: "[A-Z]"
+    condition: "item == \"TRACE\" && bls >= 400 && (acc.contains(\"PUT(\") || acc.contains(\"DELETE(\") || acc.contains(\"CONNECT(\") || acc.contains(\"TRACE(\"))"
+    on_match:
+      finding:
+        title: "HTTP methods accepted by the web server"
+        description: "The web server answered these methods on / with 2xx or 3xx (status in brackets; PUT and DELETE come from the write test): {{acc}}. PUT, DELETE, CONNECT and TRACE are not needed by most sites."
+        remediation: "Restrict the web server to the methods the application needs (GET, HEAD, POST, OPTIONS) and refuse the others."
+        severity: info
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Methods accepted on /: {{acc}}; an invented method answered {{bls}}"

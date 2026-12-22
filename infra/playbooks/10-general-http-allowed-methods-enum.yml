@@ -1,0 +1,10 @@
+---
+- name: "http-allowed-methods-enum — HTTP allowed methods enumeration"
+  hosts: http_allowed_methods
+  gather_facts: false
+  vars:
+    cve_id: "http-allowed-methods-enum"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-allowed-methods-enum.yaml"
+  roles:
+    - common_docker
