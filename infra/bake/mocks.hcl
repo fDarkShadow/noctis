@@ -3944,6 +3944,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
+    "wordpress-lot57-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -39470,6 +39471,15 @@ target "wordpress-levelfour-storefront-mock" {
   context    = "../docker/wordpress-levelfour-storefront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-levelfour-storefront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot57-mock" {
+  name       = "wordpress-lot57-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot57-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot57-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
