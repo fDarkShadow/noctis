@@ -8505,6 +8505,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bold-page-builder/CVE-2022-2089
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
+- wordpress-breeze/CVE-2026-3844
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -10110,6 +10111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interworx-2035-mock
 - interworx/CVE-2014-2035
+
+## intrado-egw-mock
+- intrado-egw/CVE-2026-6074
 
 ## intramaps-application-xss-mock
 - intramaps/intramaps-application-aspx-xss
