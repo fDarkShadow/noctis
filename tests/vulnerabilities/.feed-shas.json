@@ -2348,6 +2348,7 @@
   "general/http-client-certificate-required.yaml": "9441e27d38de1e79f3f506eb0b81616c813a15b3d7ba73660a901ee02f8d1957",
   "general/http-cookie-httponly-attribute.yaml": "b1e051dd098d3d285f5d8c925ca5ff958b77d6f7ce4097f000bd8f3e3a2931c5",
   "general/http-cookie-secure-attribute.yaml": "cd314c3322076530d560f24973bf9fd47e8b27b52b16ebb6318d201e156ec5e4",
+  "general/http-os-banner-detect.yaml": "569362cfe4c6a29e0f14746ea2425897f4839f3647ac7e5ff6695134ac22e74e",
   "general/http-php-backup-files.yaml": "84a2e17b154a8f16743dbb11aa38c4d3647997ba890d459b8338ff76dd8311c0",
   "general/http-proxy-detect.yaml": "bda8ca4324561a919c6e06475a78d28febccd2e6aef08448339df93969610928",
   "general/http-security-headers-inventory.yaml": "cfb59258008e037c82021621b07e488597018f8b4458fb90fbc69a0d63ccf59b",
