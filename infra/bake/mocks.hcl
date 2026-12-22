@@ -3269,6 +3269,7 @@ group "default" {
     "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
+    "sunway-forcecontrol-mock",
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
@@ -33284,6 +33285,14 @@ target "sunsolve-cd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunsolve-cd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunway-forcecontrol-mock" {
+  name       = "sunway-forcecontrol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunway-forcecontrol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunway-forcecontrol-mock:${variant}"]
 }
 
 target "supermicro-ipmi-psblock-mock" {

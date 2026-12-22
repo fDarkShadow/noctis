@@ -1,0 +1,10 @@
+---
+- name: "Sunway ForceControl NetServer oversized request denial of service"
+  hosts: sunway_forcecontrol
+  gather_facts: false
+  vars:
+    cve_id: "sunway-forcecontrol-netserver-dos"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sunway-forcecontrol/sunway-forcecontrol-netserver-dos.yaml"
+  roles:
+    - common_docker
