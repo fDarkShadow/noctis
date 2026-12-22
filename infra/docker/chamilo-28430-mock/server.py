@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Chamilo LMS session grid mock (CVE-2026-28430).
 
-CHAMILO_MODE: vuln (1.11.32 footer, filters.custom_dates runs: SLEEP(n) delays the reply twice, as the
-count and list queries both carry it), patched (1.11.34 footer, the value is ignored), noajax (affected
-footer, grid refused), tarpit (fixed footer, every grid reply is slow whatever the payload).
+CHAMILO_MODE: vuln (1.11.32 changelog, filters.custom_dates runs: SLEEP(n) delays the reply twice, as the
+count and list queries both carry it), patched (1.11.34 changelog, the value is ignored), noajax (affected
+changelog, grid refused), tarpit (fixed changelog, every grid reply is slow whatever the payload).
 """
 import json
 import os
@@ -32,9 +32,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if urlsplit(self.path).path == PREFIX + "/index.php":
-            self._send(200, '<html><title>Chamilo</title><footer>Created with <a href="https://chamilo.org">'
-                            f"Chamilo {VERSION}</a></footer></html>")
+        path = urlsplit(self.path).path
+        if path == PREFIX + "/index.php":
+            self._send(200, '<html><head><meta name="generator" content="Chamilo 1" /></head>'
+                            "<body><footer>Powered by Chamilo</footer></body></html>")
+        elif path == PREFIX + "/documentation/changelog.html":
+            self._send(200, f"<h1>Chamilo&nbsp;Changelog</h1>\n<div><h1>Chamilo {VERSION} - Cassis, 28/02/2026</h1></div>")
         else:
             self._send(404, "Not found")
 
