@@ -133,7 +133,7 @@ steps:
       finding:
         title: "Device42 Appliance Manager ping command injection"
         description: "The ping tool of the Device42 Appliance Manager on port {{port}} ran a command placed in backquotes in the pingip field: after logging in with the factory account d42admin, a request with 127.0.0.1`expr {{m.a}} \\* {{m.b}}` was answered with the host 127.0.0.1{{m.prod}}, the computed product, which is not part of the request. An authenticated user can run operating system commands on the appliance."
-        remediation: "Change the password of the d42admin account, restrict the Appliance Manager (port 4242) to trusted management networks, and remove the appliance from untrusted networks since no vendor fix for the pingip field has been published."
+        remediation: "Change the password of the d42admin account, restrict the Appliance Manager (port 4242) to trusted management networks and keep the appliance off untrusted networks."
         confidence_delta: 0.45
         qod: 75
         evidence: "ping form with 127.0.0.1`expr {{m.a}} \\* {{m.b}}` answered: unknown host 127.0.0.1{{m.prod}}"

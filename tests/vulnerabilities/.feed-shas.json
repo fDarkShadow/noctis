@@ -1551,7 +1551,7 @@
   "desknow/CVE-2005-0332.yaml": "10392f861deaf53e94438a57d4b200f7a3cf56e9d5a40066de96a291029be94e",
   "devana/CVE-2010-2673.yaml": "37c8b13be122602624f6c7a7015ff1bd4070c86c9e51e4b0579de999111b69ce",
   "device42/device42-appliance-manager-default-credentials.yaml": "863ce477fc8ef83495a7758d8ff87d901b7f5a558a28a77698f9f57a21a48eb9",
-  "device42/device42-appliance-manager-ping-command-injection.yaml": "2bb9578f47c4efe374b08851e9ee7b66ac3eb7a86a26483afb7c12b488f43405",
+  "device42/device42-appliance-manager-ping-command-injection.yaml": "2ad7793ffac58eab47e8ff036f4afab4df10823d26006c95758982baba2c841d",
   "devoybb/devoybb-multiple-flaws.yaml": "5d673d0fbbe133397662304ef21a6f1450e6ea0e139cf40a4465d5cbb533f7ab",
   "dhcart/CVE-2008-6297.yaml": "e3b7b8f9975d65711dae43daa1a60457ed1ae8616b16bb19f3ac5f29615b03d1",
   "dialup-admin/dialup-admin-detect.yaml": "a787a51e9a5d7fa5693259684ec1b15cc60f69270bc373339c7443ec1b5df36e",
