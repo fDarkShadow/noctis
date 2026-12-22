@@ -2482,6 +2482,7 @@
   "general/zookeeper-4lw-exposed.yaml": "75d4276844060cda1b6b89fcae4af6bb8585b5484bd5a0d14469fd5a353f8335",
   "generic-http/generic-http-command-injection.yaml": "baafd58251b53ae666ea0c2934ac80d03475570be3b0197ecc49d81ae99286d3",
   "generic-http/generic-http-param-dir-traversal.yaml": "8f69f89633ae346c74b8b8d3007e32176b2bfa864d88241ba6a42980ef665c4b",
+  "generic-http/generic-http-sql-injection.yaml": "6dc3ffaf782c8b6ee56d4d4c48c3b06bb046e210a51fcf9c8d8a522fc8dcc76c",
   "generic-http/generic-xss-unknown-page.yaml": "ef54de12f139e8f2f2aec314d530df8a12ee46cd5cfdf3cfe2a05d115cdca94e",
   "generic-http/web-inf-descriptor-disclosure.yaml": "11fd30d53b415115477c089dcb59f56d42e52f564ea554abf9d5031b476c73fa",
   "generic-http/web-inf-dotslash-disclosure.yaml": "4245887d15dfa8397a0912ddf1f7c4613d9a66d107294958789c92daf41710e4",

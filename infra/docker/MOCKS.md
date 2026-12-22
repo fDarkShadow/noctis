@@ -17935,6 +17935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/web-directory-scanner
 - general/web-mirroring
 - generic-http/generic-http-command-injection
+- generic-http/generic-http-sql-injection
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
