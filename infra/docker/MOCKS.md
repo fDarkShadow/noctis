@@ -3815,6 +3815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fake-identd-mock
 - general/fake-identd
 
+## falkordb-browser-mock
+- falkordb-browser/CVE-2026-6057
+
 ## famd-mock
 - general/famd-service
 
@@ -15692,6 +15695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-4046-mock
 - kace/CVE-2011-4046
 
+## quick-playground-mock
+- wordpress-quick-playground/CVE-2026-1830
+
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
@@ -18108,6 +18114,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viralator-mock
 - viralator/CVE-2001-0849
 
+## visa-acceptance-mock
+- wordpress-visa-acceptance-solutions/CVE-2026-3461
+
 ## visual-synapse-mock
 - visual-synapse/CVE-2010-3743
 
@@ -18547,6 +18556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webspirs-mock
 - webspirs/CVE-2001-0211
 
+## webstack-theme-mock
+- wordpress-webstack-theme/CVE-2026-1555
+
 ## websvn-1236-mock
 - websvn/CVE-2016-1236
 
@@ -18714,6 +18726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wonderdesk-1788-mock
 - wonderdesk/CVE-2012-1788
+
+## woo-product-filter-mock
+- wordpress-woo-product-filter/CVE-2026-3830
 
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
