@@ -8271,6 +8271,7 @@
   "silverstripe/dev-build-path-disclosure.yaml": "e04d993fa799d77e3932f44397fb18b5796aa505e654f1f42a50deef2ba4403e",
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
   "simple-filemanager/simple-filemanager-login-bypass.yaml": "1ca1162eb0422dfc93458b3894f62ea0b3f0af4af3e6db722b3191365c03fc44",
+  "simple-form/simple-form-mail-relaying.yaml": "b519015358ab7069ec01f285021769befc583769d5acb160e67d69b85ba73cb3",
   "simple-invoices/CVE-2012-4932.yaml": "ced97e8da37d1e80d5c667a8e0f6f2c782d344ac68ad81a0aae0aeabc9f19bf0",
   "simple-search/CVE-2009-4866.yaml": "9d7600944cb3c4cf4d917bbb9de9207f7ad4ddb2f183391dc54417f1e1cff623",
   "simple-webserver/simple-webserver-dir-traversal.yaml": "f82ed3d65c165e2a605dd36d0701c9a42f12ec861fedba86fb41ee9df9fd95a5",

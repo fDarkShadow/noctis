@@ -1,0 +1,10 @@
+---
+- name: "Simple Form arbitrary mail relaying"
+  hosts: simple_form
+  gather_facts: false
+  vars:
+    cve_id: "simple-form-mail-relaying"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/simple-form/simple-form-mail-relaying.yaml"
+  roles:
+    - common_docker

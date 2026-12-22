@@ -3081,6 +3081,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
+    "simple-form-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -31605,6 +31606,15 @@ target "simple-flash-video-xss-mock" {
   context    = "../docker/simple-flash-video-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-flash-video-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-form-mock" {
+  name       = "simple-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
