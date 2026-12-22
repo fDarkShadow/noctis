@@ -3296,6 +3296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dscribe-register-xss-mock
 - digital-scribe/register-xss
 
+## dsgvo-google-web-fonts-mock
+- wordpress-dsgvo-google-web-fonts-gdpr/CVE-2026-3535
+
 ## dsx-communication-device-detect-mock
 - dsx/dsx-communication-device-detect
 
@@ -6051,6 +6054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6156
 - checkmk/CVE-2023-6157
 - checkmk/CVE-2023-6251
+- churchcrm/CVE-2026-39337
 - cms-made-simple/CVE-2016-7904
 - cms-made-simple/CVE-2017-11404
 - cms-made-simple/CVE-2017-11405
@@ -8782,6 +8786,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
+- wordpress-mw-wp-form/CVE-2026-5436
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-newsletter/CVE-2020-35933
 - wordpress-newsletter/CVE-2022-1756
@@ -11486,6 +11491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
+
+## marimo-mock
+- marimo/CVE-2026-39987
 
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
