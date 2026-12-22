@@ -1,0 +1,10 @@
+---
+- name: "compromised-webapp-skimmer — known skimmer script in crawled pages"
+  hosts: compromised_webapp_skimmer
+  gather_facts: false
+  vars:
+    cve_id: "compromised-webapp-skimmer"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/compromised-webapp-skimmer.yaml"
+  roles:
+    - common_docker

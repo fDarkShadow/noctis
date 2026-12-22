@@ -7,6 +7,9 @@ WEBCRAWL_MODE=patched: one static page with no link, form or CGI.
 WEBCRAWL_MODE=coinhive: the vuln site, plus two pages embedding the Coinhive
 JavaScript miner (one plain, one with the hex-escaped "split" obfuscation), an
 AuthedMine (opt-in) page and a page that only names the services in its text.
+WEBCRAWL_MODE=skimmer: the vuln site, plus a checkout page loading a published
+card-skimmer script (magentocore.net) and a page that only names skimmer
+domains in its text.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,7 +18,7 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WEBCRAWL_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "coinhive")
+VULN_MODE = MODE in ("vuln", "coinhive", "skimmer")
 
 HOME = """<html><head><title>Example shop</title>
 <link rel="stylesheet" href="/static/site.css"></head><body>
@@ -55,6 +58,19 @@ COINHIVE_NEWS = r"""<html><head><title>News</title>
 var m=new CoinHive.User('NOCTIS-TEST-SITE-KEY','visitor');m.start();</script>
 </head><body><h2>News</h2></body></html>"""
 
+# Skimmer pages (WEBCRAWL_MODE=skimmer): the injected tag as published for the
+# magentocore.net campaign. Nothing is served from that domain.
+SKIMMER_CHECKOUT = """<html><head><title>Checkout</title>
+<script type="text/javascript" src="https://magentocore.net/mage/mage.js"></script>
+</head><body><h2>Checkout</h2><form action="/checkout.php" method="post">
+<input name="cc_number"><input name="cc_cvv"></form>
+<a href="/security.html">Security</a></body></html>"""
+
+# Only names skimmer domains in text: never reported.
+SKIMMER_SECURITY = """<html><body><h2>Security</h2>
+<p>Our CSP blocks magentocore.net, rawgit.net and google-anaiytic.com.</p>
+<script src="/static/app.js"></script></body></html>"""
+
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
 
@@ -85,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
             home = HOME
             if MODE == "coinhive":
                 home = home.replace('<a href="/about.html">', '<a href="/blog.html">Blog</a>\n<a href="/about.html">')
+            if MODE == "skimmer":
+                home = home.replace('<a href="/about.html">', '<a href="/checkout.html">Checkout</a>\n<a href="/about.html">')
             self._send(200, home)
         elif MODE == "coinhive" and path == "/blog.html":
             self._send(200, COINHIVE_BLOG)
@@ -94,6 +112,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, COINHIVE_DONATE)
         elif MODE == "coinhive" and path == "/privacy.html":
             self._send(200, COINHIVE_PRIVACY)
+        elif MODE == "skimmer" and path == "/checkout.html":
+            self._send(200, SKIMMER_CHECKOUT)
+        elif MODE == "skimmer" and path == "/security.html":
+            self._send(200, SKIMMER_SECURITY)
         elif path == "/about.html":
             self._send(200, ABOUT)
         elif path in ("/cgi-bin/catalog.cgi", "/search.php", "/contact.php"):
