@@ -17915,6 +17915,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/cern-httpd-access-control-bypass
 - general/coinhive-js-miner
 - general/compromised-webapp-skimmer
+- general/web-directory-scanner
 - general/web-mirroring
 
 ## web-file-browser-4831-mock

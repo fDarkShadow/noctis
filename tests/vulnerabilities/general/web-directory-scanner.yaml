@@ -1,0 +1,148 @@
+# Common directories on the web server (issue #5703, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT DDI_Directory_Scanner.nasl (GPL-2.0-only), which
+# first checks that a random missing path answers 404, then requests a long list of
+# common directory names and records the ones that exist and the ones that ask for
+# authentication. Here the directories the scan's crawl saw are added to the list,
+# and the wordlist is a generic set of common directory names.
+# An informational inventory, no CVE and no cvss.
+uid: 4bdcc589-9e06-4f27-a263-9a8ffe1c0831
+name: "Web server directories discovered (crawl and common names)"
+description: >-
+  Requests a random missing directory first: when the server does not answer it
+  with 404, nothing more is sent, since every name would look present. Otherwise
+  requests about 90 common directory names (/admin/, /backup/, /cgi-bin/,
+  /uploads/, /phpmyadmin/…) without following redirects and records those that
+  answer 200, 401 or 403 or redirect to a page inside the directory (a
+  site-wide login redirect does not count), adds the directories that the
+  scan's web crawl requested with the same result or saw in links without
+  requesting them, and reports the list, marking
+  the directories that ask for authentication (401). Informational: the list
+  helps decide what to protect or remove and what to test further.
+category: exposure
+cves: []
+severity: info
+confidence_base: 0.30
+tags: [http, crawler, recon, directories, web-server]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5703
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/noctis-missing-{{oob_token}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: ctl
+
+  # The running lists live in `acc`, which each iteration's script reads back.
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: ""
+
+  - id: reset
+    action: set_var
+    var_name: resp
+    var_value: ""
+    loop:
+      # Each item carries `last` so that the report runs once, after the last request.
+      over_expr: |
+        let names = ["admin", "administrator", "api", "app", "apps", "assets", "backup",
+          "backups", "bak", "bin", "cache", "cgi", "cgi-bin", "cms", "conf", "config",
+          "console", "css", "dashboard", "data", "database", "db", "debug", "demo", "dev",
+          "doc", "docs", "download", "downloads", "examples", "export", "files", "forum",
+          "ftp", "home", "html", "icons", "images", "img", "include", "includes", "install",
+          "jmx-console", "js", "lib", "log", "login", "logs", "mail", "manager", "manual",
+          "members", "old", "panel", "phpmyadmin", "phpMyAdmin", "portal", "private", "pub",
+          "public", "scripts", "secure", "setup", "shop", "sql", "src", "staging", "stats",
+          "static", "status", "storage", "system", "temp", "test", "tmp", "tools", "upload",
+          "uploads", "user", "users", "vendor", "web", "webadmin", "webdav", "webmail",
+          "wiki", "wp-admin", "wp-content", "www"];
+        let out = [];
+        if type_of(ctl) == "map" && ctl.status == 404 {
+          for i in 0..names.len() {
+            out.push(#{ dir: "/" + names[i] + "/", last: i == names.len() - 1 });
+          }
+        }
+        out
+      var: item
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: resp
+
+  - id: collect
+    action: script
+    code: |
+      let found = if type_of(acc) == "map" { acc.found } else { "" };
+      let auth = if type_of(acc) == "map" { acc.auth } else { "" };
+      if type_of(resp) == "map" {
+        let s = resp.status;
+        let loc = "";
+        if "location" in resp.headers { loc = resp.headers["location"]; }
+        // A redirect counts only when its target path stays inside the directory
+        // (/admin/ -> /admin/login.php), never a site-wide login redirect.
+        let target = ereg_replace(`^[a-zA-Z][a-zA-Z0-9+.-]*://[^/]*`, "", split(loc, "?")[0]);
+        let inside = (s == 301 || s == 302 || s == 303 || s == 307 || s == 308)
+          && target.starts_with(item.dir);
+        if s == 200 || s == 401 || s == 403 || inside {
+          found += item.dir + " (" + s + ")\n";
+          if s == 401 { auth += item.dir + "\n"; }
+        }
+      }
+      if item.last {
+        let have = #{};
+        for l in split(found, "\n") { if l != "" { have[split(l, " ")[0]] = true; } }
+        for d in crawl.dirs {
+          if d.path in have || d.path == "/" { continue; }
+          have[d.path] = true;
+          // A crawled directory the crawler requested counts only when it answered
+          // 200/401/403; one it never requested is listed as seen in links.
+          let st = if type_of(d.status) == "()" { "seen in links" }
+            else if d.status == 200 || d.status == 401 || d.status == 403 { "" + d.status }
+            else { continue; };
+          if d.status == 401 { auth += d.path + "\n"; }
+          found += d.path + " (" + st + ")\n";
+        }
+      }
+      #{ found: found, auth: auth }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "item.last && acc.found != \"\""
+    source: acc.found
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Directories discovered on the web server"
+        description: >-
+          The web server serves, protects or redirects within the listed
+          directories (those marked "seen in links" were only seen in the site's
+          links). The list comes from the site's own links and from common
+          directory names, and shows content an attacker can reach or try to
+          brute-force.
+        remediation: >-
+          Review the list: remove backups, test, install and old directories,
+          restrict administration and upload directories to the people who need
+          them, and disable directory listings.
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Directories found (HTTP status of the directory itself; seen in links when the crawl did not request it):\n{{acc.found}}\nRequiring authentication (401):\n{{acc.auth}}"
