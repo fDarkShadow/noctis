@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gogs attachment upload mock (CVE-2026-25242). Modes: vuln, patched, other (not Gogs)."""
+"""Gogs attachment upload mock (CVE-2026-25242). Modes: vuln, vuln_brand (renamed instance), patched, other (not Gogs)."""
 import os
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,8 +41,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, "Bad Request: no CSRF token present", "text/plain")
         if MODE == "patched":
             return self._send(302, "", headers=[("Location", "/user/login")])
-        title = "Gogs" if MODE == "vuln" else "Gitea"
-        self._send(500, "<html><head><title>Internal Server Error - %s</title></head></html>" % title)
+        author = "Gitea" if MODE == "other" else "Gogs"
+        name = "Acme Code" if MODE == "vuln_brand" else author
+        self._send(500, '<html><head><meta name="author" content="%s" />'
+                        "<title>Internal Server Error - %s</title></head></html>" % (author, name))
 
 
 TOKEN = secrets.token_urlsafe(24) + ":1797972203515854879"
