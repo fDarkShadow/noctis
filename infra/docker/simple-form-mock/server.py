@@ -8,6 +8,8 @@
 #                     newlines are removed from the subject; anything else gets an error page.
 #   SF_MODE=patched_echo : like patched but the error page repeats the rejected recipient (must not be
 #                     taken for a relay).
+#   SF_MODE=patched_subject : the recipient is accepted as is (Simple Form 2.2) but newlines are removed
+#                     from the subject (2.3): only the subject-tag feed must stay clean.
 #   SF_DIR=/cgi-bin : folder holding s_form.cgi (default web root).
 # Nothing is ever sent: the mock only renders the reply.
 import html
@@ -66,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         subject = f.get("form_email_subject", "")
         if not VULN:
             subject = subject.replace("\r", "").replace("\n", " ")
-            if to != CONFIGURED:
+            if MODE != "patched_subject" and to != CONFIGURED:
                 if MODE == "patched_echo":
                     return self._send(200, "<html><body>Error: recipient not allowed: %s</body></html>" % html.escape(to))
                 return self._send(200, "<html><body>Error: recipient not allowed</body></html>")
