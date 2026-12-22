@@ -8045,6 +8045,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-27372
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
+- spip/CVE-2026-22205
 - splunk/CVE-2014-8302
 - splunk/CVE-2014-8303
 - splunk/CVE-2015-7604
@@ -16561,6 +16562,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spip-mock
 - spip/CVE-2006-0517
+
+## spip-plugins-mock
+- spip/CVE-2026-27743
+- spip/CVE-2026-27744
 
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
