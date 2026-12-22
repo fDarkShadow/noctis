@@ -392,6 +392,7 @@ group "default" {
     "brotli-decoder-mock",
     "browsercrm-mock",
     "bscw-mock",
+    "budibase-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "buffalo-nas-detect-mock",
@@ -3437,6 +3438,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
+    "tinacms-mock",
     "tine-jama-xss-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
@@ -3812,6 +3814,8 @@ group "default" {
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
+    "wordpress-0740-mock",
+    "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -4142,6 +4146,7 @@ group "default" {
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
+    "zimaos-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
     "zimbra-9670-mock",
@@ -7669,6 +7674,15 @@ target "bscw-mock" {
   context    = "../docker/bscw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bscw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "budibase-mock" {
+  name       = "budibase-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/budibase-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/budibase-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34833,6 +34847,15 @@ target "timthumb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinacms-mock" {
+  name       = "tinacms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinacms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinacms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tine-jama-xss-mock" {
   name       = "tine-jama-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38193,6 +38216,24 @@ target "wordpress-0235-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-0740-mock" {
+  name       = "wordpress-0740-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-0740-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-0740-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-1233-mock" {
+  name       = "wordpress-1233-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-1233-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-1233-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-1409-mock" {
   name       = "wordpress-1409-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41153,6 +41194,15 @@ target "zikula-mock" {
   context    = "../docker/zikula-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zikula-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zimaos-mock" {
+  name       = "zimaos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimaos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimaos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
