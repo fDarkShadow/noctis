@@ -8951,6 +8951,7 @@
   "unraid/CVE-2020-5849.yaml": "a16e60fd9b1e1d4c227da2e4d177367b32d0cd6e99a214a78f5386e0c57b9c10",
   "unraid/unraid-detect.yaml": "0a7dcffa3adea7c1ae0bcf3d052f39c8035d50136fdd313475ee990e05afbfbe",
   "unrealircd/CVE-2010-2075.yaml": "8a103920c21260bb14714b488ad3cefcf71f66bc709f0e39b58f29b47decae82",
+  "untangle/untangle-captive-portal-custom-upload-rce.yaml": "cd17c1d2cccdf638634521f4930af40eeb0eb9ea9156339885f01635fa0f5eb1",
   "untangle/untangle-ng-firewall-detect.yaml": "181fde2818ee800cf2ebad77b807cd8a854f454654bbc327f8539632761c9c56",
   "upb/CVE-2002-2276.yaml": "ff3010fbcdac2a09888e3e482f5d8cdb3259ba883e4b2ea065ac1e683881d83d",
   "upb/CVE-2005-2004.yaml": "2d329324e9d4ac1972c871d0feaa294fb8bdb1ec2bda06a31db93a2670a45f31",
