@@ -1,0 +1,112 @@
+# Microsoft Message Queuing (MSMQ) service (TCP)
+#
+# Detection (QoD 70, read-only): the MSMQ binary protocol (MS-MQQB) starts with an EstablishConnection packet. The
+# test sends one (572 bytes: base header "LIOR" signature, internal header, client/server GUIDs, 512 bytes of
+# padding) to the MSMQ port (TCP 1801) and expects a packet of at least 572 bytes back, with protocol version 0x10,
+# the "LIOR" signature and the client GUID. A control message first checks the port is not a plain echo service.
+#
+# Ported from OpenVAS/Greenbone NASL gb_microsoft_msmq_tcp_detect.nasl + msmq_func.inc (GPL-2.0-only);
+# improvements: the signature and the "reply is not our own packet" checks, and the echo control runs on the same
+# port before the probe.
+uid: c0ba1c21-b43e-434d-bfff-b32557b54b85
+name: "Microsoft Message Queuing (MSMQ) service (TCP)"
+description: |
+  Detects a Microsoft Message Queuing (MSMQ) service on a TCP port, by default 1801.
+
+  The test sends the EstablishConnection packet of the MSMQ binary protocol, which carries a fixed client GUID.
+  An MSMQ service answers with its own EstablishConnection packet of at least 572 bytes that starts with protocol
+  version 0x10, the "LIOR" signature and quotes the client GUID. A service that echoes everything it receives is
+  discarded by a first control message, and a reply that is a byte-for-byte copy of the request is not reported.
+  No message is queued and no login is attempted.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [msmq, microsoft, exposure, detection]
+services: [msmq, unknown]
+ports: [1801]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-mqqb/902e3f42-fecb-4fef-acd4-1847ca5dfd7b"
+  - "OpenVAS/Greenbone NASL gb_microsoft_msmq_tcp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-echo
+    action: set_var
+    var_name: echo_r
+    var_value: {responded: false, response: ""}
+
+  - id: init-reply
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: build
+    action: script
+    store_as: pkt
+    code: |
+      #{ hex: "10c00b004c494f523c020000ffffffff00000200d1587355509195954997b6e611ea26c60789cd434c39118f44459078909ea0fc" + rand_hex(4) + "10030000" + crap(1024, "0") }
+
+  - id: echo-open
+    action: tcp_open
+    port: "{{port}}"
+    handle: echo
+    tls: false
+    timeout_secs: 5
+    store_as: econn
+
+  - id: echo-send
+    action: tcp_send
+    handle: echo
+    send: "TestThis\r\n"
+    condition: "econn.connected == true"
+    timeout_secs: 3
+    store_as: echo_r
+
+  - id: echo-close
+    action: tcp_close
+    handle: echo
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: msmq
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: establish
+    action: tcp_send
+    handle: msmq
+    send_hex: "{{pkt.hex}}"
+    condition: "conn.connected == true && !(echo_r.responded && stridx(echo_r.response, \"TestThis\") >= 0)"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: msmq
+
+  - id: info
+    action: script
+    store_as: msmq
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      let ok = strlen(h) >= 1144 && substr(h, 0, 1) == "10" && substr(h, 8, 15) == "4c494f52"
+        && stridx(h, "d1587355509195954997b6e611ea26c6") >= 0 && h != pkt.hex;
+      #{ ok: ok, size: strlen(h) / 2 }
+
+  - id: finding
+    action: match
+    source: reply.response_hex
+    pattern: "^10"
+    condition: "msmq.ok"
+    on_match:
+      finding:
+        title: "Microsoft Message Queuing (MSMQ) service (TCP)"
+        description: "The port answered an MSMQ EstablishConnection packet with a well-formed MSMQ EstablishConnection reply: a Microsoft Message Queuing service is reachable."
+        remediation: "Restrict the MSMQ port (TCP 1801) to the hosts that exchange messages, or disable the Message Queuing feature where it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "MSMQ EstablishConnection reply on port {{port}}: {{msmq.size}} bytes, protocol version 0x10, signature LIOR"
