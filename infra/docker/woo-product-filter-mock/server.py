@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(data)
         if MODE == "other" or urlsplit(self.path).path != "/wp-admin/admin-ajax.php" or form.get("action") != ["filtersFrontend"]:
             return self._send(400, "0")
-        m = re.search(r"SLEEP\((\d+)\)", form.get("generalSettings", [""])[0])
+        m = re.search(r"x'\) AND \(SELECT 1 FROM \(SELECT SLEEP\((\d+)\)", form.get("generalSettings", [""])[0])
         if m and MODE == "vuln":
             time.sleep(min(int(m.group(1)), 10))
         self._send(200, '{"code":0,"error":false,"data":{"productHtml":""}}', "application/json")
