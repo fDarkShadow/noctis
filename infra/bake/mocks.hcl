@@ -1229,6 +1229,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "gogs-25242-mock",
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
@@ -2464,6 +2465,7 @@ group "default" {
     "orangehrm-jobvacancy-xss-mock",
     "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
+    "order-up-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
     "oriondb-xss-mock",
@@ -2812,6 +2814,7 @@ group "default" {
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proconos-detect-mock",
+    "prodigy-commerce-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -3132,6 +3135,7 @@ group "default" {
     "skalinks-mock",
     "skull-splitter-guestbook-mock",
     "skybox-view-mock",
+    "slider-future-mock",
     "slideshow-gallery-xss-mock",
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
@@ -15119,6 +15123,15 @@ target "goanywhere-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gogs-25242-mock" {
+  name       = "gogs-25242-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gogs-25242-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gogs-25242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "golabi-cms-lfi-mock" {
   name       = "golabi-cms-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26138,6 +26151,15 @@ target "orbis-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "order-up-mock" {
+  name       = "order-up-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/order-up-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/order-up-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "orientdb-default-creds-mock" {
   name       = "orientdb-default-creds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29245,6 +29267,15 @@ target "proconos-detect-mock" {
   tags       = ["noctis/proconos-detect-mock:${variant}"]
 }
 
+target "prodigy-commerce-mock" {
+  name       = "prodigy-commerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prodigy-commerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prodigy-commerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "proftpd-backdoor-mock" {
   name       = "proftpd-backdoor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32084,6 +32115,15 @@ target "skybox-view-mock" {
   context    = "../docker/skybox-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skybox-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "slider-future-mock" {
+  name       = "slider-future-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slider-future-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slider-future-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
