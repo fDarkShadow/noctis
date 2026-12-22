@@ -187,16 +187,17 @@ def check_literal_fields(paths: list[str]) -> list[str]:
 
 
 def _condition_template_nodes(node):
-    """Yield every `condition:` scalar node holding a `{{` template, at any depth."""
+    """Yield `(key, node)` for every `condition:` / `over_expr:` scalar (both Rhai)
+    holding a `{{` template, at any depth."""
     if isinstance(node, yaml.MappingNode):
         for key, value in node.value:
             if (
                 isinstance(key, yaml.ScalarNode)
-                and key.value == "condition"
+                and key.value in ("condition", "over_expr")
                 and isinstance(value, yaml.ScalarNode)
                 and "{{" in value.value
             ):
-                yield value
+                yield key.value, value
             yield from _condition_template_nodes(value)
     elif isinstance(node, yaml.SequenceNode):
         for item in node.value:
@@ -217,9 +218,9 @@ def check_condition_templates(paths: list[str]) -> list[str]:
                 root = yaml.compose(f, Loader=yaml.SafeLoader)
         except yaml.YAMLError:
             continue  # reported by the other checks
-        for node in _condition_template_nodes(root):
+        for key, node in _condition_template_nodes(root):
             errors.append(
-                f"{rel}:{node.start_mark.line + 1}: `condition:` is evaluated as Rhai, never "
+                f"{rel}:{node.start_mark.line + 1}: `{key}:` is evaluated as Rhai, never "
                 f"template-interpolated — reference the variable directly instead of "
                 f"`{node.value.strip()}` (#2409)"
             )
@@ -469,7 +470,7 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
         own: list[tuple[str, set[str]]] = []
 
         def refs(d):
-            for k in ("condition", "code"):
+            for k in ("condition", "code", "over_expr"):
                 if isinstance(d.get(k), str):
                     own.append((k, _var_refs(d[k])))
             if isinstance(d.get("source"), str):
@@ -541,7 +542,7 @@ def check_regex_arg_order(paths: list[str]) -> list[str]:
         found: list[tuple[str, str]] = []
 
         def visit(d):
-            for k in ("condition", "code"):
+            for k in ("condition", "code", "over_expr"):
                 if isinstance(d.get(k), str):
                     found.append((k, d[k]))
 

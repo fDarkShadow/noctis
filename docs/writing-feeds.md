@@ -108,7 +108,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, `rand_*`, and query building (`url_encode`, `with_param`).
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
@@ -120,6 +120,42 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 > A `condition:` is never `{{…}}`-interpolated: every variable is already in scope, so write
 > `body.contains(token)`, not `body.contains("{{token}}")` (a spliced-in value could rewrite the
 > expression). `scripts/check_feeds.py` rejects a template in a `condition:`.
+
+## Loops
+
+`loop:` on a step runs it, with every following step that has no `loop:` of its own (up to a
+`wait_oob`), once per item; the current item is in scope under `var`.
+
+```yaml
+- id: probe
+  action: http_request
+  loop:
+    over: ["/", "/admin/", "/app/"]   # a fixed list
+    var: dir
+  path: "{{dir}}login.php"
+  ...
+```
+
+`over_expr:` iterates a list computed when the loop starts: Rhai code (never
+`{{…}}`-interpolated) whose value is an array, for example a list stored by an earlier step.
+`()` iterates nothing; any other value is an error. At most 10,000 items are kept.
+`with_param(params, name, value)` rebuilds an encoded query string (`a=1&q=%27`) from a
+name → value map with one parameter replaced, and `url_encode(s)` percent-encodes a value.
+
+```yaml
+- id: inject
+  action: http_request
+  loop:
+    over_expr: |
+      let out = [];
+      for e in site.endpoints.filter(|e| e.params.len() > 0) {
+        for p in e.params.keys() { out.push(#{ path: e.path, query: with_param(e.params, p, "'") }); }
+      }
+      out
+    var: point
+  path: "{{point.path}}?{{point.query}}"
+  ...
+```
 
 ## Automatic variables
 

@@ -57,6 +57,28 @@ pub fn eval_script(
     Ok(dynamic_to_json(result))
 }
 
+/// Evaluate Rhai `code` (statements allowed, the last expression is the value) against
+/// `vars` without writing anything back, and return its value as JSON. Used by
+/// `loop: over_expr:`.
+pub fn eval_value(
+    code: &str,
+    vars: &HashMap<String, serde_json::Value>,
+    step_id: &str,
+) -> Result<serde_json::Value> {
+    let engine = build_engine();
+    let mut scope = Scope::new();
+    for (key, val) in vars {
+        scope.push_dynamic(key.replace('.', "_"), json_to_dynamic(val));
+    }
+    let result: Dynamic = engine
+        .eval_with_scope::<Dynamic>(&mut scope, code)
+        .map_err(|e| NoctisError::ExprError {
+            step: step_id.to_string(),
+            message: e.to_string(),
+        })?;
+    Ok(dynamic_to_json(result))
+}
+
 fn build_engine() -> Engine {
     let mut engine = Engine::new();
     engine.set_max_operations(100_000);
