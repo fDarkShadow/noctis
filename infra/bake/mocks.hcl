@@ -3722,6 +3722,7 @@ group "default" {
     "webshop-hun-mock",
     "websphere-http-detect-mock",
     "websphere-mock",
+    "websphere-mq-mqi-detect-mock",
     "webspirs-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
@@ -37349,6 +37350,14 @@ target "websphere-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websphere-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websphere-mq-mqi-detect-mock" {
+  name       = "websphere-mq-mqi-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websphere-mq-mqi-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websphere-mq-mqi-detect-mock:${variant}"]
 }
 
 target "webspirs-mock" {
