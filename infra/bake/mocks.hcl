@@ -79,6 +79,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "agentflow-mock",
     "agora-mock",
     "aihs-mock",
     "aiocp-mock",
@@ -1731,6 +1732,7 @@ group "default" {
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
     "keycloak-http-detect-mock",
+    "keylime-mock",
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
@@ -2540,6 +2542,7 @@ group "default" {
     "password-protect-mock",
     "path-disclosure-mock",
     "payara-mock",
+    "payload-25544-mock",
     "paypal-merchant-sdk-6099-mock",
     "pbboard-admin-lfi-mock",
     "pbboard-mock",
@@ -4843,6 +4846,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agentflow-mock" {
+  name       = "agentflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agentflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agentflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19600,6 +19612,15 @@ target "keycloak-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "keylime-mock" {
+  name       = "keylime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keylime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keylime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kf-webserver-mock" {
   name       = "kf-webserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26815,6 +26836,15 @@ target "payara-mock" {
   context    = "../docker/payara-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/payara-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "payload-25544-mock" {
+  name       = "payload-25544-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/payload-25544-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/payload-25544-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
