@@ -1431,6 +1431,7 @@ group "default" {
     "iis5-printer-mock",
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
+    "ikaros-mock",
     "ike-aggressive-mock",
     "ike-detect-mock",
     "ikiwiki-detect-mock",
@@ -16891,6 +16892,15 @@ target "iis5-sample-servervariables-mock" {
   context    = "../docker/iis5-sample-servervariables-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis5-sample-servervariables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ikaros-mock" {
+  name       = "ikaros-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ikaros-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ikaros-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

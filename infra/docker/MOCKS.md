@@ -9829,6 +9829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis5-sample-servervariables-mock
 - microsoft-iis/iis5-sample-servervariables-path-disclosure
 
+## ikaros-mock
+- ikaros/CVE-2026-156925
+
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
