@@ -1095,6 +1095,7 @@ group "default" {
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
+    "feast-registry-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -4020,6 +4021,7 @@ group "default" {
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
     "wp-flexolio-thumb-xss-mock",
+    "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
@@ -4063,6 +4065,7 @@ group "default" {
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
+    "wp-signup-signin-mock",
     "wp-simple-ads-manager-mock",
     "wp-simple-photo-gallery-mock",
     "wp-simple-popup-images-xss-mock",
@@ -14032,6 +14035,15 @@ target "fckeditor-uploadtest-mock" {
   context    = "../docker/fckeditor-uploadtest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fckeditor-uploadtest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feast-registry-mock" {
+  name       = "feast-registry-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feast-registry-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feast-registry-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40147,6 +40159,15 @@ target "wp-flexolio-thumb-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-forms-connector-mock" {
+  name       = "wp-forms-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-forms-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-forms-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-forum-server-1047-mock" {
   name       = "wp-forum-server-1047-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40531,6 +40552,15 @@ target "wp-sicaptcha-5190-mock" {
   context    = "../docker/wp-sicaptcha-5190-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-sicaptcha-5190-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-signup-signin-mock" {
+  name       = "wp-signup-signin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-signup-signin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-signup-signin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

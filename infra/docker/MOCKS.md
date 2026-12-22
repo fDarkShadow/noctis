@@ -3827,6 +3827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fckeditor-uploadtest-mock
 - fckeditor/uploadtest-html-exposed
 
+## feast-registry-mock
+- feast/CVE-2026-56121
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -8450,6 +8453,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25122
 - vbulletin/CVE-2020-25123
 - vbulletin/CVE-2020-25124
+- vllm/CVE-2026-41523
 - webmin/CVE-2006-3392
 - webmin/CVE-2006-4542
 - webmin/CVE-2007-3156
@@ -19096,6 +19100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-flexolio-thumb-xss-mock
 - wordpress/wp-flexolio-thumb-xss
 
+## wp-forms-connector-mock
+- wordpress-wp-forms-connector/CVE-2026-9178
+
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 
@@ -19224,6 +19231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-sicaptcha-5190-mock
 - wordpress/CVE-2014-5190
+
+## wp-signup-signin-mock
+- wordpress-signup-signin/CVE-2026-12417
 
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
