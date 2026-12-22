@@ -11,8 +11,13 @@ FRITZBOX_MODE:
   vuln_noarith  webcm injection only, but `echo` does not expand $((...))
                 — exercises the CVE-2014-9727 feed's config-read fallback
   patched       //juis_boxinfo.xml 404; webcm only reflects var:lang as text
+  sid_nopass    /login_sid.lua hands out a valid SID without credentials
+                (consumer: avm-fritzbox-default-no-password)
+  sid_default   /login_sid.lua challenge/response accepts the password 1234
+  sid_strong    /login_sid.lua challenge/response accepts only a non-default
+                password; the box answers like a patched one elsewhere
 """
-import os, re, ssl, threading
+import hashlib, os, re, ssl, secrets, threading
 from urllib.parse import unquote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -21,6 +26,9 @@ MODE = os.environ.get("FRITZBOX_MODE", "patched")
 VULN_MODE = MODE == "vuln"
 WEBCM_VULN = MODE in ("vuln", "vuln_noarith")
 WEBCM_ARITH = MODE == "vuln"
+SID_PASSWORD = {"sid_default": "1234", "sid_strong": "Zq9!x7Lm"}.get(MODE)
+SID_MODE = MODE in ("sid_nopass", "sid_default", "sid_strong")
+_challenge = ["00000000"]
 
 # Fake ar7.cfg excerpt as `allcfgconv -C ar7 -c` prints it. The password is a
 # canary: the feed must never copy it into a finding.
@@ -93,7 +101,32 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0) or 0)
         return self.rfile.read(n).decode("utf-8", "replace") if n else ""
 
+    def _session_info(self, sid):
+        _challenge[0] = secrets.token_hex(4)
+        xml = ('<?xml version="1.0" encoding="utf-8"?><SessionInfo><SID>%s</SID>'
+               '<Challenge>%s</Challenge><BlockTime>0</BlockTime><Users></Users></SessionInfo>'
+               % (sid, _challenge[0]))
+        self._send(200, xml, ct="text/xml")
+
+    def _login_sid(self, query):
+        if MODE == "sid_nopass":
+            self._session_info("a1b2c3d4e5f60718")
+            return
+        q = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
+        if q.get("logout") == "1":
+            self._session_info("0000000000000000")
+            return
+        resp = q.get("response", "")
+        chal = _challenge[0]
+        want = chal + "-" + hashlib.md5(
+            (chal + "-" + SID_PASSWORD).encode("utf-16-le")).hexdigest()
+        self._session_info("a1b2c3d4e5f60718" if resp == want else "0000000000000000")
+
     def do_GET(self):
+        path0 = self.path.split("?", 1)[0]
+        if SID_MODE and path0 == "/login_sid.lua":
+            self._login_sid(self.path.split("?", 1)[1] if "?" in self.path else "")
+            return
         if VULN_MODE and self.path in ("//juis_boxinfo.xml", "/juis_boxinfo.xml"):
             xml = ('<?xml version="1.0"?>\n'
                    '<j:BoxInfo xmlns:j="http://jason.avm.de/updatecheck/">'

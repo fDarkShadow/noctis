@@ -4000,6 +4000,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
+- fritzbox/avm-fritzbox-default-no-password
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
