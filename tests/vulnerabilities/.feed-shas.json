@@ -3145,7 +3145,7 @@
   "jasig-cas/jasig-cas-detect.yaml": "403abaf82d22b551258945a962859997ca3c1485edc28516d919ab9888932797",
   "jasig-cas/jasig-cas-openid-username-xss.yaml": "4bd48743d53e3edac072e566a7343c59b82e81e88bf7aacf540e266360f18982",
   "java-rmi/CVE-2011-3556.yaml": "27694231d3d69a50cefa4c54c686e2e9a4e808692caf010c976752f1b0cbe97e",
-  "java-rmi/java-jmx-unauthenticated-access.yaml": "1f6e0384de55a98faece87c55800bc61a9e1ad6986129f2ac9b9aaa54feee0ce",
+  "java-rmi/java-jmx-unauthenticated-access.yaml": "912f8f8edbab93a71454f36df6e7ad2d3d9108a1594d8f6bb7a78a407fa8d5c1",
   "java-rmi/java-rmi-detect.yaml": "99b89992b0fc60b64de353631369f78b7525a897fd62130f3df12f099b26a3e2",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
   "jaws/CVE-2005-1800.yaml": "3c303af985efb99e82b6ad84b297efb6d88c8a366c6708f2b6cb0558574e21bc",

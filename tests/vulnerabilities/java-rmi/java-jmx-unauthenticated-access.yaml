@@ -4,7 +4,7 @@
 # the name "jmxrmi" in its RMI registry. When it runs with authentication and SSL disabled
 # (-Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false), any client can call
 # RMIServer.newClient(null) and receives an RMIConnection to the platform MBean server: it can read and change the
-# application, and create an javax.management.loading.MLet MBean that loads MBeans (code) from an arbitrary URL.
+# application, and create a javax.management.loading.MLet MBean that loads MBeans (code) from an arbitrary URL.
 #
 # Detection (QoD 70, read-only): (1) JRMP handshake with the RMI registry, then the registry lookup("jmxrmi") call; the
 # reply must be a stub whose class is one of the javax.management.remote.rmi server classes and carry a UnicastRef with
