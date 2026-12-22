@@ -3842,6 +3842,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filemaker-tcp-detect-mock
 - filemaker/filemaker-tcp-detect
 
+## filerise-mock
+- filerise/CVE-2026-25231
+- filerise/CVE-2026-33072
+
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
@@ -4983,6 +4987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- flowise/CVE-2026-30821
+- flowise/CVE-2026-41268
+- flowise/CVE-2026-41273
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
