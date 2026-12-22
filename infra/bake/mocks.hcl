@@ -3272,6 +3272,7 @@ group "default" {
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
+    "surgeftp-admin-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
@@ -33309,6 +33310,15 @@ target "supportcenter-plus-homepage-xss-mock" {
   context    = "../docker/supportcenter-plus-homepage-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/supportcenter-plus-homepage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgeftp-admin-mock" {
+  name       = "surgeftp-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgeftp-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgeftp-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
