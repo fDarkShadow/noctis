@@ -454,6 +454,7 @@ group "default" {
     "centrestack-mock",
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
+    "cf-auth-proxy-mock",
     "cgi-irc-0050-mock",
     "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
@@ -8253,6 +8254,15 @@ target "cetil-logon-xss-mock" {
   context    = "../docker/cetil-logon-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cetil-logon-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cf-auth-proxy-mock" {
+  name       = "cf-auth-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cf-auth-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cf-auth-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
