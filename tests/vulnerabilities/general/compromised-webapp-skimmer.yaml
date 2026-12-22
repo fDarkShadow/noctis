@@ -1,0 +1,114 @@
+# Compromised web application: known card-skimmer script injected in the web site
+# (issue #4174, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT 2018/gb_compromised_webapp_detect.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.108459, GPL-2.0-only), which reports the pages its web
+# mirror matched against an IOC list (first entries: the magentocore.net skimmer).
+# Its IOC list is not public, so this feed uses published indicators, each from a
+# reference below: magentocore.net (heise, 2018), the "Skimmers (hosts)" of the
+# Malwarebytes 2019 report, and the "Skimmer domains" of the Malwarebytes 2022 report
+# (registered domain of each host; all are look-alikes of real services, e.g.
+# rawgit.net, klarnacdn.org). Only a <script> tag whose src attribute points to one
+# of them is reported, never a page that merely names the domain (a tag inside an
+# HTML comment or a JS string still matches).
+# The NVT's CVSS 10.0 has no CVE behind it, so there is no cvss: field.
+uid: 75bfa70a-2e24-4650-aabf-595f95be1fbd
+name: "Known web skimmer script injected in web pages (compromised web application)"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the scan's
+  crawl limits) and searches the first 32 KiB of each fetched page (2 MiB in
+  all) for a script tag that loads JavaScript from a domain published as a
+  payment-card skimmer host (Magecart campaigns: magentocore.net,
+  google-anaiytic.com and the look-alike CDN and analytics domains of later
+  campaigns). A site owner has no reason to load scripts from these
+  look-alike domains, so such a tag is a strong sign that an attacker modified
+  the site's pages to steal what visitors type in forms. The script itself is
+  not fetched, and a page that only names one of these domains in its text is
+  not reported.
+category: exposure
+cves: []
+severity: critical
+confidence_base: 0.30
+tags: [http, crawler, malware, skimmer, magecart, compromise, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/4174
+  - https://www.heise.de/security/meldung/Magento-Tausende-Online-Shops-greifen-heimlich-Kreditkarten-Informationen-ab-4155752.html
+  - https://www.malwarebytes.com/blog/news/2019/07/no-mans-land-how-a-magecart-group-is-running-a-web-skimming-operation-from-a-war-zone
+  - https://www.malwarebytes.com/blog/threat-intel/2022/06/client-side-magecart-attacks-still-around-but-more-covert
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    bodies: true
+    store_as: crawl
+
+  - id: scan-pages
+    action: script
+    code: |
+      let domains = [
+        "magentocore.net", "google-anaiytic.com", "xn--google-analytcs-xpb.com",
+        "staticounter.net", "abtasty.net", "lpsnmedia.org", "outbrains.net",
+        "murdoog.org", "iofrontcloud.com", "nomalert.org", "purechat.org",
+        "rolfinder.com", "accutics.org", "alexametrics.net", "alligaturetrack.com",
+        "base-code.org", "boxsearch.org", "cookieslaw.org", "getambassador.net",
+        "hs-analytics.org", "jsdelivr.biz", "nosto.org", "pinnaclecart.io",
+        "quickespark.net", "speedcurve.org", "tomafood.org", "clickcease.biz",
+        "quatserve.com", "digital-speed.net", "digital-metric.org", "tevidon.com",
+        "demo-metrics.net", "crisconnect.net", "dwin1.org", "bayforall.biz",
+        "feedaty.org", "cloud-chart.net", "lookmind.net", "hal-data.org",
+        "etakeawaymax.biz", "artesfut.com", "g-livestatic.com", "imagero.org",
+        "librarysetr.com", "libsconnect.net", "listrakbi.io", "listrakbi.org",
+        "celebrosnlp.org", "brands-watch.com", "sleeknote.org", "sleefnote.com",
+        "marklibs.com", "dc-storm.org", "opendwin.com", "pepperjams.org",
+        "owneriq.org", "klarnacdn.org", "rawgit.net", "moonflare.org",
+        "global-search.net", "shopvisible.org", "snapengage.io", "adsrvr.biz",
+        "stat-analytics.org", "clarlity.com", "druapps.org", "lookmetric.com",
+        "mantisadnetwork.org", "newrelc.net", "trackedlink.org", "troadster.com",
+        "trustedport.org", "dwin-co.jp", "livechatsinc.net", "speedstester.com",
+        "webflows.net"
+      ];
+      let alt = "";
+      for d in domains {
+        if alt != "" { alt += "|"; }
+        alt += str_replace(d, ".", "\\.");
+      }
+      let ioc = `(?i)<script\b[^>]*?\ssrc\s*=\s*["']?\s*((?:https?:)?//(?:[a-z0-9-]+\.)*(` + alt + `)(?::[0-9]+)?(?:[/?#][^"'\s>]*)?)(?:["'\s>]|$)`;
+      let report = "";
+      let n = 0;
+      for p in crawl.pages {
+        if type_of(p.body) != "string" { continue; }
+        let m = eregmatch(ioc, p.body);
+        if m.len() < 3 { continue; }
+        n += 1;
+        report += p.path + " loads " + m[1] + " (skimmer domain " + tolower(m[2]) + ")\n";
+      }
+      #{ count: n, report: report }
+    store_as: skimmer
+
+  - id: report
+    action: match
+    condition: "skimmer.count > 0"
+    source: skimmer.report
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Known web skimmer script found in web pages"
+        description: >-
+          Pages of the web site load JavaScript from a domain published as a
+          payment-card skimmer host. Such scripts capture what visitors type in
+          forms (card numbers, passwords, addresses) and send it to the attacker.
+          The tag is a strong sign that the site's content was modified by an
+          attacker.
+        remediation: >-
+          Treat the web application as compromised: remove the injected script
+          from the listed pages and from the templates, database content and
+          files that produce them, find and close the entry point (weak or
+          leaked admin passwords, vulnerable extensions), rotate the admin
+          credentials and keys, and look for other backdoors such as scheduled
+          tasks that re-inject the code.
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Skimmer script found on {{skimmer.count}} page(s):\n{{skimmer.report}}"
