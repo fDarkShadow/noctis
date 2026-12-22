@@ -28,7 +28,8 @@ The table is deliberately broad-strokes: each tool covers a wide range. It's abo
 | **False-positive posture** | **graded: filter on QoD (75+ = observed behaviour)** | low–medium | higher (version inference) |
 | **Blind / out-of-band** | **built-in callback server** | yes (interactsh) | limited |
 | **Protocol reach** | **HTTP, raw TCP / UDP, TLS, SSH, SNMP** | HTTP, TCP, DNS, SSL, … | broad |
-| **Shared state between checks** | **none: every feed is self-contained** | none | knowledge base |
+| **Web application crawl** | **built in: one GET-only crawl per web port, shared by the crawl-based web checks** | separate tool (katana) | built in (web mirror) |
+| **Shared state between checks** | **none, apart from that crawl: feeds read it, none writes it** | none | knowledge base |
 | **Runtime** | **Rust static binary + REST API** | Go CLI | scanner stack / appliance |
 | **License** | **MIT** | MIT | OpenVAS GPL · Nessus proprietary |
 
@@ -82,7 +83,11 @@ active tests that observe the bug, and remote banner tests that read the version
   compares it with the affected range. Like any banner check it cannot see a backported patch,
   which is why it is graded 70 or less and kept apart from the active tests.
 - **No knowledge base.** Each feed is standalone and reproducible: no shared state to prime,
-  no ordering between checks.
+  no ordering between checks. The only shared input is the web crawl, which runs once per web
+  port when a feed asks for it and which no feed can change.
+- **A built-in web crawl.** Generic web application checks (backup files, directories,
+  protected paths, injected skimmers and miners, and the opt-in command and SQL injection
+  tests) start from one GET-only crawl of the site, not only from fixed path lists.
 - **One binary.** A static, few-MB container image (`linux/amd64` and `linux/arm64`), no feed
   sync daemon, no database.
 - **Readable checks.** A feed is plain YAML you can review in a pull request, not NASL.
