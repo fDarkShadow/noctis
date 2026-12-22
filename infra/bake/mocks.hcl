@@ -887,6 +887,7 @@ group "default" {
     "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
+    "draytek-vigor-http-detect-mock",
     "drb-mock",
     "dreambox-4714-mock",
     "drobo-droboaccess-detect-mock",
@@ -12060,6 +12061,15 @@ target "draytek-8515-mock" {
   context    = "../docker/draytek-8515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/draytek-8515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "draytek-vigor-http-detect-mock" {
+  name       = "draytek-vigor-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/draytek-vigor-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/draytek-vigor-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
