@@ -8799,6 +8799,8 @@
   "sysaid/CVE-2015-2997.yaml": "856771c1482e62bb20c3ac49ed3e009afddcdafd3e50cd2545fb5f33436c1e52",
   "ta-cms/ta-cms-lang-local-file-inclusion.yaml": "353e966ada23dae875b6879ad0bfaa1212425b0ba923945feef31baf312c6ca1",
   "taifajobs/CVE-2009-0727.yaml": "d7ac0bb964620f3419ad22b4c9c73bf2f7f29b1b523fe461d4f6158932dd04d1",
+  "taiko-ag1000/CVE-2026-9139.yaml": "4498aec5668233420bc9f5fe76eca31be88840d501f139a871fe96c7216df8e4",
+  "taiko-ag1000/CVE-2026-9141.yaml": "90927439687fabadea629ef738f6c115c8a78255b219c57a6ee234bb17c87bb9",
   "tandberg/default-telnet-password.yaml": "fcefa67afeccdd34c830865711775a22e68cf4d9db7f40289a73662855a176eb",
   "tangocms/CVE-2009-0862.yaml": "255d63fcd2345aa553e9f09a52d26d13a246f097b8a49f6fd24a67862243282c",
   "tapestry/CVE-2021-27850.yaml": "5fed233b1744a60439748ff5f1b4fe9e1d6a541e91b734d5f55ee76b25abfac3",
