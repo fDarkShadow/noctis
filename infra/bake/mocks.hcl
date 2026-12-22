@@ -256,10 +256,12 @@ group "default" {
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avada-builder-6279-mock",
+    "avada-builder-8713-mock",
     "avcon6-mock",
     "avcon6-smp-detect-mock",
     "avenger-news-system-mock",
     "aventail-asap-mock",
+    "aver-ptc-40624-mock",
     "aviatrix-mock",
     "avideo-mock",
     "avigilon-camera-default-mock",
@@ -642,6 +644,7 @@ group "default" {
     "confluence-ssti-mock",
     "confluence-status-list-mo-xss-mock",
     "consul-mock",
+    "contact-form-entries-9843-mock",
     "contao-4335-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
@@ -2630,6 +2633,7 @@ group "default" {
     "pfsense-http-detect-mock",
     "pfsense-squidclamav-xss-mock",
     "pfsense-wizard-xml-mock",
+    "pgadmin-12046-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
     "phlymail-lite-mock",
@@ -6547,6 +6551,15 @@ target "avada-builder-6279-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avada-builder-8713-mock" {
+  name       = "avada-builder-8713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avada-builder-8713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avada-builder-8713-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avcon6-mock" {
   name       = "avcon6-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6580,6 +6593,15 @@ target "aventail-asap-mock" {
   context    = "../docker/aventail-asap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aventail-asap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aver-ptc-40624-mock" {
+  name       = "aver-ptc-40624-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aver-ptc-40624-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aver-ptc-40624-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9998,6 +10020,15 @@ target "consul-mock" {
   context    = "../docker/consul-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/consul-mock:${variant}"]
+}
+
+target "contact-form-entries-9843-mock" {
+  name       = "contact-form-entries-9843-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contact-form-entries-9843-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contact-form-entries-9843-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "contao-4335-mock" {
@@ -27740,6 +27771,15 @@ target "pfsense-wizard-xml-mock" {
   context    = "../docker/pfsense-wizard-xml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfsense-wizard-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pgadmin-12046-mock" {
+  name       = "pgadmin-12046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pgadmin-12046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pgadmin-12046-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
