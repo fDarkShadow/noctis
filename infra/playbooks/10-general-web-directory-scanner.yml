@@ -1,0 +1,10 @@
+---
+- name: "web-directory-scanner — directories found by crawl and common names"
+  hosts: web_directory_scanner
+  gather_facts: false
+  vars:
+    cve_id: "web-directory-scanner"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/web-directory-scanner.yaml"
+  roles:
+    - common_docker
