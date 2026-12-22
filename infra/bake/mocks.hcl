@@ -3302,6 +3302,7 @@ group "default" {
     "synology-beestation-http-detect-mock",
     "synology-dsm-http-detect-mock",
     "synology-dsm-uistrings-mock",
+    "synology-findhostd-detect-mock",
     "synology-mock",
     "synology-photo-station-detect-mock",
     "synology-srm-http-detect-mock",
@@ -33567,6 +33568,14 @@ target "synology-dsm-uistrings-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-dsm-uistrings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-findhostd-detect-mock" {
+  name       = "synology-findhostd-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-findhostd-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-findhostd-detect-mock:${variant}"]
 }
 
 target "synology-mock" {

@@ -1,0 +1,100 @@
+# Synology findhostd service (Synology Assistant discovery, UDP 9997-9999) detection (no CVE)
+#
+# Synology NAS devices answer the "findhost" discovery protocol used by Synology Assistant on UDP 9997, 9998 and 9999.
+# The reply carries the device identity and is sent as a broadcast to the same UDP port number.
+#
+# Detection (QoD 70, read-only): send the 85-byte discovery request (magic 0x12345678 + "SYNO", a packet-type TLV and
+# a client MAC TLV) from the same local UDP port as the target port, so the broadcast reply is received, and accept a
+# reply that starts with the magic 12345678 53594e4f and is not a copy of the request. A reflector is therefore not
+# reported. On a port other than 9997-9999 the request is sent from an ephemeral port and a unicast reply is accepted.
+# Needs the scanner on the same network segment as the NAS (the reply is a broadcast).
+#
+# Ported from OpenVAS/Greenbone NASL gb_synology_findhostd_udp_detect.nasl (GPL-2.0-only); improvements: unicast
+# fallback and the reflector control.
+uid: f43292e7-4ec8-4155-84a3-fdcfc06c904b
+name: "Synology findhostd discovery service exposed (UDP)"
+description: |
+  A Synology NAS answers the findhost discovery protocol used by Synology Assistant on UDP ports 9997, 9998 and 9999. Anyone on the network segment can learn the presence and identity of the device.
+
+  This check sends the 85-byte discovery request to the UDP port and reports the service when the reply starts with the Synology magic bytes (12345678 followed by "SYNO") and is not a copy of the request. Nothing is written or changed on the target.
+cves: []
+category: exposure
+severity: info
+confidence_base: 0.30
+tags: [synology, findhostd, nas, udp, detection, exposure]
+services: [findhostd, abyss, distinct32]
+ports: [9997, 9998, 9999]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.synology.com/en-global/support/download"
+
+steps:
+  - id: init-f
+    action: set_var
+    var_name: f
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-u
+    action: set_var
+    var_name: u
+    var_value: {responded: false, response_hex: ""}
+
+  - id: probe-9997
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "1234567853594e4fa40400000201a60478000000010401000000b008c001000000000000b1080000000000000000b808c001000000000000b90800000000000000007c1130323a30303a30303a34653a36663a3633"
+    source_port: 9997
+    timeout_secs: 4
+    condition: "port == 9997"
+    store_as: f
+
+  - id: probe-9998
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "1234567853594e4fa40400000201a60478000000010401000000b008c001000000000000b1080000000000000000b808c001000000000000b90800000000000000007c1130323a30303a30303a34653a36663a3633"
+    source_port: 9998
+    timeout_secs: 4
+    condition: "port == 9998"
+    store_as: f
+
+  - id: probe-9999
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "1234567853594e4fa40400000201a60478000000010401000000b008c001000000000000b1080000000000000000b808c001000000000000b90800000000000000007c1130323a30303a30303a34653a36663a3633"
+    source_port: 9999
+    timeout_secs: 4
+    condition: "port == 9999"
+    store_as: f
+
+  # Fallback: ephemeral source port, unicast reply (other ports, or when the fixed source port was busy).
+  - id: probe-unicast
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "1234567853594e4fa40400000201a60478000000010401000000b008c001000000000000b1080000000000000000b808c001000000000000b90800000000000000007c1130323a30303a30303a34653a36663a3633"
+    timeout_secs: 4
+    condition: "!f.responded"
+    store_as: u
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let r = if f.responded && type_of(f.response_hex) == "string" { f.response_hex } else if u.responded && type_of(u.response_hex) == "string" { u.response_hex } else { "" };
+      r = tolower(r);
+      let req = "1234567853594e4fa40400000201a60478000000010401000000b008c001000000000000b1080000000000000000b808c001000000000000b90800000000000000007c1130323a30303a30303a34653a36663a3633";
+      #{ ok: ereg("^1234567853594e4f", r) && r != req, len: strlen(r) / 2 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Synology findhostd discovery service exposed (UDP)"
+        description: "The service on this UDP port answered the Synology Assistant discovery request with a reply starting with the Synology magic bytes, which is the behaviour of the findhostd service of a Synology NAS."
+        remediation: "Block UDP ports 9997-9999 from untrusted networks, or disable the Synology Assistant discovery (Control Panel > Info Center, or the network discovery settings)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The discovery request was answered by a {{v.len}}-byte Synology findhost reply"
