@@ -13,6 +13,8 @@ domains in its text.
 WEBCRAWL_MODE=cern: the vuln site, but its 401 /members/ area is served without
 authentication when the path is written /./members/ (access rules matched on the
 raw URL, as CERN httpd did; http.server itself folds a leading "//" to "/").
+WEBCRAWL_MODE=backup: the vuln site, plus backup copies left next to its files:
+/search.php.bak (PHP source served as text) and /about.html.old (a page copy).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,7 +23,7 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WEBCRAWL_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "coinhive", "skimmer", "cern")
+VULN_MODE = MODE in ("vuln", "coinhive", "skimmer", "cern", "backup")
 
 HOME = """<html><head><title>Example shop</title>
 <link rel="stylesheet" href="/static/site.css"></head><body>
@@ -76,6 +78,15 @@ SKIMMER_SECURITY = """<html><body><h2>Security</h2>
 
 MEMBERS_PAGE = "<html><body><h2>Members area</h2><p>Price list for members.</p></body></html>"
 
+# Backup copies (WEBCRAWL_MODE=backup). The credentials are placeholders.
+BACKUP_SEARCH_PHP = """<?php
+// search.php: catalogue search
+$db = new mysqli('localhost', 'shop', 'NOCTIS-TEST-PASSWORD', 'shop');
+$q = $_GET['q'] ?? '';
+?>
+<html><body>No results</body></html>
+"""
+
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
 
@@ -124,6 +135,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, SKIMMER_CHECKOUT)
         elif MODE == "skimmer" and path == "/security.html":
             self._send(200, SKIMMER_SECURITY)
+        elif MODE == "backup" and path == "/search.php.bak":
+            self._send(200, BACKUP_SEARCH_PHP, ct="application/octet-stream")
+        elif MODE == "backup" and path == "/about.html.old":
+            self._send(200, ABOUT)
         elif path == "/about.html":
             self._send(200, ABOUT)
         elif path in ("/cgi-bin/catalog.cgi", "/search.php", "/contact.php"):
