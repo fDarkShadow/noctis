@@ -1,0 +1,10 @@
+---
+- name: "favicon-fingerprint — web server favicon fingerprinting"
+  hosts: favicon_fp
+  gather_facts: false
+  vars:
+    cve_id: "favicon-fingerprint"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/favicon-fingerprint.yaml"
+  roles:
+    - common_docker

@@ -1059,6 +1059,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
+    "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
@@ -13589,6 +13590,15 @@ target "fastcgi-echo-xss-mock" {
   context    = "../docker/fastcgi-echo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastcgi-echo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "favicon-fingerprint-mock" {
+  name       = "favicon-fingerprint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/favicon-fingerprint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/favicon-fingerprint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
