@@ -18052,6 +18052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websphere-mock
 - websphere/CVE-2015-7450
 
+## websphere-mq-mqi-detect-mock
+- ibm-mq/ibm-websphere-mq-mqi-detect
+
 ## webspirs-mock
 - webspirs/CVE-2001-0211
 

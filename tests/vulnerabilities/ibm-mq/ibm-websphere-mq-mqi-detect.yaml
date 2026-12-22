@@ -1,0 +1,141 @@
+# IBM MQ (WebSphere MQ) MQI listener (TCP)
+#
+# Detection (QoD 70, read-only): the MQ client/server protocol (MQI) opens with an INITIAL_DATA segment. The test
+# sends one (268 bytes: "TSH " transmission segment header + "ID  " initial data structure naming the default
+# channel SYSTEM.DEF.SVRCONN) to the listener port (TCP 1414). An MQ queue manager answers with a segment that
+# starts with "TSH ". When the answer is long enough it carries the queue manager name (bytes 76-123) and the
+# product id "MQMMvvrrmmff" (bytes 176-187), which the report names. If the listener refuses the channel type or
+# demands TLS (reply code 2 or 0x18) the probe is repeated with two other capability bytes, as the reference does.
+#
+# Ported from OpenVAS/Greenbone NASL gb_ibm_websphere_mq_mqi_detect.nasl (GPL-2.0-only);
+# improvement: a reply that is a byte-for-byte copy of the request (echo service) is not reported.
+uid: a732143a-dfd2-48a1-9067-be5548b97e86
+name: "IBM MQ (WebSphere MQ) MQI listener (TCP)"
+description: |
+  Detects an IBM MQ (formerly WebSphere MQ) queue manager listener on a TCP port, by default 1414.
+
+  The test sends an MQI INITIAL_DATA segment that proposes the default channel SYSTEM.DEF.SVRCONN. An MQ listener
+  answers with a transmission segment that starts with "TSH ". When the answer carries the product id, the report
+  names the product version and the queue manager name. If the listener rejects the first capability set the
+  probe is repeated with two others. No channel is opened, no message is put or got, and no login is attempted.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [ibm, mq, websphere-mq, mqi, exposure, detection]
+services: [ibm-mqseries, websphere_mq, unknown]
+ports: [1414]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.ibm.com/docs/en/ibm-mq"
+  - "OpenVAS/Greenbone NASL gb_ibm_websphere_mq_mqi_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init3
+    action: set_var
+    var_name: r3
+    var_value: {responded: false, response_hex: ""}
+
+  - id: build
+    action: script
+    store_as: pk
+    code: |
+      let pre = "545348200000010c02010100000000000000000022020000b5010000494420200d";
+      let post = "000000003200ec7f000000004000ffc99a3b53595354454d2e4445462e535652434f4e4e202087005b01514d312020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202c0100008a00005500ff00ffffffffffffffffffffffffffffff00000000000000000000050000001013000001000000010000004d514d4d30393030303030304d514d4944202020202020202020202020202020202020202020202020202020202020202020202020202020202020200000ffffffffffffffffffffffffffffffffffff000000000000000000000000";
+      #{ p1: pre + "26" + post, p2: pre + "07" + post, p3: pre + "08" + post }
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: mq
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: init-data
+    action: tcp_send
+    handle: mq
+    send_hex: "{{pk.p1}}"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: init-data-2
+    action: tcp_send
+    handle: mq
+    send_hex: "{{pk.p2}}"
+    condition: 'r1.responded && substr(r1.response_hex, 0, 7) == "54534820" && (substr(r1.response_hex, strlen(r1.response_hex) - 8) == "02000000" || substr(r1.response_hex, strlen(r1.response_hex) - 8) == "18000000")'
+    timeout_secs: 5
+    store_as: r2
+
+  - id: init-data-3
+    action: tcp_send
+    handle: mq
+    send_hex: "{{pk.p3}}"
+    condition: 'r2.responded && substr(r2.response_hex, 0, 7) == "54534820" && (substr(r2.response_hex, strlen(r2.response_hex) - 8) == "02000000" || substr(r2.response_hex, strlen(r2.response_hex) - 8) == "18000000")'
+    timeout_secs: 5
+    store_as: r3
+
+  - id: close
+    action: tcp_close
+    handle: mq
+
+  - id: info
+    action: script
+    store_as: mqi
+    code: |
+      let tbl = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+      let rs = [r1, r2, r3];
+      let found = false;
+      let version = "unknown";
+      let qm = "";
+      for i in 0..3 {
+        let r = rs[i];
+        if !r.responded || type_of(r.response_hex) != "string" { break; }
+        let h = r.response_hex;
+        if substr(h, 0, 7) != "54534820" || h == pk["p" + (i + 1).to_string()] { break; }
+        found = true;
+        if strlen(h) >= 376 {
+          for k in 0..48 {
+            let b = u8(substr(h, 152 + k * 2, 153 + k * 2));
+            if b >= 32 && b < 127 { qm += tbl.sub_string(b - 32, 1); }
+          }
+          qm.trim();
+          let v = substr(h, 360, 375);
+          let parts = [];
+          let good = true;
+          for j in 0..4 {
+            let a = u8(substr(v, j * 4, j * 4 + 1)) - 48;
+            let c = u8(substr(v, j * 4 + 2, j * 4 + 3)) - 48;
+            if a < 0 || a > 9 || c < 0 || c > 9 { good = false; } else { parts.push((a * 10 + c).to_string()); }
+          }
+          if good { version = parts[0] + "." + parts[1] + "." + parts[2] + "." + parts[3]; }
+          break;
+        }
+      }
+      #{ found: found, version: version, qm: qm }
+
+  - id: finding
+    action: match
+    source: r1.response_hex
+    pattern: "^54534820"
+    condition: "mqi.found"
+    on_match:
+      finding:
+        title: "IBM MQ (WebSphere MQ) MQI listener (TCP)"
+        description: "The port answered an MQI INITIAL_DATA segment with an MQ transmission segment: an IBM MQ (WebSphere MQ) queue manager listener is reachable. Product version: {{mqi.version}}."
+        remediation: "Restrict the MQ listener port (TCP 1414) to the hosts that need it, and require TLS and channel authentication on every server-connection channel."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "MQI transmission segment on port {{port}}: version {{mqi.version}}, queue manager '{{mqi.qm}}'"

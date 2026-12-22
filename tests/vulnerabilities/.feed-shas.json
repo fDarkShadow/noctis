@@ -2913,6 +2913,7 @@
   "ibm-http-server/ibm-http-server-slash-source-disclosure.yaml": "46cd2329f60be34db0f6bc2b8a84b843882943a68ce2cd15b659de437908ecd9",
   "ibm-isim/ibm-security-identity-manager-detect.yaml": "a9b25a32eebaa960558100595cf9bce00af1360d6e2916a04bf311efbcb9e122",
   "ibm-lotus-sametime/CVE-2011-1038.yaml": "23a1d7f85c2708ed13ab10183021a91dd508848737164d4585db732aac39c2fc",
+  "ibm-mq/ibm-websphere-mq-mqi-detect.yaml": "5f7d11daa12c6b7468a14085e7a42ca966355a8951e5f7308f00156718150922",
   "ibm-network-protection/ibm-security-network-protection-detect.yaml": "4637552e69147c18a6fb9ed68e4bb27c1ab33d30e1422aab6b463f7b089ee8f2",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",
   "ibm-qradar/ibm-qradar-siem-detect.yaml": "ff69ef55b2fad8db3dc77d49f8925dfad4d5985ef17252472e5dc6d597fcd634",
