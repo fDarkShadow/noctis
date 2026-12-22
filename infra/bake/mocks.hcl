@@ -2098,6 +2098,7 @@ group "default" {
     "monkey-httpd-mock",
     "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
+    "montonio-connection-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
@@ -22947,6 +22948,15 @@ target "monster-top-list-mock" {
   context    = "../docker/monster-top-list-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/monster-top-list-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "montonio-connection-mock" {
+  name       = "montonio-connection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/montonio-connection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/montonio-connection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
