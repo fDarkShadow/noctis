@@ -19027,6 +19027,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
 
+## wp-lot61-mock
+- wordpress-ecommerce-product-catalog/CVE-2026-52693
+- wordpress-fastdup/CVE-2026-52703
+- wordpress-gptranslate/CVE-2026-49776
+- wordpress-inpost-gallery/CVE-2026-39574
+- wordpress-woocommerce-digital-signature/CVE-2026-52694
+
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
 
