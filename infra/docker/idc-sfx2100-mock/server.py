@@ -40,6 +40,8 @@ def ftp_handle(conn):
                 break
             elif not logged:
                 reply = "530 Please login with USER and PASS."
+            elif cmd == "TYPE":
+                reply = "200 Switching to Binary mode."
             elif cmd == "SIZE":
                 found = MODE == "other" or arg == "/home/xd/terminal/XDTerminal"
                 reply = "213 16770" if found else "550 Could not get file size."
@@ -53,6 +55,16 @@ def ftp_handle(conn):
 
 
 # ------------------------------------------------------------------------ SSH
+def send_reply(channel, reply):
+    try:
+        channel.sendall(reply)
+        channel.send_exit_status(0)
+    except OSError:
+        pass
+    finally:
+        channel.close()
+
+
 class SshServer(paramiko.ServerInterface):
     def check_auth_password(self, username, password):
         if OPEN and username == "monitor" and password == "12345":
@@ -70,11 +82,10 @@ class SshServer(paramiko.ServerInterface):
     def check_channel_exec_request(self, channel, command):
         uid = 601 if MODE == "vuln" else 1001
         out = "uid=%d(monitor) gid=%d(monitor) groups=%d(monitor)\n" % (uid, uid, uid)
-        try:
-            channel.sendall(out.encode() if command == b"id" else b"IDC>: not allowed\n")
-            channel.send_exit_status(0)
-        finally:
-            channel.close()
+        reply = out.encode() if command == b"id" else b"IDC>: not allowed\n"
+        # Answer after this handler returns, so the exec request is acknowledged
+        # before the channel carries data and closes.
+        threading.Timer(0.2, send_reply, args=(channel, reply)).start()
         return True
 
 
@@ -83,7 +94,8 @@ def ssh_handle(conn, key):
     transport.add_server_key(key)
     try:
         transport.start_server(server=SshServer())
-        if transport.accept(20) is not None:
+        channel = transport.accept(20)  # keep a reference: paramiko's is weak
+        if channel is not None:
             time.sleep(1)
     except Exception:
         pass
