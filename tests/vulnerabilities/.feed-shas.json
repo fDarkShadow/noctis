@@ -2301,6 +2301,7 @@
   "general/bgp-service.yaml": "b83fb1fde3d3b715107e4129d2403ccb0ad8fdf60543644667ca29649325b7be",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
   "general/cassandra-thrift.yaml": "60065e9a94030b4e8b3dd4636c8858d9e372a49184703994187f572b4a74f071",
+  "general/cern-httpd-access-control-bypass.yaml": "826810cecf3d27be238518b72ad387cbe8ee464ba585b86f001a520398a1b15c",
   "general/cheops-ng-agent.yaml": "d9faa9033aa22a67dd671993f42d012ae4c7b0ce3481b921b380e2e45b259354",
   "general/citrix-ica-server-detect.yaml": "c1c198967f599597e25e28ad620333a56e9fe9dc0abcb28e7e146f5172108eeb",
   "general/cloudflare-cdn-cgi-trace.yaml": "e02210c6492fe05b1a8774d57ddab310ce73da0dc318d05306942e017193b889",
