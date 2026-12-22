@@ -3847,6 +3847,7 @@
   "kuang2/kuang2-virus-backdoor.yaml": "fa72dee880f21c226a985a54668b39b4023de1a9af7365b09e6980334a3749df",
   "kusabax/kusabax-animation-id-xss.yaml": "eec3be02e1f470eecbca161f72a51b3ad35b9407c6ea305007845edf45304fee",
   "kyocera/CVE-2022-1026.yaml": "2b31ae191ff4229bdd99a29ae29e1c33bcc046d5b4577f7560cb621133d629a3",
+  "kyocera/kyocera-printer-http-detect.yaml": "111700df09115446cc2ca7aa0f75597c5c3acbd18383cc1a953414ff0382a47e",
   "labwiki/index-from-parameter-xss.yaml": "1005ff26f99c8c22834786b601984005d59435575c830ddf7a29e7bae7b6339d",
   "labwiki/labwiki-recentchanges-page-no-xss.yaml": "87561be15586c78854456442a51829b43390c14a19071a3856705fe5cc19c6b6",
   "lancom/lancom-detect.yaml": "910c6d9d7191b054aecf2a60e46cc880a7acfec0c7ef2daec393d1aea18001db",

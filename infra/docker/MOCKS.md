@@ -10792,6 +10792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## kyocera-printer-http-detect-mock
+- kyocera/kyocera-printer-http-detect
+
 ## labwiki-recentchanges-xss-mock
 - labwiki/labwiki-recentchanges-page-no-xss
 

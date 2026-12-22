@@ -1746,6 +1746,7 @@ group "default" {
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
+    "kyocera-printer-http-detect-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
@@ -19708,6 +19709,15 @@ target "kyocera-1026-mock" {
   context    = "../docker/kyocera-1026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kyocera-printer-http-detect-mock" {
+  name       = "kyocera-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
