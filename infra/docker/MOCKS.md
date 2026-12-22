@@ -631,6 +631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## artemis-mock
+- artemis/CVE-2026-27446
+
 ## artica-mailattach-mock
 - artica/artica-listener-mailattach-traversal
 
@@ -4329,6 +4332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
+
+## gradio-mock
+- gradio/CVE-2026-28414
 
 ## grafana-26148-mock
 - grafana/CVE-2022-26148
@@ -18388,6 +18394,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
 
+## windmill-mock
+- windmill/CVE-2026-29059
+
 ## windows-ce-telnet-mock
 - windows-ce/windows-ce-unprotected-telnet
 
@@ -18957,6 +18966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
+
+## wp-responsive-images-mock
+- wordpress-wp-responsive-images/CVE-2026-1557
 
 ## wp-rokbox-xss-mock
 - wordpress-rokbox/wordpress-rokbox-thumb-xss
