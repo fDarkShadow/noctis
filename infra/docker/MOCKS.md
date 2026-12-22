@@ -11580,6 +11580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minibb-mock
 - minibb/CVE-2014-9254
 
+## minicms-update-mock
+- minicms/minicms-update-code-injection
+
 ## minio-mock
 - minio/CVE-2023-28432
 

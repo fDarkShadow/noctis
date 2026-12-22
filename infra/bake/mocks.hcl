@@ -2007,6 +2007,7 @@ group "default" {
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
+    "minicms-update-mock",
     "minio-mock",
     "minishare-mock",
     "miniweb-mock",
@@ -22035,6 +22036,15 @@ target "minibb-mock" {
   context    = "../docker/minibb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minibb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "minicms-update-mock" {
+  name       = "minicms-update-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minicms-update-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minicms-update-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
