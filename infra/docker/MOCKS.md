@@ -1646,6 +1646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burning-board-dereferrer-mock
 - woltlab-burning-board/burning-board-dereferrer-xss
 
+## burst-statistics-mainwp-mock
+- wordpress-burst-statistics/CVE-2026-8181
+
 ## busybox-telnet-mock
 - busybox/unprotected-telnet-console
 
@@ -2406,6 +2409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## contenido-9433-mock
 - contenido/CVE-2014-9433
+
+## copilot-mock
+- copilot/CVE-2026-42869
 
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
@@ -9298,6 +9304,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-data-access/CVE-2026-42665
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
+- wordpress-wp-db-backup/CVE-2026-4030
 - wordpress-wp-duplicate-page/CVE-2022-2093
 - wordpress-wp-editor/CVE-2016-10885
 - wordpress-wp-editor/CVE-2016-10886
@@ -10864,6 +10871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joostina-search-xss-mock
 - joostina/joostina-com-search-ordering-xss
+
+## jotty-mock
+- jotty/CVE-2026-42564
 
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
@@ -14617,6 +14627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-3657-mock
 - panos/CVE-2016-3657
+
+## panos-cas-mock
+- panos/CVE-2026-0265
 
 ## panos-gp-mock
 - panos/CVE-2026-0257

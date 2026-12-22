@@ -419,6 +419,7 @@ group "default" {
     "bugzilla-mock",
     "burden-mock",
     "burning-board-dereferrer-mock",
+    "burst-statistics-mainwp-mock",
     "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
@@ -645,6 +646,7 @@ group "default" {
     "contao-4335-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "copilot-mock",
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
@@ -1737,6 +1739,7 @@ group "default" {
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
     "joostina-search-xss-mock",
+    "jotty-mock",
     "jpgraph-mock",
     "jquery-detect-mock",
     "jquery-file-upload-mock",
@@ -2586,6 +2589,7 @@ group "default" {
     "panos-0108-mock",
     "panos-15944-mock",
     "panos-3657-mock",
+    "panos-cas-mock",
     "panos-gp-mock",
     "panos-http-detect-mock",
     "panos-mock",
@@ -8018,6 +8022,15 @@ target "burning-board-dereferrer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "burst-statistics-mainwp-mock" {
+  name       = "burst-statistics-mainwp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/burst-statistics-mainwp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/burst-statistics-mainwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "busybox-telnet-mock" {
   name       = "busybox-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10034,6 +10047,15 @@ target "contenido-9433-mock" {
   context    = "../docker/contenido-9433-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contenido-9433-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copilot-mock" {
+  name       = "copilot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copilot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copilot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19787,6 +19809,15 @@ target "joostina-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jotty-mock" {
+  name       = "jotty-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jotty-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jotty-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jpgraph-mock" {
   name       = "jpgraph-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27360,6 +27391,15 @@ target "panos-3657-mock" {
   context    = "../docker/panos-3657-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-3657-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panos-cas-mock" {
+  name       = "panos-cas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-cas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-cas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
