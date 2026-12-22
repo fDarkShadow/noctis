@@ -2,6 +2,7 @@
 # Mock of the WordPress ProSolution WP Client plugin upload, CVE-2026-2942.
 # PROSOL_MODE: vuln (1.9.9) | patched (2.0.11: the .php name is refused) |
 #   no-front (1.9.9 without the frontend page) | other (no plugin)
+#   no-exec (1.9.9, upload stored but PHP served as source) | refused (1.9.9, upload refused)
 # PROSOL_DIR: WordPress URL prefix.
 import json
 import re
@@ -60,10 +61,13 @@ class Handler(Base):
         if "proSol_fileUploadProcess" not in body or "\r\n\r\n%s\r\n" % NONCE not in body:
             return self._send(403, "-1")
         php = re.search(r"echo 'NOCTIS'\.\((\d+)\*(\d+)\)\.'END'", body)
-        if MODE == "patched" or not php:
+        if MODE in ("patched", "refused") or not php:
             return self._send(200, "0")
         name = os.urandom(5).hex() + ".php"
-        FILES[name] = "NOCTIS%dEND" % (int(php.group(1)) * int(php.group(2)))
+        if MODE == "no-exec":
+            FILES[name] = "<?php %s; @unlink(__FILE__); ?>" % php.group(0)
+        else:
+            FILES[name] = "NOCTIS%dEND" % (int(php.group(1)) * int(php.group(2)))
         self._send(200, json.dumps({"files": [{"name": "x.php", "newfilename": name}]}))
 
 
