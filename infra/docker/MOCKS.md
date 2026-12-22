@@ -392,6 +392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amanda-udp-mock
 - amanda/amanda-client-version
 
+## amasty-orderattr-mock
+- amasty-order-attributes/CVE-2026-53787
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -11764,6 +11767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metacart-mock
 - metacart/metacart-productsbycategory-sqli
 
+## metacat-mock
+- metacat/CVE-2026-48114
+
 ## metadot-session-sqli-mock
 - metadot/metadot-session-key-sqli
 
@@ -15977,6 +15983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## roxen-counter-mock
 - roxen/roxen-counter-module-enabled
 
+## roxy-wi-mock
+- roxy-wi/CVE-2026-45567
+
 ## rpcbind-dump-detect-mock
 - general/rpcbind-dump-detect
 
@@ -18954,6 +18963,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
+- wordpress-ppv-live-webcams/CVE-2026-27333
+- wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
 ## wordpress-rb-agency-mock
