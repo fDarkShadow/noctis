@@ -246,42 +246,6 @@ impl ScanFilters {
 mod tests {
     use super::*;
 
-    #[test]
-    fn destructive_feed_skipped_unless_opted_in() {
-        let mut def = TestDef {
-            uid: Uuid::new_v4(),
-            name: "t".into(),
-            description: None,
-            severity: crate::model::severity::Severity::Info,
-            confidence_base: 0.5,
-            tags: vec!["intrusive".into()],
-            author: None,
-            version: None,
-            references: vec![],
-            cves: vec![],
-            cvss: None,
-            category: None,
-            services: vec![],
-            ports: vec![],
-            requires_credentials: false,
-            includes: vec![],
-            vars: indexmap::IndexMap::new(),
-            steps: vec![],
-        };
-        assert!(!skip_destructive(&def, false), "intrusive alone still runs");
-        def.tags.push(DESTRUCTIVE_TAG.into());
-        assert!(skip_destructive(&def, false));
-        assert!(!skip_destructive(&def, true));
-    }
-
-    #[test]
-    fn allow_destructive_defaults_to_false() {
-        let r: ScanRequest = serde_json::from_str(
-            r#"{"host":"h","services":[{"port":80,"service":"http"}],"tests":["t"]}"#,
-        )
-        .unwrap();
-        assert!(!r.allow_destructive);
-    }
     use crate::model::severity::Severity;
     use crate::model::test_def::TestDef;
     use indexmap::IndexMap;
@@ -307,6 +271,25 @@ mod tests {
             vars: IndexMap::new(),
             steps: vec![],
         }
+    }
+
+    #[test]
+    fn destructive_feed_skipped_unless_opted_in() {
+        let mut def = make_def();
+        def.tags = vec!["intrusive".into()];
+        assert!(!skip_destructive(&def, false), "intrusive alone still runs");
+        def.tags.push(DESTRUCTIVE_TAG.into());
+        assert!(skip_destructive(&def, false));
+        assert!(!skip_destructive(&def, true));
+    }
+
+    #[test]
+    fn allow_destructive_defaults_to_false() {
+        let r: ScanRequest = serde_json::from_str(
+            r#"{"host":"h","services":[{"port":80,"service":"http"}],"tests":["t"]}"#,
+        )
+        .unwrap();
+        assert!(!r.allow_destructive);
     }
 
     #[test]

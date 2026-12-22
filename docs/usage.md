@@ -114,7 +114,7 @@ for them. Enable them only on a target you are authorized to modify:
 ```
 
 `destructive` is distinct from the `intrusive` tag, which only labels a heavier probe
-(brute force, many requests) and still runs by default; exclude it with
+(for example a real login with a default account that can lock it) and still runs by default; exclude it with
 `filters.exclude_tags: ["intrusive"]`. `filters.exclude_tags: ["destructive"]` has no extra
 effect when `allow_destructive` is off.
 
