@@ -602,6 +602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arecont-vision-nvr-mock
 - arecont-vision/arecont-vision-nvr-no-admin
 
+## arelle-mock
+- arelle/CVE-2026-42796
+
 ## argosoft-detect-mock
 - argosoft-mail-server/argosoft-http-detect
 
@@ -3386,6 +3389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easy-file-sharing-mock
 - easy-file-sharing/CVE-2006-5714
+
+## easy-paypal-events-tickets-mock
+- easy-paypal-events-tickets/CVE-2026-32834
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
@@ -11157,6 +11163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## lerobot-mock
+- lerobot/CVE-2026-25874
+
 ## lexmark-fingerd-detect-mock
 - lexmark/lexmark-fingerd-detect
 
@@ -17961,6 +17970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uptime-firsttime-mock
 - uptime/uptime-firsttimelogin-auth-bypass
 
+## uraf-mock
+- user-registration-advanced-fields/CVE-2026-4882
+
 ## urcs-mock
 - urcs/urcs-server-backdoor
 
@@ -18343,6 +18355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wdr201a/CVE-2026-41922
 - wdr201a/CVE-2026-41923
 - wdr201a/CVE-2026-41924
+
+## wdr201a-mock
+- wdr201a/CVE-2026-41925
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
