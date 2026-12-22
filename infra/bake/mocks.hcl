@@ -249,6 +249,7 @@ group "default" {
     "authenex-asas-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
+    "avada-builder-6279-mock",
     "avcon6-mock",
     "avcon6-smp-detect-mock",
     "avenger-news-system-mock",
@@ -673,6 +674,7 @@ group "default" {
     "csnews-mock",
     "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
+    "ctrlpanel-34234-mock",
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
@@ -6404,6 +6406,15 @@ target "av-arcade-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avada-builder-6279-mock" {
+  name       = "avada-builder-6279-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avada-builder-6279-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avada-builder-6279-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avcon6-mock" {
   name       = "avcon6-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10194,6 +10205,15 @@ target "ctek-skyrouter-mock" {
   context    = "../docker/ctek-skyrouter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ctek-skyrouter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ctrlpanel-34234-mock" {
+  name       = "ctrlpanel-34234-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ctrlpanel-34234-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ctrlpanel-34234-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
