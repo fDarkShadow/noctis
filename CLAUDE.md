@@ -725,7 +725,8 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **`action: set_var` uses `var_name:` / `var_value:` fields, NOT a `vars:` map** — using `vars:` silently drops the step (unknown field ignored by serde), `var_name` is None, `run_set_var` returns `MissingField`, the scan runner swallows the error as `vec![]` findings. Always write `var_name: foo` / `var_value: false` on separate lines.
 - **`stridx` returns a byte offset** — cut with `substr(s, at)`, never `s.sub_string(at)`, which
   counts characters: non-ASCII text before the cut moves it down and skips content (#10404).
-  `task feeds-check` rejects it.
+  `task feeds-check` rejects the direct forms (`sub_string(stridx(…))`, or a variable assigned from
+  `stridx`); it does not follow an offset through further arithmetic.
 - **Regex builtins take the pattern first** — `egrep(pattern, string)`, `ereg(pattern, string)`, `eregmatch(pattern, string)`, `ereg_replace(pattern, replace, string)`. A swapped `egrep(out, "login:")` uses the reply as the regex and silently returns `""`, so the branch is dead; `task feeds-check` rejects a call whose subject is a bare string literal while its pattern holds none (#2060).
 - **`negate: true` match (or a finding under `on_failure:`) needs a `condition:`** — when the step that stores its `source:` failed (port closed, timeout, TLS error), the source resolves to its literal `{{probe.headers}}` text, which "lacks" the pattern too, so the finding fires against a target that never answered (#1220). Guard every negated match with a condition proving the source exists, e.g. `condition: "probe.status >= 200 && probe.status < 400"`; `task feeds-check` rejects an unguarded one.
 - **`&&` in Rhai conditions works and short-circuits** — `cond_a == true && resp.status == 200` is safe even if `resp` is undefined: if `cond_a` is false, `resp.status` is never evaluated.
