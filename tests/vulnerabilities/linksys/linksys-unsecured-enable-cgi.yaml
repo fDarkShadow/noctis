@@ -95,7 +95,7 @@ steps:
     action: script
     code: |
       let l = if type_of(hit.headers["location"]) == "string" { hit.headers["location"] } else { "" };
-      control_ok == true && hit.status == 302 && l.contains("http://" + m.host)
+      control_ok == true && hit.status == 302 && l.starts_with("http://" + m.host)
     store_as: vulnerable
 
   - id: report

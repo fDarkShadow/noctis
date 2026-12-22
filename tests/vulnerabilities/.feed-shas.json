@@ -3943,7 +3943,7 @@
   "linksys/linksys-netgear-scfgmgr-backdoor.yaml": "8caff5907d4f1e0e3f00e223f480ea70e5b9da2b90d6e82a35eb9de77836d9ad",
   "linksys/linksys-snapshot-cgi-config-disclosure.yaml": "bf9f82524549b51801b9767c28781bf89623591bd31e6a7f60d274c614b6dcb2",
   "linksys/linksys-tmunblock-ttcp-rce.yaml": "3e6088202cfdbe72b3980a308aae0b83b7455efd5cabd9c6311e5b4afe411226",
-  "linksys/linksys-unsecured-enable-cgi.yaml": "4e140c2f84c8aa62416277e02695e50e476ecb8c3911e8c3ca97c0645ca07d4a",
+  "linksys/linksys-unsecured-enable-cgi.yaml": "997ad683399cafac90ac8e8526f8754ddec8650aaefe19295e6099dc83b37520",
   "linksys/linksys-wap610n-unauth-root-shell.yaml": "2be259f45b095e7fa7bbba96c3088456d9211b5331f0fbe4352ed9999a2214e6",
   "linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection.yaml": "bd1ba43930697fbce913644db073d21e2b8cee9298e53aa75a9c1163aeb05e7b",
   "listserv/listserv-showtpl-xss.yaml": "ce9369b24055dc92c5b9986c6b5627e126f3fa3b46daa563396e963d18471cd5",
