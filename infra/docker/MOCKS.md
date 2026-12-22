@@ -18950,10 +18950,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2012-5469
 
 ## wordpress-premium-2026-mock
+- wordpress-aperitif/CVE-2026-39549
 - wordpress-blocksy-companion-pro/CVE-2026-39596
+- wordpress-getaway/CVE-2026-39547
 - wordpress-hitek/CVE-2026-39582
+- wordpress-listingpro/CVE-2026-39438
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
+- wordpress-solene/CVE-2026-39522
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
 ## wordpress-rb-agency-mock
