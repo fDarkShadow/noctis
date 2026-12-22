@@ -6,6 +6,8 @@
 #                     line of its own). The reply shows the form submission and the mail headers.
 #   SF_MODE=patched : the recipient must be the one configured in the form (webmaster@localhost) and
 #                     newlines are removed from the subject; anything else gets an error page.
+#   SF_MODE=patched_echo : like patched but the error page repeats the rejected recipient (must not be
+#                     taken for a relay).
 #   SF_DIR=/cgi-bin : folder holding s_form.cgi (default web root).
 # Nothing is ever sent: the mock only renders the reply.
 import html
@@ -14,7 +16,8 @@ import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN = os.environ.get("SF_MODE", "patched") == "vuln"
+MODE = os.environ.get("SF_MODE", "patched")
+VULN = MODE == "vuln"
 BASE = os.environ.get("SF_DIR", "")
 CGI = BASE + "/s_form.cgi"
 CONFIGURED = "webmaster@localhost"
@@ -64,6 +67,8 @@ class Handler(BaseHTTPRequestHandler):
         if not VULN:
             subject = subject.replace("\r", "").replace("\n", " ")
             if to != CONFIGURED:
+                if MODE == "patched_echo":
+                    return self._send(200, "<html><body>Error: recipient not allowed: %s</body></html>" % html.escape(to))
                 return self._send(200, "<html><body>Error: recipient not allowed</body></html>")
         headers = "To: %s\nFrom: %s\nSubject: %s\n" % (to, frm, subject)
         page = ("<html><body><h1>PREVIEW of Form Submission</h1><pre>%s</pre><p>%s</p></body></html>"

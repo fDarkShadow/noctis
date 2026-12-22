@@ -9,10 +9,11 @@
 # mail system, the feed is tagged `destructive` and only runs when the scan request sets
 # allow_destructive: true.
 #
-# Detection: a 200 reply whose page echoes the unique recipient back (the product shows the
-# submission, "PREVIEW of Form Submission", with the headers it builds). The reply format of the
+# Detection: a 200 reply that shows the unique recipient in a "To:" header line, or in the
+# "PREVIEW of Form Submission" page the product renders, from a script that is not a soft-404
+# (a random .cgi name must not answer 200). The reply format of the
 # real product could not be checked against its source (not obtainable), so the match is on the
-# echoed recipient only (QoD 70).
+# recipient shown in the headers / preview page only (QoD 70).
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/simple_form_mail_relaying.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.14224, GPL-2.0-only).
@@ -27,7 +28,8 @@ description: |
   is skipped unless the scan request sets allow_destructive. For each usual CGI folder it requests
   s_form.cgi and, when the script answers 200, submits the form with a random recipient on the
   reserved .invalid domain (it cannot be delivered). The finding is reported when the 200 reply
-  echoes that recipient, which shows the server accepted an address the form was not configured with.
+  shows that recipient in a To: header or in the form preview page (and a random .cgi name does not
+  answer 200), which shows the server accepted an address the form was not configured with.
 cves: []
 severity: medium
 category: exposure
@@ -46,7 +48,7 @@ steps:
     store_as: sc
     code: |
       let t = "noctis" + rand_hex(6);
-      #{ to: t + "@noctis.invalid", from: "noctis@noctis.invalid", title: "A Response " + t }
+      #{ to: t + "@noctis.invalid", from: "noctis@noctis.invalid", title: "A Response " + t, ctl: "noctis" + rand_hex(6) + ".cgi" }
 
   - id: init-gate
     action: set_var
@@ -61,6 +63,11 @@ steps:
     var_name: probe
     var_value: {status: 0, body: ""}
 
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0}
+
   - id: gate
     action: http_request
     method: GET
@@ -70,6 +77,18 @@ steps:
     tls_insecure: true
     timeout_secs: 10
     store_as: gate
+
+  # A server answering 200 for any path (soft 404) is not a Simple Form install.
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.ctl}}"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 10
+    condition: "gate.status == 200"
+    store_as: ctl
 
   - id: probe
     action: http_request
@@ -83,15 +102,17 @@ steps:
     follow_redirects: false
     tls_insecure: true
     timeout_secs: 15
-    condition: "gate.status == 200"
+    condition: "gate.status == 200 && ctl.status != 200"
     store_as: probe
 
   - id: verdict
     action: script
     store_as: v
     code: |
-      let ok = gate.status == 200 && probe.status == 200 && type_of(probe.body) == "string"
-        && stridx(probe.body, sc.to) >= 0;
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let shown = stridx(b, "To: " + sc.to) >= 0
+        || (stridx(b, "PREVIEW of Form Submission") >= 0 && stridx(b, sc.to) >= 0);
+      let ok = gate.status == 200 && ctl.status != 200 && probe.status == 200 && shown;
       #{ ok: ok }
 
   - id: report
