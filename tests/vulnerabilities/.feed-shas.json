@@ -906,6 +906,8 @@
   "cisco-pvc/cisco-pvc-config-disclosure.yaml": "5d54c8d37d3a0d64e39f2913bda05e47a53c4392492e9ce6c0111318baa61451",
   "cisco-rv/CVE-2019-1653.yaml": "853b0133914f9a81d886e1aa64bc0f1e0f528e8bab38dad95ea9a7c010f1febb",
   "cisco-rv/cisco-small-business-router-detect.yaml": "a70536f36c807f34f2d07d34e84d624df42d8e7dafd3022f1d833cc3f29dbe1e",
+  "cisco-sdwan/CVE-2026-20127.yaml": "97557f4ac815ffc4b64246d4cf38a22f060c670dd4e25fd04ec203aae1c98e5f",
+  "cisco-sdwan/CVE-2026-20182.yaml": "c915073253a764dccce797d4e41b7ed1c3140866c34f93e0da761b816bee31a5",
   "cisco-smart-install/CVE-2018-0171.yaml": "99e41a6c783010377454053e82c496506391422b80cd8cc92c9be921fdc34013",
   "cisco-smart-install/smart-install-protocol-misuse.yaml": "19a03c0091c6b9803ca91d054940df2751ac18830e02e8e676ffc16b3f267eaa",
   "cisco-smart-install/smi-detect.yaml": "25240284a783358d3a6d9b4c39afe0c69b3308af92db2b6406720be748b50a11",
