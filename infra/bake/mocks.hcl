@@ -909,6 +909,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
+    "dsgvo-google-web-fonts-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
@@ -1938,6 +1939,7 @@ group "default" {
     "mantisbt-mock",
     "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
+    "marimo-mock",
     "master-ip-camera-detect-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
@@ -12263,6 +12265,15 @@ target "dscribe-register-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dsgvo-google-web-fonts-mock" {
+  name       = "dsgvo-google-web-fonts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsgvo-google-web-fonts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsgvo-google-web-fonts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dsx-communication-device-detect-mock" {
   name       = "dsx-communication-device-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21442,6 +21453,15 @@ target "march-networks-visionweb-default-mock" {
   context    = "../docker/march-networks-visionweb-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "marimo-mock" {
+  name       = "marimo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/marimo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/marimo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
