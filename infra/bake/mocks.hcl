@@ -2077,6 +2077,7 @@ group "default" {
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
+    "msmq-detect-mock",
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
@@ -22660,6 +22661,14 @@ target "ms4w-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ms4w-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "msmq-detect-mock" {
+  name       = "msmq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/msmq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/msmq-detect-mock:${variant}"]
 }
 
 target "mssql-browser-udp-detect-mock" {

@@ -11794,6 +11794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ms4w-mock
 - ms4w/CVE-2012-2950
 
+## msmq-detect-mock
+- microsoft-msmq/msmq-tcp-detect
+
 ## mssql-browser-udp-detect-mock
 - mssql/mssql-browser-udp-detect
 
