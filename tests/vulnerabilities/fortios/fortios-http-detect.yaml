@@ -1,0 +1,100 @@
+# Fortinet FortiOS web interface detection by image fingerprint (no CVE)
+#
+# Devices running FortiOS (FortiGate and other Fortinet products) serve the same
+# icon / logo images from fixed paths of the web interface and the SSL-VPN portal.
+# The check requests those paths, hashes the raw bytes of each reply
+# (http_request `body_md5`: the digest of the original bytes, `body` is lossy UTF-8)
+# and compares the digest with the known FortiOS images.
+#
+# QoD 70, read-only: up to 9 GET requests. Only HTTP 200 replies whose
+# Content-Type is text/* or image/* are hashed, as in the source check.
+#
+# Test coverage: the Fortinet images are not redistributable, so the mock cannot serve
+# one; the inventory covers the negative cases (no image, unknown image, soft-404 site)
+# and the match path was run locally against a mock image whose MD5 was added to the
+# table of a scratch copy of this feed.
+#
+# Ported from OpenVAS/Greenbone NASL gb_fortinet_fortios_http_detect.nasl (GPL-2.0-only).
+uid: dc238027-ece1-4602-a107-1c9381304c6c
+name: "Fortinet FortiOS web interface detection"
+description: |
+  Detects the web interface of a Fortinet device running FortiOS from the MD5 of its login images.
+
+  This check requests the favicon and logo image paths FortiOS serves (/favicon.ico, /images/logon_merge.gif, /favicon/favicon-16x16.png and others) and compares the MD5 of the
+  raw bytes of each HTTP 200 image or text reply with a table of 11 known FortiOS images. The product is
+  reported on the first match. Only GET requests are sent and nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [fortinet, fortios, fortigate, detection, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.fortinet.com/products/next-generation-firewall"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: img
+    var_value: {status: 0, body_md5: "", headers: {}}
+    loop:
+      var: item
+      over:
+        - path: "/favicon.ico"
+        - path: "/images/logon_merge.gif"
+        - path: "/favicon/favicon-16x16.png"
+        - path: "/resource/images/logon_t.gif"
+        - path: "/resource/images/logon.gif"
+        - path: "/customviews/image/login_bg/"
+        - path: "/images/login_top.gif"
+        - path: "/theme1/images/logo.gif"
+        - path: "/images/logo.gif"
+
+  - id: probe-image
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: img
+
+  - id: check-image
+    action: script
+    store_as: hit
+    code: |
+      let known = [
+        "58b2ac766d43383c3040216930c5faf2",
+        "3fb77230f7ff552da7599632eae9dc8d",
+        "3955ddaf1229f63f94f4a20781b3ade4",
+        "2719cca465341edf55be52939058893e",
+        "5ed607103738fa9c2788e0f51567bdb8",
+        "8f5018acd4cdeb6a6122e51006a53e86",
+        "77759f22e8c2a847f655dba3d6013555",
+        "29f7a3d0bc4da0e0a636e31e6a670d31",
+        "7c1fd3cd595862f26d1460037cbec76a",
+        "d3b30398ae57327dfdae2293d7da6f08",
+        "fe72969c26f1fe2ea2130d5a3222219e"
+      ];
+      let ct = "";
+      if type_of(img.headers) == "map" && img.headers.contains("content-type") { ct = img.headers["content-type"]; }
+      let ct_ok = ereg("^(text|image)/", tolower(ct));
+      #{ ok: img.status == 200 && ct_ok && known.contains(img.body_md5), md5: img.body_md5 }
+
+  - id: report
+    action: match
+    source: hit.ok
+    pattern: "^true$"
+    condition: "hit.ok"
+    on_match:
+      finding:
+        title: "Fortinet FortiOS web interface detected"
+        description: "{{item.path}} is served with an image whose MD5 matches a known Fortinet FortiOS image: the device runs FortiOS."
+        remediation: "Restrict access to the web interface and the SSL-VPN portal to the networks that need it, and keep FortiOS patched."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.path}} returned an image with MD5 {{hit.md5}}, a known FortiOS image"
+      stop: true
