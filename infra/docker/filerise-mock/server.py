@@ -66,6 +66,8 @@ class Handler(BaseHTTPRequestHandler):
         expected = hmac.new(KEY.encode(), seed.encode(), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(expected, form.get("share_upload_token", [""])[0]):
             self._json(403, {"error": "Upload token missing or invalid."})
+        elif tuple(int(x) for x in VERSION.split(".")[:2]) >= (3, 8):
+            self._json(403, {"error": "Share link not found."})
         else:
             self._json(400, {"error": "No file was uploaded."})
 
