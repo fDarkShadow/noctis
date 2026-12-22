@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         index = "<!doctype html><html><head><title>ZimaOS</title></head></html>"
         if MODE == "other":
-            return self._send(200, index.replace("ZimaOS", "Dashboard"), "text/html")
+            index = index.replace("ZimaOS", "Dashboard")  # proxies like the vuln mode: only the gate differs
         if self.path.startswith("/v1/sys/proxy?"):
             if MODE == "patched":
                 return self._send(401, '{"message":"missing or malformed jwt"}', "application/json")

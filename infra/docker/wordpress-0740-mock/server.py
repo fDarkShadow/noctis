@@ -26,7 +26,12 @@ class Handler(BaseHTTPRequestHandler):
             title = "Some Other Plugin"
         version = "3.3.27" if MODE == "patched" else "3.3.26"
         if self.path == "/wp-content/plugins/ninja-forms-uploads/readme.txt":
-            self._send(200, "=== %s ===\nContributors: x\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Release\n" % (title, version, version))
+            notes = version
+            intro = ""
+            if MODE == "lag":
+                # Stable tag left behind the changelog, with non-ASCII text before it.
+                notes, intro = "3.3.27", "\u00e9\u201c\u2b50 " * 40 + "\n"
+            self._send(200, "=== %s ===\nContributors: x\nStable tag: %s\n\n%s== Changelog ==\n\n= %s =\n* Release\n" % (title, version, intro, notes), "text/plain; charset=utf-8")
         else:
             self._send(404, "Not found")
 
