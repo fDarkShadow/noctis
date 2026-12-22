@@ -15996,6 +15996,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
 
+## sglang-mock
+- sglang/CVE-2026-3059
+- sglang/CVE-2026-3060
+- sglang/CVE-2026-7302
+- sglang/CVE-2026-7304
+
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
 
