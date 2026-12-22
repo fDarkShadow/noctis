@@ -16712,6 +16712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## supportcenter-plus-homepage-xss-mock
 - manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
 
+## surgeftp-admin-mock
+- surgeftp/surgeftp-mirror-stored-xss
+
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253
 
