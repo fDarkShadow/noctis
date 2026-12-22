@@ -1705,6 +1705,7 @@ group "default" {
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-nonumber-lfi-mock",
+    "joomla-pagebuilderck-mock",
     "joomla-payplans-group-id-sqli-mock",
     "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
@@ -1773,6 +1774,7 @@ group "default" {
     "kerio-control-detect-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "kestra-mock",
     "keycloak-http-detect-mock",
     "keylime-mock",
     "kf-webserver-mock",
@@ -2392,6 +2394,7 @@ group "default" {
     "offiria-detect-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
+    "ollama-mock",
     "ollance-member-login-mock",
     "omni-secure-browse-mock",
     "omnigen2-rl-mock",
@@ -2778,6 +2781,7 @@ group "default" {
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpunity-newsmanager-mock",
+    "phpuploader-mock",
     "phpvideopro-medialist-xss-mock",
     "phpvidz-mock",
     "phpvms-popupnews-sqli-mock",
@@ -3906,6 +3910,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-abtest-mock",
     "wordpress-adsense-49713-mock",
+    "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
     "wordpress-ajax-category-dropdown-mock",
     "wordpress-alipay-4514-mock",
@@ -19492,6 +19497,15 @@ target "joomla-nonumber-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-pagebuilderck-mock" {
+  name       = "joomla-pagebuilderck-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-pagebuilderck-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-pagebuilderck-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-payplans-group-id-sqli-mock" {
   name       = "joomla-payplans-group-id-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20097,6 +20111,15 @@ target "kerio-winroute-mock" {
   context    = "../docker/kerio-winroute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kestra-mock" {
+  name       = "kestra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kestra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kestra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25616,6 +25639,15 @@ target "old-post-spinner-logview-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ollama-mock" {
+  name       = "ollama-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ollama-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ollama-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ollance-member-login-mock" {
   name       = "ollance-member-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29073,6 +29105,15 @@ target "phpunity-newsmanager-mock" {
   context    = "../docker/phpunity-newsmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunity-newsmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpuploader-mock" {
+  name       = "phpuploader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpuploader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpuploader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39131,6 +39172,15 @@ target "wordpress-adsense-49713-mock" {
   context    = "../docker/wordpress-adsense-49713-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-adsense-49713-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-advance-product-search-mock" {
+  name       = "wordpress-advance-product-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-advance-product-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-advance-product-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
