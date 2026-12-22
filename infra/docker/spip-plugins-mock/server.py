@@ -7,6 +7,8 @@ SPIP_MODE:
   patched  referer_spam 1.3.0 and tickets 4.3.3: the action answers 403, the preview escapes the value.
   closed   the vulnerable versions, on a database without SLEEP and with ticket comments closed to visitors
            (only /local/config.txt gives them away).
+  waf      the vulnerable versions behind a filter that drops the connection on the probes
+           (only /local/config.txt gives them away).
   reflect  a TN honeypot: patched versions, the action answers 204 at once and the preview echoes the raw
            value without running it.
 SPIP_DIR (e.g. /spip) serves the site under a sub-directory.
@@ -23,7 +25,7 @@ from mocklib import serve
 
 MODE = os.environ.get("SPIP_MODE", "patched")
 BASE = os.environ.get("SPIP_DIR", "").rstrip("/")
-VULN = MODE in ("vuln", "closed")
+VULN = MODE in ("vuln", "closed", "waf")
 PLUGINS = "spip(4.4.9),forum(3.1.14),zpip(2.1.0),%s" % (
     "referer_spam(1.2.1),tickets(4.3.2)" if VULN else "referer_spam(1.3.0),tickets(4.3.3)")
 JETON = "5f0c9a1b" * 8
@@ -80,6 +82,9 @@ class Handler(BaseHTTPRequestHandler):
         if path != BASE + "/spip.php":
             return self._send(404, "<h1>Not Found</h1>")
         if q.get("action") == ["referer_spam_supprimer"]:
+            if MODE == "waf":
+                self.close_connection = True
+                return None
             if not VULN:
                 return self._send(403, "<h1>Action interdite</h1>") if MODE == "patched" else self._send(204, "")
             m = re.fullmatch(r"noctisabsent' AND 1=0 UNION SELECT SLEEP\((\d)\) -- -", q.get("url", [""])[0])
@@ -92,6 +97,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path, q = self._route()
+        if MODE == "waf":
+            self.close_connection = True
+            return None
         length = int(self.headers.get("Content-Length") or 0)
         form = urllib.parse.parse_qs(self.rfile.read(length).decode(errors="replace"), keep_blank_values=True)
 
