@@ -345,6 +345,22 @@ mod tests {
     }
 
     #[test]
+    fn reply_honours_ip_header_options() {
+        // IHL 6: four bytes of IP options push the TCP segment to offset 24.
+        let base = ip_reply(0x1234, 60, 6, 80, 40001, 0x12);
+        let mut raw = base[..20].to_vec();
+        raw[0] = 0x46;
+        raw.extend_from_slice(&[1, 1, 1, 0]);
+        raw.extend_from_slice(&base[20..]);
+        let total = raw.len() as u16;
+        raw[2..4].copy_from_slice(&total.to_be_bytes());
+        let ip = Ipv4Packet::new(&raw).unwrap();
+        let r = parse_reply(&ip, 80, 40001).unwrap();
+        assert_eq!(r.state, "open");
+        assert_eq!(r.ip_id, Some(0x1234));
+    }
+
+    #[test]
     fn reply_filters_foreign_packets() {
         // wrong source port, wrong destination port, not TCP
         for raw in [
