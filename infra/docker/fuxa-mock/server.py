@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""FUXA web editor mock (CVE-2026-25893, -25894, -25895, -25938), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+
+FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, or open (vulnerable build, security off).
+"""
+import base64
+import hashlib
+import hmac
+import json
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from mocklib import serve
+
+MODE = os.environ.get("FUXA_MODE", "patched")
+VULN = MODE in ("vuln", "open")
+SECRET = b"frangoteam751" if VULN else b"4f9c2b0d7a1e4c55a6f0d3b98e2c1a77"
+USERS = [{"username": "admin", "fullname": "Administrator Account", "password": "$2a$10$mockmockmockmock", "groups": -1}]
+
+
+def b64(data):
+    return base64.urlsafe_b64encode(data).decode().rstrip("=")
+
+
+def sign(claims):
+    head = b64(b'{"alg":"HS256","typ":"JWT"}')
+    body = b64(json.dumps(claims, separators=(",", ":")).encode())
+    return f"{head}.{body}." + b64(hmac.new(SECRET, f"{head}.{body}".encode(), hashlib.sha256).digest())
+
+
+def claims_of(token):
+    try:
+        head, body, sig = token.split(".")
+        if sig != b64(hmac.new(SECRET, f"{head}.{body}".encode(), hashlib.sha256).digest()):
+            return None
+        return json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+    except (ValueError, TypeError):
+        return None
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="application/json"):
+        if not isinstance(body, str):
+            body = json.dumps(body)
+        data = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _denied(self, message="Unauthorized!"):
+        self._send(401, {"error": "unauthorized_error", "message": message})
+
+    def _is_admin(self):
+        if MODE == "open":
+            return True
+        claims = claims_of(self.headers.get("x-access-token", ""))
+        return bool(claims) and (claims.get("id") == "admin" or claims.get("groups") == -1)
+
+    def do_GET(self):
+        if self.path == "/":
+            self._send(200, "<!doctype html><html><head><title>FUXA</title></head><body></body></html>", "text/html")
+        elif self.path == "/api/users":
+            if self._is_admin():
+                self._send(200, USERS)
+            else:
+                self._denied()
+        elif self.path == "/nodered/settings":
+            if MODE == "open" or (VULN and "/fuxa" in self.headers.get("Referer", "")):
+                self._send(200, {"httpNodeRoot": "/", "version": "4.1.1"})
+            else:
+                self._denied("Authentication required!")
+        else:
+            self._send(404, {"error": "not_found"})
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            payload = json.loads(self.rfile.read(length) or b"{}")
+        except ValueError:
+            payload = {}
+        if self.path == "/api/heartbeat":
+            if MODE == "open":
+                self._send(200, "", "text/plain")
+                return
+            user = json.loads(self.headers.get("x-auth-user") or "null")
+            if VULN and payload.get("params") and user and user.get("groups") == "guest":
+                token = sign({"id": user.get("user"), "groups": user.get("groups")})
+            else:
+                token = sign({"id": "guest", "groups": ["guest"]})
+            self._send(200, {"message": "tokenRefresh", "token": token})
+        elif self.path == "/api/upload":
+            resource = payload.get("resource") or {}
+            if not VULN:
+                self._denied()
+            elif not isinstance(resource.get("data"), str):
+                self._send(400, {"error": "ERR_INVALID_ARG_TYPE",
+                                 "message": 'The "data" argument must be of type string'})
+            else:
+                self._send(200, {"location": "/_images/" + str(resource.get("name"))})
+        else:
+            self._send(404, {"error": "not_found"})
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
