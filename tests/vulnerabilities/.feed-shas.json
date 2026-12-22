@@ -9717,7 +9717,7 @@
   "wordpress-forminator/CVE-2024-3053.yaml": "373486f37b7fc992436bb2c34d6f08b3c704e6a84fd591490fa3756d9055fe4c",
   "wordpress-forminator/CVE-2025-6464.yaml": "1f10c315e06aa10bd7d5a3559bb83f5a07a1b226e6a12753b0f23615c07ce306",
   "wordpress-gdpr-cookie-compliance/CVE-2023-4013.yaml": "0813508361205bac53161a6346e7d3535800912a3a5db4548768f95496391605",
-  "wordpress-geo-my-wp/CVE-2026-52715.yaml": "ac74ce7ad0a5645256ed31c9651c9a5f99086b09929fbe9b026844dfe1f7d0e6",
+  "wordpress-geo-my-wp/CVE-2026-52715.yaml": "2d7d05f301962c1c8d63abf6fca8c6266cea28947d0a4bd186d0d5b10ff6ee9b",
   "wordpress-give/CVE-2019-13578.yaml": "314fce534dddf504725cf696595937ed72f173c6179f68441f0a9104ca0547c2",
   "wordpress-give/CVE-2019-15317.yaml": "a6b9e76b604b8524b8cf82db452c3a59a1faecfdd1c33322cabebc778c8ae6f1",
   "wordpress-give/CVE-2019-9909.yaml": "9b3eaccb54b1051f251c26c393c560e49698b104d507803d98c2bcf4ccf6a71d",
