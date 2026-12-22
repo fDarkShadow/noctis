@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485).
+
+AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
+fixed behaviour), other (a different product that answers 200 to everything).
+"""
+import json
+import os
+import re
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+from mocklib import serve
+
+MODE = os.environ.get("AVIDEO_MODE", "patched")
+VULN = MODE == "vuln"
+VERSION = "26.0" if VULN else "29.0"
+SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
+
+
+def sleep_of(value, factor=1):
+    """Run the injected SLEEP only when the value is concatenated unescaped."""
+    match = SLEEP.search(value)
+    if VULN and match:
+        time.sleep(factor * int(match.group(1)))
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html; charset=UTF-8", headers=()):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        for name, value in headers:
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _body(self):
+        return self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
+
+    def _page(self, title):
+        self._send(200, f"<!DOCTYPE html><html><head><title>{title} &middot; AVideo</title></head><body>"
+                   f"<footer><ul><li>\n Powered by AVideo \u00ae Platform v{VERSION}\n </li></ul></footer>"
+                   f'<script src="/view/js/addView.js" type="text/javascript"></script>\n'
+                   f"<!--\n\nv:{VERSION}\n\n--></body></html>")
+
+    def _categories(self, query):
+        values = parse_qs(query).get("doNotShowCats[]", [])
+        rows = [{"id": 1, "name": "Default", "clean_name": "default", "hierarchyAndName": "/Default"}]
+        # Only single quotes are stripped: a trailing backslash lets the next value run as SQL.
+        if VULN and len(values) == 2 and values[0].endswith("\\"):
+            match = re.search(r"\) \) AND (\d+)\*(\d+)=(\d+)-- -", values[1])
+            if match and int(match.group(1)) * int(match.group(2)) != int(match.group(3)):
+                rows = []
+        self._send(200, json.dumps({"current": 1, "rowCount": 1000, "total": 1, "rows": rows,
+                                    "onlyWithVideos": False, "sameUserGroupAsMe": False}), "application/json")
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        if MODE == "other":
+            self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
+        elif url.path in ("/view/about.php", "/view/help.php"):
+            self._page("About" if "about" in url.path else "Help")
+        elif url.path == "/view/hls.php":
+            directory = parse_qs(url.query).get("videoDirectory", [""])[0]
+            if not VULN and ".." in directory:
+                self._send(302, "", headers=[("Location", "/")])
+                return
+            base = f"http://{self.headers.get('Host')}/plugin/Live/view/loopBGHLS"
+            self._send(200, f"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=300000\n{base}/res240/index.m3u8\n",
+                       "text/plain;charset=UTF-8")
+        elif url.path == "/objects/categories.json.php":
+            self._categories(url.query)
+        else:
+            self._send(404, "Not found")
+
+    def do_POST(self):
+        url = urlsplit(self.path)
+        body = self._body()
+        if MODE == "other":
+            self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
+        elif url.path == "/objects/videos.json.php":
+            try:
+                cat = str(json.loads(body).get("catName", ""))
+            except (ValueError, AttributeError):
+                cat = ""
+            # The real query carries the value twice and runs twice (rows and total).
+            sleep_of(cat, 4)
+            self._send(200, json.dumps({"users_id": 0, "catName": cat, "current": 1, "rowCount": 1000,
+                                        "total": 0, "rows": [], "status": "", "process_duration": 0.01}),
+                       "application/json")
+        elif url.path == "/plugin/Live/on_publish.php":
+            sleep_of(parse_qs(body).get("name", [""])[0])
+            self._send(401, "")
+        else:
+            self._send(404, "Not found")
+
+
+if __name__ == "__main__":
+    serve(Handler, ThreadingHTTPServer)
