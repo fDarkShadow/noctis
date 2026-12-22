@@ -1617,6 +1617,7 @@ group "default" {
     "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
+    "jet-engine-54187-mock",
     "jetbrains-ide-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
@@ -2989,6 +2990,7 @@ group "default" {
     "redis-wannamine-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
+    "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
     "remotelyanywhere-mock",
     "remotelyanywhere-xss-mock",
@@ -3176,6 +3178,7 @@ group "default" {
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
+    "sigmaforms-52705-mock",
     "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
@@ -4048,6 +4051,7 @@ group "default" {
     "wp-easypost-4524-mock",
     "wp-ecommerce-cart-messages-xss-mock",
     "wp-email-subscribers-mock",
+    "wp-emember-54811-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -4070,6 +4074,7 @@ group "default" {
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
+    "wp-jobsearch-54186-mock",
     "wp-jsrestaurant-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
@@ -18729,6 +18734,15 @@ target "jenkins-script-console-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jet-engine-54187-mock" {
+  name       = "jet-engine-54187-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jet-engine-54187-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jet-engine-54187-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jetbrains-ide-mock" {
   name       = "jetbrains-ide-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30972,6 +30986,15 @@ target "register-plus-redux-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "registration-form-woocommerce-54807-mock" {
+  name       = "registration-form-woocommerce-54807-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/registration-form-woocommerce-54807-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/registration-form-woocommerce-54807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "regresshion-mock" {
   name       = "regresshion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32632,6 +32655,15 @@ target "siestta-mock" {
   context    = "../docker/siestta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sigmaforms-52705-mock" {
+  name       = "sigmaforms-52705-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sigmaforms-52705-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sigmaforms-52705-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40439,6 +40471,15 @@ target "wp-email-subscribers-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-emember-54811-mock" {
+  name       = "wp-emember-54811-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-emember-54811-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-emember-54811-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-ezpz-backup-mock" {
   name       = "wp-ezpz-backup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40634,6 +40675,15 @@ target "wp-is-human-mock" {
   context    = "../docker/wp-is-human-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-is-human-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-jobsearch-54186-mock" {
+  name       = "wp-jobsearch-54186-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-jobsearch-54186-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-jobsearch-54186-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
