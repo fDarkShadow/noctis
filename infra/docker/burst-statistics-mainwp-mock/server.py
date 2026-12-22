@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Burst Statistics (MainWP bypass) mock.
 # BURST_MODE: vuln (3.4.1.1, admin login "admin"), vuln_slug (login only in the public user list, under /wordpress),
-# vuln_unknown (affected version, no guessable user), patched (3.4.2), open (serves users/me to anyone), other (not Burst).
+# vuln_apppass (application passwords in use: refusals say incorrect_password), vuln_unknown (affected version, no guessable user), patched (3.4.2), open (serves users/me to anyone), other (not Burst).
 import base64, json, os
 from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -9,7 +9,7 @@ from mocklib import serve
 
 MODE = os.environ.get("BURST_MODE", "patched")
 PREFIX = "/wordpress" if MODE == "vuln_slug" else ""
-ADMIN = {"vuln": "admin", "vuln_slug": "siteboss", "vuln_unknown": "hidden"}.get(MODE)
+ADMIN = {"vuln": "admin", "vuln_apppass": "admin", "vuln_slug": "siteboss", "vuln_unknown": "hidden"}.get(MODE)
 VERSION = "3.4.2" if MODE == "patched" else "3.4.1.1"
 README = "=== Burst Statistics - Privacy-Friendly Analytics for WordPress ===\nStable tag: %s\n" % VERSION
 
@@ -45,7 +45,8 @@ class Handler(BaseHTTPRequestHandler):
                 user = base64.b64decode(auth[6:]).decode("utf-8", "replace").split(":", 1)[0]
                 if user == ADMIN:
                     return self._send(200, {"id": 1, "name": user, "slug": user})
-            return self._send(401, {"code": "rest_not_logged_in", "message": "You are not currently logged in.", "data": {"status": 401}})
+            code = "incorrect_password" if MODE == "vuln_apppass" else "rest_not_logged_in"
+            return self._send(401, {"code": code, "message": "You are not currently logged in.", "data": {"status": 401}})
         return self._send(404, "Not found", "text/plain")
 
 
