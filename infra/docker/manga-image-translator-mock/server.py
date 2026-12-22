@@ -9,6 +9,8 @@ MODE = os.environ.get("MANGA_MODE", "patched")
 
 
 class Handler(BaseHTTPRequestHandler):
+    locked = False
+
     def log_message(self, *args):
         pass
 
@@ -29,7 +31,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, '{"detail":"Not Found"}', "application/json")
         if MODE == "patched":
             return self._send(401, '{"detail":"Nonce does not match"}', "application/json")
-        if MODE == "filtered":
+        if MODE == "filtered":  # like share.py: the lock taken before unpickling is never released
+            if Handler.locked:
+                return self._send(429, '{"detail":"some Method is already being executed."}', "application/json")
+            Handler.locked = True
             return self._send(500, "Internal Server Error")
         if MODE == "echo":
             return self._send(500, "add_progress_hook() failed on keyword argument: " + body)

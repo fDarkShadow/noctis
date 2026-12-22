@@ -57,6 +57,8 @@ class Handler(BaseHTTPRequestHandler):
             size = head[1] & 0x7F
             if size == 126:
                 size = int.from_bytes(self.rfile.read(2), "big")
+                if size < 126:  # non-minimal length: hypercorn (wsproto) rejects the frame
+                    return
             mask = self.rfile.read(4)
             data = bytes(b ^ mask[i % 4] for i, b in enumerate(self.rfile.read(min(size, 2048))))
             m = re.match(rb"curllib\.request\nurlopen\n\(V(http://\S+)\ntR\.$", data)
