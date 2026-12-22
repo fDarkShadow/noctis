@@ -136,8 +136,8 @@ pages share one crawl per web port, on by default and limited by the request's `
 
 | | |
 |---|---|
-| **Vulnerability tests** | **<!-- feed-stats:feeds -->11097<!-- /feed-stats -->**, across <!-- feed-stats:products -->2690<!-- /feed-stats --> product directories |
-| **CVE detections** | <!-- feed-stats:cve_feeds -->9021<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9876<!-- /feed-stats --> distinct CVEs** |
+| **Vulnerability tests** | **<!-- feed-stats:feeds -->11116<!-- /feed-stats -->**, across <!-- feed-stats:products -->2704<!-- /feed-stats --> product directories |
+| **CVE detections** | <!-- feed-stats:cve_feeds -->9040<!-- /feed-stats -->, covering **<!-- feed-stats:cves -->9895<!-- /feed-stats --> distinct CVEs** |
 | **Misconfiguration and exposure checks** | <!-- feed-stats:nocve_feeds -->2076<!-- /feed-stats --> |
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
