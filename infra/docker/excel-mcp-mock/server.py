@@ -7,6 +7,7 @@ from mocklib import serve
 
 MODE = os.environ.get("EXCEL_MCP_MODE", "patched")
 SID = "0f6b2c9d4e8a4b1c9a7d3e5f1b2c4d6e"
+READY = set()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -46,6 +47,12 @@ class Handler(BaseHTTPRequestHandler):
                 "serverInfo": {"name": name, "version": "1.30.0"}}}, {"mcp-session-id": SID})
         if self.headers.get("mcp-session-id") != SID:
             return self._send(400, '{"error":"missing session"}')
+        if method == "notifications/initialized":
+            READY.add(SID)
+            return self._send(202, "")
+        if SID not in READY:
+            return self._event({"jsonrpc": "2.0", "id": rid, "error": {
+                "code": -32602, "message": "Received request before initialization was complete"}})
         path = req.get("params", {}).get("arguments", {}).get("filepath", "")
         if MODE in ("vuln", "other") and path == "/etc/passwd":
             text, err = ("Error: openpyxl does not support  file format, please check you can open it with "

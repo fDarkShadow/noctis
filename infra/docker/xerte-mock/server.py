@@ -27,7 +27,10 @@ class Handler(BaseHTTPRequestHandler):
         if path != base + CONNECTOR:
             return self._send(404, "Not Found")
         login = {"location": "../../../index.php"}
-        if MODE in ("vuln", "vuln_subdir"):
+        if MODE == "vuln":
+            return self._send(302, "Invalid upload location", login)
+        if MODE == "vuln_subdir":
+            # older build: no parameter check, elFinder itself answers
             return self._send(302, '{"error":["errUnknownCmd"]}', login)
         if MODE == "other":
             # an elFinder connector that serves anonymous users on purpose: no login redirect
