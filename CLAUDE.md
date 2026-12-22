@@ -476,7 +476,7 @@ A step with `loop:` runs together with every following step that has no `loop:` 
 `wait_oob`) once per item, the item in scope under `var`. `over:` is a fixed list, `count:` N
 iterations, `over_expr:` Rhai code (never templated, linted like `condition:`) evaluated when the
 loop starts whose array value is iterated — a list a previous step stored, built with
-`with_param` for parameter injection. Exactly one of the three (schema `oneOf`). `()` and a
+`with_param` for parameter injection. Exactly one of the three (`task feeds-check`). `()` and a
 variable that was never stored (its step failed — a `condition:` can't guard this, it runs per
 item) iterate nothing; any other non-array value or error aborts the test; more than 10,000
 items are truncated with a warning (the builder gets a 5M-operation Rhai budget to get there).

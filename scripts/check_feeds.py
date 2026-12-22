@@ -488,6 +488,37 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+LOOP_SOURCES = ("over", "over_expr", "count")
+
+
+def check_loop_sources(paths: list[str]) -> list[str]:
+    """A `loop:` takes exactly one of `over`, `over_expr` and `count`: with two, the
+    engine silently uses the first (`over` > `over_expr` > `count`); with none it skips
+    the step with only a log warning."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError:
+            continue  # reported by the other checks
+        found: list[list[str]] = []
+
+        def visit(d):
+            if isinstance(d.get("loop"), dict):
+                found.append([k for k in LOOP_SOURCES if k in d["loop"]])
+
+        _walk(doc, visit)
+        for keys in found:
+            if len(keys) != 1:
+                errors.append(
+                    f"{rel}: a `loop:` needs exactly one of `over`, `over_expr` and `count`, "
+                    f"found {', '.join(f'`{k}`' for k in keys) if keys else 'none'}"
+                )
+    return errors
+
+
 _REGEX_FNS = {"ereg": 2, "egrep": 2, "eregmatch": 2, "ereg_replace": 3}
 _STR_LIT_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`[^`]*`", re.DOTALL)
 
@@ -719,6 +750,7 @@ def main() -> int:
     errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
+    errors.extend(check_loop_sources(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
     errors.extend(check_mock_entrypoint())
@@ -731,7 +763,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, one source per loop, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
     return 0
 
 

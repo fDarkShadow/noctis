@@ -303,11 +303,6 @@
     "loop_config": {
       "type": "object",
       "required": ["var"],
-      "oneOf": [
-        { "required": ["over"] },
-        { "required": ["over_expr"] },
-        { "required": ["count"] }
-      ],
       "additionalProperties": false,
       "properties": {
         "over": {
@@ -316,7 +311,7 @@
         },
         "over_expr": {
           "type": "string",
-          "description": "Rhai code evaluated when the loop starts; its value (an array, or () for none) is the list to iterate, e.g. a stored result: \"crawl.endpoints.filter(|e| e.params.len() > 0)\". Never {{var}}-interpolated. Capped at 10000 items."
+          "description": "Exactly one of over / over_expr / count (task feeds-check). Rhai code evaluated when the loop starts; its value (an array, or () for none) is the list to iterate, e.g. a stored result: \"crawl.endpoints.filter(|e| e.params.len() > 0)\". Never {{var}}-interpolated. Capped at 10000 items."
         },
         "count": {
           "type": "integer",
