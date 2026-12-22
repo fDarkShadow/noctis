@@ -147,6 +147,16 @@ requests, stays on the scanned scheme, host and port, never submits a form and n
 JavaScript. The crawl runs once per HTTP port and scan, and only when a selected feed needs
 it; every such feed reads the same result.
 
+Feeds that read it: `general/web-mirroring` (CGI scripts and forms in use),
+`general/web-directory-scanner` (directories, with a list of common names),
+`general/cern-httpd-access-control-bypass` (401/403 paths served as `//x` or `/./x`),
+`general/http-backup-files-crawled` and `general/http-backup-files-unconfirmed` (backup
+copies of the crawled files), `general/coinhive-js-miner` and
+`general/compromised-webapp-skimmer` (miner and card-skimmer scripts in the pages), and, only
+with `allow_destructive: true`, `generic-http/generic-http-command-injection` and
+`generic-http/generic-http-sql-injection` (their GET parameters; links and forms carrying an
+action word such as delete or logout are skipped).
+
 ```json
 "crawl": { "max_pages": 300, "time_budget_secs": 120 }
 ```

@@ -170,7 +170,7 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
         services it targets and the steps that confirm it.</p>
       <ul class="notes">
         <li><b>0, 1 or many CVEs</b> per feed — misconfiguration checks and multi-CVE chains are first-class.</li>
-        <li><b>Self-contained</b> — no shared knowledge base between checks, so results are reproducible.</li>
+        <li><b>Self-contained</b> — no shared knowledge base between checks, so results are reproducible. The crawl-based web checks read one shared, GET-only crawl of the site.</li>
         <li><b>Scriptable</b> when you need it — Rhai with regex, crypto and binary pack/unpack builtins.</li>
         <li><b>Tested both ways</b> — every feed ships a vulnerable and a patched mock, asserting a true
           positive <em>and</em> a true negative.</li>
@@ -199,7 +199,8 @@ description: "Open-source vulnerability scanner written in Rust. Readable YAML c
           <tr><td>Finding confidence</td><td>QoD (OpenVAS)</td><td class="meh">match = hit</td><td class="us">QoD 0–100 per finding</td></tr>
           <tr><td>Blind / out-of-band</td><td class="meh">limited</td><td>yes (interactsh)</td><td class="us">built-in callback server</td></tr>
           <tr><td>Protocols</td><td>broad</td><td>HTTP + TCP / DNS / SSL</td><td class="us">HTTP, TCP, UDP, TLS, SSH, SNMP</td></tr>
-          <tr><td>Shared state between checks</td><td class="meh">knowledge base</td><td>none</td><td class="us">none — each feed standalone</td></tr>
+          <tr><td>Web application crawl</td><td>built in (web mirror)</td><td class="meh">separate tool (katana)</td><td class="us">built in, once per web port, shared by the crawl-based web checks</td></tr>
+          <tr><td>Shared state between checks</td><td class="meh">knowledge base</td><td>none</td><td class="us">none, apart from the read-only web crawl</td></tr>
           <tr><td>Runtime</td><td>appliance / agent</td><td>Go binary</td><td class="us">Rust static binary + REST API</td></tr>
           <tr><td>Catalogue size today</td><td>tens of thousands</td><td>thousands, community-written</td><td class="us"><!-- feed-stats:feeds -->11008<!-- /feed-stats --> tests, <!-- feed-stats:cves -->9852<!-- /feed-stats --> CVEs — growing</td></tr>
         </tbody>

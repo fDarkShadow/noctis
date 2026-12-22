@@ -40,6 +40,8 @@
   it in a pull request, or write your own without recompiling.
 - **Beyond HTTP.** Raw TCP and UDP with verbatim bytes, TLS, SSH, SNMP, binary protocols,
   multi-step chains and a built-in out-of-band callback server.
+- **A built-in web crawl.** One GET-only crawl per web port (links, forms, `robots.txt`,
+  `sitemap.xml`; no form submitted, no JavaScript) feeds the crawl-based web application checks.
 - **One fast binary with a REST API.** Built in Rust, made for automation and CI/CD, and also
   shipped as a small multi-arch container image with no OS and no shell.
 
@@ -124,7 +126,9 @@ you are allowed to modify.
 
 `"tests": ["vulnerabilities/"]` finds the installed feeds with all three install methods. Filters
 (by CVE, tag or `category`), authenticated scans, webhooks and out-of-band callbacks are
-described in the [REST API guide](https://noctis-scanner.dev/usage.html).
+described in the [REST API guide](https://noctis-scanner.dev/usage.html). Feeds that need the site's
+pages share one crawl per web port, on by default and limited by the request's `crawl:` field
+(`"crawl": {"enabled": false}` turns it off).
 
 ---
 
@@ -139,7 +143,9 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
 GitLab, Jenkins…) and protocol-level exposures: unauthenticated Redis, MongoDB, Elasticsearch
 or Docker API; SMBv1 and SMB signing; weak TLS and SSH configurations; default credentials, and
-more. Browse and search them by CVE in the
+more. On web ports, checks that read the crawl look for backup copies of the site's files,
+exposed and protected directories, access-control bypasses, injected card skimmers and miners,
+and (opt-in, `allow_destructive`) command and SQL injection in the parameters found. Browse and search them by CVE in the
 **[feed catalog](https://noctis-scanner.dev/feeds/)**.
 
 A feed is plain YAML. This excerpt is the first check of
