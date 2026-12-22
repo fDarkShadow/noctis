@@ -2245,6 +2245,7 @@
   "ftplocate/flsearch-fsite-xss.yaml": "88d9dd16da2d16cddd203baf6b9fc143f73290d899074b4aad528da8a7b58029",
   "ftpxq/CVE-2006-5569.yaml": "d2efedc6141c7227507f22da2f50351d8a6f3658f7cd4573e7869a02ba6bcdf5",
   "ftpxq/CVE-2009-3545.yaml": "2a5b5f05bf966c1e2a93a7d69e10ed0b23d8cf78835be7c75adc874d57ce5b9f",
+  "fujifilm-printer/fujifilm-printer-http-detect.yaml": "005616a4c16155fc19077c6ed4fff552b5cd5a9c6705afed1dbf468559ac6af8",
   "fujitsu-kvm/default-credentials.yaml": "3922541fddaadfca3d4c715bf8384b583bb0be64e2bf87276d62ceacca9873a0",
   "fusetalk/CVE-2004-1594.yaml": "3a77d79793d9da48536827b7fa37c3dd0dc5a0d04f311453cd98f4dccd136d29",
   "fusion-sbx/CVE-2005-1596.yaml": "dcac21e9d6defb239d1b19ff81d2deaac1bdeeb4e07522199ebd0d431cfaa5eb",
