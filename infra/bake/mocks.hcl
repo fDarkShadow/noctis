@@ -1114,6 +1114,7 @@ group "default" {
     "fortios-13379-mock",
     "fortios-40684-mock",
     "fortios-6909-mock",
+    "fortios-http-detect-mock",
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
     "fortiweb-25257-mock",
@@ -14083,6 +14084,15 @@ target "fortios-6909-mock" {
   context    = "../docker/fortios-6909-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortios-6909-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortios-http-detect-mock" {
+  name       = "fortios-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortios-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortios-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
