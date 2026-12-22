@@ -13768,6 +13768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omni-secure-browse-mock
 - omni-secure/omni-secure-browsefiles-file-disclosure
 
+## omnigen2-rl-mock
+- omnigen2-rl/CVE-2026-25873
+
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
@@ -17345,6 +17348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
 
+## trane-tracer-28254-mock
+- trane-tracer/CVE-2026-28254
+
 ## trane-tracer-sc-web-detect-mock
 - trane-tracer/trane-tracer-sc-web-detect
 
@@ -18483,6 +18489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-php-speedy-title-xss-mock
 - wordpress/wordpress-php-speedy-title-xss
 
+## wordpress-pix-mock
+- wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
@@ -19391,6 +19400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ztree-mock
 - ztree/ztree-getnodesforbigdata-xss
+
+## zwickroell-tdm-mock
+- zwickroell-test-data-management/CVE-2026-29522
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
