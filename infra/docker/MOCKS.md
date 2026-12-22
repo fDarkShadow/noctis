@@ -1775,6 +1775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cetil-logon-xss-mock
 - cetil/logon-senha-uid-xss
 
+## cf-auth-proxy-mock
+- cloud-foundry-log-cache/CVE-2026-40964
+
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
@@ -6048,6 +6051,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-25169
 - apache-tika/CVE-2022-30126
 - apache-tika/CVE-2022-33879
+- armember/CVE-2026-5076
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -8486,6 +8490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- wirtualna-uczelnia/CVE-2026-34906
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
