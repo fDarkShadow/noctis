@@ -23,7 +23,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, README % ("4.71" if MODE in ("vuln", "readme") else "4.72"))
         elif self.path == "/wp-admin/admin-ajax.php" and "action=cdm_view_file" in getattr(self, "body", ""):
             if MODE == "vuln":
-                self._send(200, '<div id="view_file_refresh"><div class="sp-cdm-file-view-refresh"></div></div>', "text/html")
+                fid = self.body.rsplit("id=", 1)[-1]
+                shown = fid if fid == "3" else ""
+                self._send(200, '<div id="view_file_refresh"><a href="?cdm-download-file-id=eA==">Download File</a><em>File ID: #%s </em></div>' % shown, "text/html")
             elif MODE == "other":
                 self._send(200, "0")
             else:

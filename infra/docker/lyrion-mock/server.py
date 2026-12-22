@@ -25,7 +25,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path
         unix = p.startswith("/%2flms%2fHTML%2f") and p.endswith("etc%2fpasswd?Content-Type=text/plain")
-        if MODE in ("vuln", "other") and unix:
+        package = p.startswith("/%2fusr%2fshare%2fsqueezeboxserver%2f") and p.endswith("Content-Type=text/plain")
+        if (MODE in ("vuln", "other") and unix) or (MODE == "package" and package):
             self._send(200, PASSWD)
         elif MODE == "windows" and p.startswith("/html/..%2f") and p.endswith("win.ini"):
             self._send(200, WININI)
