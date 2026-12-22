@@ -1,0 +1,10 @@
+---
+- name: "Device42 Appliance Manager ping command injection"
+  hosts: device42_ping
+  gather_facts: false
+  vars:
+    cve_id: "device42-appliance-manager-ping-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/device42/device42-appliance-manager-ping-command-injection.yaml"
+  roles:
+    - common_docker

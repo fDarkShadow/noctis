@@ -1,0 +1,10 @@
+---
+- name: "PHP Server Monitor server label cross-site scripting"
+  hosts: php_server_monitor
+  gather_facts: false
+  vars:
+    cve_id: "php-server-monitor-stored-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-server-monitor/php-server-monitor-stored-xss.yaml"
+  roles:
+    - common_docker

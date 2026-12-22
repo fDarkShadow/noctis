@@ -2699,6 +2699,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
+- device42/device42-appliance-manager-ping-command-injection
 
 ## deviceexpert-traversal-mock
 - manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
@@ -4000,6 +4001,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
+- fritzbox/avm-fritzbox-default-no-password
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
@@ -4025,6 +4027,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftp-sanity-mock
 - general/ftp-bad-command-sequence
+- general/ftp-fake-server-accepts-any-command
 - general/ftp-no-command-answers
 
 ## ftpd-glob-mock
@@ -10151,6 +10154,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jasig-cas-openid-username-xss-mock
 - jasig-cas/jasig-cas-openid-username-xss
 
+## java-jmx-mock
+- java-rmi/java-jmx-unauthenticated-access
+
 ## java-rmi-detect-mock
 - java-rmi/java-rmi-detect
 
@@ -10794,6 +10800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
+
+## kyocera-printer-http-detect-mock
+- kyocera/kyocera-printer-http-detect
 
 ## labwiki-recentchanges-xss-mock
 - labwiki/labwiki-recentchanges-page-no-xss
@@ -11583,6 +11592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minibb-mock
 - minibb/CVE-2014-9254
 
+## minicms-update-mock
+- minicms/minicms-update-code-injection
+
 ## minio-mock
 - minio/CVE-2023-28432
 
@@ -11796,6 +11808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ms4w-mock
 - ms4w/CVE-2012-2950
+
+## msmq-detect-mock
+- microsoft-msmq/msmq-tcp-detect
 
 ## mssql-browser-udp-detect-mock
 - mssql/mssql-browser-udp-detect
@@ -14538,6 +14553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
 
+## php-server-monitor-xss-mock
+- php-server-monitor/php-server-monitor-stored-xss
+
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
@@ -16700,6 +16718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## supportcenter-plus-homepage-xss-mock
 - manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
 
+## surgeftp-admin-mock
+- surgeftp/surgeftp-mirror-stored-xss
+
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253
 
@@ -17470,6 +17491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
 
+## untangle-custom-upload-mock
+- untangle/untangle-captive-portal-custom-upload-rce
+
 ## untangle-ng-firewall-detect-mock
 - untangle/untangle-ng-firewall-detect
 
@@ -17860,6 +17884,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - web-at-all/web-at-all-404-url-xss
 
 ## web-crawl-mock
+- general/coinhive-js-miner
 - general/web-mirroring
 
 ## web-file-browser-4831-mock
@@ -18032,6 +18057,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
+- webplus/webplus-version-detection
 
 ## websense-triton-jsp-mock
 - websense-triton/websense-triton-jsp-source-disclosure

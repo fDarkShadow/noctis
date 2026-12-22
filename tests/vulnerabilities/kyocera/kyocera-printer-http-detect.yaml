@@ -1,0 +1,126 @@
+# Kyocera printer web interface detected (no CVE)
+#
+# The embedded web server of Kyocera printers and multifunction devices (Command Center) names the product on its start pages.
+#
+# Detection (QoD 70, read-only): GET /startwlm/Start_Wlm.htm, /, /index.htm (first page that matches wins) must answer HTTP 200 with the
+# product markers listed in the feed. Control: a random absent path must not carry the brand marker (a server
+# answering every path with the page is not reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_kyocera_printer_http_detect.nasl (GPL-2.0-only): the per-model page table of the NVT is
+# replaced by the public start-page fingerprints above, the model and firmware extraction is not applied, and an
+# absent-path control request is added.
+uid: dd8b92a4-fe21-4368-836b-f6602379d7a0
+name: "Kyocera printer web interface detected"
+description: |
+  Detects the embedded web interface of a Kyocera printer or multifunction device.
+
+  This check requests the start pages of the web interface (/startwlm/Start_Wlm.htm, /, /index.htm) and reports the product when one of them answers HTTP 200 and carries the Kyocera Command Center markers, unless a request for a random absent path gets the same brand content. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["kyocera", "printer", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    path: "/startwlm/Start_Wlm.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Cookie: "rtl=0; css=1"
+      Referer: "/startwlm/Start_Wlm.htm"
+    store_as: p0
+
+  - id: probe1
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    path: "/index.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p2
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b0 = if type_of(p0.body) == "string" { tolower(p0.body) } else { "" };
+      let b1 = if type_of(p1.body) == "string" { tolower(p1.body) } else { "" };
+      let b2 = if type_of(p2.body) == "string" { tolower(p2.body) } else { "" };
+      let cb = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      let denied = false;
+      let m0 = (p0.status == 200) && (b0.contains("_pp.f_getprintermodel = '"));
+      let m1 = (p1.status == 200) && (b1.contains("command center rx") || b1.contains("kyocera command center")) && (b1.contains("kyocera"));
+      let m2 = (p2.status == 200) && (b2.contains("command center rx") || b2.contains("kyocera command center")) && (b2.contains("kyocera"));
+      denied = b0.contains("tp-link corporation limited") || b0.contains("www.tp-link.com") || b0.contains("var modelname=\"tl-") || b0.contains("var modelname=\"archer") || b1.contains("tp-link corporation limited") || b1.contains("www.tp-link.com") || b1.contains("var modelname=\"tl-") || b1.contains("var modelname=\"archer") || b2.contains("tp-link corporation limited") || b2.contains("www.tp-link.com") || b2.contains("var modelname=\"tl-") || b2.contains("var modelname=\"archer");
+      let ctl_hit = (ctl.status == 200) && (cb.contains("kyocera") || cb.contains("_pp.f_getprintermodel"));
+      #{ ok: (m0 || m1 || m2) && !denied && ctl.status > 0 && !ctl_hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Kyocera printer web interface detected"
+        description: "A page of the device names Kyocera Command Center and a random absent path does not: the printer web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "One of /startwlm/Start_Wlm.htm, /, /index.htm returned HTTP 200 naming Kyocera Command Center; a random absent path did not"
+      stop: true

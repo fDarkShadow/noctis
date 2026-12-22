@@ -1,0 +1,10 @@
+---
+- name: "surgeftp-mirror-stored-xss — SurgeFTP mirror settings stored XSS"
+  hosts: surgeftp_mirror_xss
+  gather_facts: false
+  vars:
+    cve_id: "surgeftp-mirror-stored-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/surgeftp/surgeftp-mirror-stored-xss.yaml"
+  roles:
+    - common_docker

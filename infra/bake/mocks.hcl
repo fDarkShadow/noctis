@@ -1536,6 +1536,7 @@ group "default" {
     "jaow-add-ons-mock",
     "jasig-cas-detect-mock",
     "jasig-cas-openid-username-xss-mock",
+    "java-jmx-mock",
     "java-rmi-detect-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
@@ -1747,6 +1748,7 @@ group "default" {
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
+    "kyocera-printer-http-detect-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
@@ -2008,6 +2010,7 @@ group "default" {
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
+    "minicms-update-mock",
     "minio-mock",
     "minishare-mock",
     "miniweb-mock",
@@ -2078,6 +2081,7 @@ group "default" {
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
+    "msmq-detect-mock",
     "mssql-browser-udp-detect-mock",
     "mssql-mock",
     "mssql-tcp-detect-mock",
@@ -2595,6 +2599,7 @@ group "default" {
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
     "php-script-directory-mock",
+    "php-server-monitor-xss-mock",
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
@@ -3273,6 +3278,7 @@ group "default" {
     "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
+    "surgeftp-admin-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
@@ -3521,6 +3527,7 @@ group "default" {
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "untangle-custom-upload-mock",
     "untangle-ng-firewall-detect-mock",
     "upb-2217-mock",
     "upb-chat-xss-mock",
@@ -17836,6 +17843,14 @@ target "jasig-cas-openid-username-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "java-jmx-mock" {
+  name       = "java-jmx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/java-jmx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/java-jmx-mock:${variant}"]
+}
+
 target "java-rmi-detect-mock" {
   name       = "java-rmi-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19717,6 +19732,15 @@ target "kyocera-1026-mock" {
   context    = "../docker/kyocera-1026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kyocera-printer-http-detect-mock" {
+  name       = "kyocera-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22048,6 +22072,15 @@ target "minibb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minicms-update-mock" {
+  name       = "minicms-update-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minicms-update-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minicms-update-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22670,6 +22703,14 @@ target "ms4w-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ms4w-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "msmq-detect-mock" {
+  name       = "msmq-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/msmq-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/msmq-detect-mock:${variant}"]
 }
 
 target "mssql-browser-udp-detect-mock" {
@@ -27285,6 +27326,15 @@ target "php-script-directory-mock" {
   context    = "../docker/php-script-directory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-script-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-server-monitor-xss-mock" {
+  name       = "php-server-monitor-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-server-monitor-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-server-monitor-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33322,6 +33372,15 @@ target "supportcenter-plus-homepage-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surgeftp-admin-mock" {
+  name       = "surgeftp-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgeftp-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgeftp-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "surgeldap-mock" {
   name       = "surgeldap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35537,6 +35596,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "untangle-custom-upload-mock" {
+  name       = "untangle-custom-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/untangle-custom-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/untangle-custom-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
