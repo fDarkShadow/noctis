@@ -3922,6 +3922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - firebird/firebird-default-credentials
 - firebird/firebird-detection
 
+## firefighter-mock
+- firefighter/CVE-2026-42864
+
 ## firemon-immediate-insight-detect-mock
 - firemon/firemon-immediate-insight-detect
 
@@ -4410,6 +4413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## graphite-mock
 - graphite/CVE-2013-5093
+
+## grav-form-mock
+- grav/CVE-2026-42845
 
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
@@ -11554,6 +11560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## marimo-mock
 - marimo/CVE-2026-39987
 
+## masa-cms-mock
+- masa-cms/CVE-2026-40330
+
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
 
@@ -16157,6 +16166,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seportal-mock
 - seportal/CVE-2008-5191
+
+## seppmail-mock
+- seppmail/CVE-2026-44127
+- seppmail/CVE-2026-44128
 
 ## serendipity-2525-mock
 - serendipity/CVE-2004-2525
