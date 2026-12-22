@@ -49,6 +49,12 @@ pub struct ScanRequest {
     #[serde(default)]
     pub filters: Option<ScanFilters>,
 
+    /// Opt in to feeds tagged `destructive` (tests that write to or change the
+    /// target: file upload, persistent injection, mail relay…). Off by default:
+    /// such feeds are skipped, no task is created.
+    #[serde(default)]
+    pub allow_destructive: bool,
+
     /// Credentials for authenticated feeds (`requires_credentials: true`).
     /// Write-only: never serialized back out (GET /scans, webhooks) and
     /// redacted in `Debug` output.
@@ -187,6 +193,15 @@ impl fmt::Debug for Credentials {
     }
 }
 
+/// Feed tag marking a test that writes to or changes the target. Skipped unless
+/// the scan request sets `allow_destructive: true`.
+pub const DESTRUCTIVE_TAG: &str = "destructive";
+
+/// `true` when `def` is tagged `destructive` and the scan did not opt in.
+pub fn skip_destructive(def: &TestDef, allow_destructive: bool) -> bool {
+    !allow_destructive && def.tags.iter().any(|t| t == DESTRUCTIVE_TAG)
+}
+
 // ── Exclusion filters ─────────────────────────────────────────────────────
 
 /// Filters applied after YAML files are loaded, before execution.
@@ -230,6 +245,43 @@ impl ScanFilters {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn destructive_feed_skipped_unless_opted_in() {
+        let mut def = TestDef {
+            uid: Uuid::new_v4(),
+            name: "t".into(),
+            description: None,
+            severity: crate::model::severity::Severity::Info,
+            confidence_base: 0.5,
+            tags: vec!["intrusive".into()],
+            author: None,
+            version: None,
+            references: vec![],
+            cves: vec![],
+            cvss: None,
+            category: None,
+            services: vec![],
+            ports: vec![],
+            requires_credentials: false,
+            includes: vec![],
+            vars: indexmap::IndexMap::new(),
+            steps: vec![],
+        };
+        assert!(!skip_destructive(&def, false), "intrusive alone still runs");
+        def.tags.push(DESTRUCTIVE_TAG.into());
+        assert!(skip_destructive(&def, false));
+        assert!(!skip_destructive(&def, true));
+    }
+
+    #[test]
+    fn allow_destructive_defaults_to_false() {
+        let r: ScanRequest = serde_json::from_str(
+            r#"{"host":"h","services":[{"port":80,"service":"http"}],"tests":["t"]}"#,
+        )
+        .unwrap();
+        assert!(!r.allow_destructive);
+    }
     use crate::model::severity::Severity;
     use crate::model::test_def::TestDef;
     use indexmap::IndexMap;

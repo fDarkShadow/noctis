@@ -162,6 +162,9 @@
             | combine(
                 { "credentials": noctis_credentials } if noctis_credentials is defined else {}
             )
+            | combine(
+                { "allow_destructive": true } if noctis_allow_destructive else {}
+            )
           }}
 
     # ── Verify server is alive before submitting ──────────────────────────────

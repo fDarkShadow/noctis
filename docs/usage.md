@@ -97,8 +97,26 @@ To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerab
 | `concurrency` | Parallel tasks, 1–100 (default 5) |
 | `webhook_url` | *(optional)* URL notified when the scan completes |
 | `filters` | *(optional)* exclude by `exclude_uids`, `exclude_cve`, `exclude_categories`, `exclude_tags`. Categories are a closed list — e.g. `hardening` (TLS / headers / legacy protocols), `default-credentials` (login attempts), `exposure`; see [categories](writing-feeds.html#categories) |
+| `allow_destructive` | *(optional, default `false`)* run feeds tagged `destructive` — tests that write to or change the target (file upload, persistent injection, mail relay…). Skipped otherwise; see [destructive tests](#destructive-tests) |
 | `oob` | *(optional)* `enabled`, `host`, `port` — per-scan OOB callback server |
 | `credentials` | *(optional)* `username`, `password`, `token` for authenticated feeds — see below |
+
+### Destructive tests
+
+A feed tagged `destructive` writes to or changes the target and has no harmless proof: it
+uploads a file, stores a payload, relays a mail or modifies a setting. These feeds are
+**disabled by default**: without `"allow_destructive": true` in the request no task is created
+for them. Enable them only on a target you are authorized to modify:
+
+```json
+{ "host": "10.0.0.1", "services": [{"port": 80, "service": "http"}],
+  "tests": ["vulnerabilities/"], "allow_destructive": true }
+```
+
+`destructive` is distinct from the `intrusive` tag, which only labels a heavier probe
+(brute force, many requests) and still runs by default; exclude it with
+`filters.exclude_tags: ["intrusive"]`. `filters.exclude_tags: ["destructive"]` has no extra
+effect when `allow_destructive` is off.
 
 ### Authenticated scans
 

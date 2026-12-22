@@ -118,6 +118,10 @@ curl -s http://localhost:8080/scans/<id>/findings
 ]
 ```
 
+Feeds tagged `destructive` (they write to or change the target: file upload, mail relay…)
+are **off by default**; add `"allow_destructive": true` to the request to run them, on a target
+you are allowed to modify.
+
 `"tests": ["vulnerabilities/"]` finds the installed feeds with all three install methods. Filters
 (by CVE, tag or `category`), authenticated scans, webhooks and out-of-band callbacks are
 described in the [REST API guide](https://noctis-scanner.dev/usage.html).
