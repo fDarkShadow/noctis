@@ -15,7 +15,7 @@ use crate::loader;
 use crate::model::finding::Finding;
 use crate::model::test_def::TestDef;
 use crate::oob::OobServer;
-use crate::scan::request::ScanRequest;
+use crate::scan::request::{skip_destructive, ScanRequest};
 
 use super::{OobConfig, ScanState, ScanStatus, ScanSummary};
 
@@ -144,6 +144,8 @@ impl ScanManager {
                 Ok(d) => {
                     if filters.is_excluded(&d) {
                         tracing::debug!(test = %d.uid, "excluded by filter");
+                    } else if skip_destructive(&d, request.allow_destructive) {
+                        tracing::debug!(test = %d.uid, "destructive, not allowed — skipped");
                     } else if skip_for_missing_credentials(&d, has_credentials) {
                         // Authenticated feed without credentials: no task is created.
                     } else {
@@ -363,6 +365,7 @@ mod tests {
             webhook_url: None,
             oob: None,
             filters: None,
+            allow_destructive: false,
             credentials,
         };
         let mgr = ScanManager::new(None, None);
@@ -400,6 +403,7 @@ mod tests {
             webhook_url: None,
             oob: None,
             filters: None,
+            allow_destructive: false,
             credentials: None,
         };
         matched_services(&def, &req)

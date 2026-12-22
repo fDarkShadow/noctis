@@ -155,6 +155,14 @@ that in the `#` header comment and `references:`. `task feeds-check` rejects the
 (a feed under an `openvas/` / `greenbone/` / `gvm/` product directory may name the product). Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
 
+### `destructive` tag (opt-in)
+A feed that **writes to or changes the target** with no benign proof (file upload, persistent
+injection, mail relay, setting change) carries `destructive` in `tags:`. The engine skips it
+(no task) unless the request sets `allow_destructive: true` (`ScanRequest`, default `false`;
+`skip_destructive` in `src/scan/request.rs`). Distinct from `intrusive` (informational, still
+runs by default). In an inventory, set `noctis_allow_destructive: true` on the host so the
+role sends it; the patched/clean host needs it too.
+
 ### Service → port matching
 - Feed `services: []` → runs on **all** discovered ports
 - Feed `services: [http]` → only ports whose `service == "http"`
