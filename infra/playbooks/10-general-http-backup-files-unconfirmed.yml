@@ -1,0 +1,10 @@
+---
+- name: "http-backup-files-unconfirmed — possible backup copies of crawled files"
+  hosts: http_backup_files_unconfirmed
+  gather_facts: false
+  vars:
+    cve_id: "http-backup-files-unconfirmed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-backup-files-unconfirmed.yaml"
+  roles:
+    - common_docker

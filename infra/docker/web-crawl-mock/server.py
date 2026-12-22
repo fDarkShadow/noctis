@@ -14,7 +14,8 @@ WEBCRAWL_MODE=cern: the vuln site, but its 401 /members/ area is served without
 authentication when the path is written /./members/ (access rules matched on the
 raw URL, as CERN httpd did; http.server itself folds a leading "//" to "/").
 WEBCRAWL_MODE=backup: the vuln site, plus backup copies left next to its files:
-/search.php.bak (PHP source served as text) and /about.html.old (a page copy).
+/search.php.bak (PHP source served as text) and /about.html.old (an older copy
+of the page).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -87,6 +88,9 @@ $q = $_GET['q'] ?? '';
 <html><body>No results</body></html>
 """
 
+# An older copy of /about.html, differing from the live page.
+ABOUT_OLD = ABOUT.replace("<h2>About</h2>", "<h2>About (2019 draft)</h2>")
+
 STATIC_HOME = "<html><head><title>Welcome</title></head><body><h1>It works</h1></body></html>"
 
 
@@ -138,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
         elif MODE == "backup" and path == "/search.php.bak":
             self._send(200, BACKUP_SEARCH_PHP, ct="application/octet-stream")
         elif MODE == "backup" and path == "/about.html.old":
-            self._send(200, ABOUT)
+            self._send(200, ABOUT_OLD)
         elif path == "/about.html":
             self._send(200, ABOUT)
         elif path in ("/cgi-bin/catalog.cgi", "/search.php", "/contact.php"):
