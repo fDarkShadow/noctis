@@ -1,0 +1,131 @@
+# Simple Form (s_form.cgi) < 2.2 — admin_email_to / admin_email_from taken from the request (no CVE)
+#
+# Simple Form reads the recipient and the sender of the generated mail from hidden form fields
+# instead of from its own configuration, so anybody can make it send a message to any address.
+#
+# The probe submits the product's form (multipart/form-data) with a per-run recipient on the
+# reserved ".invalid" TLD, so a target that really sends the mail can only produce a bounce and
+# never delivers it to a person. Because a vulnerable server may nevertheless hand a message to its
+# mail system, the feed is tagged `destructive` and only runs when the scan request sets
+# allow_destructive: true.
+#
+# Detection: a 200 reply that shows the unique recipient in a "To:" header line, or in the
+# "PREVIEW of Form Submission" page the product renders, from a script that is not a soft-404
+# (a random .cgi name must not answer 200). The reply format of the
+# real product could not be checked against its source (not obtainable), so the match is on the
+# recipient shown in the headers / preview page only (QoD 70).
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/simple_form_mail_relaying.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.14224, GPL-2.0-only).
+uid: ecc5edf7-c956-4b48-a6b6-3f6c6be0aeb1
+name: "Simple Form arbitrary mail relaying"
+description: |
+  Simple Form (s_form.cgi) before 2.2 takes the recipient (admin_email_to) and the sender
+  (admin_email_from) of the message it builds from the submitted form, so an attacker can use the
+  server to send mail to any address.
+
+  This check is destructive, because a vulnerable server may pass a message to its mail system: it
+  is skipped unless the scan request sets allow_destructive. For each usual CGI folder it requests
+  s_form.cgi and, when the script answers 200, submits the form with a random recipient on the
+  reserved .invalid domain (it cannot be delivered). The finding is reported when the 200 reply
+  shows that recipient in a To: header or in the form preview page (and a random .cgi name does not
+  answer 200), which shows the server accepted an address the form was not configured with.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [simple-form, s_form.cgi, cgi, mail-relay, intrusive, destructive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/9847"
+  - "OpenVAS/Greenbone NASL pre2008/simple_form_mail_relaying.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ to: t + "@noctis.invalid", from: "noctis@noctis.invalid", title: "A Response " + t, ctl: "noctis" + rand_hex(6) + ".cgi" }
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cgi-bin", "", "/cgi", "/scripts"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/s_form.cgi"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: gate
+
+  # A server answering 200 for any path (soft 404) is not a Simple Form install.
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.ctl}}"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 10
+    condition: "gate.status == 200"
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/s_form.cgi"
+    headers:
+      Content-Type: "multipart/form-data; boundary=bound"
+      Referer: "http://{{target_host}}/"
+    body: "--bound\r\nContent-Disposition: form-data; name=\"form_response_title\"\r\n\r\n{{sc.title}}\r\n--bound\r\nContent-Disposition: form-data; name=\"form_return_url\"\r\n\r\nhttp://{{target_host}}/\r\n--bound\r\nContent-Disposition: form-data; name=\"form_return_url_title\"\r\n\r\nHome\r\n--bound\r\nContent-Disposition: form-data; name=\"form_fields\"\r\n\r\nmsg\r\n--bound\r\nContent-Disposition: form-data; name=\"required_fields\"\r\n\r\nmsg\r\n--bound\r\nContent-Disposition: form-data; name=\"admin_email_from\"\r\n\r\n{{sc.from}}\r\n--bound\r\nContent-Disposition: form-data; name=\"admin_email_to\"\r\n\r\n{{sc.to}}\r\n--bound\r\nContent-Disposition: form-data; name=\"form_email_subject\"\r\n\r\nNoctis relay test\r\n--bound\r\nContent-Disposition: form-data; name=\"msg\"\r\n\r\nThis is a mail relaying test.\r\n--bound--\r\n"
+    follow_redirects: false
+    tls_insecure: true
+    timeout_secs: 15
+    condition: "gate.status == 200 && ctl.status != 200"
+    store_as: probe
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let shown = stridx(b, "To: " + sc.to) >= 0
+        || (stridx(b, "PREVIEW of Form Submission") >= 0 && stridx(b, sc.to) >= 0);
+      let ok = gate.status == 200 && ctl.status != 200 && probe.status == 200 && shown;
+      #{ ok: ok }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      stop: true
+      finding:
+        title: "Simple Form arbitrary mail relaying"
+        description: "s_form.cgi accepted a recipient address supplied in the request (admin_email_to) that is not part of its configuration and showed it in the reply, so the server can be used to relay mail."
+        remediation: "Upgrade Simple Form to version 2.2 or later, or remove s_form.cgi."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{dir}}/s_form.cgi with admin_email_to={{sc.to}} (reserved .invalid domain) returned 200 echoing that recipient"
