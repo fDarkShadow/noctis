@@ -2408,6 +2408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## craftcms-mock
 - craftcms/CVE-2025-32432
 
+## crawl4ai-mock
+- crawl4ai/CVE-2026-26217
+
 ## crawltrack-mock
 - crawltrack/CVE-2010-4537
 
@@ -4290,6 +4293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grafana-mock
 - grafana/CVE-2021-43798
+
+## grandstream-gxp-2329-mock
+- grandstream-gxp/CVE-2026-2329
 
 ## grandstream-gxp-http-detect-mock
 - grandstream-gxp/grandstream-gxp-http-detect
@@ -11596,6 +11602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
+
+## midi-synth-mock
+- wordpress-midi-synth/CVE-2026-1306
 
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
@@ -18950,6 +18959,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
+
+## wpvivid-1357-mock
+- wordpress-wpvivid-backuprestore/CVE-2026-1357
 
 ## writesrv-mock
 - general/writesrv-exposed
