@@ -2711,6 +2711,7 @@ group "default" {
     "phpmychat-mock",
     "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
+    "phpmyfaq-46364-mock",
     "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -3039,6 +3040,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "scalar-30118-mock",
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
     "scm-files-mock",
@@ -3944,6 +3946,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
+    "wp-db-backup-4029-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
@@ -4041,6 +4044,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpad-mock",
     "wpn-xm-xss-mock",
+    "wppa-6379-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
@@ -28400,6 +28404,15 @@ target "phpmydirectory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyfaq-46364-mock" {
+  name       = "phpmyfaq-46364-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-46364-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-46364-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-index-xss-mock" {
   name       = "phpmyfaq-index-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31303,6 +31316,15 @@ target "sawmill-users-cfg-mock" {
   context    = "../docker/sawmill-users-cfg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scalar-30118-mock" {
+  name       = "scalar-30118-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scalar-30118-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scalar-30118-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39402,6 +39424,15 @@ target "wp-custom-pages-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-db-backup-4029-mock" {
+  name       = "wp-db-backup-4029-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-db-backup-4029-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-db-backup-4029-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-dhtmlxspreadsheet-page-xss-mock" {
   name       = "wp-dhtmlxspreadsheet-page-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40272,6 +40303,15 @@ target "wpn-xm-xss-mock" {
   context    = "../docker/wpn-xm-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpn-xm-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wppa-6379-mock" {
+  name       = "wppa-6379-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wppa-6379-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wppa-6379-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

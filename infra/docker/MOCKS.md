@@ -14932,6 +14932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
+## phpmyfaq-46364-mock
+- phpmyfaq/CVE-2026-46364
+
 ## phpmyfaq-index-xss-mock
 - phpmyfaq/phpmyfaq-index-xss
 
@@ -15949,6 +15952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sawmill-users-cfg-mock
 - sawmill/sawmill-users-cfg-disclosure
+
+## scalar-30118-mock
+- scalar/CVE-2026-30118
 
 ## schneider-modicon-m340-detect-mock
 - schneider-modicon/modicon-m340-detect
@@ -18808,6 +18814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
 
+## wp-db-backup-4029-mock
+- wordpress-wp-db-backup/CVE-2026-4029
+
 ## wp-dhtmlxspreadsheet-page-xss-mock
 - wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss
 
@@ -19098,6 +19107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
+
+## wppa-6379-mock
+- wordpress/CVE-2026-6379
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
