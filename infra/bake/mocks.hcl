@@ -1013,6 +1013,7 @@ group "default" {
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
+    "excel-mcp-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -1853,6 +1854,7 @@ group "default" {
     "logitech-slimproto-udp-mock",
     "logrhythm-netmon-mock",
     "logrover-mock",
+    "logscale-mock",
     "logsign-mock",
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
@@ -4049,6 +4051,7 @@ group "default" {
     "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerox-printer-http-detect-mock",
+    "xerte-mock",
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
@@ -13206,6 +13209,15 @@ target "exagrid-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "excel-mcp-mock" {
+  name       = "excel-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/excel-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/excel-mcp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-0420-mock" {
   name       = "exchange-0420-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20694,6 +20706,15 @@ target "logrover-mock" {
   context    = "../docker/logrover-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logrover-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logscale-mock" {
+  name       = "logscale-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logscale-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logscale-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40310,6 +40331,15 @@ target "xerox-printer-http-detect-mock" {
   context    = "../docker/xerox-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerte-mock" {
+  name       = "xerte-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerte-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerte-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
