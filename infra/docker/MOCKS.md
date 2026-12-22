@@ -3635,6 +3635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exagrid-default-credentials-mock
 - exagrid/default-credentials
 
+## excel-mcp-mock
+- excel-mcp-server/CVE-2026-40576
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
@@ -11253,6 +11256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logrover-mock
 - logrover/CVE-2009-3532
+
+## logscale-mock
+- logscale/CVE-2026-40050
 
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
@@ -19333,6 +19339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xerox-printer-http-detect-mock
 - xerox-printer/xerox-printer-http-detect
+
+## xerte-connector-mock
+- xerte/CVE-2026-34415
 
 ## xerte-mock
 - xerte/CVE-2026-32985
