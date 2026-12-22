@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV SYBASE_MODE=patched
+ENV SYBASE_PORT=2638
+EXPOSE 2638

@@ -8607,6 +8607,7 @@
   "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
   "swdesk/swdesk-signin-php-injection.yaml": "23022cd1b375e84f64810163928ead675c6ceafbe5383a939cdae5ea6565bd53",
   "sxdesign-sipd/sxdesign-sipd-status-server-detect.yaml": "f84c983901004f9716922d56b6e9f145a9199e42c6772caef33ee6b920185b06",
+  "sybase-asa/sybase-asa-default-dba-password.yaml": "108b0b7b89da317884a44421278f6759955db0dcba594ebd4f85ce132bd2804a",
   "sybase-asa/sybase-asa-udp-ping-disclosure.yaml": "e12859c9aa23ab1b7426858f57b5c0ae1a1e073d48e789fe5f1090a00440bec8",
   "sybase-ase/sybase-ase-sa-blank-password.yaml": "547b67624a6a36c20727fab771ec8fe8581479e340258685470bee57ec15dd4a",
   "sybase-ase/sybase-ase-tcp-listener-detect.yaml": "5cac6cd8e8c2b121f3371805ec6a49de340fccde5570c05101b7e8f3feac95b3",

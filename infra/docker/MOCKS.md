@@ -16748,6 +16748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sxdesign-sipd-status-server-detect-mock
 - sxdesign-sipd/sxdesign-sipd-status-server-detect
 
+## sybase-asa-default-password-mock
+- sybase-asa/sybase-asa-default-dba-password
+
 ## sybase-asa-udp-ping-disclosure-mock
 - sybase-asa/sybase-asa-udp-ping-disclosure
 
