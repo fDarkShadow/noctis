@@ -9627,7 +9627,7 @@
   "wordpress-duplicate-page/CVE-2021-24681.yaml": "58de7dcd94ec5ba24536e7a2f5d6a36dc07c0d81a8457a45c9269ee0bde2e6fa",
   "wordpress-duplicate-wp-page-post/CVE-2022-2152.yaml": "1f20762255ca3c262debcd5958c91071c08423b53f39036652fddfc49d9b6837",
   "wordpress-duplicator/installer-files-exposed.yaml": "a88ae38fadb998751435d4364b1fcd46be12631d50ddf7dc75838cca1c51a3fd",
-  "wordpress-easy-appointments/CVE-2026-2262.yaml": "0352de7ec39142922756781d99ed1a05a5c240609f4e3cfe0ad18aa31bdc9114",
+  "wordpress-easy-appointments/CVE-2026-2262.yaml": "ac5dc4190718a4ab22082de0f640670064d91e30b32e0c48c42de673d8c6af48",
   "wordpress-easy-fancybox/CVE-2019-16524.yaml": "cf6c8f4af2f77eea14172ddc86497c6cc595e75ee105403a6961643925228a63",
   "wordpress-easy-wp-smtp/CVE-2020-35234.yaml": "8e5c1e7a3c93c1eef5d81a1bf9999e6fd05af35d06bffc2a7071a0910f4e9238",
   "wordpress-easy-wp-smtp/CVE-2022-3334.yaml": "9b8b06a79c852e52c895bbd9f73f7461c949d2ce594076602a2aed737a7b6227",
