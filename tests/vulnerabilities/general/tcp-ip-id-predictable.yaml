@@ -8,8 +8,10 @@
 # required before the verdict (a deviation from the plugin, which also reports on
 # two answers: fewer samples cannot tell a step from chance).
 #
-# Verdict (as the plugin): with a = first non-zero ID and m = |second - a|, every
-# later ID must satisfy |id - a| % m == 0 (m == 0: all IDs equal).
+# Verdict: the step m = (second - first) mod 65536 must repeat between every pair of
+# consecutive non-zero IDs (m == 0: all IDs equal). The plugin tests that every ID is a
+# multiple of the first step away from the first ID; the equal-step test is stricter,
+# matches the finding text and survives a wrap of the 16-bit counter.
 #
 # Needs the raw-socket tcp_syn probe (CAP_NET_RAW in the scanner); without it the
 # step reports state "unprivileged" and the feed stays silent. Not exercised in CI
@@ -27,7 +29,6 @@ description: |
   Nothing but bare SYNs is sent and no connection is completed.
 cves: []
 severity: low
-cvss: 2.6
 category: hardening
 confidence_base: 0.40
 tags: [ip-id, tcp-syn, fingerprint, information-disclosure]
@@ -129,16 +130,10 @@ steps:
       let ok = false;
       let steps = "";
       if ids.len() >= 4 {
-        let a = ids[0];
-        let m = if ids[1] > a { ids[1] - a } else { a - ids[1] };
+        let m = (ids[1] - ids[0] + 65536) % 65536;
         ok = true;
         for i in 2..ids.len() {
-          let k = if ids[i] > a { ids[i] - a } else { a - ids[i] };
-          if m == 0 {
-            if k != 0 { ok = false; }
-          } else if k % m != 0 {
-            ok = false;
-          }
+          if (ids[i] - ids[i - 1] + 65536) % 65536 != m { ok = false; }
         }
         steps = ids.map(|x| x.to_string()).reduce(|sum, v| if sum == () { v } else { sum + " " + v });
       }
