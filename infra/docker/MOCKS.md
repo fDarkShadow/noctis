@@ -8882,6 +8882,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
+- wordpress-otp-login/CVE-2026-8760
 - wordpress-page-scroll-to-id/CVE-2022-4449
 - wordpress-pagelayer/CVE-2020-35944
 - wordpress-pagelayer/CVE-2020-35947
@@ -11807,6 +11808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mintboard-login-xss-mock
 - mintboard/mintboard-login-name-xss
+
+## mirasvit-cache-warmer-mock
+- mirasvit-cache-warmer/CVE-2026-45247
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
@@ -15159,6 +15163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
+
+## pialert-mock
+- pialert/CVE-2026-44887
 
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
