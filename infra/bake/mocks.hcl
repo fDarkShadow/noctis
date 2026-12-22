@@ -1816,6 +1816,7 @@ group "default" {
     "lancom-detect-mock",
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
+    "langflow-10561-mock",
     "langflow-mock",
     "lanproxy-mock",
     "lantronix-config-tcp-mock",
@@ -3830,6 +3831,7 @@ group "default" {
     "webnms-framework-detect-mock",
     "webnms-mock",
     "weborf-mock",
+    "webp-server-go-53779-mock",
     "webpagetest-gettext-mock",
     "webplus-mock",
     "websense-triton-jsp-mock",
@@ -3901,6 +3903,7 @@ group "default" {
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
+    "wordpress-11911-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
     "wordpress-2287-mock",
@@ -3922,6 +3925,7 @@ group "default" {
     "wordpress-4747-mock",
     "wordpress-48836-mock",
     "wordpress-5151-mock",
+    "wordpress-6858-mock",
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
@@ -20504,6 +20508,15 @@ target "landesk-management-agent-detect-mock" {
   context    = "../docker/landesk-management-agent-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/landesk-management-agent-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "langflow-10561-mock" {
+  name       = "langflow-10561-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-10561-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-10561-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38477,6 +38490,15 @@ target "weborf-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webp-server-go-53779-mock" {
+  name       = "webp-server-go-53779-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webp-server-go-53779-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webp-server-go-53779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webpagetest-gettext-mock" {
   name       = "webpagetest-gettext-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39112,6 +39134,15 @@ target "wordpress-0740-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-11911-mock" {
+  name       = "wordpress-11911-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-11911-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-11911-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-1233-mock" {
   name       = "wordpress-1233-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39298,6 +39329,15 @@ target "wordpress-5151-mock" {
   context    = "../docker/wordpress-5151-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-5151-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-6858-mock" {
+  name       = "wordpress-6858-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-6858-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-6858-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
