@@ -10879,6 +10879,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-mock
 - langflow/CVE-2025-3248
+- langflow/CVE-2026-21445
+- langflow/CVE-2026-33017
 
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
@@ -13155,6 +13157,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## n8n-mock
 - n8n/CVE-2025-68613
+- n8n/CVE-2026-21858
+- n8n/CVE-2026-25055
 
 ## nagios-1523-mock
 - nagios/CVE-2011-1523
