@@ -1,0 +1,10 @@
+---
+- name: "WeBid converter.php persistent PHP code injection"
+  hosts: webid_converter
+  gather_facts: false
+  vars:
+    cve_id: "webid-converter-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webid/webid-converter-code-injection.yaml"
+  roles:
+    - common_docker

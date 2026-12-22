@@ -3676,6 +3676,7 @@ group "default" {
     "webgrind-mock",
     "webgui-search-xss-mock",
     "webid-4873-mock",
+    "webid-converter-mock",
     "webid-getthumb-mock",
     "webid-include-path-mock",
     "webid-loader-1046-mock",
@@ -36921,6 +36922,15 @@ target "webid-4873-mock" {
   context    = "../docker/webid-4873-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webid-4873-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webid-converter-mock" {
+  name       = "webid-converter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-converter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-converter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
