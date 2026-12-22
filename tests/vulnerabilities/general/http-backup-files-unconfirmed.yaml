@@ -1,0 +1,209 @@
+# Backup copies of the site's files that answer 200 without proof of their content
+# (issue #5318, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT 2020/gb_http_backup_file_scan_unreliable_reporting.nasl
+# (GPL-2.0-only), which reports the "unreliable" hits of gb_http_backup_file_scan.nasl:
+# backup names that answer 200 while their content can't be confirmed. The reliable
+# hits (script source code) are general/http-backup-files-crawled.yaml; this feed
+# skips them. Every backup name form is first tried on a random missing file of the
+# same directory and extension: a form that answers 200 there (a catch-all) is not
+# used there; a reply identical to the original file (suffix ignored) is not reported. QoD 50: the content is not proven.
+# The NVT's CVSS 5.0 has no CVE behind it, so there is no cvss: field.
+uid: 956518ce-f96c-4ce7-8de5-5c92e8bfc72e
+name: "Possible backup copies of crawled files (content not confirmed)"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the
+  scan's crawl limits) and takes up to 15 files it links to or posts forms to
+  (pages and scripts with an extension). Each is requested with 13 backup
+  names: the extensions .backup, .bak, .copy, .bkp, .old, .orig, .temp, .tmp,
+  ~, .swp and .save appended, and the extension replaced by .bak and .old
+  (about.html.old, about.bak). Every name form is first tried on a random
+  missing file with the same directory and extension, and dropped there when
+  that answers 200. A name that answers 200 with a reply different from the
+  original file is reported as a possible backup copy: its content is not
+  checked (source code in the backup of a server-side script is reported by
+  the source-code backup check instead), so the listed files need a review. Backup copies can disclose old
+  content, configuration or code.
+category: exposure
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [http, crawler, information-disclosure, backup-files]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5318
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: gen
+    action: script
+    code: |
+      #{ missing: "noctis" + rand_hex(6),
+         src: `(?i)\A[\s\x{FEFF}]*(<\?(php|=)|<%[@=!]?|<jsp:|<cf(set|query|if|component|include|function)\b|#!/)` }
+    store_as: sc
+
+  # Pass 1: for every directory + extension of the selected files, each backup
+  # name form is tried on a random missing file there (a catch-all or an auth
+  # gate under one directory answers 200 for anything); each original file is
+  # fetched once so that a server ignoring the suffix (about.html.bak served as
+  # about.html) is not reported. Results are carried in `p1`.
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: ""
+
+  - id: p1-reset
+    action: set_var
+    var_name: ctl
+    var_value: ""
+    loop:
+      over_expr: |
+        let seen = #{};
+        let files = [];
+        let cands = [];
+        for p in crawl.pages { if p.status == 200 { cands.push(p.path); } }
+        for e in crawl.endpoints { cands.push(e.path); }
+        for raw in cands {
+          let p = split(raw, "?")[0];
+          if p in seen || !ereg(`/[^/]+\.[A-Za-z0-9]{1,6}$`, p) { continue; }
+          seen[p] = true;
+          files.push(p);
+          if files.len() >= 15 { break; }
+        }
+        let out = [];
+        let groups = #{};
+        for f in files {
+          let dir = ereg_replace(`[^/]*$`, "", f);
+          let ext = ereg_replace(`^.*\.`, "", f);
+          let key = dir + "|" + ext;
+          out.push(#{ kind: "orig", file: f, url: f });
+          if key in groups { continue; }
+          groups[key] = true;
+          let p = dir + sc.missing + "." + ext;
+          let stem = dir + sc.missing;
+          let urls = [p + ".backup", p + ".bak", p + ".copy", p + ".bkp", p + ".old", p + ".orig",
+            p + ".temp", p + ".tmp", p + "~", p + ".swp", p + ".save", stem + ".bak", stem + ".old"];
+          for k in 0..urls.len() { out.push(#{ kind: "ctl", key: key + "|" + k, url: urls[k] }); }
+        }
+        out
+      var: c
+
+  - id: p1-probe
+    action: http_request
+    method: GET
+    path: "{{c.url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: ctl
+
+  - id: p1-collect
+    action: script
+    code: |
+      let bad = if type_of(p1) == "map" { p1.bad } else { #{} };
+      let md5s = if type_of(p1) == "map" { p1.md5 } else { #{} };
+      if type_of(ctl) == "map" && ctl.status == 200 {
+        if c.kind == "ctl" { bad[c.key] = true; } else { md5s[c.file] = ctl.body_md5; }
+      }
+      #{ bad: bad, md5: md5s }
+    store_as: p1
+
+  # Pass 2, one item per (file, usable backup name); `last` lets the report run once.
+  - id: init
+    action: set_var
+    var_name: acc
+    var_value: ""
+
+  - id: reset
+    action: set_var
+    var_name: resp
+    var_value: ""
+    loop:
+      over_expr: |
+        let out = [];
+        if type_of(p1) != "map" { return out; }
+        let seen = #{};
+        let files = [];
+        let cands = [];
+        for p in crawl.pages { if p.status == 200 { cands.push(p.path); } }
+        for e in crawl.endpoints { cands.push(e.path); }
+        for raw in cands {
+          let p = split(raw, "?")[0];
+          if p in seen || !ereg(`/[^/]+\.[A-Za-z0-9]{1,6}$`, p) { continue; }
+          seen[p] = true;
+          files.push(p);
+          if files.len() >= 15 { break; }
+        }
+        for p in files {
+          let dir = ereg_replace(`[^/]*$`, "", p);
+          let ext = ereg_replace(`^.*\.`, "", p);
+          let base = substr(p, dir.len());
+          let stem = ereg_replace(`\.[^.]*$`, "", base);
+          let urls = [p + ".backup", p + ".bak", p + ".copy", p + ".bkp", p + ".old", p + ".orig",
+            p + ".temp", p + ".tmp", p + "~", p + ".swp", p + ".save", dir + stem + ".bak", dir + stem + ".old"];
+          for k in 0..urls.len() {
+            if (dir + "|" + ext + "|" + k) in p1.bad { continue; }
+            out.push(#{ file: p, url: urls[k] });
+          }
+        }
+        if out.len() > 0 { out[out.len() - 1].last = true; }
+        out
+      var: item
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: resp
+
+  # Source code in a backup of a server-side script is the source-code backup
+  # check's finding; a backup of any other file is reported here whatever it holds.
+  - id: collect
+    action: script
+    code: |
+      let n = if type_of(acc) == "map" { acc.count } else { 0 };
+      let list = if type_of(acc) == "map" { acc.list } else { "" };
+      if type_of(resp) == "map" && resp.status == 200 {
+        let script = ereg(`(?i)\.(php[0-9]?|phtml|inc|asp|aspx|ascx|asmx|jsp|jspx|cfm|cfc|cgi|pl|py|rb)$`, item.file);
+        let source = type_of(resp.body) == "string" && ereg(sc.src, resp.body);
+        let same = item.file in p1.md5 && p1.md5[item.file] == resp.body_md5;
+        if !same && !(script && source) {
+          n += 1;
+          let ct = if "content-type" in resp.headers { resp.headers["content-type"] } else { "no content type" };
+          let what = if source { "source code" } else { ct };
+          list += item.url + " (backup of " + item.file + ", " + what + ")\n";
+        }
+      }
+      #{ count: n, list: list, done: "last" in item }
+    store_as: acc
+
+  - id: report
+    action: match
+    condition: "acc.done && acc.count > 0"
+    source: acc.list
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Possible backup copies of web site files"
+        description: >-
+          Backup names of files of the web site answer 200 while the same name
+          of a missing file does not, so copies such as .bak, .old or ~ files
+          were probably left in the web root. Their content was not checked:
+          review the listed files for configuration, code or old content.
+        remediation: >-
+          Delete backup copies from the web root, keep backups outside it, and
+          deny access to backup extensions (.bak, .old, ~, .swp…) in the web
+          server configuration.
+        confidence_delta: 0.25
+        qod: 50
+        evidence: "Backup names answering 200 ({{acc.count}}):\n{{acc.list}}"
