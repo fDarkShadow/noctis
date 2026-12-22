@@ -1,0 +1,10 @@
+---
+- name: "filemaker-tcp-detect — detection"
+  hosts: fmp_detect
+  gather_facts: false
+  vars:
+    cve_id: "filemaker-tcp-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/filemaker/filemaker-tcp-detect.yaml"
+  roles:
+    - common_docker

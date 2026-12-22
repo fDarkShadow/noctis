@@ -3804,6 +3804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
+## filemaker-tcp-detect-mock
+- filemaker/filemaker-tcp-detect
+
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
 
