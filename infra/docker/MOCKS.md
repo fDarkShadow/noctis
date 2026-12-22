@@ -1775,6 +1775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cetil-logon-xss-mock
 - cetil/logon-senha-uid-xss
 
+## cf-auth-proxy-mock
+- cloud-foundry-log-cache/CVE-2026-40964
+
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
@@ -2678,6 +2681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
+## datalogics-mock
+- wordpress-datalogics/CVE-2026-39583
+
 ## datatrack-mock
 - datatrack/CVE-2010-2043
 
@@ -2844,6 +2850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## discuz-mock
 - discuz/CVE-2005-2614
+
+## discuz-x5-mock
+- discuz/CVE-2026-49952
 
 ## distcc-mock
 - distcc/CVE-2004-2687
@@ -4240,6 +4249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geeklog-1470-mock
 - geeklog/CVE-2013-1470
+
+## geekybot-mock
+- wordpress-geeky-bot/CVE-2026-40772
 
 ## gemitel-mock
 - gemitel/CVE-2004-1934
@@ -5827,6 +5839,32 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-13-multiple
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
+- spip/CVE-2016-7980
+- spip/CVE-2016-7981
+- spip/CVE-2016-7982
+- spip/CVE-2016-7998
+- spip/CVE-2016-7999
+- spip/CVE-2016-9152
+- spip/CVE-2019-11071
+- spip/CVE-2019-16391
+- spip/CVE-2019-16392
+- spip/CVE-2019-16393
+- spip/CVE-2019-16394
+- spip/CVE-2019-19830
+- spip/CVE-2021-44118
+- spip/CVE-2021-44120
+- spip/CVE-2021-44122
+- spip/CVE-2021-44123
+- spip/CVE-2022-26846
+- spip/CVE-2022-26847
+- spip/CVE-2022-28959
+- spip/CVE-2022-28960
+- spip/CVE-2022-28961
+- spip/CVE-2022-37155
+- spip/CVE-2023-24258
+- spip/CVE-2023-27372
+- spip/CVE-2023-52322
+- spip/CVE-2024-23659
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
@@ -6048,6 +6086,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-25169
 - apache-tika/CVE-2022-30126
 - apache-tika/CVE-2022-33879
+- armember/CVE-2026-5076
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
 - cacti/CVE-2017-11691
@@ -8486,6 +8525,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- wirtualna-uczelnia/CVE-2026-34906
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
@@ -8590,6 +8630,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contest-gallery/CVE-2026-40771
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
@@ -8669,6 +8710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-2087
 - wordpress-essential-blocks/CVE-2023-4386
 - wordpress-essential-blocks/CVE-2023-4402
+- wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
@@ -8687,6 +8729,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
 - wordpress-form-maker/CVE-2026-1058
+- wordpress-form-maker/CVE-2026-39502
 - wordpress-formidable/CVE-2019-15780
 - wordpress-formidable/CVE-2021-24608
 - wordpress-formidable/CVE-2023-24419
@@ -8997,6 +9040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
 - wordpress-recover-exit/CVE-2026-9662
+- wordpress-redsys-gateway-light/CVE-2026-40741
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
@@ -9173,6 +9217,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2021-24452
 - wordpress-w3-total-cache/CVE-2024-12365
 - wordpress-waiting/CVE-2023-28659
+- wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-web-stories/CVE-2023-1979
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
@@ -16825,6 +16870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
 
+## speakout-mock
+- wordpress-speakout/CVE-2026-39530
+
 ## specview-mock
 - specview/CVE-2012-5972
 
@@ -18806,6 +18854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
+
+## wordpress-kuantokusta-mock
+- wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli

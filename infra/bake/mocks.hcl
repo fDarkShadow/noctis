@@ -460,6 +460,7 @@ group "default" {
     "centrestack-mock",
     "ceragon-fibeair-mock",
     "cetil-logon-xss-mock",
+    "cf-auth-proxy-mock",
     "cgi-irc-0050-mock",
     "cgiemail-cgicso-xss-mock",
     "cgiemail-mock",
@@ -734,6 +735,7 @@ group "default" {
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
     "datalife-1412-mock",
+    "datalogics-mock",
     "datatrack-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
@@ -789,6 +791,7 @@ group "default" {
     "discloser-mock",
     "discourse-detect-mock",
     "discuz-mock",
+    "discuz-x5-mock",
     "distcc-mock",
     "diy-cms-mock",
     "dl-stats-mock",
@@ -1216,6 +1219,7 @@ group "default" {
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
+    "geekybot-mock",
     "gemitel-mock",
     "geneko-confile-mock",
     "geneko-router-detect-mock",
@@ -3292,6 +3296,7 @@ group "default" {
     "spamass-milter-mock",
     "spark-mock",
     "sparkleblog-mock",
+    "speakout-mock",
     "specview-mock",
     "sphider-5211-mock",
     "sphider-mock",
@@ -3934,6 +3939,7 @@ group "default" {
     "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
+    "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
@@ -8364,6 +8370,15 @@ target "cetil-logon-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cf-auth-proxy-mock" {
+  name       = "cf-auth-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cf-auth-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cf-auth-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cgi-irc-0050-mock" {
   name       = "cgi-irc-0050-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10813,6 +10828,15 @@ target "datalife-1412-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalogics-mock" {
+  name       = "datalogics-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalogics-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalogics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datatrack-mock" {
   name       = "datatrack-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11301,6 +11325,15 @@ target "discuz-mock" {
   context    = "../docker/discuz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discuz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discuz-x5-mock" {
+  name       = "discuz-x5-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discuz-x5-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discuz-x5-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15111,6 +15144,15 @@ target "geeklog-1470-mock" {
   context    = "../docker/geeklog-1470-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geeklog-1470-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geekybot-mock" {
+  name       = "geekybot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geekybot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geekybot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33628,6 +33670,15 @@ target "sparkleblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "speakout-mock" {
+  name       = "speakout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/speakout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/speakout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "specview-mock" {
   name       = "specview-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39370,6 +39421,15 @@ target "wordpress-jsmultihotel-mock" {
   context    = "../docker/wordpress-jsmultihotel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-jsmultihotel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-kuantokusta-mock" {
+  name       = "wordpress-kuantokusta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-kuantokusta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-kuantokusta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
