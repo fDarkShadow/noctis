@@ -429,6 +429,7 @@ group "default" {
     "canon-camera-default-credentials-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
+    "canon-printer-http-detect-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -1154,6 +1155,7 @@ group "default" {
     "ftpd-glob-mock",
     "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
+    "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
@@ -1745,6 +1747,7 @@ group "default" {
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
+    "kyocera-printer-http-detect-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
@@ -7947,6 +7950,15 @@ target "canon-mf-access-bypass-mock" {
   context    = "../docker/canon-mf-access-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-mf-access-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-printer-http-detect-mock" {
+  name       = "canon-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14420,6 +14432,15 @@ target "ftpxq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fujifilm-printer-http-detect-mock" {
+  name       = "fujifilm-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fujifilm-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fujifilm-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fujitsu-kvm-default-credentials-mock" {
   name       = "fujitsu-kvm-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19695,6 +19716,15 @@ target "kyocera-1026-mock" {
   context    = "../docker/kyocera-1026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kyocera-printer-http-detect-mock" {
+  name       = "kyocera-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
