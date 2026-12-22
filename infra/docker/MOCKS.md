@@ -779,6 +779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
+## avada-builder-6279-mock
+- avada-builder/CVE-2026-6279
+
 ## avcon6-mock
 - avcon6/avcon6-login-action-ognl-rce
 
@@ -2506,6 +2509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ctek-skyrouter-mock
 - ctek-skyrouter/CVE-2011-5010
+
+## ctrlpanel-34234-mock
+- ctrlpanel/CVE-2026-34234
 
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
@@ -7632,6 +7638,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pi-hole/CVE-2024-28247
 - pi-hole/CVE-2024-34361
 - pi-hole/CVE-2025-34087
+- piotnet-forms/CVE-2026-4883
 - piwigo/CVE-2009-4039
 - piwigo/CVE-2010-1707
 - piwigo/CVE-2012-2208
@@ -7748,6 +7755,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - prestashop/CVE-2020-5287
 - prestashop/CVE-2020-5288
 - prestashop/CVE-2020-5293
+- prosolution-wp-client/CVE-2026-6555
 - prtg/CVE-2016-5078
 - prtg/CVE-2017-12879
 - prtg/CVE-2017-15008
