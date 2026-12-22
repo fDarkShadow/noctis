@@ -2956,6 +2956,7 @@
   "ignition/ignition-page-php-file-read.yaml": "e961adc0990ab05aa867fb21daee0e52f17f8064d7c445d2b74c8bed8660ac89",
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
   "iguard/request-path-xss.yaml": "eaf6df96e494e0694f14002a0ca27cf3200c7587aefa771c7ebd982ef1de8ade",
+  "ikaros/CVE-2026-156925.yaml": "00cb7c3d389d9683e3566b58fdb9cd097f429f71d2538d6819f8134a3b1d53c4",
   "ike/CVE-2002-1623.yaml": "5d189aa7e61a7872aff89fa79864386deea5634be0aa6142e0e82eed44c68c8a",
   "ikiwiki/ikiwiki-detect.yaml": "21bed2faf97d2fb03f0d95addac3df3835ef161861a9ffc770a5309a5b380cc3",
   "ileys-web-control/view-id-sqli.yaml": "11a79e6d3ba127eaee18f34a63ea69d1d837fd8b5d290e0af4e2f15c742efd57",
