@@ -110,7 +110,8 @@ steps:
     store_as: v
     code: |
       let b = if type_of(probe.body) == "string" { probe.body } else { "" };
-      let shown = stridx(b, "\nBCC: " + sc.bcc) >= 0;
+      let shown = stridx(b, "\nBCC: " + sc.bcc) >= 0
+        && (stridx(b, "Subject: ") >= 0 || stridx(b, "PREVIEW of Form Submission") >= 0);
       let ok = gate.status == 200 && ctl.status != 200 && probe.status == 200 && shown;
       #{ ok: ok }
 
