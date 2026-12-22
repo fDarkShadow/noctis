@@ -4626,6 +4626,7 @@
   "mediawiki/mediawiki-1-23-11-multiple.yaml": "0012c09a09a829aed03c88185241f596b3abe2f367d41fe3e84b270c0d714ae4",
   "megafilemanager/megafilemanager-cimages-traversal.yaml": "04b5c56059ec6dfd6d8f67b4e9543b0d79f68b2b7515d1e4f0ca6a23132a94df",
   "megapolis-portal/CVE-2014-8381.yaml": "97b80f81db253150cc045edc058b866aba7d8c224256a2cc904e22dae47c5e88",
+  "mennekes-amtron/CVE-2026-8979.yaml": "a203514522b36aa3a87794ee0b5493b481396db8beebaa5a5bb71c30eacccff7",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2005-4556.yaml": "4286cc316cd940204bb5d90b46136cb37775114afd1d12c7ac30db202e39d097",
   "merak-webmail/CVE-2015-1503.yaml": "d0c2deffe70b0aded845592d6f30eea3c7e0cd1f7562ec1bb5b68559e7ebb6a8",
