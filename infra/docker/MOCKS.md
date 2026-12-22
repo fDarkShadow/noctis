@@ -6492,6 +6492,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31673
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
+- fastgpt/CVE-2026-42302
 - flatpress/CVE-2020-35241
 - flatpress/CVE-2021-41432
 - flatpress/CVE-2022-24588
@@ -8763,6 +8764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-29777
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
+- wordpress-forminator/CVE-2026-5192
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-give/CVE-2019-13578
@@ -8903,6 +8905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2022-30533
 - wordpress-modern-events-calendar-lite/CVE-2023-1400
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
+- wordpress-moreconvert-pro/CVE-2026-5722
 - wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
@@ -9158,6 +9161,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-suretriggers/CVE-2024-5485
 - wordpress-suretriggers/CVE-2025-27007
 - wordpress-suretriggers/CVE-2025-3102
+- wordpress-suretriggers/CVE-2026-4935
 - wordpress-survey-maker/CVE-2023-23490
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
