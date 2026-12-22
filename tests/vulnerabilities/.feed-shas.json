@@ -9544,7 +9544,7 @@
   "wordpress-astra-sites/CVE-2021-42360.yaml": "fe646182d01d07b31159cec8b6f95721304ffe0afb1cf9b4c8e51b0b02baf7cc",
   "wordpress-astra-sites/CVE-2022-46851.yaml": "b45392bf05c3f1177c091a4ae23462b56ee734aeac5eeb9168e176db497804ce",
   "wordpress-astra-sites/CVE-2023-41804.yaml": "833ec3cefb264ea8d9fdd23846b1bafdc407c9b584c8e6830d65d6480b723ad7",
-  "wordpress-auto-affiliate-links/CVE-2026-7330.yaml": "61bb3cfc91a547c1c3d0a62aa182b2d92e39ec7795d3659e453a4d7273610bb4",
+  "wordpress-auto-affiliate-links/CVE-2026-7330.yaml": "80c6de415c81c5d26cf0765b350831b8054f1d10146837eb8f3c1c793280be5a",
   "wordpress-autoptimize/CVE-2020-24948.yaml": "63d237e4dd0d0803428725f7b1180cd2da0dad4ca45b3d4f805e27b9b1d55054",
   "wordpress-autoptimize/CVE-2021-24332.yaml": "226a49c0d47b931bd4e86d7974b54c541a0fb349b86a73cd2a56679a9657064c",
   "wordpress-autoptimize/CVE-2021-24376.yaml": "e6c1618a2ebe1def60098104153db147ebbe8f03303e001612918be797b67dcf",
