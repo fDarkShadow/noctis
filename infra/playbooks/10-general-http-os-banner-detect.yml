@@ -1,0 +1,10 @@
+---
+- name: "http-os-banner-detect — operating system detection from the HTTP banner"
+  hosts: http_os_banner_detect
+  gather_facts: false
+  vars:
+    cve_id: "http-os-banner-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-os-banner-detect.yaml"
+  roles:
+    - common_docker

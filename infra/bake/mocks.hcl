@@ -1345,6 +1345,7 @@ group "default" {
     "http-client-cert-required-mock",
     "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
+    "http-os-banner-detect-mock",
     "http-page-version-mock",
     "http-php-backup-files-mock",
     "http-proxy-detect-mock",
@@ -16127,6 +16128,15 @@ target "http-cookie-secure-attribute-mock" {
   context    = "../docker/http-cookie-secure-attribute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-cookie-secure-attribute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-os-banner-detect-mock" {
+  name       = "http-os-banner-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-os-banner-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-os-banner-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
