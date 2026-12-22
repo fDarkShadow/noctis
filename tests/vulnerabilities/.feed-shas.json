@@ -2840,7 +2840,7 @@
   "helpdesk/helpdesk-knowledgebase-searchvalue-xss.yaml": "5940fe2ee0d58fb474b06f431257d5b71c798c55f3c2b6fa0cb75692b976ea6e",
   "helpdezk/helpdezk-logo-upload-exposure.yaml": "7b5b4b6b2bfa520fe90632a18c8eca09bf5a04afd370c0a3845cf52d15839c43",
   "herberlin-bremsserver/herberlin-bremsserver-traversal.yaml": "587559c9f3de0d1be57270dfe38e3b0a1357f62e6d3f6f32e844258c2988f4cc",
-  "hermes-webui/CVE-2026-55196.yaml": "539f380ad5e33accde9e9852e027853bf3db73d210d6574e25b68b6a27cec716",
+  "hermes-webui/CVE-2026-55196.yaml": "e118cf0d138f53da1f271037a0d5f46d1e93d9be8dbba209a8b421a1819cf50b",
   "hero-framework/hero-framework-login-username-xss.yaml": "f6b9509f19f707ac82b209c23cab66998bebf90c7ba339df7369300ab9057a1e",
   "hesk/CVE-2011-5287.yaml": "3addc42492d967cf988d47ba7c00816fb1988f4036b496fd1c467d18629ec8fa",
   "hestiacp/CVE-2026-43633.yaml": "501e1abef1c278d5ea973b94c425c1515b4c42bc4a9a8c42390a2bb703172a6d",
