@@ -658,6 +658,7 @@ group "default" {
     "cradlepoint-detect-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "crawl4ai-mock",
     "crawltrack-mock",
     "cre-loaded-mock",
     "creasito-mock",
@@ -1253,6 +1254,7 @@ group "default" {
     "gradio-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-gxp-2329-mock",
     "grandstream-gxp-http-detect-mock",
     "grandstream-gxp-mock",
     "grandstream-telnet-mock",
@@ -2029,6 +2031,7 @@ group "default" {
     "microsoft-lync-detect-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
+    "midi-synth-mock",
     "miele-pst10-mock",
     "mikrotik-routeros-http-detect-mock",
     "mikrotik-winbox-detect-mock",
@@ -4045,6 +4048,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
+    "wpvivid-1357-mock",
     "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
@@ -10070,6 +10074,15 @@ target "craftcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crawl4ai-mock" {
+  name       = "crawl4ai-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crawl4ai-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crawl4ai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crawltrack-mock" {
   name       = "crawltrack-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15380,6 +15393,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandstream-gxp-2329-mock" {
+  name       = "grandstream-gxp-2329-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-gxp-2329-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-gxp-2329-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "grandstream-gxp-http-detect-mock" {
@@ -22305,6 +22327,15 @@ target "microsoft-ssrs-mock" {
   context    = "../docker/microsoft-ssrs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-ssrs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "midi-synth-mock" {
+  name       = "midi-synth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/midi-synth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/midi-synth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40308,6 +40339,15 @@ target "wptouch-redirect-mock" {
   context    = "../docker/wptouch-redirect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wptouch-redirect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpvivid-1357-mock" {
+  name       = "wpvivid-1357-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpvivid-1357-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpvivid-1357-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
