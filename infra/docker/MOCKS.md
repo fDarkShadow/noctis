@@ -322,6 +322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alerta-mock
+- alerta/CVE-2026-156577
+
 ## alienform-mock
 - alienform/CVE-2002-0934
 
