@@ -790,6 +790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avm-fritzbox-web-detect-mock
 - fritzbox/avm-fritzbox-web-detect
 
+## avms-39111-mock
+- apartment-visitors-management-system/CVE-2026-39111
+
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 
@@ -8483,6 +8486,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718
 - wordpress-duplicate-page/CVE-2021-24681
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-easy-fancybox/CVE-2019-16524
@@ -13850,6 +13854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-xchange-server-detect-mock
 - open-xchange/open-xchange-server-detect
 
+## openaev-24467-mock
+- openaev/CVE-2026-24467
+
 ## openbb-board-fid-xss-mock
 - openbb/openbb-board-fid-xss
 
@@ -17867,6 +17874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
+
+## vvveb-39918-mock
+- vvveb/CVE-2026-39918
 
 ## vwebserver-mock
 - vwebserver/asp-php-source-space-disclosure
