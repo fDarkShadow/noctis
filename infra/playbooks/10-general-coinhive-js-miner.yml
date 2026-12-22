@@ -1,0 +1,10 @@
+---
+- name: "coinhive-js-miner — Coinhive miner embedded in crawled pages"
+  hosts: coinhive_js_miner
+  gather_facts: false
+  vars:
+    cve_id: "coinhive-js-miner"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/coinhive-js-miner.yaml"
+  roles:
+    - common_docker
