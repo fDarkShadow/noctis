@@ -248,6 +248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agentchat-36719-mock
+- agentchat/CVE-2026-36719
+
 ## agentflow-mock
 - agentflow/CVE-2026-2095
 
@@ -8937,6 +8940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-quiz-master-next/CVE-2020-35949
 - wordpress-quiz-master-next/CVE-2020-35951
 - wordpress-real-time-find-and-replace/CVE-2020-13641
+- wordpress-recover-exit/CVE-2026-9662
 - wordpress-redux-framework/CVE-2021-38312
 - wordpress-redux-framework/CVE-2021-38314
 - wordpress-related-youtube-videos/CVE-2019-5980
@@ -19329,6 +19333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xstore-3326-mock
+- wordpress-xstore/CVE-2026-3326
 
 ## xtel-detect-mock
 - xtel/xtel-detect
