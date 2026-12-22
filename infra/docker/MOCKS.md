@@ -689,6 +689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astium-mock
 - astium/CVE-2013-10043
 
+## astroid-21628-mock
+- astroid-framework/CVE-2026-21628
+
 ## astrospaces-mock
 - astrospaces/CVE-2008-4642
 
@@ -790,6 +793,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
+
+## avideo-mock
+- avideo/CVE-2026-28501
+- avideo/CVE-2026-33292
+- avideo/CVE-2026-33352
+- avideo/CVE-2026-33479
+- avideo/CVE-2026-33485
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -8530,6 +8540,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
 - wordpress-duplicate-page/CVE-2021-24681
 - wordpress-duplicate-wp-page-post/CVE-2022-2152
 - wordpress-easy-fancybox/CVE-2019-16524
@@ -10926,6 +10937,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-mock
 - langflow/CVE-2025-3248
+- langflow/CVE-2026-21445
+- langflow/CVE-2026-33017
 
 ## lanproxy-mock
 - lanproxy/CVE-2021-3019
@@ -13205,6 +13218,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## n8n-mock
 - n8n/CVE-2025-68613
+- n8n/CVE-2026-21858
+- n8n/CVE-2026-25055
 
 ## nagios-1523-mock
 - nagios/CVE-2011-1523
@@ -14449,6 +14464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
 
+## parse-server-30941-mock
+- parse-server/CVE-2026-30941
+
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
 
@@ -15120,6 +15138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plain-http-on-tls-mock
 - general/plain-http-on-tls-port
+
+## plane-30244-mock
+- plane/CVE-2026-30244
 
 ## planet-ip-camera-mock
 - planet/planet-ip-camera-default-credentials
@@ -19209,6 +19230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xibo-mock
 - xibo/CVE-2013-5979
+
+## xikestor-25070-mock
+- xikestor-sks8310/CVE-2026-25070
 
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245

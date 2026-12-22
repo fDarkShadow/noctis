@@ -223,6 +223,7 @@ group "default" {
     "asterisk-2536-mock",
     "asterisk-guest-mock",
     "astium-mock",
+    "astroid-21628-mock",
     "astrospaces-mock",
     "asus-1437-mock",
     "asus-4497-mock",
@@ -255,6 +256,7 @@ group "default" {
     "avenger-news-system-mock",
     "aventail-asap-mock",
     "aviatrix-mock",
+    "avideo-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
     "avm-fritzbox-web-detect-mock",
@@ -2556,6 +2558,7 @@ group "default" {
     "papercut-mock",
     "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
+    "parse-server-30941-mock",
     "parsp-phpinfo-mock",
     "particle-wiki-mock",
     "passwiki-mock",
@@ -2775,6 +2778,7 @@ group "default" {
     "pixie-cms-mock",
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
+    "plane-30244-mock",
     "planet-ip-camera-mock",
     "planex-csw50hd-detect-mock",
     "planex-mock",
@@ -4081,6 +4085,7 @@ group "default" {
     "xerver-mock",
     "xhp-cms-mock",
     "xibo-mock",
+    "xikestor-25070-mock",
     "xiongmai-dvr-mock",
     "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
@@ -6175,6 +6180,15 @@ target "astium-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "astroid-21628-mock" {
+  name       = "astroid-21628-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/astroid-21628-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/astroid-21628-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "astrospaces-mock" {
   name       = "astrospaces-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6459,6 +6473,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avideo-mock" {
+  name       = "avideo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avideo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avideo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27007,6 +27030,15 @@ target "parasite-mothership-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "parse-server-30941-mock" {
+  name       = "parse-server-30941-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parse-server-30941-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parse-server-30941-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "parsp-phpinfo-mock" {
   name       = "parsp-phpinfo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28967,6 +28999,15 @@ target "plain-http-on-tls-mock" {
   context    = "../docker/plain-http-on-tls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plain-http-on-tls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plane-30244-mock" {
+  name       = "plane-30244-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plane-30244-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plane-30244-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40626,6 +40667,15 @@ target "xibo-mock" {
   context    = "../docker/xibo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xibo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xikestor-25070-mock" {
+  name       = "xikestor-25070-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xikestor-25070-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xikestor-25070-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

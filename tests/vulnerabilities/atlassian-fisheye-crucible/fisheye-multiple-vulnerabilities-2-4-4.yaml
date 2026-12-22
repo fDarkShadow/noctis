@@ -17,7 +17,7 @@ confidence_base: 0.30
 tags: [fisheye, atlassian, xss, http, version-check]
 services: [http, https]
 author: noctis
-version: "1.0.0"
+version: "1.0.1"
 references:
   - "https://www.securityfocus.com/bid/45776"
 
@@ -96,7 +96,7 @@ steps:
       let v = "";
       if gate.ok && ctl.status > 0 && !(type_of(ctl.body) == "string" && ereg("<h3>Administration log in to FishEye", ctl.body)) {
       if v == "" && r.status == 200 && type_of(r.body) == "string" {
-        let m = eregmatch("\\(Version:([0-9]+(?:\\.[0-9]+)+)", r.body);
+        let m = eregmatch("\\(Version:\\s*([0-9]+(?:\\.[0-9]+)+)", r.body);
         if type_of(m) == "array" && m.len() >= 2 { v = m[1]; }
       }
       }
