@@ -1,0 +1,10 @@
+---
+- name: "shadowbox-lfi — Joomla Shadowbox plugin play file inclusion"
+  hosts: shadowbox_lfi
+  gather_facts: false
+  vars:
+    cve_id: "shadowbox-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-shadowbox/shadowbox-lfi.yaml"
+  roles:
+    - common_docker

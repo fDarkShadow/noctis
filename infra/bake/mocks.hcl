@@ -1660,6 +1660,7 @@ group "default" {
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
+    "joomla-shadowbox-mock",
     "joomla-simple-photo-gallery-mock",
     "joomla-simplephotogallery-mock",
     "joomla-smartformer-mock",
@@ -18931,6 +18932,15 @@ target "joomla-session-rce-mock" {
   context    = "../docker/joomla-session-rce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-session-rce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-shadowbox-mock" {
+  name       = "joomla-shadowbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-shadowbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-shadowbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
