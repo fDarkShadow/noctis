@@ -1172,6 +1172,7 @@ group "default" {
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
+    "fuxa-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
     "fxc-router-detect-mock",
@@ -3864,6 +3865,7 @@ group "default" {
     "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
+    "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
@@ -14638,6 +14640,15 @@ target "fusion-sbx-mock" {
   context    = "../docker/fusion-sbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fusion-sbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fuxa-mock" {
+  name       = "fuxa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuxa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuxa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38664,6 +38675,15 @@ target "wordpress-inline-gallery-browser-do-xss-mock" {
   context    = "../docker/wordpress-inline-gallery-browser-do-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-inline-gallery-browser-do-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ipaymu-mock" {
+  name       = "wordpress-ipaymu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ipaymu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ipaymu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

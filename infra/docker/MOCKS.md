@@ -4095,6 +4095,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
 
+## fuxa-mock
+- fuxa/CVE-2026-25893
+- fuxa/CVE-2026-25894
+- fuxa/CVE-2026-25895
+- fuxa/CVE-2026-25938
+
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
@@ -18546,6 +18552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
+
+## wordpress-ipaymu-mock
+- wordpress-ipaymu-for-woocommerce/CVE-2026-0656
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
