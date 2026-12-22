@@ -9279,6 +9279,7 @@
   "wikiwebhelp/CVE-2010-4970.yaml": "a909c826e020ac32f81339a4ef5df0bd86224926be67899b332a449573bc4de3",
   "wikiwebhelp/wikiwebhelp-links-configpath-file-inclusion.yaml": "7ed5efe6e71d8812f82455990947c58d8143e4d3b413569380b1bdee0e9bc889",
   "wikiwebhelp/wikiwebhelp-revert-rev-xss.yaml": "0ec0c0ea0d7f326b5f19a17a5c3de4b48fcdaa04a278ffd5214084dbfb4306ea",
+  "wikiwebhelp/wikiwebhelp-uploadimage-file-upload.yaml": "3cd1ed86d558bb365085bebe9e931cdf13ded2d5d653e0bdd4ba3f4fdce6a087",
   "wikkawiki/CVE-2013-5586.yaml": "967fc676e0e1667a2f798cdbc6f3c7b972d697b943b3439731efb4863d5bdb94",
   "wikyblog/CVE-2010-0754.yaml": "4b460ad4fa7ed1965a5c54247970ea059b79bf06fb121ca2e0013f1064d18aa4",
   "wikyblog/wikyblog-detect.yaml": "ecf84155083a1b2568f15270f74a2f2ad0d585ad85c593bf7fc6084cf8ed33b0",

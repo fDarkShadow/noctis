@@ -18122,6 +18122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikiwebhelp-revert-xss-mock
 - wikiwebhelp/wikiwebhelp-revert-rev-xss
 
+## wikiwebhelp-upload-mock
+- wikiwebhelp/wikiwebhelp-uploadimage-file-upload
+
 ## wikkawiki-5586-mock
 - wikkawiki/CVE-2013-5586
 
