@@ -2645,6 +2645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-web-service-detect-mock
 - dahua/dahua-web-service-detect
 
+## dalfox-45088-mock
+- dalfox/CVE-2026-45088
+
 ## dalim-es-password-jsp-mock
 - dalim-es/dalim-es-password-jsp-file-read
 
@@ -15192,6 +15195,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
+
+## pialert-44888-mock
+- pialert/CVE-2026-44888
 
 ## pialert-mock
 - pialert/CVE-2026-44887

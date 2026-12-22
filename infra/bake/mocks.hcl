@@ -723,6 +723,7 @@ group "default" {
     "dahua-default-creds-mock",
     "dahua-mock",
     "dahua-web-service-detect-mock",
+    "dalfox-45088-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dameware-mini-remote-control-os-disclosure-mock",
@@ -2788,6 +2789,7 @@ group "default" {
     "phreebooks-soap-db-lfi-mock",
     "phreedom-erp-mock",
     "phux-download-manager-mock",
+    "pialert-44888-mock",
     "pialert-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
@@ -10694,6 +10696,15 @@ target "dahua-web-service-detect-mock" {
   context    = "../docker/dahua-web-service-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-web-service-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dalfox-45088-mock" {
+  name       = "dalfox-45088-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dalfox-45088-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dalfox-45088-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29132,6 +29143,15 @@ target "phux-download-manager-mock" {
   context    = "../docker/phux-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phux-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pialert-44888-mock" {
+  name       = "pialert-44888-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pialert-44888-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pialert-44888-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
