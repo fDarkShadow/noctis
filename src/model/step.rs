@@ -45,6 +45,10 @@ pub struct Step {
     /// prior knowledge over cleartext. `http_request` only.
     #[serde(default)]
     pub http_version: Option<String>,
+    /// `http_crawl` only: keep the page bodies (`crawl.pages[].body`) in the stored
+    /// result. Off by default: bodies weigh up to 2 MiB, copied into every expression.
+    #[serde(default)]
+    pub bodies: bool,
 
     // ── TCP / SSH ─────────────────────────────────────────────────────────
     // String pour permettre les templates : port: "{{port}}"

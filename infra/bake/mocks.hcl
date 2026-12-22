@@ -3647,6 +3647,7 @@ group "default" {
     "wd-sharespace-config-mock",
     "wd-sharespace-web-detect-mock",
     "web-at-all-404-url-xss-mock",
+    "web-crawl-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -36661,6 +36662,15 @@ target "web-at-all-404-url-xss-mock" {
   context    = "../docker/web-at-all-404-url-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-at-all-404-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-crawl-mock" {
+  name       = "web-crawl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-crawl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-crawl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

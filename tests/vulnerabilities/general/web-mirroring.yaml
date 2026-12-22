@@ -1,0 +1,77 @@
+# Web site mirroring: crawls the site and reports the CGI scripts / forms it uses
+# (issue #5701, crawler #7253). Ported from OpenVAS/Greenbone NVT webmirror.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.10662, GPL-2.0-only): the NVT mirrors up to 200 pages
+# from "/" and records the CGIs, directories and password-protected areas it meets.
+uid: 325c7faf-0e28-4a49-a18f-0d67c8b55849
+name: "Web site crawl: CGI scripts and forms in use"
+description: >-
+  Crawls the web site from its start page (plus the paths named by robots.txt and
+  sitemap.xml) with GET requests only, following links, frames and redirects on the
+  same host and port, within the scan's crawl limits. Reports the server-side
+  scripts that take parameters (links with a query string and HTML forms, with
+  their method and field names) and the directories that answer 401 or 403. The
+  list is informational: it shows the attack surface that the generic web
+  application checks test, and confirms that the crawl reached the application.
+category: exposure
+cves: []
+severity: info
+confidence_base: 0.30
+tags: [http, crawler, informational, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5701
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    store_as: crawl
+
+  - id: summarize
+    action: script
+    code: |
+      let cgis = "";
+      let n = 0;
+      for e in crawl.endpoints {
+        if n < 50 {
+          let names = e.params.keys();
+          names.sort();
+          let list = "";
+          for x in names {
+            if list != "" { list += ", "; }
+            list += x;
+          }
+          cgis += e.method + " " + e.path + " (" + list + ")\n";
+        }
+        n += 1;
+      }
+      let locked = "";
+      for d in crawl.dirs {
+        if type_of(d.status) == "i64" && (d.status == 401 || d.status == 403) {
+          locked += d.path + " (" + d.status + ")\n";
+        }
+      }
+      if locked == "" { locked = "none\n"; }
+      #{ count: n, cgis: cgis, locked: locked, pages: crawl.pages.len() }
+    store_as: mirror
+
+  - id: report
+    action: match
+    condition: "mirror.count > 0"
+    source: mirror.cgis
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Web site uses CGI scripts / forms with parameters"
+        description: >-
+          The crawl found server-side scripts that take parameters, through links
+          with a query string or HTML forms. Each one is an entry point that the
+          generic web application checks (injection, file read) can test.
+        remediation: >-
+          Review the listed scripts and forms: remove the ones that are not needed,
+          and make sure every parameter is validated server-side.
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Crawled {{mirror.pages}} pages; {{mirror.count}} script(s) with parameters (first 50):\n{{mirror.cgis}}Directories answering 401/403:\n{{mirror.locked}}"

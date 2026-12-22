@@ -17856,6 +17856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
+## web-crawl-mock
+- general/web-mirroring
+
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
 
