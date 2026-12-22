@@ -442,6 +442,8 @@ resp.state     string          ← "open" | "closed" | "filtered"
 resp.flags     string | null
 resp.src_port  int
 resp.options_hex string | null ← TCP options of the reply as hex (null when no reply), e.g. "020405b40101040201030305"
+resp.ip_id     int | null      ← IP identification number of the reply's IP header (null when no reply)
+resp.ttl       int | null      ← IP TTL of the reply
 ```
 `window: <u16>` on the step sets the SYN's TCP window (default 64240); the SYN carries no options.
 
