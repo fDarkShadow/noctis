@@ -8702,6 +8702,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-modern-events-calendar-lite/CVE-2023-4021
 - wordpress-multi-step-form/CVE-2018-14430
 - wordpress-multi-step-form/CVE-2018-14846
+- wordpress-mw-wp-form/CVE-2026-4347
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-newsletter/CVE-2020-35933
 - wordpress-newsletter/CVE-2022-1756
@@ -11665,6 +11666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
+
+## mlflow-0545-mock
+- mlflow/CVE-2026-0545
 
 ## mnogosearch-mock
 - mnogosearch/search-cgi-template-include
@@ -16447,6 +16451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## sonarr-30976-mock
+- sonarr/CVE-2026-30976
+
 ## sonexis-backup-mock
 - sonexis/sonexis-conferencemanager-backup-settings-exposure
 
@@ -16935,6 +16942,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tautulli/CVE-2018-21031
 
 ## tautulli-mock
+- tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
 
 ## tbk-dvr-mock
