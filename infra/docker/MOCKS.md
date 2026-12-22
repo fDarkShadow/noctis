@@ -5860,6 +5860,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-7106
 - cacti/CVE-2020-7237
 - cacti/CVE-2020-8813
+- catdv/CVE-2026-156441
 - chamilo/CVE-2020-23126
 - chamilo/CVE-2021-32925
 - chamilo/CVE-2021-34187
