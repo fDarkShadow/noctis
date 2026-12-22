@@ -1083,6 +1083,7 @@ group "default" {
     "f5-bigiq-detect-mock",
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
+    "f5-tts-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
     "famd-mock",
@@ -2550,6 +2551,7 @@ group "default" {
     "osticket-setup-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
+    "otrs-48188-mock",
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
     "ourwebftp-xss-mock",
@@ -2810,6 +2812,7 @@ group "default" {
     "piwigo-2014-9115-mock",
     "piwigo-mock",
     "piwik-backdoor-mock",
+    "pixa-bank-mock",
     "pixie-cms-mock",
     "pjl-printer-detect-mock",
     "plain-http-on-tls-mock",
@@ -13917,6 +13920,15 @@ target "f5-linerate-detection-mock" {
   context    = "../docker/f5-linerate-detection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-linerate-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f5-tts-mock" {
+  name       = "f5-tts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f5-tts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f5-tts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27011,6 +27023,15 @@ target "otrs-3894-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "otrs-48188-mock" {
+  name       = "otrs-48188-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-48188-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-48188-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "otrs-default-credentials-mock" {
   name       = "otrs-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29338,6 +29359,15 @@ target "piwik-backdoor-mock" {
   context    = "../docker/piwik-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/piwik-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pixa-bank-mock" {
+  name       = "pixa-bank-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pixa-bank-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pixa-bank-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
