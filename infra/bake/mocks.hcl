@@ -2354,6 +2354,7 @@ group "default" {
     "oneorzero-0886-mock",
     "oneorzero-51549-mock",
     "oneorzero-mock",
+    "oneuptime-mock",
     "online-grades-mock",
     "op5-monitor-mock",
     "opac-kpwinsql-detect-mock",
@@ -3788,6 +3789,7 @@ group "default" {
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
+    "wisp-mock",
     "wodwebserver-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
@@ -4131,6 +4133,7 @@ group "default" {
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
+    "zitadel-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zksoftware-webserver-mock",
     "zml-cgi-mock",
@@ -25161,6 +25164,15 @@ target "oneorzero-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oneuptime-mock" {
+  name       = "oneuptime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oneuptime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oneuptime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "online-grades-mock" {
   name       = "online-grades-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37960,6 +37972,15 @@ target "wiser-sip-backup-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wisp-mock" {
+  name       = "wisp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wodwebserver-mock" {
   name       = "wodwebserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41036,6 +41057,15 @@ target "ziproxy-mock" {
   context    = "../docker/ziproxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ziproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zitadel-mock" {
+  name       = "zitadel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zitadel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zitadel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

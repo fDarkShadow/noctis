@@ -8971,6 +8971,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
+- wordpress-tutor-pro/CVE-2026-0953
 - wordpress-two-factor-authentication/CVE-2018-20231
 - wordpress-uk-cookie-consent/CVE-2018-10310
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
@@ -13813,6 +13814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
 
+## oneuptime-mock
+- oneuptime/CVE-2026-30958
+
 ## online-grades-mock
 - online-grades/CVE-2009-2037
 
@@ -18312,6 +18316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wiser-sip-backup-mock
 - wiser-sip/wiser-sip-backup-disclosure
 
+## wisp-mock
+- wisp/CVE-2026-28807
+
 ## wodwebserver-mock
 - wodwebserver/wodwebserver-dir-traversal
 
@@ -19354,6 +19361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
+
+## zitadel-mock
+- zitadel/CVE-2026-32130
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
