@@ -11,10 +11,12 @@
 # Detection, in order:
 #   1. A baseline connection must succeed (otherwise nothing is sent).
 #   2. The overflow frame is sent.
-#   3. The port is probed three times (2 s, 5 s and 10 s after the frame). The service is reported
+#   3. The port is probed three times, roughly 2 s, 5 s and 10 s after the frame (the send waits up to
+#      3 s for a reply, so each probe is a few seconds later than that when the peer stays silent). The service is reported
 #      only when all three connections are refused or time out.
 # The three delayed probes rule out a busy listener or a one-off network loss; a service that
-# restarts by itself within 2 s is not reported.
+# restarts by itself within a couple of seconds is not reported. Port 8800 is also used by other
+# software: the frame is only sent where the scan request opted in to destructive tests.
 #
 # Ported from OpenVAS/Greenbone NVT 2011/gb_sunway_force_control_mult_vuln.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.802529, GPL-2.0-only). The NVT pins port 8800 and re-connects once,
@@ -27,7 +29,7 @@ description: |
 
   This check is destructive, because a vulnerable service is stopped: it is skipped unless the scan
   request sets allow_destructive. It first opens a connection to prove the port accepts them, sends
-  that request, then tries to connect again 2, 5 and 10 seconds later. The finding is reported only
+  that request, then tries to connect again about 2, 5 and 10 seconds later. The finding is reported only
   when all three connection attempts fail, which shows the service no longer runs. An operator has
   to restart it.
 cves: []
@@ -150,4 +152,4 @@ steps:
         remediation: "Install the vendor fix for Sunway ForceControl 6.1 and restart the NetServer service, which is down until an operator restarts it."
         confidence_delta: 0.40
         qod: 70
-        evidence: "TCP {{port}}: connection accepted before the request, three connections refused 2 s, 5 s and 10 s after it"
+        evidence: "TCP {{port}}: connection accepted before the request, three later connections refused (about 2 s, 5 s and 10 s after it)"
