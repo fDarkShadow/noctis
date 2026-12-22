@@ -2223,6 +2223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cobalt-web-admin-mock
 - sun-cobalt/cobalt-web-admin-detect
 
+## code100x-8890-mock
+- code100x/CVE-2026-8890
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
@@ -14999,6 +15002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
+
+## phpmyfaq-35675-mock
+- phpmyfaq/CVE-2026-35675
 
 ## phpmyfaq-index-xss-mock
 - phpmyfaq/phpmyfaq-index-xss
