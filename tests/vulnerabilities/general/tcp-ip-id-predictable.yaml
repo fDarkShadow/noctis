@@ -1,0 +1,160 @@
+# Predictable IP identification numbers (no CVE)
+#
+# Six bare TCP SYNs are sent to the same open port and the IP identification
+# (IP ID) field of each SYN-ACK is read from the reply's IP header (tcp_syn `ip_id`).
+# A host whose IDs follow a regular step (n, n+m, n+2m ...) leaks its traffic
+# pattern and lets an attacker predict the next value. A reply whose ID is 0 is
+# ignored (modern stacks set 0 on packets with DF); at least four non-zero IDs are
+# required before the verdict (a deviation from the plugin, which also reports on
+# two answers: fewer samples cannot tell a step from chance).
+#
+# Verdict (as the plugin): with a = first non-zero ID and m = |second - a|, every
+# later ID must satisfy |id - a| % m == 0 (m == 0: all IDs equal).
+#
+# Needs the raw-socket tcp_syn probe (CAP_NET_RAW in the scanner); without it the
+# step reports state "unprivileged" and the feed stays silent. Not exercised in CI
+# (raw replies with chosen IP IDs cannot come from a Docker mock without extra
+# capabilities); the reply parsing is unit-tested in src/checks/synscan.rs and the
+# verdict was run against a raw-socket responder (incrementing / random / zero IDs).
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/relative_field_vulnerability.nasl (GPL-2.0-only).
+uid: 712dd056-41f5-4307-95e0-08c4e91395d5
+name: "Predictable IP identification numbers"
+description: |
+  Sends six TCP SYN packets to an open port and reads the IP identification field of each SYN-ACK.
+  The host is reported when the non-zero identification numbers advance by a constant step
+  (or repeat), which makes the next value predictable and exposes traffic patterns of the host.
+  Nothing but bare SYNs is sent and no connection is completed.
+cves: []
+severity: low
+cvss: 2.6
+category: hardening
+confidence_base: 0.40
+tags: [ip-id, tcp-syn, fingerprint, information-disclosure]
+services: [http, https, ssh]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc6864"
+
+steps:
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {state: "", ip_id: 0}
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {state: "", ip_id: 0}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {state: "", ip_id: 0}
+
+  - id: init-p3
+    action: set_var
+    var_name: p3
+    var_value: {state: "", ip_id: 0}
+
+  - id: init-p4
+    action: set_var
+    var_name: p4
+    var_value: {state: "", ip_id: 0}
+
+  - id: init-p5
+    action: set_var
+    var_name: p5
+    var_value: {state: "", ip_id: 0}
+
+  - id: syn-0
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    store_as: p0
+
+  - id: syn-1
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    condition: "p0.state == \"open\""
+    store_as: p1
+
+  - id: syn-2
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    condition: "p0.state == \"open\""
+    store_as: p2
+
+  - id: syn-3
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    condition: "p0.state == \"open\""
+    store_as: p3
+
+  - id: syn-4
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    condition: "p0.state == \"open\""
+    store_as: p4
+
+  - id: syn-5
+    action: tcp_syn
+    port: "{{port}}"
+    timeout_secs: 3
+    condition: "p0.state == \"open\""
+    store_as: p5
+
+  - id: verdict
+    action: script
+    store_as: v
+    condition: "p0.state == \"open\""
+    code: |
+      let all = [
+        p0.ip_id,
+        p1.ip_id,
+        p2.ip_id,
+        p3.ip_id,
+        p4.ip_id,
+        p5.ip_id
+      ];
+      let ids = [];
+      for x in all {
+        if type_of(x) == "i64" && x != 0 { ids.push(x); }
+      }
+      let ok = false;
+      let steps = "";
+      if ids.len() >= 4 {
+        let a = ids[0];
+        let m = if ids[1] > a { ids[1] - a } else { a - ids[1] };
+        ok = true;
+        for i in 2..ids.len() {
+          let k = if ids[i] > a { ids[i] - a } else { a - ids[i] };
+          if m == 0 {
+            if k != 0 { ok = false; }
+          } else if k % m != 0 {
+            ok = false;
+          }
+        }
+        steps = ids.map(|x| x.to_string()).reduce(|sum, v| if sum == () { v } else { sum + " " + v });
+      }
+      #{ ok: ok, ids: steps, n: ids.len() }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Predictable IP identification numbers"
+        description: "The SYN-ACK replies of the host carry IP identification numbers that advance by a constant step, so the next value can be predicted and the host's traffic pattern inferred."
+        remediation: "Use random or per-flow IP identification numbers (for example the operating system's randomised IP ID setting), or set the DF bit so the field is unused (RFC 6864)."
+        confidence_delta: 0.30
+        qod: 70
+        evidence: "IP IDs of {{v.n}} successive SYN-ACKs on TCP {{port}}: {{v.ids}}"
+      stop: true
