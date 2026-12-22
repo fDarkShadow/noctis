@@ -83,6 +83,7 @@ group "default" {
     "agentchat-36719-mock",
     "agentflow-mock",
     "agora-mock",
+    "ai-goofish-monitor-mock",
     "aihs-mock",
     "aiocp-mock",
     "airflow-13927-mock",
@@ -251,6 +252,7 @@ group "default" {
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
+    "automad-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
     "avada-builder-6279-mock",
@@ -4123,6 +4125,7 @@ group "default" {
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
+    "xiaomusic-mock",
     "xibo-mock",
     "xikestor-25070-mock",
     "xiongmai-dvr-mock",
@@ -4969,6 +4972,15 @@ target "agora-mock" {
   context    = "../docker/agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ai-goofish-monitor-mock" {
+  name       = "ai-goofish-monitor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ai-goofish-monitor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ai-goofish-monitor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6468,6 +6480,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "automad-mock" {
+  name       = "automad-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/automad-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/automad-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41048,6 +41069,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xiaomusic-mock" {
+  name       = "xiaomusic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xiaomusic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xiaomusic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
