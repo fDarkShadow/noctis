@@ -1,0 +1,120 @@
+# Talentsoft Web+ — version disclosure through the ?about page of the Web+ CGI
+#
+# The Web+ CGI (webplus / webplus.exe) answers the "about" query with a page that names the product and prints its
+# version, compile numbers, operating system, licensee, and the IP address and domain name of the web server. The CGI
+# has a known file-disclosure weakness in Web+ 4.x (March 1999 and probably earlier), so the exposed version tells an
+# attacker which release is installed.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests), under the web root and the usual CGI folders, for both
+# webplus and webplus.exe:
+#   1. GET <dir>/<file>?about must answer 200 with the "TalentSoft Web+" product page and a "Web+ Server Version" line.
+#   2. Control: the same query on a random path of the same folder must NOT return that page, so servers that answer
+#      every URL with the marker are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/webplus_version.nasl (OID 1.3.6.1.4.1.25623.1.0.10373, GPL-2.0-only).
+# Improvements over the NVT: random-path control request, and the finding needs the server-version line, not only the
+# product name.
+uid: 5b0d8f3e-2c7a-4a1e-9d64-3f7e1c8b0a52
+name: "Talentsoft Web+ version disclosure through the about page"
+description: |
+  Detects a Talentsoft Web+ CGI that discloses its version and configuration to anonymous visitors.
+
+  The test requests webplus and webplus.exe with the query "about" under the web root and the usual CGI folders
+  (/cgi-bin, /scripts, /cgi-win) and reports the exposure when the reply is the Web+ product page carrying a "Web+
+  Server Version" line. The page also lists the compile numbers, the operating system, the licensee and the IP address
+  and domain name of the server, which the finding quotes. A control request sends the same query to a random path of
+  the same folder; a server that returns the Web+ page for it as well is only echoing a fixed page and is not
+  reported. Nothing is stored on the target.
+cves: []
+severity: low
+category: exposure
+cvss: 3.3
+confidence_base: 0.30
+tags: [webplus, talentsoft, information-disclosure, version-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "noctis" + rand_hex(8) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - /webplus
+        - /webplus.exe
+        - /cgi-bin/webplus
+        - /cgi-bin/webplus.exe
+        - /scripts/webplus
+        - /scripts/webplus.exe
+        - /cgi-win/webplus
+        - /cgi-win/webplus.exe
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false, version: "", detail: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item}}?about"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{sc.ctl}}?about"
+    port: "{{port}}"
+    condition: 'type_of(resp.body) == "string" && resp.status == 200 && stridx(resp.body, "TalentSoft Web") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = type_of(resp.body) == "string" && resp.status == 200 && stridx(resp.body, "TalentSoft Web") >= 0;
+      let sv = if ok { eregmatch("Web\\+ Server Version[^\r\n]*", resp.body) } else { [] };
+      let line = if sv.len() > 0 { ereg_replace("<[^>]*>", "", sv[0]) } else { "" };
+      let det = "";
+      if ok {
+        for tag in ["Web\\+ Server Compile Number", "Web\\+ Client Compile Number", "Operating System", "Release Date", "Web Server IP Address", "Web Server Domain Name"] {
+          let m = eregmatch(tag + "[^\r\n]*", resp.body);
+          if m.len() > 0 { det += ereg_replace("(<[^>]*>|&nbsp;)", "", m[0]) + "; "; }
+        }
+      }
+      let ctl_ok = type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, "TalentSoft Web") < 0;
+      #{ ok: ok && line != "" && ctl_ok, version: line, detail: det }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Talentsoft Web+ version disclosure through the about page"
+        description: "The Web+ CGI at {{item}} answered the about query with its product page, which prints the installed version and configuration details (compile numbers, operating system, licensee, server IP address and domain name). A request to a random path of the same folder did not return the page. Web+ 4.x releases have a known file-disclosure weakness, so the exposed version tells an attacker which release is installed."
+        remediation: "Restrict access to the Web+ CGI to the application's own pages, block the about query at the web server or firewall, or replace Web+, which is no longer maintained."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item}}?about returned the Web+ page: {{v.version}}; {{v.detail}}"
+      stop: true
