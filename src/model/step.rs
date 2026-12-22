@@ -175,6 +175,11 @@ fn default_oob_timeout() -> u64 {
 pub struct LoopConfig {
     #[serde(default)]
     pub over: Option<Vec<serde_json::Value>>,
+    /// Rhai code evaluated against the test's variables when the loop starts; its value
+    /// (an array) is the list to iterate. Lets a feed loop over a stored result, e.g.
+    /// `crawl.endpoints.filter(|e| e.params.len() > 0)`. Never `{{…}}`-interpolated.
+    #[serde(default)]
+    pub over_expr: Option<String>,
     #[serde(default)]
     pub count: Option<u64>,
     pub var: String,

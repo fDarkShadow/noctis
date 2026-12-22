@@ -310,6 +310,10 @@
           "type": "array",
           "description": "List of values; the step runs once per element."
         },
+        "over_expr": {
+          "type": "string",
+          "description": "Exactly one of over / over_expr / count (task feeds-check). Rhai code evaluated when the loop starts; its value (an array, or () for none) is the list to iterate, e.g. a stored result: \"crawl.endpoints.filter(|e| e.params.len() > 0)\". Never {{var}}-interpolated. Capped at 10000 items."
+        },
         "count": {
           "type": "integer",
           "minimum": 1,
