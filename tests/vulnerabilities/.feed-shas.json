@@ -9381,6 +9381,7 @@
   "wordpress-bold-page-builder/CVE-2021-24579.yaml": "93242d9a37599ece906d164600d94cde991c0c28fd235a234a7884d68dffb717",
   "wordpress-bold-page-builder/CVE-2022-2089.yaml": "714168508ff21dd90fb7793c9a5b420f625d8e75ef3ad5c39570afdd18b4fd3a",
   "wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss.yaml": "778b9b073cf24111f20da2863f48f2f322fe4a9e50259f945ccf866a237f0396",
+  "wordpress-bp-profile-search/CVE-2026-6436.yaml": "767de0e7a2c7d2d06ef54bfb1ec354d2f2805a08204cf4610119948520094a07",
   "wordpress-breeze/CVE-2022-29444.yaml": "75b93d3080ef052a7e1b3881df53286637365ea98449d48d0ae1c54e81884aef",
   "wordpress-broken-link-checker/CVE-2015-5057.yaml": "a09eb72748583ba94df6bf2df1976cebfb91ee31e20976a26e01dbf29ec08c6e",
   "wordpress-broken-link-checker/CVE-2019-16521.yaml": "ed00e4d68e45bc9a43e9de050c87e8e3535259d68aeb1b5bda42b040c77dc142",
