@@ -1,0 +1,105 @@
+# Xerox printer web interface detected (no CVE)
+#
+# The embedded web server of Xerox printers and multifunction devices identifies the product in its start page title
+# or in the header frame of its status page.
+#
+# Detection (QoD 70, read-only): GET / (then GET /header.php?tab=status) must answer HTTP 200 or 401 with "xerox" in
+# the page. Control: a random absent path must not carry it (a server answering every path with the page is not
+# reported). Nothing is sent but GET requests.
+#
+# Ported from OpenVAS/Greenbone NASL gb_xerox_printer_http_detect.nasl (GPL-2.0-only), first-stage gate only:
+# the per-model page table and the model/serial extraction of the NVT are not applied; an absent-path control
+# request is added.
+uid: 48226174-72f6-4c87-8e30-559a25f282e8
+name: "Xerox printer web interface detected"
+description: |
+  Detects the embedded web interface of a Xerox printer or multifunction device.
+
+  This check requests the root page and the status header page, and reports the product when one of them answers HTTP 200 or 401 and names Xerox in its content, unless a request for a random absent path gets the same content. Nothing is written or changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: ["xerox", "printer", "detection"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-s
+    action: set_var
+    var_name: s
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: probe-status
+    action: http_request
+    method: GET
+    path: "/header.php?tab=status"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: s
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let rb = if type_of(r.body) == "string" { tolower(r.body) } else { "" };
+      let sb = if type_of(s.body) == "string" { tolower(s.body) } else { "" };
+      let cb = if type_of(ctl.body) == "string" { tolower(ctl.body) } else { "" };
+      let r_ok = (r.status == 200 || r.status == 401) && rb.contains("xerox");
+      let s_ok = (s.status == 200 || s.status == 401) && sb.contains("xerox");
+      let c_hit = (ctl.status == 200 || ctl.status == 401) && cb.contains("xerox");
+      #{ ok: (r_ok || s_ok) && ctl.status > 0 && !c_hit }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Xerox printer web interface detected"
+        description: "The device answered with a page naming Xerox, and a random absent path did not: the printer web interface is reachable."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the device firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / or GET /header.php?tab=status returned HTTP 200 or 401 naming Xerox; a random absent path did not"
+      stop: true

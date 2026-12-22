@@ -4002,6 +4002,7 @@ group "default" {
     "xenserver-dvsc-mock",
     "xenserver-web-detect-mock",
     "xerox-docushare-mock",
+    "xerox-printer-http-detect-mock",
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
@@ -39847,6 +39848,15 @@ target "xerox-docushare-mock" {
   context    = "../docker/xerox-docushare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-docushare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerox-printer-http-detect-mock" {
+  name       = "xerox-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerox-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerox-printer-http-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
