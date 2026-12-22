@@ -2444,6 +2444,7 @@
   "general/tls-fallback-scsv-detect.yaml": "15c4c6747a58d1dd54a1b54e645f1101038cd88be0aa42797dfe50c22c15f677",
   "general/tls-sni-support.yaml": "4bd58b9ea0f891b6930b87c518a59b051830f2ee96f6409a210716ec8c062ef7",
   "general/tls-sweet32-ciphers.yaml": "8583b32e94bb4e37dd103c93e53b3e053f339e2d7d77f4b66629433c9341e0e6",
+  "general/tls-version-detect.yaml": "caed9de320b62ca57cba9a9c4a60bb7bc1e32e90f1fc83311abd5b86d7aac5cb",
   "general/tls-weak-config.yaml": "dfa11e9c0d426fd1f859699625127c354527f627116273dddd69755a607f9de4",
   "general/ultravnc-dsm-detect.yaml": "07c0f7b8e58fed7bd5628588a59f22c65813cce6004cc0163a375986181979ac",
   "general/unprotected-web-app-installers.yaml": "5b7998d26916fb4f698b538e0e4ab13b1599eb62b14ccd2f93e0dcd4737ed5c4",

@@ -17114,6 +17114,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tls-hello-probe-mock
 - general/tls-sni-support
+- general/tls-version-detect
 
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
