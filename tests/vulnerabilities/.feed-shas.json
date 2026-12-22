@@ -9760,6 +9760,7 @@
   "wordpress-paid-memberships-pro/CVE-2023-23488.yaml": "504e36385db79998103754e59289deaba2c321363105864fcc9f80f9b2c60bac",
   "wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure.yaml": "e5c1004e254cc29de1590f07915163cc0f589a51870baeb9a343280d01335991",
   "wordpress-password-protected/CVE-2023-32580.yaml": "d62211886c725f4b0cbd9455d58469a962c0acaa3dd8e5f4070b4665aff928e0",
+  "wordpress-passwordfree/CVE-2026-86704.yaml": "47785fb46c635dc86e14d2693792cc7be865c7da0742b3b6a1ba2275aa4fa3c6",
   "wordpress-personalize-woocommerce-cart-page/CVE-2019-5979.yaml": "6177351658c44cf7506004de427770602aa43c8ccc71210be3082846a59287cb",
   "wordpress-peters-login-redirect/CVE-2021-24939.yaml": "07ad2a2ee6df31e3a7a76b59d773c4da6985d52560e09f146ea9cd48f13b40c9",
   "wordpress-photo-gallery/CVE-2015-2324.yaml": "f62ade57d342ab151bff73a2c4b2c3d15b93f35330c19481ab1cc093faa074f9",
