@@ -23,7 +23,7 @@ MODE = os.environ.get("WP_MODE") or os.environ.get("WP_MOCK_MODE", "patched")
 PLUGINS = {
     "gptranslate": ("GPTranslate – Multilingual AI Translation", "2.32.6", "2.32.7"),
     "inpost-gallery": ("InPost Gallery", "2.1.4.6", "2.1.5"),
-    "ecommerce-product-catalog": ("eCommerce Product Catalog Plugin for WordPress", "3.5.5", "3.5.6"),
+    "ecommerce-product-catalog": ("eCommerce Product Catalog Plugin for WordPress", "3.5.6", "3.5.7"),
     "woocommerce-digital-signature": ("WooCommerce Digital Signature", "2.0", "2.0.1"),
     "fastdup": ("FastDup - Fastest WordPress Migration & Duplicator", "2.7.2", "2.7.3"),
 }
