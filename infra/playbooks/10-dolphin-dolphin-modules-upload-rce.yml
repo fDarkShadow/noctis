@@ -1,0 +1,10 @@
+---
+- name: "Dolphin administration module upload code execution"
+  hosts: dolphin_modules
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-modules-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-modules-upload-rce.yaml"
+  roles:
+    - common_docker

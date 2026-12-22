@@ -3119,6 +3119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
+## dolphin-modules-upload-mock
+- dolphin/dolphin-modules-upload-rce
+
 ## dolphin-viewfriends-xss-mock
 - dolphin/dolphin-viewfriends-xss
 
