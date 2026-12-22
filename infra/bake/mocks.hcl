@@ -1111,6 +1111,7 @@ group "default" {
     "file-read-honeypot-mock",
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
+    "filebrowser-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "filemaker-tcp-detect-mock",
@@ -1610,6 +1611,7 @@ group "default" {
     "jenkins-detect-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
+    "jetbooking-mock",
     "jetbrains-ide-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
@@ -2966,6 +2968,7 @@ group "default" {
     "rconfig-sqli-mock",
     "rdp-detect-mock",
     "rdp-starttls-detect-mock",
+    "realestate7-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
@@ -14189,6 +14192,15 @@ target "file-replication-pro-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "filebrowser-mock" {
+  name       = "filebrowser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filebrowser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filebrowser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "filecopa-ftp-mock" {
   name       = "filecopa-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18633,6 +18645,15 @@ target "jenkins-script-console-mock" {
   context    = "../docker/jenkins-script-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-script-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetbooking-mock" {
+  name       = "jetbooking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetbooking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetbooking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30735,6 +30756,15 @@ target "rdp-starttls-detect-mock" {
   context    = "../docker/rdp-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rdp-starttls-detect-mock:${variant}"]
+}
+
+target "realestate7-mock" {
+  name       = "realestate7-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/realestate7-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/realestate7-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "realty-web-base-mock" {

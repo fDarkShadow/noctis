@@ -3908,6 +3908,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## file-replication-pro-lfi-mock
 - file-replication-pro/file-replication-pro-logreader-traversal
 
+## filebrowser-mock
+- filebrowser/CVE-2026-54088
+- filebrowser/CVE-2026-54091
+
 ## filecopa-ftp-mock
 - filecopa/filecopa-ftp-dir-traversal
 
@@ -10469,6 +10473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-script-console-mock
 - jenkins/jenkins-script-console-exposed
 
+## jetbooking-mock
+- wordpress-jet-booking/CVE-2026-54820
+
 ## jetbrains-ide-mock
 - jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
 
@@ -15775,6 +15782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rdp-starttls-detect-mock
 - general/rdp-starttls-detect
+
+## realestate7-mock
+- wordpress-realestate-7/CVE-2026-54827
 
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
