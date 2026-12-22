@@ -4649,6 +4649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-os-banner-detect
 
 ## http-page-version-mock
+- aeromail/aeromail-2-80-xss-csrf-html-injection
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
 - atlassian-bamboo/CVE-2017-14590
@@ -4708,6 +4709,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-fisheye-crucible/CVE-2022-26136
 - atlassian-fisheye-crucible/CVE-2022-26137
 - atlassian-fisheye-crucible/CVE-2026-21589
+- atlassian-fisheye-crucible/fisheye-before-2-3-7-xss
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
@@ -4950,6 +4952,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - foreman/CVE-2016-6319
 - foreman/CVE-2016-6320
 - foreman/CVE-2016-8639
+- frontaccounting/frontaccounting-before-2-3rc3-xss
 - gallery/CVE-2005-2734
 - gallery/CVE-2006-0330
 - gallery/CVE-2006-0587
@@ -5644,6 +5647,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-13-multiple
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
+- tinywebgallery/tinywebgallery-1-8-2-xss
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files

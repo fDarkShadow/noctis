@@ -1,0 +1,103 @@
+# FrontAccounting multiple cross-site scripting vulnerabilities, versions before 2.3RC3 (no CVE)
+#
+# Remote banner check (QoD 70): reads the version FrontAccounting prints on its own login page ({dir}/index.php, for the web
+# root and /frontaccounting, /FrontAccounting, /fa): the "Version <v>   Build <date> - Login" header of the login form, e.g.
+# "Version 2.3RC2   Build 30.09.2009". The login form (user_name_entry_field) must be present, and the version is parsed as a
+# number plus an optional Beta / RC suffix: 2.3Beta, 2.3RC, 2.3RC1 and 2.3RC2 sort before 2.3RC3, and 2.3.0 sorts after it.
+# No attack request is sent. A version the page does not announce gives no finding.
+#
+# The login page layout was read from the FrontAccounting 2.3RC2 sources (access/login.php, version.php).
+#
+# Ported from the OpenVAS/Greenbone NVT 2010/gb_frontaccounting_2_3_rc3.nasl (GPL-2.0-only), which compared a version stored by a
+# separate detection with 2.3.RC3; this feed reads the version itself.
+uid: 3099adb4-40c8-4ab9-b8e4-db91ba90394c
+name: "FrontAccounting multiple cross-site scripting vulnerabilities (versions before 2.3RC3)"
+description: |
+  FrontAccounting 2.3RC2 and earlier fail to sanitize user-supplied input and are affected by multiple cross-site scripting
+  vulnerabilities, fixed in 2.3RC3. In the web root and in the /frontaccounting, /FrontAccounting and /fa directories the test
+  requests index.php, checks that the FrontAccounting login form is shown, reads the version printed in its header and
+  reports the installation when it is older than 2.3RC3. Nothing is sent that could exploit the weakness.
+category: xss
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [frontaccounting, accounting, xss, http, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://frontaccounting.com/"
+
+steps:
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+    loop:
+      var: dir
+      over: ["", "/frontaccounting", "/FrontAccounting", "/fa"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      fn pv(s) {
+        let out = [];
+        let m = eregmatch("^([0-9]+(?:\\.[0-9]+)*)$", s);
+        if type_of(m) != "array" || m.len() < 2 { return out; }
+        for x in split(m[1], ".") { out.push(int(x)); }
+        out
+      }
+      fn cv(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      let b = "";
+      if r.status == 200 && type_of(r.body) == "string" { b = r.body; }
+      let v = "";
+      let vuln = false;
+      let m = eregmatch("Version\\s+([0-9]+(?:\\.[0-9]+)*)\\s*([A-Za-z]*)\\s*([0-9]*)\\s+Build", b);
+      if type_of(m) == "array" && m.len() >= 4 && b.contains("user_name_entry_field") {
+        v = m[1] + m[2] + m[3];
+        let cur = pv(m[1]);
+        let sfx = tolower(m[2]);
+        let n = if m[3] == "" { 0 } else { int(m[3]) };
+        if cur.len() > 0 {
+          let c = cv(cur, [2, 3, 0]);
+          vuln = c < 0 || (c == 0 && (sfx == "beta" || (sfx == "rc" && n < 3)));
+        }
+      }
+      #{ ok: v != "", vuln: vuln, version: v, path: dir }
+
+  - id: vulnerable-version
+    action: match
+    condition: "ver.ok == true && ver.vuln == true"
+    source: ver.version
+    pattern: '^[0-9]'
+    on_match:
+      finding:
+        title: "FrontAccounting announces a version affected by multiple cross-site scripting vulnerabilities"
+        description: "The FrontAccounting login page announces a version older than 2.3RC3, which does not sanitize user-supplied input and is affected by multiple cross-site scripting vulnerabilities."
+        remediation: "Upgrade FrontAccounting to release 2.3RC3 or later (2.3.0 and above are the stable releases)."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "FrontAccounting login page {{ver.path}}/index.php announces version {{ver.version}}"
+      stop: true
