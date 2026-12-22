@@ -8546,6 +8546,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foogallery/CVE-2023-29439
 - wordpress-foogallery/CVE-2023-44233
 - wordpress-foogallery/CVE-2023-44244
+- wordpress-form-maker/CVE-2026-1058
 - wordpress-formidable/CVE-2019-15780
 - wordpress-formidable/CVE-2021-24608
 - wordpress-formidable/CVE-2023-24419
@@ -10770,6 +10771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kilerrat-mock
 - kilerrat/kilerrat-trojan
+
+## kiloview-encoder-mock
+- kiloview-encoder/CVE-2026-1453
 
 ## kimai-mock
 - kimai/CVE-2013-10033
@@ -14415,6 +14419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pearl-ip-camera-mock
 - pearl-ip-camera/pearl-ip-camera-default-credentials
 
+## pearweb-mock
+- pearweb/CVE-2026-25241
+
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
 
@@ -15690,6 +15697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+
+## runtipi-mock
+- runtipi/CVE-2026-25116
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
@@ -17898,6 +17908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-firebox-web-detect-mock
 - watchguard-firebox/watchguard-firebox-web-detect
+
+## watchguard-ike-mock
+- watchguard-firebox/CVE-2026-1498
 
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi

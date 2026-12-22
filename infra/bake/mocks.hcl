@@ -1734,6 +1734,7 @@ group "default" {
     "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
+    "kiloview-encoder-mock",
     "kimai-mock",
     "kiwi-syslog-mock",
     "kiwix-1032-mock",
@@ -2549,6 +2550,7 @@ group "default" {
     "pcworx-tcp-detect-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
+    "pearweb-mock",
     "pecio-cms-xss-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
@@ -2961,6 +2963,7 @@ group "default" {
     "ruby-cgi-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
+    "runtipi-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
     "s3-bucket-listing-mock",
@@ -3655,6 +3658,7 @@ group "default" {
     "wanem-mock",
     "wanscam-mock",
     "watchguard-firebox-web-detect-mock",
+    "watchguard-ike-mock",
     "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
@@ -19626,6 +19630,15 @@ target "kilerrat-mock" {
   tags       = ["noctis/kilerrat-mock:${variant}"]
 }
 
+target "kiloview-encoder-mock" {
+  name       = "kiloview-encoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiloview-encoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiloview-encoder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kimai-mock" {
   name       = "kimai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26896,6 +26909,15 @@ target "pearl-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pearweb-mock" {
+  name       = "pearweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pearweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pearweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pecio-cms-xss-mock" {
   name       = "pecio-cms-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30559,6 +30581,15 @@ target "ruckus-unleashed-mock" {
   context    = "../docker/ruckus-unleashed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "runtipi-mock" {
+  name       = "runtipi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/runtipi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/runtipi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36756,6 +36787,14 @@ target "watchguard-firebox-web-detect-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/watchguard-firebox-web-detect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "watchguard-ike-mock" {
+  name       = "watchguard-ike-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watchguard-ike-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watchguard-ike-mock:${variant}"]
 }
 
 target "watson-lfi-mock" {
