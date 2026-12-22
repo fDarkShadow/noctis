@@ -793,6 +793,7 @@ group "default" {
     "dlink-dcs-detect-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
+    "dlink-dir-alphanetworks-telnet-mock",
     "dlink-dir-detect-mock",
     "dlink-dir-session-cgi-mock",
     "dlink-dir100-7051-mock",
@@ -921,6 +922,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dscribe-register-xss-mock",
+    "dsgvo-google-web-fonts-mock",
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
@@ -1961,6 +1963,7 @@ group "default" {
     "mantisbt-mock",
     "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
+    "marimo-mock",
     "master-ip-camera-detect-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
@@ -3172,6 +3175,7 @@ group "default" {
     "slp-udp-detect-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
+    "smartermail-24423-mock",
     "smartermail-52691-mock",
     "smartermail-http-detect-mock",
     "smartermail-mock",
@@ -11284,6 +11288,15 @@ target "dlink-dcs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir-alphanetworks-telnet-mock" {
+  name       = "dlink-dir-alphanetworks-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir-alphanetworks-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir-alphanetworks-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir-detect-mock" {
   name       = "dlink-dir-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12422,6 +12435,15 @@ target "dscribe-register-xss-mock" {
   context    = "../docker/dscribe-register-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsgvo-google-web-fonts-mock" {
+  name       = "dsgvo-google-web-fonts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsgvo-google-web-fonts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsgvo-google-web-fonts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21703,6 +21725,15 @@ target "march-networks-visionweb-default-mock" {
   context    = "../docker/march-networks-visionweb-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "marimo-mock" {
+  name       = "marimo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/marimo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/marimo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32496,6 +32527,15 @@ target "smart-php-poll-auth-bypass-mock" {
   context    = "../docker/smart-php-poll-auth-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smart-php-poll-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartermail-24423-mock" {
+  name       = "smartermail-24423-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartermail-24423-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartermail-24423-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
