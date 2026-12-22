@@ -2,7 +2,7 @@
 """WordPress Pix for WooCommerce mock (CVE-2026-3891). Nothing is written.
 
 PIX_MODE: vuln, patched (1.6.0: no nonce endpoint, readme 1.6.0), vuln_readme (handler hidden,
-readme 1.5.0), other (no plugin, admin-ajax answers 0).
+readme 1.5.0), old (1.1.3, no handler), other (no plugin, admin-ajax answers 0).
 """
 import json
 import os
@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == PATH and MODE != "other":
-            return self._send(200, README % ("1.6.0" if MODE == "patched" else "1.5.0"))
+            return self._send(200, README % {"patched": "1.6.0", "old": "1.1.3"}.get(MODE, "1.5.0"))
         self._send(404, "Not found")
 
     def do_POST(self):

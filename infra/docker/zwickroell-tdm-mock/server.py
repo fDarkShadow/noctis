@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ZwickRoell Test Data Management mock (CVE-2026-29522).
 
-TDM_MODE: vuln (firmware as query), vuln_post (form field), vuln_linux, patched (path refused),
+TDM_MODE: vuln (win.ini), vuln_linux (passwd), patched (path refused),
 honeypot (win.ini and passwd for every request).
 """
 import os
@@ -32,19 +32,14 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "honeypot":
             return self._send(200, WIN + NIX)
         f = params.get("firmware", [""])[0]
-        if f.endswith("windows/win.ini") and MODE in ("vuln", "vuln_post"):
+        if f.endswith("windows/win.ini") and MODE == "vuln":
             return self._send(200, WIN)
         if f.endswith("etc/passwd") and MODE == "vuln_linux":
             return self._send(200, NIX)
         self._send(404, "Firmware not found")
 
     def do_GET(self):
-        q = parse_qs(urlsplit(self.path).query) if MODE != "vuln_post" else {}
-        self._handle(q)
-
-    def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        self._handle(parse_qs(body.decode("latin-1")))
+        self._handle(parse_qs(urlsplit(self.path).query))
 
 
 if __name__ == "__main__":
