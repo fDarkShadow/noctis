@@ -3283,6 +3283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dtls-detect-mock
 - general/dtls-detect
 
+## dumbassets-mock
+- dumbassets/CVE-2026-45230
+
 ## dynmedia-downloadfile-mock
 - dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
@@ -5166,6 +5169,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-33382
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
+- hestiacp/CVE-2026-43633
 - hp-smh/CVE-2006-1023
 - hp-smh/CVE-2007-3062
 - hp-smh/CVE-2008-1663
@@ -5699,6 +5703,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -14556,6 +14562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phlymail-lite-mock
 - phlymail/phlymail-lite-derefer-open-redirect
+
+## phoenix-storybook-mock
+- phoenix-storybook/CVE-2026-8467
 
 ## phorum-4561-mock
 - phorum/CVE-2011-4561

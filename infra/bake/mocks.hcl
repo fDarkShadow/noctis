@@ -920,6 +920,7 @@ group "default" {
     "dsx-communication-device-detect-mock",
     "dsx-communication-mock",
     "dtls-detect-mock",
+    "dumbassets-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
     "e-vision-cms-mock",
@@ -2592,6 +2593,7 @@ group "default" {
     "pgpmail-mock",
     "phd-help-desk-mock",
     "phlymail-lite-mock",
+    "phoenix-storybook-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "photosmash-action-xss-mock",
@@ -12399,6 +12401,15 @@ target "dtls-detect-mock" {
   context    = "../docker/dtls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dtls-detect-mock:${variant}"]
+}
+
+target "dumbassets-mock" {
+  name       = "dumbassets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dumbassets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dumbassets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "dynmedia-downloadfile-mock" {
@@ -27319,6 +27330,15 @@ target "phlymail-lite-mock" {
   context    = "../docker/phlymail-lite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phlymail-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phoenix-storybook-mock" {
+  name       = "phoenix-storybook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phoenix-storybook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phoenix-storybook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
