@@ -1,0 +1,314 @@
+# DrayTek Vigor router web interface detection (no CVE)
+#
+# DrayTek Vigor routers answer / and /weblogin.htm with a login page that names the
+# product. The check recognises either page, then reads the model and firmware
+# version from them; when the pages do not name the model, the MD5 of the raw bytes of the
+# model picture of the login page (http_request `body_md5`) identifies it, and as a last
+# resort the router's `get_ui_model` call (a read-only POST) is asked.
+#
+# Detection (QoD 70, read-only): (a) / carries "<title>Vigor " and an isomorphicDir
+# script path and the Server header names DWS, or (b) /weblogin.htm carries
+# "<title>Vigor Login Page</title>" and "DrayTek". Deviation from the source check: a
+# `Server: DrayTek/Vigor...` header alone is not enough (the source notes that most
+# targets with only that header are honeypots).
+#
+# Test coverage: the model pictures are not redistributable, so the picture lookup
+# cannot be fed a real one in CI; the inventory covers detection by (a), by (b), model and
+# version extraction, and the negative cases. The picture path was run locally against a mock
+# picture whose MD5 was added to the table of a scratch copy of this feed.
+#
+# Ported from OpenVAS/Greenbone NASL gb_draytek_vigor_http_detect.nasl (GPL-2.0-only).
+uid: 85582f16-93cd-48f6-9f1e-5c4836eaa024
+name: "DrayTek Vigor web interface detection"
+description: |
+  Detects the web interface of a DrayTek Vigor router and reports its model and firmware version.
+
+  This check requests / and /weblogin.htm. The router is recognised by the Vigor title, script path and DWS server header
+  of the first page, or by the "Vigor Login Page" title and DrayTek name of the second. The model is read from the page titles; when
+  they do not carry it, the MD5 of the raw bytes of the login model picture is compared with a table of 48 known
+  pictures, then the router is asked for its model with a read-only request. The firmware version is read from the login page.
+  Nothing is changed on the target.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [draytek, vigor, router, detection, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.draytek.com/"
+
+steps:
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: front
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r1
+
+  - id: weblogin
+    action: http_request
+    method: GET
+    path: "/weblogin.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r2
+
+  - id: detect
+    action: script
+    store_as: v
+    code: |
+      let b1 = if type_of(r1.body) == "string" { r1.body } else { "" };
+      let b2 = if type_of(r2.body) == "string" { r2.body } else { "" };
+      let srv = "";
+      if type_of(r1.headers) == "map" && r1.headers.contains("server") { srv = r1.headers["server"]; }
+      let a = r1.status == 200 && b1.contains("<title>Vigor ") && ereg("var isomorphicDir = \"[^/]+/sc/\"", b1) && srv.contains("DWS");
+      let b = r2.status == 200 && b2.contains("<title>Vigor Login Page</title>") && b2.contains("DrayTek");
+      let model = "";
+      if a && !b1.contains("Vigor Login Page") {
+        let m = eregmatch("<title>Vigor ([0-9A-Z]+)", b1);
+        if m.len() >= 2 { model = m[1]; }
+      }
+      if model == "" && srv != "" {
+        let m = eregmatch("DrayTek/Vigor([0-9A-Z]+)", srv);
+        if m.len() >= 2 { model = m[1]; }
+      }
+      if model == "" {
+        let m = eregmatch(">Vigor\\s*([0-9A-Z]+)<", b2);
+        if m.len() >= 2 { model = m[1]; }
+      }
+      let version = "";
+      let m = eregmatch("fwver:\"([0-9.]+(?:[_A-Za-z]+)?)\"", b2);
+      if m.len() >= 2 { version = m[1]; }
+      let sec = ereg("issecmodel:parseInt\\(\"1\"\\)", b2);
+      let fiber = ereg("isfiber:parseInt\\(\"1\"\\)", b2);
+      #{ found: a || b, model: model, version: version, sec: sec, fiber: fiber }
+
+  - id: init-i0
+    action: set_var
+    var_name: i0
+    var_value: {status: 0, body_md5: ""}
+
+  - id: init-i1
+    action: set_var
+    var_name: i1
+    var_value: {status: 0, body_md5: ""}
+
+  - id: init-i2
+    action: set_var
+    var_name: i2
+    var_value: {status: 0, body_md5: ""}
+
+  - id: init-i3
+    action: set_var
+    var_name: i3
+    var_value: {status: 0, body_md5: ""}
+
+  - id: init-i4
+    action: set_var
+    var_name: i4
+    var_value: {status: 0, body_md5: ""}
+
+  - id: image-0
+    action: http_request
+    method: GET
+    path: "/images/login.png"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "v.found && v.model == \"\""
+    store_as: i0
+
+  - id: image-1
+    action: http_request
+    method: GET
+    path: "/images/login1.png"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "v.found && v.model == \"\""
+    store_as: i1
+
+  - id: image-2
+    action: http_request
+    method: GET
+    path: "/images/weblogin.png"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "v.found && v.model == \"\""
+    store_as: i2
+
+  - id: image-3
+    action: http_request
+    method: GET
+    path: "/images/login1_5.png"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "v.found && v.model == \"\""
+    store_as: i3
+
+  - id: image-4
+    action: http_request
+    method: GET
+    path: "/images/login_f1.png"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    condition: "v.found && v.model == \"\""
+    store_as: i4
+
+  - id: image-model
+    action: script
+    store_as: pic
+    condition: "v.found && v.model == \"\""
+    code: |
+      let fp = #{
+        "fc01b524d58083bbabf115d02755052c": "130",
+        "6749372bdea55e2ff3c5f631c13e945f": "165",
+        "bab52c2d280cc70bc4a1d3b7ac4bc4c8": "2120",
+        "ee81f6ddea65d4568d36f0fbbc6451ef": "2132F",
+        "4f03017fc1432854ddaec16738e6c7f6": "2133",
+        "b7fef4d33af3e68d909dd2dad0f35bc3": "2133",
+        "1f76a6bfff7bd08fdb8fe063711dcb6c": "2135",
+        "6ca245b1e709ed112d8d23e49e6dced3": "2135",
+        "1d61282d0995f0b63b28840448ff31d7": "2620",
+        "b21b90d0e71ce863cf00a2f05c41bd78": "2620",
+        "4172705528245ca522368b8a75a06ac1": "2760",
+        "b05c6d98c3118430f9c3be10a22681fa": "2762",
+        "5ee3a08ba6d03a40fb2bc7f7cf1fde09": "2762",
+        "5f3959c010e8e7cc04b0c0f206935e90": "2765",
+        "86b03c9aa8e781971fbc8fed97d27054": "2765",
+        "22c339ed75473b33a569297348c8cac6": "2765",
+        "eab44a2839f45dfbe95d6d89c5df491b": "2832",
+        "9fa6a67cb3a73b4645a93b82025ff12e": "2832",
+        "302e9f953b93a19565156d8551576600": "2860",
+        "75c151788f32d1f4a61400b2248453b0": "2860",
+        "86d93580f67d70e80cc079593ab88592": "2860",
+        "7e569db3f217067016a29aa245fd2332": "2862",
+        "014b63f7ce352ed6b20ee98304700cf4": "2862",
+        "632c09721ec5026ae4d31501dfc5c5fc": "2862",
+        "64cf9c2bcb1c2b1800d9dedcee63d8cb": "2862",
+        "01a62ce514d84de1d3f83e9f6c144fb0": "2862",
+        "7b562c87d45cabc36591098777962cf5": "2865",
+        "21f8e1de0330aa67d602bf18000bb2eb": "2865",
+        "522fcb20f5cfa4dbbd760c76989d49c9": "2865",
+        "593a9bb0503491870ff4ed8ee39e490c": "2912",
+        "1f187cf87c5c57c043e259e0401dc90a": "2915",
+        "fed299654275131765a94ba7f864cf82": "2915",
+        "2c21bd8492de50153b3e32dea7a5fab3": "2915",
+        "acaa42a11fb6fe92d1e6b0454df076aa": "2925",
+        "f530aff4ad44eb41667d9638dfcf2041": "2925",
+        "50b4eddc6f12662e7e376cc78795b209": "2926",
+        "641cd48348f0189013a37ceeb462e1ac": "2926",
+        "4677f5d3b33394125725d3d3af87f24d": "2926",
+        "b0272d7b994352daa6f1505b62df0d1b": "2926",
+        "1c91301ed3a8243e7f57fa6f1ac1995a": "2926",
+        "e76043732d84479a9b8cd007a51c5a1c": "2926 plus",
+        "067a7f7be69c971597f8709fbc326c31": "2927",
+        "dcb20a6aef3e232e04f8e42f5d222346": "2927",
+        "cd9845ab5f472db67f569b7167c4ddc0": "2952",
+        "6c74369fb95b8f140a14c35683359db2": "2952",
+        "bf458473b7263ec0f9e9460e83134ddb": "2952",
+        "08b1c6970d62ffba7397bd50e757c4c9": "3220",
+        "73b20430dcfc6a626026de62740154c8": "BX 2000"
+      };
+      let fp_sec = #{
+        "22c339ed75473b33a569297348c8cac6": "2766",
+        "522fcb20f5cfa4dbbd760c76989d49c9": "2866"
+      };
+      let fp_fiber = #{
+        "6ca245b1e709ed112d8d23e49e6dced3": "2135F"
+      };
+      let imgs = [i0, i1, i2, i3, i4];
+      let model = "";
+      let used = "";
+      let paths = ["/images/login.png", "/images/login1.png", "/images/weblogin.png", "/images/login1_5.png", "/images/login_f1.png"];
+      for k in 0..5 {
+        if model == "" && imgs[k].status != 0 && imgs[k].status != 404 {
+          let h = imgs[k].body_md5;
+          let fpm = "";
+          if v.sec && fp_sec.contains(h) { fpm = fp_sec[h]; }
+          else if v.fiber && fp_fiber.contains(h) { fpm = fp_fiber[h]; }
+          else if fp.contains(h) { fpm = fp[h]; }
+          if fpm != "" { model = fpm; used = paths[k]; }
+        }
+      }
+      #{ model: model, path: used }
+
+  - id: tick
+    action: script
+    store_as: t
+    condition: "v.found && v.model == \"\" && pic.model == \"\""
+    code: |
+      #{ rtick: unixtime() }
+
+  - id: init-ui
+    action: set_var
+    var_name: ui
+    var_value: {status: 0, body: ""}
+
+  - id: ui-model
+    action: http_request
+    method: POST
+    path: "/cgi-bin/mainfunction.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "action=get_ui_model&rtick={{t.rtick}}"
+    condition: "v.found && v.model == \"\" && pic.model == \"\""
+    store_as: ui
+
+  - id: summary
+    action: script
+    store_as: s
+    condition: "v.found"
+    code: |
+      let model = v.model;
+      if model == "" && pic.model != "" { model = pic.model; }
+      if model == "" && ui.status == 200 && type_of(ui.body) == "string" {
+        let m = eregmatch("^\\s*Vigor\\s*([0-9A-Za-z]+)\\s*$", ui.body);
+        if m.len() >= 2 { model = m[1]; }
+      }
+      let text = "model " + (if model == "" { "unknown" } else { model }) + ", firmware " + (if v.version == "" { "unknown" } else { v.version });
+      #{ ok: true, text: text, model: model }
+
+  - id: report
+    action: match
+    source: s.ok
+    pattern: "^true$"
+    condition: "v.found && s.ok"
+    on_match:
+      finding:
+        title: "DrayTek Vigor web interface detected"
+        description: "The device serves the DrayTek Vigor web interface login page."
+        remediation: "Restrict access to the web interface to the networks that need it and keep the router firmware up to date."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DrayTek Vigor web interface: {{s.text}}"
+      stop: true
