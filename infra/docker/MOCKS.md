@@ -11348,6 +11348,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
 
+## majordomo-mock
+- majordomo/CVE-2026-27174
+- majordomo/CVE-2026-27175
+- majordomo/CVE-2026-27179
+- majordomo/CVE-2026-27180
+
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
