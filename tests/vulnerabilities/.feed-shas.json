@@ -2127,6 +2127,7 @@
   "femitter-http/trailing-dot-file-disclosure.yaml": "fd52fa209fcbe69315b55f1a9ce7070d9ccaf2196340f541bb8e3b6aa0bea9c1",
   "feng-office/CVE-2011-3738.yaml": "0676e98ce6626ee36b54efd5f9fbd08f40fe432095f138d512f2572f88ac6d5c",
   "feng-office/CVE-2013-5744.yaml": "c10b12536de1d7f7c3b8aac95ccfe5bb66b309e15f13a9ee002035059717980a",
+  "feng-office/feng-office-ck-upload-file-upload.yaml": "a28833c5c0392962fcf13d38bc61a441271756fd28703c6a068094053f4ff6a6",
   "fex/CVE-2012-0869.yaml": "e714284aa42d9f84d7a0d1c12c7a1c91e0b99cadc61987b8ff45df32939ceebd",
   "fex/fex-rup-akey-xss.yaml": "ed0fc6863e6f3569797aee12002300a796ac7e768e3d4a4cd7e896530e8e3c90",
   "fibaro/fibaro-home-center-command-injection.yaml": "11969928d866149e5cd339190ecb6e44f59ef96b77917ae3574127cf0fb7a1c5",
