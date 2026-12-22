@@ -6858,7 +6858,7 @@
   "php-quick-arcade/php-quick-arcade-sqli-xss.yaml": "95df8698481fbb336867ac0586f916bf7096d2d8656a456bf83bccda875beae6",
   "php-rocket-addin/CVE-2001-1204.yaml": "98a1b0fd75bb7a3f1603e91805039ca9f997fec4b6b12408c4875aae6b97b5ed",
   "php-script-directory/php-script-directory-showcats-sbcat-id-sqli.yaml": "337ac2ba6ce64516c6b3ab492511f500f9cd11c35bf5c8647310d2cf9809aacf",
-  "php-server-monitor/php-server-monitor-stored-xss.yaml": "656c7fe6a57ad71dfe953e29f6a4fa51a7be6fbc0d6094053ce6585bee67c082",
+  "php-server-monitor/php-server-monitor-stored-xss.yaml": "c689a8edf847840809a74e0b94c8d89595d8de16bf1c14971dd107b25819bcd3",
   "php-support-tickets/php-support-tickets-page-code-injection.yaml": "08c456e465706190cc41b1d2cb36e5604e50a82ec8f18f92e6a2983aebb355aa",
   "php-topsites/php-topsites-admin-setup-exposure.yaml": "d66a460a9e23b73619773636ebb1d53872165d11bde38fd0778aec20b332edd6",
   "php-utility-belt/php-utility-belt-ajax-code-execution.yaml": "cbea9305d6c1282945fb52621348c28f81bdfb9cf43f03becdc9ad25b3e71de0",
