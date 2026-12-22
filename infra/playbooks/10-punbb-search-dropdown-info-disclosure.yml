@@ -1,0 +1,10 @@
+---
+- name: "search-dropdown-info-disclosure — PunBB search dropdown information disclosure (version 1.1.4 and earlier)"
+  hosts: punbb_search_dropdown
+  gather_facts: false
+  vars:
+    cve_id: "search-dropdown-info-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/punbb/search-dropdown-info-disclosure.yaml"
+  roles:
+    - common_docker

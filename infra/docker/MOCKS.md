@@ -7165,6 +7165,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
 - phpipam/CVE-2018-1000869
 - phpipam/CVE-2018-1000870
@@ -8193,6 +8194,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tikiwiki/CVE-2024-51507
 - tikiwiki/CVE-2024-51508
 - tikiwiki/CVE-2024-51509
+- tinyphpforum/tinyphpforum-traversal-auth-bypass
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -8240,6 +8242,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2025-59020
 - typo3/CVE-2025-59021
 - typo3/CVE-2025-59022
+- usebb/usebb-rss-forum-permission-bypass
 - usermin/CVE-2007-3156
 - usermin/CVE-2014-3883
 - usermin/CVE-2014-3884
@@ -8594,6 +8597,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
+- wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
 - wordpress-igniteup/CVE-2019-17236
@@ -15273,6 +15277,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## punbb-install-xss-mock
 - punbb/install-xss-version
+- punbb/search-dropdown-info-disclosure
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
