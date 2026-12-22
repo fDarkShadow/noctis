@@ -14550,6 +14550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
 
+## php-server-monitor-xss-mock
+- php-server-monitor/php-server-monitor-stored-xss
+
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
