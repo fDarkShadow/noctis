@@ -54,7 +54,7 @@ steps:
         let vlen = u8(m[1]) - 21;
         let pos = stridx(h, marker) + marker.len();
         if vlen > 0 && vlen < 40 && pos + vlen * 2 <= h.len() {
-          let s = h.sub_string(pos, vlen * 2);
+          let s = substr(h, pos, pos + vlen * 2 - 1);
           let i = 0;
           while i + 1 < s.len() {
             let p = s.sub_string(i, 2);
