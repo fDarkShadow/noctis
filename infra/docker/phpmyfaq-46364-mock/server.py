@@ -36,8 +36,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "You have an error in your SQL syntax")
         if MODE == "vuln_pgsql" and "'" in ua:
             if pg:
-                msg = 'Warning: pg_query(): Query failed: ERROR:  invalid input syntax for type integer: &quot;~%d&quot;'
-                return self._send(500, msg % (int(pg[1]) * int(pg[2])))
+                msg = 'Warning: pg_query(): Query failed: ERROR:  invalid input syntax for type integer: "~%d"'
+                return self._send(200, msg % (int(pg[1]) * int(pg[2])))
             return self._send(500, "Warning: pg_query(): Query failed: ERROR:  syntax error")
         self._send(200, b"\xff\xd8\xff\xe0noctis-mock-jpeg\xff\xd9", "image/jpeg")
 

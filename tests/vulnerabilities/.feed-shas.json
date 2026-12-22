@@ -10240,7 +10240,7 @@
   "wordpress-wp-css/wp-css-compress-lfi.yaml": "46d2846c0adbb64f4193478b14a62d260fcf8f69f6c96063061b936fbd0ead51",
   "wordpress-wp-db-backup/CVE-2022-0255.yaml": "2182420cd0d2cfb192583c698c974aafb255d16b33c446d75eca882bbcc55501",
   "wordpress-wp-db-backup/CVE-2022-1577.yaml": "69f759e9f5a22a1f013d138c567158b3dff829bcc66a47acfef83afb20874fdb",
-  "wordpress-wp-db-backup/CVE-2026-4029.yaml": "ae4c9870bf5a6df34ea0b28f0b02e0ece99a56821b16de2cda11208ce9ec74c3",
+  "wordpress-wp-db-backup/CVE-2026-4029.yaml": "a988c22f3b8b3c1ef0373f29addde21c0774970dc46299d14158c53fa9baafcc",
   "wordpress-wp-duplicate-page/CVE-2022-2093.yaml": "5dbcefec8ff92e5a73906a3879d1444a78616c2b1b6c195aa3bd178f7a2bed4e",
   "wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss.yaml": "b3650d76e61d3678b1c63ec912bce1b9d4ab20a5d35fcaaae763b7ce98ab59e6",
   "wordpress-wp-editor/CVE-2016-10885.yaml": "808653a2805ba44d7e8e556fdff0d742e43d516793b426f17035bb5275640fd3",
