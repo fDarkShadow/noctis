@@ -251,6 +251,7 @@ group "default" {
     "avenger-news-system-mock",
     "aventail-asap-mock",
     "aviatrix-mock",
+    "avideo-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
     "avm-fritzbox-web-detect-mock",
@@ -6379,6 +6380,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avideo-mock" {
+  name       = "avideo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avideo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avideo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
