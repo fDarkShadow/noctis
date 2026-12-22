@@ -19,10 +19,23 @@ pub struct HttpResult {
     pub status: u16,
     pub headers: HashMap<String, String>,
     pub body: String,
+    /// MD5 (lowercase hex) of the raw body bytes, taken before the lossy UTF-8
+    /// conversion of `body` — the only way to fingerprint a binary file (favicon,
+    /// logo image) from a feed.
+    pub body_md5: String,
     pub duration_ms: u64,
     pub url: String,
     /// Protocol version of the reply: `"1.1"`, `"2"` (or `"1.0"`, `"0.9"`, `"3"`).
     pub http_version: String,
+}
+
+/// MD5 of `bytes` as lowercase hex.
+fn body_md5_hex(bytes: &[u8]) -> String {
+    use md5::Digest;
+    md5::Md5::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// Protocol version a step asks for (`http_version:`).
@@ -172,7 +185,11 @@ impl HttpCheck {
             resp_headers.insert(k.to_string(), v.to_str().unwrap_or("<binary>").to_string());
         }
 
-        let body = resp.text().await.map_err(NoctisError::Http)?;
+        // reqwest is built without its `charset` feature, so `text()` is a lossy
+        // UTF-8 decode of these same bytes: reading the bytes changes nothing.
+        let raw = resp.bytes().await.map_err(NoctisError::Http)?;
+        let body = String::from_utf8_lossy(&raw).into_owned();
+        let body_md5 = body_md5_hex(&raw);
         // Timed after the body read, not when the headers arrive: a target that
         // streams its reply (unbuffered PHP/CGI, chunked) flushes headers before
         // the slow work runs, so time-based proofs need the full response (#1924).
@@ -182,6 +199,7 @@ impl HttpCheck {
             status,
             headers: resp_headers,
             body,
+            body_md5,
             duration_ms,
             url: url_final,
             http_version,
@@ -284,6 +302,7 @@ impl HttpCheck {
             status,
             headers: resp_headers,
             body: String::from_utf8_lossy(&bytes).into_owned(),
+            body_md5: body_md5_hex(&bytes),
             duration_ms,
             url: final_url.to_string(),
             http_version: "1.1".to_string(),
@@ -385,11 +404,61 @@ mod tests {
             .unwrap();
         assert_eq!(res.status, 200);
         assert_eq!(res.body, "hello world");
+        // md5("hello world")
+        assert_eq!(res.body_md5, "5eb63bbbe01eeed093cb22bb8f5acdc3");
         assert!(
             res.duration_ms >= 700,
             "duration_ms {} stops before the delayed body chunk",
             res.duration_ms
         );
+    }
+
+    /// `body_md5` hashes the raw bytes of a binary body, which `body` (lossy
+    /// UTF-8) cannot represent; `body` keeps its lossy decoding.
+    #[tokio::test]
+    async fn body_md5_covers_binary_bytes() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            sock.write_all(
+                b"HTTP/1.1 200 OK\r\nContent-Type: image/gif\r\nContent-Length: 4\r\nConnection: close\r\n\r\n\xff\x00\xfe\x80",
+            )
+            .await
+            .unwrap();
+            sock.flush().await.unwrap();
+        });
+
+        let check = HttpCheck::new(false, true, 10, HttpVersion::Http11).unwrap();
+        let res = check
+            .run(
+                "GET",
+                &format!("http://{addr}/f.gif"),
+                &IndexMap::new(),
+                None,
+            )
+            .await
+            .unwrap();
+        assert_eq!(res.body, "\u{fffd}\u{0}\u{fffd}\u{fffd}");
+        // md5 of the bytes ff 00 fe 80, not of the replacement characters
+        assert_eq!(res.body_md5, md5_of_hex("ff00fe80"));
+        assert_ne!(res.body_md5, body_md5_hex(res.body.as_bytes()));
+    }
+
+    fn md5_of_hex(hex: &str) -> String {
+        let bytes: Vec<u8> = (0..hex.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+            .collect();
+        body_md5_hex(&bytes)
+    }
+
+    #[test]
+    fn body_md5_known_vectors() {
+        assert_eq!(body_md5_hex(b""), "d41d8cd98f00b204e9800998ecf8427e");
+        assert_eq!(body_md5_hex(b"abc"), "900150983cd24fb0d6963f7d28e17f72");
     }
 
     use crate::checks::legacy_tls::test_server::{spawn, Mode};

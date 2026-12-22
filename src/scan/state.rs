@@ -123,6 +123,7 @@ mod tests {
             webhook_url: None,
             oob: None,
             filters: None,
+            allow_destructive: false,
             credentials: None,
         }
     }

@@ -59,6 +59,16 @@ cves: [CVE-2021-44228]                 # the common case
 cves: [CVE-2023-46805, CVE-2024-21887] # a chain tracked by several CVE IDs
 ```
 
+### The `destructive` tag
+
+Add `destructive` to a feed's `tags:` when the test **writes to or changes the target** and
+no harmless proof exists (file upload, persistent injection, mail relay, setting change).
+The engine skips such feeds unless the scan request sets `allow_destructive: true` (see the
+[REST API guide](usage.html#destructive-tests)), so they are off by default. A test that can
+be proven benignly (read a file, echo a nonce, OOB callback) must not carry the tag. It is
+separate from `intrusive`, an informational label that does not disable the feed. Pair it
+with `category: rce` or the category that fits, and describe in `description:` what gets written.
+
 ### Categories
 
 Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`
@@ -89,7 +99,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 
 | Action | Purpose |
 |--------|---------|
-| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers`, `resp.http_version`; `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim) |
+| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers`, `resp.http_version`, `resp.body_md5` (MD5 of the raw body bytes, for image/favicon fingerprints); `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim) |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
 | `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex` |

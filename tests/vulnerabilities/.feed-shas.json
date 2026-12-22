@@ -3439,6 +3439,7 @@
   "joomla-minitek-faqbook/joomla-minitek-faqbook-sqli.yaml": "8a2810cc477507446b822e4d69dee39cd0ce74eb3d1601fa8c54ef5a249fd7c5",
   "joomla-rsfiles/joomla-rsfiles-cid-sqli.yaml": "41802d0b4bdd81d44bd05d791022230b42f00a4959302c66b04043dfc8f21837",
   "joomla-sanpham/joomla-sanpham-kindid-sqli.yaml": "83522450dae9db9a716a501810c480d6a7d8ec88f7dd1e337c0fad8d073fe3d5",
+  "joomla-shadowbox/shadowbox-lfi.yaml": "90dc1e3c0da9ce0dfebc418542cb94731b74ca1a937219693a95da03c8f7c61e",
   "joomla-smartformer/joomla-smartformer-2-4-1.yaml": "10d3ac8c6384192cad5fa1ab3c6f3f2184749f3574a393827feb007853a12995",
   "joomla-techfolio/joomla-techfolio-catid-sqli.yaml": "28fa3a2ed305eb8c30790627493a1e1b3b4ed74610e10d23b1d467d7a71bec2c",
   "joomla-xshop/joomla-xshop-idd-sqli.yaml": "5314e62f61d149bdd885120f1f0d899c6e79f50aad045101d4214e205c3396d5",
