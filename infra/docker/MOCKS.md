@@ -4000,6 +4000,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
+- fritzbox/avm-fritzbox-default-no-password
 
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
@@ -4025,6 +4026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftp-sanity-mock
 - general/ftp-bad-command-sequence
+- general/ftp-fake-server-accepts-any-command
 - general/ftp-no-command-answers
 
 ## ftpd-glob-mock
@@ -10792,6 +10794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## kyocera-printer-http-detect-mock
+- kyocera/kyocera-printer-http-detect
+
 ## labwiki-recentchanges-xss-mock
 - labwiki/labwiki-recentchanges-page-no-xss
 
@@ -11579,6 +11584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minibb-mock
 - minibb/CVE-2014-9254
+
+## minicms-update-mock
+- minicms/minicms-update-code-injection
 
 ## minio-mock
 - minio/CVE-2023-28432
@@ -17470,6 +17478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
 
+## untangle-custom-upload-mock
+- untangle/untangle-captive-portal-custom-upload-rce
+
 ## untangle-ng-firewall-detect-mock
 - untangle/untangle-ng-firewall-detect
 
@@ -17860,6 +17871,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - web-at-all/web-at-all-404-url-xss
 
 ## web-crawl-mock
+- general/coinhive-js-miner
 - general/web-mirroring
 
 ## web-file-browser-4831-mock

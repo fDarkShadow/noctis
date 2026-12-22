@@ -1746,6 +1746,7 @@ group "default" {
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
     "kyocera-1026-mock",
+    "kyocera-printer-http-detect-mock",
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
@@ -2007,6 +2008,7 @@ group "default" {
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
+    "minicms-update-mock",
     "minio-mock",
     "minishare-mock",
     "miniweb-mock",
@@ -3521,6 +3523,7 @@ group "default" {
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "untangle-custom-upload-mock",
     "untangle-ng-firewall-detect-mock",
     "upb-2217-mock",
     "upb-chat-xss-mock",
@@ -19712,6 +19715,15 @@ target "kyocera-1026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kyocera-printer-http-detect-mock" {
+  name       = "kyocera-printer-http-detect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-printer-http-detect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "labwiki-recentchanges-xss-mock" {
   name       = "labwiki-recentchanges-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22037,6 +22049,15 @@ target "minibb-mock" {
   context    = "../docker/minibb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minibb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "minicms-update-mock" {
+  name       = "minicms-update-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minicms-update-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minicms-update-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35537,6 +35558,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "untangle-custom-upload-mock" {
+  name       = "untangle-custom-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/untangle-custom-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/untangle-custom-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

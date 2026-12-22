@@ -1,0 +1,80 @@
+# Coinhive JavaScript miner embedded in the web site (issue #5598, crawler #7253).
+# Ported from OpenVAS/Greenbone NVT 2018/coinhive/gb_coinhive_js_miner_detect.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.108334, GPL-2.0-only), which reports the pages its web
+# mirror flagged in three lists: opt-out configured (AuthedMine), no opt-out, and
+# obfuscated (hex-escaped "split", \x73\x70\x6C\x69\x74). The NVT's CVSS 4.3 has no
+# CVE behind it, so there is no cvss: field.
+uid: ceaeef4f-f166-4629-a12c-200132b7c55b
+name: "Coinhive JavaScript cryptocurrency miner embedded in web pages"
+description: >-
+  Crawls the web site (GET requests only, same host and port, within the scan's
+  crawl limits) and searches the first 32 KiB of each fetched page (2 MiB in
+  all) for the Coinhive in-browser Monero miner: a script tag loading the
+  coinhive.min.js / authedmine.min.js library, or code creating a
+  CoinHive.Anonymous / CoinHive.User / CoinHive.Token miner object. A page that
+  only names the service in its text is not reported, and external script
+  files are not fetched. Each page is classified as opt-in required
+  (AuthedMine only, which asks the visitor first),
+  no opt-in (the miner starts without consent and might be malicious) or
+  obfuscated (the hex-escaped "split" string that injected miners use, very
+  likely malicious). A miner that the site owner did not add is a sign that the
+  site was compromised.
+category: exposure
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [http, crawler, malware, cryptominer, coinhive, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://github.com/fDarkShadow/noctis/issues/5598
+  - https://en.wikipedia.org/wiki/Coinhive
+
+steps:
+  - id: crawl
+    action: http_crawl
+    port: "{{port}}"
+    bodies: true
+    store_as: crawl
+
+  - id: scan-pages
+    action: script
+    code: |
+      let miner = `(?i)<script[^>]+src\s*=\s*["']?[^"'\s>]*(coinhive\.min\.js|authedmine\.min\.js|(coinhive|coin-hive|authedmine)\.com/lib/)|new\s+CoinHive\.(Anonymous|User|Token)\b`;
+      let obfuscated = `(?i)\\x73\\x70\\x6c\\x69\\x74`;
+      let report = "";
+      let n = 0;
+      for p in crawl.pages {
+        if type_of(p.body) != "string" || !ereg(miner, p.body) { continue; }
+        n += 1;
+        let kind = "no opt-in configured for the visitor, might be malicious";
+        if ereg(obfuscated, p.body) {
+          kind = "obfuscated (hex-escaped split), very likely malicious";
+        } else if ereg(`(?i)authedmine\.min\.js`, p.body) && !ereg(`(?i)coinhive\.min\.js`, p.body) {
+          kind = "opt-in required (AuthedMine)";
+        }
+        report += p.path + " (" + kind + ")\n";
+      }
+      #{ count: n, report: report }
+    store_as: miner
+
+  - id: report
+    action: match
+    condition: "miner.count > 0"
+    source: miner.report
+    pattern: "\\S"
+    on_match:
+      finding:
+        title: "Coinhive JavaScript miner found in web pages"
+        description: >-
+          Pages of the web site load the Coinhive in-browser cryptocurrency miner,
+          which uses the visitors' CPU to mine Monero. When the site owner did not
+          add it, it was injected by an attacker who can modify the site's content.
+        remediation: >-
+          Remove the miner code from the listed pages. If nobody in charge of the
+          site added it, treat the server as compromised: find how the content was
+          modified, fix that entry point and check the rest of the site.
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Coinhive miner found on {{miner.count}} page(s):\n{{miner.report}}"

@@ -1,0 +1,10 @@
+---
+- name: "miniCMS update.php PHP code injection"
+  hosts: minicms_update
+  gather_facts: false
+  vars:
+    cve_id: "minicms-update-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/minicms/minicms-update-code-injection.yaml"
+  roles:
+    - common_docker

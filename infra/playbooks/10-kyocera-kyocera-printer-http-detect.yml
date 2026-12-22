@@ -1,0 +1,10 @@
+---
+- name: "kyocera-printer-http-detect — Kyocera printer web interface detected"
+  hosts: kyoprn_detect
+  gather_facts: false
+  vars:
+    cve_id: "kyocera-printer-http-detect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kyocera/kyocera-printer-http-detect.yaml"
+  roles:
+    - common_docker
