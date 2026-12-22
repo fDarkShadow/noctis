@@ -65,6 +65,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## abtp-portal-mock
 - abtp-portal/abtp-portal-skel-null-lfi
 
+## acastellon-auth-mock
+- acastellon-auth/CVE-2026-58399
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -2595,6 +2598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cwp-48703-mock
 - cwp/CVE-2025-48703
+
+## cwp-57517-mock
+- cwp/CVE-2026-57517
 
 ## cwp-detect-mock
 - cwp/cwp-detect
@@ -17880,6 +17886,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ultravnc-dsm-mock
 - general/ultravnc-dsm-detect
 
+## ultravnc-repeater-mock
+- ultravnc/CVE-2026-7840
+
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
 
@@ -19055,6 +19064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-business-intelligence-mock
 - wordpress/wp-business-intelligence-lite-t-sqli
+
+## wp-businessdirectory-mock
+- wordpress-wp-businessdirectory/CVE-2026-6070
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117

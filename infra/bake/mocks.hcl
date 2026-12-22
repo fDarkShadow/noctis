@@ -22,6 +22,7 @@ group "default" {
     "ab-ethernet-csp-mock",
     "abantecart-limit-xss-mock",
     "abtp-portal-mock",
+    "acastellon-auth-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
@@ -707,6 +708,7 @@ group "default" {
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
+    "cwp-57517-mock",
     "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
@@ -3619,6 +3621,7 @@ group "default" {
     "ultra-protect-mock",
     "ultraseek-mock",
     "ultravnc-dsm-mock",
+    "ultravnc-repeater-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -3999,6 +4002,7 @@ group "default" {
     "wp-bradesco-5916-mock",
     "wp-browser-rejector-lfi-mock",
     "wp-business-intelligence-mock",
+    "wp-businessdirectory-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -4460,6 +4464,15 @@ target "abtp-portal-mock" {
   context    = "../docker/abtp-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/abtp-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acastellon-auth-mock" {
+  name       = "acastellon-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acastellon-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acastellon-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10584,6 +10597,15 @@ target "cwp-48703-mock" {
   context    = "../docker/cwp-48703-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cwp-48703-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cwp-57517-mock" {
+  name       = "cwp-57517-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cwp-57517-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cwp-57517-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36566,6 +36588,15 @@ target "ultravnc-dsm-mock" {
   tags       = ["noctis/ultravnc-dsm-mock:${variant}"]
 }
 
+target "ultravnc-repeater-mock" {
+  name       = "ultravnc-repeater-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultravnc-repeater-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultravnc-repeater-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ungallery-source-pic-lfi-mock" {
   name       = "ungallery-source-pic-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39970,6 +40001,15 @@ target "wp-business-intelligence-mock" {
   context    = "../docker/wp-business-intelligence-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-business-intelligence-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-businessdirectory-mock" {
+  name       = "wp-businessdirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-businessdirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-businessdirectory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
