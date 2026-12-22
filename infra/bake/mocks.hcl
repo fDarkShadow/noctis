@@ -779,6 +779,7 @@ group "default" {
     "discloser-mock",
     "discourse-detect-mock",
     "discuz-mock",
+    "discuz-x5-mock",
     "distcc-mock",
     "diy-cms-mock",
     "dl-stats-mock",
@@ -3892,6 +3893,7 @@ group "default" {
     "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
+    "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
@@ -11162,6 +11164,15 @@ target "discuz-mock" {
   context    = "../docker/discuz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discuz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discuz-x5-mock" {
+  name       = "discuz-x5-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discuz-x5-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discuz-x5-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38943,6 +38954,15 @@ target "wordpress-jsmultihotel-mock" {
   context    = "../docker/wordpress-jsmultihotel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-jsmultihotel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-kuantokusta-mock" {
+  name       = "wordpress-kuantokusta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-kuantokusta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-kuantokusta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
