@@ -1,0 +1,77 @@
+# WordPress I Love It theme — direct request of index.php shows a PHP fatal error with the file path (no CVE)
+#
+# The theme template index.php calls WordPress functions (get_header()) at top level, so requesting it directly outside WordPress ends in
+# a PHP fatal error that, when display_errors is on, prints the full filesystem path of the theme. The theme ("I Love It!", by Buhaha
+# Themes) is abandoned and the page is the exposure the advisory lists next to its cross-site scripting issues.
+#
+# Detection (QoD 75, response analysis): GET /wp-content/themes/i-love-it/index.php under the web root, /wordpress, /wp and /blog and match
+# a "Fatal error" message whose file is the theme's index.php.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wp_iloveit_theme_mult_vuln.nasl (GPL-2.0-only).
+uid: 7989db43-1600-4078-9d3f-24cee6d62e31
+name: "WordPress I Love It theme information disclosure through a PHP fatal error"
+description: |
+  Detects the WordPress "I Love It!" theme whose template index.php can be requested directly: the PHP fatal error it raises
+  is displayed with the absolute path of the file on the server, which discloses the installation layout.
+
+  The test sends one GET request for /wp-content/themes/i-love-it/index.php under the web root, /wordpress, /wp and /blog and
+  reports the theme when the reply contains a "Fatal error" message that names the theme's index.php. No payload is sent and
+  nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, wordpress-theme, i-love-it, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wordpress.org/themes/i-love-it/"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/wp", "/blog"]
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/themes/i-love-it/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: page
+
+  - id: proof
+    action: script
+    condition: 'hit == ""'
+    store_as: hit
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let m = eregmatch("(Fatal error</b>:[^\\n]{0,300}i-love-it[/\\\\]index\\.php)", b);
+      if page.status > 0 && type_of(m) == "array" && m.len() >= 2 { dir + "/wp-content/themes/i-love-it/index.php: " + m[1] } else { "" }
+
+  - id: disclosed
+    action: match
+    source: hit
+    pattern: 'Fatal error'
+    on_match:
+      finding:
+        title: "WordPress I Love It theme information disclosure through a PHP fatal error"
+        description: "Requesting the template index.php of the I Love It theme directly returns a PHP fatal error that names the file on the server, which discloses the filesystem path of the installation."
+        remediation: "Switch to a maintained theme, deny direct access to theme PHP files, and disable display_errors in production."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{hit}}"
+      stop: true

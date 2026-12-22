@@ -1,0 +1,110 @@
+# TinyPHPForum 3.6 / 3.6.1 and earlier — directory traversal and authentication bypass (no CVE), version check
+#
+# TinyPHPForum stores its data in flat files and does not sanitise some request parameters, which allows directory traversal and an
+# authentication bypass in 3.6 and 3.61 (the last release, 3.61, is also affected). Exploiting the flaws needs a valid forum layout, so
+# the test reads the version the forum prints in the footer of every page ("Powered by TinyPHPForum v3.61").
+#
+# Detection (QoD 70, banner/version check): GET index.php under the web root, /tinyphpforum, /tpf and /forum, read the footer version and
+# compare it with 3.61 (the two digits after the point, "3.6" being 3.60). A random sibling page must NOT carry the footer.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/TinyPHPForum_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the version is read from the footer by the test itself, with a catch-all control.
+uid: 9904cbbd-f4ce-4006-b0c9-9c0cea5b7b7d
+name: "TinyPHPForum 3.6.1 and earlier directory traversal and authentication bypass"
+description: |
+  Detects TinyPHPForum installations whose footer announces version 3.61 or earlier. These releases do not sanitise some
+  request parameters, which allows directory traversal and bypass of the authentication of the forum administrator.
+
+  The test requests index.php under the web root, /tinyphpforum, /tpf and /forum, reads the version printed in the
+  "Powered by TinyPHPForum" footer and compares it numerically with 3.61. A random sibling page must not carry the same
+  footer, so servers that return one page for every URL are not reported. The test does not send any attack payload.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [tinyphpforum, forum, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.ralpharama.co.uk/tpf/"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ sib: "/noctis" + rand_hex(8) + ".php" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/tinyphpforum", "/tpf", "/forum"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: {ok: false, vuln: false, version: ""}
+
+  - id: index
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{g.sib}}"
+    port: "{{port}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "TinyPHPForum") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let r = #{ ok: false, vuln: false, version: "" };
+      if page.status == 200 && type_of(page.body) == "string" && ctl.status > 0
+          && !(type_of(ctl.body) == "string" && stridx(ctl.body, "TinyPHPForum") >= 0) {
+        let m = eregmatch("Powered by\\s*(?:<[^>]+>\\s*){0,2}TinyPHPForum(?:</[a-z]+>){0,2}\\s*v([0-9]+)\\.([0-9]+)(\\.([0-9]+))?", page.body);
+        if m.len() > 0 {
+          let a = int(m[1]);
+          let f = m[2] + m[4];
+          r.ok = strlen(m[1]) < 4 && strlen(f) > 0 && strlen(f) <= 2;
+          if r.ok {
+            if strlen(f) == 1 { f = f + "0"; }
+            r.version = m[1] + "." + m[2] + (if m[4] == "" { "" } else { "." + m[4] });
+            r.vuln = a < 3 || (a == 3 && int(f) <= 61);
+          }
+        }
+      }
+      r
+
+  - id: report
+    action: match
+    source: ver.version
+    pattern: "^[0-9]"
+    condition: "ver.ok && ver.vuln"
+    on_match:
+      finding:
+        title: "TinyPHPForum 3.6.1 and earlier directory traversal and authentication bypass"
+        description: "The forum at {{dir}}/ reports TinyPHPForum version {{ver.version}} in its footer, which is 3.61 or earlier: these releases are open to directory traversal and an authentication bypass. Only the version is checked, no payload is sent."
+        remediation: "No fixed release is published for TinyPHPForum; restrict access to the forum, or replace it with a maintained forum."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{dir}}/index.php footer reports TinyPHPForum {{ver.version}}; a random sibling page does not carry the footer"
+      stop: true

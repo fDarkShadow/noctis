@@ -1,0 +1,10 @@
+---
+- name: "usebb-rss-forum-permission-bypass — UseBB before 1.0.11 forum and topic RSS feed security bypass"
+  hosts: ubb_version
+  gather_facts: false
+  vars:
+    cve_id: "usebb-rss-forum-permission-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/usebb/usebb-rss-forum-permission-bypass.yaml"
+  roles:
+    - common_docker
