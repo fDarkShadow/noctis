@@ -13,6 +13,8 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("MAJORDOMO_MODE", "patched")
+# "redirect": password-protected home page, identified from the script file only.
+HOME_REDIRECT = os.environ.get("MAJORDOMO_HOME") == "redirect"
 
 HOME = (b"<html><head><title>MajordomoSL</title></head><body><script>"
         b"serverUrl += \"//\" + loc.hostname + ':8001/majordomo';</script></body></html>")
@@ -43,7 +45,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><title>Welcome</title>command not found</html>")
 
         if url.path == "/":
+            if HOME_REDIRECT:
+                return self._send(302, headers={"Location": "/popup/users.html"})
             return self._send(200, HOME)
+
+        if url.path == "/js/scripts.js":
+            return self._send(200, "function secondsToHms(d, lang_h = '', lang_m = '', lang_s = '') {}")
 
         if url.path == "/admin.php" and q.get("op") == "console":
             if not vuln:
