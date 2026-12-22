@@ -452,6 +452,7 @@ group "default" {
     "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
+    "chamilo-28430-mock",
     "chamilo-mock",
     "chargen-0639-mock",
     "checkpoint-fw1-detect-mock",
@@ -4034,6 +4035,7 @@ group "default" {
     "xenserver-web-detect-mock",
     "xerox-docushare-mock",
     "xerox-printer-http-detect-mock",
+    "xerte-mock",
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
@@ -8179,6 +8181,15 @@ target "cgiwebupdate-mock" {
   context    = "../docker/cgiwebupdate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiwebupdate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chamilo-28430-mock" {
+  name       = "chamilo-28430-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-28430-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-28430-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40160,6 +40171,15 @@ target "xerox-printer-http-detect-mock" {
   context    = "../docker/xerox-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerte-mock" {
+  name       = "xerte-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerte-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerte-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
