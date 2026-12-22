@@ -1098,6 +1098,7 @@ group "default" {
     "fins-tcp-detect-mock",
     "fins-udp-detect-mock",
     "firebird-4330-mock",
+    "firefighter-mock",
     "firemon-immediate-insight-detect-mock",
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
@@ -1253,6 +1254,7 @@ group "default" {
     "grandstream-telnet-mock",
     "grandstream-web-mock",
     "graphite-mock",
+    "grav-form-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
     "graylog-detect-mock",
@@ -1954,6 +1956,7 @@ group "default" {
     "mantisbt-mock",
     "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
+    "masa-cms-mock",
     "master-ip-camera-detect-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
@@ -3063,6 +3066,7 @@ group "default" {
     "seowonintech-lfi-mock",
     "seowonintech-mock",
     "seportal-mock",
+    "seppmail-mock",
     "serendipity-2525-mock",
     "serendipity-2762-mock",
     "serendipity-mock",
@@ -13986,6 +13990,15 @@ target "firebird-4330-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "firefighter-mock" {
+  name       = "firefighter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firefighter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firefighter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "firemon-immediate-insight-detect-mock" {
   name       = "firemon-immediate-insight-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15369,6 +15382,15 @@ target "graphite-mock" {
   context    = "../docker/graphite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/graphite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grav-form-mock" {
+  name       = "grav-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grav-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grav-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21624,6 +21646,15 @@ target "march-networks-visionweb-default-mock" {
   context    = "../docker/march-networks-visionweb-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "masa-cms-mock" {
+  name       = "masa-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/masa-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/masa-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31508,6 +31539,15 @@ target "seportal-mock" {
   context    = "../docker/seportal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seportal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seppmail-mock" {
+  name       = "seppmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seppmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seppmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
