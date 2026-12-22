@@ -2142,6 +2142,7 @@
   "filecopa/CVE-2010-2112.yaml": "c3fe68c4df07a6828474f15e45349d9905d1c308055fb927996b4dfc2872c7df",
   "filecopa/filecopa-ftp-dir-traversal.yaml": "4571ff9d87eacece361aa4f3f1b65bc8410e4b0ff07deec85bd30cad2c7f3dd1",
   "filemaker/filemaker-pro-auth-password-disclosure.yaml": "6da16c45d09cfcc5c0be140bf1f9f15d840e807673441c13cf485107db0e460b",
+  "filemaker/filemaker-tcp-detect.yaml": "ad924306c2fd662863153319c9f0efc56717b398d71c79fcff0c60385cf3b0b7",
   "filezilla-server/CVE-2005-0850.yaml": "91c36ef1ec2c75d29ed8b350a54047fe20829543193167e6e26f8cd420fd1d11",
   "filezilla-server/CVE-2005-0851.yaml": "ca8124ab19e3e43dc20d0e9b096248b785dcc45bae0912c6eec719fae1225b8a",
   "filezilla-server/CVE-2006-6565.yaml": "02b1c8a83e49c04f61f863aefa5de21523476179858deb3f85c7efc58258f182",

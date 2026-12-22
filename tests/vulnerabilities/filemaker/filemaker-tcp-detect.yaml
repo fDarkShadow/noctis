@@ -1,0 +1,77 @@
+# FileMaker database server (TCP 5003)
+#
+# Detection (QoD 70, read-only): the FileMaker server listens on TCP 5003 and speaks GIOP (CORBA). The test sends
+# the GIOP 1.2 Request (288 bytes: object "omniINSPOA/FMPOA/FMRPO", operation "Connect") that FileMaker clients send
+# first, and expects a reply that starts with the GIOP magic and is not a copy of the request.
+#
+# Ported from OpenVAS/Greenbone NASL filemaker_tcp_detect.nasl (GPL-2.0-only);
+# deviation: the reference writes the packet as the text "0x47 0x49 ..." instead of the bytes and then tests the
+# reply with an inverted "stridx" condition; this feed sends the real bytes and requires the "GIOP" magic, and it
+# discards an echo service.
+uid: e80b46d1-c9e8-40e6-b161-44e58cf45aa1
+name: "FileMaker database server (TCP)"
+description: |
+  Detects a FileMaker database server on TCP port 5003.
+
+  The test sends the first GIOP request of a FileMaker client ("Connect" on the FileMaker request object) and
+  reports the service when the reply starts with the GIOP magic and is not identical to the request, which a
+  plain echo service would return. Nothing is looked up or changed on the server and no login is attempted.
+cves: []
+severity: info
+category: exposure
+confidence_base: 0.30
+tags: [filemaker, claris, giop, exposure, detection]
+services: [fmpro-internal]
+ports: [5003]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://help.claris.com/en/server-help/"
+  - "OpenVAS/Greenbone NASL filemaker_tcp_detect.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: reply
+    var_value: {responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: fm
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: connect
+    action: tcp_send
+    handle: fm
+    send_hex: "47494f50010201001401000004000000030000000000000017000000ff6f6d6e69494e53504f41ff464d504f4100464d52504f0008000000436f6e6e6563740000000000050000000c00000049444c3a52504f3a312e300001000000000000006c000000010102000b00000031302e342e31312e393400008b13000017000000ff6f6d6e69494e53504f41ff464d504f4100464d52504f000200000000000000080000000100000000545441010000001c000000010000000100010001000000010001050901010001000000090101004c0000000101082d222a3f34292a682369620c6e6f0e17176314140e626c6e630c6d636f696f6d680e10170c17680214110e0e090a28357a62746a2c6b116a6a606a39606863606f6960396e606c3b15"
+    condition: "conn.connected == true"
+    timeout_secs: 5
+    store_as: reply
+
+  - id: close
+    action: tcp_close
+    handle: fm
+
+  - id: info
+    action: script
+    store_as: fmp
+    code: |
+      let h = if type_of(reply.response_hex) == "string" { reply.response_hex } else { "" };
+      #{ ok: strlen(h) >= 24 && substr(h, 0, 7) == "47494f50" && h != "47494f50010201001401000004000000030000000000000017000000ff6f6d6e69494e53504f41ff464d504f4100464d52504f0008000000436f6e6e6563740000000000050000000c00000049444c3a52504f3a312e300001000000000000006c000000010102000b00000031302e342e31312e393400008b13000017000000ff6f6d6e69494e53504f41ff464d504f4100464d52504f000200000000000000080000000100000000545441010000001c000000010000000100010001000000010001050901010001000000090101004c0000000101082d222a3f34292a682369620c6e6f0e17176314140e626c6e630c6d636f696f6d680e10170c17680214110e0e090a28357a62746a2c6b116a6a606a39606863606f6960396e606c3b15", size: strlen(h) / 2 }
+
+  - id: finding
+    action: match
+    source: reply.response_hex
+    pattern: "^47494f50"
+    condition: "fmp.ok"
+    on_match:
+      finding:
+        title: "FileMaker database server (TCP)"
+        description: "The port answered the first request of the FileMaker client protocol with a GIOP reply: a FileMaker database server is reachable."
+        remediation: "Restrict TCP port 5003 to the FileMaker clients that need it, and keep the server on a supported release."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GIOP reply on port {{port}}: {{fmp.size}} bytes"
