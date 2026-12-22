@@ -2594,6 +2594,7 @@ group "default" {
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
     "php-script-directory-mock",
+    "php-server-monitor-xss-mock",
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
@@ -27275,6 +27276,15 @@ target "php-script-directory-mock" {
   context    = "../docker/php-script-directory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-script-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-server-monitor-xss-mock" {
+  name       = "php-server-monitor-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-server-monitor-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-server-monitor-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
