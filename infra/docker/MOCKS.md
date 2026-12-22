@@ -525,6 +525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
+## aperisolve-mock
+- aperisolve/CVE-2026-34977
+
 ## apexis-tutk-mock
 - apexis/apexis-tutk-account-disclosure
 
@@ -4229,6 +4232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glfusion-mock
 - glfusion/CVE-2009-4796
+
+## glpi-26263-mock
+- glpi/CVE-2026-26263
 
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
@@ -15254,6 +15260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
+## prosolution-wp-client-mock
+- wordpress-prosolution-wp-client/CVE-2026-2942
+
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
 
@@ -17077,6 +17086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tetrinet-detect-mock
 - tetrinet/tetrinet-detect
 
+## textgen-mock
+- text-generation-webui/CVE-2026-35485
+
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
@@ -17937,6 +17949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-sharespace-web-detect-mock
 - wd-sharespace/wd-sharespace-web-detect
+
+## weaver-ecology-mock
+- weaver-ecology/CVE-2026-22679
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
