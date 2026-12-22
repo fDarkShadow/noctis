@@ -2091,6 +2091,7 @@ group "default" {
     "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
+    "multiple-dvr-cross-mock",
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
@@ -22794,6 +22795,15 @@ target "multiple-dvr-10676-mock" {
   context    = "../docker/multiple-dvr-10676-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-10676-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multiple-dvr-cross-mock" {
+  name       = "multiple-dvr-cross-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multiple-dvr-cross-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multiple-dvr-cross-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4739,6 +4739,7 @@
   "multilingual-ecommerce/multilingual-ecommerce-lang-lfi.yaml": "0e725b11849ff23edd162ce2cad6381e76c1c905df5ebed030ea716910299040",
   "multiple-dvr/CVE-2013-1391.yaml": "3ecabaf0be7ce62d0e8fe8e6fe8a9966be41ebc5d9b09c37a619dec4b91c5dba",
   "multiple-dvr/CVE-2018-10676.yaml": "44d35d672367b0c8a443797e24d8740976f29627cc43cce57fd440bfd6747c6b",
+  "multiple-dvr/multiple-dvr-cross-web-server-rce.yaml": "4ed310b545c3cfd96935987e396f349747637bdb18787ebe2538ba8fb9fee373",
   "multiple-dvr/multiple-dvr-thttpd-directory-traversal.yaml": "22b5d8e4039c563f65806b69de7e3e5c92b98c339163eeab5a81d5ae47f3473f",
   "multiple-dvr/multiple-dvr-webgui-shell-auth-bypass.yaml": "dc8e19c3df0f80c936d5e10e2dbf3f6ac3eff95cd0087f573072f9f72c52c4f7",
   "mundi-mail/mundi-mail-status-mypid-command-injection.yaml": "e00e0be2728c28c737f57329a579627222a611994843de0f40abc996ebf92581",
