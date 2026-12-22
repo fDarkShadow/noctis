@@ -866,6 +866,7 @@ group "default" {
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
+    "dolphin-modules-upload-mock",
     "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
     "dorg-detect-mock",
@@ -11873,6 +11874,15 @@ target "dolphin-mock" {
   context    = "../docker/dolphin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-modules-upload-mock" {
+  name       = "dolphin-modules-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-modules-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-modules-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
