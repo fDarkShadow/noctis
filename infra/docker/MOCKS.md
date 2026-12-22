@@ -248,6 +248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agentflow-mock
+- agentflow/CVE-2026-2095
+
 ## agora-mock
 - agora/CVE-2001-1199
 
@@ -10779,6 +10782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## keycloak-http-detect-mock
 - keycloak/keycloak-http-detect
 
+## keylime-mock
+- keylime/CVE-2026-1709
+
 ## kf-webserver-mock
 - kf-webserver/kf-webserver-percent00-directory-listing
 
@@ -14419,6 +14425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## payara-mock
 - payara/CVE-2021-41381
+
+## payload-25544-mock
+- payload-cms/CVE-2026-25544
 
 ## paypal-merchant-sdk-6099-mock
 - paypal-merchant-sdk/CVE-2017-6099
