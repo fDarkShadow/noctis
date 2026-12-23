@@ -1,0 +1,10 @@
+---
+- name: "loops-logic-unauthenticated-data-read: Loops & Logic before 4.3.0 unauthenticated user and option disclosure (CVE-2026-16960, CVE-2026-95604)"
+  hosts: loops_logic_data_read
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2026-16960"
+    expected_cves: [CVE-2026-16960, CVE-2026-95604]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-loops-and-logic/loops-logic-unauthenticated-data-read.yaml"
+  roles:
+    - common_docker
