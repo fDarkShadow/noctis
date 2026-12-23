@@ -11872,6 +11872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## informix-detect-mock
 - informix/ibm-informix-detect
 
+## infoticketing-mock
+- infoticketing/CVE-2025-41002
+
 ## infusedwoo-2026-mock
 - wordpress-infusedwoo/CVE-2026-6510
 - wordpress-infusedwoo/CVE-2026-6512
@@ -19787,6 +19790,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smallftpd/smallftpd-retr-directory-traversal
 
 ## smanga-mock
+- smanga/CVE-2025-70831
 - smanga/CVE-2025-70833
 
 ## smart-php-poll-auth-bypass-mock

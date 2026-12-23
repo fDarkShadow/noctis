@@ -6813,6 +6813,7 @@
   "CVE-2025-40630": {"primary":[6.1],"secondary":[]},
   "CVE-2025-40631": {"primary":[6.1],"secondary":[]},
   "CVE-2025-40632": {"primary":[6.1],"secondary":[]},
+  "CVE-2025-70831": {"primary":[],"secondary":[9.8]},
   "CVE-2019-12815": {"primary":[9.8],"secondary":[]},
   "CVE-2019-19272": {"primary":[7.5],"secondary":[]},
   "CVE-2021-46854": {"primary":[7.5],"secondary":[7.5]},
