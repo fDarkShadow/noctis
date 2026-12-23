@@ -6998,6 +6998,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31673
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
+- dynamicweb/CVE-2026-2731
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
@@ -9741,6 +9742,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2022-4711
 - wordpress-royal-elementor-addons/CVE-2022-47175
 - wordpress-royal-elementor-addons/CVE-2023-3709
+- wordpress-s2member/CVE-2026-1994
 - wordpress-safe-svg/CVE-2019-18854
 - wordpress-safe-svg/CVE-2019-18855
 - wordpress-safe-svg/CVE-2022-1091
@@ -12454,6 +12456,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - majordomo/CVE-2026-27175
 - majordomo/CVE-2026-27179
 - majordomo/CVE-2026-27180
+- majordomo/CVE-2026-27181
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
@@ -19701,6 +19704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wazuh-authd-mock
 - wazuh/CVE-2026-74038
+
+## wcpt-search-sqli-mock
+- wordpress-wc-product-table-lite/CVE-2026-2232
 
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472

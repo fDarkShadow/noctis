@@ -4094,6 +4094,7 @@ group "default" {
     "wavelog-mock",
     "wavlink-sync-mock",
     "wazuh-authd-mock",
+    "wcpt-search-sqli-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -41299,6 +41300,15 @@ target "wazuh-authd-mock" {
   context    = "../docker/wazuh-authd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wazuh-authd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wcpt-search-sqli-mock" {
+  name       = "wcpt-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wcpt-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wcpt-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
