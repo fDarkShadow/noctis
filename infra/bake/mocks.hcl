@@ -1184,6 +1184,7 @@ group "default" {
     "eventum-forgot-password-xss-mock",
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
+    "evidently-75111-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
     "exchange-0420-mock",
@@ -4151,6 +4152,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
+    "typemill-71518-mock",
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
     "typo3-mock",
@@ -4849,6 +4851,7 @@ group "default" {
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
+    "wpadverts-11801-mock",
     "wpcom-member-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
@@ -15610,6 +15613,15 @@ target "everfocus-lfi-mock" {
   context    = "../docker/everfocus-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/everfocus-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "evidently-75111-mock" {
+  name       = "evidently-75111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/evidently-75111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/evidently-75111-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42109,6 +42121,15 @@ target "twonky-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typemill-71518-mock" {
+  name       = "typemill-71518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typemill-71518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typemill-71518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-default-admin-mock" {
   name       = "typo3-default-admin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48374,6 +48395,15 @@ target "wpad-mock" {
   context    = "../docker/wpad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpadverts-11801-mock" {
+  name       = "wpadverts-11801-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpadverts-11801-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpadverts-11801-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
