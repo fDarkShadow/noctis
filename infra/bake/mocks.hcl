@@ -2470,6 +2470,7 @@ group "default" {
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
     "mindsdb-mock",
+    "mindsdb-web-mock",
     "mingle-forum-search-xss-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
@@ -27232,6 +27233,15 @@ target "mindsdb-mock" {
   context    = "../docker/mindsdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mindsdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mindsdb-web-mock" {
+  name       = "mindsdb-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mindsdb-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mindsdb-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
