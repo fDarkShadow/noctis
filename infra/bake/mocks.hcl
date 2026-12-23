@@ -2020,7 +2020,6 @@ group "default" {
     "lot105-2026-mock",
     "lot129-2026-mock",
     "lot131-2026-mock",
-    "lot166-2026-mock",
     "lot170-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -3482,6 +3481,7 @@ group "default" {
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
+    "sp-property-avideo-2026-mock",
     "spamass-milter-mock",
     "spark-mock",
     "sparkleblog-mock",
@@ -22600,15 +22600,6 @@ target "lot131-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot166-2026-mock" {
-  name       = "lot166-2026-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot166-2026-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot166-2026-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot170-2026-mock" {
   name       = "lot170-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35642,6 +35633,15 @@ target "sp-client-document-manager-mock" {
   context    = "../docker/sp-client-document-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sp-client-document-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sp-property-avideo-2026-mock" {
+  name       = "sp-property-avideo-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sp-property-avideo-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sp-property-avideo-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
