@@ -5308,7 +5308,7 @@
   "modx/CVE-2014-8992.yaml": "2cc7d74f730055fb2a0267f2ec2ea7ee86f996d6e1083bef9249bea31570f779",
   "modx/findcore-path-xss.yaml": "e9da2eee35f3f4bb238b8d83426af28c61c92bca578ed9f8d759f2b9cbc751d4",
   "modx/modx-browsercheck-path-disclosure.yaml": "7e127b6ee830ac0ac819dca1fee7f3f10e5682ebeb68f9993a5a7aac0e07a6b1",
-  "mogublog/CVE-2026-89262.yaml": "67e29e100af260c22ee57f31d4e2d7848bcdb9b031b40b69593cfc0a4b8f3d77",
+  "mogublog/CVE-2026-89262.yaml": "a256a38006558a02723ae3069905a406268bd6a750acd67dc9dd6dda1d04140c",
   "moinmoin/CVE-2009-4762.yaml": "c8a1cd54a25f707e60fac2dcacefc00890f6de340d4b05ff6f2a7c7df2001a6f",
   "moinmoin/CVE-2010-0667.yaml": "1c0699ad9259a571691296a166fd8531da899f63a924393e2f93142a364cad1d",
   "moinmoin/CVE-2010-0668.yaml": "b630f3e9d0edb20dcb3eb2d722a42bfa417a4b6fee9de4c8aec0a7540f09fcf8",
