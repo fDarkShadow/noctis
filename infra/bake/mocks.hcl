@@ -1433,6 +1433,7 @@ group "default" {
     "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
+    "getsimple-53952-mock",
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
     "gforge-mock",
@@ -3536,6 +3537,7 @@ group "default" {
     "rsync-53791-mock",
     "rsync-detect-mock",
     "rsync-mock",
+    "rtmedia-16482-mock",
     "rtsp-detect-mock",
     "rtwebalbum-mock",
     "ruby-cgi-mock",
@@ -4007,6 +4009,7 @@ group "default" {
     "teampass-downloadfile-mock",
     "teampass-mock",
     "teamspeak3-udp-detect-mock",
+    "tec-78006-mock",
     "techboard-syac-mock",
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
@@ -4925,6 +4928,7 @@ group "default" {
     "wppa-6379-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wpstorecart-84099-mock",
     "wpticket-15011-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
@@ -17906,6 +17910,15 @@ target "gestioip-mock" {
   context    = "../docker/gestioip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gestioip-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getsimple-53952-mock" {
+  name       = "getsimple-53952-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getsimple-53952-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getsimple-53952-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36684,6 +36697,15 @@ target "rsync-mock" {
   tags       = ["noctis/rsync-mock:${variant}"]
 }
 
+target "rtmedia-16482-mock" {
+  name       = "rtmedia-16482-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rtmedia-16482-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rtmedia-16482-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rtsp-detect-mock" {
   name       = "rtsp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40884,6 +40906,15 @@ target "teamspeak3-udp-detect-mock" {
   context    = "../docker/teamspeak3-udp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teamspeak3-udp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tec-78006-mock" {
+  name       = "tec-78006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tec-78006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tec-78006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49127,6 +49158,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpstorecart-84099-mock" {
+  name       = "wpstorecart-84099-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpstorecart-84099-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpstorecart-84099-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
