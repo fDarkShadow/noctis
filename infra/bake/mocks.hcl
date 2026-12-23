@@ -4190,6 +4190,7 @@ group "default" {
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlchat-mock",
+    "sqli-probe-2019-mock",
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
@@ -43002,6 +43003,15 @@ target "sqlchat-mock" {
   context    = "../docker/sqlchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sqlchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqli-probe-2019-mock" {
+  name       = "sqli-probe-2019-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqli-probe-2019-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqli-probe-2019-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
