@@ -229,6 +229,7 @@ group "default" {
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arkoon-mock",
+    "armember-sqli-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
@@ -3832,6 +3833,7 @@ group "default" {
     "taskcluster-mock",
     "taskfreak-mock",
     "tautulli-21031-mock",
+    "tautulli-41065-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
@@ -3925,6 +3927,7 @@ group "default" {
     "tinx-cms-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
+    "tinyice-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
     "tippingpoint-sms-detect-mock",
@@ -6908,6 +6911,15 @@ target "arkoon-mock" {
   context    = "../docker/arkoon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkoon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "armember-sqli-mock" {
+  name       = "armember-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/armember-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/armember-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39081,6 +39093,15 @@ target "tautulli-21031-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tautulli-41065-mock" {
+  name       = "tautulli-41065-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tautulli-41065-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tautulli-41065-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tautulli-mock" {
   name       = "tautulli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39910,6 +39931,15 @@ target "tinybb-mock" {
   context    = "../docker/tinybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinyice-mock" {
+  name       = "tinyice-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinyice-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinyice-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
