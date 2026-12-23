@@ -1896,6 +1896,7 @@ group "default" {
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
     "keene-kspx-xss-mock",
+    "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kerberos-detect-mock",
@@ -3332,6 +3333,7 @@ group "default" {
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
+    "semantic-mediawiki-smwtask-mock",
     "senaite-54569-mock",
     "sendcard-mock",
     "sendio-http-detect-mock",
@@ -21581,6 +21583,15 @@ target "keene-kspx-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kener-mock" {
+  name       = "kener-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kener-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kentico-10068-mock" {
   name       = "kentico-10068-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34384,6 +34395,15 @@ target "semantic-mediawiki-1212-mock" {
   context    = "../docker/semantic-mediawiki-1212-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/semantic-mediawiki-1212-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "semantic-mediawiki-smwtask-mock" {
+  name       = "semantic-mediawiki-smwtask-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/semantic-mediawiki-smwtask-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/semantic-mediawiki-smwtask-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
