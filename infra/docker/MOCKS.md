@@ -3331,6 +3331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discloser-mock
 - discloser/CVE-2009-4719
 
+## disconf-mock
+- disconf/CVE-2026-75338
+
 ## discourse-26265-mock
 - discourse/CVE-2026-26265
 
@@ -9487,6 +9490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-seo-pack/CVE-2023-0585
 - wordpress-all-in-one-seo-pack/CVE-2023-0586
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
+- wordpress-all-in-one-wp-migration/CVE-2026-19949
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-anual-archive/CVE-2023-0178
 - wordpress-apppresser/CVE-2026-121852
@@ -12876,6 +12880,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maccms-mock
 - maccms/CVE-2026-116214
+- maccms/CVE-2026-75465
 
 ## machform-detect-mock
 - machform/machform-detect
@@ -15296,6 +15301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## newsportal-post-xss-mock
 - newsportal/newsportal-post-newsgroups-xss
+
+## nextcloud-mcp-mock
+- nextcloud-mcp-server/CVE-2026-55640
 
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
