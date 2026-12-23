@@ -1961,6 +1961,7 @@ group "default" {
     "logstash-detect-mock",
     "lokomedia-downlot-mock",
     "lot105-2026-mock",
+    "lot131-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -21909,6 +21910,15 @@ target "lot105-2026-mock" {
   context    = "../docker/lot105-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot105-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot131-2026-mock" {
+  name       = "lot131-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot131-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot131-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
