@@ -26,7 +26,7 @@ def pause(payload):
     m = re.search(r"SLEEP\((\d+)\)", payload)
     if MODE == "slow":
         time.sleep(5)
-    elif MODE in ("vuln", "patched_only") and m:
+    elif MODE in ("vuln",) and m:
         time.sleep(min(int(m.group(1)), 6))
 
 
