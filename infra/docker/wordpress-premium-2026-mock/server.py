@@ -57,6 +57,9 @@ def files():
         page = '<html><script src="%s%svendor/instant-page/pminstantpage.min.js?ver=%s"></script></html>' % (PREFIX, base, VERSION)
         if VARIANT == "assets":
             return {"/": page}
+        if VARIANT == "stale":
+            # fixed readme behind a page cache that still links the old script
+            page = '<html><script src="%svendor/instant-page/pminstantpage.min.js?ver=2.6.4"></script></html>' % base
         return {base + "readme.txt": "=== Perfmatters ===\nStable tag: %s\n" % VERSION, "/": page}
     base = "/wp-content/plugins/woocommerce-product-filters/"
     if VARIANT == "other":
