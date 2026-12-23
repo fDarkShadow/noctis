@@ -1,0 +1,10 @@
+---
+- name: "netartmedia-php-scripts (netartmedia-scripts-login-sqli)"
+  hosts: netartmedia_scripts_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "netartmedia-scripts-login-sqli"
+    expected_cves: [CVE-2019-25532, CVE-2019-25535, CVE-2019-25537, CVE-2019-25541]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml"
+  roles:
+    - common_docker

@@ -872,6 +872,7 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cve-2019-lot687-mock",
     "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
     "cve-2025-lot618-mock",
@@ -955,6 +956,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "dedecms-referer-mock",
     "deepaudit-mock",
     "deepcode-mock",
     "deepofix-mock",
@@ -1699,6 +1701,7 @@ group "default" {
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "homey-bnb-670-mock",
+    "homey-bnb-mock",
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
@@ -1770,6 +1773,7 @@ group "default" {
     "http-put-delete-mock",
     "http-security-headers-inventory-mock",
     "http-server-banner-mock",
+    "http-server-spa-mock",
     "http-trace-mock",
     "http-version-mock",
     "http-version-page-mock",
@@ -2441,6 +2445,7 @@ group "default" {
     "lot624-2026-mock",
     "lot654-multi-mock",
     "lot665-2026-mock",
+    "lot678-sqli-mock",
     "lot682-sqli-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -2852,6 +2857,7 @@ group "default" {
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
+    "netart-lot679-mock",
     "netartmedia-websiteadmin-mock",
     "netasq-detect-mock",
     "netatalk-mock",
@@ -3768,6 +3774,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "redsea-ehr-mock",
+    "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
@@ -3818,6 +3825,7 @@ group "default" {
     "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
+    "rocketchat-loadhistory-mock",
     "rocketchat-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
@@ -4190,6 +4198,7 @@ group "default" {
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlchat-mock",
+    "sqli-probe-2019-mock",
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
@@ -4727,6 +4736,7 @@ group "default" {
     "weaver-ecology-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
+    "weaver-exportimport-mock",
     "web-at-all-404-url-xss-mock",
     "web-crawl-mock",
     "web-directory-free-28142-mock",
@@ -4791,6 +4801,7 @@ group "default" {
     "webmin-mock",
     "webnms-framework-detect-mock",
     "webnms-mock",
+    "webofisi-rentacar-mock",
     "weborf-mock",
     "weborf-webdav-mock",
     "webp-server-go-53779-mock",
@@ -13366,6 +13377,15 @@ target "cutenews-search-path-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2019-lot687-mock" {
+  name       = "cve-2019-lot687-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2019-lot687-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2019-lot687-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2025-lot606-mock" {
   name       = "cve-2025-lot606-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14105,6 +14125,15 @@ target "dd-wrt-mock" {
   context    = "../docker/dd-wrt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dd-wrt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dedecms-referer-mock" {
+  name       = "dedecms-referer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dedecms-referer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dedecms-referer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20759,6 +20788,15 @@ target "homey-bnb-670-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "homey-bnb-mock" {
+  name       = "homey-bnb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homey-bnb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homey-bnb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "honeywell-ip-camera-detect-mock" {
   name       = "honeywell-ip-camera-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21391,6 +21429,15 @@ target "http-server-banner-mock" {
   context    = "../docker/http-server-banner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-server-banner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-server-spa-mock" {
+  name       = "http-server-spa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-server-spa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-server-spa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27381,6 +27428,15 @@ target "lot665-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot678-sqli-mock" {
+  name       = "lot678-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot678-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot678-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot682-sqli-mock" {
   name       = "lot682-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31054,6 +31110,15 @@ target "netart-car-portal-mock" {
   context    = "../docker/netart-car-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netart-car-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netart-lot679-mock" {
+  name       = "netart-lot679-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netart-lot679-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netart-lot679-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39238,6 +39303,15 @@ target "redsea-ehr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redv-signage-mock" {
+  name       = "redv-signage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redv-signage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redv-signage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redvector-136168-mock" {
   name       = "redvector-136168-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39680,6 +39754,15 @@ target "robots-txt-mock" {
   context    = "../docker/robots-txt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/robots-txt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rocketchat-loadhistory-mock" {
+  name       = "rocketchat-loadhistory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rocketchat-loadhistory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rocketchat-loadhistory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43001,6 +43084,15 @@ target "sqlchat-mock" {
   context    = "../docker/sqlchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sqlchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqli-probe-2019-mock" {
+  name       = "sqli-probe-2019-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqli-probe-2019-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqli-probe-2019-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47807,6 +47899,15 @@ target "weaver-eoffice-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weaver-exportimport-mock" {
+  name       = "weaver-exportimport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-exportimport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-exportimport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-at-all-404-url-xss-mock" {
   name       = "web-at-all-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48380,6 +48481,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webofisi-rentacar-mock" {
+  name       = "webofisi-rentacar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webofisi-rentacar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webofisi-rentacar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
