@@ -33,6 +33,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - 9router/CVE-2026-59800
 - 9router/CVE-2026-59800-rce
 
+## 9router-62328-mock
+- 9router/CVE-2026-62328
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -1671,6 +1674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bugzilla/CVE-2010-2756
 - bugzilla/CVE-2012-4747
 - bugzilla/CVE-2013-0785
+
+## bulk-editor-mock
+- wordpress-bulk-editor/CVE-2026-14234
 
 ## burden-mock
 - burden/CVE-2013-7137
@@ -4347,6 +4353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geneko-router-detect-mock
 - geneko/geneko-router-detect
 
+## generalsandman-tinyweb-mock
+- generalsandman-tinyweb/CVE-2026-67185
+
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
@@ -4597,6 +4606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
+## h2ogpt-mock
+- h2ogpt/CVE-2026-65700
+
 ## ha-bridge-detect-mock
 - ha-bridge/ha-bridge-detect
 
@@ -4697,6 +4709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hnap-detect-mock
 - hnap/hnap-detect
+
+## home-assistant-backup-mock
+- home-assistant/CVE-2026-64825
 
 ## home-assistant-detect-mock
 - home-assistant/home-assistant-detect
@@ -4966,6 +4981,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-fisheye-crucible/CVE-2026-21589
 - atlassian-fisheye-crucible/fisheye-before-2-3-7-xss
 - atlassian-fisheye-crucible/fisheye-multiple-vulnerabilities-2-4-4
+- bpost-shipping-platform/CVE-2026-8082
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
@@ -5075,6 +5091,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2023-22526
 - confluence/CVE-2024-21677
 - confluence/CVE-2026-21577
+- confluence/CVE-2026-21579
 - cups/CVE-2008-5183
 - cups/CVE-2008-5184
 - cups/CVE-2009-0163
@@ -5675,6 +5692,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2022-36801
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
+- joomla-jdownloads/CVE-2026-61900
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -10817,6 +10835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-easyfaq-sqli-mock
 - joomla/joomla-com-easyfaq-sql-injection
 
+## joomla-easystore-mock
+- joomla-easystore/CVE-2026-65761
+
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
 
@@ -11236,6 +11257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kronos-telnet-mock
 - kronos/kronos-4500-telnet-default-credentials
+
+## ktransformers-sched-mock
+- ktransformers/CVE-2026-63767
 
 ## kuang2-mock
 - kuang2/kuang2-virus-backdoor
@@ -15648,6 +15672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
 
+## podlove-13001-mock
+- podlove-publisher/CVE-2026-13001
+
 ## policyd-weight-detect-mock
 - general/policyd-weight-detect
 
@@ -16754,6 +16781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## singapore-adminusers-mock
 - singapore/singapore-adminusers-csv-disclosure
+
+## sip-58479-mock
+- sustainable-irrigation-platform/CVE-2026-58479
 
 ## sip-server-banner-mock
 - asterisk/CVE-2007-1306
@@ -19596,6 +19626,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
 
+## wp-jssor-eventer-plugins-mock
+- wordpress-blocksy-companion-pro/CVE-2026-58480
+- wordpress-dologin/CVE-2026-14495
+- wordpress-eventer/CVE-2026-9701
+- wordpress-jssor-slider/CVE-2026-14244
+- wordpress-simple-coherent-form/CVE-2026-14487
+
 ## wp-kento-post-view-counter-geo-xss-mock
 - wordpress/wp-kento-post-view-counter-geo-xss
 
@@ -19620,6 +19657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailz-mock
 - wordpress/wordpress-mailz-wpabspath-lfi
+
+## wp-media-folder-addon-11974-mock
+- wordpress-wp-media-folder-addon/CVE-2026-11974
 
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
