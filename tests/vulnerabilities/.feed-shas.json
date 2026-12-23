@@ -3488,11 +3488,13 @@
   "ivanti-epmm/CVE-2026-1281.yaml": "e6f29839d53d745f2a96083bac0d4ceccda4d24da38abab968efb601d2f1bfb3",
   "ivanti-epmm/CVE-2026-1340.yaml": "7ff7ef565ef7f581c13971c79ab8aae303dd1dd2a2213f5f4c858e7ce4e5c7e1",
   "ivanti-epmm/CVE-2026-5788.yaml": "bda30a6bf93e1e999ed569515b6cecb5f14b9898daeee92e930acb7f33dd595f",
+  "ivanti-epmm/CVE-2026-7821.yaml": "663ede494bd4f68bad04faab5442d53f35aa5d962bdf7fa2244587b91d5eb4a8",
   "ivanti-ics/CVE-2023-46805.yaml": "767a82503847e8b6563ab45d78220b168b5fd115f8f57e49d186eb6dbc0fb8e7",
   "ivanti-ics/CVE-2024-21887.yaml": "bab66362108e23b22954d240b7d9f76e696911731a7f6dcd0e57ac4c3220ea89",
   "ivanti-ics/CVE-2024-21893.yaml": "0e2a8a45760b723b3526b03eb47acf34e0cbd8a96ccf4f20e8a5777a0013a8fc",
   "ivanti-ics/CVE-2025-0282.yaml": "de49843587d515e524c0a0f0414535e89a711bc2726d40b09297ef67ef22f631",
   "ivanti-ics/CVE-2025-22457.yaml": "0402a5a35c1d1ca3fea680c81472e787074792f9bfaa3abe158c3102a3cfdd13",
+  "ivanti-ics/CVE-2026-104935.yaml": "e1a201b2e60a12277e385ea3b0beeeda4a54a66067b431147157808ee4e0d32e",
   "ivanti-sentry/CVE-2023-38035.yaml": "8d719f8dd6632b4a574e8f1d097b184341b07d29502fc390957adcd70128c4be",
   "ivanti-sentry/CVE-2026-10520.yaml": "b635eca4f3439210cb57d5f3b1cb2fbdf7d63c5373e09fce1d026687c7e648bf",
   "ivanti-vtm/CVE-2024-7593.yaml": "01488a708c87e0c8419cb633b1f499d830c99a0b70915a7a4e62a674b01e2c1e",
@@ -12463,7 +12465,5 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
-  "ivanti-epmm/CVE-2026-7821.yaml": "663ede494bd4f68bad04faab5442d53f35aa5d962bdf7fa2244587b91d5eb4a8",
-  "ivanti-ics/CVE-2026-104935.yaml": "e1a201b2e60a12277e385ea3b0beeeda4a54a66067b431147157808ee4e0d32e"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
 }
