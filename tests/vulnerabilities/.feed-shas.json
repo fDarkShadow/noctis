@@ -12507,7 +12507,7 @@
   "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
   "wordpress-cf7-infusionsoft/CVE-2026-49104.yaml": "6b9850cbc3f6ea8cf4be6397484bc838b929d574322eb18c1029ba89b88bf2bc",
   "wordpress-cf7-insightly/CVE-2026-49085.yaml": "4abe73cb94694aae5d2fa5ee58b2d920d2b45241ce75db95df5beb091374c08a",
-  "wordpress-conekta-payment-gateway/CVE-2026-49066.yaml": "47a9692ea82328b527ccb93095c6c89ae94732519c0a276bb9d2f78234508d55",
+  "wordpress-conekta-payment-gateway/CVE-2026-49066.yaml": "b3ffbb056d0365a4b657639c3abe9b938ea0df33a4b73a1fdbf553533b510333",
   "wordpress-knit-pay/CVE-2026-49070.yaml": "fe24061001dd86893e63e16ce927b1a9e858e784dcb19d592e028a0acca64e1e",
-  "wordpress-listdom/CVE-2026-49063.yaml": "10615db209018ff064bd360c6e4a902b6d104ab34c32f008331c7dc8bd4c1549"
+  "wordpress-listdom/CVE-2026-49063.yaml": "8c28a4f5cc6135cdc000e591cfe201f7fedd6e5a3776e3ff7043d2d9587de8bf"
 }

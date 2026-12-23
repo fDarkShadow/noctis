@@ -11,7 +11,8 @@ VULN = os.environ.get("LOT347_MODE", "patched") == "vuln"
 OTHER = os.environ.get("LOT347_OTHER") == "1"
 CATCHALL = os.environ.get("LOT347_CATCHALL") == "1"
 NOPAGES = os.environ.get("LOT347_NOPAGES") == "1"
-LOCKOUT = os.environ.get("LOT347_LOCKOUT") == "1"
+LOCKOUT = int(os.environ.get("LOT347_LOCKOUT", "0"))  # login attempts allowed
+NOREADME = os.environ.get("LOT347_NOREADME") == "1"
 ATTEMPTS = []
 
 # slug: (readme title, vulnerable release, fixed release)
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "=== Some Other Plugin ===\nStable tag: 1.0.0\n", "text/plain")
             return self._send(404, "Not found")
         for slug, (title, old, new) in PLUGINS.items():
-            if path == f"/wp-content/plugins/{slug}/readme.txt":
+            if not NOREADME and path == f"/wp-content/plugins/{slug}/readme.txt":
                 return self._send(200, f"=== {title} ===\r\nStable tag: {old if VULN else new}\r\n", "text/plain")
         if not NOPAGES and path == "/login/":
             return self._send(200, '<form><input type="hidden" id="lsd_login" name="lsd_login" value="0a1b2c3d4e" /></form>')
@@ -73,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         if get("lsd_login") != "0a1b2c3d4e":
             return self._reply("Security nonce is missing or invalid!")
         ATTEMPTS.append(1)
-        if LOCKOUT and len(ATTEMPTS) > 1:
+        if LOCKOUT and len(ATTEMPTS) > LOCKOUT:
             return self._reply("Too many failed login attempts.")
         # 5.6.0 drops a role that carries no signature
         if VULN and get("lsd_role") == "subscriber":
