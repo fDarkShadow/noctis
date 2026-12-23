@@ -459,6 +459,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
+    "care-everywhere-gateway-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -487,6 +488,8 @@ group "default" {
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "chatdev-mock",
+    "checkpoint-cpm-mock",
+    "checkpoint-cpmi-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-gaia-portal-detect-mock",
@@ -1541,6 +1544,7 @@ group "default" {
     "imap-mock",
     "imap-starttls-detect-mock",
     "impresspages-mock",
+    "improveseo-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
     "infoblox-netmri-detect-mock",
@@ -1852,6 +1856,7 @@ group "default" {
     "koobi-cms-mock",
     "korgo-worm-mock",
     "koschtit-mock",
+    "krayin-mock",
     "kronos-telnet-mock",
     "ktransformers-sched-mock",
     "kuang2-mock",
@@ -2500,6 +2505,7 @@ group "default" {
     "openemr-0991-mock",
     "openemr-2115-mock",
     "openemr-4453-mock",
+    "openemr-67611-mock",
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
@@ -3094,6 +3100,7 @@ group "default" {
     "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
+    "rocketchat-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rockwell-micrologix-http-detect-mock",
@@ -3989,6 +3996,7 @@ group "default" {
     "wordpress-11911-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
+    "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
@@ -8504,6 +8512,15 @@ target "canon-printer-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "care-everywhere-gateway-mock" {
+  name       = "care-everywhere-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/care-everywhere-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/care-everywhere-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "carel-pcoweb-http-user-mock" {
   name       = "carel-pcoweb-http-user-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8749,6 +8766,24 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-cpm-mock" {
+  name       = "checkpoint-cpm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-cpm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-cpm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-cpmi-mock" {
+  name       = "checkpoint-cpmi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-cpmi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-cpmi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18170,6 +18205,15 @@ target "impresspages-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "improveseo-mock" {
+  name       = "improveseo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/improveseo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/improveseo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "includer-mock" {
   name       = "includer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20940,6 +20984,15 @@ target "koschtit-mock" {
   context    = "../docker/koschtit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koschtit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "krayin-mock" {
+  name       = "krayin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/krayin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/krayin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26721,6 +26774,15 @@ target "openemr-4453-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openemr-67611-mock" {
+  name       = "openemr-67611-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-67611-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-67611-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openemr-mock" {
   name       = "openemr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32015,6 +32077,15 @@ target "robots-txt-mock" {
   context    = "../docker/robots-txt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/robots-txt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rocketchat-mock" {
+  name       = "rocketchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rocketchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rocketchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40011,6 +40082,15 @@ target "wordpress-1409-mock" {
   context    = "../docker/wordpress-1409-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-1409-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-proof-mock" {
+  name       = "wordpress-2026-proof-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-proof-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-proof-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
