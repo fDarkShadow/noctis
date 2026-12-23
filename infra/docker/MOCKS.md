@@ -822,6 +822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2026-79855
 - arubaos/CVE-2026-79858
 - arubaos/CVE-2026-79887
+- arubaos/CVE-2026-95787
 - sonicwall-sonicos/CVE-2026-107154
 - sonicwall-sonicos/CVE-2026-107155
 
@@ -13370,6 +13371,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot558-2026-mock
+- dagu/CVE-2026-126752
+- dialoqbase/CVE-2026-63189
+- phpgurukul-elms/CVE-2026-128662
+- wordpress-immonex-kickstart/CVE-2026-123419
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
