@@ -4586,6 +4586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
+## h2ogpt-mock
+- h2ogpt/CVE-2026-65700
+
 ## ha-bridge-detect-mock
 - ha-bridge/ha-bridge-detect
 
@@ -10792,6 +10795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-easyfaq-sqli-mock
 - joomla/joomla-com-easyfaq-sql-injection
+
+## joomla-easystore-mock
+- joomla-easystore/CVE-2026-65761
 
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654

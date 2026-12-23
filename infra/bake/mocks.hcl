@@ -1327,6 +1327,7 @@ group "default" {
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
+    "h2ogpt-mock",
     "ha-bridge-detect-mock",
     "ha-bridge-mock",
     "habari-config-path-mock",
@@ -1700,6 +1701,7 @@ group "default" {
     "joomla-contenthistory-mock",
     "joomla-easy-youtube-gallery-mock",
     "joomla-easyfaq-sqli-mock",
+    "joomla-easystore-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-event-booking-mock",
@@ -16216,6 +16218,15 @@ target "gw-security-camera-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "h2ogpt-mock" {
+  name       = "h2ogpt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/h2ogpt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/h2ogpt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ha-bridge-detect-mock" {
   name       = "ha-bridge-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19538,6 +19549,15 @@ target "joomla-easyfaq-sqli-mock" {
   context    = "../docker/joomla-easyfaq-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-easyfaq-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-easystore-mock" {
+  name       = "joomla-easystore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-easystore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-easystore-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
