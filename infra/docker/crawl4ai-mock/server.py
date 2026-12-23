@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Crawl4AI Docker API mock (CVE-2026-26217, CVE-2026-26216).
+"""Crawl4AI Docker API mock (CVE-2026-26217, CVE-2026-26216, CVE-2026-56258).
 
 CRAWL4AI_MODE:
   vuln      /html reads file:// URLs (0.7.8 reply shapes)
   patched   file:// refused with 400 (0.8.0)
   catchall  every /html request answers the passwd page (the absent-file control must suppress the finding)
+  token     /crawl/job asks for a token (CVE-2026-56258)
   /crawl    vuln runs the hook arithmetic (0.7.8 error report), patched answers 403, echo returns the request
 """
 import os
@@ -42,7 +43,26 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(403, '{"detail":"Hooks are disabled. Set CRAWL4AI_HOOKS_ENABLED=true to enable."}', "application/json")
 
+    def _job(self):
+        """POST /crawl/job without urls (CVE-2026-56258): 0.8.7 and 0.8.8 validation replies."""
+        headers = json.loads(self._body()).get("webhook_config", {}).get("webhook_headers", {})
+        if MODE == "token":
+            return self._send(401, '{"detail":"Not authenticated"}', "application/json")
+        if MODE == "catchall":
+            return self._send(200, '{"status":"ok"}', "application/json")
+        errors = [{"type": "missing", "loc": ["body", "urls"], "msg": "Field required"}]
+        for name, value in headers.items():
+            if not isinstance(value, str):
+                errors.append({"type": "string_type", "loc": ["body", "webhook_config", "webhook_headers", name],
+                               "msg": "Input should be a valid string"})
+            elif MODE == "patched" and name.lower() == "host":
+                errors.append({"type": "value_error", "loc": ["body", "webhook_config", "webhook_headers"],
+                               "msg": "Value error, webhook header not allowed: Host"})
+        self._send(422, json.dumps({"detail": errors}, separators=(",", ":")), "application/json")
+
     def do_POST(self):
+        if self.path == "/crawl/job":
+            return self._job()
         if self.path == "/crawl":
             return self._crawl()
         try:

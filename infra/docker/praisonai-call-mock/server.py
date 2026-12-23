@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""PraisonAI call server mock (CVE-2026-47396), from praisonai 4.6.39 / 4.6.40.
+"""PraisonAI Call API mock (CVE-2026-61435).
 
-PRAISONAI_CALL_MODE: vuln, patched (4.6.40, no token set), token (vulnerable build with a token) or other.
+PRAISONAI_CALL_MODE
+  vuln      auth disabled, the localhost guard trusts the Host header
+  patched   refused whatever the Host header
+  open      agent list served to any Host (not the Host header bypass)
+  catchall  every path answers the same page
 """
+import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -16,25 +21,25 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _send(self, code, body, ct="application/json"):
-        data = body.encode()
+        body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
-        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(data)
+        self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/status":
-            name = "Another" if MODE == "other" else "Praison AI"
-            self._send(200, f"<html><body><h1>{name} Call Server is running!</h1></body></html>", "text/html")
+        agents = '{"agents":["mock-agent"],"count":1,"status":"success"}'
+        refused = '{"detail":"PRAISONAI_CALL_AUTH=disabled is only permitted for localhost binding"}'
+        host = (self.headers.get("Host") or "").split(":")[0]
+        if MODE == "catchall":
+            self._send(200, "<html>PraisonAI</html>", "text/html")
         elif self.path != "/api/v1/agents":
             self._send(404, '{"detail":"Not Found"}')
-        elif MODE == "patched":
-            self._send(503, '{"detail":"CALL_SERVER_TOKEN is not configured."}')
-        elif MODE == "token":
-            self._send(401, '{"detail":"Unauthorized"}')
+        elif MODE == "open" or (MODE == "vuln" and host == "127.0.0.1"):
+            self._send(200, agents)
         else:
-            self._send(200, '{"agents":["assistant"],"count":1,"status":"success"}')
+            self._send(503, refused)
 
 
 if __name__ == "__main__":
