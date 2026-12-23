@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """SGLang mock: multimodal server (HTTP + ZeroMQ broker) and LLM server.
 
+SGLANG_VERSION overrides the announced version; SGLANG_API_KEY=1 refuses unauthenticated POSTs to
+/update_weights_from_tensor (CVE-2026-86793).
+
 SGLANG_MODE:
   vuln     all four flaws
   patched  broker not reachable, upload name reduced to its base name,
@@ -98,7 +101,8 @@ class Handler(BaseHTTPRequestHandler):
                 "language_only": MODE != "no_epd",
                 "encoder_transfer_backend": "zmq_to_scheduler",
                 "weight_version": "default",
-                "version": "0.5.9" if VULN or MODE == "no_epd" else "0.5.10",
+                "version": os.environ.get("SGLANG_VERSION")
+                or ("0.5.9" if VULN or MODE == "no_epd" else "0.5.10"),
             })
         return self._send(404, {"detail": "Not Found"})
 
@@ -108,6 +112,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, raw, "text/plain")
         if MODE == "other":
             return self._send(404, {"detail": "Not Found"})
+        if self.path == "/update_weights_from_tensor":
+            if os.environ.get("SGLANG_API_KEY"):
+                return self._send(401, {"error": "Unauthorized"})
+            if b"serialized_named_tensors" not in raw:
+                # Request validation, before anything is deserialized.
+                return self._send(400, {"object": "error", "type": "Bad Request", "message":
+                                        "[{'type': 'missing', 'loc': ('body', "
+                                        "'serialized_named_tensors'), 'msg': 'Field required'}]"})
+            return self._send(400, {"success": False, "message": "invalid payload"})
         if self.path == "/v1/images/edits":
             return self._edits(raw)
         if self.path == "/generate":
