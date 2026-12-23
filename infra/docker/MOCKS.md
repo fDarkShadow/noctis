@@ -1657,6 +1657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
+## bigcommerce-mcp-mock
+- bigcommerce-api-mcp/CVE-2026-138034
+
 ## bigforum-mock
 - bigforum/CVE-2010-0948
 
@@ -8522,6 +8525,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmeetings/CVE-2023-28936
 - openmeetings/CVE-2023-29032
 - openmeetings/CVE-2023-29246
+- openmeetings/CVE-2026-112162
 - openshift-console/CVE-2026-75887
 - ordasoft-joomla-cck/CVE-2026-102427
 - otrs/CVE-2017-14635
@@ -18241,6 +18245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
+## pydantic-deep-mock
+- pydantic-deep/CVE-2026-137954
+
 ## pydio-mock
 - pydio/CVE-2019-10046
 
@@ -20691,6 +20698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-release-notes-detect-mock
 - tomcat/tomcat-release-notes-detect
+
+## tooljet-137963-mock
+- tooljet/CVE-2026-137963
 
 ## tooljet-health-mock
 - tooljet/CVE-2026-151642
