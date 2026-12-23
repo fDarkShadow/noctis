@@ -317,7 +317,7 @@
   "aproxengine/aproxengine-v6-vulnerable-release.yaml": "9924d4d2a70db28ee5ea7723a54c18fc2734c474fadd1e3d5ce0970656e9690e",
   "aptabase/CVE-2026-125758.yaml": "b6bf462bc3d1da947c89850c3d52e909ef6dafbcedea8740073742ae7f3c50c4",
   "arbor-peakflow/CVE-2012-4685.yaml": "d49b1fef70e5f32f1c701b55ef15160a0caa2c03730dea9b250e1e8ed236652c",
-  "arcane/CVE-2026-40242.yaml": "0c483b7a689eb6dfbbc2a425b314a7e14bd9e6471474a226317d4f8fc6d5a1ba",
+  "arcane/CVE-2026-40242.yaml": "a1d35c4edaf2c5d775c04164bc78d0582b61944ef230f39a781848c4b78696b8",
   "archibus/CVE-2026-107187.yaml": "4880b9b77934b482bdaac789191e2e040088d44b081cbb8c7a9f514387191f45",
   "archibus/CVE-2026-107188.yaml": "1f6eb2091e120f6ccf3eeccc6a86640c6a87343483aab8d25129c3e79701688f",
   "areca-raid/default-credentials.yaml": "ac1f64ef4ccb2d4b116e0ac37cdf9621ad80217741ec2920c10cdf3d7e23cfd6",
