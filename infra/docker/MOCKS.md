@@ -864,6 +864,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33485
 - avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
+- avideo/CVE-2026-84208
+- avideo/CVE-2026-84478
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -8564,6 +8566,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/CVE-2018-14955
 - suitecrm/CVE-2026-33289
 - symetrix-edge/CVE-2026-156190
+- team-password-manager/CVE-2026-84699
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
@@ -9057,6 +9060,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gotmls/CVE-2022-2599
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
+- wordpress-gravityforms/CVE-2026-19513
 - wordpress-header-footer-code-manager/CVE-2021-24791
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
@@ -15241,6 +15245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-webadmin-mock
 - peplink-balance/peplink-balance-webadmin-detect
 
+## pepperl-iolm-mock
+- pepperl-fuchs-io-link-master/CVE-2026-27557
+
 ## perl-http-detect-mock
 - perl/perl-http-detect
 
@@ -16998,6 +17005,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sigmaforms-52705-mock
 - wordpress-sigmaforms-pro/CVE-2026-52705
+- wordpress-sigmaforms-pro/CVE-2026-78657
 
 ## silex-sitemap-xss-mock
 - silex/silex-sitemap-id-site-xss
@@ -20114,6 +20122,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-product-shortlist/CVE-2026-16950
 - wordpress-resido/CVE-2026-73387
+
+## wp-lot171-mock
+- wordpress-gf-multi-uploader/CVE-2026-87796
+- wordpress-paid-downloads/CVE-2026-87935
+- wordpress-todo-lists-for-membership-sites/CVE-2026-86801
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
