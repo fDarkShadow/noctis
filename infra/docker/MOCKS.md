@@ -15573,6 +15573,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## payara-mock
 - payara/CVE-2021-41381
+- payara/CVE-2026-90908
 
 ## payload-105844-mock
 - payload-cms/CVE-2026-105844
@@ -21267,6 +21268,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xuezhuli-filesharing-web-detect-mock
 - xuezhuli-filesharing/xuezhuli-filesharing-web-detect
+
+## xweb-evo-mock
+- xweb-evo/CVE-2026-124002
+- xweb-evo/CVE-2026-124004
+- xweb-evo/CVE-2026-124007
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
