@@ -8,6 +8,7 @@ FTP_MODE
   other     another service: greets with a "+OK" POP3-style line
   silent    accepts the connection and sends nothing
 FTP_PORT  listening port (default 21)
+FTP_BANNER  greeting of the vuln / patched / catchall modes (optional)
 """
 import os
 import socket
@@ -22,7 +23,8 @@ def handle(conn):
     try:
         conn.settimeout(10)
         if MODE in ("vuln", "patched", "catchall"):
-            conn.sendall(b"220 Mock FTP server ready\r\n")
+            banner = os.environ.get("FTP_BANNER") or "220 Mock FTP server ready"
+            conn.sendall(banner.encode() + b"\r\n")
             f = conn.makefile("rb")
             for raw in f:
                 cmd = raw.strip().upper()
