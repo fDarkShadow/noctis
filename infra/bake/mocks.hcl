@@ -1039,6 +1039,7 @@ group "default" {
     "enet-smart-home-mock",
     "enigma2-mock",
     "enip-detect-mock",
+    "enquiry-59512-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -2662,6 +2663,7 @@ group "default" {
     "parasite-mothership-mock",
     "parse-server-30941-mock",
     "parsp-phpinfo-mock",
+    "participants-59525-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -3671,6 +3673,7 @@ group "default" {
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
+    "truebooker-61950-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
     "turboseek-tseekdir-mock",
@@ -4230,6 +4233,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpad-mock",
     "wpdatatables-49080-mock",
+    "wpdm-61948-mock",
     "wpn-xm-xss-mock",
     "wppa-6379-mock",
     "wpquiz-mock",
@@ -13669,6 +13673,15 @@ target "enip-detect-mock" {
   context    = "../docker/enip-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enip-detect-mock:${variant}"]
+}
+
+target "enquiry-59512-mock" {
+  name       = "enquiry-59512-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enquiry-59512-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enquiry-59512-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "eocms-index-theme-lfi-mock" {
@@ -28159,6 +28172,15 @@ target "parsp-phpinfo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "participants-59525-mock" {
+  name       = "participants-59525-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/participants-59525-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/participants-59525-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "particle-wiki-mock" {
   name       = "particle-wiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37153,6 +37175,15 @@ target "truc-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "truebooker-61950-mock" {
+  name       = "truebooker-61950-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/truebooker-61950-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/truebooker-61950-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trustport-webfilter-mock" {
   name       = "trustport-webfilter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42167,6 +42198,15 @@ target "wpdatatables-49080-mock" {
   context    = "../docker/wpdatatables-49080-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpdatatables-49080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdm-61948-mock" {
+  name       = "wpdm-61948-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdm-61948-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdm-61948-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
