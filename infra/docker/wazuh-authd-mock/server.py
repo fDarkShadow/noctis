@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wazuh manager authd (TCP 1515, TLS) enrollment answers, as observed on wazuh-manager 4.13.1 / 4.14.5 / 4.14.6.
 
-Modes (WAZUH_MODE): vuln, patched (rejects the dot names), password (enrollment password required),
+Modes (WAZUH_MODE): vuln, legacy (vulnerable 4.0 - 4.12 reply format), patched (rejects the dot names), password (enrollment password required),
 other (an unrelated TLS service). The mock never enrolls anything.
 """
 import os
@@ -46,7 +46,12 @@ class Handler(socketserver.BaseRequestHandler):
                     if not chunk:
                         return
                     data += chunk
-                sock.sendall(reply(data.decode("utf-8", "replace").strip()).encode())
+                answer = reply(data.decode("utf-8", "replace").strip())
+                if MODE == "legacy":
+                    sock.sendall(answer.replace(". Unable to add agent", "").encode())
+                    sock.sendall(b"ERROR: Unable to add agent")
+                else:
+                    sock.sendall(answer.encode())
         except (OSError, ssl.SSLError):
             pass
 

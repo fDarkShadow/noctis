@@ -25,7 +25,7 @@ README = {
     "sfl": ("simple-file-list", "Simple File List", "6.3.11", "6.3.12"),
 }
 OPML = ('<?xml version="1.0"?>\n<opml version="1.0">\n<head><title>Links</title>\n'
-        '<!-- generator="WordPress/7.2" -->\n</head>\n<body></body>\n</opml>\n')
+        '<dateCreated>Wed, 23 Dec 2026 01:00:00 GMT</dateCreated>\n</head>\n<body></body>\n</opml>\n')
 
 
 class Handler(BaseHTTPRequestHandler):
