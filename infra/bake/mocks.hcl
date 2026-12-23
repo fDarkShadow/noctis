@@ -1836,6 +1836,7 @@ group "default" {
     "joomla-xshop-mock",
     "joomla-yjcontactus-view-lfi-mock",
     "joomla-youtube-gallery-mock",
+    "joomla-youtube-gallery-search-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
     "joostina-search-xss-mock",
@@ -2208,6 +2209,7 @@ group "default" {
     "miniweb-mock",
     "miniwebsvr-mock",
     "mintboard-login-xss-mock",
+    "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
@@ -3485,6 +3487,7 @@ group "default" {
     "sphider-mock",
     "sphpblog-mock",
     "spip-4557-mock",
+    "spip-72708-mock",
     "spip-mock",
     "spip-plugins-mock",
     "splunk-5198-mock",
@@ -3947,6 +3950,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wavlink-sync-mock",
     "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
@@ -20954,6 +20958,15 @@ target "joomla-youtube-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-youtube-gallery-search-mock" {
+  name       = "joomla-youtube-gallery-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-youtube-gallery-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-youtube-gallery-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-yvhotels-sqli-mock" {
   name       = "joomla-yvhotels-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24271,6 +24284,15 @@ target "mintboard-login-xss-mock" {
   context    = "../docker/mintboard-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mintboard-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mipl-checkout-mock" {
+  name       = "mipl-checkout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mipl-checkout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mipl-checkout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35660,6 +35682,15 @@ target "spip-4557-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spip-72708-mock" {
+  name       = "spip-72708-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-72708-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-72708-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-mock" {
   name       = "spip-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39786,6 +39817,15 @@ target "watson-lfi-mock" {
   context    = "../docker/watson-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/watson-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wavlink-sync-mock" {
+  name       = "wavlink-sync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wavlink-sync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wavlink-sync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
