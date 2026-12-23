@@ -47,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><head><title>ARCHIBUS Web Central</title></head></html>",
                               "text/html", "JSESSIONID=0A1B2C3D4E5F; Path=/archibus")
         if self.path in FILES:
-            return self._send(200, FILES[self.path], "text/xml")
+            return self._send(200, re.sub(r"<!--.*?-->", "", FILES[self.path]), "text/xml")
         self._send(404, "Not found", "text/plain")
 
     def do_POST(self):
