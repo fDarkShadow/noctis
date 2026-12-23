@@ -3,7 +3,8 @@
 
 LOT433_PRODUCT: digits | jawn | freightco
 LOT433_MODE:    vuln (last affected version) | patched (next version)
-LOT433_VARIANT: "" | other (another product) | libs (digits: only bundled libraries and the WordPress version)
+LOT433_VARIANT: "" | other (another product) | libs (digits: only bundled libraries) |
+                core (digits: assets carrying the WordPress version)
 LOT433_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -33,6 +34,8 @@ def files():
         elif VARIANT == "libs":
             page = link(assets + "css/bootstrap.min.css", "4.0.0") + link(assets + "js/select2.min.js", "4.0.13")
             page += link("themes/x/style.css", "6.9")
+        elif VARIANT == "core":
+            page = '<meta name="generator" content="WordPress 7.0" />' + link(assets + "css/login.min.css", "7.0")
         else:
             page = link(assets + "css/login.min.css", VERSION) + link(assets + "css/main.min.css", VERSION)
         return {"/": "<html><head>%s</head></html>" % page}

@@ -5,7 +5,8 @@ Answers copied from webpack-dev-middleware 7.4.5 (vuln) and 7.4.6 (patched).
 WDM_MODE:    vuln | patched
 WDM_PREFIX:  publicPath (default /assets)
 WDM_VARIANT: "" | custom (publicPath /bundle, only known from the home page) |
-             nginx (alias off-by-slash, not this product) | catchall (same manifest everywhere)
+             nginx (alias off-by-slash, not this product) | catchall (same manifest everywhere) |
+             spa (home page answered for unknown paths)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -48,6 +49,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "console.log(1)", "text/javascript")
         if rest == "../package.json":
             return self._send(200, MANIFEST, "application/json; charset=utf-8")
+        if VARIANT == "spa":
+            return self._send(200, "<html>app</html>")
         return self._send(404, "nf")
 
 
