@@ -32,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             return self._send(200, "<html><img src='/wp-content/uploads/2026/12/a.png'></html>")
         if self.path == "/wp-content/plugins/image-sizes/readme.txt":
-            version = "6.4" if VULN else "6.5"
+            version = "5.8.37" if VARIANT == "old_branch" else "6.4" if VULN else "6.5"
             return self._send(200, f"=== ThumbPress – Compress Images ===\n\nStable tag: {version}\n", "text/plain")
         if self.path == "/":
             img = "" if VARIANT == "no_image" else "<img src='/wp-content/uploads/2026/12/a.png'>"
