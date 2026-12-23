@@ -991,6 +991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
+## axigen-webadmin-mock
+- axigen/CVE-2026-157299
+
 ## axis-camera-8256-mock
 - axis-camera/CVE-2015-8256
 
@@ -2432,6 +2435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
+
+## cmssw-ecal-conddb-mock
+- cmssw/CVE-2026-157272
 
 ## cobalt-qube-webmail-mock
 - cobalt-qube/CVE-2001-1408
@@ -7933,6 +7939,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-versions-ocs-7-0-12
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
+- pharos-mosaic/CVE-2026-2417
 - photoview/CVE-2026-96673
 - phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
@@ -9475,6 +9482,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-booking/CVE-2026-54820
 - wordpress-jet-engine/CVE-2026-12360
 - wordpress-jet-engine/CVE-2026-66613
+- wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
@@ -12056,6 +12064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## leemons-mock
+- leemons/CVE-2026-157314
+
 ## lerobot-mock
 - lerobot/CVE-2026-25874
 
@@ -12692,6 +12703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
+
+## mcp-memory-service-mock
+- mcp-memory-service/CVE-2026-157277
 
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
@@ -15083,6 +15097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## nvidia-dynamo-mock
+- nvidia-dynamo/CVE-2026-67467
+
 ## obby-service-detect-mock
 - general/obby-service-detect
 
@@ -15260,6 +15277,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
+
+## openclaw-feishu-mock
+- openclaw/CVE-2026-32974
 
 ## opencode-mock
 - opencode/CVE-2026-22812
