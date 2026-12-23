@@ -2873,6 +2873,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - deepwiki/CVE-2026-72567
 
 ## deepwiki-open-mock
+- deepwiki-open/CVE-2026-103591
 - deepwiki-open/CVE-2026-72602
 - deepwiki-open/CVE-2026-90946
 
@@ -2937,6 +2938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## deviceexpert-traversal-mock
 - manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
+
+## devkit-pro-mock
+- wordpress-devkit-pro/CVE-2026-14378
 
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
@@ -6390,6 +6394,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-25169
 - apache-tika/CVE-2022-30126
 - apache-tika/CVE-2022-33879
+- armember/CVE-2026-42417
 - armember/CVE-2026-5076
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
@@ -8865,6 +8870,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-56022
 - winstone/CVE-2026-56122
 - wirtualna-uczelnia/CVE-2026-34906
+- woocommerce-simple-auctions/CVE-2026-42635
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
@@ -9001,6 +9007,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
+- wordpress-devkit-pro/CVE-2026-14378
 - wordpress-doctreat/CVE-2026-39770
 - wordpress-download-monitor/CVE-2021-23174
 - wordpress-download-monitor/CVE-2021-24786
@@ -9419,6 +9426,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premium-seo/CVE-2026-14812
 - wordpress-premmerce-permalink-manager/CVE-2026-97272
 - wordpress-premmerce-wishlist/CVE-2026-54849
+- wordpress-premmerce-wishlist/CVE-2026-97268
+- wordpress-premmerce-wishlist/CVE-2026-97273
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
@@ -11508,6 +11517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
 
+## kkfileview-mock
+- kkfileview/CVE-2026-95140
+
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
@@ -12641,6 +12653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
+
+## mooncake-106038-mock
+- mooncake/CVE-2026-106038
 
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
@@ -15333,6 +15348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## payara-mock
 - payara/CVE-2021-41381
 
+## payload-105844-mock
+- payload-cms/CVE-2026-105844
+
 ## payload-25544-mock
 - payload-cms/CVE-2026-25544
 
@@ -16202,6 +16220,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
+- wordpress-premmerce-wishlist/CVE-2026-97268
+- wordpress-premmerce-wishlist/CVE-2026-97273
 
 ## preprojects-sqli-mock
 - preprojects/page-id-sqli
@@ -17660,6 +17680,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 
+## sp-property-avideo-2026-mock
+- avideo/CVE-2026-88876
+- joomla-sp-property/CVE-2026-78082
+- wordpress-acymailing/CVE-2026-77807
+- wordpress-direct-download-for-woocommerce/CVE-2026-15019
+- wordpress-netreviews/CVE-2026-81800
+
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132
 
@@ -18079,6 +18106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tapflow-mock
 - tapflow/CVE-2026-155382
+
+## taskcluster-mock
+- taskcluster/CVE-2026-55094
 
 ## taskfreak-mock
 - taskfreak/CVE-2010-1520
@@ -19643,6 +19673,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-siteskite/CVE-2026-96349
 - wordpress-wp-data-access/CVE-2026-93621
 - wordpress-yith-woocommerce-ajax-search/CVE-2026-96352
+
+## wordpress-2026-lot184-mock
+- wordpress/CVE-2026-62071
+- wordpress/CVE-2026-81809
+- wordpress/CVE-2026-89296
 
 ## wordpress-2026-lot197-mock
 - wordpress-cardea/CVE-2026-62065
