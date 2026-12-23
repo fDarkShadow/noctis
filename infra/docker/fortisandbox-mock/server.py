@@ -24,11 +24,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if self.path != "/jsonrpc/":
+        if self.path != ("/fortisandbox/jsonrpc/" if MODE == "v5" else "/jsonrpc/"):
             self._send(404, "{}")
         elif MODE in self.VERSIONS:
             self._send(200, json.dumps({"result": {"status": {"code": 0, "message": "OK"}, "data": {
-                "Version": "FortiSandbox-VM " + self.VERSIONS[MODE], "Serial-Number": "FSA-VM0000000000"}}}))
+                "Version": ("" if MODE == "v5" else "FortiSandbox-VM ") + self.VERSIONS[MODE], "Serial-Number": "FSA-VM0000000000"}}}))
         elif MODE == "other":
             self._send(200, json.dumps({"Version": "Appliance v4.4.8", "Serial-Number": "X"}))
         else:

@@ -15,7 +15,7 @@ import paramiko
 
 MODE = os.environ.get("FORTIWEB_MODE", "patched")
 KEY = paramiko.RSAKey.generate(2048)
-STATUS = b"Version:            FortiWeb-VM 7.6.6,build1100(GA),250101\r\nSerial-Number:      FVVM000000000000\r\n"
+STATUS = b"International Version:FortiWeb-VM 7.6.6,build1100(GA),250101\r\nSerial-Number:      FVVM000000000000\r\n"
 
 
 def send_reply(channel, reply):
