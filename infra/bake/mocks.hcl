@@ -30,6 +30,7 @@ group "default" {
     "acastellon-auth-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
+    "accessally-mock",
     "acemanager-mock",
     "acer-wave7-mock",
     "achecker-4501-mock",
@@ -557,6 +558,7 @@ group "default" {
     "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
+    "cassandra-web-mock",
     "cast-localvideo-mock",
     "cauposhop-mock",
     "cctiddly-mock",
@@ -1898,6 +1900,7 @@ group "default" {
     "intelbras-ncloud-detect-mock",
     "intelbras-ncloud-mock",
     "intelbras-ncloud300-telnet-mock",
+    "intelbras-rf301k-mock",
     "intelbras-wrn-detect-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
@@ -4105,6 +4108,7 @@ group "default" {
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
     "sonos-status-topology-disclosure-mock",
+    "sony-bravia-signage-mock",
     "sony-ipela-engine-camera-detect-mock",
     "sony-network-camera-default-credentials-mock",
     "sony-snc-http-detect-mock",
@@ -4712,6 +4716,7 @@ group "default" {
     "webcamxp-traversal-mock",
     "webcollab-2652-mock",
     "webcookbook-xss-mock",
+    "webdamn-ums-mock",
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
     "webedition-detect-mock",
@@ -5782,6 +5787,15 @@ target "accellion-fta-mock" {
   context    = "../docker/accellion-fta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/accellion-fta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "accessally-mock" {
+  name       = "accessally-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/accessally-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/accessally-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10497,6 +10511,15 @@ target "cassandra-thrift-mock" {
   context    = "../docker/cassandra-thrift-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cassandra-thrift-mock:${variant}"]
+}
+
+target "cassandra-web-mock" {
+  name       = "cassandra-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cassandra-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cassandra-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cast-localvideo-mock" {
@@ -22482,6 +22505,15 @@ target "intelbras-ncloud300-telnet-mock" {
   context    = "../docker/intelbras-ncloud300-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-ncloud300-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-rf301k-mock" {
+  name       = "intelbras-rf301k-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-rf301k-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-rf301k-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42192,6 +42224,15 @@ target "sonos-status-topology-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sony-bravia-signage-mock" {
+  name       = "sony-bravia-signage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-bravia-signage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-bravia-signage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sony-ipela-engine-camera-detect-mock" {
   name       = "sony-ipela-engine-camera-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47621,6 +47662,15 @@ target "webcookbook-xss-mock" {
   context    = "../docker/webcookbook-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webcookbook-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webdamn-ums-mock" {
+  name       = "webdamn-ums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webdamn-ums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webdamn-ums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

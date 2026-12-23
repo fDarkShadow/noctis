@@ -91,6 +91,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - accellion-fta/CVE-2015-2856
 - accellion-fta/CVE-2015-2857
 
+## accessally-mock
+- accessally/CVE-2020-36875
+
 ## acemanager-mock
 - sierra-wireless-aleos/acemanager-default-password
 
@@ -2114,6 +2117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cassandra-thrift-mock
 - general/cassandra-thrift
+
+## cassandra-web-mock
+- cassandra-web/CVE-2020-36939
 
 ## cast-localvideo-mock
 - cast-localvideo/CVE-2026-72571
@@ -12071,6 +12077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-ncloud300-telnet-mock
 - intelbras/intelbras-ncloud300-telnet-default-credentials
 
+## intelbras-rf301k-mock
+- intelbras/CVE-2020-36963
+
 ## intelbras-wrn-detect-mock
 - intelbras/intelbras-wrn-detect
 
@@ -20258,6 +20267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonos-status-topology-disclosure-mock
 - sonos/sonos-status-topology-disclosure
 
+## sony-bravia-signage-mock
+- sony-bravia-signage/CVE-2020-36922
+
 ## sony-ipela-engine-camera-detect-mock
 - sony/sony-ipela-engine-camera-detect
 
@@ -22162,6 +22174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webcookbook-xss-mock
 - webcookbook/webcookbook-searchrecipe-title-xss
+
+## webdamn-ums-mock
+- webdamn-user-panel/CVE-2020-36945
 
 ## webdepo-cms-text-asp-mock
 - webdepo-cms/webdepo-cms-text-asp-wood-sqli
