@@ -10275,6 +10275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icecoder-mock
+- icecoder/CVE-2026-63722
+
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
@@ -19599,6 +19602,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-premium-2026-mock
 - wordpress-blocksy-companion-pro/CVE-2026-39596
+- wordpress-golo-framework/CVE-2026-28150
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
@@ -19606,6 +19610,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pearl/CVE-2026-27412
 - wordpress-perfmatters/CVE-2026-13251
 - wordpress-ppv-live-webcams/CVE-2026-27333
+- wordpress-security-malware-firewall/CVE-2026-66593
 - wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
