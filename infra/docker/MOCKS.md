@@ -7777,6 +7777,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2024-34507
 - mennekes-amtron/CVE-2026-8979
 - modula/CVE-2026-107659
+- n-central/CVE-2026-86218
 - netis/CVE-2026-36540
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
@@ -9758,6 +9759,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
+- wordpress-frontend-admin/CVE-2026-75816
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
@@ -9885,6 +9887,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-lumise/CVE-2026-15323
 - wordpress-lumise/CVE-2026-9713
 - wordpress-magic-login-mail/CVE-2026-126721
+- wordpress-mail-mint/CVE-2026-10196
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
 - wordpress-maintenance/CVE-2021-24533
@@ -12340,6 +12343,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## knowns-mock
 - knowns/CVE-2026-86538
+- knowns/CVE-2026-86543
 
 ## knx-detect-mock
 - general/knx-udp-detect
@@ -13467,6 +13471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mindsdb-mock
 - mindsdb/CVE-2026-73678
+
+## mindsdb-web-mock
+- mindsdb/CVE-2026-86173
 
 ## mingle-forum-search-xss-mock
 - mingle-forum/mingle-forum-search-xss
