@@ -1938,6 +1938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## capgo-mock
 - capgo/CVE-2026-56238
+- capgo/CVE-2026-56279
 
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
@@ -2785,6 +2786,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
+- crawl4ai/CVE-2026-56259
 
 ## crawlab-mock
 - crawlab/CVE-2026-90945
@@ -17062,6 +17064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## praisonai-agentos-mock
+- praisonai/CVE-2026-61426
+
 ## praisonai-bridge-mock
 - praisonai/CVE-2026-40289
 
@@ -21445,6 +21450,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-2026-lot300-mock
 - wordpress-my-sticky-bar/CVE-2026-3657
 - wordpress-simply-schedule-appointments/CVE-2026-3045
+
+## wp-2026-lot381-mock
+- wordpress-booking-package/CVE-2026-15335
+- wordpress-planyo/CVE-2026-3576
 
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss

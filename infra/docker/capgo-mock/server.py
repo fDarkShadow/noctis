@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Capgo global_stats exposure mock (CVE-2026-56238).
+"""Capgo exposure mock (CVE-2026-56238 global_stats, CVE-2026-56279 get_orgs_v7).
 
 CAPGO_MODE
   vuln      the anon key reads a global_stats row
   patched   permission denied for the anon role
   empty     the table answers an empty list
   catchall  every path answers the same page
+  rpc_any   every RPC call, existing or not, answers an empty list
 """
 import os
 import json
@@ -33,6 +34,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def _body(self):
         return self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
+
+    def do_POST(self):
+        self._body()
+        if MODE == "catchall":
+            return self._send(200, "<html>Capgo</html>")
+        if self.headers.get("apikey") != KEY:
+            return self._send(401, '{"message":"No API key found in request"}', "application/json")
+        if self.path == "/rest/v1/rpc/get_orgs_v7":
+            if MODE in ("vuln", "rpc_any"):
+                return self._send(200, "[]", "application/json")
+            return self._send(401, '{"code":"42501","message":"permission denied for function get_orgs_v7"}', "application/json")
+        if MODE == "rpc_any":
+            return self._send(200, "[]", "application/json")
+        self._send(404, '{"code":"PGRST202","message":"Could not find the function"}', "application/json")
 
     def do_GET(self):
         u = urlsplit(self.path)
