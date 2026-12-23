@@ -3686,6 +3686,7 @@ group "default" {
     "ricoh-printer-detect-mock",
     "riello-netman-204-detect-mock",
     "riello-netman-204-mock",
+    "riello-netman-71318-mock",
     "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -4885,6 +4886,7 @@ group "default" {
     "wordpress-lot490-mock",
     "wordpress-lot497-mock",
     "wordpress-lot57-mock",
+    "wordpress-lot609-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -38310,6 +38312,15 @@ target "riello-netman-204-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "riello-netman-71318-mock" {
+  name       = "riello-netman-71318-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-71318-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-71318-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rip-table-mock" {
   name       = "rip-table-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49036,6 +49047,15 @@ target "wordpress-lot57-mock" {
   context    = "../docker/wordpress-lot57-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot57-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot609-mock" {
+  name       = "wordpress-lot609-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot609-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot609-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

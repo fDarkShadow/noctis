@@ -18788,6 +18788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
 
+## riello-netman-71318-mock
+- riello-netman/CVE-2025-71318
+
 ## rip-table-mock
 - general/rip-routing-table-exposed
 
@@ -22742,6 +22745,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
+
+## wordpress-lot609-mock
+- wordpress-age-restriction/CVE-2025-49403
+- wordpress-geya-theme/CVE-2025-58924
+- wordpress-joly-theme/CVE-2025-58953
+- wordpress-neuronet-theme/CVE-2025-58952
 
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
