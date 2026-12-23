@@ -20044,6 +20044,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-product-shortlist/CVE-2026-16950
 - wordpress-resido/CVE-2026-73387
 
+## wp-lot172-2026-mock
+- migratico-lite/CVE-2026-62104
+- woo-price-drop-alert/CVE-2026-87770
+- wp-shortcut-link/CVE-2026-87767
+- yo/CVE-2026-87963
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
