@@ -6082,6 +6082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gallery/CVE-2006-0587
 - gallery/CVE-2006-1696
 - gallery/CVE-2006-4030
+- getsimple/CVE-2026-53953
+- ghost/CVE-2026-103271
+- ghost/CVE-2026-103272
 - gitea/CVE-2018-1000803
 - gitea/CVE-2018-18926
 - gitea/CVE-2019-1000002
@@ -6822,6 +6825,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-website-builder/CVE-2026-82923
 - wordpress-ajax-load-more-cache/CVE-2026-61991
 - wordpress-ann-theme/CVE-2026-65581
+- wordpress-authorizer/CVE-2026-103752
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-backupease/CVE-2026-97241
@@ -6855,6 +6859,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-live-preview/CVE-2026-87751
+- wordpress-wp-full-stripe-free/CVE-2026-62073
 - wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
