@@ -652,7 +652,7 @@
   "beward/beward-ip-camera-default-credentials.yaml": "c99a4fb325b9d853e29e64aea9acbcc591e368a1cfc9c5bf311458e72e2ad90e",
   "beward/beward-ip-camera-detect.yaml": "77e2c232e6e3d217e515df3d8a22a90ed5d4b14c7169e9a06d0e7f26435acde6",
   "beward/beward-ip-camera-file-disclosure.yaml": "b43764ef2455a79f1e3c3fb34d3f89a1b9d5a002d3a9d75327f7963d108546bb",
-  "beyondtrust/CVE-2024-12356.yaml": "01129046ee5b0abce56d5a672106347f86eac35bc384af38a11ee056fa520644",
+  "beyondtrust/CVE-2024-12356.yaml": "dfcb373bdee8000f75884b83a12034d7feb8b19745743e9c8c88fd2925bf1b26",
   "beyondtrust/CVE-2026-1731.yaml": "fa472f78cf2b3524298a6f0e5d56803b9424139b5925b5ba84768e0e1b20d341",
   "bftpd/CVE-2009-4593.yaml": "843dd1f55721b4866ca476afc9e910efb59685c174229fde0516b128a0a95e2d",
   "bftpd/CVE-2017-16892.yaml": "6fd3f1c4927318e2bac6e3d073045d282658c5052240e6eed2257db642e9c3c7",
