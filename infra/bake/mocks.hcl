@@ -1288,6 +1288,7 @@ group "default" {
     "goollery-2246-mock",
     "gosmart-mock",
     "gpt4free-mcp-mock",
+    "gpustack-mock",
     "gradio-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -1684,6 +1685,7 @@ group "default" {
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
     "joomla-contenthistory-mock",
+    "joomla-dpcalendar-mock",
     "joomla-easy-youtube-gallery-mock",
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
@@ -15836,6 +15838,15 @@ target "gpt4free-mcp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gpustack-mock" {
+  name       = "gpustack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpustack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpustack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gradio-mock" {
   name       = "gradio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19365,6 +19376,15 @@ target "joomla-contenthistory-mock" {
   context    = "../docker/joomla-contenthistory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-contenthistory-mock:${variant}"]
+}
+
+target "joomla-dpcalendar-mock" {
+  name       = "joomla-dpcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-dpcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-dpcalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "joomla-easy-youtube-gallery-mock" {

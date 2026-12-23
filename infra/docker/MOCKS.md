@@ -4460,6 +4460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
 
+## gpustack-mock
+- gpustack/CVE-2026-58658
+
 ## gradio-mock
 - gradio/CVE-2026-28414
 
@@ -6591,6 +6594,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
+- joomla-edocman/CVE-2026-57832
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -8859,6 +8863,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gotmls/CVE-2021-25101
 - wordpress-gotmls/CVE-2022-2599
 - wordpress-gravityforms/CVE-2026-118130
+- wordpress-gravityforms/CVE-2026-12997
 - wordpress-header-footer-code-manager/CVE-2021-24791
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
@@ -9284,6 +9289,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-41238
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
+- wordpress-uncanny-automator/CVE-2026-15008
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
 - wordpress-unyson/CVE-2022-2219
@@ -10729,6 +10735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
+
+## joomla-dpcalendar-mock
+- joomla-dpcalendar/CVE-2026-57831
 
 ## joomla-easy-youtube-gallery-mock
 - joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli
