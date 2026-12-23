@@ -459,6 +459,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
+    "care-everywhere-gateway-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -3997,6 +3998,7 @@ group "default" {
     "wordpress-11911-mock",
     "wordpress-1233-mock",
     "wordpress-1409-mock",
+    "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
@@ -8509,6 +8511,15 @@ target "canon-printer-http-detect-mock" {
   context    = "../docker/canon-printer-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-printer-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "care-everywhere-gateway-mock" {
+  name       = "care-everywhere-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/care-everywhere-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/care-everywhere-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40091,6 +40102,15 @@ target "wordpress-1409-mock" {
   context    = "../docker/wordpress-1409-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-1409-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-proof-mock" {
+  name       = "wordpress-2026-proof-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-proof-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-proof-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
