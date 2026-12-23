@@ -1010,6 +1010,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
 - avideo/CVE-2026-90537
+- avideo/CVE-2026-92913
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -4511,6 +4512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastify-http-proxy-mock
 - fastify-http-proxy/CVE-2026-85124
+
+## fatpipe-mock
+- fatpipe/CVE-2026-90822
 
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
@@ -8862,6 +8866,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2026-27833
 - piwigo/CVE-2026-27834
 - piwigo/CVE-2026-27885
+- piwigo/CVE-2026-44642
 - prestashop/CVE-2018-19126
 - prestashop/CVE-2018-20717
 - prestashop/CVE-2020-11074
@@ -17937,6 +17942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-http-detect-mock
 - rabbitmq/rabbitmq-http-detect
 
+## rabbitmq-web-stomp-mock
+- rabbitmq/CVE-2026-67230
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -18619,6 +18627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
 - servicenow/CVE-2026-74820
+- servicenow/CVE-2026-86858
+- servicenow/CVE-2026-86859
+- servicenow/CVE-2026-86860
 
 ## servicenow-13016-mock
 - servicenow/CVE-2026-13016
@@ -22721,6 +22732,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2026-28008
 - wordpress-mstore-api/CVE-2026-13447
 - wordpress-mstore-api/CVE-2026-27543
+
+## wp-lot464-mock
+- eduadmin-booking/CVE-2026-62101
+- wordpress-headless-sso/CVE-2026-62108
+- wpshopgermany-itrecht/CVE-2026-88795
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
