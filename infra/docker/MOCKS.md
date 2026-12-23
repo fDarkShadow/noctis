@@ -295,6 +295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agenticseek-mock
 - agenticseek/CVE-2026-72776
 
+## agno-agentos-mock
+- agno/CVE-2026-37003
+
 ## agora-mock
 - agora/CVE-2001-1199
 
@@ -5158,6 +5161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt-crawler-mock
 - gpt-crawler/CVE-2026-82286
+
+## gpt-researcher-mock
+- gpt-researcher/CVE-2026-37006
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
@@ -12712,6 +12718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
+## litellm-37004-mock
+- litellm/CVE-2026-37004
+
 ## litellm-mock
 - litellm/CVE-2026-49468
 
@@ -18422,6 +18431,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
+
+## servicenow-kb3152242-mock
+- servicenow/CVE-2026-18886
+- servicenow/CVE-2026-6876
 
 ## servicenow-ssti-mock
 - servicenow/CVE-2024-4879

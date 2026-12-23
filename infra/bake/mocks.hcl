@@ -95,6 +95,7 @@ group "default" {
     "agentchat-36719-mock",
     "agentflow-mock",
     "agenticseek-mock",
+    "agno-agentos-mock",
     "agora-mock",
     "agora-project-mock",
     "ai-goofish-monitor-mock",
@@ -1480,6 +1481,7 @@ group "default" {
     "gotenberg-2026-mock",
     "gpac-mock",
     "gpt-crawler-mock",
+    "gpt-researcher-mock",
     "gpt4free-mcp-mock",
     "gpustack-102895-mock",
     "gpustack-mock",
@@ -2184,6 +2186,7 @@ group "default" {
     "linux-rootkit-nginx-mock",
     "listdom-conekta-knitpay-2026-mock",
     "listserv-showtpl-mock",
+    "litellm-37004-mock",
     "litellm-mock",
     "literadius-mock",
     "litespeed-2333-mock",
@@ -3639,6 +3642,7 @@ group "default" {
     "serva32-traversal-mock",
     "servicenow-0542-mock",
     "servicenow-fileread-mock",
+    "servicenow-kb3152242-mock",
     "servicenow-ssti-mock",
     "servision-mock",
     "servletexec-mock",
@@ -5937,6 +5941,15 @@ target "agenticseek-mock" {
   context    = "../docker/agenticseek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agenticseek-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agno-agentos-mock" {
+  name       = "agno-agentos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agno-agentos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agno-agentos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18321,6 +18334,15 @@ target "gpt-crawler-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gpt-researcher-mock" {
+  name       = "gpt-researcher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpt-researcher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpt-researcher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gpt4free-mcp-mock" {
   name       = "gpt4free-mcp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24603,6 +24625,15 @@ target "listserv-showtpl-mock" {
   context    = "../docker/listserv-showtpl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/listserv-showtpl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "litellm-37004-mock" {
+  name       = "litellm-37004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litellm-37004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litellm-37004-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37592,6 +37623,15 @@ target "servicenow-fileread-mock" {
   context    = "../docker/servicenow-fileread-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servicenow-fileread-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "servicenow-kb3152242-mock" {
+  name       = "servicenow-kb3152242-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servicenow-kb3152242-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servicenow-kb3152242-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
