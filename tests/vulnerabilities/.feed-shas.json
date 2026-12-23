@@ -7116,7 +7116,7 @@
   "phpfaber-cms/CVE-2009-4382.yaml": "b7ba24bf4ce499d8d05b576f26f80ebf999f6bc6cb076514aedd5a039961d836",
   "phpfinance/phpfinance-detect.yaml": "2c0b4cf3425eae604c3222df5f23a4d832ff754bce3cdb8949ad69a48f9ac174",
   "phpfinance/phpfinance-group-sqli-version.yaml": "863ecdfce21b4ed2a6f4145aad7c39bfe3f865cca3d098fd63cb849183fec313",
-  "phpfm/CVE-2026-72592.yaml": "5e5f5f2feaff207c80ff1375fe66695d3210e313ae2ade45b51a4ecbfc4e9bef",
+  "phpfm/CVE-2026-72592.yaml": "e30b8740f905c6423cb69ef4d501fdc0c2af842807badd475e1fd6a67a7c2563",
   "phpgedview/phpgedview-pgv-base-directory-file-inclusion.yaml": "b24291fc3424919c906ae741778a3a8d68689f62a96d0e639ec69111b5bcae9e",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
   "phpgraphy/phpgraphy-header-inc-theme-dir-xss.yaml": "37accff2f7ab3f763027fb1b1dea8aadf16144cc73be22f1229ce4b2541ab33f",

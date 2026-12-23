@@ -6,12 +6,14 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 # phpFileManager. vuln = 1.8.0 with no password, vuln_noexec = same but uploads are not executed,
-# patched = 1.8.1 (login page until a password is set). PHPFM_PATH moves the script (default /).
+# patched = 1.8.1 (login page until a password is set). PHPFM_PATH moves the script (default /),
+# PHPFM_SENT translates the success message.
 # As in 1.8.0, the digits 0 and 1 are mangled in uploaded file names.
 
 MODE = os.environ.get("PHPFM_MODE", "patched")
 BASE = os.environ.get("PHPFM_PATH", "/")
 FILES = {}
+SENT = os.environ.get("PHPFM_SENT", "File sent")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -59,8 +61,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html><head><title>PHP File Manager</title></head></html>")
         name = m.group(1).replace("0", "Y").replace("1", "u")
         FILES[name] = m.group(2)
-        self._send(200, "<html><head><title>PHP File Manager</title></head><body><font color=green>File sent</font>:</td>"
-                        "<td>%s</td> Upload Finished</body></html>" % name)
+        self._send(200, "<html><head><title>PHP File Manager</title></head><body><font color=green>%s</font>:</td>"
+                        "<td>%s</td> Upload Finished</body></html>" % (SENT, name))
 
 
 if __name__ == "__main__":
