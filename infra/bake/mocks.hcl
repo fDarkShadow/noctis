@@ -3365,6 +3365,7 @@ group "default" {
     "php-cgi-mock",
     "php-charts-57448-mock",
     "php-charts-wizard-mock",
+    "php-cms-sqli-2019-mock",
     "php-coupon-script-mock",
     "php-fi-mock",
     "php-file-manager-backdoor-mock",
@@ -4944,6 +4945,7 @@ group "default" {
     "wordpress-activitypub-mock",
     "wordpress-acymailing-118495-mock",
     "wordpress-acymailing-120466-mock",
+    "wordpress-ad-manager-wd-mock",
     "wordpress-adsense-49713-mock",
     "wordpress-advance-product-search-mock",
     "wordpress-advanced-301-redirect-mock",
@@ -35636,6 +35638,15 @@ target "php-charts-wizard-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-cms-sqli-2019-mock" {
+  name       = "php-cms-sqli-2019-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-cms-sqli-2019-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-cms-sqli-2019-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-coupon-script-mock" {
   name       = "php-coupon-script-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49746,6 +49757,15 @@ target "wordpress-acymailing-120466-mock" {
   context    = "../docker/wordpress-acymailing-120466-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-acymailing-120466-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-ad-manager-wd-mock" {
+  name       = "wordpress-ad-manager-wd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ad-manager-wd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ad-manager-wd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
