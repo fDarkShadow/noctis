@@ -1613,6 +1613,7 @@ group "default" {
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
+    "hostinger-migrator-mock",
     "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hotgo-mock",
@@ -4667,6 +4668,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-system-eventslist-xss-mock",
+    "wordpress-bookly-96348-mock",
     "wordpress-bookly-mock",
     "wordpress-broken-link-checker-18937-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
@@ -4696,6 +4698,7 @@ group "default" {
     "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
+    "wordpress-express-checkout-mock",
     "wordpress-ezoic-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-filedownload-mock",
@@ -4708,6 +4711,7 @@ group "default" {
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
     "wordpress-gravity-smtp-mock",
+    "wordpress-gravityexport-lite-mock",
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-hippoo-mock",
@@ -4747,6 +4751,7 @@ group "default" {
     "wordpress-material-dashboard-6079-mock",
     "wordpress-midtrans-mock",
     "wordpress-mobilechief-captcha-xss-mock",
+    "wordpress-motors-6806-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -19623,6 +19628,15 @@ target "hosting-controller-mock" {
   context    = "../docker/hosting-controller-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hosting-controller-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hostinger-migrator-mock" {
+  name       = "hostinger-migrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hostinger-migrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hostinger-migrator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46909,6 +46923,15 @@ target "wordpress-booking-system-eventslist-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-bookly-96348-mock" {
+  name       = "wordpress-bookly-96348-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bookly-96348-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bookly-96348-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-bookly-mock" {
   name       = "wordpress-bookly-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47170,6 +47193,15 @@ target "wordpress-everest-forms-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-express-checkout-mock" {
+  name       = "wordpress-express-checkout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-express-checkout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-express-checkout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-ezoic-mock" {
   name       = "wordpress-ezoic-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47275,6 +47307,15 @@ target "wordpress-gravity-smtp-mock" {
   context    = "../docker/wordpress-gravity-smtp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-gravity-smtp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-gravityexport-lite-mock" {
+  name       = "wordpress-gravityexport-lite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gravityexport-lite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gravityexport-lite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47626,6 +47667,15 @@ target "wordpress-mobilechief-captcha-xss-mock" {
   context    = "../docker/wordpress-mobilechief-captcha-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-mobilechief-captcha-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-motors-6806-mock" {
+  name       = "wordpress-motors-6806-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-motors-6806-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-motors-6806-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
