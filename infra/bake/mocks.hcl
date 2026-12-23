@@ -721,6 +721,7 @@ group "default" {
     "cloudpaste-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cms-sqli-lot696-mock",
     "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
@@ -12007,6 +12008,15 @@ target "cms-made-simple-mock" {
   context    = "../docker/cms-made-simple-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cms-made-simple-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cms-sqli-lot696-mock" {
+  name       = "cms-sqli-lot696-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-sqli-lot696-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-sqli-lot696-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
