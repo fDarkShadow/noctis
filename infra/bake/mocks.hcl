@@ -85,6 +85,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "agenta-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
     "agenticseek-mock",
@@ -1178,6 +1179,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "f5-tts-mock",
+    "fab-manager-mock",
     "fabric-composer-mock",
     "fabrik-472-mock",
     "facilcms-albums-mock",
@@ -1417,6 +1419,7 @@ group "default" {
     "gscripts-dns-tools-mock",
     "guardian-34113-mock",
     "guardian-language-system-mock",
+    "guppy-2026-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
@@ -2042,6 +2045,7 @@ group "default" {
     "link-station-pro-login-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
+    "linkpi-encoder-mock",
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
@@ -3175,6 +3179,7 @@ group "default" {
     "pulse-secure-mock",
     "punbb-install-xss-mock",
     "puppet-enterprise-detect-mock",
+    "pvr-media-reviews-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -3919,6 +3924,7 @@ group "default" {
     "tutos-mock",
     "tversity-geturl-mock",
     "tvt-dvr-mock",
+    "twenty-bazarr-2026-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
@@ -5492,6 +5498,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agenta-mock" {
+  name       = "agenta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agenta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agenta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15265,6 +15280,15 @@ target "f5-tts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fab-manager-mock" {
+  name       = "fab-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fab-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fab-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fabric-composer-mock" {
   name       = "fabric-composer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17398,6 +17422,15 @@ target "guardian-language-system-mock" {
   context    = "../docker/guardian-language-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/guardian-language-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "guppy-2026-mock" {
+  name       = "guppy-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22975,6 +23008,15 @@ target "linknat-vos-sqli-mock" {
   context    = "../docker/linknat-vos-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linknat-vos-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linkpi-encoder-mock" {
+  name       = "linkpi-encoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linkpi-encoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linkpi-encoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33096,6 +33138,15 @@ target "puppet-enterprise-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pvr-media-reviews-mock" {
+  name       = "pvr-media-reviews-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pvr-media-reviews-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pvr-media-reviews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pwsphp-mock" {
   name       = "pwsphp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39728,6 +39779,15 @@ target "tvt-dvr-mock" {
   context    = "../docker/tvt-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tvt-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twenty-bazarr-2026-mock" {
+  name       = "twenty-bazarr-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twenty-bazarr-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twenty-bazarr-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
