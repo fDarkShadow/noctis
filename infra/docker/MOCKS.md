@@ -6581,6 +6581,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - getsimple/CVE-2026-53953
 - ghost/CVE-2026-103271
 - ghost/CVE-2026-103272
+- gitbucket/CVE-2018-25332
 - gitea/CVE-2018-1000803
 - gitea/CVE-2018-18926
 - gitea/CVE-2019-1000002
@@ -13963,6 +13964,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kados/CVE-2019-25688
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
+
+## lot698-mock
+- wordpress-peugeot-music/CVE-2018-25335
+- wordpress-wp-with-spritz/CVE-2018-25329
+- zechat/CVE-2018-25338
+- zechat/CVE-2018-25339
 
 ## lot704-sqli-mock
 - aiopmsd/CVE-2018-25420
