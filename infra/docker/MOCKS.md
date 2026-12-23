@@ -669,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## arcane-mock
+- arcane/CVE-2026-40242
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -4936,6 +4939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gollem-3447-mock
 - horde/CVE-2010-3447
 
+## google-adk-4810-mock
+- google-adk/CVE-2026-4810
+
 ## google-adk-mock
 - google-adk/CVE-2026-79707
 
@@ -4947,6 +4953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gorse-mock
 - gorse/CVE-2026-56782
+
+## goshs-mock
+- goshs/CVE-2026-40189
 
 ## gosmart-mock
 - gosmart/CVE-2004-1588
@@ -11406,6 +11415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetbrains-ide-mock
 - jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
 
+## jetengine-4352-mock
+- wordpress-jet-engine/CVE-2026-4352
+
 ## jetengine-56068-mock
 - wordpress-jet-engine/CVE-2026-4662
 - wordpress-jet-engine/CVE-2026-56068
@@ -15934,6 +15946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## p4-server-mock
 - p4-server/CVE-2026-6043
 - p4-server/p4-server-unauthenticated-user-listing
+
+## pachno-mock
+- pachno/CVE-2026-40044
 
 ## packeteer-packetshaper-detect-mock
 - packeteer/packeteer-packetshaper-login-detect

@@ -216,6 +216,7 @@ group "default" {
     "aptabase-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
+    "arcane-mock",
     "archibus-mock",
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
@@ -1421,10 +1422,12 @@ group "default" {
     "gogs-25242-mock",
     "golabi-cms-lfi-mock",
     "gollem-3447-mock",
+    "google-adk-4810-mock",
     "google-adk-mock",
     "google-doc-embedder-4915-mock",
     "goollery-2246-mock",
     "gorse-mock",
+    "goshs-mock",
     "gosmart-mock",
     "gotenberg-2026-mock",
     "gpac-mock",
@@ -1801,6 +1804,7 @@ group "default" {
     "jet-smart-filters-48875-mock",
     "jetbooking-mock",
     "jetbrains-ide-mock",
+    "jetengine-4352-mock",
     "jetengine-56068-mock",
     "jetsmartfilters-56067-mock",
     "jetspeed-mock",
@@ -2889,6 +2893,7 @@ group "default" {
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
     "p4-server-mock",
+    "pachno-mock",
     "packeteer-packetshaper-detect-mock",
     "packeteer-version-mock",
     "pacsgear-mock",
@@ -6801,6 +6806,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arcane-mock" {
+  name       = "arcane-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arcane-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arcane-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17573,6 +17587,15 @@ target "gollem-3447-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "google-adk-4810-mock" {
+  name       = "google-adk-4810-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/google-adk-4810-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/google-adk-4810-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "google-adk-mock" {
   name       = "google-adk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17606,6 +17629,15 @@ target "gorse-mock" {
   context    = "../docker/gorse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gorse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goshs-mock" {
+  name       = "goshs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goshs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goshs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20958,6 +20990,15 @@ target "jetbrains-ide-mock" {
   context    = "../docker/jetbrains-ide-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetbrains-ide-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetengine-4352-mock" {
+  name       = "jetengine-4352-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetengine-4352-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetengine-4352-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30682,6 +30723,15 @@ target "p4-server-mock" {
   context    = "../docker/p4-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/p4-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pachno-mock" {
+  name       = "pachno-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pachno-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pachno-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
