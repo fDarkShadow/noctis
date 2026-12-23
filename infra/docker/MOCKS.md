@@ -2782,6 +2782,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-productive-commerce/CVE-2026-109925
 - wordpress-registration-form-for-woocommerce/CVE-2026-119075
 
+## cve-2026-lot254-mock
+- bazarr/CVE-2026-137585
+- twenty/CVE-2026-137584
+- wordpress-swift-performance-lite/CVE-2026-119153
+- wordpress-wp-file-upload/CVE-2026-134173
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -17277,6 +17283,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - seportal/CVE-2008-5191
 
 ## seppmail-mock
+- seppmail/CVE-2026-130637
 - seppmail/CVE-2026-44127
 - seppmail/CVE-2026-44128
 
