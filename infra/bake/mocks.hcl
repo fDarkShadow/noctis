@@ -229,6 +229,7 @@ group "default" {
     "articlefr-mock",
     "articlesetup-mock",
     "artmedic-links-mock",
+    "arubaos-snmp-mock",
     "asaancart-mock",
     "asbru-cms-mock",
     "asbru-detect-mock",
@@ -6665,6 +6666,14 @@ target "artmedic-links-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/artmedic-links-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arubaos-snmp-mock" {
+  name       = "arubaos-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arubaos-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arubaos-snmp-mock:${variant}"]
 }
 
 target "asaancart-mock" {
