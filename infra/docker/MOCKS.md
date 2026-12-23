@@ -3329,6 +3329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
+## dashboard-builder-14615-mock
+- wordpress-dashboard-builder/CVE-2025-14615
+
 ## databasus-mock
 - databasus/CVE-2026-110770
 
@@ -5368,6 +5371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
+
+## glpi-66417-mock
+- glpi/CVE-2025-66417
 
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
@@ -16548,6 +16554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
 
+## openc3-68271-mock
+- openc3-cosmos/CVE-2025-68271
+
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
 
@@ -22070,6 +22079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
+
+## woosa-ai-14301-mock
+- wordpress-woosa-ai-for-woocommerce/CVE-2025-14301
 
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
