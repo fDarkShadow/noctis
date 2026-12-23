@@ -83,10 +83,11 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1")
         form = parse_qs(body)
         if PRODUCT == "tutor" and VARIANT != "readme_only" and form.get("tutor_action") == ["tutor_pay_incomplete_order"]:
-            message = "Invalid%20order%20ID!" if VULN and form.get("_tutor_nonce") == [NONCE] else "Please%20log%20in%20first"
-            if VARIANT == "catchall":
-                message = "Please%20log%20in%20first"
-            location = f"/?tutor_order_placement=failed&order_id=0&error_message={message}"
+            # Messages are localised (French here): only the order number tells the releases apart.
+            looked_up = VULN and not VARIANT and form.get("_tutor_nonce") == [NONCE]
+            order = int(form.get("order_id", ["0"])[0]) if looked_up else 0
+            message = "Commande%20introuvable" if looked_up else "Veuillez%20vous%20connecter"
+            location = f"/?tutor_order_placement=failed&order_id={order}&error_message={message}"
             return self._send(302, headers=[("Location", location)])
         return self._send(404, "Not found")
 
