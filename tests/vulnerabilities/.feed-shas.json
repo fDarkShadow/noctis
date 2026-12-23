@@ -11473,7 +11473,7 @@
   "wordpress-todo-lists-for-membership-sites/CVE-2026-86801.yaml": "0c34c7a14999f0305b76221ca8ed8134ac5724c0c09f939c3b62f912df66f222",
   "wordpress-tonda-core/CVE-2026-28152.yaml": "40bd38d792ae4ab971fab67041c2702b3d6e0a55a027721da335a972129c5752",
   "wordpress-tonda/CVE-2026-28151.yaml": "a16f5bccc2c9f213428d1863861952dd5a4ec7d549f5d0be6a41f70328981fae",
-  "wordpress-total-upkeep/CVE-2026-66708.yaml": "253f189ca0b508d9e3a9d2efbc235d3584bbf5277058ab9020fd1bd89be2644b",
+  "wordpress-total-upkeep/CVE-2026-66708.yaml": "0fa6de4ae85d17175adcb9747337244acc5090a5c71b687bebfd366cd5386b24",
   "wordpress-touchup/CVE-2026-62020.yaml": "47d43c5f89fa8a299a87bd9b6369ce3e7b2fce93df1415d77df53a718617d27b",
   "wordpress-tourfic/CVE-2026-12937.yaml": "22da699113837d832c740a739c0319b64ea7fe3c530be394760565d55fd41179",
   "wordpress-transbank-webpay/CVE-2026-6858.yaml": "6568571ccfa006e0d746b697243fd9fba9fb968477f43b4c96882c00bb1d23c3",
