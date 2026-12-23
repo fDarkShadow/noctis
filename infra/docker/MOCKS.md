@@ -669,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## arcane-mock
+- arcane/CVE-2026-40242
+
 ## archibus-mock
 - archibus/CVE-2026-107187
 - archibus/CVE-2026-107188
@@ -4565,6 +4568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-hosting-manager-mock
 - free-hosting-manager/clients-packages-id-sqli
 
+## free5gc-mock
+- free5gc/CVE-2026-42083
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
@@ -4939,6 +4945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gollem-3447-mock
 - horde/CVE-2010-3447
 
+## google-adk-4810-mock
+- google-adk/CVE-2026-4810
+
 ## google-adk-mock
 - google-adk/CVE-2026-79707
 
@@ -4951,9 +4960,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gorse-mock
 - gorse/CVE-2026-56782
 
+## goshs-mock
+- goshs/CVE-2026-40189
+
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
+
+## gotenberg-2026-mock
+- gotenberg/CVE-2026-42589
 
 ## gpac-mock
 - gpac/CVE-2026-138294
@@ -7167,6 +7182,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2024-33209
 - flatpress/CVE-2024-33210
 - flatpress/CVE-2025-44108
+- free5gc/CVE-2026-42083
 - github-enterprise/CVE-2026-17556
 - gogs/CVE-2018-18925
 - gogs/CVE-2018-20303
@@ -9047,6 +9063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - suitecrm/CVE-2026-33289
 - sunshine-photo-cart/CVE-2026-104730
 - symetrix-edge/CVE-2026-156190
+- taipy/CVE-2026-48544
 - team-password-manager/CVE-2026-84699
 - teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
@@ -9532,6 +9549,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-5192
 - wordpress-frontend-admin/CVE-2026-19952
+- wordpress-frontend-admin/CVE-2026-6226
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
@@ -11029,6 +11047,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## informix-detect-mock
 - informix/ibm-informix-detect
 
+## infusedwoo-2026-mock
+- wordpress-infusedwoo/CVE-2026-6510
+- wordpress-infusedwoo/CVE-2026-6512
+- wordpress-infusedwoo/CVE-2026-6514
+
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
@@ -11401,6 +11424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetbrains-ide-mock
 - jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
+
+## jetengine-4352-mock
+- wordpress-jet-engine/CVE-2026-4352
 
 ## jetengine-56068-mock
 - wordpress-jet-engine/CVE-2026-4662
@@ -15931,6 +15957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - p4-server/CVE-2026-6043
 - p4-server/p4-server-unauthenticated-user-listing
 
+## pachno-mock
+- pachno/CVE-2026-40044
+
 ## packeteer-packetshaper-detect-mock
 - packeteer/packeteer-packetshaper-login-detect
 
@@ -16693,6 +16722,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pialert/CVE-2026-44888
 
 ## pialert-mock
+- pialert/CVE-2026-44886
 - pialert/CVE-2026-44887
 
 ## pie-register-7377-mock
@@ -17408,6 +17438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
+
+## responsive-filemanager-mock
+- responsive-filemanager/CVE-2026-5482
 
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
@@ -18630,6 +18663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
 
+## strapi-2026-mock
+- strapi/CVE-2026-27886
+
 ## stronghold-mock
 - stronghold/CVE-2001-0868
 
@@ -19683,6 +19719,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## user-registration-1779-mock
 - wordpress-user-registration/CVE-2026-1779
+- wordpress-user-registration/CVE-2026-25425
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
