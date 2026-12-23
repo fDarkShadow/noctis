@@ -2653,6 +2653,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfyui-56671-mock
 - comfyui/CVE-2026-56671
 
+## comfyui-mock
+- comfyui/CVE-2026-68771
+- comfyui/CVE-2026-68771-rce
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -21489,6 +21493,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-payplug-mock
 - wordpress-payplug/CVE-2026-39751
 
+## wordpress-personal-qr-message-mock
+- wordpress-personal-qr-message/CVE-2026-16250
+- wordpress-personal-qr-message/CVE-2026-16250-rce
+
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
@@ -21672,6 +21680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
+
+## wordpress-woo-social-login-mock
+- wordpress-woo-social-login/CVE-2026-8457
 
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
