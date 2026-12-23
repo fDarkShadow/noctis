@@ -19489,6 +19489,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rest-routes/CVE-2026-16061
 - wordpress-uix-usercenter/CVE-2026-16259
 
+## wordpress-2026-lot173-mock
+- wordpress-gravityforms/CVE-2026-84434
+- wordpress-printcart/CVE-2026-14323
+- wordpress-product-question-and-answer/CVE-2026-87771
+- wordpress-tz-weekly-radio-schedule/CVE-2026-87774
+- wordpress-tz-weekly-radio-schedule/CVE-2026-87775
+
 ## wordpress-2026-lot182-mock
 - wordpress-acymailing/CVE-2026-94389
 - wordpress-nextgen-gallery/CVE-2026-94123
