@@ -775,6 +775,7 @@ group "default" {
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
+    "databuff-mock",
     "datalife-1412-mock",
     "datalogics-mock",
     "datatrack-mock",
@@ -1533,6 +1534,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "ibsng-show-multistr-xss-mock",
+    "icecms-111686-mock",
     "icecoder-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
@@ -3361,6 +3363,7 @@ group "default" {
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
     "simatic-scalance-http-detect-mock",
+    "simple-admin-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
@@ -4060,6 +4063,7 @@ group "default" {
     "weknora-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
+    "werss-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -11498,6 +11502,15 @@ target "dasblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "databuff-mock" {
+  name       = "databuff-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/databuff-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/databuff-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datalife-1412-mock" {
   name       = "datalife-1412-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18269,6 +18282,15 @@ target "ibsng-show-multistr-xss-mock" {
   context    = "../docker/ibsng-show-multistr-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icecms-111686-mock" {
+  name       = "icecms-111686-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icecms-111686-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icecms-111686-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34574,6 +34596,15 @@ target "simatic-scalance-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simple-admin-mock" {
+  name       = "simple-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-ads-manager-mock" {
   name       = "simple-ads-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40821,6 +40852,15 @@ target "wepresent-wipg-mock" {
   context    = "../docker/wepresent-wipg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wepresent-wipg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "werss-mock" {
+  name       = "werss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/werss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/werss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
