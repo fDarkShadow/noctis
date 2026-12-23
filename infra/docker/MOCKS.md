@@ -902,6 +902,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avideo-mock
 - avideo/CVE-2026-126542
+- avideo/CVE-2026-145040
+- avideo/CVE-2026-145051
 - avideo/CVE-2026-28501
 - avideo/CVE-2026-33292
 - avideo/CVE-2026-33352
@@ -1478,6 +1480,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## better-auth-mock
 - better-auth/CVE-2026-110862
 - better-auth/CVE-2026-110864
+- better-auth/CVE-2026-150674
 
 ## beward-cgi-view-image-unauthenticated-mock
 - beward/beward-cgi-view-image-unauthenticated
@@ -4131,6 +4134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
+- joomla-fabrik/CVE-2026-145514
 - joomla-fabrik/CVE-2026-76571
 - joomla-fabrik/CVE-2026-76597
 - joomla-fabrik/CVE-2026-76602
@@ -4738,6 +4742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glfusion-mock
 - glfusion/CVE-2009-4796
+
+## glpi-139990-mock
+- glpi/CVE-2026-139990
 
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
@@ -6291,6 +6298,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
 - punbb/url-quote-xss-version
+- siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
 - smf/CVE-2008-6971
 - smf/smf-1-1-13-multiple
@@ -6330,6 +6338,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-marcell/CVE-2026-62001
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -7025,13 +7034,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dropfiles/CVE-2026-146807
 - joomla-easy-file-uploader/CVE-2026-107904
+- joomla-edocman/CVE-2026-133348
+- joomla-edocman/CVE-2026-136336
+- joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
 - joomla-tf-content/CVE-2026-102779
 - joomla-visforms/CVE-2026-129402
 - joomla-visforms/CVE-2026-129411
+- joomla-visforms/CVE-2026-149330
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -8715,9 +8729,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5476
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
+- shiny/CVE-2026-123729
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
+- sonicwall-email-security/CVE-2026-149391
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -9186,6 +9202,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-complianz-gdpr/CVE-2022-0193
 - wordpress-complianz-gdpr/CVE-2023-1069
 - wordpress-complianz-gdpr/CVE-2023-33333
+- wordpress-complianz-gdpr/CVE-2026-121654
 - wordpress-contact-form-7-simple-recaptcha/CVE-2022-2187
 - wordpress-contact-form-7/CVE-2020-35489
 - wordpress-contact-form-7/CVE-2026-114432
@@ -11034,6 +11051,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-sentry-mock
 - ivanti-sentry/CVE-2026-10520
 
+## ivanti-vtm-141275-mock
+- ivanti-vtm/CVE-2026-141275
+- ivanti-vtm/CVE-2026-141275-saml-session
+
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
@@ -11420,6 +11441,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-joomdoc-path-mock
 - joomla/com-joomdoc-path-disclosure
+
+## joomla-joommap-mock
+- joomla-joommap/CVE-2026-136379
 
 ## joomla-joomnik-mock
 - joomla/joomnik-album-sqli
@@ -12694,6 +12718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metinfo-mock
 - metinfo/CVE-2026-29014
+
+## metz-ewio2-mock
+- metz-ewio2/CVE-2026-113473
 
 ## micollab-mock
 - micollab/CVE-2024-41713
@@ -17843,6 +17870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartos-mock
+- adtran-smartos/CVE-2026-132152
+
 ## smartwares-home-easy-detect-mock
 - smartweares/smartwares-home-easy-detect
 
@@ -19052,6 +19082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
 
+## turbogears-mock
+- turbogears/CVE-2026-150360
+
 ## turboseek-tseekdir-mock
 - turboseek/turboseek-tseekdir-file-read
 
@@ -19119,6 +19152,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
+
+## tz-portfolio-mock
+- joomla-tz-portfolio-plus/CVE-2026-146805
+- joomla-tz-portfolio/CVE-2026-146801
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
@@ -20711,6 +20748,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-businessdirectory-mock
 - wordpress-wp-businessdirectory/CVE-2026-6070
+- wordpress-wp-businessdirectory/CVE-2026-89273
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
@@ -20965,6 +21003,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-templates/CVE-2026-107630
 - wordpress-wp-easy-pay/CVE-2026-39734
 
+## wp-lot239-2026-mock
+- wordpress-advance-guest-post/CVE-2026-118063
+- wordpress-easy-file-uploader/CVE-2026-124822
+
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
 - wordpress-mangboard/CVE-2026-125059
@@ -21062,6 +21104,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-saveto-wishlist-mock
 - wordpress-saveto-wishlist-lite/CVE-2026-89236
+
+## wp-sendpress-2026-mock
+- wordpress-sendpress/CVE-2026-92988
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
