@@ -6950,6 +6950,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-shiftcv-theme/CVE-2026-66564
+- wordpress-simple-form/CVE-2026-118235
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tourfic-pro/CVE-2026-39774
@@ -23156,7 +23157,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gunslinger-theme/CVE-2026-62018
 
 ## wp-lot536-2026-mock
-- wordpress-simple-form/CVE-2026-118235
 - wordpress-wedevs-project-manager/CVE-2026-116512
 
 ## wp-lot61-mock

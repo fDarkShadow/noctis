@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""WordPress behaviour of Project Manager (CVE-2026-116512) and SimpleForm (CVE-2026-118235).
+"""WordPress behaviour of Project Manager (CVE-2026-116512).
 
-LOT536_MODE: vuln, patched, catchall (every POST gets the same validation error), noform (vulnerable
-SimpleForm without any public form). LOT536_PM / LOT536_SF override the announced versions.
-Replies are those seen on real installs.
+LOT536_MODE: vuln, patched, catchall (every POST gets the same validation error).
+LOT536_PM overrides the announced version. Replies are those seen on real installs.
 """
 import json
 import os
@@ -13,18 +12,13 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT536_MODE", "patched")
-VULN = MODE in ("vuln", "noform")
+VULN = MODE == "vuln"
 PM = os.environ.get("LOT536_PM", "4.1.1" if VULN else "4.1.2")
-SF = os.environ.get("LOT536_SF", "3.10.2" if VULN else "3.11.0")
 
 READMES = {
     "/wp-content/plugins/wedevs-project-manager/readme.txt":
         "=== Project Manager \u2013 AI Powered Project Management ===\nStable tag: %s\n" % PM,
-    "/wp-content/plugins/simple-form/readme.txt":
-        "=== SimpleForm - Form Maker to Chat Apps ===\nStable tag: %s\n" % SF,
 }
-FORM = ('<div class="simple_form_container x" data-form-id="1"><form class="simple_form " data-form-id="1" '
-        'data-nonce="0123456789"></form></div>')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -43,12 +37,6 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path in READMES:
             return self._send(200, READMES[url.path], "text/plain")
-        route = parse_qs(url.query).get("rest_route", [""])[0]
-        if route in ("/wp/v2/pages", "/wp/v2/posts"):
-            html = "<p>Hello</p>" if MODE == "noform" or route.endswith("posts") else FORM
-            return self._send(200, json.dumps([{"content": {"rendered": html}}]))
-        if url.path == "/":
-            return self._send(200, "<html><body>Site</body></html>", "text/html")
         self._send(404, "Not found", "text/plain")
 
     def do_POST(self):
@@ -66,11 +54,6 @@ class Handler(BaseHTTPRequestHandler):
             if VULN and ident.endswith("|is_numeric") and not title.isdigit():
                 params["title"] = ""
             return self._error(params)
-        if url.path == "/wp-admin/admin-ajax.php" and "simpleform_get_submit_data" in body:
-            if "0123456789" not in body:
-                return self._send(200, '{"success":false,"data":{"message":"Invalid nonce."}}')
-            msg = "No valid file was uploaded." if VULN else "Unexpected file field."
-            return self._send(200, json.dumps({"success": False, "data": {"message": msg}}, separators=(",", ":")))
         self._send(404, "Not found", "text/plain")
 
     def _error(self, params):
