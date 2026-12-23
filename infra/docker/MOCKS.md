@@ -3127,13 +3127,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-raiderspirit-theme/CVE-2025-69109
 - wordpress-rosaleen-theme/CVE-2025-69107
 
-## cve-2025-lot615-mock
-- wordpress-gita-theme/CVE-2025-69160
-- wordpress-medeus-theme/CVE-2025-69150
-- wordpress-printo-theme/CVE-2025-69159
-- wordpress-quirky-theme/CVE-2025-69148
-- wordpress-top-dog-theme/CVE-2025-69149
-
 ## cve-2025-lot618-mock
 - wordpress-advanced-ads-tracking/CVE-2025-59554
 - wordpress-imba-theme/CVE-2025-69106
@@ -18700,6 +18693,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
+
+## quirky-gita-themerex-mock
+- wordpress-gita-theme/CVE-2025-69160
+- wordpress-medeus-theme/CVE-2025-69150
+- wordpress-printo-theme/CVE-2025-69159
+- wordpress-quirky-theme/CVE-2025-69148
+- wordpress-top-dog-theme/CVE-2025-69149
 
 ## quixplorer-download-mock
 - quixplorer/quixplorer-download-item-directory-traversal
