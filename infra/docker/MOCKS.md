@@ -862,6 +862,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
 - avideo/CVE-2026-33485
+- avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
 
 ## avigilon-camera-default-mock
@@ -3930,6 +3931,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
+
+## fabrik-472-mock
+- joomla-fabrik/CVE-2026-76571
+- joomla-fabrik/CVE-2026-76597
+- joomla-fabrik/CVE-2026-76602
+- joomla-fabrik/CVE-2026-76604
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
@@ -9006,9 +9013,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-5192
+- wordpress-frontend-admin/CVE-2026-19952
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
+- wordpress-gdpr-cookie-consent/CVE-2026-75865
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
@@ -9403,6 +9412,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-slideshow-gallery/CVE-2018-18019
 - wordpress-smart-google-code-inserter/CVE-2018-3810
 - wordpress-smart-google-code-inserter/CVE-2018-3811
+- wordpress-smart-marketing/CVE-2026-81756
 - wordpress-smart-slider-3/CVE-2021-24382
 - wordpress-smart-slider-3/CVE-2022-3357
 - wordpress-smart-slider-3/CVE-2022-45843
@@ -9448,6 +9458,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-events-calendar/CVE-2019-15109
 - wordpress-the-events-calendar/CVE-2023-6203
 - wordpress-thegov-core/CVE-2026-34893
+- wordpress-throws-spam-away/CVE-2026-81763
 - wordpress-ti-woocommerce-wishlist/CVE-2022-0412
 - wordpress-translatepress-multilingual/CVE-2021-24610
 - wordpress-translatepress-multilingual/CVE-2022-3141
@@ -12488,6 +12499,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
+
+## moos-mock
+- moos/CVE-2026-85427
+- moos/CVE-2026-85428
 
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
@@ -16243,6 +16258,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
 
+## r2r-mock
+- r2r/CVE-2026-82526
+- r2r/CVE-2026-82527
+
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
@@ -18893,6 +18912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
+## wazuh-authd-mock
+- wazuh/CVE-2026-74038
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -19613,6 +19635,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-core/CVE-2026-66656
 - wordpress-multiparcels/CVE-2026-66655
 
+## wordpress-lot144-mock
+- wordpress-locatoraid/CVE-2026-66680
+- wordpress-paymob-for-woocommerce/CVE-2026-66611
+- wordpress-swatchly/CVE-2026-66605
+- wordpress-thegem/CVE-2026-66609
+
 ## wordpress-lot147-mock
 - wordpress-affiliate-pro/CVE-2026-32558
 - wordpress-tonda-core/CVE-2026-28152
@@ -19704,6 +19732,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read
+
+## wordpress-readabler-dinatur-mock
+- wordpress-dinatur/CVE-2026-12983
+- wordpress-mp-restaurant-menu/CVE-2026-73400
+- wordpress-readabler/CVE-2026-74015
+- wordpress-simple-file-list/CVE-2026-16616
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
@@ -19974,6 +20008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
+
+## wp-hash-form-mock
+- wordpress-hash-form/CVE-2026-81780
 
 ## wp-hide-my-wp-lite-mock
 - wordpress-hide-my-wp-lite/CVE-2026-13347
