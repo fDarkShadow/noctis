@@ -1454,6 +1454,7 @@ group "default" {
     "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
+    "gamipress-chatery-papercut-2026-mock",
     "ganglia-0275-mock",
     "ganglia-3448-mock",
     "ganglia-6395-mock",
@@ -18320,6 +18321,15 @@ target "gallo-mock" {
   context    = "../docker/gallo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gallo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gamipress-chatery-papercut-2026-mock" {
+  name       = "gamipress-chatery-papercut-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gamipress-chatery-papercut-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gamipress-chatery-papercut-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

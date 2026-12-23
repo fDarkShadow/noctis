@@ -5128,6 +5128,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gallo-mock
 - gallo/CVE-2010-1737
 
+## gamipress-chatery-papercut-2026-mock
+- chatery-whatsapp/CVE-2026-149211
+- papercut/CVE-2026-85099
+- wordpress-gamipress/CVE-2026-135623
+- wordpress-gamipress/CVE-2026-135624
+- wordpress-wp-user-avatar/CVE-2026-131840
+
 ## ganglia-0275-mock
 - ganglia/CVE-2013-0275
 
