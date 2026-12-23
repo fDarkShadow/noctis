@@ -21363,6 +21363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-easy-form-builder-mock
 - wordpress-easy-form-builder/CVE-2026-13439
 
+## wordpress-easy-post-submission-mock
+- wordpress-easy-post-submission/CVE-2026-4431
+
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
 
@@ -21396,6 +21399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-gd-star-rating-mock
 - wordpress/wordpress-gd-star-rating-ajax-votes-sqli
+
+## wordpress-gf-multi-uploader-5581-mock
+- wordpress-gf-multi-uploader/CVE-2026-5581
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
@@ -21541,6 +21547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nowpayments-for-woocommerce/CVE-2026-39448
 - wordpress-w3-total-cache/CVE-2026-57623
 
+## wordpress-material-dashboard-6079-mock
+- wordpress-material-dashboard/CVE-2026-6079
+
 ## wordpress-midtrans-mock
 - wordpress-midtrans-woocommerce/CVE-2026-39758
 
@@ -21681,6 +21690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
 
+## wordpress-tableon-mock
+- wordpress-tableon/CVE-2026-18881
+
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
 
@@ -21774,6 +21786,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpc-product-options-mock
 - wordpress-wpc-product-options/CVE-2026-49061
+
+## wordpress-wpformify-mock
+- wordpress-wpformify/CVE-2026-6627
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
