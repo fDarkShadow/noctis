@@ -13753,5 +13753,9 @@
   "wordpress-truemag-theme/CVE-2025-69178.yaml": "271b39f4617e9f082c90c0caae0e2bfbdcefc6f7e95cc9be4f58e4274f4ed6b9",
   "wordpress-imba-theme/CVE-2025-69106.yaml": "ea903d6444f120874e0cbcdd1a96ffe0ebd03be23a09a94e37135d1bda0f328d",
   "wordpress-luxmed-theme/CVE-2025-69115.yaml": "3878b240614c5f8efbe4e4804fd8dae0fbee4e8541bd6a4b2aac347cbb7ab5d9",
-  "wordpress-advanced-ads-tracking/CVE-2025-59554.yaml": "ea5995a6d5f1d2b0e21ac7e11db58c9eb8d2698062787c7a8e44d90e615da2a0"
+  "wordpress-advanced-ads-tracking/CVE-2025-59554.yaml": "ea5995a6d5f1d2b0e21ac7e11db58c9eb8d2698062787c7a8e44d90e615da2a0",
+  "fortiauthenticator/CVE-2025-53379.yaml": "7b8b3fc7f08dd9861a556f9c814992668302bcc121481dc6ed172c9ffcb65dfa",
+  "tbea-tlogger/CVE-2025-13294.yaml": "1ed8d3b8c2c8c593d219981d1a678078f418a17042e4b57f74918b2be096cd43",
+  "wordpress-shuffle-theme/CVE-2025-15637.yaml": "fc1ad9ad72dbf69d8bc76fb0f265c89ae2edb389cb41d7fc6be50af53ccf7375",
+  "wti-camera-control/CVE-2025-70796.yaml": "8aecda9fc925b08ab46fcc2434ac85b13cdb94e5900d9ce517794b35b1ef183f"
 }

@@ -5006,6 +5006,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortinet-snmp-mock
 - fortianalyzer/CVE-2026-126262
 - fortianalyzer/CVE-2026-147577
+- fortiauthenticator/CVE-2025-53379
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
@@ -20646,6 +20647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
 
+## tbea-tlogger-mock
+- tbea-tlogger/CVE-2025-13294
+
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
@@ -23163,6 +23167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-shared-files-mock
 - wordpress-shared-files/CVE-2026-49112
 
+## wordpress-shuffle-theme-mock
+- wordpress-shuffle-theme/CVE-2025-15637
+
 ## wordpress-silverorchid-xss-mock
 - wordpress-silverorchid/wordpress-silverorchid-search-xss
 
@@ -24181,6 +24188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wsus-admin-console-detect-mock
 - microsoft-wsus/wsus-admin-console-detect
+
+## wti-camera-control-mock
+- wti-camera-control/CVE-2025-70796
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
