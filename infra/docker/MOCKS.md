@@ -12263,6 +12263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
+## iscripts-reservelogic-mock
+- iscripts-reservelogic/CVE-2019-25481
+
 ## ispcp-net2ftp-mock
 - ispcp/ispcp-net2ftp-skinsdir-lfi
 
@@ -17928,6 +17931,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-server-monitor-xss-mock
 - php-server-monitor/php-server-monitor-stored-xss
+
+## php-stock-news-gallery-mock
+- jettweb-haber-sitesi/CVE-2019-25516
+- jettweb-haber-sitesi/CVE-2019-25517
 
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
@@ -24683,6 +24690,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoda-mock
 - xoda/CVE-2012-10045
+
+## xoodigital-mock
+- xoodigital/CVE-2019-25509
+
+## xoogallery-mock
+- xoogallery/CVE-2019-25523
 
 ## xoops-2756-mock
 - xoops/CVE-2004-2756
