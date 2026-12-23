@@ -2228,6 +2228,7 @@ group "default" {
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
     "moonlit-backdoor-mock",
+    "moos-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
@@ -3073,6 +3074,7 @@ group "default" {
     "quotes-llama-56062-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
+    "r2r-mock",
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
@@ -24392,6 +24394,15 @@ target "moonlit-backdoor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moos-mock" {
+  name       = "moos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moosocial-tags-view-xss-mock" {
   name       = "moosocial-tags-view-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31929,6 +31940,15 @@ target "qwikiwiki-mock" {
   context    = "../docker/qwikiwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qwikiwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "r2r-mock" {
+  name       = "r2r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/r2r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/r2r-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

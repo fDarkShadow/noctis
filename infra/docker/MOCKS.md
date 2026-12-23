@@ -12494,6 +12494,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
 
+## moos-mock
+- moos/CVE-2026-85427
+- moos/CVE-2026-85428
+
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
@@ -16247,6 +16251,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
+
+## r2r-mock
+- r2r/CVE-2026-82526
+- r2r/CVE-2026-82527
 
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
