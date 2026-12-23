@@ -111,7 +111,7 @@
   "airlive/airlive-cgi-command-injection.yaml": "74e38fbdba79ff30a248702c54fb790a3d29b96520fb2ac519aa8c8f4b9c1426",
   "aistore/CVE-2026-65103.yaml": "273d853ad2e2d39653af82be0fb4062d60202e1355fd2b1333190fcf6e7c8a76",
   "aitemi-m300/CVE-2026-58457.yaml": "d2b7074e5db106a207ab73d623980384c53761fc5671bf6dcb65c7e74280c5d8",
-  "aj-report/CVE-2026-120209.yaml": "cdb87e4567d0a474cdcf91784341b19b973df2485466e66e8012e3fab0963ad0",
+  "aj-report/CVE-2026-120209.yaml": "725d7f9bd391bfb2c183b2f51548563741e2efa27ef5acb8ead23c5b13acdb9e",
   "aja-helo-plus/CVE-2026-47097.yaml": "bbca1c72edbb53a98e9898e1c66258ee3e471fbc65fd41e798a18497840b4c32",
   "ajaxplorer/CVE-2010-10013.yaml": "afc0586364edd342d7db27adaccdcd3be051f17b7f18fa00ce0d84b506d46384",
   "ajaxplorer/CVE-2013-6226.yaml": "cf9241f2fcee72ee6a93b75ab0f0893ddbb8daa37c08b294c91cbbeb31b40153",
