@@ -5456,6 +5456,7 @@
   "metis-wic/CVE-2026-2250.yaml": "faa1493ee5723dd48a1aec060bfdb9a36f7c72b55d33a4e4cb10bf002041e627",
   "metz-ewio2/CVE-2026-113473.yaml": "797249a13d372d64c09814decbeda6873320413de2ea978ab8c30a65799d56d8",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
+  "microasp-portal/CVE-2019-25366.yaml": "2f028e2a6051ac9d3f0701433c3ac0bdf734543ffd824d9d7594ef8d5afc12f2",
   "microfocus-filr/microfocus-filr-admin-detect.yaml": "e6c6aff2c161b8318b8daae5efd1881cdce1867c5d42e02b4438814650c383ab",
   "microfocus-filr/microfocus-filr-detect.yaml": "2e12c42c855c69415533e7c35dc0ecabc43e3ecb2e9664d5176296d9ae6312ef",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
