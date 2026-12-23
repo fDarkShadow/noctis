@@ -4051,6 +4051,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-system-eventslist-xss-mock",
+    "wordpress-bookly-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7integrations-6445-mock",
@@ -40595,6 +40596,15 @@ target "wordpress-booking-system-eventslist-xss-mock" {
   context    = "../docker/wordpress-booking-system-eventslist-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-booking-system-eventslist-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-bookly-mock" {
+  name       = "wordpress-bookly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bookly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bookly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

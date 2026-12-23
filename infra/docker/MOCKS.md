@@ -1830,6 +1830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## centrestack-mock
 - centrestack/CVE-2025-30406
+- centrestack/CVE-2026-54363
+- centrestack/CVE-2026-54365
+- centrestack/CVE-2026-54367
 
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
@@ -19302,6 +19305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
+
+## wordpress-bookly-mock
+- wordpress-bookly/CVE-2026-13395
 
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
