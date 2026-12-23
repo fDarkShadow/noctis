@@ -19751,6 +19751,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-partner/CVE-2026-89234
 - wordpress-wpcues-basic-quiz/CVE-2026-89214
 
+## wordpress-2026-lot223-mock
+- chat-ai-with-dispatcher/CVE-2026-115245
+- global-payments-woocommerce/CVE-2026-118085
+- vtables/CVE-2026-89216
+- woo-telegram/CVE-2026-109516
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
