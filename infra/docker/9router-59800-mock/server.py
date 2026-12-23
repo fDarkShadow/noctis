@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """9Router 0.4.41 / 0.4.45 (CVE-2026-59800), replies copied from the npm builds.
 
-MOCK_VARIANT: other (another product), darwin (vulnerable build on macOS), sudo (sudo prompts).
+MOCK_VARIANT: other (another product), darwin (vulnerable build on macOS), sudo (sudo prompts),
+nologin (route open on both builds: the test must still not call it on 0.4.45), old (0.3.83, before the route existed).
 """
 import json
 import os
@@ -32,10 +33,10 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/login":
             self._send(200, "<!DOCTYPE html><html><head><title>9Router - AI Infrastructure Management</title></head></html>")
         elif self.path == "/api/version":
-            current = "0.4.41" if VULN else "0.4.45"
+            current = "0.3.83" if VARIANT == "old" else "0.4.41" if VULN else "0.4.45"
             self._send(200, json.dumps({"currentVersion": current, "latestVersion": "0.6.5", "hasUpdate": True},
                                        separators=(",", ":")), "application/json")
-        elif self.path == "/api/tunnel/tailscale-check" and VULN:
+        elif self.path == "/api/tunnel/tailscale-check" and (VULN or VARIANT == "nologin"):
             platform = "darwin" if VARIANT == "darwin" else "linux"
             self._send(200, json.dumps({"installed": False, "loggedIn": False, "platform": platform},
                                        separators=(",", ":")), "application/json")
@@ -46,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode()
-        if not VULN or self.path != "/api/tunnel/tailscale-install":
+        if not (VULN or VARIANT == "nologin") or self.path != "/api/tunnel/tailscale-install":
             return self._send(401, '{"error":"Unauthorized"}', "application/json")
         out = 'event: progress\ndata: {"message":"Downloading install script..."}\n\n'
         out += 'event: progress\ndata: {"message":"Running install script..."}\n\n'
