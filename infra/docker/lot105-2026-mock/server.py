@@ -24,6 +24,10 @@ READMES = {
 }
 
 
+def query_keys(url):
+    return parse_qs(url.query, keep_blank_values=True)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -49,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._mapsvg(query.get("_field_name", "ID"))
         if url.path == "/" and query.get("wplview") == "io" and query.get("wplformat") == "io":
             return self._wpl(query)
-        if url.path == "/FONEfiles/":
+        if url.path == "/FONEfiles/" or (url.path == "/" and "FONEfiles" in query_keys(url)):
             return self._fone(query.get("i", ""))
         if url.path in READMES:
             name, old, new = READMES[url.path]
