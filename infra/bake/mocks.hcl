@@ -56,6 +56,7 @@ group "default" {
     "adaptbb-box-injection-mock",
     "adaptbb-detect-mock",
     "adaptcms-mock",
+    "adaudit-plus-mock",
     "adb-mock",
     "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
@@ -260,6 +261,7 @@ group "default" {
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
+    "autel-maxicharger-mock",
     "authenex-asas-mock",
     "autobangumi-mock",
     "automad-mock",
@@ -490,6 +492,7 @@ group "default" {
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "chatdev-mock",
+    "chatwoot-mock",
     "checkpoint-cpm-mock",
     "checkpoint-cpmi-mock",
     "checkpoint-fw1-detect-mock",
@@ -1129,6 +1132,7 @@ group "default" {
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
     "feast-registry-mock",
+    "feedbin-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -2099,6 +2103,7 @@ group "default" {
     "mercur-imap-mock",
     "mercuryboard-path-xss-mock",
     "mereo-traversal-mock",
+    "meshery-mock",
     "metabase-mock",
     "metacart-mock",
     "metacat-mock",
@@ -3346,6 +3351,7 @@ group "default" {
     "snom-http-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
+    "so-vits-svc-mock",
     "soappy-3242-mock",
     "socks-proxy-detect-mock",
     "sockso-mock",
@@ -3550,6 +3556,7 @@ group "default" {
     "telaen-mock",
     "tele-data-traversal-mock",
     "telepark-wiki-mock",
+    "telerik-ajax-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
     "telesquare-sdt-cs3b1-detect-mock",
@@ -3752,6 +3759,7 @@ group "default" {
     "vanderbilt-ip-camera-detect-mock",
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
+    "vanna-mock",
     "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -4915,6 +4923,15 @@ target "adaptcms-mock" {
   context    = "../docker/adaptcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaudit-plus-mock" {
+  name       = "adaudit-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaudit-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaudit-plus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6734,6 +6751,15 @@ target "audistat-mock" {
   context    = "../docker/audistat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audistat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autel-maxicharger-mock" {
+  name       = "autel-maxicharger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autel-maxicharger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autel-maxicharger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8793,6 +8819,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatwoot-mock" {
+  name       = "chatwoot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatwoot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatwoot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14502,6 +14537,15 @@ target "feast-registry-mock" {
   context    = "../docker/feast-registry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feast-registry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feedbin-mock" {
+  name       = "feedbin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feedbin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feedbin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23160,6 +23204,15 @@ target "mereo-traversal-mock" {
   context    = "../docker/mereo-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mereo-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meshery-mock" {
+  name       = "meshery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meshery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meshery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34278,6 +34331,15 @@ target "snowfox-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "so-vits-svc-mock" {
+  name       = "so-vits-svc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/so-vits-svc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/so-vits-svc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "soappy-3242-mock" {
   name       = "soappy-3242-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36098,6 +36160,15 @@ target "telepark-wiki-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "telerik-ajax-mock" {
+  name       = "telerik-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telerik-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telerik-ajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "telerik-report-mock" {
   name       = "telerik-report-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37907,6 +37978,15 @@ target "vanilla-mock" {
   context    = "../docker/vanilla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanna-mock" {
+  name       = "vanna-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanna-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanna-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

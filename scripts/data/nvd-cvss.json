@@ -14,6 +14,11 @@
   "CVE-2015-0433": {"primary":[],"secondary":[]},
   "CVE-2015-2573": {"primary":[],"secondary":[]},
   "CVE-2015-4757": {"primary":[],"secondary":[]},
+  "CVE-2026-69264": {"primary":[9.8],"secondary":[]},
+  "CVE-2026-70636": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-70552": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-70553": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-15918": {"primary":[],"secondary":[7.5]},
   "CVE-2016-0505": {"primary":[],"secondary":[]},
   "CVE-2016-3452": {"primary":[3.7],"secondary":[]},
   "CVE-2016-8283": {"primary":[4.3],"secondary":[]},
@@ -6355,6 +6360,9 @@
   "CVE-2026-59536": {"primary":[],"secondary":[7.5]},
   "CVE-2026-59538": {"primary":[],"secondary":[9.3]},
   "CVE-2026-59549": {"primary":[],"secondary":[9.3]},
+  "CVE-2026-13185": {"primary":[],"secondary":[8.1]},
+  "CVE-2026-65319": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-8984": {"primary":[9.8],"secondary":[]},
   "CVE-2026-49827": {"primary":[],"secondary":[9.8]},
   "CVE-2026-27345": {"primary":[],"secondary":[7.5]}
 }

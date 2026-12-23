@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-25893, -25894, -25895, -25938), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2026-25893, -25894, -25895, -25938, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
-FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, or open (vulnerable build, security off).
+FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
+nr-open (Node-RED settings public) or other (same answers behind another product's page).
 """
 import base64
 import hashlib
 import hmac
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
@@ -66,10 +68,18 @@ class Handler(BaseHTTPRequestHandler):
         return bool(claims) and (claims.get("id") == "admin" or claims.get("groups") == -1)
 
     def do_GET(self):
-        if self.path != "/nodered/settings" and self._gated():
+        path, _, query = self.path.partition("?")
+        if path == "/nodered/settings" and (MODE == "nr-open" or (MODE in ("vuln", "other") and "/socket.io" in query)):
+            self._send(200, {"httpNodeRoot": "/dashboard", "version": "4.1.1"})
+        elif self.path == "/api/project":
+            project = {"version": "1.00", "scripts": [{"id": "s_mock-1", "name": "calc", "sync": False,
+                                                       "parameters": [], "mode": "SERVER"}]}
+            self._send(200, json.dumps(project, separators=(",", ":")))
+        elif self.path != "/nodered/settings" and self._gated():
             self._denied("Authentication required!")
         elif self.path == "/":
-            self._send(200, "<!doctype html><html><head><title>FUXA</title></head><body></body></html>", "text/html")
+            title = "Dashboard" if MODE == "other" else "FUXA"
+            self._send(200, f"<!doctype html><html><head><title>{title}</title></head><body></body></html>", "text/html")
         elif self.path == "/api/users":
             if self._is_admin():
                 self._send(200, USERS)
@@ -101,6 +111,15 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 token = sign({"id": "guest", "groups": ["guest"]})
             self._send(200, {"message": "tokenRefresh", "token": token})
+        elif self.path == "/api/runscript":
+            script = (payload.get("params") or {}).get("script") or {}
+            m = re.fullmatch(r'return "NOCTIS" \+ \((\d+) \* (\d+)\);', str(script.get("code")))
+            if not (VULN or MODE == "other") or not script.get("test"):
+                self._denied()
+            elif script.get("id") != "s_mock-1" or not m:
+                self._send(400, {"error": "unauthorized_error", "message": "Unauthorized!"})
+            else:
+                self._send(200, "NOCTIS%d" % (int(m[1]) * int(m[2])))
         elif self.path == "/api/upload":
             resource = payload.get("resource") or {}
             if not VULN:
