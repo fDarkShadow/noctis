@@ -17660,6 +17660,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
 
+## sp-property-avideo-2026-mock
+- avideo/CVE-2026-88876
+- joomla-sp-property/CVE-2026-78082
+- wordpress-acymailing/CVE-2026-77807
+- wordpress-direct-download-for-woocommerce/CVE-2026-15019
+- wordpress-netreviews/CVE-2026-81800
+
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132
 

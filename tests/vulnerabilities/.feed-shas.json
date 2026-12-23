@@ -1,4 +1,9 @@
 {
+  "wordpress-direct-download-for-woocommerce/CVE-2026-15019.yaml": "108f7fe3072e080a9782787e4b1f6ea3ead75192dfba6545f85cbd2ccdda2c06",
+  "wordpress-netreviews/CVE-2026-81800.yaml": "c40cd1c8b8cf327af9ed67d391e2e0209a29f68e498a67dd65ee84fb3d9d406f",
+  "wordpress-acymailing/CVE-2026-77807.yaml": "90c051eb777010368887624250601edb3486d976c8b69737720e2be5e4454228",
+  "joomla-sp-property/CVE-2026-78082.yaml": "e58e249ab4d556a10a1e6f94e4e02c94348cb37b5126a66836b53cb7f953507b",
+  "avideo/CVE-2026-88876.yaml": "f1ec4347186e80748313cb3aaa1533e48c6f4c9ac7c2ba13d96e77c915060919",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",

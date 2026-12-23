@@ -3488,6 +3488,7 @@ group "default" {
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
+    "sp-property-avideo-2026-mock",
     "spamass-milter-mock",
     "spark-mock",
     "sparkleblog-mock",
@@ -35705,6 +35706,15 @@ target "sp-client-document-manager-mock" {
   context    = "../docker/sp-client-document-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sp-client-document-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sp-property-avideo-2026-mock" {
+  name       = "sp-property-avideo-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sp-property-avideo-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sp-property-avideo-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
