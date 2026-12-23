@@ -23,6 +23,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         ua = self.headers.get("User-Agent", "")
         if self.path != "/api/captcha":
             return self._send(404, "Not found")
