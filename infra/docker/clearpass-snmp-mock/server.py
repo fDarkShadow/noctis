@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """HPE Aruba ClearPass Policy Manager SNMP agent mock.
 
-Answers an SNMP GET for the "public" community: cppmSystemVersion.<index> only, noSuchInstance
-for every other object.
+Answers an SNMP GET for the "public" community: cppmSystemVersion.<index> and sysDescr.0,
+noSuchInstance for every other object.
 SNMP_MODE=vuln:    6.11.15, SNMP_MODE=patched: 6.11.16.
 CPPM_VERSION:      overrides the version in either mode.
 CPPM_INDEX:        table index of the node (default 1).
@@ -69,10 +69,18 @@ def parse_request(data):
     return version_raw, community, community_raw, reqid_raw, oids
 
 
+SYSDESCR_OID = bytes([0x06, 0x08, 0x2B, 6, 1, 2, 1, 1, 1, 0])
+
+
 def build_response(version_raw, community_raw, reqid_raw, oids):
     varbinds = b""
     for oid_raw in oids:
-        value = tlv(0x04, VERSION) if oid_raw == VERSION_OID else tlv(0x81, b"")  # noSuchInstance
+        if oid_raw == VERSION_OID:
+            value = tlv(0x04, VERSION)
+        elif oid_raw == SYSDESCR_OID:
+            value = tlv(0x04, b"Linux cppm 5.14.0 x86_64")
+        else:
+            value = tlv(0x81, b"")  # noSuchInstance
         varbinds += tlv(0x30, oid_raw + value)
     zero = tlv(0x02, b"\x00")
     pdu = tlv(0xA2, reqid_raw + zero + zero + tlv(0x30, varbinds))  # GetResponse
