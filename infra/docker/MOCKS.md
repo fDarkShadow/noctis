@@ -853,6 +853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astroid-21628-mock
 - astroid-framework/CVE-2026-21628
 
+## astronrpa-gateway-mock
+- astronrpa/CVE-2026-108548
+
 ## astrospaces-mock
 - astrospaces/CVE-2008-4642
 
@@ -4710,6 +4713,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
 
+## floci-mock
+- floci/CVE-2026-108598
+- floci/CVE-2026-108598-template-injection
+
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
@@ -5259,6 +5266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grafana-mock
 - grafana/CVE-2021-43798
+
+## grandnews-theme-mock
+- wordpress-grandnews-theme/CVE-2026-42705
 
 ## grandstream-gxp-2329-mock
 - grandstream-gxp/CVE-2026-2329
@@ -12674,6 +12684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
+
+## latepoint-sqli-mock
+- wordpress-latepoint/CVE-2026-96662
 
 ## lazyown-mock
 - lazyown/CVE-2026-68502
@@ -21027,6 +21040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-installers-mock
 - general/unprotected-web-app-installers
+
+## web-plura-backup-mock
+- wordpress-web-plura-backup-restore-manager/CVE-2026-42630
 
 ## web-remote-viewer-mock
 - web-remote-viewer/default-credentials
