@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MajorDoMo mock: home page, PHP console, rc/index.php, commands and saverestore modules.
+"""MajorDoMo mock: home page, PHP console, rc/index.php, commands, saverestore and market modules.
 
 MAJORDOMO_MODE: vuln (before the February 2026 fixes), patched, other (unrelated site).
 """
@@ -78,6 +78,12 @@ class Handler(BaseHTTPRequestHandler):
             m = re.search(r"' UNION SELECT SLEEP\((\d+)\)#$", q.get("parent", ""))
             if vuln and m:
                 time.sleep(min(int(m[1]), 10))
+            return self._send(200)
+
+        if url.path == "/objects/" and q.get("module") == "market":
+            if vuln and q.get("mode") == "uninstall" and q.get("name") and "prj" in q:
+                return self._send(302, headers={
+                    "Location": "/objects/index.php?prj=noctis&md=market&inst=&err_msg=&ok_msg=Uninstalled"})
             return self._send(200)
 
         if url.path == "/objects/" and q.get("module") == "saverestore":
