@@ -1680,6 +1680,7 @@ group "default" {
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
     "jibble-web-server-mock",
+    "jimureport-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -1783,6 +1784,7 @@ group "default" {
     "joomla-simple-photo-gallery-mock",
     "joomla-simplephotogallery-mock",
     "joomla-smartformer-mock",
+    "joomla-sourcerer-mock",
     "joomla-spider-faq-mock",
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
@@ -3493,6 +3495,7 @@ group "default" {
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
+    "swe-agent-inspector-mock",
     "switchvox-mock",
     "sxdesign-sipd-status-server-detect-mock",
     "sybase-asa-default-password-mock",
@@ -19435,6 +19438,15 @@ target "jibble-web-server-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jimureport-mock" {
+  name       = "jimureport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jimureport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jimureport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jira-8442-mock" {
   name       = "jira-8442-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20357,6 +20369,15 @@ target "joomla-smartformer-mock" {
   context    = "../docker/joomla-smartformer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-smartformer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-sourcerer-mock" {
+  name       = "joomla-sourcerer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-sourcerer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-sourcerer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35605,6 +35626,15 @@ target "swdesk-signin-mock" {
   context    = "../docker/swdesk-signin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/swdesk-signin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "swe-agent-inspector-mock" {
+  name       = "swe-agent-inspector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/swe-agent-inspector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/swe-agent-inspector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
