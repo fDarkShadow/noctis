@@ -516,6 +516,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-28430-mock",
     "chamilo-mock",
+    "chamilo-pens-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "chatdev-mock",
@@ -3166,6 +3167,7 @@ group "default" {
     "prado-functional-tests-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "praisonai-bridge-mock",
     "praisonai-mock",
     "premmerce-wishlist-mock",
     "preprojects-sqli-mock",
@@ -4202,6 +4204,7 @@ group "default" {
     "weborf-webdav-mock",
     "webp-server-go-53779-mock",
     "webpagetest-gettext-mock",
+    "webperfect-mock",
     "webplus-mock",
     "websense-triton-jsp-mock",
     "websense-triton-mock",
@@ -9392,6 +9395,15 @@ target "chamilo-mock" {
   context    = "../docker/chamilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-mock:${variant}"]
+}
+
+target "chamilo-pens-mock" {
+  name       = "chamilo-pens-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-pens-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-pens-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "chapterone-40731-mock" {
@@ -33067,6 +33079,15 @@ target "pragyan-cms-mock" {
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
 }
 
+target "praisonai-bridge-mock" {
+  name       = "praisonai-bridge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-bridge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-bridge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "praisonai-mock" {
   name       = "praisonai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42310,6 +42331,15 @@ target "webpagetest-gettext-mock" {
   context    = "../docker/webpagetest-gettext-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webpagetest-gettext-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webperfect-mock" {
+  name       = "webperfect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webperfect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webperfect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
