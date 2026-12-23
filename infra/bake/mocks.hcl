@@ -871,6 +871,7 @@ group "default" {
     "devoybb-mock",
     "devpi-web-mock",
     "dewes-mock",
+    "dgraph-alpha-mock",
     "dgraph-zero-mock",
     "dhcart-mock",
     "dhcp-detect-mock",
@@ -1741,8 +1742,10 @@ group "default" {
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
+    "ivanti-epmm-7821-mock",
     "ivanti-epmm-mock",
     "ivanti-ics-0282-mock",
+    "ivanti-ics-104935-mock",
     "ivanti-ics-mock",
     "ivanti-mock",
     "ivanti-rce-mock",
@@ -2356,6 +2359,7 @@ group "default" {
     "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mlflow-0545-mock",
+    "mlflow-2652-mock",
     "mlflow-53995-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -2438,6 +2442,7 @@ group "default" {
     "music-daemon-mock",
     "musicbox-xss-mock",
     "muster-mock",
+    "muucmf-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
     "my-little-forum-email-xss-mock",
@@ -2662,6 +2667,7 @@ group "default" {
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
     "nvidia-dynamo-mock",
+    "oauth2-proxy-mock",
     "obby-service-detect-mock",
     "obm-mock",
     "obot-token-request-mock",
@@ -3104,6 +3110,7 @@ group "default" {
     "phpuploader-mock",
     "phpvideopro-medialist-xss-mock",
     "phpvidz-mock",
+    "phpvms-importer-mock",
     "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
@@ -4405,6 +4412,7 @@ group "default" {
     "wordpress-contact-form-by-supsystic-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-custom-css-js-php-mock",
     "wordpress-debugger-troubleshooter-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
@@ -4474,6 +4482,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
+    "wordpress-riaxe-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-shared-files-mock",
@@ -12643,6 +12652,15 @@ target "dewes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dgraph-alpha-mock" {
+  name       = "dgraph-alpha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dgraph-alpha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dgraph-alpha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dgraph-zero-mock" {
   name       = "dgraph-zero-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20412,6 +20430,15 @@ target "ivanti-epm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ivanti-epmm-7821-mock" {
+  name       = "ivanti-epmm-7821-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-epmm-7821-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-epmm-7821-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-epmm-mock" {
   name       = "ivanti-epmm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20427,6 +20454,15 @@ target "ivanti-ics-0282-mock" {
   context    = "../docker/ivanti-ics-0282-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ivanti-ics-0282-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ivanti-ics-104935-mock" {
+  name       = "ivanti-ics-104935-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-ics-104935-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-ics-104935-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25906,6 +25942,15 @@ target "mlflow-0545-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mlflow-2652-mock" {
+  name       = "mlflow-2652-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mlflow-2652-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mlflow-2652-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mlflow-53995-mock" {
   name       = "mlflow-53995-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26631,6 +26676,15 @@ target "muster-mock" {
   context    = "../docker/muster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/muster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "muucmf-mock" {
+  name       = "muucmf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muucmf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muucmf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28627,6 +28681,15 @@ target "nvidia-dynamo-mock" {
   context    = "../docker/nvidia-dynamo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nvidia-dynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oauth2-proxy-mock" {
+  name       = "oauth2-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oauth2-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oauth2-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32589,6 +32652,15 @@ target "phpvidz-mock" {
   context    = "../docker/phpvidz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpvidz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvms-importer-mock" {
+  name       = "phpvms-importer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvms-importer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvms-importer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44207,6 +44279,15 @@ target "wordpress-cron-22622-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-custom-css-js-php-mock" {
+  name       = "wordpress-custom-css-js-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-custom-css-js-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-custom-css-js-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-debugger-troubleshooter-mock" {
   name       = "wordpress-debugger-troubleshooter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44825,6 +44906,15 @@ target "wordpress-register-plus-redux-path-disclosure-mock" {
   context    = "../docker/wordpress-register-plus-redux-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-redux-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-riaxe-mock" {
+  name       = "wordpress-riaxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-riaxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-riaxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
