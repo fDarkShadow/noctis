@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
                       "&_wpnonce=%s&is_woo_mail=false" % NONCE)
             return self._send(302, headers=[("Location", target)])
         if url.path == "/" and query.get("mailtpl-woomail-preview") == ["1"]:
-            if MODE == "vuln" and query.get("_wpnonce") == [NONCE]:
+            if MODE == "vuln":  # like the plugin, the sample order renders with or without the nonce
                 return self._send(200, "<html><head><title>Email Composer</title></head><body>"
                                        "Sherlock Holmes<br>221B Baker Street</body></html>")
             return self._send(200, "<html><body>Home</body></html>")
