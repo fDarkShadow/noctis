@@ -3,7 +3,7 @@
 
 LS_MODE    vuln (secret compared loosely) | patched (compared strictly)
 LS_STATE   "production" (default, plugin configured) | "unconfigured" | "catchall" (every POST gets a passwd file)
-LS_OS      "unix" (default) | "windows", for the get_file_data action
+LS_OS      "unix" (default) | "windows" | "restricted" (the read fails, open_basedir), for get_file_data
 LS_VERSION version announced by README.txt (default 1.1.11 / 1.1.12)
 LS_PREFIX  directory WordPress lives under (default "")
 """
@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
         if data.get("action") == "get_file_data":
             name = str(data.get("file_name", ""))
             wanted = "windows/win.ini" if WINDOWS else "etc/passwd"
-            if name.startswith("../") and name.endswith("/" + wanted):
+            if os.environ.get("LS_OS") != "restricted" and name.startswith("../") and name.endswith("/" + wanted):
                 self._file(WIN_INI if WINDOWS else PASSWD)
             else:
                 self._send(500, "")

@@ -3,6 +3,7 @@
 
 WL_MODE   vuln (2.4: callsign concatenated, SLEEP() runs) | patched (2.5: login required, 303)
 WL_STATE  "" | "slow" (every answer takes 5 s, a slow patched site that ignores the input)
+          | "cloudlog" (another product with the same route: its session cookie is ci_cloudlog)
 WL_PREFIX directory Wavelog lives under (default "")
 """
 import os
@@ -30,6 +31,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         for name, value in headers:
             self.send_header(name, value)
+        cookie = "ci_cloudlog" if os.environ.get("WL_STATE") == "cloudlog" else "ci_wavelog"
+        self.send_header("Set-Cookie", cookie + "=0123456789abcdef; path=/; HttpOnly")
         self.end_headers()
         self.wfile.write(data)
 
