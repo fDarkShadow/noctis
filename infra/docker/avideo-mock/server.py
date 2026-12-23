@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -86729).
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
-AVIDEO_VERSION overrides the footer release (CVE-2026-72748 version test).
+AVIDEO_VERSION overrides the footer release (version tests).
+AVIDEO_REGIONS=absent: the User_Location table is not installed.
 """
 import itertools
 import json
@@ -92,6 +93,17 @@ class Handler(BaseHTTPRequestHandler):
                        "text/plain;charset=UTF-8")
         elif url.path == "/plugin/API/get.json.php" and parse_qs(url.query).get("APIName") == ["preauthorize"]:
             self._preauthorize()
+        elif url.path == "/plugin/User_Location/regions.json.php":
+            absent = os.environ.get("AVIDEO_REGIONS") == "absent"
+            self._send(200, "false" if absent else "[]", "application/json")
+        elif url.path == "/plugin/API/get.json.php":
+            code = parse_qs(url.query).get("code", [""])[0]
+            # The fixed release trims the value before looking for a file.
+            if not VULN:
+                code = code.strip()
+            message = "Code not found" if code else "You need to provide a code"
+            self._send(200, json.dumps({"error": True, "message": message, "response": False}, separators=(",", ":")),
+                       "application/json")
         elif url.path == "/objects/categories.json.php":
             self._categories(url.query)
         else:
