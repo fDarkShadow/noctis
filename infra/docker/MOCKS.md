@@ -7973,6 +7973,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
+- ei-tube/CVE-2019-25732
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
 - fastgpt/CVE-2026-42302
@@ -8054,6 +8055,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-edocman/CVE-2026-136336
 - joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
+- joomla-jhotelreservation/CVE-2019-25748-25750
 - joomla-joomcrm/CVE-2026-149331
 - joomla-joominvoice/CVE-2026-136369
 - joomla-joommedia/CVE-2026-136358
@@ -8334,6 +8336,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42903
 - link-library/CVE-2026-16532
 - link-library/CVE-2026-18855
+- listing-hub-cms/CVE-2019-25730
 - logmytrip/CVE-2026-16572
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
@@ -11161,6 +11164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-google-maps/CVE-2021-24383
 - wordpress-wp-google-maps/CVE-2021-36870
 - wordpress-wp-google-maps/CVE-2023-6627
+- wordpress-wp-google-places-review-slider/CVE-2019-25745
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
 - wordpress-wp-maintenance-mode/CVE-2018-20154
@@ -17839,6 +17843,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-charts-wizard-mock
 - php-charts/php-charts-wizard-code-injection
 
+## php-cms-sqli-2019-mock
+- ei-tube/CVE-2019-25732
+- joomla-jhotelreservation/CVE-2019-25748-25750
+- listing-hub-cms/CVE-2019-25730
+
 ## php-coupon-script-mock
 - php-coupon-script/php-coupon-script-viewbus-sqli
 
@@ -22943,6 +22952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-acymailing-120466-mock
 - wordpress-acymailing/CVE-2026-120466
+
+## wordpress-ad-manager-wd-mock
+- wordpress-ad-manager-wd/CVE-2019-25727
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
