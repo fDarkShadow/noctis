@@ -6768,6 +6768,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ann-theme/CVE-2026-65581
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
+- wordpress-backupease/CVE-2026-97241
+- wordpress-booking-activities/CVE-2026-97248
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-147724
@@ -6789,6 +6791,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
@@ -6796,6 +6799,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-live-preview/CVE-2026-87751
+- wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
 - wordpress-yahman-add-ons/CVE-2026-75799
@@ -12691,6 +12695,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lightllm-embed-cache-mock
 - lightllm/CVE-2026-103041
+- lightllm/CVE-2026-103395
 
 ## lightllm-mock
 - lightllm/CVE-2026-26220
