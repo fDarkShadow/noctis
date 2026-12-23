@@ -2789,6 +2789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deepofix-mock
 - deepofix/CVE-2013-6796
 
+## deepwiki-open-mock
+- deepwiki-open/CVE-2026-72602
+
 ## delegate-mock
 - delegate/CVE-2005-0861
 
@@ -11993,6 +11996,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - metacart/metacart-productsbycategory-sqli
 
 ## metacat-mock
+- metacat/CVE-2026-47754
 - metacat/CVE-2026-48114
 
 ## metadot-session-sqli-mock
@@ -16073,6 +16077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rdp-starttls-detect-mock
 - general/rdp-starttls-detect
+
+## readyecommerce-mock
+- readyecommerce/CVE-2026-63106
 
 ## realestate7-mock
 - wordpress-realestate-7/CVE-2026-54827
