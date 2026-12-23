@@ -1321,6 +1321,7 @@ group "default" {
     "glfusion-mock",
     "glpi-26263-mock",
     "glpi-lfi-mock",
+    "gmfeed-mock",
     "gnat-tgp-mock",
     "gnew-mock",
     "gnutella-servent-detect-mock",
@@ -1956,6 +1957,7 @@ group "default" {
     "liferay-detect-mock",
     "liferay-mock",
     "liferay-upload-progress-xss-mock",
+    "lightllm-103040-mock",
     "lightllm-mock",
     "lightneasy-1937-mock",
     "lightneasy-mock",
@@ -2116,6 +2118,7 @@ group "default" {
     "march-networks-visionweb-default-mock",
     "marimo-mock",
     "marker-mock",
+    "marmite-mock",
     "masa-cms-mock",
     "master-ip-camera-detect-mock",
     "mathopd-1050-mock",
@@ -16365,6 +16368,15 @@ target "glpi-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gmfeed-mock" {
+  name       = "gmfeed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gmfeed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gmfeed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gnat-tgp-mock" {
   name       = "gnat-tgp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22031,6 +22043,15 @@ target "liferay-upload-progress-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lightllm-103040-mock" {
+  name       = "lightllm-103040-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightllm-103040-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightllm-103040-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lightllm-mock" {
   name       = "lightllm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23460,6 +23481,15 @@ target "marker-mock" {
   context    = "../docker/marker-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/marker-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "marmite-mock" {
+  name       = "marmite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/marmite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/marmite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

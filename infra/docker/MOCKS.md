@@ -4582,6 +4582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glpi-lfi-mock
 - glpi/glpi-0837-ajax-lfi
 
+## gmfeed-mock
+- prestashop/CVE-2026-85520
+
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
 
@@ -11700,6 +11703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## lightllm-103040-mock
+- lightllm/CVE-2026-103040
+
 ## lightllm-mock
 - lightllm/CVE-2026-26220
 - lightllm/CVE-2026-90919
@@ -12200,6 +12206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## marker-mock
 - marker/CVE-2026-85684
+
+## marmite-mock
+- marmite/CVE-2026-102810
 
 ## masa-cms-mock
 - masa-cms/CVE-2026-40330
