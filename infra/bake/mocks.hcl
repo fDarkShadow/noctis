@@ -4211,6 +4211,7 @@ group "default" {
     "tautulli-21031-mock",
     "tautulli-41065-mock",
     "tautulli-mock",
+    "tbea-tlogger-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
     "tcpbx-detect-mock",
@@ -4958,6 +4959,7 @@ group "default" {
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-shared-files-mock",
+    "wordpress-shuffle-theme-mock",
     "wordpress-silverorchid-xss-mock",
     "wordpress-simple-membership-97337-mock",
     "wordpress-simple-payment-mock",
@@ -5240,6 +5242,7 @@ group "default" {
     "wso2-apim-mock",
     "wso2-carbon-detect-mock",
     "wsus-admin-console-detect-mock",
+    "wti-camera-control-mock",
     "wu-imapd-1782-mock",
     "wukong-hrm-mock",
     "wukongim-mock",
@@ -43024,6 +43027,15 @@ target "tautulli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tbea-tlogger-mock" {
+  name       = "tbea-tlogger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tbea-tlogger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tbea-tlogger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tbk-dvr-mock" {
   name       = "tbk-dvr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49727,6 +49739,15 @@ target "wordpress-shared-files-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-shuffle-theme-mock" {
+  name       = "wordpress-shuffle-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-shuffle-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-shuffle-theme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-silverorchid-xss-mock" {
   name       = "wordpress-silverorchid-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52261,6 +52282,15 @@ target "wsus-admin-console-detect-mock" {
   context    = "../docker/wsus-admin-console-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wsus-admin-console-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wti-camera-control-mock" {
+  name       = "wti-camera-control-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wti-camera-control-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wti-camera-control-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
