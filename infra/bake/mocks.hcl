@@ -1943,6 +1943,7 @@ group "default" {
     "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-agent-147675-mock",
     "kerberos-agent-mock",
     "kerberos-detect-mock",
     "kerberos-tcp-detect-mock",
@@ -2827,6 +2828,7 @@ group "default" {
     "pages-pro-mock",
     "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
+    "palmr-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -3614,6 +3616,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-72708-mock",
+    "spip-acs-mock",
     "spip-mock",
     "spip-plugins-mock",
     "splunk-5198-mock",
@@ -4565,6 +4568,7 @@ group "default" {
     "wp-w3tc-9282-mock",
     "wp-webengage-4574-mock",
     "wp-wpml-mock",
+    "wp-yeepdf-2026-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
@@ -22108,6 +22112,15 @@ target "kentico-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kerberos-agent-147675-mock" {
+  name       = "kerberos-agent-147675-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-agent-147675-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-agent-147675-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kerberos-agent-mock" {
   name       = "kerberos-agent-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30000,6 +30013,15 @@ target "paid-memberships-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "palmr-mock" {
+  name       = "palmr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/palmr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/palmr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paltalk-admin-bot-mock" {
   name       = "paltalk-admin-bot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37011,6 +37033,15 @@ target "spip-72708-mock" {
   context    = "../docker/spip-72708-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-72708-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-acs-mock" {
+  name       = "spip-acs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-acs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-acs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45537,6 +45568,15 @@ target "wp-wpml-mock" {
   context    = "../docker/wp-wpml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-wpml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-yeepdf-2026-mock" {
+  name       = "wp-yeepdf-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-yeepdf-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-yeepdf-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

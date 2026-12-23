@@ -12286,5 +12286,10 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "kerberos-agent/CVE-2026-147675.yaml": "b0a3bdb5edc1ec5f1e28bc03bf75e9212b7172b6739daacab0dbe101ca3ccc55",
+  "palmr/CVE-2026-147847.yaml": "53162ba80e2578d2826c472b352e457182b4756dce464e1e609f610b58e2353a",
+  "wordpress-pdf-for-ninja-forms/CVE-2026-144942.yaml": "7c29e7d93ab11b7ead68e65351507d11f81d86b9bfd92c541eb8d75e96bcf9da",
+  "wordpress-pdf-for-contact-form-7/CVE-2026-145205.yaml": "e4fff3d7cd6561558321621d425ccc0b6a703cc8886fbc2ccfc614b99ac527ac",
+  "spip/CVE-2026-104071.yaml": "f20ac08ffbea4165dc34f32bdd989b4a8de6fdc8eeab9153d831275049a57b24"
 }

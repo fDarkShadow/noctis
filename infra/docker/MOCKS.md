@@ -11800,6 +11800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerberos-agent-147675-mock
+- kerberos-agent/CVE-2026-147675
+
 ## kerberos-agent-mock
 - kerberos-agent/CVE-2026-135208
 
@@ -15700,6 +15703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
+## palmr-mock
+- palmr/CVE-2026-147847
+
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
@@ -18210,6 +18216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spip-72708-mock
 - spip/CVE-2026-72708
+
+## spip-acs-mock
+- spip/CVE-2026-104071
 
 ## spip-mock
 - spip/CVE-2006-0517
@@ -21308,6 +21317,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
+
+## wp-yeepdf-2026-mock
+- wordpress-pdf-for-contact-form-7/CVE-2026-145205
+- wordpress-pdf-for-ninja-forms/CVE-2026-144942
 
 ## wp-zingiri-6506-mock
 - wordpress/CVE-2012-6506
