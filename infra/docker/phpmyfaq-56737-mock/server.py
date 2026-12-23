@@ -27,6 +27,9 @@ class Handler(BaseHTTPRequestHandler):
             '<body><form method="post"><input type="password" name="faqpassword"></form></body></html>')
 
     def do_GET(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         if self.path == "/index.php" and VARIANT == "tokenhome":
             # a home page that already carries a token input proves nothing
             self._send(200, self.HOME % "4.1.6" + '<input type="text" name="token">')
@@ -36,6 +39,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
 
     def do_POST(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         data = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode())
         if self.path != "/index.php":
             self._send(404, "Not found")
