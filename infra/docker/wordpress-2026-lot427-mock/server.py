@@ -5,6 +5,7 @@ LOT427_PRODUCT: pay | outranking | trackgeo | kalles
 LOT427_MODE:    vuln | patched
 LOT427_VARIANT: "" | catchall (same answer to every request) | readme (vuln build, only the readme
                 answers) | asset (kalles: no readme) | libs (kalles: only bundled library assets)
+                | stale (kalles: readme announces the fixed release, an asset keeps an old ver=)
                 | other (another product)
 LOT427_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
@@ -63,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path[len(PREFIX):]
         slug, readme, title, old, new = READMES[PRODUCT]
         version = old if VULN else new
+        if VARIANT == "stale":
+            version = new
         base = f"/wp-content/plugins/{slug}/"
 
         if path == base + readme and VARIANT not in ("asset", "libs"):
@@ -90,6 +93,8 @@ class Handler(BaseHTTPRequestHandler):
             html = ('<link href="/wp-content/themes/kalles/style.css?ver=1.0.0">'
                     f'<script src="{base}assets/vendor/swiper/swiper.min.js?ver=1.0.1"></script>\n'
                     f'<script src="{base}assets/js/jquery.countdown.js?ver=1.0.2"></script>\n')
+            if VARIANT == "stale":
+                html += f'<script src="{base}assets/js/main.js?ver={old}"></script>\n'
             if VARIANT != "libs":
                 html += f'<link href="{base}assets/css/kalles-addons.css?ver={version}" rel="stylesheet">\n'
             return self._send(200, html, "text/html")
