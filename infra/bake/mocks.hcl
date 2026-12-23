@@ -3919,6 +3919,7 @@ group "default" {
     "typo3-mock",
     "typo3-scripts-download-mock",
     "typo3-translations-mock",
+    "tz-portfolio-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -39707,6 +39708,15 @@ target "typo3-translations-mock" {
   context    = "../docker/typo3-translations-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-translations-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tz-portfolio-mock" {
+  name       = "tz-portfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tz-portfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tz-portfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
