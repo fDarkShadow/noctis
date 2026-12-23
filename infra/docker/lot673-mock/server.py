@@ -12,6 +12,7 @@ ECHO = os.environ.get("LOT673_ECHO") == "1"  # every reply prints the submitted 
 CATCHALL = os.environ.get("LOT673_CATCHALL") == "1"  # answers every request with the same page
 RANDOM = os.environ.get("LOT673_RANDOM") == "1"  # every reply differs from the previous one
 PAIR = re.compile(r"(\d+)=(\d+)")
+ALTERNATE = os.environ.get("LOT673_ALTERNATE") == "1"  # two different back ends in turn
 COUNT = [0]
 
 
@@ -48,6 +49,9 @@ class Handler(BaseHTTPRequestHandler):
         if RANDOM:
             COUNT[0] += 1
             return self._send(200, "<p>token " + "x" * (COUNT[0] % 7) + "</p>")
+        if ALTERNATE:
+            COUNT[0] += 1
+            return self._send(200, "<p>node %s</p>" % ("alpha" if COUNT[0] % 2 else "beta"))
         if url.path == "/agents/agentlistdetails" and self.command == "POST":
             return self._search(params.get("city", ""))
         if url.path == "/m/katgetir.php":
