@@ -5302,6 +5302,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2026-30821
 - flowise/CVE-2026-41268
 - flowise/CVE-2026-41273
+- flowise/CVE-2026-69264
+- flowise/CVE-2026-70636
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -5976,6 +5978,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mantisbt/mantis-1-2-19-multiple
 - mantisbt/mantis-1-2-3-xss
 - mantisbt/mantis-1-2-8-multiple
+- maxsite-cms/CVE-2026-70552
+- maxsite-cms/CVE-2026-70553
 - mediawiki/CVE-2009-0737
 - mediawiki/CVE-2010-1150
 - mediawiki/CVE-2010-1189
@@ -6041,6 +6045,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-vikappointments/CVE-2026-15918
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
