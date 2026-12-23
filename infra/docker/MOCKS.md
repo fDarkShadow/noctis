@@ -709,6 +709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkoon-mock
 - arkoon/arkoon-appliance-detect
 
+## armember-sqli-mock
+- armember/CVE-2026-5073
+
 ## arris-2307-mock
 - arris/arris-2307-unprotected-console
 
@@ -4948,6 +4951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
+
+## gotenberg-2026-mock
+- gotenberg/CVE-2026-42589
 
 ## gpac-mock
 - gpac/CVE-2026-138294
@@ -11018,6 +11024,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## informix-detect-mock
 - informix/ibm-informix-detect
+
+## infusedwoo-2026-mock
+- wordpress-infusedwoo/CVE-2026-6510
+- wordpress-infusedwoo/CVE-2026-6512
+- wordpress-infusedwoo/CVE-2026-6514
 
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
@@ -17402,6 +17413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
 
+## responsive-filemanager-mock
+- responsive-filemanager/CVE-2026-5482
+
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
@@ -18623,6 +18637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
 
+## strapi-2026-mock
+- strapi/CVE-2026-27886
+
 ## stronghold-mock
 - stronghold/CVE-2001-0868
 
@@ -18940,6 +18957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tautulli-21031-mock
 - tautulli/CVE-2018-21031
 
+## tautulli-41065-mock
+- tautulli/CVE-2026-41065
+
 ## tautulli-mock
 - tautulli/CVE-2026-31831
 - tautulli/tautulli-image-path-traversal
@@ -19222,6 +19242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinybb-mock
 - tinybb/CVE-2011-0443
+
+## tinyice-mock
+- tinyice/CVE-2026-45327
 
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
@@ -19673,6 +19696,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## user-registration-1779-mock
 - wordpress-user-registration/CVE-2026-1779
+- wordpress-user-registration/CVE-2026-25425
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
