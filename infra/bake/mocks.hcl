@@ -4493,6 +4493,7 @@ group "default" {
     "typo3-scripts-download-mock",
     "typo3-translations-mock",
     "tz-portfolio-mock",
+    "u8c-h3c-augmented-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -45649,6 +45650,15 @@ target "tz-portfolio-mock" {
   context    = "../docker/tz-portfolio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tz-portfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "u8c-h3c-augmented-mock" {
+  name       = "u8c-h3c-augmented-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/u8c-h3c-augmented-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/u8c-h3c-augmented-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

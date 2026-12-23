@@ -21474,6 +21474,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-tz-portfolio-plus/CVE-2026-146805
 - joomla-tz-portfolio/CVE-2026-146801
 
+## u8c-h3c-augmented-mock
+- h3c-cas/CVE-2023-54405
+- wordpress-augmented-reality/CVE-2023-54350
+- yonyou-u8-cloud/CVE-2023-54398
+
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
