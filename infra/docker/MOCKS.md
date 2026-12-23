@@ -13597,6 +13597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
 
+## mailu-dkim-mock
+- mailu/CVE-2026-149986
+
 ## mailu-token-api-mock
 - mailu/CVE-2026-49217
 
@@ -22767,6 +22770,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pix-mock
 - wordpress-payment-gateway-pix-for-woocommerce/CVE-2026-3891
+
+## wordpress-plugins-587-mock
+- wordpress-quiz-maker-pro/CVE-2026-16795
+- wordpress-support-genix/CVE-2026-136525
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
