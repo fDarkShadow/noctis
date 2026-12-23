@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """WordPress with the Infility Global plugin (CVE-2025-15268).
 
-vuln: 2.14.46; the infility_oa action with the shipped key and the spoofed address evaluates field.
+vuln: 2.14.46; the infility_oa action with the shipped key evaluates field; the lowercase action name
+also needs the allowed address, another case does not.
 patched: 2.14.54 without the action. IG_SQLI=0 refuses the query, IG_PREFIX sets the directory,
 IG_CATCHALL=1 echoes the request body on every path.
 """
@@ -52,7 +53,9 @@ class Handler(BaseHTTPRequestHandler):
         if query.get("ACTION_TYPE") != ["infility_oa"] or not VULN:
             return self.do_GET()
         data = json.loads(base64.b64decode(query["i"][0]))
-        if data.get("INFILITY_APIKEY") != KEY or self.headers.get("X-Real-IP") != "43.154.205.169" or not SQLI:
+        action = form.get("do_action", [""])[0]
+        filtered = action == "infility_get_data" and self.headers.get("X-Real-IP") != "43.154.205.169"
+        if data.get("INFILITY_APIKEY") != KEY or action.lower() != "infility_get_data" or filtered or not SQLI:
             return self._send(200, '{"ret":-1,"error":"Access Denied"}')
         if form.get("field") == ["1337*7 AS noctis"]:
             return self._send(200, '{"msg":{"data":[[{"noctis":"9359"}],1,1,1,0]},"ret":1}')
