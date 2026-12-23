@@ -6189,6 +6189,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
 - punbb/url-quote-xss-version
+- siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
 - smf/CVE-2008-6971
 - smf/smf-1-1-13-multiple
@@ -6226,6 +6227,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-miniorange-otp-verification/CVE-2026-85984
 - wordpress-ninja-forms-uploads/CVE-2026-81773
@@ -20669,6 +20671,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fundiin/CVE-2026-81649
 - mobile-builder/CVE-2026-103695
 - tcard-wp/CVE-2026-81420
+
+## wp-lot239-2026-mock
+- wordpress-advance-guest-post/CVE-2026-118063
+- wordpress-easy-file-uploader/CVE-2026-124822
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
