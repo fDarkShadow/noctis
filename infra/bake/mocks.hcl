@@ -205,6 +205,7 @@ group "default" {
     "appweb-3008-mock",
     "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
+    "aptabase-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
     "archibus-mock",
@@ -2373,6 +2374,7 @@ group "default" {
     "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
+    "nango-orchestrator-mock",
     "nango-runner-mock",
     "nanocms-pagesdata-mock",
     "napster-detect-mock",
@@ -4212,6 +4214,7 @@ group "default" {
     "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-everest-forms-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-filedownload-mock",
     "wordpress-formidable-charts-mock",
@@ -6445,6 +6448,15 @@ target "aproxengine-include-mock" {
   context    = "../docker/aproxengine-include-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aproxengine-include-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aptabase-mock" {
+  name       = "aptabase-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aptabase-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aptabase-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25814,6 +25826,15 @@ target "nameko-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nango-orchestrator-mock" {
+  name       = "nango-orchestrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nango-orchestrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nango-orchestrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nango-runner-mock" {
   name       = "nango-runner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42233,6 +42254,15 @@ target "wordpress-ebook-download-mock" {
   context    = "../docker/wordpress-ebook-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ebook-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-everest-forms-mock" {
+  name       = "wordpress-everest-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-everest-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-everest-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
