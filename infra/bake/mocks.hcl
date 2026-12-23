@@ -773,6 +773,7 @@ group "default" {
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
+    "databasus-mock",
     "datalife-1412-mock",
     "datalogics-mock",
     "datatrack-mock",
@@ -1856,6 +1857,7 @@ group "default" {
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
+    "junos-snmp-version-mock",
     "junos-space-default-credentials-mock",
     "junos-space-detect-mock",
     "junos-web-login-mock",
@@ -11467,6 +11469,15 @@ target "dasblog-mock" {
   context    = "../docker/dasblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "databasus-mock" {
+  name       = "databasus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/databasus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/databasus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21141,6 +21152,14 @@ target "juniper-screenos-mock" {
   context    = "../docker/juniper-screenos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/juniper-screenos-mock:${variant}"]
+}
+
+target "junos-snmp-version-mock" {
+  name       = "junos-snmp-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-snmp-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-snmp-version-mock:${variant}"]
 }
 
 target "junos-space-default-credentials-mock" {
