@@ -2405,6 +2405,7 @@ group "default" {
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
     "mcp-memory-service-mock",
+    "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
     "mcshoutbox-mock",
     "mdaemon-detect-mock",
@@ -26701,6 +26702,15 @@ target "mcp-memory-service-mock" {
   context    = "../docker/mcp-memory-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-memory-service-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-toolbox-93328-mock" {
+  name       = "mcp-toolbox-93328-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-toolbox-93328-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-toolbox-93328-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
