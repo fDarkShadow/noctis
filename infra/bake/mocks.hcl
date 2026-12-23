@@ -2755,6 +2755,7 @@ group "default" {
     "nginx-http-detect-mock",
     "nginx-ui-mock",
     "nginx-ui-setup-mock",
+    "nginx-ui-version-mock",
     "nginxpulse-mock",
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
@@ -2928,6 +2929,7 @@ group "default" {
     "opennms-detect-mock",
     "opennms-mock",
     "openobserve-63645-mock",
+    "openpdc-gep-mock",
     "openpresse-mock",
     "openpro-mock",
     "openremote-mock",
@@ -4731,6 +4733,7 @@ group "default" {
     "wordpress-lot433-mock",
     "wordpress-lot434-mock",
     "wordpress-lot442-mock",
+    "wordpress-lot497-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
@@ -29809,6 +29812,15 @@ target "nginx-ui-setup-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginx-ui-version-mock" {
+  name       = "nginx-ui-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-ui-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-ui-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nginxpulse-mock" {
   name       = "nginxpulse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31354,6 +31366,15 @@ target "openobserve-63645-mock" {
   context    = "../docker/openobserve-63645-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openobserve-63645-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openpdc-gep-mock" {
+  name       = "openpdc-gep-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openpdc-gep-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openpdc-gep-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47472,6 +47493,15 @@ target "wordpress-lot442-mock" {
   context    = "../docker/wordpress-lot442-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot442-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot497-mock" {
+  name       = "wordpress-lot497-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot497-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot497-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

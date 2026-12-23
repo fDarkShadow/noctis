@@ -15694,6 +15694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nginx-ui/CVE-2026-42221
 - nginx-ui/CVE-2026-42238
 
+## nginx-ui-version-mock
+- nginx-ui/CVE-2026-107805
+
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
@@ -16271,6 +16274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openobserve-63645-mock
 - openobserve/CVE-2026-63645
+
+## openpdc-gep-mock
+- openpdc/CVE-2026-105281
 
 ## openpresse-mock
 - openmairie-openpresse/CVE-2010-1935
@@ -22093,6 +22099,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fluent-forms-pro/CVE-2026-81296
 - wordpress-registrationmagic/CVE-2026-82225
 - wordpress-tickera/CVE-2026-82226
+
+## wordpress-lot497-mock
+- wordpress-blocksy-companion/CVE-2026-107645
+- wordpress-expivi/CVE-2026-103889
+- wordpress-extensions-for-cf7/CVE-2026-94589
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
