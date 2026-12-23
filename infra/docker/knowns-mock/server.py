@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Knowns web server. Modes: vuln, patched, echo, no_template."""
+"""Knowns web server. Modes: vuln, patched, echo, no_template, password, other."""
 import json
 import os
 import re
@@ -34,7 +34,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path == "/api/auth/status":
+        if path == "/":
+            title = "Another App" if MODE == "other" else "Knowns"
+            self._send(200, "<!DOCTYPE html><html><head><title>" + title + "</title></head></html>", "text/html")
+        elif path == "/api/tunnel/status":
+            if MODE == "password":
+                self._send(401, {"error": "unauthorized", "loginRequired": True})
+            elif MODE == "patched" and self.headers.get("Origin"):
+                self._send(403, "untrusted request origin\n", "text/plain")
+            else:
+                self._send(200, {"running": False})
+        elif path == "/api/auth/status":
             self._send(200, {"authenticated": False, "protected": False})
         elif path == "/api/templates":
             if MODE == "no_template":
