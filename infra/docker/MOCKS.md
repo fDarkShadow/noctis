@@ -264,6 +264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agenta-mock
+- agenta/CVE-2026-155908
+
 ## agentchat-36719-mock
 - agentchat/CVE-2026-36719
 
@@ -6293,6 +6296,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-13-multiple
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
+- snipe-it/CVE-2026-156125
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -12055,6 +12059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linknat-vos-sqli-mock
 - linknat-vos/linknat-vos-login-sqli
 
+## linkpi-encoder-mock
+- linkpi-encoder/CVE-2026-155912
+
 ## linkspheric-mock
 - linkspheric/CVE-2009-3510
 
@@ -16696,6 +16703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
+
+## pvr-media-reviews-mock
+- wordpress-pvr-media-reviews/CVE-2026-128900
 
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
@@ -21662,6 +21672,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zitadel-mock
 - zitadel/CVE-2026-109373
+- zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
 
 ## zkbiosecurity-tomcat-manager-mock
