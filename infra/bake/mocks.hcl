@@ -3436,6 +3436,7 @@ group "default" {
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
+    "rabbitmq-web-stomp-mock",
     "rabbitwiki-title-xss-mock",
     "racktables-mock",
     "radar-terminal-mock",
@@ -35811,6 +35812,15 @@ target "rabbitmq-http-detect-mock" {
   context    = "../docker/rabbitmq-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rabbitmq-web-stomp-mock" {
+  name       = "rabbitmq-web-stomp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-web-stomp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-web-stomp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

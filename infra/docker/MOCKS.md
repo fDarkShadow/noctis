@@ -8789,6 +8789,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - piwigo/CVE-2026-27833
 - piwigo/CVE-2026-27834
 - piwigo/CVE-2026-27885
+- piwigo/CVE-2026-44642
 - prestashop/CVE-2018-19126
 - prestashop/CVE-2018-20717
 - prestashop/CVE-2020-11074
@@ -17788,6 +17789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-http-detect-mock
 - rabbitmq/rabbitmq-http-detect
 
+## rabbitmq-web-stomp-mock
+- rabbitmq/CVE-2026-67230
+
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
@@ -18467,6 +18471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
 - servicenow/CVE-2026-74820
+- servicenow/CVE-2026-86858
+- servicenow/CVE-2026-86859
+- servicenow/CVE-2026-86860
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
