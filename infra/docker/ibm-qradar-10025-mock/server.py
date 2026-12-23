@@ -5,6 +5,7 @@ QRADAR_MODE
   vuln     an XML event's external entity is fetched
   patched  events are read and ignored
   udp/tcp  like vuln, but only that transport resolves the entity
+  scanner  the URL in the event is fetched by a non-Java client (must not be reported)
   other    vulnerable listener behind a page that is not QRadar (must not be reported)
 """
 import os
@@ -22,9 +23,11 @@ ENTITY = re.compile(rb'<!ENTITY\s+\w+\s+SYSTEM\s+"(http://[^"]+)"')
 
 def ingest(data, transport):
     m = ENTITY.search(data)
-    if m and MODE in ("vuln", "other", transport):
+    if m and MODE in ("vuln", "other", "scanner", transport):
         try:
-            urllib.request.urlopen(m.group(1).decode(), timeout=5).read()
+            agent = "url-scanner" if MODE == "scanner" else "Java/1.8.0"
+            req = urllib.request.Request(m.group(1).decode(), headers={"User-Agent": agent})
+            urllib.request.urlopen(req, timeout=5).read()
         except OSError:
             pass
 
