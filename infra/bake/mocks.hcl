@@ -3601,6 +3601,7 @@ group "default" {
     "tangocms-mock",
     "tapestry-mock",
     "tapflow-mock",
+    "taskcluster-mock",
     "taskfreak-mock",
     "tautulli-21031-mock",
     "tautulli-mock",
@@ -4095,6 +4096,7 @@ group "default" {
     "wordpress-2026-lot153-mock",
     "wordpress-2026-lot168-mock",
     "wordpress-2026-lot173-mock",
+    "wordpress-2026-lot184-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -36681,6 +36683,15 @@ target "tapflow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "taskcluster-mock" {
+  name       = "taskcluster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/taskcluster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/taskcluster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "taskfreak-mock" {
   name       = "taskfreak-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41104,6 +41115,15 @@ target "wordpress-2026-lot173-mock" {
   context    = "../docker/wordpress-2026-lot173-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot173-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot184-mock" {
+  name       = "wordpress-2026-lot184-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot184-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot184-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

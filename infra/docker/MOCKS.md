@@ -2857,6 +2857,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - deepwiki/CVE-2026-72567
 
 ## deepwiki-open-mock
+- deepwiki-open/CVE-2026-103591
 - deepwiki-open/CVE-2026-72602
 
 ## delegate-mock
@@ -17986,6 +17987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tapflow-mock
 - tapflow/CVE-2026-155382
 
+## taskcluster-mock
+- taskcluster/CVE-2026-55094
+
 ## taskfreak-mock
 - taskfreak/CVE-2010-1520
 - taskfreak/CVE-2010-1521
@@ -19539,6 +19543,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-product-question-and-answer/CVE-2026-87771
 - wordpress-tz-weekly-radio-schedule/CVE-2026-87774
 - wordpress-tz-weekly-radio-schedule/CVE-2026-87775
+
+## wordpress-2026-lot184-mock
+- wordpress/CVE-2026-62071
+- wordpress/CVE-2026-81809
+- wordpress/CVE-2026-89296
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
