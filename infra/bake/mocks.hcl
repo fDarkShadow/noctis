@@ -94,6 +94,8 @@ group "default" {
     "airlive-mock",
     "airplay-info-mock",
     "aitemi-m300-mock",
+    "aiwu-mock",
+    "ajax-load-more-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
     "ajaxplorer-display-doc-mock",
@@ -3564,6 +3566,7 @@ group "default" {
     "tftgallery-mock",
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
+    "theia-mock",
     "theserver-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
@@ -5223,6 +5226,24 @@ target "aitemi-m300-mock" {
   context    = "../docker/aitemi-m300-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aitemi-m300-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aiwu-mock" {
+  name       = "aiwu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aiwu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aiwu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajax-load-more-mock" {
+  name       = "ajax-load-more-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajax-load-more-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajax-load-more-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36190,6 +36211,15 @@ target "thecartpress-postids-xss-mock" {
   context    = "../docker/thecartpress-postids-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thecartpress-postids-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "theia-mock" {
+  name       = "theia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/theia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/theia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
