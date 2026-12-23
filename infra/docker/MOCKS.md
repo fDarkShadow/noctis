@@ -859,6 +859,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
 - avideo/CVE-2026-33485
+- avideo/CVE-2026-72748
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -1811,6 +1812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cassandra-thrift-mock
 - general/cassandra-thrift
+
+## cast-localvideo-mock
+- cast-localvideo/CVE-2026-72571
 
 ## cauposhop-mock
 - cauposhop/CVE-2011-4832
@@ -2934,6 +2938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## directory-php-mock
 - directory-php/CVE-2002-0434
+
+## directory-serve-mock
+- directory-serve/CVE-2026-72569
 
 ## dirphp-mock
 - dirphp/CVE-2014-5115
@@ -4182,6 +4189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## foxweb-mock
 - foxweb/CVE-2003-0762
+
+## fprime-gds-mock
+- fprime-gds/CVE-2026-72577
 
 ## free-articles-directory-mock
 - free-articles-directory/CVE-2006-1350
@@ -15351,6 +15361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpfinance-detect-mock
 - phpfinance/phpfinance-detect
 
+## phpfm-mock
+- phpfm/CVE-2026-72592
+
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion
 
@@ -17226,6 +17239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
+
+## sonicwall-gms-version-mock
+- sonicwall-gms/CVE-2026-66145
 
 ## sonicwall-gms-xxe-mock
 - sonicwall-gms/sonicwall-gms-xmlrpc-xxe
@@ -20186,6 +20202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xmpp-starttls-detect-mock
 - general/xmpp-starttls-detect
 
+## xmysql-mock
+- xmysql/CVE-2026-72572
+
 ## xoda-mock
 - xoda/CVE-2012-10045
 
@@ -20285,6 +20304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-mock
+- yeswiki/CVE-2026-46670
 
 ## yii2-mock
 - yii2/CVE-2024-58136
