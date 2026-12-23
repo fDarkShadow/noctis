@@ -4883,6 +4883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2026-126160
 - fortimail/CVE-2026-126162
 - fortimail/CVE-2026-126163
+- fortimail/CVE-2026-126164
 
 ## fortimanager-mock
 - fortimanager/CVE-2024-47575
@@ -5862,6 +5863,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-os-banner-detect
 
 ## http-page-version-mock
+- 53aihub/CVE-2026-130856
 - aeromail/aeromail-2-80-xss-csrf-html-injection
 - atlassian-bamboo/CVE-2015-6576
 - atlassian-bamboo/CVE-2017-14589
@@ -6208,6 +6210,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-6-5-multiple
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
+- flowise/CVE-2026-130796
 - flowise/CVE-2026-30821
 - flowise/CVE-2026-30824
 - flowise/CVE-2026-41268
@@ -6647,6 +6650,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2021-43947
 - jira/CVE-2022-36799
 - jira/CVE-2022-36801
+- jira/CVE-2026-21590
+- jira/CVE-2026-21601
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
 - joomla-easybook-reloaded/CVE-2026-154712
