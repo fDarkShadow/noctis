@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2026-25752, -25893, -25894, -25895, -25938, -25939, -43945, -43946, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
 nr-open (Node-RED settings public) or other (same answers behind another product's page).
@@ -85,6 +85,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, USERS)
             else:
                 self._denied()
+        elif path == "/api/getTagValue":
+            m = re.search(r"ids=%5B%22([A-Za-z0-9]+)%22%5D", query)
+            if not (VULN or MODE == "other"):
+                self._denied()
+            elif m and "sourceScriptName=" in query:
+                self._send(200, json.dumps([{"id": m[1], "value": None}], separators=(",", ":")))
+            else:
+                self._send(400, {"error": "error"})
         elif self.path == "/nodered/settings":
             if VULN and "/fuxa" in self.headers.get("Referer", ""):
                 self._send(200, {"httpNodeRoot": "/", "version": "4.1.1"})

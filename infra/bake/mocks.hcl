@@ -3247,6 +3247,7 @@ group "default" {
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "praisonai-bridge-mock",
+    "praisonai-call-mock",
     "praisonai-mock",
     "prefect-mock",
     "premmerce-wishlist-mock",
@@ -4149,6 +4150,7 @@ group "default" {
     "veeam-mock",
     "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
+    "verba-mock",
     "veritas-backup-exec-ndmp-detect-mock",
     "verizon-fios-mock",
     "verizon-fios-router-detect-mock",
@@ -4477,6 +4479,7 @@ group "default" {
     "wordpress-dzs-videogallery-source-xss-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -33944,6 +33947,15 @@ target "praisonai-bridge-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "praisonai-call-mock" {
+  name       = "praisonai-call-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-call-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-call-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "praisonai-mock" {
   name       = "praisonai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41990,6 +42002,15 @@ target "verax-nms-1350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "verba-mock" {
+  name       = "verba-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verba-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verba-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "veritas-backup-exec-ndmp-detect-mock" {
   name       = "veritas-backup-exec-ndmp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44929,6 +44950,15 @@ target "wordpress-ebook-download-mock" {
   context    = "../docker/wordpress-ebook-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ebook-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-events-manager-12987-mock" {
+  name       = "wordpress-events-manager-12987-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-events-manager-12987-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-events-manager-12987-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

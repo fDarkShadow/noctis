@@ -889,6 +889,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## autel-maxicharger-mock
 - autel-maxicharger/CVE-2026-8984
+- autel-maxicharger/CVE-2026-8985
 
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
@@ -4737,6 +4738,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25938
 - fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
+- fuxa/CVE-2026-43946
 - fuxa/CVE-2026-43947
 
 ## fuzzylime-cms-mock
@@ -17084,6 +17086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## praisonai-bridge-mock
 - praisonai/CVE-2026-40289
 
+## praisonai-call-mock
+- praisonai/CVE-2026-47396
+
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
@@ -19979,6 +19984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
 
+## verba-mock
+- verba/CVE-2026-65318
+
 ## veritas-backup-exec-ndmp-detect-mock
 - veritas-backup-exec/veritas-backup-exec-ndmp-detect
 
@@ -21067,6 +21075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
+
+## wordpress-events-manager-12987-mock
+- wordpress-events-manager/CVE-2026-12987
 
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2026-115483
