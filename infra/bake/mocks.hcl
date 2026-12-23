@@ -1039,6 +1039,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dokuwiki-debian-default-admin-mock",
+    "dolibarr-89013-mock",
     "dolibarr-dav-mock",
     "dolibarr-document-xss-mock",
     "dolibarr-mock",
@@ -2480,6 +2481,7 @@ group "default" {
     "modx-browsercheck-path-disclosure-mock",
     "modx-findcore-xss-mock",
     "modx-mock",
+    "mogublog-mock",
     "moinmoin-mock",
     "mojolicious-mock",
     "mollify-mock",
@@ -3864,6 +3866,7 @@ group "default" {
     "spikster-mock",
     "spip-4557-mock",
     "spip-72708-mock",
+    "spip-72709-mock",
     "spip-acs-mock",
     "spip-filtre-mock",
     "spip-mock",
@@ -14406,6 +14409,15 @@ target "dokuwiki-debian-default-admin-mock" {
   context    = "../docker/dokuwiki-debian-default-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokuwiki-debian-default-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolibarr-89013-mock" {
+  name       = "dolibarr-89013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-89013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-89013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27285,6 +27297,15 @@ target "modx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mogublog-mock" {
+  name       = "mogublog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mogublog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mogublog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moinmoin-mock" {
   name       = "moinmoin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39631,6 +39652,15 @@ target "spip-72708-mock" {
   context    = "../docker/spip-72708-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-72708-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-72709-mock" {
+  name       = "spip-72709-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-72709-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-72709-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

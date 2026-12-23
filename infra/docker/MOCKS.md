@@ -3755,6 +3755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
 
+## dolibarr-89013-mock
+- dolibarr/CVE-2026-89013
+
 ## dolibarr-dav-mock
 - dolibarr/CVE-2026-142691
 
@@ -13673,6 +13676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modx-mock
 - modx/CVE-2006-5730
 
+## mogublog-mock
+- mogublog/CVE-2026-89262
+
 ## moinmoin-mock
 - moinmoin/CVE-2012-6082
 
@@ -19211,6 +19217,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-72708-mock
 - spip/CVE-2026-72708
 
+## spip-72709-mock
+- spip/CVE-2026-72709
+- spip/CVE-2026-72710
+
 ## spip-acs-mock
 - spip/CVE-2026-104071
 
@@ -21660,6 +21670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2026-115483
 - wordpress-everest-forms/CVE-2026-3296
+- wordpress-everest-forms/CVE-2026-62103
 
 ## wordpress-everest-forms-pro-mock
 - wordpress-everest-forms-pro/CVE-2026-3300
