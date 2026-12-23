@@ -4602,6 +4602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hippoo-mock
 - wordpress-hippoo/CVE-2026-10580
 
+## hireflow-mock
+- hireflow/CVE-2026-45336
+
 ## hirschmann-webui-detect-mock
 - hirschmann/hirschmann-webui-detect
 
@@ -10840,6 +10843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-query-string-xss-mock
 - joomla/joomla-query-string-param-xss
 
+## joomla-quix-mock
+- joomla-quix/CVE-2026-58078
+
 ## joomla-rsfiles-mock
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
 
@@ -11144,6 +11150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
+
+## langflow-9103-mock
+- langflow/CVE-2026-9103
 
 ## langflow-mock
 - langflow/CVE-2025-3248
@@ -16410,6 +16419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
 
+## sglang-14890-mock
+- sglang/CVE-2026-14890
+
 ## sglang-mock
 - sglang/CVE-2026-3059
 - sglang/CVE-2026-3060
@@ -17235,6 +17247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
+
+## switchvox-mock
+- switchvox/CVE-2026-9586
 
 ## sxdesign-sipd-status-server-detect-mock
 - sxdesign-sipd/sxdesign-sipd-status-server-detect
