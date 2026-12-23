@@ -23,7 +23,24 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _admin(self):
+        # CVE-2026-102748: /state and /moveTablet. vuln: the handlers run for anyone; patched: /moveTablet refuses
+        # the caller and /state stays readable, as on 25.4.0 without --security.
+        if MODE == "other":
+            return self._send(404, "404 page not found\n")
+        if self.path == "/state":
+            return self._send(200, '{"counter":"3","groups":{},"zeros":{"1":{"id":"1","leader":true}},'
+                                   '"maxUID":"0","maxRaftId":"0","removed":[]}', "application/json")
+        if MODE == "vuln" or MODE == "follower":
+            message = ("This Zero server is not the leader. Re-run command on leader." if MODE == "follower"
+                       else "tablet is a mandatory query parameter")
+            return self._send(400, '{"errors":[{"message":"%s","extensions":{"code":"ErrorInvalidRequest"}}]}' % message)
+        return self._send(401, '{"errors":[{"message":"Request is not from a whitelisted IP",'
+                               '"extensions":{"code":"ErrorUnauthorized"}}]}')
+
     def do_GET(self):
+        if self.path in ("/state", "/moveTablet"):
+            return self._admin()
         if self.path != "/debug/vars":
             return self._send(404, "404 page not found\n")
         lines = []

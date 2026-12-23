@@ -2164,6 +2164,7 @@ group "default" {
     "lantronix-telnet-mock",
     "lantronix-udp-detect-mock",
     "lantronix-webmanager-noauth-mock",
+    "lantronix-xpress-dr-mock",
     "lara-dashboard-mock",
     "laravel-http-detect-mock",
     "laravel-mock",
@@ -2815,6 +2816,7 @@ group "default" {
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
+    "nullhub-mock",
     "nuralstorm-webmail-detect-mock",
     "nuralstorm-webmail-xss-mock",
     "nuuo-1338-mock",
@@ -24529,6 +24531,14 @@ target "lantronix-webmanager-noauth-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lantronix-xpress-dr-mock" {
+  name       = "lantronix-xpress-dr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-xpress-dr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-xpress-dr-mock:${variant}"]
+}
+
 target "lara-dashboard-mock" {
   name       = "lara-dashboard-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30336,6 +30346,15 @@ target "nullam-blog-mock" {
   context    = "../docker/nullam-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nullam-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nullhub-mock" {
+  name       = "nullhub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nullhub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nullhub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

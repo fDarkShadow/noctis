@@ -3387,6 +3387,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dgraph/CVE-2026-54061
 
 ## dgraph-zero-mock
+- dgraph/CVE-2026-102748
 - dgraph/CVE-2026-142181
 
 ## dhcart-mock
@@ -12710,6 +12711,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 
+## lantronix-xpress-dr-mock
+- lantronix/CVE-2026-109439
+
 ## lara-dashboard-mock
 - lara-dashboard/CVE-2026-86184
 
@@ -15910,6 +15914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665
 - nullam-blog/CVE-2009-3666
+
+## nullhub-mock
+- nullhub/CVE-2026-110616
 
 ## nuralstorm-webmail-detect-mock
 - nuralstorm-webmail/nuralstorm-webmail-detect
