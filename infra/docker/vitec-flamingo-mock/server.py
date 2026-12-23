@@ -6,13 +6,17 @@ FLAMINGO_MODE
   patched   arguments are quoted: nothing runs
   echo      the value is reflected as is (no execution)
   catchall  every request answers the same page
+  blind     the injected curl runs but the reply does not carry any output (out-of-band proof only)
 """
 import os
 import re
 import shlex
+import urllib.request
 from urllib.parse import urlsplit, parse_qs
 
 MARK = re.compile(r";echo NOCTIS\$\(\((\d+)\*(\d+)\)\);#$")
+
+CALL = re.compile(r";curl -s (http://\S+);#$")
 
 
 def run(value):
@@ -62,6 +66,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html>Flamingo NOCTIS</html>")
         elif u.path != "/admin/ajax/ping.php":
             self._send(404, "Not found")
+        elif MODE == "blind":
+            m = CALL.search(host)
+            if m:
+                try:
+                    urllib.request.urlopen(m.group(1), timeout=5).close()
+                except OSError:
+                    pass
+            self._send(200, "PING 127.0.0.1")
         elif MODE == "vuln":
             self._send(200, "PING 127.0.0.1\n" + run(host))
         elif MODE == "echo":
