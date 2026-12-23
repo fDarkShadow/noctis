@@ -12178,6 +12178,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - craftcms/CVE-2026-115934
 - kubero/CVE-2026-125370
 
+## lot258-2026-mock
+- wordpress-immersive-shopping-videos/CVE-2026-120569
+- wordpress-listdom/CVE-2026-126756
+- wordpress-nextmove-lite/CVE-2026-109389
+- wordpress-tilopay/CVE-2026-136586
+- wordpress-woocommerce-multilingual/CVE-2026-130325
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
