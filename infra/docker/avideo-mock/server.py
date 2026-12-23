@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028, -33043, -33513, -40911, -84187, -85155).
+-89250, -126542, -145028, -33043, -33513, -40911, -84187, -85155, -86727, -86728).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -12,6 +12,8 @@ AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026
 AVIDEO_VIDEOS=none: no public video.
 AVIDEO_LOCALE=echo: the locale API returns translations whatever language is asked (control).
 AVIDEO_SOCKET=off: the YPTSocket plugin is disabled.
+AVIDEO_HIDDEN=none: no hidden live stream (CVE-2026-86727); =empty: the list is served empty.
+AVIDEO_EPG=none: the site has no programme schedule (CVE-2026-86728).
 AVIDEO_CALLBACK=guarded: on_publish.php refuses outside callers; lan: the caller is on a private network.
 A request without User-Agent gets no WordPress form, as on a real server.
 """
@@ -147,10 +149,34 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, json.dumps({"error": False, "message": "", "response": []}, separators=(",", ":")),
                    "application/json")
 
+    def _stats(self):
+        # CVE-2026-86727: releases before 29.1.0 serialize the streams hidden from the visitor.
+        data = {"error": False, "msg": "OFFLINE", "nclients": 1, "applications": [], "total": 1,
+                "countLiveStream": 0, "name": "undefined"}
+        mode = os.environ.get("AVIDEO_HIDDEN")
+        if VULN and mode != "none":
+            data["hidden_applications"] = [] if mode == "empty" else [
+                {"type": "live", "title": "hidden live", "className": "live_1_mockstreamkey", "key": "mockstreamkey"}]
+        self._send(200, json.dumps(data, separators=(",", ":")), "application/json")
+
+    def _epg(self):
+        # CVE-2026-86728: releases before 29.1.0 keep the stream key in each schedule entry.
+        if os.environ.get("AVIDEO_EPG") == "none":
+            self._send(200, "[]", "application/json")
+            return
+        entry = {"playlist_id": 1, "key": "mockstreamkey", "live_servers_id": 1, "playlist": []}
+        playlists = {"1": entry} if VULN else []
+        self._send(200, json.dumps({"1": {"playlists": playlists}, "generated": 1}, separators=(",", ":")),
+                   "application/json")
+
     def do_GET(self):
         url = urlsplit(self.path)
         if MODE == "other":
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
+        elif url.path == "/plugin/Live/stats.json.php":
+            self._stats()
+        elif url.path == "/plugin/PlayLists/epg.json.php":
+            self._epg()
         elif url.path == "/objects/phpsessionid.json.php":
             self._session_id()
         elif url.path == "/feed/index.php" and parse_qs(url.query).get("roku") == ["1"]:
