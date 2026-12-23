@@ -3270,6 +3270,7 @@ group "default" {
     "quagga-vty-mock",
     "quantastor-mock",
     "quantum-mock",
+    "quentn-fontsmgr-jfb-mock",
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
@@ -34055,6 +34056,15 @@ target "quantum-mock" {
   context    = "../docker/quantum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quantum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quentn-fontsmgr-jfb-mock" {
+  name       = "quentn-fontsmgr-jfb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quentn-fontsmgr-jfb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quentn-fontsmgr-jfb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
