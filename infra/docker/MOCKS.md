@@ -1014,6 +1014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2evolution-title-sqli-mock
 - b2evolution/b2evolution-title-sqli
 
+## b3log-solo-mock
+- b3log-solo/CVE-2026-130081
+
 ## ba-systems-mock
 - ba-systems/CVE-2017-17974
 
@@ -1625,6 +1628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bold-reports-mock
 - bold-reports/CVE-2026-65687
+
+## bolo-mock
+- bolo/CVE-2026-129493
 
 ## boltwire-2651-mock
 - boltwire/CVE-2013-2651
@@ -2356,11 +2362,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 
+## cloudcmd-mock
+- cloud-commander/CVE-2026-130072
+
 ## cloudera-manager-config-mock
 - cloudera-manager/cloudera-manager-client-config-download
 
 ## cloudflare-trace-mock
 - general/cloudflare-cdn-cgi-trace
+
+## cloudpaste-mock
+- cloudpaste/CVE-2026-129494
 
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
@@ -2823,6 +2835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cyrus-imsp-abook-overflow-mock
 - cyrus-imsp/cyrus-imsp-abook-overflow
+
+## cyrus-sasl-srp-mock
+- cyrus-sasl/CVE-2026-129483
 
 ## dabber-4393-mock
 - dabber/dabber-worm-backdoor
@@ -11614,6 +11629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kajona-4742-mock
 - kajona/kajona-downloads-systemid-xss
 
+## kalmia-mock
+- kalmia/CVE-2026-129547
+
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
@@ -14617,6 +14635,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
 
+## nodepress-mock
+- nodepress/CVE-2026-129952
+- nodepress/CVE-2026-129955
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
@@ -15573,6 +15595,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## payara-mock
 - payara/CVE-2021-41381
+- payara/CVE-2026-90908
 
 ## payload-105844-mock
 - payload-cms/CVE-2026-105844
@@ -16475,6 +16498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pretty-link-mock
 - wordpress-pretty-link/pretty-link-pretty-bar-xss
+
+## prime-cms-mock
+- prime-cms/CVE-2026-129941
 
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
@@ -21267,6 +21293,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xuezhuli-filesharing-web-detect-mock
 - xuezhuli-filesharing/xuezhuli-filesharing-web-detect
+
+## xweb-evo-mock
+- xweb-evo/CVE-2026-124002
+- xweb-evo/CVE-2026-124004
+- xweb-evo/CVE-2026-124007
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
