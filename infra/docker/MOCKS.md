@@ -2782,6 +2782,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-productive-commerce/CVE-2026-109925
 - wordpress-registration-form-for-woocommerce/CVE-2026-119075
 
+## cve-2026-lot260-mock
+- joomla-joodatabase/CVE-2026-142141
+- joomla-ochsubscriptions/CVE-2026-133343
+- wordpress-foodle/CVE-2026-143961
+- wordpress-nik-voice-ticketing-ai/CVE-2026-143966
+- wordpress-retainful/CVE-2026-143968
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
