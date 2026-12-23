@@ -3186,6 +3186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
 
+## divi-booster-mock
+- divi-booster/CVE-2026-2626
+
 ## divi-plus-mock
 - divi-plus/CVE-2026-91136
 
@@ -15853,6 +15856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## parse-server-30941-mock
 - parse-server/CVE-2026-30941
 
+## parse-server-30947-mock
+- parse-server/CVE-2026-30947
+
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
 
@@ -18848,6 +18854,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tenable-nessus-detect-mock
 - nessus/tenable-nessus-detect
+
+## tenda-getimage-mock
+- tenda-d151/CVE-2021-47802
+
+## tenda-w15e-config-mock
+- tenda-w15e/CVE-2026-30140
 
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
