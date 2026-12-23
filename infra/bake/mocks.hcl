@@ -545,6 +545,7 @@ group "default" {
     "cast-localvideo-mock",
     "cauposhop-mock",
     "cctiddly-mock",
+    "cdp-storage-lot573-mock",
     "celerbb-mock",
     "centreon-awie-mock",
     "centreon-login-injection-mock",
@@ -10178,6 +10179,15 @@ target "cctiddly-mock" {
   context    = "../docker/cctiddly-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cctiddly-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cdp-storage-lot573-mock" {
+  name       = "cdp-storage-lot573-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cdp-storage-lot573-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cdp-storage-lot573-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
