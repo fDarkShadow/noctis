@@ -49,7 +49,7 @@ class Handler(socketserver.BaseRequestHandler):
                 return
             sql = payload[1:].decode("utf-8", "replace")
             create = re.match(r"CREATE VIRTUAL TABLE (\S+) USING log_reader\('(.*)'\)$", sql)
-            select = re.match(r"SELECT \* FROM (\S+) LIMIT 3$", sql)
+            select = re.match(r"SELECT \* FROM (\S+) LIMIT 20$", sql)
             if MODE == "accept":
                 self.rows(PASSWD) if select else self.send(1, OK)
             elif create:
