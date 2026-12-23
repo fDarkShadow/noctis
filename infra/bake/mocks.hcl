@@ -858,6 +858,7 @@ group "default" {
     "devoybb-mock",
     "devpi-web-mock",
     "dewes-mock",
+    "dgraph-alpha-mock",
     "dgraph-zero-mock",
     "dhcart-mock",
     "dhcp-detect-mock",
@@ -2636,6 +2637,7 @@ group "default" {
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
     "nvidia-dynamo-mock",
+    "oauth2-proxy-mock",
     "obby-service-detect-mock",
     "obm-mock",
     "obot-token-request-mock",
@@ -4419,6 +4421,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
+    "wordpress-riaxe-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-shared-files-mock",
@@ -12460,6 +12463,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dgraph-alpha-mock" {
+  name       = "dgraph-alpha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dgraph-alpha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dgraph-alpha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28331,6 +28343,15 @@ target "nvidia-dynamo-mock" {
   context    = "../docker/nvidia-dynamo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nvidia-dynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oauth2-proxy-mock" {
+  name       = "oauth2-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oauth2-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oauth2-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44268,6 +44289,15 @@ target "wordpress-register-plus-redux-path-disclosure-mock" {
   context    = "../docker/wordpress-register-plus-redux-path-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-redux-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-riaxe-mock" {
+  name       = "wordpress-riaxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-riaxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-riaxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
