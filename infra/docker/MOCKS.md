@@ -22065,6 +22065,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-booking-package/CVE-2026-15335
 - wordpress-planyo/CVE-2026-3576
 
+## wp-2026-lot466-mock
+- wordpress-geodirectory-location-manager/CVE-2026-85705
+- wordpress-multi-store-locator-pro/CVE-2026-15275
+- wordpress-wcfm-marketplace/CVE-2026-18442
+
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
 
