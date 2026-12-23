@@ -5206,6 +5206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freerdp-input-mock
 - freerdp/CVE-2026-137457
 
+## freesms-mock
+- freesms/CVE-2019-25506
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
@@ -5923,6 +5926,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homey-bnb-670-mock
 - homey-bnb/CVE-2019-25490
 - homey-bnb/CVE-2019-25494
+
+## homey-bnb-mock
+- homey-bnb/CVE-2019-25489
+- homey-bnb/CVE-2019-25491
+- homey-bnb/CVE-2019-25492
+- homey-bnb/CVE-2019-25493
 
 ## honeywell-ip-camera-detect-mock
 - honeywell-ip-camera/honeywell-ip-camera-detect
@@ -8045,6 +8054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
+- idoit/CVE-2019-25581
 - iobroker-lovelace/CVE-2026-130841
 - jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
@@ -8924,6 +8934,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- owndms/CVE-2019-25580
 - pangolin/CVE-2026-136132
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
@@ -12502,6 +12513,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
 
+## jettweb-mock
+- jettweb-haber-sitesi/CVE-2019-25510
+- jettweb-haber-sitesi/CVE-2019-25511
+- jettweb-haber-sitesi/CVE-2019-25513
+- jettweb-haber-sitesi/CVE-2019-25518
+- jettweb-rent-a-car/CVE-2019-25488
+
 ## jetty-2080-mock
 - jetty/CVE-2015-2080
 
@@ -13852,6 +13870,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opencats/CVE-2021-47936
 - wordpress-download-from-files/CVE-2021-47940
 - wordpress-mstore-api/CVE-2021-47933
+
+## lot682-sqli-mock
+- endonesia-portal/CVE-2019-25643
+- inout-article-base/CVE-2019-25640
+- matrimony-m-plus/CVE-2019-25639
+- netartmedia-vlog-system/CVE-2019-25641
+- zeeways-jobsite-cms/CVE-2019-25636
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -19918,6 +19943,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
 
+## simple-job-script-mock
+- simple-job-script/CVE-2019-25498
+- simple-job-script/CVE-2019-25499
+- simple-job-script/CVE-2019-25500
+
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
@@ -20524,6 +20554,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
+
+## sqli-probe-2019-mock
+- bootstrapy/CVE-2019-25642
+- meeplace/CVE-2019-25638
+- zeeways-matrimony/CVE-2019-25635
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
@@ -22237,6 +22272,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-installers-mock
 - general/unprotected-web-app-installers
 
+## web-ofisi-listing-sqli-mock
+- web-ofisi-emlak/CVE-2019-25459
+- web-ofisi-eticaret/CVE-2018-25210
+- web-ofisi-firma-rehberi/CVE-2019-25458
+- web-ofisi-platinum-eticaret/CVE-2019-25460
+- web-ofisi-platinum-eticaret/CVE-2019-25461
+
 ## web-ofisi-mock
 - web-ofisi-emlak/CVE-2019-25456
 - web-ofisi-eticaret/CVE-2019-25455
@@ -22408,12 +22450,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webnms-mock
 - webnms/CVE-2016-6601
 
-## webofisi-search-sqli-mock
-- web-ofisi-emlak/CVE-2019-25459
-- web-ofisi-eticaret/CVE-2018-25210
-- web-ofisi-firma-rehberi/CVE-2019-25458
-- web-ofisi-platinum-eticaret/CVE-2019-25460
-- web-ofisi-platinum-eticaret/CVE-2019-25461
+## webofisi-rentacar-mock
+- web-ofisi-rent-a-car/CVE-2019-25462
 
 ## weborf-mock
 - weborf/weborf-traversal
