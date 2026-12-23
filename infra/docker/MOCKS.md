@@ -2787,6 +2787,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siam-server/CVE-2026-71809
 - spms-server/CVE-2026-71801
 
+## cve-2026-lot231-mock
+- ofbiz/CVE-2026-105330
+- wordpress-elex-helpdesk/CVE-2026-114630
+- wordpress-gs-jwt-auth/CVE-2026-113615
+- wordpress-mail-mage/CVE-2026-110532
+
 ## cve-2026-lot232-mock
 - craftcms/CVE-2026-123488
 - owncloud/CVE-2026-84473
