@@ -48,7 +48,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
             return
         if self.path == "/openapi.json":
-            title = "Some API" if VARIANT == "other" else "Mimic Pipecat Cloud's proxy."
+            title = "Mimic Pipecat Cloud's proxy."
+            if VARIANT == "telephony":  # no WebRTC extra: only the status and webhook routes are documented
+                title = "Return the transports supported by this runner instance."
+            elif VARIANT == "old":
+                title = "Handle telephony webhook and return XML response."
+            elif VARIANT == "other":
+                title = "Some API"
             return self._send(200, json.dumps({"openapi": "3.1.0", "paths": {"/status": {"get": {"description": title}}}}), "application/json")
         self._send(404, "Not found")
 
