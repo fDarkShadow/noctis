@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/ucp/ajax.php":
             self._send(404, "Not found")
             return
-        ok = '{"status":true,"token":"%s","message":""}' % secrets.token_hex(16)
+        ok = '{"status":true,"message":"","token":"%s"}' % secrets.token_hex(16)
         if VARIANT == "catchall":
             self._send(200, ok, "application/json")
             return

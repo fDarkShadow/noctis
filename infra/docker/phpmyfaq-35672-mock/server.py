@@ -28,7 +28,8 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
 
     def do_GET(self):
-        if self.path == "/index.php":
+        prefix = "/faq" if VARIANT == "subdir" else ""
+        if self.path == prefix + "/index.php":
             meta = "" if VARIANT == "other" else '<meta name="application-name" content="phpMyFAQ 4.1.2">'
             self._send(200, "<html><head>%s</head><body>FAQ</body></html>" % meta)
         else:
@@ -36,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self._body()
-        if self.path != "/api/v3.1/faq/create":
+        prefix = "/faq" if VARIANT == "subdir" else ""
+        if self.path != prefix + "/api/v3.1/faq/create":
             self._send(404, '{"error":"Not Found"}', "application/json")
             return
         token = self.headers.get("x-pmf-token")

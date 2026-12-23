@@ -38,6 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         version = "7.1.6.1.9_B9" if VULN else "7.1.12.2.44"
         if VARIANT == "old":
             version = "7.1.6.0.25"
+        if VARIANT == "newer":
+            version = "7.1.6.1.10"
         if VARIANT == "other":
             self._send(200, json.dumps({"softwareVersion": version}), "application/json")
             return
