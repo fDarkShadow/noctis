@@ -6644,6 +6644,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
 - joomla-balbooa-forms/CVE-2026-56291
+- joomla-balbooa-forms/CVE-2026-65880
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -8440,6 +8441,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/CVE-2018-14955
 - suitecrm/CVE-2026-33289
 - symetrix-edge/CVE-2026-156190
+- teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
 - teampass/CVE-2015-7564
@@ -8709,6 +8711,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
+- wordpress-awp-classifieds/CVE-2026-59550
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
@@ -13952,6 +13955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
+
+## nitroshare-mock
+- nitroshare/CVE-2026-66050
 
 ## nntp-detect-mock
 - nntp/nntp-detect
