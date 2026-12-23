@@ -1788,6 +1788,7 @@ group "default" {
     "ident-service-mock",
     "idoit-lang-mock",
     "idurar-mock",
+    "ifm-filemanager-mock",
     "ifm-o3d-mock",
     "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
@@ -5147,6 +5148,7 @@ group "default" {
     "wp-team-vcard-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
+    "wp-time-capsule-mock",
     "wp-titan-6444-mock",
     "wp-tours-analyser-2026-mock",
     "wp-uncanny-toolkit-mock",
@@ -21343,6 +21345,15 @@ target "idurar-mock" {
   context    = "../docker/idurar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idurar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ifm-filemanager-mock" {
+  name       = "ifm-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ifm-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ifm-filemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51379,6 +51390,15 @@ target "wp-theme-tuner-mock" {
   context    = "../docker/wp-theme-tuner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-theme-tuner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-time-capsule-mock" {
+  name       = "wp-time-capsule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-time-capsule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-time-capsule-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
