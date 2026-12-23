@@ -2,6 +2,7 @@
 """Bolo blog GET /articles password disclosure (CVE-2026-129493).
 
 BOLO_MODE=vuln       : one article carries a view password
+BOLO_MODE=vuln_page2 : only an article of the second page has a password
 BOLO_MODE=vuln_empty : the field is exposed but every password is empty
 BOLO_MODE=patched    : the field is no longer returned
 BOLO_MODE=other      : same JSON from a server that is not Bolo
@@ -39,7 +40,12 @@ class Handler(BaseHTTPRequestHandler):
                 article["articleViewPwd"] = "noctis-mock-secret"
             if MODE == "patched":
                 del article["articleViewPwd"]
-            body = {"sc": True, "rslts": {"articles": [article]}}
+            pages = 1
+            if MODE == "vuln_page2":
+                pages = 2
+                if self.path.endswith("?p=2"):
+                    article["articleViewPwd"] = "noctis-mock-secret"
+            body = {"sc": True, "rslts": {"pagination": {"paginationPageCount": pages}, "articles": [article]}}
             self._send(200, json.dumps(body, separators=(",", ":")), "application/json")
         else:
             self._send(404, "Not found")
