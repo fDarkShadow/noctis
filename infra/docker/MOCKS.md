@@ -3125,6 +3125,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-preservation-theme/CVE-2025-69144
 - wordpress-snow-club-theme/CVE-2025-69123
 
+## cve-2025-lot620-mock
+- wordpress-etude-theme/CVE-2025-69174
+- wordpress-eventicity-theme/CVE-2025-69170
+- wordpress-granola-theme/CVE-2025-69158
+- wordpress-gunslinger-theme/CVE-2025-69166
+- wordpress-skyward-theme/CVE-2025-69164
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
@@ -13599,6 +13606,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot595-2026-mock
 - headlessx/CVE-2026-154738
 
+## lot596-mock
+- langflow/CVE-2026-132193
+- lantronix/CVE-2026-147700
+- servicenow/CVE-2026-138442
+- sonicwall-sma1000/CVE-2026-152654
+
 ## lot608-2026-mock
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
@@ -23778,6 +23791,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gptranslate/CVE-2026-49776
 - wordpress-inpost-gallery/CVE-2026-39574
 - wordpress-woocommerce-digital-signature/CVE-2026-52694
+
+## wp-lot628-mock
+- wordpress-academy/CVE-2025-15521
+- wordpress-acf-extended/CVE-2025-14533
+- wordpress-mobile-phone-login/CVE-2025-10484
+- wordpress-restrict-content/CVE-2025-14844
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
