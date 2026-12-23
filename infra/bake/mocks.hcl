@@ -1368,6 +1368,7 @@ group "default" {
     "firebird-4330-mock",
     "firefighter-mock",
     "firemon-immediate-insight-detect-mock",
+    "fireshare-bifrost-2026-mock",
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
@@ -17629,6 +17630,15 @@ target "firemon-immediate-insight-detect-mock" {
   context    = "../docker/firemon-immediate-insight-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/firemon-immediate-insight-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fireshare-bifrost-2026-mock" {
+  name       = "fireshare-bifrost-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fireshare-bifrost-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fireshare-bifrost-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4855,6 +4855,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## firemon-immediate-insight-detect-mock
 - firemon/firemon-immediate-insight-detect
 
+## fireshare-bifrost-2026-mock
+- bifrost/CVE-2026-156788
+- fireshare/CVE-2026-155389
+
 ## firestats-xss-mock
 - firestats/window-add-excluded-ip-edit-xss
 
@@ -7872,6 +7876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomcck/CVE-2026-154650
 - joomcck/CVE-2026-154683
 - joomcck/CVE-2026-154684
+- joomcck/CVE-2026-154685
 - joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
 - joomla-balbooa-forms/CVE-2026-102425
