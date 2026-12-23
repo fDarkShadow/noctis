@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+RUN pip install --no-cache-dir grpcio==1.76.0
+COPY server.py /app/server.py
+ENV NIGRPC_MODE=patched
