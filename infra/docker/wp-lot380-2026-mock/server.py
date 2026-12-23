@@ -24,7 +24,7 @@ VERSION_FILES = {
            "\ufeff=== Ultimate Member \u2013 User Profile, Registration, Login, Member Directory ===\nStable tag: %s\n",
            "2.10.1", "2.10.2"),
     "salon": ("/wp-content/plugins/salon-booking-system/readme.txt",
-              "=== Salon Booking System - Free Version ===\nStable tag: %s\n", "10.30.32", "10.30.34"),
+              "=== Salon Booking System - Free Version ===\nStable tag: %s\n", "10.30.32", "10.30.33"),
     "escort": ("/wp-content/themes/escortwp/style.css",
                "/*\nTheme Name: EscortWP\nVersion: %s\n*/\n", "3.6.2", "3.6.3"),
 }
