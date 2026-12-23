@@ -2745,6 +2745,7 @@ group "default" {
     "peoplesoft-mock",
     "peplink-balance-mock",
     "peplink-balance-webadmin-mock",
+    "pepperl-iolm-mock",
     "perl-http-detect-mock",
     "perspective-mock",
     "petite-annonce-moteur-prix-xss-mock",
@@ -4273,6 +4274,7 @@ group "default" {
     "wp-lot132-2026-mock",
     "wp-lot138-mock",
     "wp-lot141-mock",
+    "wp-lot171-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -29015,6 +29017,15 @@ target "peplink-balance-webadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pepperl-iolm-mock" {
+  name       = "pepperl-iolm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pepperl-iolm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pepperl-iolm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "perl-http-detect-mock" {
   name       = "perl-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42668,6 +42679,15 @@ target "wp-lot141-mock" {
   context    = "../docker/wp-lot141-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot141-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot171-mock" {
+  name       = "wp-lot171-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot171-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot171-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
