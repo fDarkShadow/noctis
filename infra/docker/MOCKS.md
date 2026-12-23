@@ -10316,6 +10316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## impresspages-mock
 - impresspages/CVE-2011-4932
 
+## improveseo-mock
+- wordpress-improveseo/CVE-2026-16618
+
 ## includer-mock
 - includer/CVE-2005-0689
 
@@ -11264,6 +11267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koschtit-mock
 - koschtit/CVE-2009-1510
+
+## krayin-mock
+- krayin-crm/CVE-2026-41452
 
 ## kronos-telnet-mock
 - kronos/kronos-4500-telnet-default-credentials
@@ -14407,6 +14413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-4453-mock
 - openemr/CVE-2015-4453
 
+## openemr-67611-mock
+- openemr/CVE-2026-67611
+
 ## openemr-mock
 - openemr/CVE-2018-1000020
 
@@ -16242,6 +16251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## robots-txt-mock
 - general/robots-txt-exposed
+
+## rocketchat-mock
+- rocket-chat/CVE-2026-56845
 
 ## rockmongo-default-credentials-mock
 - rockmongo/rockmongo-default-credentials
