@@ -2,7 +2,8 @@
 """Generic HTTP page mock for version-on-a-web-page feeds (no CVE).
 
 HPV_PAGES is a JSON object {"/path": {"body": "...", "status": 200, "ct": "text/html", "headers": {"Name": "value"}}}.
-Every listed path answers GET (and POST) with that page, every other path answers 404. The query string is ignored.
+Every listed path answers GET (and POST) with that page, every other path answers 404. A key with a query string
+("/?rest_route=/x") answers that exact request first; otherwise the query string is ignored.
 The same server runs in vuln and patched mode: the announced version is chosen by the inventory, not by the image.
 """
 import json
@@ -23,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        page = PAGES.get(urlsplit(self.path).path)
+        page = PAGES.get(self.path) or PAGES.get(urlsplit(self.path).path)
         if page is None:
             code, body, ct, extra = 404, b"Not found", "text/plain", {}
         else:
