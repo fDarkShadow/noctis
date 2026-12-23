@@ -3952,6 +3952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fastcgi-echo-xss-mock
 - fastcgi-samples/fastcgi-echo-xss
 
+## fastchat-mock
+- fastchat/CVE-2026-85695
+
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
 
@@ -13878,6 +13881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nameko-webmail-mock
 - nameko-webmail/nameko-webmail-fontsize-xss
 
+## nango-runner-mock
+- nango/CVE-2026-9317
+
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
 
@@ -15976,6 +15982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
 
+## powerjob-mock
+- powerjob/CVE-2026-75429
+
 ## powerportal-mock
 - powerportal/CVE-2004-0662
 
@@ -17705,6 +17714,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## surgemail-web-interface-detect-mock
 - surgemail/surgemail-web-interface-detect
 
+## surya-mock
+- surya/CVE-2026-85687
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
@@ -17977,6 +17989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tembria-3684-mock
 - tembria/CVE-2011-3684
+
+## ten-framework-mock
+- ten-framework/CVE-2026-85688
 
 ## tenable-nessus-detect-mock
 - nessus/tenable-nessus-detect
