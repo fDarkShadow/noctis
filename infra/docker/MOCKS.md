@@ -1735,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitweaver-register-xss-mock
 - bitweaver/bitweaver-register-path-xss
 
+## bitzoom-mock
+- bitzoom/CVE-2018-25163
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
@@ -4637,6 +4640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## evershop-mock
 - evershop/CVE-2026-115323
+
+## eversync-mock
+- eversync/CVE-2018-25164
 
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
@@ -14409,6 +14415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memphis-mock
 - memphis/CVE-2026-145825
 
+## meneame-pligg-mock
+- pligg/CVE-2018-25166
+
 ## merak-webmail-1503-mock
 - merak-webmail/CVE-2015-1503
 
@@ -14932,6 +14941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## musicbox-xss-mock
 - musicbox/musicbox-index-search-xss
+
+## musicco-mock
+- musicco/CVE-2018-25181
 
 ## muster-mock
 - muster/CVE-2011-4714
@@ -17825,6 +17837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
+
+## pedidos-mock
+- pedidos/CVE-2018-25172
 
 ## pelco-sarix-detect-mock
 - pelco-sarix/pelco-sarix-detect
