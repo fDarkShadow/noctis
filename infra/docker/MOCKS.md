@@ -6087,6 +6087,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/CVE-2017-12544
 - hp-smh/CVE-2017-12545
 - hp-smh/hp-smh-6-2-multiple
+- hpe-edgeconnect-orchestrator/CVE-2026-63455
+- hpe-edgeconnect-orchestrator/CVE-2026-63456
 - interchange/response-splitting-version
 - jenkins/CVE-2012-0785
 - jenkins/CVE-2012-4438
@@ -6634,6 +6636,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
@@ -13075,6 +13078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mattermost-detect-mock
 - mattermost/mattermost-detect
+
+## maxsite-70554-mock
+- maxsite-cms/CVE-2026-70554
 
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
