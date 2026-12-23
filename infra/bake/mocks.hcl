@@ -939,6 +939,7 @@ group "default" {
     "datacycle-32820-mock",
     "datagear-mock",
     "datalife-1412-mock",
+    "datalog-mock",
     "datalogics-mock",
     "datalore-mock",
     "datatrack-mock",
@@ -996,6 +997,7 @@ group "default" {
     "dhcart-mock",
     "dhcp-detect-mock",
     "dialup-admin-detect-mock",
+    "diarise-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "dify-remote-files-mock",
@@ -1397,6 +1399,7 @@ group "default" {
     "filerise-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
+    "finecms-mock",
     "finereport-mock",
     "finger-mock",
     "fins-tcp-detect-mock",
@@ -13951,6 +13954,15 @@ target "datalife-1412-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalog-mock" {
+  name       = "datalog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datalogics-mock" {
   name       = "datalogics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14459,6 +14471,15 @@ target "dialup-admin-detect-mock" {
   context    = "../docker/dialup-admin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dialup-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "diarise-mock" {
+  name       = "diarise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diarise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diarise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18042,6 +18063,15 @@ target "finderview-detect-mock" {
   context    = "../docker/finderview-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finderview-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finecms-mock" {
+  name       = "finecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finecms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
