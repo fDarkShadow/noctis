@@ -10782,7 +10782,7 @@
   "wordpress-frontend-admin/CVE-2026-6226.yaml": "d1ebd5d08ff681684501957aea653c2ea4516d331b1210b72d3eb524d912d2f4",
   "wordpress-frontend-admin/CVE-2026-66662.yaml": "3b8c4669ed0a356f5c741575cb5857ea035dd5f11734883da147a71029a9d182",
   "wordpress-frontend-file-manager/CVE-2026-1280.yaml": "cb976ca374e11e43e74bc64adfd3841d92bac227d9ab33cc236b4c5142612ab3",
-  "wordpress-fundengine/CVE-2026-32470.yaml": "52e7e5ff67f02b32a10c621aca231572b280eac59ed450debd42c3b5652ed504",
+  "wordpress-fundengine/CVE-2026-32470.yaml": "12f7e1f66d2783065c76933fa23a71ba25cac81983b746b27d026cfddc9df3a5",
   "wordpress-funnel-builder/CVE-2026-42381.yaml": "b4739b6f9e7207b9c018143ad56647134c3b7e58c67bd75fb95ebec526e0c507",
   "wordpress-funnel-builder/CVE-2026-47100.yaml": "d40ba14bd8322f2f3ead04319cdc7c3b9b953fb13aef6f9b1c8384802e6031fb",
   "wordpress-gamipress/CVE-2026-59538.yaml": "733c312ab6998bc2712da1d1c11a5cdfc6596dd48c6a740799efb5bbf334e345",
