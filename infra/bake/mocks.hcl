@@ -1389,6 +1389,7 @@ group "default" {
     "flir-brickstream-mock",
     "flir-camera-mock",
     "floci-mock",
+    "flowise-lot638-mock",
     "flussonic-traversal-lfi-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
@@ -4933,6 +4934,7 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
+    "wordpress-lot638-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -17848,6 +17850,15 @@ target "floci-mock" {
   context    = "../docker/floci-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/floci-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flowise-lot638-mock" {
+  name       = "flowise-lot638-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flowise-lot638-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flowise-lot638-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49522,6 +49533,15 @@ target "wordpress-lot609-mock" {
   context    = "../docker/wordpress-lot609-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot609-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot638-mock" {
+  name       = "wordpress-lot638-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot638-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot638-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

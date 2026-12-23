@@ -4930,6 +4930,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - floci/CVE-2026-108598
 - floci/CVE-2026-108598-template-injection
 
+## flowise-lot638-mock
+- flowise/CVE-2025-71334
+- flowise/CVE-2025-71336
+
 ## flussonic-traversal-lfi-mock
 - flussonic/flussonic-media-server-path-traversal
 
@@ -22952,6 +22956,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geya-theme/CVE-2025-58924
 - wordpress-joly-theme/CVE-2025-58953
 - wordpress-neuronet-theme/CVE-2025-58952
+
+## wordpress-lot638-mock
+- wordpress-plumbing-theme/CVE-2025-69127
+- wordpress-reisen-theme/CVE-2025-69111
 
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
