@@ -19853,6 +19853,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
 
+## wp-tours-analyser-2026-mock
+- wordpress-facebook-for-woocommerce/CVE-2026-66707
+- wordpress-qode-tours/CVE-2026-65546
+- wordpress-spider-analyser/CVE-2026-65553
+- wordpress-typehub/CVE-2026-66665
+- wordpress-wp-file-upload/CVE-2026-66447
+
 ## wp-universal-post-manager-mock
 - wordpress/wordpress-universal-post-manager-number-xss
 
