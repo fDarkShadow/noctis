@@ -104,6 +104,7 @@ group "default" {
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
+    "ajcloud-ipc-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
     "akips-detect-mock",
@@ -3028,6 +3029,7 @@ group "default" {
     "prochatrooms-mock",
     "proconos-detect-mock",
     "prodigy-commerce-mock",
+    "profilepress-66047-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -5455,6 +5457,15 @@ target "ajaxportal-mock" {
   context    = "../docker/ajaxportal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ajaxportal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajcloud-ipc-mock" {
+  name       = "ajcloud-ipc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajcloud-ipc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajcloud-ipc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31570,6 +31581,15 @@ target "prodigy-commerce-mock" {
   context    = "../docker/prodigy-commerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prodigy-commerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "profilepress-66047-mock" {
+  name       = "profilepress-66047-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/profilepress-66047-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/profilepress-66047-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
