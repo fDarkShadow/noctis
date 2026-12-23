@@ -683,6 +683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## arcadedb-mock
+- arcadedb/CVE-2026-75854
+
 ## arcane-mock
 - arcane/CVE-2026-40242
 
@@ -1503,6 +1506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## basler-ip-camera-mock
 - basler-ip-camera/default-credentials
+
+## bastillion-mock
+- bastillion/CVE-2026-75627
 
 ## batavi-mock
 - batavi/batavi-info-module-lfi
@@ -3889,6 +3895,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dtls-detect-mock
 - general/dtls-detect
 
+## duitku-mock
+- wordpress-duitku-social-payment-gateway/CVE-2026-32468
+
 ## dumbassets-mock
 - dumbassets/CVE-2026-45230
 
@@ -4625,6 +4634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## formmail-mock
 - formmail/CVE-2009-1776
+
+## formychat-mock
+- wordpress-social-contact-form/CVE-2026-28571
 
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
@@ -22448,6 +22460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
+
+## wp-sort-order-mock
+- wordpress-wp-sort-order/CVE-2026-28567
 
 ## wp-spicy-blogroll-lfi-mock
 - wordpress/wp-spicy-blogroll-var2-local-file-inclusion
