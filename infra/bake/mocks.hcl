@@ -404,6 +404,7 @@ group "default" {
     "bgp-service-mock",
     "bifrost-mock",
     "bigace-cms-404-url-xss-mock",
+    "bigcommerce-mcp-mock",
     "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
@@ -3505,6 +3506,7 @@ group "default" {
     "puppet-server-mock",
     "pvr-media-reviews-mock",
     "pwsphp-mock",
+    "pydantic-deep-mock",
     "pydio-mock",
     "pyftpd-mock",
     "pygeoapi-stac-mock",
@@ -4257,6 +4259,7 @@ group "default" {
     "tomcat-jk-status-mock",
     "tomcat-put-mock",
     "tomcat-release-notes-detect-mock",
+    "tooljet-137963-mock",
     "tooljet-health-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
@@ -8905,6 +8908,15 @@ target "bigace-cms-404-url-xss-mock" {
   context    = "../docker/bigace-cms-404-url-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigace-cms-404-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigcommerce-mcp-mock" {
+  name       = "bigcommerce-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigcommerce-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigcommerce-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36621,6 +36633,15 @@ target "pwsphp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pydantic-deep-mock" {
+  name       = "pydantic-deep-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pydantic-deep-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pydantic-deep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pydio-mock" {
   name       = "pydio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43325,6 +43346,15 @@ target "tomcat-release-notes-detect-mock" {
   context    = "../docker/tomcat-release-notes-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-release-notes-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tooljet-137963-mock" {
+  name       = "tooljet-137963-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tooljet-137963-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tooljet-137963-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
