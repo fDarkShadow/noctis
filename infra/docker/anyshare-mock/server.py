@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("ANYSHARE_MODE", "patched")
-PASSWD = "root:x:0:0:root:/root:/bin/bash\n"
 
 
 class Handler(BaseHTTPRequestHandler):

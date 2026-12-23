@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("WORKORDER_MODE", "patched")
-PASSWD = "root:x:0:0:root:/root:/bin/bash\n"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,9 +26,9 @@ class Handler(BaseHTTPRequestHandler):
         user = form.get("userName", [""])[0]
         password = form.get("password", [""])[0]
         head = "Name: %s and password: %s are not empty!" % (user, password)
-        if self.path != "/index.php?url=loginAuth" or MODE == "other":
+        if self.path != ("/mvc" if MODE == "mvc" else "") + "/index.php?url=loginAuth" or MODE == "other":
             self._send(404, "Not found")
-        elif MODE == "vuln" and "EXTRACTVALUE(1,CONCAT(0x7e,1337*3))" in user:
+        elif MODE in ("vuln", "mvc") and "EXTRACTVALUE(1,CONCAT(0x7e,1337*3))" in user:
             self._send(200, head + "Fatal error: Uncaught PDOException: General error: 1105 XPATH syntax error: '~4011'")
         elif MODE == "nodisplay":
             self._send(500, "")

@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
         elif MODE == "patched":
             self._send(403, '{"message":"permission denied"}', "application/json")
-        elif name.endswith("etc/passwd"):
+        elif name.startswith("../") and name.endswith("etc/passwd"):
             self._send(200, PASSWD, "text/csv")
         else:
             self._send(200, '{"success":0,"message":"empty file"}', "application/json")
