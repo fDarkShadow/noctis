@@ -231,6 +231,7 @@ group "default" {
     "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
     "aptabase-mock",
+    "aptsys-gemscms-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
     "arcadedb-mock",
@@ -2631,6 +2632,7 @@ group "default" {
     "mobotix-webcam-mock",
     "mod-rootme-mock",
     "modbus-detect-mock",
+    "modern-image-gallery-app-mock",
     "modicon-m340-web-mock",
     "modula-9003-mock",
     "modx-4883-mock",
@@ -4740,6 +4742,7 @@ group "default" {
     "whatsupgold-sqli-mock",
     "whd-26399-mock",
     "whd-28987-mock",
+    "whd-40551-mock",
     "whd-mock",
     "whizzy-cms-index-traversal-mock",
     "whmcs-cart-templatefile-traversal-mock",
@@ -4948,6 +4951,7 @@ group "default" {
     "wordpress-lot497-mock",
     "wordpress-lot57-mock",
     "wordpress-lot609-mock",
+    "wordpress-lot634-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
@@ -7516,6 +7520,15 @@ target "aptabase-mock" {
   context    = "../docker/aptabase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aptabase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aptsys-gemscms-mock" {
+  name       = "aptsys-gemscms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aptsys-gemscms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aptsys-gemscms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28970,6 +28983,15 @@ target "modbus-detect-mock" {
   tags       = ["noctis/modbus-detect-mock:${variant}"]
 }
 
+target "modern-image-gallery-app-mock" {
+  name       = "modern-image-gallery-app-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modern-image-gallery-app-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modern-image-gallery-app-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modicon-m340-web-mock" {
   name       = "modicon-m340-web-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47810,6 +47832,15 @@ target "whd-28987-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "whd-40551-mock" {
+  name       = "whd-40551-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whd-40551-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whd-40551-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "whd-mock" {
   name       = "whd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49677,6 +49708,15 @@ target "wordpress-lot609-mock" {
   context    = "../docker/wordpress-lot609-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot609-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot634-mock" {
+  name       = "wordpress-lot634-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot634-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot634-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
