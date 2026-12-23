@@ -9218,6 +9218,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
@@ -17650,6 +17651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstripe-dev-build-mock
 - silverstripe/dev-build-path-disclosure
 
+## sim-mongodb-mock
+- sim/CVE-2026-3431
+
 ## simatic-scalance-http-detect-mock
 - siemens-scalance/simatic-scalance-http-detect
 
@@ -19947,6 +19951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
+
+## wegia-login-mock
+- wegia/CVE-2026-28411
 
 ## weknora-mock
 - weknora/CVE-2026-30860

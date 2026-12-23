@@ -3461,6 +3461,7 @@ group "default" {
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
+    "sim-mongodb-mock",
     "simatic-scalance-http-detect-mock",
     "simple-admin-mock",
     "simple-ads-manager-mock",
@@ -4179,6 +4180,7 @@ group "default" {
     "webwasher-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
+    "wegia-login-mock",
     "weknora-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
@@ -35631,6 +35633,15 @@ target "silverstripe-dev-build-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sim-mongodb-mock" {
+  name       = "sim-mongodb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sim-mongodb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sim-mongodb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simatic-scalance-http-detect-mock" {
   name       = "simatic-scalance-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42049,6 +42060,15 @@ target "wedgeos-ssgimages-mock" {
   context    = "../docker/wedgeos-ssgimages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wegia-login-mock" {
+  name       = "wegia-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wegia-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wegia-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
