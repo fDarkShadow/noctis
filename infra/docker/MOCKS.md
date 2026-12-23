@@ -6110,6 +6110,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- ordasoft-joomla-cck/CVE-2026-102428
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
@@ -6159,8 +6160,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
+- wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-yith-request-a-quote/CVE-2026-84238
+- zitadel/CVE-2026-105211
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -20417,6 +20421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-safe-search-4518-mock
 - wordpress/CVE-2010-4518
+
+## wp-saveto-wishlist-mock
+- wordpress-saveto-wishlist-lite/CVE-2026-89236
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724

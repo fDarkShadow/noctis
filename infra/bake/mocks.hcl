@@ -4353,6 +4353,7 @@ group "default" {
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
+    "wp-saveto-wishlist-mock",
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
@@ -43446,6 +43447,15 @@ target "wp-safe-search-4518-mock" {
   context    = "../docker/wp-safe-search-4518-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-safe-search-4518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-saveto-wishlist-mock" {
+  name       = "wp-saveto-wishlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-saveto-wishlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-saveto-wishlist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
