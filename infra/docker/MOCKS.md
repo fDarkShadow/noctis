@@ -168,6 +168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adaudit-plus-mock
+- manageengine/CVE-2026-6516
+
 ## adb-mock
 - general/adb-service
 
@@ -1825,6 +1828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chargen-0639-mock
 - general/CVE-1999-0639
+
+## chatwoot-mock
+- chatwoot/CVE-2026-63765
 
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
@@ -11854,6 +11860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mereo-traversal-mock
 - mereo/mereo-http-path-traversal
 
+## meshery-mock
+- meshery/CVE-2026-65919
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -16868,6 +16877,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
 
+## so-vits-svc-mock
+- so-vits-svc/CVE-2026-65701
+
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
 
@@ -18112,6 +18124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
+
+## vanna-mock
+- vanna/CVE-2026-65702
 
 ## vbexperience-sortorder-xss-mock
 - vbulletin/vbexperience-sortorder-xss
