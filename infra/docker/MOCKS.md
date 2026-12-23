@@ -2892,6 +2892,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nik-voice-ticketing-ai/CVE-2026-143966
 - wordpress-retainful/CVE-2026-143968
 
+## cve-2026-lot332-mock
+- wordpress-boost/CVE-2026-9010
+- wordpress-divi-form-builder/CVE-2026-5118
+- wordpress-easy-elements/CVE-2026-7284
+- wordpress-wp-erp-pro/CVE-2026-4834
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
