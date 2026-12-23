@@ -6707,6 +6707,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2024-33209
 - flatpress/CVE-2024-33210
 - flatpress/CVE-2025-44108
+- github-enterprise/CVE-2026-17556
 - gogs/CVE-2018-18925
 - gogs/CVE-2018-20303
 - gogs/CVE-2019-14544
@@ -8956,6 +8957,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
+- wordpress-events-manager/CVE-2026-18050
 - wordpress-ewww-image-optimizer/CVE-2023-40600
 - wordpress-export-all-urls/CVE-2022-0892
 - wordpress-export-all-urls/CVE-2022-0914
@@ -9702,6 +9704,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
+- wordpress-wpcargo/CVE-2026-12713
 - wordpress-wpcf7-redirect/CVE-2021-24278
 - wordpress-wpcf7-redirect/CVE-2021-24279
 - wordpress-wpcf7-redirect/CVE-2021-24280
@@ -19392,6 +19395,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
+
+## wordpress-cargo-events-2026-mock
+- wordpress-events-manager/CVE-2026-18050
+- wordpress-wpcargo/CVE-2026-12713
 
 ## wordpress-cf7-salesforce-mock
 - wordpress-cf7-salesforce/CVE-2026-49109
