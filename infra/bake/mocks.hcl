@@ -2881,6 +2881,7 @@ group "default" {
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
+    "ofbiz-82904-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
     "officewatch-traversal-mock",
@@ -3491,6 +3492,7 @@ group "default" {
     "pumukit-version-mock",
     "punbb-install-xss-mock",
     "puppet-enterprise-detect-mock",
+    "puppet-server-mock",
     "pvr-media-reviews-mock",
     "pwsphp-mock",
     "pydio-mock",
@@ -31019,6 +31021,15 @@ target "ofbiz-45195-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ofbiz-82904-mock" {
+  name       = "ofbiz-82904-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-82904-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-82904-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ofbiz-default-credentials-mock" {
   name       = "ofbiz-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36471,6 +36482,15 @@ target "puppet-enterprise-detect-mock" {
   context    = "../docker/puppet-enterprise-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/puppet-enterprise-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "puppet-server-mock" {
+  name       = "puppet-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/puppet-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/puppet-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
