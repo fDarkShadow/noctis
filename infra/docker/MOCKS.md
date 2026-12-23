@@ -4666,6 +4666,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filerise-mock
 - filerise/CVE-2026-25231
 - filerise/CVE-2026-33072
+- filerise/CVE-2026-57489
+- filerise/CVE-2026-57492
 - filerise/CVE-2026-61843
 
 ## finderview-api-callback-xss-mock
@@ -15317,6 +15319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## n8n-mock
 - n8n/CVE-2025-68613
+- n8n/CVE-2026-110840
 - n8n/CVE-2026-21858
 - n8n/CVE-2026-25055
 
@@ -16113,6 +16116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openaev-24467-mock
 - openaev/CVE-2026-24467
+
+## openaev-lessons-mock
+- openaev/CVE-2026-71854
 
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
