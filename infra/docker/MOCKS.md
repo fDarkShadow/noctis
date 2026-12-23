@@ -1945,6 +1945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - capgo/CVE-2026-56253
 - capgo/CVE-2026-56323
 
+## capgo-rescind-mock
+- capgo/CVE-2026-56339
+
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
@@ -17152,6 +17155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## praisonai-bridge-mock
 - praisonai/CVE-2026-40289
+
+## praisonai-call-mock
+- praisonai/CVE-2026-61435
 
 ## praisonai-mock
 - praisonai/CVE-2026-140348
