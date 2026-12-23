@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln" and hit:
             out = "ncts%de" % (int(hit.group(1)) * int(hit.group(2)))
         # The application echoes the parameter, escaped or not.
-        self._send(200, '<div class="container-fluid product-page"><h2>' + out + "</h2></div>")
+        self._send(200, '<title>Smartshop</title><div class="container-fluid product-page"><h2>' + out + "</h2></div>")
 
 
 if __name__ == "__main__":

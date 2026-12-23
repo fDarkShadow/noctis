@@ -31,7 +31,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not Found")
             return
         comp = "com_users" if MODE == "other" else "com_ekrishta"
-        self._send(200, '<form><input name="username"/><input type="password" name="passwd"/>'
+        self._send(200, '<form><input type="hidden" name="option" value="com_users"/><input name="passwd"/></form>'
+                   '<form><input name="username"/><input type="password" name="passwd"/>'
                    '<input type="hidden" name="option" value="%s"/><input type="hidden" name="task" value="login"/>'
                    '<input type="hidden" name="0123456789abcdef" value="1"/></form>' % comp,
                    headers=[("Set-Cookie", "sess=abc; path=/")])
