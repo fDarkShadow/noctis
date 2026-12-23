@@ -997,6 +997,7 @@ group "default" {
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "dify-remote-files-mock",
+    "digit-centris-mock",
     "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
@@ -4713,6 +4714,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
+    "web-ofisi-mock",
     "web-plura-backup-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
@@ -5412,6 +5414,7 @@ group "default" {
     "xoops-4565-mock",
     "xoops-celepar-mock",
     "xoops-content-mock",
+    "xoops-gerarpdf-mock",
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
     "xoscar-mock",
@@ -14452,6 +14455,15 @@ target "dify-remote-files-mock" {
   context    = "../docker/dify-remote-files-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dify-remote-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digit-centris-mock" {
+  name       = "digit-centris-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digit-centris-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digit-centris-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47651,6 +47663,15 @@ target "web-installers-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "web-ofisi-mock" {
+  name       = "web-ofisi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-ofisi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-ofisi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-plura-backup-mock" {
   name       = "web-plura-backup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53932,6 +53953,15 @@ target "xoops-content-mock" {
   context    = "../docker/xoops-content-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-content-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-gerarpdf-mock" {
+  name       = "xoops-gerarpdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-gerarpdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-gerarpdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
