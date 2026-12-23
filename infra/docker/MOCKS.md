@@ -19262,6 +19262,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kirki/CVE-2026-12721
 - participants-database/CVE-2026-13596
 
+## wordpress-2026-lot151-mock
+- wordpress-beautiful-taxonomy-filters/CVE-2026-78288
+- wordpress-epayco-gateway/CVE-2026-78260
+- wordpress-mobile-app-for-woocommerce/CVE-2026-27330
+- wordpress-music-player-for-woocommerce/CVE-2026-78283
+- wordpress-visitor-traffic-real-time-statistics-pro/CVE-2026-32479
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
