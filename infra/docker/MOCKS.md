@@ -539,6 +539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-roller-mock
+- apache-roller/CVE-2026-82384
+
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -11129,6 +11132,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-nonumber-lfi-mock
 - joomla/nonumber-extension-manager-lfi
 
+## joomla-ordasoft-mock
+- joomla-book-library/CVE-2026-101110
+- joomla-real-estate-manager/CVE-2026-100752
+- joomla-vehicle-manager/CVE-2026-101108
+
 ## joomla-pagebuilderck-mock
 - joomla-page-builder-ck/CVE-2026-56290
 
@@ -11932,6 +11940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mako-server-examples-mock
 - mako-server/mako-examples-save-lsp-rce
+
+## mall4j-mock
+- mall4j/CVE-2026-102361
 
 ## mambo-1203-mock
 - mambo-site-server/CVE-2003-1203
