@@ -101,6 +101,7 @@ group "default" {
     "agenticseek-mock",
     "agno-agentos-mock",
     "agora-mock",
+    "agora-project-fileread-mock",
     "agora-project-mock",
     "ai-goofish-monitor-mock",
     "aihs-mock",
@@ -2891,6 +2892,7 @@ group "default" {
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
+    "noaa-las-mock",
     "nodebb-9286-mock",
     "nodepress-mock",
     "nodesforum-mock",
@@ -4820,6 +4822,7 @@ group "default" {
     "wordpress-2026-lot491-mock",
     "wordpress-2026-lot509-mock",
     "wordpress-2026-lot589-mock",
+    "wordpress-2026-lot627-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -6351,6 +6354,15 @@ target "agora-mock" {
   context    = "../docker/agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agora-project-fileread-mock" {
+  name       = "agora-project-fileread-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agora-project-fileread-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agora-project-fileread-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31283,6 +31295,15 @@ target "nntp-starttls-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "noaa-las-mock" {
+  name       = "noaa-las-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noaa-las-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noaa-las-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodebb-9286-mock" {
   name       = "nodebb-9286-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48524,6 +48545,15 @@ target "wordpress-2026-lot589-mock" {
   context    = "../docker/wordpress-2026-lot589-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot589-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot627-mock" {
+  name       = "wordpress-2026-lot627-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot627-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot627-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
