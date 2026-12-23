@@ -6999,12 +6999,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dropfiles/CVE-2026-146807
 - joomla-edocman/CVE-2026-57832
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
 - joomla-tf-content/CVE-2026-102779
 - joomla-visforms/CVE-2026-129402
 - joomla-visforms/CVE-2026-129411
+- joomla-visforms/CVE-2026-149330
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -8691,6 +8693,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
+- sonicwall-email-security/CVE-2026-149391
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -19049,6 +19052,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
+
+## tz-portfolio-mock
+- joomla-tz-portfolio-plus/CVE-2026-146805
+- joomla-tz-portfolio/CVE-2026-146801
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
