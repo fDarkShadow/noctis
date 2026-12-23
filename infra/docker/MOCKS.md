@@ -2236,6 +2236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chromadb-mock
 - chromadb/CVE-2026-45829
 
+## chromic-pdf-mock
+- chromic-pdf/CVE-2026-142369
+
 ## chronoframe-mock
 - chronoframe/CVE-2026-111650
 
@@ -4892,7 +4895,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortianalyzer/CVE-2026-126262
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
+- fortiauthenticator/CVE-2026-149138
 - fortimanager/CVE-2026-126170
+- fortimanager/CVE-2026-149136
+- fortimanager/CVE-2026-149137
 
 ## fortios-13379-mock
 - fortios/CVE-2018-13379
@@ -12775,6 +12781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kiwi-syslog-mock
 - kiwi-syslog/kiwi-syslog-login-user-enumeration
+
+## kiwifs-mock
+- kiwifs/CVE-2026-149209
 
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
