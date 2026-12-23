@@ -2285,6 +2285,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clever-copy-mock
 - clever-copy/results-calendar-xss
 
+## click5-crm-mock
+- click5-crm-contact-form-7/CVE-2026-84261
+- click5-crm-gravity-forms/CVE-2026-84260
+- click5-crm-ninja-forms/CVE-2026-84258
+- click5-crm-wpforms/CVE-2026-84259
+
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
 
@@ -17541,6 +17547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## soappy-3242-mock
 - soappy/CVE-2014-3242
+
+## social-web-suite-mock
+- social-web-suite/CVE-2026-88930
 
 ## socks-proxy-detect-mock
 - general/socks-proxy-detect
