@@ -1520,6 +1520,8 @@ group "default" {
     "grandstream-telnet-mock",
     "grandstream-web-mock",
     "graphite-mock",
+    "grav-109325-mock",
+    "grav-109326-mock",
     "grav-form-mock",
     "grav-webconfig-mock",
     "gravitlauncher-mock",
@@ -3125,6 +3127,7 @@ group "default" {
     "pfsense-wizard-xml-mock",
     "pgadmin-12046-mock",
     "pgpmail-mock",
+    "ph7builder-mock",
     "phd-help-desk-mock",
     "phlymail-lite-mock",
     "phoenix-storybook-mock",
@@ -3934,6 +3937,7 @@ group "default" {
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
+    "squash-mock",
     "squid-cachemgr-mock",
     "squidclamav-4667-mock",
     "squirrelmail-3090-mock",
@@ -18767,6 +18771,24 @@ target "graphite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grav-109325-mock" {
+  name       = "grav-109325-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grav-109325-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grav-109325-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grav-109326-mock" {
+  name       = "grav-109326-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grav-109326-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grav-109326-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grav-form-mock" {
   name       = "grav-form-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33104,6 +33126,15 @@ target "pgpmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ph7builder-mock" {
+  name       = "ph7builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ph7builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ph7builder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phd-help-desk-mock" {
   name       = "phd-help-desk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40318,6 +40349,15 @@ target "sqlqhit-mock" {
   context    = "../docker/sqlqhit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sqlqhit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "squash-mock" {
+  name       = "squash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
