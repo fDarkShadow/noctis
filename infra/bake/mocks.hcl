@@ -1532,6 +1532,7 @@ group "default" {
     "gpac-mock",
     "gpt-crawler-mock",
     "gpt-researcher-mock",
+    "gpt-sovits-mock",
     "gpt4free-mcp-mock",
     "gpustack-102895-mock",
     "gpustack-mock",
@@ -2597,6 +2598,7 @@ group "default" {
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
+    "movabletype-wizard-mock",
     "moveit-mock",
     "moxa-awk-8724-mock",
     "moxa-awk-8725-mock",
@@ -2985,6 +2987,7 @@ group "default" {
     "openpro-mock",
     "openremote-mock",
     "openshift-console-mock",
+    "openshift-oauth-proxy-mock",
     "opensign-cloud-mock",
     "opensign-server-mock",
     "opensis-mock",
@@ -4440,6 +4443,7 @@ group "default" {
     "visa-acceptance-mock",
     "visual-synapse-mock",
     "visualware-2043-mock",
+    "vite-mock",
     "vitec-flamingo-mock",
     "vivotek-mock",
     "vlc-9743-mock",
@@ -18996,6 +19000,15 @@ target "gpt-researcher-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gpt-sovits-mock" {
+  name       = "gpt-sovits-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpt-sovits-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpt-sovits-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gpt4free-mcp-mock" {
   name       = "gpt4free-mcp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28513,6 +28526,15 @@ target "movabletype-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "movabletype-wizard-mock" {
+  name       = "movabletype-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/movabletype-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/movabletype-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moveit-mock" {
   name       = "moveit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31972,6 +31994,15 @@ target "openshift-console-mock" {
   context    = "../docker/openshift-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openshift-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openshift-oauth-proxy-mock" {
+  name       = "openshift-oauth-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openshift-oauth-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openshift-oauth-proxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44967,6 +44998,15 @@ target "visualware-2043-mock" {
   context    = "../docker/visualware-2043-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/visualware-2043-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vite-mock" {
+  name       = "vite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
