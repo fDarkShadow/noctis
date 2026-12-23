@@ -3,6 +3,7 @@
 
 THEME: theme slug. MODE: vuln (last affected version), patched (first version outside the CVE range).
 PREFIX: subdirectory WordPress is installed in. OTHER: another theme under the same path.
+CHILD: an unrelated child theme of the same name (Template header).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,6 +24,7 @@ PREFIX = os.environ.get("PREFIX", "")
 NAME, AFFECTED, FIXED = THEMES[THEME]
 if os.environ.get("OTHER"):
     NAME = "Bookstore"
+CHILD = "Template: twentytwelve\n" if os.environ.get("CHILD") else ""
 VERSION = AFFECTED if os.environ.get("MODE") == "vuln" else FIXED
 
 
@@ -40,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if urlsplit(self.path).path == f"{PREFIX}/wp-content/themes/{THEME}/style.css":
-            self._send(200, f"/*\nTheme Name: {NAME}\nVersion: {VERSION}\nText Domain: {THEME}\n*/\n", "text/css")
+            self._send(200, f"/*\nTheme Name: {NAME}\n{CHILD}Version: {VERSION}\nText Domain: {THEME}\n*/\n", "text/css")
         else:
             self._send(404, "Not found", "text/plain")
 
