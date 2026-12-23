@@ -29,6 +29,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
+## 9router-59800-mock
+- 9router/CVE-2026-59800
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -4684,6 +4687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
+
+## hp-deskjet-13753-mock
+- hp-printers/CVE-2026-13753
 
 ## hp-ggw-detect-mock
 - hp-printers/hp-ggw-detect
@@ -19016,6 +19022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
+
+## wordpress-printcart-9725-mock
+- wordpress-printcart/CVE-2026-9725
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read

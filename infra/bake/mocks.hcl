@@ -10,6 +10,7 @@ group "default" {
     "3com-officeconnect-mock",
     "4images-mock",
     "68kb-show-mock",
+    "9router-59800-mock",
     "a-blog-mock",
     "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
@@ -1362,6 +1363,7 @@ group "default" {
     "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-deskjet-13753-mock",
     "hp-ggw-detect-mock",
     "hp-ilo-http-detect-mock",
     "hp-ip-console-switch-default-credentials-mock",
@@ -3982,6 +3984,7 @@ group "default" {
     "wordpress-pix-mock",
     "wordpress-pma-mod-mock",
     "wordpress-premium-2026-mock",
+    "wordpress-printcart-9725-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
@@ -4378,6 +4381,15 @@ target "68kb-show-mock" {
   context    = "../docker/68kb-show-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/68kb-show-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "9router-59800-mock" {
+  name       = "9router-59800-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/9router-59800-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/9router-59800-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16460,6 +16472,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-deskjet-13753-mock" {
+  name       = "hp-deskjet-13753-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-deskjet-13753-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-deskjet-13753-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39842,6 +39863,15 @@ target "wordpress-premium-2026-mock" {
   context    = "../docker/wordpress-premium-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-premium-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-printcart-9725-mock" {
+  name       = "wordpress-printcart-9725-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-printcart-9725-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-printcart-9725-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
