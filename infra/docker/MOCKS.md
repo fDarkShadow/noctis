@@ -16180,6 +16180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## python-http-detect-mock
 - python/python-http-detect
 
+## qa-heatmap-analytics-27544-mock
+- wordpress-qa-heatmap-analytics/CVE-2026-27544
+
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
@@ -18615,6 +18618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## urcs-mock
 - urcs/urcs-server-backdoor
 
+## usc-e-shop-27539-mock
+- wordpress-usc-e-shop/CVE-2026-27539
+
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
 
@@ -19024,6 +19030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/web-mirroring
 - generic-http/generic-http-command-injection
 - generic-http/generic-http-sql-injection
+
+## web-directory-free-28142-mock
+- wordpress-web-directory-free/CVE-2026-28142
 
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
@@ -20356,6 +20365,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
+
+## wpdirectorykit-2026-mock
+- wordpress-wpdirectorykit/CVE-2026-27538
+- wordpress-wpdirectorykit/CVE-2026-28001
 
 ## wpdm-61948-mock
 - wordpress-wpdm-premium-packages/CVE-2026-61948
