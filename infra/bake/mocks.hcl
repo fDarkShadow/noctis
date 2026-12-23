@@ -703,6 +703,7 @@ group "default" {
     "contec-smart-home-mock",
     "contenido-9433-mock",
     "copilot-mock",
+    "coppermine-3013-mock",
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
@@ -11018,6 +11019,15 @@ target "copilot-mock" {
   context    = "../docker/copilot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/copilot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coppermine-3013-mock" {
+  name       = "coppermine-3013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coppermine-3013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coppermine-3013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

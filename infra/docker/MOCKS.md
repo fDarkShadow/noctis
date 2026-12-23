@@ -2617,6 +2617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## copilot-mock
 - copilot/CVE-2026-42869
 
+## coppermine-3013-mock
+- coppermine/CVE-2026-3013
+
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
 
@@ -11209,6 +11212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-smart-filters/CVE-2026-48875
 
 ## jetbooking-mock
+- wordpress-jet-booking/CVE-2026-3496
 - wordpress-jet-booking/CVE-2026-54820
 
 ## jetbrains-ide-mock
