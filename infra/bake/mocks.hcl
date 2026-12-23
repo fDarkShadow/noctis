@@ -4568,11 +4568,13 @@ group "default" {
     "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
+    "wordpress-ezoic-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-filedownload-mock",
     "wordpress-formidable-charts-mock",
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
+    "wordpress-fundengine-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-gf-multi-uploader-5581-mock",
@@ -4617,6 +4619,7 @@ group "default" {
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-object-sync-mock",
+    "wordpress-online-contact-widget-mock",
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
     "wordpress-personal-qr-message-mock",
@@ -4637,6 +4640,7 @@ group "default" {
     "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
+    "wordpress-registrationmagic-mock",
     "wordpress-riaxe-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
@@ -4657,6 +4661,7 @@ group "default" {
     "wordpress-themes-poi-358-mock",
     "wordpress-themes-poi-407-mock",
     "wordpress-themes-xss-mock",
+    "wordpress-thumbpress-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-udraw-mock",
@@ -45859,6 +45864,15 @@ target "wordpress-everest-forms-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-ezoic-mock" {
+  name       = "wordpress-ezoic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-ezoic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-ezoic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-fbpromotions-4528-mock" {
   name       = "wordpress-fbpromotions-4528-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45901,6 +45915,15 @@ target "wordpress-foxypress-upload-mock" {
   context    = "../docker/wordpress-foxypress-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-foxypress-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fundengine-mock" {
+  name       = "wordpress-fundengine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fundengine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fundengine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46300,6 +46323,15 @@ target "wordpress-object-sync-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-online-contact-widget-mock" {
+  name       = "wordpress-online-contact-widget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-online-contact-widget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-online-contact-widget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-paymob-sqli-mock" {
   name       = "wordpress-paymob-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46480,6 +46512,15 @@ target "wordpress-register-plus-redux-path-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-registrationmagic-mock" {
+  name       = "wordpress-registrationmagic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-registrationmagic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-registrationmagic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-riaxe-mock" {
   name       = "wordpress-riaxe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46657,6 +46698,15 @@ target "wordpress-themes-xss-mock" {
   context    = "../docker/wordpress-themes-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-thumbpress-mock" {
+  name       = "wordpress-thumbpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-thumbpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-thumbpress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

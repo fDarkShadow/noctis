@@ -21434,6 +21434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-everest-forms-pro-mock
 - wordpress-everest-forms-pro/CVE-2026-3300
 
+## wordpress-ezoic-mock
+- wordpress-ezoic/CVE-2026-32481
+
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
 
@@ -21448,6 +21451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-foxypress-upload-mock
 - wordpress/wordpress-foxypress-uploadify-upload
+
+## wordpress-fundengine-mock
+- wordpress-fundengine/CVE-2026-32470
 
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
@@ -21634,6 +21640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-object-sync-mock
 - wordpress-object-sync-for-salesforce/CVE-2026-15162
 
+## wordpress-online-contact-widget-mock
+- wordpress-online-contact-widget/CVE-2026-32472
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -21718,6 +21727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-register-plus-redux-path-disclosure-mock
 - wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
+
+## wordpress-registrationmagic-mock
+- wordpress-registrationmagic/CVE-2026-73341
 
 ## wordpress-riaxe-mock
 - wordpress-riaxe-product-customizer/CVE-2026-3596
@@ -21806,6 +21818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
+
+## wordpress-thumbpress-mock
+- wordpress-thumbpress/CVE-2026-32549
 
 ## wordpress-toolspack-53366-mock
 - wordpress/toolspack-backdoor-rce
