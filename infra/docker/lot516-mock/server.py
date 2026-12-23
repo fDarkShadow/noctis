@@ -19,8 +19,8 @@ PREFIX = os.environ.get("LOT516_PREFIX", "")
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 WORDPRESS = {
-    "learnpress": ("learnpress", "LearnPress – WordPress LMS Plugin", "4.4.10", "4.4.11"),
-    "userreg": ("user-registration", "User Registration & Membership", "5.2.8", "5.2.9"),
+    "learnpress": ("learnpress", "LearnPress – WordPress LMS Plugin", "4.4.9.1", "4.4.10"),
+    "userreg": ("user-registration", "User Registration & Membership", "5.2.8", "5.3.0"),
 }
 
 
