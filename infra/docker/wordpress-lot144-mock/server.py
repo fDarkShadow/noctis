@@ -2,7 +2,8 @@
 """WordPress mock for the lot 144 feeds (CVE-2026-66605/66609/66611/66680).
 
 LOT144_PRODUCT picks the plugin or theme, LOT144_MODE is vuln, patched or other
-(another product served at the same paths).
+(another product served at the same paths). LOT144_NO_SWATCH=1 leaves the custom
+attribute as a plain select.
 """
 import os
 from html import escape
@@ -59,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '[{"id":9,"permalink":"http:\\/\\/shop.example\\/product\\/sock\\/"}]', "application/json")
             if path == "/product/sock/":
                 value = query.get("attribute_fabric", [""])[0]
-                if not VULN:
+                if not VULN or os.environ.get("LOT144_NO_SWATCH"):
                     value = escape(value, quote=True)
                 return self._send(200, "<select name=\"attribute_fabric\"></select>"
                                   "<div class='swatchly-type-wrap' data-default_attr_value='%s'></div>" % value)
