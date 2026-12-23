@@ -3652,6 +3652,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir816-4190-mock
 - dlink-dir8xx/dlink-dir816-systemcommand-injection
 
+## dlink-dir820lw-mock
+- dlink-dir/CVE-2026-151073
+
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
 
@@ -6222,6 +6225,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cybozu-office/CVE-2017-2114
 - cybozu-office/CVE-2018-0526
 - cybozu-office/CVE-2018-0565
+- dlink-dir/CVE-2026-151066
 - drupal/CVE-2009-1576
 - drupal/CVE-2009-2374
 - drupal/CVE-2014-9015

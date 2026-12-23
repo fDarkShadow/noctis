@@ -1781,6 +1781,8 @@
   "CVE-2021-24310": {"primary":[4.8],"secondary":[]},
   "CVE-2021-24362": {"primary":[6.1],"secondary":[]},
   "CVE-2021-24363": {"primary":[4.9],"secondary":[]},
+  "CVE-2026-151073": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-151066": {"primary":[],"secondary":[9.1]},
   "CVE-2021-25041": {"primary":[6.1],"secondary":[]},
   "CVE-2018-0585": {"primary":[5.4],"secondary":[]},
   "CVE-2018-13136": {"primary":[6.1],"secondary":[]},
