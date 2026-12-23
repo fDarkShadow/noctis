@@ -10558,6 +10558,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetbrains-ide-mock
 - jetbrains-ide/jetbrains-ide-builtin-webserver-file-disclosure
 
+## jetengine-56068-mock
+- wordpress-jet-engine/CVE-2026-56068
+
+## jetsmartfilters-56067-mock
+- wordpress-jet-smart-filters/CVE-2026-56067
+
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
@@ -15618,6 +15624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
 
+## print-invoice-56060-mock
+- wordpress-woocommerce-delivery-notes/CVE-2026-56060
+
 ## printenv-cgi-exposed-mock
 - general/printenv-cgi-exposed
 
@@ -15812,6 +15821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2011-5005
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
+
+## quotes-llama-56062-mock
+- wordpress-quotes-llama/CVE-2026-56062
 
 ## qwerty-cms-mock
 - qwerty-cms/qwerty-cms-sqli
@@ -17196,6 +17208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## subrion-9120-mock
 - subrion/CVE-2014-9120
+
+## subscriptions-wc-56061-mock
+- wordpress-subscriptions-for-woocommerce/CVE-2026-56061
 
 ## subversion-mock
 - subversion/CVE-2004-0413
