@@ -40,7 +40,7 @@ class Handler(Base):
         value = parse_qs(url.query).get("id", [""])[0]
         m = re.search(r"HashBytes\('MD5','([A-Za-z0-9]+)'\)", value)
         row = ""
-        if MODE == "vuln" and m and re.match(r"1 union select ", value):
+        if MODE == "vuln" and m and re.match(r"-1 union select ", value):
             row = "<tr><td>0x%s</td><td>ecology</td></tr>" % hashlib.md5(m.group(1).encode()).hexdigest()
         self._send(200, "<html><body><table>%s</table></body></html>" % row)
 
