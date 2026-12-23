@@ -7456,6 +7456,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dolibarr/CVE-2019-17577
 - dolibarr/CVE-2019-17578
 - dolibarr/CVE-2019-19206
+- draytek/CVE-2026-113390
+- draytek/CVE-2026-113391
+- draytek/CVE-2026-113392
+- draytek/CVE-2026-113394
+- draytek/CVE-2026-113395
 - drupal/CVE-2015-2559
 - drupal/CVE-2015-2749
 - drupal/CVE-2015-2750
