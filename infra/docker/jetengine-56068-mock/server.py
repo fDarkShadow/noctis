@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock of a WordPress site using jet-engine (CVE-2026-56068).
+"""Mock of a WordPress site using jet-engine (CVE-2026-56068, CVE-2026-4662; JE_VERSION overrides the release).
 Modes: vuln (3.8.10.2), patched (3.8.11), inner (assets only on a linked page), subdir
 (site under /blog), noversion (asset versions stripped), other (another plugin's assets)."""
 import os
@@ -10,7 +10,7 @@ from mocklib import serve
 
 MODE = os.environ.get("JE56068_MODE", "patched")
 PREFIX = "/blog" if MODE == "subdir" else ""
-VERSION = "3.8.11" if MODE == "patched" else "3.8.10.2"
+VERSION = os.environ.get("JE_VERSION") or ("3.8.11" if MODE == "patched" else "3.8.10.2")
 SLUG = "jet-engine-addon" if MODE == "other" else "jet-engine"
 QUERY = "" if MODE == "noversion" else "?ver=" + VERSION
 ASSETS = (
