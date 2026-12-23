@@ -457,6 +457,7 @@ group "default" {
     "burst-statistics-mainwp-mock",
     "bus-ticket-mock",
     "busybox-telnet-mock",
+    "busybox-tftpd-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
@@ -4354,6 +4355,7 @@ group "default" {
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
+    "wordpress-udraw-mock",
     "wordpress-videowall-xss-mock",
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
@@ -8779,6 +8781,14 @@ target "busybox-telnet-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/busybox-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "busybox-tftpd-mock" {
+  name       = "busybox-tftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/busybox-tftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/busybox-tftpd-mock:${variant}"]
 }
 
 target "butterfly-organizer-mock" {
@@ -43588,6 +43598,15 @@ target "wordpress-twitter-feed-4825-mock" {
   context    = "../docker/wordpress-twitter-feed-4825-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-udraw-mock" {
+  name       = "wordpress-udraw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-udraw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-udraw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
