@@ -20745,6 +20745,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-users-manager-pn/CVE-2026-4003
 - wordpress-wcapf/CVE-2026-3396
 
+## wordpress-2026-lot321-mock
+- wordpress-awp-classifieds/CVE-2026-5100
+- wordpress-form-maker/CVE-2026-3359
+- wordpress-geeky-bot/CVE-2026-3456
+- wordpress-weepie-cookie-allow/CVE-2026-4304
+
 ## wordpress-2026-lot344-mock
 - wordpress-booking-package/CVE-2026-40774
 - wordpress-eventin/CVE-2026-40776
@@ -21410,6 +21416,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
+## wp-crmperks-2026-mock
+- wordpress-cf7-constant-contact/CVE-2026-49106
+- wordpress-cf7-hubspot/CVE-2026-49763
+- wordpress-cf7-mailchimp/CVE-2026-49765
+- wordpress-cf7-zendesk/CVE-2026-49105
+
 ## wp-css-compress-lfi-mock
 - wordpress-wp-css/wp-css-compress-lfi
 
@@ -21839,6 +21851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli
+
+## wp-upsell-bump-mock
+- wordpress-upsell-order-bump/CVE-2026-49110
 
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
