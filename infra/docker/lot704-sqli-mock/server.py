@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Mock for the lot 704 SQL injection tests (CVE-2018-25398, -25402, -25404, -25407, -25420).
+"""Mock for the lot 704 SQL injection tests (CVE-2018-25398, -25402, -25404, -25420).
 
 LOT704_APP=<CVE> picks the product; "<CVE>:nomarker" drops the product name, "<CVE>:echo" repeats the request
-parameters without running them, "<CVE>:slow" (timing test) delays the injectable request whatever its condition. LOT704_MODE=vuln runs the
+parameters without running them. LOT704_MODE=vuln runs the
 injected SQL the way the real product does; patched treats it as data.
 """
 import hashlib
 import html
 import os
 import re
-import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -79,27 +78,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html></html>")
         return self._send(404, "Not found")
 
-    def _endonesia(self, path, params):
-        if path in ("", "index.php"):
-            title = "Some other site" if VARIANT == "nomarker" else "Welcome to eNdonesia"
-            return self._send(200, "<html><title>%s</title></html>" % title)
-        if path == "mod.php" and params.get("mod") == "diskusi" and "did" in params:
-            if VARIANT == "slow":
-                time.sleep(4)
-            elif VULN and re.search(r"'\|\|\(SELECT 'a' FROM \(SELECT SLEEP\(IF\(9=9,4,0\)\)\)a\)\|\|'$", params["did"]):
-                time.sleep(4)
-            return self._send(200, "<html>topic</html>")
-        if path == "mod.php":
-            return self._send(200, "<html>page</html>")
-        return self._send(404, "Not found")
-
     def _handle(self, params):
         path = urlparse(self.path).path.lstrip("/")
         if APP in ISES:
             return self._ises(path, params)
-        if APP == "CVE-2018-25420":
-            return self._aiopmsd(path, params)
-        return self._endonesia(path, params)
+        return self._aiopmsd(path, params)
 
     def do_GET(self):
         q = parse_qs(urlparse(self.path).query)
