@@ -2,13 +2,16 @@
 """Mock for Marmite (CVE-2026-102811) and the AiSOC realtime service (CVE-2026-103055).
 
 LOT_PRODUCT marmite|aisoc, LOT_MODE vuln|patched. LOT_VARIANT: catchall (same answer on any path),
-open (aisoc: any ticket accepted), other (another service).
+open (aisoc: any ticket accepted), other (another service), console (aisoc: behind the web console, which proxies
+/api/v1/realtime/healthz and /sse only). The patched Marmite mode stands for an API that is not exposed: 0.4.3
+still serves it to whoever can reach the bind address.
 """
 import base64
 import hashlib
 import hmac
 import json
 import os
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
@@ -27,6 +30,7 @@ def signed(token):
     except (ValueError, IndexError):
         return False
     return (hmac.compare_digest(want.decode(), sig) and claims.get("aud") == "aisoc-realtime"
+            and claims.get("exp", 0) > time.time()
             and bool(claims.get("tenant_id")))
 
 
@@ -49,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             if VARIANT == "catchall" or (VULN and VARIANT != "other" and url.path == "/__marmite__/files"):
                 return self._send(200, listing)
         elif PRODUCT == "aisoc":
-            if url.path == "/health":
+            if url.path == ("/api/v1/realtime/healthz" if VARIANT == "console" else "/health"):
                 service = "other" if VARIANT == "other" else "aisoc-realtime"
                 return self._send(503, '{"status":"degraded","service":"%s","clients":0}' % service)
             if url.path == "/sse":
