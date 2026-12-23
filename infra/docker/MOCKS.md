@@ -5682,6 +5682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hacker-defender-mock
 - hacker-defender/hacker-defender-backdoor
 
+## hacs-mock
+- hacs/CVE-2021-47942
+
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 
@@ -20485,6 +20488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## surrealdb-63757-mock
 - surrealdb/CVE-2026-63757
+
+## survey-and-poll-mock
+- wordpress-survey-and-poll/CVE-2021-47941
 
 ## surya-mock
 - surya/CVE-2026-85687

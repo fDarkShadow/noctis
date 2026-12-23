@@ -1618,6 +1618,7 @@ group "default" {
     "habari-config-path-mock",
     "habari-mock",
     "hacker-defender-mock",
+    "hacs-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
     "haproxy-dpapi-mock",
@@ -4181,6 +4182,7 @@ group "default" {
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
     "surrealdb-63757-mock",
+    "survey-and-poll-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sveltekit-114063-mock",
@@ -19916,6 +19918,15 @@ target "hacker-defender-mock" {
   context    = "../docker/hacker-defender-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hacker-defender-mock:${variant}"]
+}
+
+target "hacs-mock" {
+  name       = "hacs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hacs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hacs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hadoop-yarn-mock" {
@@ -42799,6 +42810,15 @@ target "surrealdb-63757-mock" {
   context    = "../docker/surrealdb-63757-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surrealdb-63757-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "survey-and-poll-mock" {
+  name       = "survey-and-poll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/survey-and-poll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/survey-and-poll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
