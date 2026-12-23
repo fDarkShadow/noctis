@@ -12459,5 +12459,7 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "ivanti-epmm/CVE-2026-7821.yaml": "663ede494bd4f68bad04faab5442d53f35aa5d962bdf7fa2244587b91d5eb4a8",
+  "ivanti-ics/CVE-2026-104935.yaml": "e1a201b2e60a12277e385ea3b0beeeda4a54a66067b431147157808ee4e0d32e"
 }
