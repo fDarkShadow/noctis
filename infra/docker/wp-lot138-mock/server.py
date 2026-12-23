@@ -7,6 +7,8 @@ LOT_MODE     vuln
              other     WordPress without the plugin
              catchall  answers every request with the same page, echoing the query
              readme    (scw) vulnerable release with no widget on the page
+             stale     (scw) fixed release behind a page that still shows ?ver=1.0; would delay if probed
+             wpver     (scw) vulnerable release, assets rewritten with the WordPress version
              corever   (mec, epo) fixed release, plugin assets rewritten with the WordPress version
 """
 import os
@@ -25,7 +27,7 @@ VERSIONS = {"depicter": ("4.8.0", "4.8.1"), "scw": ("1.4.2", "1.4.3"), "mec": ("
 
 def version():
     old, new = VERSIONS.get(PRODUCT, ("", ""))
-    return new if MODE in ("patched", "corever") else old
+    return new if MODE in ("patched", "corever", "stale") else old
 
 
 def page(query):
@@ -38,8 +40,9 @@ def page(query):
         if chosen == "../themes/twentytwentyfive":
             theme = chosen
     if MODE != "other":
-        if PRODUCT == "scw" and MODE in ("vuln", "patched"):
-            head += f'<link href="/wp-content/plugins/sticky-chat-widget/dist/front/css/front.css?ver={version()}">'
+        if PRODUCT == "scw" and MODE in ("vuln", "patched", "stale", "wpver"):
+            ver = {"stale": "1.0", "wpver": "6.9.1"}.get(MODE, version())
+            head += f'<link href="/wp-content/plugins/sticky-chat-widget/dist/front/css/front.css?ver={ver}">'
             body = f'<script>var gsb_settings = {{"buttons":[],"form_data_nonce":"{NONCE}"}};</script>'
         if PRODUCT == "mec":
             ver = "6.9.1" if MODE == "corever" else version()
@@ -94,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, "0")
             return
         stored = True
-        if MODE in ("vuln", "readme") and fields.get("nonce") == NONCE:
+        if MODE in ("vuln", "readme", "stale", "wpver") and fields.get("nonce") == NONCE:
             for key, _ in form:
                 delay = re.search(r"page_url`\) SELECT 0,0 FROM DUAL WHERE SLEEP\((\d)\) -- ", key)
                 if delay:
