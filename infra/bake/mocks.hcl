@@ -2487,6 +2487,7 @@ group "default" {
     "opencast-login-mock",
     "opencatalogue-mock",
     "opencimetiere-mock",
+    "opencode-studio-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
@@ -2685,6 +2686,7 @@ group "default" {
     "peplink-balance-mock",
     "peplink-balance-webadmin-mock",
     "perl-http-detect-mock",
+    "perspective-mock",
     "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
@@ -26583,6 +26585,15 @@ target "opencimetiere-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencode-studio-mock" {
+  name       = "opencode-studio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencode-studio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencode-studio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opendocman-mock" {
   name       = "opendocman-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28350,6 +28361,15 @@ target "perl-http-detect-mock" {
   context    = "../docker/perl-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/perl-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "perspective-mock" {
+  name       = "perspective-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/perspective-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/perspective-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
