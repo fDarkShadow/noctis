@@ -6,7 +6,8 @@ uid: 56d4760f-d10d-4f75-b100-79d8ccdb9fbe
 name: "Loops & Logic before 4.3.0 unauthenticated user and option disclosure (CVE-2026-16960, CVE-2026-95604)"
 description: |
   The Loops & Logic plugin for WordPress before 4.3.0 does not restrict its public table data action to what a visitor may
-  see, which lets an unauthenticated visitor read user records, including e-mail addresses and roles, and site options.
+  see, which lets an unauthenticated visitor read user records, including e-mail addresses and roles, and site options,
+  once a published page renders a table (the page hands out the token the action expects).
   The check reads /wp-content/plugins/tangible-loops-and-logic/readme.txt (or README.txt) under the web root and the common
   WordPress folders, confirms that the file names Loops & Logic and reports the releases before 4.3.0 from the highest of the
   "Stable tag" line and the Changelog version headings. No exploit request is sent.
@@ -100,7 +101,7 @@ steps:
     on_match:
       finding:
         title: "Loops & Logic announces a version affected by unauthenticated data disclosure"
-        description: "The announced Loops & Logic version is older than 4.3.0, which lets unauthenticated visitors read user records and site options."
+        description: "The announced Loops & Logic version is older than 4.3.0, which lets unauthenticated visitors read user records and site options when a published page renders a table."
         remediation: "Upgrade Loops & Logic to 4.3.0 or later."
         confidence_delta: 0.45
         qod: 70
