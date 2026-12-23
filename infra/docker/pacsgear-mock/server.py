@@ -26,6 +26,11 @@ def lp(text):
     return bytes([len(data)]) + data
 
 
+# the only call the mock serves: System.Object.ToString() without arguments
+CALL = (b"\x00" + struct.pack("<iiii", 0, -1, 1, 0) + b"\x15" + struct.pack("<i", 0x11)
+        + b"\x12" + lp("ToString") + b"\x12" + lp("System.Object") + b"\x0b")
+
+
 def reply(body):
     return b".NET\x01\x00" + struct.pack("<HHi", 2, 0, len(body)) + b"\x00\x00" + body
 
@@ -71,7 +76,8 @@ def handle(conn, port):
             text = read_string(conn)
             if token == 4:
                 uri = text.rsplit("/", 1)[-1]
-        read(conn, size)
+        if read(conn, size) != CALL:
+            return
         known = uri in OBJECTS[port]
         if MODE == "anyuri" or (MODE == "vuln" and known):
             conn.sendall(value("Pacsgear.RemoteObject"))
