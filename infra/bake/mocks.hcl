@@ -1283,6 +1283,7 @@ group "default" {
     "genixcms-xss-mock",
     "geo-my-wp-52715-mock",
     "geoclassifieds-49475-mock",
+    "geonetwork-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
     "geovision-geohttpserver-mock",
@@ -15988,6 +15989,15 @@ target "geoclassifieds-49475-mock" {
   context    = "../docker/geoclassifieds-49475-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoclassifieds-49475-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geonetwork-mock" {
+  name       = "geonetwork-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geonetwork-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geonetwork-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
