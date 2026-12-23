@@ -1104,6 +1104,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
+## b2evolution-callplugin-mock
+- b2evolution/CVE-2026-76834
+
 ## b2evolution-title-sqli-mock
 - b2evolution/b2evolution-title-sqli
 
@@ -2084,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chamilo-28430-mock
 - chamilo/CVE-2026-28430
+
+## chamilo-cstudio-mock
+- chamilo/CVE-2026-45140
 
 ## chamilo-mock
 - chamilo/CVE-2023-34960
@@ -5234,6 +5240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grav-form-mock
 - grav/CVE-2026-42845
+
+## gravitlauncher-mock
+- gravitlauncher/CVE-2026-54617
 
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
@@ -13261,6 +13270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manx-login-xss-mock
 - manx/manx-admin-login-path-xss
+
+## mapserver-ogcapi-mock
+- mapserver/CVE-2026-54354
 
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
