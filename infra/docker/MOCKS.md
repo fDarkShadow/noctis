@@ -11466,6 +11466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jet-smart-filters-48875-mock
 - wordpress-jet-smart-filters/CVE-2026-48875
 
+## jetblog-52696-mock
+- wordpress-jet-blog/CVE-2026-52696
+
 ## jetbooking-mock
 - wordpress-jet-booking/CVE-2026-3496
 - wordpress-jet-booking/CVE-2026-54820
@@ -11478,6 +11481,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jetengine-56068-mock
 - wordpress-jet-engine/CVE-2026-4662
+- wordpress-jet-engine/CVE-2026-52706
 - wordpress-jet-engine/CVE-2026-56068
 
 ## jetsmartfilters-56067-mock
@@ -18414,6 +18418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smc8024l2-mock
 - smc-networks/CVE-2012-2974
 
+## smsalert-54802-mock
+- wordpress-sms-alert/CVE-2026-54802
+
 ## smtp-mock
 - general/smtp-open-relay
 
@@ -21985,6 +21992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpdm-61948-mock
 - wordpress-wpdm-premium-packages/CVE-2026-61948
 
+## wpforo-49767-mock
+- wordpress-wpforo/CVE-2026-49767
+
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
 
@@ -22008,6 +22018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## writesrv-mock
 - general/writesrv-exposed
+
+## wsal-54806-mock
+- wordpress-wp-security-audit-log/CVE-2026-54806
 
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
