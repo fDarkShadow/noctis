@@ -3060,6 +3060,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve2026-lot468-mock
+- chartbrew/CVE-2026-65980
+- mailu/CVE-2026-85751
+- wordpress-botiga-pro/CVE-2026-86591
+- wordpress-meta-box-aio/CVE-2026-13355
+- wordpress-woocommerce-products-filter/CVE-2026-92969
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
