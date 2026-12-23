@@ -6316,6 +6316,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- aja-helo-plus/CVE-2026-47097
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
 - apache-jspwiki/CVE-2021-44140
@@ -6789,6 +6790,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
+- joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
 - joomla-balbooa-forms/CVE-2026-102425
 - joomla-balbooa-forms/CVE-2026-56291
@@ -7508,6 +7510,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmeetings/CVE-2023-28936
 - openmeetings/CVE-2023-29032
 - openmeetings/CVE-2023-29246
+- ordasoft-joomla-cck/CVE-2026-102427
 - otrs/CVE-2017-14635
 - otrs/CVE-2017-15864
 - otrs/CVE-2017-16664
@@ -9365,6 +9368,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premium-addons-for-elementor/CVE-2021-24257
 - wordpress-premium-addons-for-elementor/CVE-2024-24831
 - wordpress-premium-seo/CVE-2026-14812
+- wordpress-premmerce-permalink-manager/CVE-2026-97272
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
@@ -9575,6 +9579,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-w3-total-cache/CVE-2026-9282
 - wordpress-waiting/CVE-2023-28659
 - wordpress-wc-product-table-lite/CVE-2026-34902
+- wordpress-wc-product-table-lite/CVE-2026-96814
 - wordpress-web-stories/CVE-2023-1979
 - wordpress-webp-converter-for-media/CVE-2021-25074
 - wordpress-webp-express/CVE-2019-15330
@@ -14985,6 +14990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
+
+## ordasoft-cck-upload-mock
+- ordasoft-joomla-cck/CVE-2026-102427-upload
 
 ## order-up-mock
 - order-up-online-ordering/CVE-2026-24494
