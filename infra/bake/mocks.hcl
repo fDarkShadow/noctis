@@ -354,6 +354,7 @@ group "default" {
     "beward-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
+    "bifrost-mock",
     "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
@@ -1894,6 +1895,7 @@ group "default" {
     "kiwix-1032-mock",
     "kloxo-mock",
     "knowledge-builder-mock",
+    "knowns-mock",
     "knx-detect-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
@@ -1932,6 +1934,7 @@ group "default" {
     "lantronix-telnet-mock",
     "lantronix-udp-detect-mock",
     "lantronix-webmanager-noauth-mock",
+    "lara-dashboard-mock",
     "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
@@ -1950,6 +1953,7 @@ group "default" {
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librenms-mock",
     "libupnp-detect-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
@@ -4489,6 +4493,7 @@ group "default" {
     "yeswiki-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
+    "youtrack-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
     "zabbix-guest-account-dashboard-mock",
@@ -7720,6 +7725,15 @@ target "bgp-service-mock" {
   context    = "../docker/bgp-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bgp-service-mock:${variant}"]
+}
+
+target "bifrost-mock" {
+  name       = "bifrost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bifrost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bifrost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bigace-cms-404-url-xss-mock" {
@@ -21483,6 +21497,15 @@ target "knowledge-builder-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "knowns-mock" {
+  name       = "knowns-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/knowns-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/knowns-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "knx-detect-mock" {
   name       = "knx-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21821,6 +21844,15 @@ target "lantronix-webmanager-noauth-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lara-dashboard-mock" {
+  name       = "lara-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lara-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lara-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "laravel-http-detect-mock" {
   name       = "laravel-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21975,6 +22007,15 @@ target "lg-smart-ip-default-credentials-mock" {
   context    = "../docker/lg-smart-ip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "librenms-mock" {
+  name       = "librenms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librenms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librenms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44666,6 +44707,15 @@ target "your-online-shop-6618-mock" {
   context    = "../docker/your-online-shop-6618-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/your-online-shop-6618-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "youtrack-mock" {
+  name       = "youtrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/youtrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/youtrack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
