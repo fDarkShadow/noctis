@@ -11201,6 +11201,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ivanti-epmm-mock
 - ivanti-epmm/CVE-2023-35082
+- ivanti-epmm/CVE-2026-5788
 
 ## ivanti-ics-0282-mock
 - ivanti-ics/CVE-2025-0282
@@ -12770,7 +12771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - marmite/CVE-2026-102810
 
 ## masa-cms-mock
+- masa-cms/CVE-2026-40329
 - masa-cms/CVE-2026-40330
+- masa-cms/CVE-2026-40331
 
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
@@ -20937,8 +20940,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2026-19598
 
 ## wordpress-premium-2026-mock
+- wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-golo-framework/CVE-2026-28150
+- wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
