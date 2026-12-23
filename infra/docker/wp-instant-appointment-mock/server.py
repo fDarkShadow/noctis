@@ -14,6 +14,7 @@ VULN = os.environ.get("IA_MODE", "patched") == "vuln"
 INERT = os.environ.get("IA_UPLOAD", "exec") == "inert"
 VERSION = "1.2" if VULN else "1.3"
 README = f"## Instant Appointment\n\n* Stable tag: {VERSION}\n"
+LAYOUT = os.environ.get("IA_LAYOUT", "month")
 UPLOADS = {}
 
 
@@ -33,6 +34,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/wp-content/plugins/instant-appointment/readme.md":
             self._send(200, README)
             return
+        url = urlsplit(self.path)
+        search = parse_qs(url.query).get("search", [""])[0]
+        if search and parse_qs(url.query).get("rest_route") == ["/wp/v2/media"]:
+            hits = [f'{{"source_url":"http:\\/\\/localhost{p}"}}'.replace("/wp-content/uploads/", "\\/wp-content\\/uploads\\/")
+                    for p in UPLOADS if search in p]
+            self._send(200, "[" + ",".join(hits) + "]", "application/json")
+            return
         code = UPLOADS.get(self.path)
         if code is None:
             self._send(404, "Not found")
@@ -50,8 +58,8 @@ class Handler(BaseHTTPRequestHandler):
         source = form.get("user_galerie[0][1]", [""])[0]
         if (VULN and self.path == "/wp-admin/admin-ajax.php" and form.get("action") == ["add_gallery_to_vendor"]
                 and re.fullmatch(r"noctis_[a-z0-9]+\.php", name) and source.startswith("data://")):
-            month = time.strftime("%Y/%m", time.gmtime())
-            UPLOADS[f"/wp-content/uploads/{month}/{name}"] = b64decode(source.split(",", 1)[1]).decode("latin-1")
+            folder = "2000/01" if LAYOUT == "other-month" else time.strftime("%Y/%m", time.gmtime())
+            UPLOADS[f"/wp-content/uploads/{folder}/{name}"] = b64decode(source.split(",", 1)[1]).decode("latin-1")
             self._send(200, '{"code":400,"message":"error"}', "application/json")
         else:
             self._send(400, "0", "text/html")

@@ -11,11 +11,14 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("W3TC_MODE", "patched") == "vuln"
-MINIFY = os.environ.get("W3TC_MINIFY", "manual") == "manual"
+MODE = os.environ.get("W3TC_MINIFY", "manual")
+MINIFY = MODE in ("manual", "query")
 VERSION = "2.9.4" if VULN else "2.10.0"
 README = f"=== W3 Total Cache ===\nStable tag: {VERSION}\n\nSample plugin readme.\n"
 HOME = "<html><head><title>Sample</title>"
-if MINIFY:
+if MODE == "query":
+    HOME += '<script src="http://localhost/?w3tc_minify=74ab2.default.include.a9aa8f.js"></script>'
+elif MINIFY:
     HOME += '<script src="http://localhost/wp-content/cache/minify/74ab2.default.include.a9aa8f.js"></script>'
 HOME += "</head><body></body></html>"
 FILES = {
