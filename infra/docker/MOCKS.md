@@ -297,6 +297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airflow-13927-mock
 - airflow/CVE-2020-13927
 
+## airleader-mock
+- airleader/CVE-2026-1358
+
 ## airlink101-skyipcam-mock
 - airlink101-skyipcam/CVE-2015-2280
 
@@ -2699,6 +2702,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - craftcms/CVE-2025-32432
 
 ## crawl4ai-mock
+- crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
 
 ## crawlab-mock
@@ -9617,6 +9621,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2023-38393
 - wordpress-ninja-forms/CVE-2023-4109
 - wordpress-ninja-forms/CVE-2023-5530
+- wordpress-ninja-forms/CVE-2026-2268
 - wordpress-ninja-forms/CVE-2026-91827
 - wordpress-nitropack/CVE-2023-52121
 - wordpress-ocean-extra/CVE-2019-16250
@@ -12807,6 +12812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metinfo-mock
 - metinfo/CVE-2026-29014
 
+## metis-wic-mock
+- metis-wic/CVE-2026-2250
+
 ## metz-ewio2-mock
 - metz-ewio2/CVE-2026-113473
 
@@ -12914,6 +12922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## milesight-mock
 - milesight/CVE-2016-2359
+
+## milvus-mock
+- milvus/CVE-2026-26190
 
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137

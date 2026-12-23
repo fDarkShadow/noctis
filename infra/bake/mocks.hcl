@@ -95,6 +95,7 @@ group "default" {
     "aihs-mock",
     "aiocp-mock",
     "airflow-13927-mock",
+    "airleader-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
     "airplay-info-mock",
@@ -2261,6 +2262,7 @@ group "default" {
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "metinfo-mock",
+    "metis-wic-mock",
     "metz-ewio2-mock",
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
@@ -2297,6 +2299,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-default-credentials-mock",
     "milesight-mock",
+    "milvus-mock",
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
     "mindsdb-mock",
@@ -5618,6 +5621,15 @@ target "airflow-13927-mock" {
   context    = "../docker/airflow-13927-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airflow-13927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airleader-mock" {
+  name       = "airleader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airleader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airleader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24973,6 +24985,15 @@ target "metinfo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "metis-wic-mock" {
+  name       = "metis-wic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metis-wic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metis-wic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metz-ewio2-mock" {
   name       = "metz-ewio2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25292,6 +25313,15 @@ target "milesight-mock" {
   context    = "../docker/milesight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/milesight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "milvus-mock" {
+  name       = "milvus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milvus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milvus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
