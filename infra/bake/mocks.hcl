@@ -2267,6 +2267,7 @@ group "default" {
     "lead-capture-0932-mock",
     "leaguemanager-mock",
     "leemons-mock",
+    "legacy-2021-rce-sqli-mock",
     "lerobot-mock",
     "letta-postgres-mock",
     "lexmark-fingerd-detect-mock",
@@ -25707,6 +25708,15 @@ target "leemons-mock" {
   context    = "../docker/leemons-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/leemons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "legacy-2021-rce-sqli-mock" {
+  name       = "legacy-2021-rce-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/legacy-2021-rce-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/legacy-2021-rce-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

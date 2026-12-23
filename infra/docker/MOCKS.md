@@ -13231,6 +13231,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leemons-mock
 - leemons/CVE-2026-157314
 
+## legacy-2021-rce-sqli-mock
+- build-smart-erp/CVE-2021-47777
+- digital-crime-report/CVE-2021-47846
+- gila-cms/CVE-2021-47900
+- mini-mouse/CVE-2021-47851
+- tianxin-behavior-management/CVE-2021-4473
+
 ## lerobot-mock
 - lerobot/CVE-2026-25874
 
