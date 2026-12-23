@@ -43,6 +43,10 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/cgi-bin/sysinfo.lua":
             return self._send(200, json.dumps({"status": "ok", "info": {
                 "id": "525400123456", "release": RELEASE + ".STANDARD", "timestamp": int(time.time())}}))
+        if url.path == "/cgi-bin/xwconsole.cgi" and MODE == "vuln":
+            sh = parse_qs(url.query).get("sh", [""])[0]
+            m = re.fullmatch(r"echo NOCTIS\$\(\((\d+)\*(\d+)\)\)", sh)
+            return self._send(200, "NOCTIS%d\n" % (int(m[1]) * int(m[2])) if m else "", "text/plain")
         if url.path != "/cgi-bin/login.lua":
             return self._send(404, "Not found", "text/plain")
         args = {k: v[0] for k, v in parse_qs(url.query, keep_blank_values=True).items()}
