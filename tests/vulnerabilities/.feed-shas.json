@@ -1,4 +1,9 @@
 {
+  "eclipse-equinox/CVE-2023-54344.yaml": "4ed5568636dc3338e0761534d656c78d1ce658a22e4981f8d61acfff461280dc",
+  "eclipse-equinox/CVE-2023-54342.yaml": "b1ba08bd57321927a7d2f2b46ae458adb15a0591642414dee77625a1ad34ce65",
+  "opencms/CVE-2023-42344.yaml": "de4eabd2facf7bb78ba6fe6957346b39d44f9a6c3f2039aa167ea4d9f0f5e6e1",
+  "wordpress-seotheme/CVE-2023-54352.yaml": "4ffed8e69f0e983ecbeaff7f9a959db5af3753a8c821ccc2635a88e58aca3ebe",
+  "wordpress-adivaha/CVE-2023-54359.yaml": "490769b1eecb6318466e5215e93dd57574025f6cab9fe518863bdc3176a27147",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
