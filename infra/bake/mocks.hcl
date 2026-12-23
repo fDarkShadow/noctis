@@ -2749,6 +2749,7 @@ group "default" {
     "opensso-mock",
     "openstage-sip-default-credentials-mock",
     "opentaps-mock",
+    "opentext-filr-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openvas-oap-detect-mock",
@@ -3265,6 +3266,7 @@ group "default" {
     "quotes-llama-56062-mock",
     "qwen-agent-mock",
     "qwerty-cms-mock",
+    "qwik-mock",
     "qwikiwiki-mock",
     "r2r-mock",
     "rabbitmq-9494-mock",
@@ -4320,6 +4322,7 @@ group "default" {
     "wordpress-2026-lot203-mock",
     "wordpress-2026-lot223-mock",
     "wordpress-2026-lot241-mock",
+    "wordpress-2026-lot293-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -29372,6 +29375,15 @@ target "opentaps-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opentext-filr-mock" {
+  name       = "opentext-filr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opentext-filr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opentext-filr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openurgence-vaccin-mock" {
   name       = "openurgence-vaccin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33977,6 +33989,15 @@ target "qwerty-cms-mock" {
   context    = "../docker/qwerty-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qwerty-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwik-mock" {
+  name       = "qwik-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwik-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwik-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43400,6 +43421,15 @@ target "wordpress-2026-lot241-mock" {
   context    = "../docker/wordpress-2026-lot241-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot241-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot293-mock" {
+  name       = "wordpress-2026-lot293-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot293-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot293-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
