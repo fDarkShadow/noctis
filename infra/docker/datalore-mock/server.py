@@ -6,6 +6,7 @@ DATALORE_CATCHALL  "1": every path returns a passwd file
 """
 import json
 import os
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
