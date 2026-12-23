@@ -103,6 +103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
+## acm-search-71467-mock
+- acm-search/CVE-2026-71467
+
 ## acontent-mock
 - atutor-acontent/atutor-acontent-xss-sqli
 
@@ -1902,6 +1905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calendarix-mock
 - calendarix/CVE-2005-1865
+
+## calibre-73249-mock
+- calibre/CVE-2026-73249
 
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
@@ -12245,6 +12251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
+
+## kestra-73246-mock
+- kestra/CVE-2026-73246
 
 ## kestra-mock
 - kestra/CVE-2026-49869
