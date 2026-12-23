@@ -3142,6 +3142,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve-2026-lot518-mock
+- apache-cocoon/CVE-2026-108089
+- draytek/CVE-2026-113389
+- langchain-chatchat/CVE-2026-75128
+- lavalite-cms/CVE-2026-113358
+- wordpress-eventon-subscriber/CVE-2026-93300
+
 ## cve-2026-lot529-mock
 - wordpress-geo-my-wp/CVE-2026-61992
 - wordpress-legal-stone-theme/CVE-2026-61997
@@ -6959,10 +6966,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-orpheus-theme/CVE-2026-62008
+- wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-shiftcv-theme/CVE-2026-66564
+- wordpress-simple-form/CVE-2026-118235
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tourfic-pro/CVE-2026-39774
@@ -6975,6 +6985,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-wp-full-stripe-free/CVE-2026-62073
+- wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
@@ -23228,6 +23239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-good-homes-theme/CVE-2026-62017
 - wordpress-gunslinger-theme/CVE-2026-62018
+
+## wp-lot536-2026-mock
+- wordpress-wedevs-project-manager/CVE-2026-116512
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
