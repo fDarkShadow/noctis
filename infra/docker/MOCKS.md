@@ -2501,6 +2501,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearbudget-mock
 - clearbudget/clearbudget-sqlite-database-exposure
 
+## clearpass-snmp-mock
+- aruba-clearpass/CVE-2026-76750
+- aruba-clearpass/CVE-2026-76752
+- aruba-clearpass/CVE-2026-79796
+
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
