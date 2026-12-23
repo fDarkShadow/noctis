@@ -19340,6 +19340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-acs-mock
 - spip/CVE-2026-104071
 
+## spip-crayons-mock
+- spip/CVE-2026-104070
+
 ## spip-filtre-mock
 - spip/CVE-2026-77647
 - spip/CVE-2026-77806
