@@ -8729,6 +8729,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5710
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718
 - wordpress-duplicate-page/CVE-2021-24681
@@ -8884,6 +8885,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jet-engine/CVE-2026-12360
+- wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
@@ -9114,6 +9116,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
+- wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-promo-theme/CVE-2026-22325
@@ -9325,6 +9328,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2020-11727
 - wordpress-woo-order-export-lite/CVE-2022-35275
 - wordpress-woo-order-export-lite/CVE-2022-40128
+- wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
@@ -12135,6 +12139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
+
+## montonio-connection-mock
+- wordpress-montonio-for-woocommerce/CVE-2026-48873
 
 ## moodle-1711-mock
 - moodle/CVE-2004-1711
