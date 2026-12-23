@@ -2939,6 +2939,7 @@ group "default" {
     "openaev-24467-mock",
     "openaev-lessons-mock",
     "openagents-workspace-mock",
+    "openam-123551-mock",
     "openam-33439-mock",
     "openam-62379-mock",
     "openbao-mock",
@@ -3104,6 +3105,7 @@ group "default" {
     "otrs-48188-mock",
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
+    "otterdog-mock",
     "ourwebftp-xss-mock",
     "outreach-project-tool-mock",
     "outstatic-mock",
@@ -31576,6 +31578,15 @@ target "openagents-workspace-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openam-123551-mock" {
+  name       = "openam-123551-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openam-123551-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openam-123551-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openam-33439-mock" {
   name       = "openam-33439-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33053,6 +33064,15 @@ target "otrs-faq-mock" {
   context    = "../docker/otrs-faq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/otrs-faq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "otterdog-mock" {
+  name       = "otterdog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otterdog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otterdog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

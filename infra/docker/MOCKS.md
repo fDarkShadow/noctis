@@ -16392,6 +16392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openagents-workspace-mock
 - openagents-workspace/CVE-2026-108739
 
+## openam-123551-mock
+- forgerock-openam/CVE-2026-123551
+
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
 
@@ -16909,6 +16912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
+
+## otterdog-mock
+- otterdog/CVE-2026-123870
 
 ## ourwebftp-xss-mock
 - ourwebftp/ourwebftp-ftp-host-xss
