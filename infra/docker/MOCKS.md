@@ -4330,6 +4330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fastgpt-login-mock
 - fastgpt/CVE-2026-40351
 
+## fastify-http-proxy-mock
+- fastify-http-proxy/CVE-2026-85124
+
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
 
@@ -12219,6 +12222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koschtit-mock
 - koschtit/CVE-2009-1510
 
+## kotaemon-mock
+- kotaemon/CVE-2026-69098
+
 ## krayin-mock
 - krayin-crm/CVE-2026-41452
 
@@ -15669,6 +15675,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-4453-mock
 - openemr/CVE-2015-4453
+
+## openemr-67610-mock
+- openemr/CVE-2026-67610
 
 ## openemr-67611-mock
 - openemr/CVE-2026-67611
