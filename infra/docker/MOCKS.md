@@ -10629,6 +10629,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iweb-4053-mock
 - iweb/CVE-2009-4053
 
+## iwp-15038-mock
+- wordpress-iwp-client/CVE-2026-15038
+- wordpress-iwp-client/CVE-2026-15038-proof
+
 ## izon-telnet-mock
 - actiontec/actiontec-c1000a-telnet-backdoor
 - fingertec/fingertec-telnet-default-credentials
@@ -11082,6 +11086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-scriptegrator-mock
 - joomla/joomla-scriptegrator-cssloader-lfi
+
+## joomla-seblod-mock
+- joomla-seblod/CVE-2026-66914
 
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
@@ -11665,6 +11672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lokomedia-downlot-mock
 - lokomedia/lokomedia-downlot-file-download
+
+## lollms-10595-mock
+- lollms/CVE-2026-10595
 
 ## lot105-2026-mock
 - joomla-sp-page-builder/CVE-2026-65766
@@ -15864,6 +15874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## postgresql-weak-password-mock
 - postgresql/postgresql-weak-password
+
+## postiz-19264-mock
+- postiz/CVE-2026-19264
 
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
