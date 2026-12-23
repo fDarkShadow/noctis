@@ -4767,6 +4767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
+## friendica-photos-mock
+- friendica/CVE-2026-72550
+
 ## fritz-wlan-repeater-mock
 - fritz-wlan-repeater/fritz-wlan-repeater-detect
 
@@ -15950,6 +15953,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openshift-console-mock
 - openshift-console/CVE-2026-75887
+
+## opensign-cloud-mock
+- opensign/CVE-2026-72543
+- opensign/CVE-2026-72544
+- opensign/CVE-2026-72545
+- opensign/CVE-2026-72548
 
 ## opensign-server-mock
 - opensign/CVE-2026-72688
