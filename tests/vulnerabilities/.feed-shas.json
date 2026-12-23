@@ -535,6 +535,7 @@
   "audistat/CVE-2010-1052.yaml": "ce9b213589b433bb75c2148f7ca46a8b1c5d2bd58f1eb188e9f798e31012146e",
   "autel-maxicharger/CVE-2026-8984.yaml": "9dd75403d84215d85df96c984e6987bc0ba569a195c28117008e42132ac4eda5",
   "authenex-asas/CVE-2011-4801.yaml": "d0ff4ef80cfe0dd56be9735beb13b571bca061be3d9537d7fb0f8c07de55d275",
+  "authorizer/CVE-2026-145480.yaml": "0cbe44ba30cd5d5d2e24b159583a6ab59b85e9742078cf001d55a9d2e8be33a0",
   "autoagent/CVE-2026-86124.yaml": "693b85467fe04587127be07c0ce3d6c3dd88c8da93c9be8534b375b6e69696e2",
   "autobangumi/CVE-2026-58466.yaml": "a27f05a182ad411515ea94f73fa84359ba65de826851bd84452dfe1a73dbd6cd",
   "automad/CVE-2026-45332.yaml": "ad69caab31b89f84347f6bba3e42ea71bb22f0fb8d9e14c94efb3fff88756138",
@@ -10593,6 +10594,7 @@
   "wordpress-maps-marker-pro/CVE-2026-73183.yaml": "7b38513cb15a9defda55566cf7ab30cc4ef19c18dd293f91acc983406aaa0df1",
   "wordpress-mapsvg/CVE-2026-59527.yaml": "73065985f387cff079e4fac59e4ce18c05f6abadd84a27f202273be2adffe2bb",
   "wordpress-marcell/CVE-2026-62001.yaml": "38e979f34e3146274846d91c1d11259f27482bc540ed8d2af997c490be5bdd71",
+  "wordpress-material-dashboard/CVE-2026-125057.yaml": "b820a920d74fe2e8672a86cd7a79c86ef84bc0a68598717bff45a3d44ebe8b77",
   "wordpress-maxbuttons/CVE-2022-36346.yaml": "68bcc88968868b3a4a33b8f306d86ee29c69068c306b7bf1370d9966f18b7802",
   "wordpress-maxbuttons/CVE-2022-38703.yaml": "fd40e0f868aa34ab2101c9888aca3053a021af3802ae51168e1f4edf0f17936a",
   "wordpress-maxbuttons/CVE-2023-36503.yaml": "703c44faa30bfd8794c7726535fc956579df96e64c34b7ee6977d2eda60d9033",
@@ -12175,6 +12177,7 @@
   "yeswiki/CVE-2026-46670.yaml": "6896de59b188010a039f5ea5615793ff712fc1f0b460c2ab8ef14cae0a6406bb",
   "yeswiki/CVE-2026-52770.yaml": "d5c5e556a90c41b8259c43459e6cc7501f09fd56e3ee86c36b2b30ee9ccb1eb0",
   "yii2/CVE-2024-58136.yaml": "cd89c436153efe82fadc69649dd47f2d459020b848b445ad1d7f6cdbea5a1327",
+  "yishaadmin/CVE-2026-149095.yaml": "c123657001f0e244dbbb9e8397dd52f36a4d88aa15f4a7f126fc04be762cc47b",
   "yo/CVE-2026-87963.yaml": "808ab89cd777ba5a57dd2781c0d9d3d01073dd7978ac966abe674b457b1b0c5f",
   "yootheme/CVE-2026-102785.yaml": "b7b791cfddccb52382374f198abad85c8b896eb9a4e7e560a7de00ff3116d5b6",
   "your-online-shop/CVE-2014-6618.yaml": "9d10201012f1fb90fb1294b9865ff2d1a1513af7bbbce15a9fb3bb64622f6592",
@@ -12287,5 +12290,10 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "kerberos-agent/CVE-2026-147675.yaml": "b0a3bdb5edc1ec5f1e28bc03bf75e9212b7172b6739daacab0dbe101ca3ccc55",
+  "palmr/CVE-2026-147847.yaml": "53162ba80e2578d2826c472b352e457182b4756dce464e1e609f610b58e2353a",
+  "wordpress-pdf-for-ninja-forms/CVE-2026-144942.yaml": "7c29e7d93ab11b7ead68e65351507d11f81d86b9bfd92c541eb8d75e96bcf9da",
+  "wordpress-pdf-for-contact-form-7/CVE-2026-145205.yaml": "e4fff3d7cd6561558321621d425ccc0b6a703cc8886fbc2ccfc614b99ac527ac",
+  "spip/CVE-2026-104071.yaml": "f20ac08ffbea4165dc34f32bdd989b4a8de6fdc8eeab9153d831275049a57b24"
 }
