@@ -3,7 +3,7 @@
 
 DUOSHUO_MODE=vuln     the signature error echoes the expected signature (real plugin behaviour)
 DUOSHUO_MODE=patched  the error reveals nothing and no signature is accepted
-DUOSHUO_VARIANT       "inactive" (plugin deactivated) or "catchall" (same reply to every request)
+DUOSHUO_VARIANT       "inactive" (plugin deactivated), "reject" (echoes a signature but accepts none) or "catchall" (same reply to every request)
 DUOSHUO_PREFIX        directory WordPress lives under
 """
 import base64
@@ -50,12 +50,12 @@ class Handler(BaseHTTPRequestHandler):
         signature = form.pop("signature", None)
         base = urlencode(sorted(form.items()))
         expected = base64.b64encode(hmac.new(SECRET, base.encode(), hashlib.sha1).digest()).decode()
-        if signature != expected:
+        if signature != expected or VARIANT == "reject":
             message = "Invalid signature."
-            if VULN:
+            if VULN or VARIANT == "reject":
                 message = f"Invalid signature, expect: {expected}. ({base})"
             return self._send(200, {"code": 18, "errorMessage": message})
-        if not VULN:
+        if not VULN or VARIANT == "reject":
             return self._send(200, {"code": 18, "errorMessage": "Invalid signature."})
         self._send(200, {"code": 10, "errorMessage": "Unknown action."})
 
