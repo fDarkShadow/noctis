@@ -27,7 +27,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode(errors="replace"))
-        if self.path != "/wp-admin/admin-ajax.php":
+        if self.path.startswith("/?pl=waic&mod="):
+            # CVE-2026-14526: 1.5.6 reaches the workflow nonce check, 1.5.8 refuses first
+            if self.path != "/?pl=waic&mod=workflow&action=getJSON" or OTHER:
+                self._send(200, "-1" if os.environ.get("MOCK_VARIANT") == "catch-all" else "<title>Home</title>", "text/html")
+            elif VULN or os.environ.get("MOCK_VARIANT") == "catch-all":
+                self._send(200, "-1", "text/html")
+            else:
+                self._send(403, "You have no permissions to view this page", "text/html")
+        elif self.path != "/wp-admin/admin-ajax.php":
             self._send(404, "Not found")
         elif os.environ.get("MOCK_VARIANT") == "static-list" and form.get("action") == ["getListForTbl"]:
             self._send(200, '{"data":[{"id":"1"},{"id":"2"}],"recordsFiltered":2,"recordsTotal":2}', "application/json")
