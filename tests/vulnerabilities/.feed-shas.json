@@ -13797,5 +13797,10 @@
   "fortiauthenticator/CVE-2025-53379.yaml": "7b8b3fc7f08dd9861a556f9c814992668302bcc121481dc6ed172c9ffcb65dfa",
   "tbea-tlogger/CVE-2025-13294.yaml": "1ed8d3b8c2c8c593d219981d1a678078f418a17042e4b57f74918b2be096cd43",
   "wordpress-shuffle-theme/CVE-2025-15637.yaml": "fc1ad9ad72dbf69d8bc76fb0f265c89ae2edb389cb41d7fc6be50af53ccf7375",
-  "wti-camera-control/CVE-2025-70796.yaml": "8aecda9fc925b08ab46fcc2434ac85b13cdb94e5900d9ce517794b35b1ef183f"
+  "wti-camera-control/CVE-2025-70796.yaml": "8aecda9fc925b08ab46fcc2434ac85b13cdb94e5900d9ce517794b35b1ef183f",
+  "azon-dominator/CVE-2024-58402.yaml": "206c8542ed1860d6f5c19004fb67c89bd397384af958272854c44712d2b98403",
+  "huatian-oa8000/CVE-2024-58406.yaml": "554f3ebe44aea92451779b1071333246610a57b09ff3be64c892d4cdb3f4974a",
+  "landray-oa/CVE-2024-58352.yaml": "888e21d7d31ed09d67cfdbcb791b6c013c91afee707057b81ed6d107bc358ed2",
+  "wordpress-buddypress/CVE-2024-11976.yaml": "60d258314d3bab9bf6bde94b9a3b5e871627b0229fb6b637323a3c0c3f476157",
+  "youdatasum-cpas/CVE-2024-58396.yaml": "bd38e74b9f613595f102d5de3356d8016bb1d31bf6201774728e27fbd0fcf190"
 }

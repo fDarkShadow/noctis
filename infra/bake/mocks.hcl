@@ -358,6 +358,7 @@ group "default" {
     "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "axxon-one-mock",
+    "azon-dominator-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "b2evolution-callplugin-mock",
@@ -491,6 +492,7 @@ group "default" {
     "brpc-auth-mock",
     "bscw-mock",
     "btcpay-mock",
+    "buddypress-shortcode-mock",
     "budibase-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
@@ -1750,6 +1752,7 @@ group "default" {
     "httpdx-35006-mock",
     "httpdx-mock",
     "https-cookie-secure-mock",
+    "huatian-oa8000-mock",
     "huawei-hg659-traversal-mock",
     "huawei-ibmc-detect-mock",
     "huawei-vrp-http-detect-mock",
@@ -2246,6 +2249,7 @@ group "default" {
     "lancom-detect-mock",
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
+    "landray-oa-mock",
     "langflow-10561-mock",
     "langflow-120068-mock",
     "langflow-12940-mock",
@@ -5393,6 +5397,7 @@ group "default" {
     "yoco-logs-mock",
     "yonyou-u8-crm-mock",
     "youdatasum-cpas-57529-mock",
+    "youdatasum-cpas-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yt-dlp-web-ui-mock",
@@ -8671,6 +8676,15 @@ target "axxon-one-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "azon-dominator-mock" {
+  name       = "azon-dominator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/azon-dominator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/azon-dominator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aztek-forum-2725-mock" {
   name       = "aztek-forum-2725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9859,6 +9873,15 @@ target "btcpay-mock" {
   context    = "../docker/btcpay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/btcpay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buddypress-shortcode-mock" {
+  name       = "buddypress-shortcode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buddypress-shortcode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buddypress-shortcode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21119,6 +21142,15 @@ target "https-cookie-secure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "huatian-oa8000-mock" {
+  name       = "huatian-oa8000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huatian-oa8000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huatian-oa8000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "huawei-hg659-traversal-mock" {
   name       = "huawei-hg659-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25544,6 +25576,15 @@ target "landesk-management-agent-detect-mock" {
   context    = "../docker/landesk-management-agent-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/landesk-management-agent-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "landray-oa-mock" {
+  name       = "landray-oa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/landray-oa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/landray-oa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53694,6 +53735,15 @@ target "youdatasum-cpas-57529-mock" {
   context    = "../docker/youdatasum-cpas-57529-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/youdatasum-cpas-57529-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "youdatasum-cpas-mock" {
+  name       = "youdatasum-cpas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/youdatasum-cpas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/youdatasum-cpas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
