@@ -21266,6 +21266,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## theserver-mock
 - theserver/CVE-2002-2389
 
+## thesystem-gsoap-labc-mock
+- gsoap/CVE-2019-25355
+- labcollector/CVE-2019-25438
+- thesystem/CVE-2019-25441
+
 ## thin-webserver-detect-mock
 - thin/thin-webserver-detect
 
