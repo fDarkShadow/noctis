@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crawl4AI Docker API mock (CVE-2026-26217, CVE-2026-26216, CVE-2026-56258).
+"""Crawl4AI Docker API mock (CVE-2026-26217, CVE-2026-26216, CVE-2026-56258, CVE-2026-56259).
 
 CRAWL4AI_MODE:
   vuln      /html reads file:// URLs (0.7.8 reply shapes)
@@ -7,10 +7,14 @@ CRAWL4AI_MODE:
   catchall  every /html request answers the passwd page (the absent-file control must suppress the finding)
   token     /crawl/job asks for a token (CVE-2026-56258)
   /crawl    vuln runs the hook arithmetic (0.7.8 error report), patched answers 403, echo returns the request
+  /md       vuln calls the request's base_url (0.8.7); patched ignores it (0.8.8); auth answers 401
 """
+import base64
 import os
 import json
 import re
+import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -43,6 +47,27 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(403, '{"detail":"Hooks are disabled. Set CRAWL4AI_HOOKS_ENABLED=true to enable."}', "application/json")
 
+    def _md(self):
+        body = self._body()
+        if MODE == "auth":
+            return self._send(401, '{"detail":"Not authenticated"}', "application/json")
+        try:
+            req = json.loads(body)
+            url = req["url"]
+        except (ValueError, KeyError, TypeError):
+            return self._send(422, '{"detail":[{"type":"missing","loc":["body","url"]}]}', "application/json")
+        if MODE == "vuln" and req.get("base_url", "").startswith("http://"):
+            try:
+                u = urlsplit(req["base_url"] + "/api/generate")
+                userinfo, _, host = u.netloc.rpartition("@")
+                # As the real client does: a configured key is sent unless the address carries credentials.
+                auth = "Basic " + base64.b64encode(userinfo.encode()).decode() if userinfo else "Bearer mock-llm-key"
+                url_out = urlunsplit((u.scheme, host, u.path, u.query, u.fragment))
+                urllib.request.urlopen(urllib.request.Request(url_out, data=b"{}", headers={"Authorization": auth}), timeout=5)
+            except Exception:
+                pass
+        self._send(200, json.dumps({"url": url, "markdown": "", "success": True}), "application/json")
+
     def _job(self):
         """POST /crawl/job without urls (CVE-2026-56258): 0.8.7 and 0.8.8 validation replies."""
         headers = json.loads(self._body()).get("webhook_config", {}).get("webhook_headers", {})
@@ -61,6 +86,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(422, json.dumps({"detail": errors}, separators=(",", ":")), "application/json")
 
     def do_POST(self):
+        if self.path == "/md":
+            return self._md()
         if self.path == "/crawl/job":
             return self._job()
         if self.path == "/crawl":
@@ -80,7 +107,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, '{"detail":"URL must start with http://, https://, raw:, raw://"}', "application/json")
 
     def do_GET(self):
-        self._send(404, "{}", "application/json")
+        if self.path == "/openapi.json":
+            self._send(200, '{"openapi":"3.1.0","info":{"title":"Crawl4AI API","version":"1.0.0"},"paths":{}}', "application/json")
+        elif self.path == "/health":
+            version = "0.8.7" if MODE in ("vuln", "auth") else "0.8.8"
+            self._send(200, '{"status":"ok","timestamp":1798000000.0,"version":"%s"}' % version, "application/json")
+        else:
+            self._send(404, "{}", "application/json")
 
 
 if __name__ == "__main__":
