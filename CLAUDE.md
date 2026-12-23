@@ -275,6 +275,8 @@ The result stored via `store_as` is an `HttpResult`:
 ```
 resp.status      integer         ← HTTP status code (200, 404, …)
 resp.body        string          ← response body as UTF-8
+                                   text/* or untyped replies: CR CR…LF becomes CRLF, a lone CR
+                                   becomes LF, so line anchors work (crawl bodies too)
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)
@@ -286,7 +288,9 @@ resp.body_md5    string          ← MD5 (lowercase hex) of the RAW body bytes �
 `http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
 over cleartext. The step fails (`on_failure`) when the server does not speak it, there is
 never a silent HTTP/1.1 fallback (the legacy OpenSSL retry is HTTP/1.1 only and is skipped).
-Default `"1.1"`. Header values go out verbatim (e.g. a raw `Range: bytes=0-,0-`); on h2
+Default `"1.1"`. Every request (and the web crawl) sends `User-Agent: noctis` unless the step's
+`headers:` set one — some applications fail without it (phpMyFAQ 3.1+ answers 500), so a mock of
+such a product should too. `tcp_connect` sends exactly what the feed writes. Header values go out verbatim (e.g. a raw `Range: bytes=0-,0-`); on h2
 names are lowercased on the wire.
 
 In `condition:` and `script` code, read a stored result with **dot notation**:
