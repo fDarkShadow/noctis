@@ -219,6 +219,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
 
+## advanced-form-integration-mock
+- advanced-form-integration/CVE-2026-104797
+
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
@@ -3458,6 +3461,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drobopix-detect-mock
 - drobo/drobopix-detect
 
+## dromara-skyeye-mock
+- dromara-skyeye/CVE-2026-107779
+- dromara-skyeye/CVE-2026-107780
+
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
 
@@ -3747,6 +3754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
+
+## enswitch-mock
+- enswitch/CVE-2026-107640
 
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
@@ -4172,6 +4182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flex-io-0647-mock
 - rockwell-flex-io/CVE-2026-0647
+
+## flexnet-lmadmin-mock
+- flexnet-lmadmin/CVE-2026-19572
 
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
@@ -6137,6 +6150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-bricksforge/CVE-2026-85097
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-miniorange-otp-verification/CVE-2026-85984
 - wordpress-ninja-forms-uploads/CVE-2026-81773
@@ -11260,6 +11274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
 
+## joomla-simplemembership-mock
+- joomla-simplemembership/CVE-2026-102782
+
 ## joomla-simplephotogallery-mock
 - joomla/joomla-simplephotogallery-uploadfile-exposure
 
@@ -11796,6 +11813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lm-starmail-mock
 - lm-starmail/CVE-2009-4992
 - lm-starmail/CVE-2009-4993
+
+## lmcache-mock
+- lmcache/CVE-2026-107204
 
 ## lmtp-detect-mock
 - general/lmtp-detect
@@ -14612,6 +14632,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
 
 ## ollama-mock
+- ollama/CVE-2026-103663
 - ollama/CVE-2026-5757
 
 ## ollance-member-login-mock
@@ -15791,6 +15812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
+
+## phpnuxbill-mock
+- phpnuxbill/CVE-2026-108107
 
 ## phportfolio-mock
 - phportfolio/CVE-2008-4348
