@@ -4135,6 +4135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## epractize-showimg-mock
 - epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
 
+## eprolo-mock
+- wordpress-eprolo-dropshipping/CVE-2026-74019
+
 ## epson-printer-detection-mock
 - epson-printer/epson-printer-detection
 
@@ -9681,6 +9684,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-favicon-by-realfavicongenerator/CVE-2022-0471
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-fileorganizer/CVE-2023-3664
+- wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-29439
@@ -9706,6 +9710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2024-3053
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-5192
+- wordpress-forminator/CVE-2026-66583
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
@@ -10242,6 +10247,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-updraftplus/CVE-2023-5982
 - wordpress-use-any-font/CVE-2021-24977
 - wordpress-user-forms/CVE-2026-115234
+- wordpress-user-registration-pro/CVE-2026-74001
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-vavo-core/CVE-2026-28570

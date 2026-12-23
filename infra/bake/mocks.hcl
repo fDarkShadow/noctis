@@ -1166,6 +1166,7 @@ group "default" {
     "epmd-detect-mock",
     "epmm-mock",
     "epractize-showimg-mock",
+    "eprolo-mock",
     "epson-printer-detection-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
@@ -15428,6 +15429,15 @@ target "epractize-showimg-mock" {
   context    = "../docker/epractize-showimg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epractize-showimg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eprolo-mock" {
+  name       = "eprolo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eprolo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eprolo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
