@@ -20587,9 +20587,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
 
-## wordpress-image-viewer-mock
-- wordpress-image-viewer/CVE-2026-1294
-
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
@@ -21082,6 +21079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
+
+## wp-image-viewer-mock
+- wordpress-image-viewer/CVE-2026-1294
 
 ## wp-import-csv-mock
 - wordpress-import-csv/wordpress-import-csv-fichier-traversal

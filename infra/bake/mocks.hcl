@@ -4361,7 +4361,6 @@ group "default" {
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
-    "wordpress-image-viewer-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -4503,6 +4502,7 @@ group "default" {
     "wp-hide-my-wp-lite-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
+    "wp-image-viewer-mock",
     "wp-import-csv-mock",
     "wp-instant-appointment-mock",
     "wp-instasqueeze-9176-mock",
@@ -43737,15 +43737,6 @@ target "wordpress-image-export-download-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-image-viewer-mock" {
-  name       = "wordpress-image-viewer-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-image-viewer-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-image-viewer-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-inline-gallery-browser-do-xss-mock" {
   name       = "wordpress-inline-gallery-browser-do-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45012,6 +45003,15 @@ target "wp-html5avmanager-upload-mock" {
   context    = "../docker/wp-html5avmanager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-html5avmanager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-image-viewer-mock" {
+  name       = "wp-image-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-image-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-image-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
