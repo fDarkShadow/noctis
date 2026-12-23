@@ -209,6 +209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admentor-mock
 - admentor/CVE-2002-0308
 
+## admidio-82655-mock
+- admidio/CVE-2026-82655
+
 ## admidio-htaccess-mock
 - admidio/CVE-2026-34381
 
@@ -970,6 +973,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-40911
 - avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
+- avideo/CVE-2026-84187
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
 - avideo/CVE-2026-85155
@@ -2938,6 +2942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cudy-mock
+- cudy/CVE-2026-71960
+
 ## cultbooking-detect-mock
 - cultbooking/cultbooking-detect
 
@@ -4181,6 +4188,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## epson-printer-detection-mock
 - epson-printer/epson-printer-detection
 
+## erlang-inets-mock
+- erlang-inets/CVE-2026-66835
+- erlang-inets/CVE-2026-73270
+
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
 
@@ -4643,6 +4654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
+
+## formie-mock
+- formie/CVE-2026-52889
 
 ## formmail-mock
 - formmail/CVE-2009-1776
@@ -5615,6 +5629,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-crowd/CVE-2022-26136
 - atlassian-crowd/CVE-2022-26137
 - atlassian-crowd/CVE-2022-43782
+- atlassian-crowd/CVE-2026-21582
 - atlassian-crowd/CVE-2026-21589
 - atlassian-fisheye-crucible/CVE-2017-14587
 - atlassian-fisheye-crucible/CVE-2017-14588
@@ -12278,6 +12293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
 
+## keep-backup-daily-75133-mock
+- wordpress-keep-backup-daily/CVE-2026-75133
+
 ## kemal-range-mock
 - kemal/CVE-2026-151760
 
@@ -13509,6 +13527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minio-mock
 - minio/CVE-2023-28432
+
+## miniorange-78074-mock
+- joomla-miniorange/CVE-2026-78074
 
 ## minishare-mock
 - minishare/CVE-2004-2271
@@ -17872,6 +17893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## repomix-web-mock
 - repomix/CVE-2026-59703
 
+## reportico-52608-mock
+- reportico/CVE-2026-52608
+
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
 
@@ -18384,6 +18408,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-0542
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
+- servicenow/CVE-2026-74820
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
@@ -18469,6 +18494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271
+
+## shinobi-82448-mock
+- shinobi/CVE-2026-82448
 
 ## shopplus-mock
 - shopplus/CVE-2001-0992
@@ -19189,6 +19217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sths-mock
 - sths/CVE-2012-1217
+
+## stigmem-mock
+- stigmem/CVE-2026-76243
 
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
@@ -20895,6 +20926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webp-server-go-53779-mock
 - webp-server-go/CVE-2026-53779
 
+## webpack-dev-middleware-mock
+- webpack-dev-middleware/CVE-2026-76844
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
@@ -21439,6 +21473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bookly-mock
 - wordpress-bookly/CVE-2026-13395
 
+## wordpress-broken-link-checker-18937-mock
+- wordpress-broken-link-checker/CVE-2026-18937
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
@@ -21454,6 +21491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
+
+## wordpress-charitable-73994-mock
+- wordpress-charitable/CVE-2026-73994
 
 ## wordpress-click-n-chat-mock
 - wordpress-click-n-chat/CVE-2026-92997
@@ -21619,6 +21659,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliate-pro/CVE-2026-32558
 - wordpress-tonda-core/CVE-2026-28152
 - wordpress-tonda/CVE-2026-28151
+- wordpress-wpcafe-pro/CVE-2026-66585
 - wordpress-wpcafe-pro/CVE-2026-66587
 
 ## wordpress-lot157-mock
@@ -21671,6 +21712,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-journalist-ai/CVE-2026-66469
 - wordpress-nokri-theme/CVE-2026-66691
 - wordpress-storegrowth-sales-booster/CVE-2026-66466
+
+## wordpress-lot433-mock
+- wordpress-digits/CVE-2026-28165
+- wordpress-freightco-theme/CVE-2026-66650
+- wordpress-jawn-theme/CVE-2026-66648
 
 ## wordpress-lot434-mock
 - wordpress-the-events-calendar/CVE-2026-78265
@@ -21764,6 +21810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pods-ajax-mock
 - wordpress-pods/CVE-2026-19598
+
+## wordpress-popup-by-supsystic-73381-mock
+- wordpress-popup-by-supsystic/CVE-2026-73381
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
@@ -22527,6 +22576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
 
+## wp-stitch-express-mock
+- wp-stitch-express/CVE-2026-73394
+
 ## wp-support-plus-mock
 - wp-support-plus/CVE-2026-11590
 
@@ -22961,6 +23013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## youtrack-mock
 - youtrack/CVE-2026-86478
 
+## yu-ai-code-mother-mock
+- yu-ai-code-mother/CVE-2026-75337
+
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
 
@@ -23152,6 +23207,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-zoo/CVE-2026-74803
 - joomla-zoo/CVE-2026-74804
 - wp-nikstore-core/CVE-2026-73388
+- wp-total-donations/CVE-2026-73390
 - wp-total-donations/CVE-2026-73391
 
 ## zookeeper-mock
