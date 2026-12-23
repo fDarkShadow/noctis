@@ -3546,6 +3546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dki-omega-5000-mock
 - dki-omega-5000/CVE-2026-76636
 
+## dki-omega-76638-mock
+- dki-omega-5000/CVE-2026-76638
+
 ## dl-stats-mock
 - dl-stats/CVE-2010-1497
 - dl-stats/CVE-2010-1498
@@ -23958,6 +23961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## youtrack-mock
 - youtrack/CVE-2026-86478
+
+## yt-dlp-web-ui-mock
+- yt-dlp-web-ui/CVE-2026-147524
 
 ## yu-ai-code-mother-mock
 - yu-ai-code-mother/CVE-2026-75337
