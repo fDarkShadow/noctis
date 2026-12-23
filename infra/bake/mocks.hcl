@@ -4700,6 +4700,7 @@ group "default" {
     "wordpress-advanced-301-redirect-mock",
     "wordpress-ajax-category-dropdown-mock",
     "wordpress-alipay-4514-mock",
+    "wordpress-amelia-116751-mock",
     "wordpress-annonces-mock",
     "wordpress-asset-manager-52326-mock",
     "wordpress-author-enum-mock",
@@ -4739,6 +4740,7 @@ group "default" {
     "wordpress-express-checkout-mock",
     "wordpress-ezoic-mock",
     "wordpress-fbpromotions-4528-mock",
+    "wordpress-fiber-admin-mock",
     "wordpress-filedownload-mock",
     "wordpress-formidable-charts-mock",
     "wordpress-foxypress-mock",
@@ -4809,6 +4811,7 @@ group "default" {
     "wordpress-pods-ajax-mock",
     "wordpress-popup-by-supsystic-73381-mock",
     "wordpress-premium-2026-mock",
+    "wordpress-printcart-19803-mock",
     "wordpress-printcart-9725-mock",
     "wordpress-product-designer-mock",
     "wordpress-qode-themes-poi-mock",
@@ -4861,6 +4864,7 @@ group "default" {
     "wordpress-wp-members-mock",
     "wordpress-wpc-product-options-mock",
     "wordpress-wpformify-mock",
+    "wordpress-wpforo-119155-mock",
     "wordpress-wpforo-5097-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
@@ -47253,6 +47257,15 @@ target "wordpress-alipay-4514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-amelia-116751-mock" {
+  name       = "wordpress-amelia-116751-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-amelia-116751-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-amelia-116751-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-annonces-mock" {
   name       = "wordpress-annonces-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47601,6 +47614,15 @@ target "wordpress-fbpromotions-4528-mock" {
   context    = "../docker/wordpress-fbpromotions-4528-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-fbpromotions-4528-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-fiber-admin-mock" {
+  name       = "wordpress-fiber-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-fiber-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-fiber-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48234,6 +48256,15 @@ target "wordpress-premium-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-printcart-19803-mock" {
+  name       = "wordpress-printcart-19803-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-printcart-19803-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-printcart-19803-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-printcart-9725-mock" {
   name       = "wordpress-printcart-9725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48699,6 +48730,15 @@ target "wordpress-wpformify-mock" {
   context    = "../docker/wordpress-wpformify-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpformify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpforo-119155-mock" {
+  name       = "wordpress-wpforo-119155-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpforo-119155-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpforo-119155-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

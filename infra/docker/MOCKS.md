@@ -16261,6 +16261,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - forgerock-openam/CVE-2026-33439
 
 ## openam-62379-mock
+- forgerock-openam/CVE-2026-123550
 - forgerock-openam/CVE-2026-62263
 - forgerock-openam/CVE-2026-62379
 
@@ -22015,6 +22016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-amelia-116751-mock
+- wordpress-amelia/CVE-2026-116751
+
 ## wordpress-annonces-mock
 - wordpress-annonces/wordpress-annonces-uploadphoto-lfi
 
@@ -22135,6 +22139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
+
+## wordpress-fiber-admin-mock
+- wordpress-fiber-admin/CVE-2026-121491
 
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
@@ -22429,6 +22436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
 
+## wordpress-printcart-19803-mock
+- wordpress-printcart/CVE-2026-19803
+
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
 
@@ -22627,6 +22637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpformify-mock
 - wordpress-wpformify/CVE-2026-6627
+
+## wordpress-wpforo-119155-mock
+- wordpress-wpforo/CVE-2026-119155
 
 ## wordpress-wpforo-5097-mock
 - wordpress-wpforo/CVE-2026-5097
