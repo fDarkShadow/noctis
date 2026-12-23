@@ -70,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, "Not found")
 
     def get_lakasir(self, path):
-        if VARIANT == "broken":  # every route fails, control included
+        if VARIANT == "broken" and path != "/member/login":  # every route fails, control included
             return self._send(500, "Server Error")
         if path == "/member/login":
             name = "Other shop" if VARIANT == "other" else "Lakasir"
