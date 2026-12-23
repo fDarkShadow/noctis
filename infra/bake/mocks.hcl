@@ -1093,6 +1093,7 @@ group "default" {
     "drobo-mysql-mock",
     "drobo-nasd-mock",
     "drobopix-detect-mock",
+    "dromara-skyeye-107781-mock",
     "dromara-skyeye-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
@@ -1772,6 +1773,7 @@ group "default" {
     "inim-smartlan-detect-mock",
     "inim-smartlan-mock",
     "inim-smartlan-telnet-mock",
+    "innbox-mock",
     "innoedit-mock",
     "inserter-cgi-mock",
     "instantforum-9468-mock",
@@ -14937,6 +14939,15 @@ target "drobopix-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dromara-skyeye-107781-mock" {
+  name       = "dromara-skyeye-107781-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dromara-skyeye-107781-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dromara-skyeye-107781-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dromara-skyeye-mock" {
   name       = "dromara-skyeye-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21000,6 +21011,15 @@ target "inim-smartlan-telnet-mock" {
   context    = "../docker/inim-smartlan-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/inim-smartlan-telnet-mock:${variant}"]
+}
+
+target "innbox-mock" {
+  name       = "innbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/innbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/innbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "innoedit-mock" {

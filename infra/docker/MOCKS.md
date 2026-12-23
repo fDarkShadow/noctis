@@ -3923,6 +3923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drobopix-detect-mock
 - drobo/drobopix-detect
 
+## dromara-skyeye-107781-mock
+- dromara-skyeye/CVE-2026-107781
+
 ## dromara-skyeye-mock
 - dromara-skyeye/CVE-2026-107779
 - dromara-skyeye/CVE-2026-107780
@@ -11459,6 +11462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## inim-smartlan-telnet-mock
 - inim-smartlan/inim-smartlan-telnet-hardcoded-credentials
+
+## innbox-mock
+- iskratel-innbox/CVE-2026-105110
 
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
