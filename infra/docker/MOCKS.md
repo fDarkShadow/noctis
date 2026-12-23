@@ -2720,6 +2720,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
 
+## cmssite-mock
+- cmssite/CVE-2019-25674
+- cmssite/CVE-2019-25697
+
 ## cmssw-ecal-conddb-mock
 - cmssw/CVE-2026-157271
 - cmssw/CVE-2026-157272
@@ -4366,6 +4370,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edirectory-dhost-detect-mock
 - novell-edirectory/edirectory-dhost-detect
+
+## edirectory-mock
+- edirectory/CVE-2019-25675
 
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868

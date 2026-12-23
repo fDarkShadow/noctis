@@ -728,6 +728,7 @@ group "default" {
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
+    "cmssite-mock",
     "cmssw-ecal-conddb-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -1223,6 +1224,7 @@ group "default" {
     "edimax-function-script-mock",
     "edimax-router-mock",
     "edirectory-dhost-detect-mock",
+    "edirectory-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
@@ -12087,6 +12089,15 @@ target "cmsqlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cmssite-mock" {
+  name       = "cmssite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmssite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmssite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmssw-ecal-conddb-mock" {
   name       = "cmssw-ecal-conddb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16513,6 +16524,15 @@ target "edirectory-dhost-detect-mock" {
   context    = "../docker/edirectory-dhost-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edirectory-dhost-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edirectory-mock" {
+  name       = "edirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edirectory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
