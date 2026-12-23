@@ -17851,6 +17851,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-17082-mock
 - php/CVE-2018-17082
 
+## php-2018-sqli-mock
+- alive-parish/CVE-2018-25176
+- oop-cms-blog/CVE-2018-25199
+- silurus/CVE-2018-25182
+- tina4-stack/CVE-2018-25187
+- webiness-inventory/CVE-2018-25188
+
 ## php-address-book-2903-mock
 - php-address-book/CVE-2012-2903
 

@@ -3356,6 +3356,7 @@ group "default" {
     "photosmash-action-xss-mock",
     "photoview-mock",
     "php-17082-mock",
+    "php-2018-sqli-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-apc-info-mock",
@@ -35556,6 +35557,15 @@ target "php-17082-mock" {
   context    = "../docker/php-17082-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-17082-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-2018-sqli-mock" {
+  name       = "php-2018-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-2018-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-2018-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
