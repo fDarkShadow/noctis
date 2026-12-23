@@ -660,6 +660,7 @@ group "default" {
     "clansphere-100010-mock",
     "claroline-mock",
     "clearbudget-mock",
+    "clearpass-snmp-mock",
     "clearsite-mock",
     "clearswift-mimesweeper-mock",
     "cleartext-login-mock",
@@ -11092,6 +11093,14 @@ target "clearbudget-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clearbudget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clearpass-snmp-mock" {
+  name       = "clearpass-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearpass-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearpass-snmp-mock:${variant}"]
 }
 
 target "clearsite-mock" {
