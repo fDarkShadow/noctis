@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""SENAITE JSON API (CVE-2026-54569): vuln, patched (401 on update), echo (reflects the request)."""
+"""SENAITE JSON API (CVE-2026-54569): vuln, patched (401 on update), echo (reflects the request),
+vuln500 (plone.jsonapi.core 0.8 answers the TypeError with HTTP 500)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -41,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
             value = form.get("RejectionReasons", [""])[0]
             if (form.get("obj_uid") == ["4e803ec55f1e43bca86fe579e54ace61"]
                     and value == "type('NOCTIS%d' % (1337*7331),(),{})()"):
-                self._send(200, '{"_runtime": 0.0023, "message": "\'NOCTIS%d\' object is not iterable", '
+                self._send(500 if MODE == "vuln500" else 200, '{"_runtime": 0.0023, "message": "\'NOCTIS%d\' object is not iterable", '
                                 '"success": false}' % (1337 * 7331), "application/json")
             else:
                 self._send(200, '{"success": false, "error": true}', "application/json")

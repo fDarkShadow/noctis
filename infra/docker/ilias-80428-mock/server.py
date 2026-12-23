@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ILIAS shib_logout.php (CVE-2026-80428): vuln (10.9), footerless (10.9 without version),
-broken (11.2, handler aborts), patched (10.10), other (a Shibboleth app that is not ILIAS)."""
+broken (11.2, handler aborts), patched (10.10), old (8.23, no back-channel handler), other (a Shibboleth app that is not ILIAS)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        version = {"vuln": "10.9 2026-07-07", "broken": "11.2 2026-07-07"}.get(MODE, "10.10 2026-08-11")
+        version = {"vuln": "10.9 2026-07-07", "broken": "11.2 2026-07-07", "old": "8.23 2025-01-01"}.get(MODE, "10.10 2026-08-11")
         wsdl = ('<?xml version ="1.0" encoding ="UTF-8" ?>\n<definitions name="LogoutNotification" '
                 'targetNamespace="urn:mace:shibboleth:2.0:sp:notify">\n'
                 '<service name="LogoutNotificationService"></service>\n</definitions>')
@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
             footer = "" if MODE in ("footerless", "other") else "powered by ILIAS (v%s)" % version
             self._send(200, "<html><head><title>%s</title></head><body><footer>%s</footer></body></html>" % (title, footer))
         elif path == "/shib_logout.php":
-            if MODE == "patched":
+            if MODE in ("patched", "old"):
                 self._send(302, headers={"Location": "/login.php"})
             elif MODE == "broken":
                 self._send(500, "Whoops, looks like something went wrong.")
