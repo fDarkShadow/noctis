@@ -6924,7 +6924,7 @@
   "netart-car-portal/CVE-2010-3418.yaml": "777541117b7de2ccf9614d5944bc0c610b81dc4e0f7baa117e141c8e7a0149ea",
   "netart-car-portal/login-sqli.yaml": "6ff2874e028af8c94e3d737a7e2a9c5e3dfc1672803512a911811d1f86e96776",
   "netartmedia-car-dealer/CVE-2019-25534.yaml": "d85c0940d8278e09a8bee9485c237dbb6579624f8a60785826ac1882ac6f0f04",
-  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "c6a8db695843588b81ec4fee764ebe89eed8a3c98b5460be0e54e89f0b575de3",
+  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "9eee1e7ca0f6f5809add050e2b74df8195ac94b6803c4b927bc1054ee765da6b",
   "netartmedia-real-estate-agency/CVE-2019-25536.yaml": "40d84acde9279b6388a877b1ac73a4845447c712df55240bf8902fadf072ef5b",
   "netartmedia-real-estate-portal/CVE-2019-25542.yaml": "d63d7f02bfcf4975a5ec90457c5bbcab64980638d158665ec6cb62828cb1d4b7",
   "netartmedia-real-estate-portal/CVE-2019-25543.yaml": "5440765c85025f03d0073d9c4fe19c18620eec6b080cdc0d3d549196bcf3dd24",
