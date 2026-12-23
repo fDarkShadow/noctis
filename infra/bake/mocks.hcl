@@ -275,6 +275,7 @@ group "default" {
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
+    "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
     "automad-mock",
@@ -1944,6 +1945,7 @@ group "default" {
     "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-agent-147675-mock",
     "kerberos-agent-mock",
     "kerberos-detect-mock",
     "kerberos-tcp-detect-mock",
@@ -2205,6 +2207,7 @@ group "default" {
     "marmite-mock",
     "masa-cms-mock",
     "master-ip-camera-detect-mock",
+    "material-dashboard-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
@@ -2830,6 +2833,7 @@ group "default" {
     "pages-pro-mock",
     "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
+    "palmr-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -3617,6 +3621,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-72708-mock",
+    "spip-acs-mock",
     "spip-mock",
     "spip-plugins-mock",
     "splunk-5198-mock",
@@ -4568,6 +4573,7 @@ group "default" {
     "wp-w3tc-9282-mock",
     "wp-webengage-4574-mock",
     "wp-wpml-mock",
+    "wp-yeepdf-2026-mock",
     "wp-zingiri-6506-mock",
     "wp-zingiri-initinc-mock",
     "wpad-mock",
@@ -4673,6 +4679,7 @@ group "default" {
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-mock",
+    "yishaadmin-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yusasp-asset-manager-mock",
@@ -7199,6 +7206,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "authorizer-mock" {
+  name       = "authorizer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/authorizer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/authorizer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22119,6 +22135,15 @@ target "kentico-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kerberos-agent-147675-mock" {
+  name       = "kerberos-agent-147675-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-agent-147675-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-agent-147675-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kerberos-agent-mock" {
   name       = "kerberos-agent-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24445,6 +24470,15 @@ target "master-ip-camera-detect-mock" {
   context    = "../docker/master-ip-camera-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/master-ip-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "material-dashboard-mock" {
+  name       = "material-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/material-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/material-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30026,6 +30060,15 @@ target "paid-memberships-pro-mock" {
   context    = "../docker/paid-memberships-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paid-memberships-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "palmr-mock" {
+  name       = "palmr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/palmr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/palmr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37040,6 +37083,15 @@ target "spip-72708-mock" {
   context    = "../docker/spip-72708-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-72708-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-acs-mock" {
+  name       = "spip-acs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-acs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-acs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45569,6 +45621,15 @@ target "wp-wpml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-yeepdf-2026-mock" {
+  name       = "wp-yeepdf-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-yeepdf-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-yeepdf-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-zingiri-6506-mock" {
   name       = "wp-zingiri-6506-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46505,6 +46566,15 @@ target "yii2-mock" {
   context    = "../docker/yii2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yii2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yishaadmin-mock" {
+  name       = "yishaadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yishaadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yishaadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
