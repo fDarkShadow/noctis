@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version files of commercial WordPress themes and plugins (static pages only).
 
-WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl | cleantalk | golo | gf-bookings | betterdocs-pro
+WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl | cleantalk | golo | gf-bookings | betterdocs-pro | betterdocs-pro-lfi | moderno
 WPPREM_MODE:    vuln | patched
 WPPREM_VARIANT: "" | bom (old cleantalk header) | other (same paths, another product) | assets (no readme) | changelog (no readme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -21,13 +21,16 @@ VERSIONS = {"malmo": ("2.2", "2.3"), "mrseo": ("2.0", "2.1"), "hitek": ("1.8.2",
             "perfmatters": ("2.6.4", "2.6.5"), "nf-uploads": ("3.3.29", "3.3.30"), "pearl": ("3.4.10", "3.4.11"),
             "idpay": ("2.2.5", "2.2.6"), "ppv": ("7.3.23", "7.3.24"),
             "cleantalk": ("2.184", "2.185"), "golo": ("1.7.4", "1.7.5"),
-            "gf-bookings": ("2.5.9", "2.6"), "betterdocs-pro": ("3.7.0", "3.7.1")}
+            "gf-bookings": ("2.5.9", "2.6"), "betterdocs-pro": ("3.7.0", "3.7.1"),
+            "betterdocs-pro-lfi": ("3.8.0", "3.8.1"), "moderno": ("1.42", "1.43")}
 # paid plugins read from readme.txt, else from their asset version: slug, readme title, asset path
 ASSET_PLUGINS = {"gf-bookings": ("gf-bookings-premium", "Gravity Bookings", "assets/js/booking.js"),
-                 "betterdocs-pro": ("betterdocs-pro", "BetterDocs Pro", "assets/public/js/betterdocs-pro.js")}
+                 "betterdocs-pro": ("betterdocs-pro", "BetterDocs Pro", "assets/public/js/betterdocs-pro.js"),
+                 "betterdocs-pro-lfi": ("betterdocs-pro", "BetterDocs Pro", "assets/public/js/betterdocs-pro.js")}
 READMES = {"idpay": ("woo-idpay-gateway", "IDPay Payment Gateway for Woocommerce"),
            "ppv": ("ppv-live-webcams", "Paid Videochat Turnkey Site &#8211; HTML5 PPV Live Webcams")}
-THEMES = {"malmo": ("malmo", "Malmö"), "mrseo": ("mrseo", "Mr. SEO"), "hitek": ("xts-hitek", "Hitek")}
+THEMES = {"malmo": ("malmo", "Malmö"), "mrseo": ("mrseo", "Mr. SEO"), "hitek": ("xts-hitek", "Hitek"),
+          "moderno": ("moderno", "Moderno")}
 VERSION = VERSIONS[PRODUCT][0 if VULN else 1]
 
 
