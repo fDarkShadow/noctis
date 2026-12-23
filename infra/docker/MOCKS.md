@@ -862,6 +862,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
 - avideo/CVE-2026-33485
+- avideo/CVE-2026-59808
 - avideo/CVE-2026-72748
 
 ## avigilon-camera-default-mock
@@ -3930,6 +3931,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
+
+## fabrik-472-mock
+- joomla-fabrik/CVE-2026-76571
+- joomla-fabrik/CVE-2026-76597
+- joomla-fabrik/CVE-2026-76602
+- joomla-fabrik/CVE-2026-76604
 
 ## facilcms-albums-mock
 - facilcms/facilcms-modules-albums-id-sqli
