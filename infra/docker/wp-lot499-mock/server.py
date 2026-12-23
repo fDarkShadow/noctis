@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Lot 499 WordPress mock. LOT499_APP = eroom | dtx | dk | cleanskin | tonda. vuln / patched via LOT499_MODE.
-# LOT499_VARIANT: nomeeting, nopage (version fallback), otherauthor, nomember, echo.
+# LOT499_VARIANT: nomeeting, nopage (version fallback), otherauthor, nomember, echo,
+# largehead (the marker sits after 40 KiB of CSS), subdir (WordPress under /blog).
 import base64
 import json
 import os
@@ -33,22 +34,32 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        pad = "<style>%s</style>" % ("a{}" * 14000) if VARIANT == "largehead" else ""
+        if VARIANT == "subdir":
+            if path == "/":
+                self._send(200, '<html><body><link href="/blog/wp-includes/css/a.css"><a href="/blog/stm-zoom/weekly/">Weekly</a></body></html>')
+                return
+            if not path.startswith("/blog/"):
+                self._send(404, "Not found")
+                return
+            path = path[len("/blog"):]
         if VARIANT == "echo":
             self._send(200, "<html>" + self.path + "</html>")
         elif APP == "eroom" and path == "/wp-content/plugins/eroom-zoom-meetings-webinar/readme.txt":
             self._send(200, "=== eRoom - Webinar & Meeting Plugin ===\nStable tag: %s\n" % ("1.7.1" if VULN else "1.7.2"), "text/plain")
         elif APP == "eroom" and path == "/":
-            self._send(200, '<html><body><a href="/stm-zoom/weekly/">Weekly</a></body></html>')
-        elif APP == "eroom" and path == "/stm-zoom/weekly/":
-            self._send(200, '<html><body class="single single-stm-zoom postid-412">meeting</body></html>')
+            self._send(200, '<html><body><link href="/wp-content/a.css"><a href="/live/weekly/">Weekly</a></body></html>')
+        elif APP == "eroom" and path in ("/live/weekly/", "/stm-zoom/weekly/"):
+            self._send(200, '<html><head><link href="%s/wp-content/a.css">%s</head><body class="single single-stm-zoom postid-412">meeting</body></html>'
+                       % ("/blog" if VARIANT == "subdir" else "", pad))
         elif APP == "dtx" and path == "/wp-content/plugins/contact-form-7-dynamic-text-extension/readme.txt":
             self._send(200, "=== DTX - Dynamic Text Extension for Contact Form 7 ===\nStable tag: %s\n" % ("5.0.7" if VULN else "5.0.8"), "text/plain")
         elif APP == "dtx" and path == "/":
             self._send(200, '<html><body><a href="/form/">Form</a></body></html>')
         elif APP == "dtx" and path == "/form/" and VARIANT != "nopage":
             host = self.headers.get("Host", "x")
-            self._send(200, '<html><body><div class="wpcf7"><input class="dtx-pageload"></div><script>var dtx_obj = '
-                       '{"ajax_url":"http:\\/\\/%s\\/wp-admin\\/admin-ajax.php","n":"0a1b2c3d4e"};</script></body></html>' % host)
+            self._send(200, '<html><head><link href="/wp-content/a.css">%s</head><body><div class="wpcf7"><input class="dtx-pageload"></div><script>var dtx_obj = '
+                       '{"ajax_url":"http:\\/\\/%s\\/wp-admin\\/admin-ajax.php","n":"0a1b2c3d4e"};</script></body></html>' % (pad, host))
         elif APP == "dk" and path == "/wp-content/themes/dk/style.css":
             author = "Dhimas Kirana" if VARIANT == "otherauthor" else "ThemeGoods"
             self._style("DK", author, "3.2.1" if VULN else "3.2.2")
@@ -64,6 +75,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         data = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)).decode()
+        if VARIANT == "subdir":
+            if not self.path.startswith("/blog/"):
+                self._send(404, "Not found")
+                return
+            self.path = self.path[len("/blog"):]
         if APP == "eroom" and self.path.endswith("action=stm_zoom_meeting_sign"):
             req = json.loads(data)
             if VARIANT == "nomeeting" or req.get("postId") != 412:
