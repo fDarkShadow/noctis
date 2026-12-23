@@ -3182,6 +3182,7 @@ group "default" {
     "realty-web-base-mock",
     "redatam-detect-mock",
     "redatam-rpwebutilities-traversal-mock",
+    "redaxo-history-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
@@ -3601,6 +3602,7 @@ group "default" {
     "sun-directory-server-detect-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
+    "sunhillo-sureline-mock",
     "sunny-webbox-detect-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
@@ -3867,6 +3869,7 @@ group "default" {
     "ultraseek-mock",
     "ultravnc-dsm-mock",
     "ultravnc-repeater-mock",
+    "umbraco-mock",
     "ungallery-source-pic-lfi-mock",
     "ungallery-source-zip-lfi-mock",
     "unifi-mock",
@@ -33042,6 +33045,15 @@ target "redatam-rpwebutilities-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redaxo-history-mock" {
+  name       = "redaxo-history-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redaxo-history-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redaxo-history-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redaxscript-language-lfi-mock" {
   name       = "redaxscript-language-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36775,6 +36787,15 @@ target "sunftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sunhillo-sureline-mock" {
+  name       = "sunhillo-sureline-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunhillo-sureline-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunhillo-sureline-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sunny-webbox-detect-mock" {
   name       = "sunny-webbox-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39151,6 +39172,15 @@ target "ultravnc-repeater-mock" {
   context    = "../docker/ultravnc-repeater-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ultravnc-repeater-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "umbraco-mock" {
+  name       = "umbraco-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/umbraco-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/umbraco-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

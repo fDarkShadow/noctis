@@ -16663,6 +16663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## redatam-rpwebutilities-traversal-mock
 - redatam/redatam-rpwebutilities-traversal
 
+## redaxo-history-mock
+- redaxo/CVE-2026-117532
+
 ## redaxscript-language-lfi-mock
 - redaxscript/redaxscript-language-lfi
 
@@ -18037,6 +18040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sunftp/CVE-2000-0856
 - sunftp/CVE-2001-0283
 
+## sunhillo-sureline-mock
+- sunhillo-sureline/CVE-2026-112350
+
 ## sunny-webbox-detect-mock
 - sunny-webbox/sunny-webbox-detect
 
@@ -18864,6 +18870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ultravnc-repeater-mock
 - ultravnc/CVE-2026-7840
 
+## umbraco-mock
+- umbraco/CVE-2026-117553
+
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
 
@@ -19276,6 +19285,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watchguard-ike-mock
 - watchguard-firebox/CVE-2026-1498
+- watchguard-firebox/CVE-2026-93865
 
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
