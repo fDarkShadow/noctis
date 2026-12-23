@@ -459,6 +459,7 @@ group "default" {
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
     "capgo-mock",
+    "care-everywhere-gateway-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -8508,6 +8509,15 @@ target "capgo-mock" {
   context    = "../docker/capgo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "care-everywhere-gateway-mock" {
+  name       = "care-everywhere-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/care-everywhere-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/care-everywhere-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
