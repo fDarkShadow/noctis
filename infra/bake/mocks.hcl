@@ -1627,6 +1627,7 @@ group "default" {
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
     "ibm-isim-detect-mock",
+    "ibm-qradar-10025-mock",
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
@@ -19482,6 +19483,15 @@ target "ibm-isim-detect-mock" {
   context    = "../docker/ibm-isim-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-isim-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-qradar-10025-mock" {
+  name       = "ibm-qradar-10025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-qradar-10025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-qradar-10025-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
