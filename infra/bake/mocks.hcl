@@ -2104,6 +2104,7 @@ group "default" {
     "loxone-detect-mock",
     "loytec-lweb802-mock",
     "ltl-freight-quotes-mock",
+    "lucee-admincfc-mock",
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
@@ -2653,6 +2654,7 @@ group "default" {
     "opencatalogue-mock",
     "openchamber-mock",
     "opencimetiere-mock",
+    "opencode-mock",
     "opencode-studio-mock",
     "opendocman-mock",
     "openemr-0991-mock",
@@ -4113,6 +4115,7 @@ group "default" {
     "webedition-openbrowser-xss-mock",
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
+    "weberpmesv2-api-mock",
     "webfileexplorer-mock",
     "webgrind-index-xss-mock",
     "webgrind-mock",
@@ -4379,6 +4382,7 @@ group "default" {
     "wordpress-xili-language-lang-xss-mock",
     "wordpress-zella-theme-mock",
     "wordpress-zingiri-tickets-mock",
+    "workadventure-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wowza-engine-manager-web-detect-mock",
@@ -23504,6 +23508,15 @@ target "ltl-freight-quotes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lucee-admincfc-mock" {
+  name       = "lucee-admincfc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lucee-admincfc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lucee-admincfc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lucee-http-detect-mock" {
   name       = "lucee-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28403,6 +28416,15 @@ target "opencimetiere-mock" {
   context    = "../docker/opencimetiere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencimetiere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencode-mock" {
+  name       = "opencode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41442,6 +41464,15 @@ target "weberp-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weberpmesv2-api-mock" {
+  name       = "weberpmesv2-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberpmesv2-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberpmesv2-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webfileexplorer-mock" {
   name       = "webfileexplorer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43829,6 +43860,15 @@ target "wordpress-zingiri-tickets-mock" {
   context    = "../docker/wordpress-zingiri-tickets-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-zingiri-tickets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "workadventure-mock" {
+  name       = "workadventure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/workadventure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/workadventure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
