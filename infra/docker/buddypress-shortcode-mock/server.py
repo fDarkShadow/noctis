@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """BuddyPress bp-message cookie (CVE-2024-11976). BP_MODE: vuln (14.3.3), plain (14.3.3 without
-permalinks), nonotice (14.3.3, activity directory off), patched (14.3.4) or echo (a page that
+permalinks), legacy (14.3.3 on a theme without HTML5 captions), nonotice (14.3.3, activity directory off), patched (14.3.4) or echo (a page that
 reflects the cookie as sent)."""
 import os
 import re
@@ -39,6 +39,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         notice = ""
         found = re.fullmatch(r'\[caption width="99" caption="(\w+)"\]x\[/caption\]', cookie)
+        if MODE == "legacy" and found:
+            notice = f'<div style="width: 109px" class="wp-caption alignnone">x<p class="wp-caption-text">{found.group(1)}</p></div>'
         if MODE in ("vuln", "plain") and found:
             notice = ('<aside class="bp-template-notice error"><figure style="width: 99px" class="wp-caption alignnone">x'
                       f'<figcaption class="wp-caption-text">{found.group(1)}</figcaption></figure></aside>')

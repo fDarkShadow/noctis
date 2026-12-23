@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Azon Dominator fetch_products.php (CVE-2024-58402). AZON_MODE: vuln (the condition reaches the
-query), patched (cid cast to an integer) or echo (a page that reflects the body and always lists)."""
+query), category2 (only category 2 has products), error500 (vulnerable and
+answering 500), patched (cid cast to an integer) or echo (a page that reflects the body and always lists)."""
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,11 +34,13 @@ class Handler(BaseHTTPRequestHandler):
         products = '<div class="item" data-id="4"><form action="save_lists.php">name</form></div>'
         if MODE == "echo":
             return self._send(200, products + body)
-        found = re.fullmatch(r"1\) AND (\d+)=(\d+)\+(\d+) AND \(5267=5267", cid)
-        if MODE == "vuln" and found:
-            true = int(found.group(1)) == int(found.group(2)) + int(found.group(3))
-            return self._send(200, products if true else "<h3>No Data Found</h3>")
-        self._send(200, products if cid.startswith("1") else "<h3>No Data Found</h3>")
+        found = re.fullmatch(r"(\d+)\) AND (\d+)=(\d+)\+(\d+) AND \(5267=5267", cid)
+        filled = "2" if MODE == "category2" else "1"
+        if MODE in ("vuln", "category2", "error500") and found:
+            true = int(found.group(2)) == int(found.group(3)) + int(found.group(4))
+            listed = true and found.group(1) == filled
+            return self._send(500 if MODE == "error500" else 200, products if listed else "<h3>No Data Found</h3>")
+        self._send(200, products if cid.startswith(filled) else "<h3>No Data Found</h3>")
 
 
 if __name__ == "__main__":

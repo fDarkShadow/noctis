@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """CPAS downPlugs (CVE-2024-58396). CPAS_MODE: vuln, windows (vulnerable on Windows), patched
-(traversal refused) or everywhere (a server answering every download with passwd)."""
+(traversal refused) or everywhere (a server answering every download with passwd),
+winall (every download is win.ini) or page (passwd printed by a page that is not a download)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -27,14 +28,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path != "/cpasm4/plugInManController/downPlugs":
             return self._send(404, "Not found")
         target = parse_qs(url.query).get("fileId", [""])[0]
         content = None
-        if MODE == "everywhere":
+        if MODE == "page":
+            return self._send(200, PASSWD)
+        if MODE == "winall":
+            content = WININI
+        elif MODE == "everywhere":
             content = PASSWD
         elif MODE == "vuln" and target.endswith("../etc/passwd"):
             content = PASSWD
