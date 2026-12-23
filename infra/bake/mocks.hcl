@@ -4066,6 +4066,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-tagninja-mock",
+    "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -40673,6 +40674,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-lfi-2026-mock" {
+  name       = "wordpress-themes-lfi-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-lfi-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-lfi-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
