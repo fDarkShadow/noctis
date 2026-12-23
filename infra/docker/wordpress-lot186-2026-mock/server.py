@@ -5,7 +5,7 @@ and -93367 (Visitors Traffic Real Time Statistics Pro).
 MOCK = super | jsonauth | ninja | visitors. MODE:
   vuln / patched / other (another product) for all of them;
   super: nodir (vulnerable, upload directory absent: the file cannot be read), catchall (every URL returns passwd),
-  winini (Windows host);  jsonauth: parent (patched JSON API, old Auth), catchall (every request answers valid:false);
+  winini (Windows host), subdir (WordPress under /wordpress);  jsonauth: parent (patched JSON API, old Auth), catchall (every request answers valid:false);
   ninja / visitors: lag (stale readme tag) / readme (version only in the readme).
 """
 import os
@@ -60,10 +60,18 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             return self._send(200, "<html><body>Another site</body></html>") if path == "/" else self._send(404, "Not found")
         version = "6.3.317" if MODE == "patched" else "6.3.316"
+        prefix = ""
+        if MODE == "subdir":
+            prefix = "/wordpress"
+            if path == "/":
+                return self._send(200, '<script src="/wordpress/wp-content/plugins/super-forms/assets/js/common.js?ver=6.3.316"></script>')
+            if not path.startswith(prefix):
+                return self._send(404, "Not found")
+            path = path[len(prefix):]
         if "sfgtfi" in q:
             name = q["sfgtfi"][0]
-            if MODE in ("vuln", "winini") and name.startswith("../"):
-                if MODE == "vuln" and name.endswith("/etc/passwd"):
+            if MODE in ("vuln", "winini", "subdir") and name.startswith("../"):
+                if MODE in ("vuln", "subdir") and name.endswith("/etc/passwd"):
                     return self._send(200, PASSWD, "text/plain")
                 if MODE == "winini" and name.endswith("/windows/win.ini"):
                     return self._send(200, WININI, "text/plain")
@@ -71,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/wp-content/plugins/super-forms/changelog.txt":
             return self._send(200, "You can find changelog on the following Git Page:\n"
                               "https://renstillmann.github.io/super-forms/#/changelog", "text/plain")
-        if path == "/":
+        if path == "/" and not prefix:
             return self._send(200, '<html><head><meta name="generator" content="WordPress 6.8.3" />'
                               '<link href="/wp-includes/css/dist/block-library/style.min.css?ver=6.8.3">'
                               '<script src="/wp-content/plugins/super-forms/assets/js/common.js?ver=%s"></script>'
