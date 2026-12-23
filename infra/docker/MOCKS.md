@@ -2071,6 +2071,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## charx-mqtt-mock
 - phoenix-contact-charx/CVE-2026-44090
 
+## chaskiq-mock
+- chaskiq/CVE-2026-72535
+
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
@@ -18115,6 +18118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sanyo-camera-mock
 - sanyo/default-credentials
+
+## sap-commerce-datahub-mock
+- hybris/sap-commerce-datahub-default-client
 
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
