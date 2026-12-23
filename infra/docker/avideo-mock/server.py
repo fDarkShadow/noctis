@@ -8,6 +8,9 @@ AVIDEO_VERSION overrides the footer release (version tests).
 AVIDEO_REGIONS=absent: the User_Location table is not installed.
 AVIDEO_PROTECTED=none: no password-protected video. AVIDEO_PROMPT=always: every watch page asks.
 AVIDEO_SOCIAL=none: no social login plugin is enabled on /view/user.php.
+AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026-145051).
+AVIDEO_VIDEOS=none: no public video.
+A request without User-Agent gets no WordPress form, as on a real server.
 """
 import itertools
 import json
@@ -95,6 +98,17 @@ class Handler(BaseHTTPRequestHandler):
         field = '<input type="password" name="video_password">' if prompt else "<video></video>"
         self._send(200, f"<!DOCTYPE html><html><body>{field}</body></html>")
 
+    def _listing(self, query):
+        # ORDER BY keys: fixed servers accept one column or alias.column and ignore anything else.
+        videos = [] if os.environ.get("AVIDEO_VIDEOS") == "none" else [{"id": 1, "title": "one", "users_id": 1}]
+        total = len(videos)
+        unsafe = VULN
+        for name in parse_qs(query):
+            if unsafe and name.startswith("sort[") and "noctis_absent" in name:
+                videos = []  # unknown column: the statement fails, the count query does not sort
+        self._send(200, json.dumps({"current": None, "rowCount": None, "total": total, "videos": videos},
+                                   separators=(",", ":")), "application/json")
+
     def do_GET(self):
         url = urlsplit(self.path)
         if MODE == "other":
@@ -109,7 +123,11 @@ class Handler(BaseHTTPRequestHandler):
             button = ""
             if os.environ.get("AVIDEO_SOCIAL") != "none":
                 button = "<script>var popup = window.open('/login?type=Yahoo&redirectUri=', 'loginYPT');</script>"
+            if os.environ.get("AVIDEO_WPLOGIN") == "1" and self.headers.get("User-Agent"):
+                button += '<form class="form-horizontal"  id="WordPressloginForm"></form>'
             self._send(200, f'<!DOCTYPE html><html><body><form id="loginForm"></form>{button}</body></html>')
+        elif url.path == "/objects/videosAndroid.json.php":
+            self._listing(url.query)
         elif url.path == "/plugin/Live/standAloneFiles/getRecordedFile.php":
             if not VULN:
                 self._send(403, "forbidden")

@@ -56,6 +56,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        # Real phpMyFAQ 3.1+ answers 500 to a request without a User-Agent.
+        if "phpMyFAQ" in BODY and self.headers.get("User-Agent") is None:
+            return self._send(500, "Internal Server Error", "text/plain")
         if CATCHALL or self.path.split("?", 1)[0] == PREFIX + PATH:
             self._send(STATUS, BODY, CT)
         elif PATH2 and self.path.split("?", 1)[0] == PREFIX + PATH2:
