@@ -2306,6 +2306,7 @@ group "default" {
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
     "landray-oa-mock",
+    "landray-oa-treexml-mock",
     "langflow-10561-mock",
     "langflow-120068-mock",
     "langflow-12940-mock",
@@ -2635,6 +2636,7 @@ group "default" {
     "metadot-session-sqli-mock",
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
+    "metersphere-plugin-mock",
     "metinfo-mock",
     "metis-wic-mock",
     "metz-ewio2-mock",
@@ -3458,6 +3460,7 @@ group "default" {
     "phpip-management-detect-mock",
     "phpip-management-mock",
     "phpix-mock",
+    "phpkf-mock",
     "phpkick-mock",
     "phpldapadmin-0834-mock",
     "phpldapadmin-4074-mock",
@@ -3561,6 +3564,7 @@ group "default" {
     "pineapp-mock",
     "pineapp-testli-mock",
     "ping-asp-exposed-mock",
+    "pingsheng-reservoir-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
     "pithcms-lfi-mock",
@@ -4751,6 +4755,7 @@ group "default" {
     "wdr201a-mock",
     "weaver-doc-list-mock",
     "weaver-ebridge-mock",
+    "weaver-ecology-50997-mock",
     "weaver-ecology-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
@@ -26212,6 +26217,15 @@ target "landray-oa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "landray-oa-treexml-mock" {
+  name       = "landray-oa-treexml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/landray-oa-treexml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/landray-oa-treexml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "langflow-10561-mock" {
   name       = "langflow-10561-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29149,6 +29163,15 @@ target "meteocontrol-weblog-mock" {
   context    = "../docker/meteocontrol-weblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/meteocontrol-weblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metersphere-plugin-mock" {
+  name       = "metersphere-plugin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metersphere-plugin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metersphere-plugin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36509,6 +36532,15 @@ target "phpix-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpkf-mock" {
+  name       = "phpkf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpkf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpkf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpkick-mock" {
   name       = "phpkick-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37431,6 +37463,15 @@ target "ping-asp-exposed-mock" {
   context    = "../docker/ping-asp-exposed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ping-asp-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pingsheng-reservoir-mock" {
+  name       = "pingsheng-reservoir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pingsheng-reservoir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pingsheng-reservoir-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48050,6 +48091,15 @@ target "weaver-ebridge-mock" {
   context    = "../docker/weaver-ebridge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weaver-ebridge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weaver-ecology-50997-mock" {
+  name       = "weaver-ecology-50997-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-ecology-50997-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-ecology-50997-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

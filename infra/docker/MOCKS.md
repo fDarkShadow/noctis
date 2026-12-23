@@ -13369,6 +13369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landesk-management-agent-detect-mock
 - landesk/landesk-management-agent-detect
 
+## landray-oa-treexml-mock
+- landray-oa/CVE-2022-51036
+
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
@@ -14486,6 +14489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
+
+## metersphere-plugin-mock
+- metersphere/CVE-2022-51027
 
 ## metinfo-mock
 - metinfo/CVE-2026-29014
@@ -18199,6 +18205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpix-mock
 - phpix/CVE-2000-0919
 
+## phpkf-mock
+- phpkf/CVE-2021-47753
+
 ## phpkick-mock
 - phpkick/CVE-2010-3029
 
@@ -18512,6 +18521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ping-asp-exposed-mock
 - ping-asp/ping-asp-exposed
+
+## pingsheng-reservoir-mock
+- pingsheng-reservoir/CVE-2022-51034
 
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
@@ -22329,6 +22341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-ebridge-mock
 - weaver-ebridge/CVE-2020-37278
+
+## weaver-ecology-50997-mock
+- weaver-ecology/CVE-2022-50997
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2021-48013
