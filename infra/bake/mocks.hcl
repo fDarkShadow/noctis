@@ -1850,6 +1850,7 @@ group "default" {
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
+    "infoticketing-mock",
     "infusedwoo-2026-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
@@ -21979,6 +21980,15 @@ target "informix-detect-mock" {
   context    = "../docker/informix-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/informix-detect-mock:${variant}"]
+}
+
+target "infoticketing-mock" {
+  name       = "infoticketing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoticketing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoticketing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "infusedwoo-2026-mock" {
