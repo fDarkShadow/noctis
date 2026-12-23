@@ -68,6 +68,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## abtp-portal-mock
 - abtp-portal/abtp-portal-skel-null-lfi
 
+## acastellon-auth-mock
+- acastellon-auth/CVE-2026-58399
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -2646,6 +2649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cwp-48703-mock
 - cwp/CVE-2025-48703
 
+## cwp-57517-mock
+- cwp/CVE-2026-57517
+
 ## cwp-detect-mock
 - cwp/cwp-detect
 
@@ -4633,6 +4639,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hermes-webui-mock
 - hermes-webui/CVE-2026-55196
+
+## hermes-webui-terminal-mock
+- hermes-webui/CVE-2026-58122
+- hermes-webui/CVE-2026-58123
 
 ## hero-framework-login-xss-mock
 - hero-framework/hero-framework-login-username-xss
@@ -6622,6 +6632,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
+- joomla-balbooa-forms/CVE-2026-56291
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -8994,6 +9005,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0710
 - wordpress-metform/CVE-2023-1843
 - wordpress-metform/CVE-2023-2517
+- wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
 - wordpress-modern-events-calendar-lite/CVE-2021-24925
@@ -18121,6 +18133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ultravnc-dsm-mock
 - general/ultravnc-dsm-detect
 
+## ultravnc-repeater-mock
+- ultravnc/CVE-2026-7840
+
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
 
@@ -19367,6 +19382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-business-intelligence-mock
 - wordpress/wp-business-intelligence-lite-t-sqli
+
+## wp-businessdirectory-mock
+- wordpress-wp-businessdirectory/CVE-2026-6070
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
