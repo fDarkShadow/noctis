@@ -3171,6 +3171,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-powerprotect-detect-mock
 - dell-powerprotect/dell-powerprotect-dd-detect
 
+## delta-dvp12se-mock
+- delta-dvp12se/CVE-2026-12819
+
 ## delta-ups-daemon-exposed-mock
 - delta-ups/delta-ups-daemon-exposed
 
@@ -11244,6 +11247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invohost-mock
 - invohost/CVE-2010-1336
 
+## invoice-creator-mock
+- wordpress-invoice-creator/CVE-2026-12415
+
 ## invoiceplane-23491-mock
 - invoiceplane/CVE-2026-23491
 
@@ -12652,6 +12658,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot361-2026-mock
 - branda/CVE-2026-11551
 - joomla-sp-lms/CVE-2026-48909
+
+## lot364-mock
+- cacti/CVE-2026-39938
+- invoice-creator/CVE-2026-12416
+- mailerup/CVE-2026-13164
+- rocket-chat/CVE-2026-45689
+- wp-forms-connector/CVE-2026-9179
 
 ## lot365-mock
 - cacti/CVE-2026-39955
@@ -15193,6 +15206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nitroshare-mock
 - nitroshare/CVE-2026-66050
 
+## nitter-mock
+- nitter/CVE-2026-56285
+
 ## nntp-detect-mock
 - nntp/nntp-detect
 
@@ -17175,6 +17191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## production-ssm-mock
 - production-ssm/CVE-2026-31271
 
+## profilegrid-mock
+- wordpress-profilegrid/CVE-2026-12073
+
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
 
@@ -17474,6 +17493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-secret-token-mock
 - raritan-poweriq/raritan-poweriq-rails-secret-token
 
+## raytha-mock
+- raytha/CVE-2026-12076
+
 ## rcblog-mock
 - rcblog/rcblog-post-traversal
 
@@ -17604,6 +17626,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
+
+## restaurant-seafile-2026-mock
+- seafile/CVE-2026-56768
+- wordpress-checkview/CVE-2026-54844
+- wordpress-restaurant-reservations/CVE-2026-54830
+- wordpress-vitepos/CVE-2026-54841
 
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
