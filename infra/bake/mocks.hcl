@@ -1132,6 +1132,7 @@ group "default" {
     "dotproject-gantt-lfi-mock",
     "douran-portal-mock",
     "dragonfly-mock",
+    "draytek-50994-mock",
     "draytek-8515-mock",
     "draytek-vigor-http-detect-mock",
     "drb-mock",
@@ -2903,6 +2904,7 @@ group "default" {
     "nostromo-16278-mock",
     "notftp-mock",
     "noticeboardpro-version-mock",
+    "notificationx-mock",
     "novaboard-nova-lang-mock",
     "novatel-mifi-config-sav-mock",
     "novell-file-reporter-mock",
@@ -4630,6 +4632,7 @@ group "default" {
     "wdr201a-41922-mock",
     "wdr201a-mock",
     "weaver-ecology-mock",
+    "weaver-eoffice-mock",
     "web-at-all-404-url-xss-mock",
     "web-crawl-mock",
     "web-directory-free-28142-mock",
@@ -5366,6 +5369,7 @@ group "default" {
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
     "yoco-logs-mock",
+    "yonyou-ksoa-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yt-dlp-web-ui-mock",
@@ -15564,6 +15568,15 @@ target "dragonfly-mock" {
   context    = "../docker/dragonfly-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dragonfly-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "draytek-50994-mock" {
+  name       = "draytek-50994-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/draytek-50994-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/draytek-50994-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31381,6 +31394,15 @@ target "noticeboardpro-version-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "notificationx-mock" {
+  name       = "notificationx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/notificationx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/notificationx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novaboard-nova-lang-mock" {
   name       = "novaboard-nova-lang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46812,6 +46834,15 @@ target "weaver-ecology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weaver-eoffice-mock" {
+  name       = "weaver-eoffice-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-eoffice-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-eoffice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-at-all-404-url-xss-mock" {
   name       = "web-at-all-404-url-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53423,6 +53454,15 @@ target "yoco-logs-mock" {
   context    = "../docker/yoco-logs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yoco-logs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yonyou-ksoa-mock" {
+  name       = "yonyou-ksoa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yonyou-ksoa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yonyou-ksoa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
