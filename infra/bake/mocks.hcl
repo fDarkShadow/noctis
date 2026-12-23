@@ -1763,6 +1763,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "iot-php-mock",
     "iot2050-mock",
     "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
@@ -2087,6 +2088,7 @@ group "default" {
     "langflow-10561-mock",
     "langflow-12940-mock",
     "langflow-9103-mock",
+    "langflow-9198-mock",
     "langflow-mock",
     "language-system-34108-mock",
     "lanproxy-mock",
@@ -2738,6 +2740,8 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "nuxt-devtools-mock",
+    "nuxt-island-mock",
     "nvidia-dynamo-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -2779,6 +2783,7 @@ group "default" {
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
     "open-audit-list-xss-mock",
+    "open-event-server-mock",
     "open-ftpd-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
@@ -2835,6 +2840,7 @@ group "default" {
     "openpro-mock",
     "openremote-mock",
     "openshift-console-mock",
+    "opensign-server-mock",
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
@@ -4443,6 +4449,7 @@ group "default" {
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
+    "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -4660,6 +4667,7 @@ group "default" {
     "wp-2026-lot381-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
+    "wp-aimogen-pro-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
@@ -20770,6 +20778,15 @@ target "ioserver-4680-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iot-php-mock" {
+  name       = "iot-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iot-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iot-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iot2050-mock" {
   name       = "iot2050-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23660,6 +23677,15 @@ target "langflow-9103-mock" {
   context    = "../docker/langflow-9103-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-9103-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "langflow-9198-mock" {
+  name       = "langflow-9198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-9198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-9198-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29471,6 +29497,24 @@ target "nuuo-nvrmini2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nuxt-devtools-mock" {
+  name       = "nuxt-devtools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-devtools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-devtools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-island-mock" {
+  name       = "nuxt-island-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-island-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-island-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nvidia-dynamo-mock" {
   name       = "nvidia-dynamo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29835,6 +29879,15 @@ target "open-audit-list-xss-mock" {
   context    = "../docker/open-audit-list-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-audit-list-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-event-server-mock" {
+  name       = "open-event-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-event-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-event-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30339,6 +30392,15 @@ target "openshift-console-mock" {
   context    = "../docker/openshift-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openshift-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensign-server-mock" {
+  name       = "opensign-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensign-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensign-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44706,6 +44768,15 @@ target "winstone-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wisecampaign-mock" {
+  name       = "wisecampaign-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisecampaign-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisecampaign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wisegiga-nas-detect-mock" {
   name       = "wisegiga-nas-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46656,6 +46727,15 @@ target "wp-adrotate-mock" {
   context    = "../docker/wp-adrotate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adrotate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-aimogen-pro-mock" {
+  name       = "wp-aimogen-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-aimogen-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-aimogen-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
