@@ -1,4 +1,9 @@
 {
+  "wordpress-acymailing/CVE-2026-94389.yaml": "fc6d3012d5357f3e1bdd997b0aba0418b08dce50e8ecc441055f839156b5ca43",
+  "wordpress-nextgen-gallery/CVE-2026-94123.yaml": "aaa2e5b37aa89cf923fcc34f88f1233d9e37b1c20e4e655401ba99aebc9a7521",
+  "wordpress-siteskite/CVE-2026-96349.yaml": "cd58f60e5e7f965ebc35c66a1f8dd957b67179716caffb32e90e4d802c1d145e",
+  "wordpress-wp-data-access/CVE-2026-93621.yaml": "c1717a8aa1f219f84175123c09ef64a9b468b92bc1fa0fa0ca9275406f3a2b83",
+  "wordpress-yith-woocommerce-ajax-search/CVE-2026-96352.yaml": "c42e918ba5716e5ba479fc0c12e18f422e4544732ff3bf419578ac56b46fcaec",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
@@ -4852,7 +4857,7 @@
   "microsoft-wsus/wsus-admin-console-detect.yaml": "2a19d9f17e1745eafd8b3e39bbadc6e50fb69425724e6d861a25a2327842e174",
   "microweber/CVE-2026-65694.yaml": "2a473ea11ac439dc594447317ccb2488882819c1f255053fbe0f82f51be9b07a",
   "miele-pg8528/CVE-2017-7240.yaml": "d40531e40b713a73049abcc7dbffebda7e106c56994a196f4344de1385349efe",
-  "migratico-lite/CVE-2026-62104.yaml": "f2d8e4677e3cab95689737441366ede01604b6fb9e6f475db52e3bb042fc4722",
+  "migratico-lite/CVE-2026-62104.yaml": "675cf12443934e4f099e4bb0a9e177fa6f6b3c151ed1fa6f3767d17a7484df5d",
   "mikrotik/CVE-2017-20149.yaml": "ae9b18b068614c8eedae6bd8f788365ae8035999be61dc74a6cb5bc5c260a524",
   "mikrotik/CVE-2018-1156.yaml": "ec02897f2589c23fae958e1ee3262646d78a9473fc146aeafcd9b8601ca699ce",
   "mikrotik/CVE-2018-1157.yaml": "763cd82a23a0f9e18f3b78faeafebc51d3aa4d8c444c69d6de94310730abd74a",
