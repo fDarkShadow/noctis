@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AnsibleForms API (CVE-2026-73969), answers copied from ansibleguy/ansibleforms 6.2.0 / 6.2.1.
+"""AnsibleForms API (CVE-2026-73969), answers copied from ansibleguy/ansibleforms 6.1.0 to 6.2.1.
 
 ANSIBLEFORMS_MODE: vuln (tokens signed with the public default secret accepted), patched (refused),
 open (any request gets a profile, not a bypass to report), other (another product).
@@ -44,16 +44,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if MODE == "other":
             self._send(404, "Not found", "text/plain")
-        elif self.path == "/api/v2/version":
-            version = "6.2.1" if MODE == "patched" else "6.2.0"
-            self._send(200, json.dumps({"version": version, "server": {"gitSha": "dev", "dirty": False, "buildTime": None}},
-                                       separators=(",", ":")))
-        elif self.path == "/api/v2/profile":
+        elif self.path == "/api/v1/profile":
             user = self._user()
             if MODE == "open":
                 user = {"username": "noctis_probe", "roles": [], "options": {}}
             if user is not None and MODE != "patched":
-                self._send(200, json.dumps(user, separators=(",", ":")))
+                self._send(200, json.dumps({"status": "success", "message": "found user", "data": {"output": user, "error": ""}},
+                                           separators=(",", ":")))
             else:
                 self._send(401, "Unauthorized", "text/plain; charset=utf-8")
         else:
