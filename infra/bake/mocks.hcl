@@ -731,6 +731,7 @@ group "default" {
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
+    "crmeb-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
@@ -2215,6 +2216,7 @@ group "default" {
     "memcached-mock",
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
+    "memphis-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -4547,6 +4549,7 @@ group "default" {
     "wsus-admin-console-detect-mock",
     "wu-imapd-1782-mock",
     "wukong-hrm-mock",
+    "wukongim-mock",
     "wwwboard-mock",
     "wwwcount-mock",
     "x-cart-1178-mock",
@@ -11234,6 +11237,15 @@ target "crestron-airmedia-mock" {
   context    = "../docker/crestron-airmedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crestron-airmedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crmeb-mock" {
+  name       = "crmeb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crmeb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crmeb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24487,6 +24499,15 @@ target "memphis-mdocs-traversal-mock" {
   context    = "../docker/memphis-mdocs-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memphis-mdocs-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "memphis-mock" {
+  name       = "memphis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/memphis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/memphis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45331,6 +45352,15 @@ target "wukong-hrm-mock" {
   context    = "../docker/wukong-hrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wukong-hrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wukongim-mock" {
+  name       = "wukongim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wukongim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wukongim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

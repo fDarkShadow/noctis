@@ -2697,6 +2697,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crestron-airmedia-mock
 - crestron-airmedia/CVE-2016-5639
 
+## crmeb-mock
+- crmeb/CVE-2026-146602
+- crmeb/CVE-2026-146604
+
 ## crushftp-31161-mock
 - crushftp/CVE-2025-31161
 
@@ -12610,6 +12614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memphis-mdocs-traversal-mock
 - wordpress/memphis-documents-library-traversal
 
+## memphis-mock
+- memphis/CVE-2026-145825
+
 ## merak-webmail-1503-mock
 - merak-webmail/CVE-2015-1503
 
@@ -21190,6 +21197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wukong-hrm-mock
 - wukong-hrm/CVE-2026-108707
+
+## wukongim-mock
+- wukongim/CVE-2026-145558
 
 ## wwwboard-mock
 - wwwboard/CVE-1999-0953
