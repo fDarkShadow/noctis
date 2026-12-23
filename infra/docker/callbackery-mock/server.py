@@ -32,6 +32,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, leak, "text/html")
         elif MODE == "vuln" and self.path.startswith("/doc/..::") and self.path.endswith("::usr::bin::corelist"):
             self._send(200, leak, "text/html")
+        elif MODE == "vuln" and self.path.startswith("/doc/"):
+            self.send_response(302)
+            self.send_header("Location", "http://search.cpan.org/perldoc")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
         else:
             self._send(404, "Page Not Found", "text/html")
 
