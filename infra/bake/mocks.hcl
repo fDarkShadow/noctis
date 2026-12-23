@@ -4049,6 +4049,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wavelog-mock",
     "wavlink-sync-mock",
     "wazuh-authd-mock",
     "wd-mybooklive-mock",
@@ -40839,6 +40840,15 @@ target "watson-lfi-mock" {
   context    = "../docker/watson-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/watson-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wavelog-mock" {
+  name       = "wavelog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wavelog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wavelog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

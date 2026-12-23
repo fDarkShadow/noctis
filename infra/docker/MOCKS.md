@@ -6490,6 +6490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-version-page-mock
 - aja-helo-plus/CVE-2026-47097
+- anticsrf/CVE-2026-131914
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
 - apache-jspwiki/CVE-2021-44140
@@ -8940,6 +8941,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25124
 - vllm/CVE-2026-41523
 - vulnity/CVE-2026-75903
+- wavelog/CVE-2026-55508
 - webinfos/CVE-2026-12872
 - webmin/CVE-2006-3392
 - webmin/CVE-2006-4542
@@ -9061,6 +9063,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-anual-archive/CVE-2023-0178
+- wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
 - wordpress-astra-sites/CVE-2021-42360
@@ -19482,6 +19485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
+## wavelog-mock
+- wavelog/CVE-2026-55508
+
 ## wavlink-sync-mock
 - wavlink/CVE-2026-89010
 
@@ -20288,6 +20294,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-local-sync-mock
 - wordpress-wp-duplicate/CVE-2026-123751
+- wordpress-wp-duplicate/CVE-2026-14491
 
 ## wordpress-lot113-mock
 - wordpress-cubewp-framework/CVE-2026-13339
