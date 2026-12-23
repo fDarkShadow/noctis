@@ -2708,6 +2708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contenido-9433-mock
 - contenido/CVE-2014-9433
 
+## convertforms-65758-mock
+- joomla-convert-forms/CVE-2026-65758
+
 ## copilot-mock
 - copilot/CVE-2026-42869
 
@@ -9731,6 +9734,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress/CVE-2022-0347
 - wordpress-loginpress/CVE-2022-41839
 - wordpress-lumise/CVE-2026-15323
+- wordpress-lumise/CVE-2026-9713
 - wordpress-magic-login-mail/CVE-2026-126721
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
@@ -10035,6 +10039,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2022-45843
 - wordpress-smart-slider-3/CVE-2023-0660
 - wordpress-smart-slider-3/CVE-2024-3027
+- wordpress-sms-alert/CVE-2026-59540
 - wordpress-snow-monkey-forms/CVE-2026-1056
 - wordpress-so-widgets-bundle/CVE-2023-6295
 - wordpress-so-widgets-bundle/CVE-2024-0961
@@ -22079,6 +22084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wpticket-15011-mock
+- wordpress-wp-ticket/CVE-2026-15011
 
 ## wptouch-path-disclosure-mock
 - wordpress/wptouch-path-disclosure
