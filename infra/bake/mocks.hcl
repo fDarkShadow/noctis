@@ -1462,6 +1462,7 @@ group "default" {
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
+    "hoppscotch-mock",
     "horde-0932-mock",
     "horde-2741-mock",
     "horde-3077-mock",
@@ -2704,6 +2705,7 @@ group "default" {
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openvas-oap-detect-mock",
+    "openviking-mock",
     "openvpn-as-detect-mock",
     "openvpn-tcp-detect-mock",
     "openvpn-udp-detect-mock",
@@ -17792,6 +17794,15 @@ target "honeywell-xlweb-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hoppscotch-mock" {
+  name       = "hoppscotch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hoppscotch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hoppscotch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-0932-mock" {
   name       = "horde-0932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28875,6 +28886,15 @@ target "openvas-oap-detect-mock" {
   context    = "../docker/openvas-oap-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-oap-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openviking-mock" {
+  name       = "openviking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openviking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openviking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
