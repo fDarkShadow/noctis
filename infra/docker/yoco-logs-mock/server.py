@@ -43,7 +43,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, f"=== Yoco Payments ===\nStable tag: {VERSION}\n", "text/plain")
             return
         name = query.get("file", [""])[0]
-        if ALL:
+        if os.environ.get("YOCO_ANSWER") == "noroute":
+            self._send(404, '{"code":"rest_no_route"}', "application/json")
+        elif ALL:
             self._send(200, PASSWD, "text/plain")
         elif VULN and query.get("rest_route") == ["/yoco/logs"] and "yoco" in name and name.endswith("../etc/passwd"):
             self._send(200, PASSWD, "application/json")

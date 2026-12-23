@@ -2,7 +2,7 @@
 """Advantech SaaS Composer mock: /displays/<name>.json whose name reaches the database.
 
 COMPOSER_MODE=vuln runs pg_sleep(N) found in the name for organisation 2; patched answers at once.
-COMPOSER_DELAY=<seconds> delays every reply, COMPOSER_ONCE=<seconds> delays any request holding pg_sleep
+COMPOSER_DELAY=<seconds> delays every reply, COMPOSER_FIXED=<seconds> delays any request holding pg_sleep
 by a fixed time.
 """
 import json

@@ -41,8 +41,8 @@ class Handler(BaseHTTPRequestHandler):
         elif query.get("id_product") == ["2"]:
             self._send(200, f'<script>var x = {{"review_ajax_token":"{TOKEN}"}};</script>')
         else:
-            self._send(200, '<meta name="generator" content="QloApps" />'
-                       '<a href="/index.php?id_product=2&amp;controller=product">Room</a>')
+            link = "/en/rooms/2-general-room.html" if os.environ.get("QLO_REWRITE") else "/index.php?id_product=2&amp;controller=product"
+            self._send(200, f'<meta name="generator" content="QloApps" /><a href="{link}">Room</a>')
 
     def do_POST(self):
         form = parse_qs(self._body())
