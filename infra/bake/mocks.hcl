@@ -80,6 +80,7 @@ group "default" {
     "adobe-aem-mock",
     "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
+    "adtec-telnet-mock",
     "advanced-form-integration-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -728,6 +729,7 @@ group "default" {
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
+    "cmssite-mock",
     "cmssw-ecal-conddb-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -827,6 +829,7 @@ group "default" {
     "cpassman-uploadify-mock",
     "cpp-http-server-mock",
     "cradlepoint-detect-mock",
+    "craft-vcard-mock",
     "craftcms-56145-mock",
     "craftcms-graphql-mock",
     "craftcms-mock",
@@ -940,6 +943,7 @@ group "default" {
     "datacycle-32820-mock",
     "datagear-mock",
     "datalife-1412-mock",
+    "datalog-mock",
     "datalogics-mock",
     "datalore-mock",
     "datatrack-mock",
@@ -998,6 +1002,7 @@ group "default" {
     "dhcart-mock",
     "dhcp-detect-mock",
     "dialup-admin-detect-mock",
+    "diarise-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "dify-remote-files-mock",
@@ -1221,6 +1226,7 @@ group "default" {
     "edimax-function-script-mock",
     "edimax-router-mock",
     "edirectory-dhost-detect-mock",
+    "edirectory-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
@@ -1400,6 +1406,7 @@ group "default" {
     "filerise-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
+    "finecms-mock",
     "finereport-mock",
     "finger-mock",
     "fins-tcp-detect-mock",
@@ -1626,6 +1633,7 @@ group "default" {
     "grav-clockwork-mock",
     "grav-form-mock",
     "grav-webconfig-mock",
+    "gravitee-mock",
     "gravitlauncher-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
@@ -2872,6 +2880,7 @@ group "default" {
     "netdisk-fast-download-mock",
     "netdynamics-mock",
     "netgain-download-mock",
+    "netgain-inout-jettweb-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
@@ -4733,6 +4742,7 @@ group "default" {
     "wdr201a-41922-mock",
     "wdr201a-mock",
     "weaver-doc-list-mock",
+    "weaver-ebridge-mock",
     "weaver-ecology-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
@@ -6291,6 +6301,14 @@ target "adpeeps-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adpeeps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adtec-telnet-mock" {
+  name       = "adtec-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adtec-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adtec-telnet-mock:${variant}"]
 }
 
 target "advanced-form-integration-mock" {
@@ -12085,6 +12103,15 @@ target "cmsqlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cmssite-mock" {
+  name       = "cmssite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmssite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmssite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmssw-ecal-conddb-mock" {
   name       = "cmssw-ecal-conddb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12969,6 +12996,15 @@ target "cradlepoint-detect-mock" {
   context    = "../docker/cradlepoint-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cradlepoint-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "craft-vcard-mock" {
+  name       = "craft-vcard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/craft-vcard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/craft-vcard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13985,6 +14021,15 @@ target "datalife-1412-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalog-mock" {
+  name       = "datalog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datalogics-mock" {
   name       = "datalogics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14502,6 +14547,15 @@ target "dialup-admin-detect-mock" {
   context    = "../docker/dialup-admin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dialup-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "diarise-mock" {
+  name       = "diarise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diarise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diarise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16496,6 +16550,15 @@ target "edirectory-dhost-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edirectory-mock" {
+  name       = "edirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "editeurscripts-mock" {
   name       = "editeurscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18094,6 +18157,15 @@ target "finderview-detect-mock" {
   context    = "../docker/finderview-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finderview-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finecms-mock" {
+  name       = "finecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finecms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20113,6 +20185,15 @@ target "grav-webconfig-mock" {
   context    = "../docker/grav-webconfig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grav-webconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gravitee-mock" {
+  name       = "gravitee-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gravitee-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gravitee-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31243,6 +31324,15 @@ target "netgain-download-mock" {
   context    = "../docker/netgain-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgain-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgain-inout-jettweb-mock" {
+  name       = "netgain-inout-jettweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgain-inout-jettweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgain-inout-jettweb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47869,6 +47959,15 @@ target "weaver-doc-list-mock" {
   context    = "../docker/weaver-doc-list-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weaver-doc-list-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weaver-ebridge-mock" {
+  name       = "weaver-ebridge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-ebridge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-ebridge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
