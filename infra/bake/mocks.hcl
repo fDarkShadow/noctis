@@ -1123,6 +1123,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "f5-tts-mock",
+    "fabrik-472-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
@@ -14476,6 +14477,15 @@ target "f5-tts-mock" {
   context    = "../docker/f5-tts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-tts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fabrik-472-mock" {
+  name       = "fabrik-472-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fabrik-472-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fabrik-472-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
