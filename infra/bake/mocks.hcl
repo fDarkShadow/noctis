@@ -929,6 +929,7 @@ group "default" {
     "dirphp-mock",
     "discard-service-tcp-mock",
     "discloser-mock",
+    "disconf-mock",
     "discourse-26265-mock",
     "discourse-detect-mock",
     "discuz-mock",
@@ -2683,6 +2684,7 @@ group "default" {
     "newscoop-1935-mock",
     "newsletters-lite-3018-mock",
     "newsportal-post-xss-mock",
+    "nextcloud-mcp-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
@@ -13388,6 +13390,15 @@ target "discloser-mock" {
   context    = "../docker/discloser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discloser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "disconf-mock" {
+  name       = "disconf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/disconf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/disconf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29050,6 +29061,15 @@ target "newsportal-post-xss-mock" {
   context    = "../docker/newsportal-post-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/newsportal-post-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextcloud-mcp-mock" {
+  name       = "nextcloud-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextcloud-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextcloud-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
