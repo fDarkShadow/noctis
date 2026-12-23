@@ -275,6 +275,7 @@ group "default" {
     "audistat-mock",
     "autel-maxicharger-mock",
     "authenex-asas-mock",
+    "authorizer-mock",
     "autoagent-mock",
     "autobangumi-mock",
     "automad-mock",
@@ -2204,6 +2205,7 @@ group "default" {
     "marmite-mock",
     "masa-cms-mock",
     "master-ip-camera-detect-mock",
+    "material-dashboard-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
@@ -4672,6 +4674,7 @@ group "default" {
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-mock",
+    "yishaadmin-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yusasp-asset-manager-mock",
@@ -7198,6 +7201,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "authorizer-mock" {
+  name       = "authorizer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/authorizer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/authorizer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24435,6 +24447,15 @@ target "master-ip-camera-detect-mock" {
   context    = "../docker/master-ip-camera-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/master-ip-camera-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "material-dashboard-mock" {
+  name       = "material-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/material-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/material-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46495,6 +46516,15 @@ target "yii2-mock" {
   context    = "../docker/yii2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yii2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yishaadmin-mock" {
+  name       = "yishaadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yishaadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yishaadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

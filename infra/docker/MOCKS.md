@@ -864,6 +864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## authorizer-mock
+- authorizer/CVE-2026-145480
+
 ## autoagent-mock
 - autoagent/CVE-2026-86124
 
@@ -6037,6 +6040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2022-36801
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
+- joomla-easybook-reloaded/CVE-2026-154712
 - joomla-jdownloads/CVE-2026-61900
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
@@ -6360,6 +6364,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-geodirectory/CVE-2026-84813
@@ -6374,6 +6379,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
 - wordpress-yith-request-a-quote/CVE-2026-84238
@@ -12623,6 +12629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
+
+## material-dashboard-mock
+- wordpress-material-dashboard/CVE-2026-125057
 
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
@@ -19556,6 +19565,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vmware-vcenter/vmware-vcenter-detect
 
 ## vnc-auth-mock
+- khoj/CVE-2026-156964
 - vnc/vnc-default-password
 
 ## vnc-java-viewer-http-detect-mock
@@ -21635,6 +21645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yii2-mock
 - yii2/CVE-2024-58136
+
+## yishaadmin-mock
+- yishaadmin/CVE-2026-149095
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
