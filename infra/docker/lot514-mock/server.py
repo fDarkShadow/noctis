@@ -3,7 +3,8 @@
 
 LOT514_MODE: vuln | patched
 LOT514_VARIANT: "" (default) | nojs (Klarna script not loaded) | catchall (every address answers the same page) |
-                fail500 (every unknown API address fails) | other (none of the products)
+                fail500 (every API address but the record list fails) |
+samejson (every API address but health answers the configuration) | other (none of the products)
 """
 import json
 import os
@@ -50,6 +51,12 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "other":
             self._send(404, "Not found", "text/plain")
             return
+        if VARIANT == "fail500" and path.startswith("/api/") and path != "/api/health-data":
+            self._send(500, "Internal Server Error", "text/plain")
+            return
+        if VARIANT == "samejson" and path.startswith("/api/") and path != "/api/health":
+            self._send(200, {"config": {"botName": "Archon", "assistant": "claude"}, "database": "sqlite"})
+            return
         for slug, (head, old, new) in READMES.items():
             if path == f"/wp-content/plugins/{slug}/readme.txt":
                 self._send(200, f"{head}Stable tag: {old if VULN else new}\n", "text/plain")
@@ -77,8 +84,6 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, {"config": {"botName": "Archon", "assistant": "claude"}, "database": "sqlite"})
             else:
                 self._send(401, {"error": "Authentication required"})
-        elif VARIANT == "fail500" and path.startswith("/api/"):
-            self._send(500, "Internal Server Error", "text/plain")
         else:
             self._send(404, "Not found", "text/plain")
 
