@@ -2252,6 +2252,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
+    "mailu-token-api-mock",
     "majordomo-mock",
     "majordomo2-mock",
     "mako-detect-mock",
@@ -3808,6 +3809,7 @@ group "default" {
     "spip-4557-mock",
     "spip-72708-mock",
     "spip-acs-mock",
+    "spip-filtre-mock",
     "spip-mock",
     "spip-plugins-mock",
     "splunk-5198-mock",
@@ -4740,6 +4742,7 @@ group "default" {
     "wp-keyword-strategy-4537-mock",
     "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
+    "wp-loadmore-theme-mock",
     "wp-lot114-2026-mock",
     "wp-lot132-2026-mock",
     "wp-lot138-mock",
@@ -25137,6 +25140,15 @@ target "mailspect-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailu-token-api-mock" {
+  name       = "mailu-token-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailu-token-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailu-token-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "majordomo-mock" {
   name       = "majordomo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39027,6 +39039,15 @@ target "spip-acs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spip-filtre-mock" {
+  name       = "spip-filtre-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-filtre-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-filtre-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-mock" {
   name       = "spip-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47379,6 +47400,15 @@ target "wp-light-post-lfi-mock" {
   context    = "../docker/wp-light-post-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-light-post-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-loadmore-theme-mock" {
+  name       = "wp-loadmore-theme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-loadmore-theme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-loadmore-theme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

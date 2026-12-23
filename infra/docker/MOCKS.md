@@ -9607,6 +9607,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2022-45354
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-18781
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5710
@@ -12926,6 +12927,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mailspect-login-xss-mock
 - mailspect/mailspect-login-cgi-xss
+
+## mailu-token-api-mock
+- mailu/CVE-2026-49217
 
 ## majordomo-mock
 - majordomo/CVE-2026-27174
@@ -18976,6 +18980,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-acs-mock
 - spip/CVE-2026-104071
 
+## spip-filtre-mock
+- spip/CVE-2026-77647
+- spip/CVE-2026-77806
+
 ## spip-mock
 - spip/CVE-2006-0517
 
@@ -22046,6 +22054,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-light-post-lfi-mock
 - wordpress/wp-light-post-abspath-local-file-inclusion
+
+## wp-loadmore-theme-mock
+- wordpress-chaplin-theme/CVE-2026-74021
+- wordpress-koji-theme/CVE-2026-74020
 
 ## wp-lot114-2026-mock
 - link-library/CVE-2026-16532
