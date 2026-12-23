@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV EKI_VERSION=1.06.01
+EXPOSE 5058
