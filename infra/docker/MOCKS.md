@@ -861,6 +861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## authorizer-mock
+- authorizer/CVE-2026-145480
+
 ## autoagent-mock
 - autoagent/CVE-2026-86124
 
@@ -12545,6 +12548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
 
+## material-dashboard-mock
+- wordpress-material-dashboard/CVE-2026-125057
+
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
 
@@ -21487,6 +21493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yii2-mock
 - yii2/CVE-2024-58136
+
+## yishaadmin-mock
+- yishaadmin/CVE-2026-149095
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
