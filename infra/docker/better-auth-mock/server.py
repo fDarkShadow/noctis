@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Better Auth mock, replies taken from the released 1.7.6 (vuln) and 1.7.7 (patched) packages.
+
+BETTER_AUTH_MODE          vuln | patched
+BETTER_AUTH_STATE         "database" (default) or "cookie": OAuth state storage
+BETTER_AUTH_SIGNUP        "0": Magic Link sign-up disabled (same HTTP 500, the crash comes first)
+BETTER_AUTH_PROXY_SECRET  "dedicated": the OAuth Proxy plugin has its own secret
+BETTER_AUTH_OTHER         "1": not Better Auth, every path answers 200
+"""
+import json
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from mocklib import serve
+
+VULN = os.environ.get("BETTER_AUTH_MODE", "patched") == "vuln"
+COOKIE = os.environ.get("BETTER_AUTH_STATE") == "cookie"
+DEDICATED = os.environ.get("BETTER_AUTH_PROXY_SECRET") == "dedicated"
+OTHER = os.environ.get("BETTER_AUTH_OTHER") == "1"
+STATE = "zw4zxKMjDjSdIu7JT8aPrpdsznToAq1o"
+COOKIE_STATE = "c3d611102a1990475955f3a55e88e7628b080f858a3ea67f2317b575cc2a2883"
+ISSUED = set()
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "nginx"
+    sys_version = ""
+
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/plain", headers=()):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        for name, value in headers:
+            self.send_header(name, value)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _redirect(self, location):
+        self._send(302, "", headers=[("Location", location)])
+
+    def do_GET(self):
+        url = urlsplit(self.path)
+        query = parse_qs(url.query)
+        if OTHER:
+            self._send(200, "<html>welcome</html>", "text/html")
+        elif url.path == "/api/auth/magic-link/verify":
+            token = query.get("token", [""])[0]
+            if VULN and not COOKIE and token in ISSUED:
+                ISSUED.discard(token)
+                self._send(500, "")
+            else:
+                self._redirect("/?error=INVALID_TOKEN")
+        elif url.path == "/api/auth/oauth-proxy-callback":
+            profile = query.get("profile", [""])[0]
+            error = "invalid_profile"
+            if VULN and COOKIE and not DEDICATED and profile == COOKIE_STATE:
+                error = "invalid_payload"
+            self._redirect("/api/auth/error?error=" + error)
+        else:
+            self._send(404, "")
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except ValueError:
+            body = {}
+        if OTHER:
+            self._send(200, "<html>welcome</html>", "text/html")
+        elif urlsplit(self.path).path != "/api/auth/sign-in/social":
+            self._send(404, "")
+        elif body.get("provider") != "github":
+            self._send(404, json.dumps({"code": "PROVIDER_NOT_FOUND", "message": "Provider not found"}), "application/json")
+        else:
+            ISSUED.add(STATE)
+            state = "0f" * 200 if COOKIE else STATE
+            url = "https://github.com/login/oauth/authorize?response_type=code&client_id=x&state=%s&scope=user" % state
+            cookie = "better-auth.oauth_state=" + COOKIE_STATE if COOKIE else "better-auth.state=%s.sig" % STATE
+            self._send(200, json.dumps({"url": url, "redirect": True}, separators=(",", ":")), "application/json",
+                       [("Set-Cookie", cookie + "; Max-Age=600; Path=/; HttpOnly; SameSite=Lax")])
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)

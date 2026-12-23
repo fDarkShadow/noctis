@@ -1435,6 +1435,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
 
+## better-auth-mock
+- better-auth/CVE-2026-110862
+- better-auth/CVE-2026-110864
+
 ## beward-cgi-view-image-unauthenticated-mock
 - beward/beward-cgi-view-image-unauthenticated
 
@@ -2824,6 +2828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalogics-mock
 - wordpress-datalogics/CVE-2026-39583
 
+## datalore-mock
+- datalore/CVE-2026-111093
+
 ## datatrack-mock
 - datatrack/CVE-2010-2043
 
@@ -4126,6 +4133,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filerise-mock
 - filerise/CVE-2026-25231
 - filerise/CVE-2026-33072
+- filerise/CVE-2026-61843
 
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
@@ -10976,6 +10984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
+
+## jooan-mock
+- jooan/CVE-2026-111281
 
 ## joodb-2026-mock
 - joomla-joodatabase/CVE-2026-78080
