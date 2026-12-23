@@ -10866,6 +10866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-nonumber-lfi-mock
 - joomla/nonumber-extension-manager-lfi
 
+## joomla-pagebuilderck-mock
+- joomla-page-builder-ck/CVE-2026-56290
+
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 
@@ -11072,6 +11075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
+
+## kestra-mock
+- kestra/CVE-2026-49869
 
 ## keycloak-http-detect-mock
 - keycloak/keycloak-http-detect
@@ -14138,6 +14144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## old-post-spinner-logview-lfi-mock
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
 
+## ollama-mock
+- ollama/CVE-2026-5757
+
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
@@ -15328,6 +15337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
+
+## phpuploader-mock
+- phpuploader/CVE-2026-56124
 
 ## phpvideopro-medialist-xss-mock
 - phpvideopro/medialist-path-xss
@@ -18968,6 +18980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
+
+## wordpress-advance-product-search-mock
+- wordpress-advance-product-search/CVE-2026-56070
 
 ## wordpress-advanced-301-redirect-mock
 - wordpress-advanced-301-redirect/CVE-2026-49067
