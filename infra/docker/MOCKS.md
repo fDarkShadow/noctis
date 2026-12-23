@@ -5086,6 +5086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
+## hoppscotch-mock
+- hoppscotch/CVE-2026-28215
+
 ## horde-0932-mock
 - horde/CVE-2009-0932
 
@@ -15371,6 +15374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-oap-detect-mock
 - greenbone/openvas-administrator-detect
+
+## openviking-mock
+- openviking/CVE-2026-22207
 
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
