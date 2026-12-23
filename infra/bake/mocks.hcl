@@ -1763,6 +1763,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "iot-php-mock",
     "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
@@ -2503,6 +2504,7 @@ group "default" {
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
+    "multivendorx-mock",
     "mundi-mail-mypid-injection-mock",
     "musebot-mock",
     "music-daemon-mock",
@@ -2738,6 +2740,8 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "nuxt-devtools-mock",
+    "nuxt-island-mock",
     "nvidia-dynamo-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -2836,6 +2840,7 @@ group "default" {
     "openpro-mock",
     "openremote-mock",
     "openshift-console-mock",
+    "opensign-server-mock",
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
@@ -3453,6 +3458,7 @@ group "default" {
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
+    "rest-api-log-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "reviewpost-mock",
@@ -4443,6 +4449,7 @@ group "default" {
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
+    "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -20771,6 +20778,15 @@ target "ioserver-4680-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iot-php-mock" {
+  name       = "iot-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iot-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iot-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ip-camera-chklogin-config-disclosure-mock" {
   name       = "ip-camera-chklogin-config-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27377,6 +27393,15 @@ target "multiple-dvr-webgui-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "multivendorx-mock" {
+  name       = "multivendorx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multivendorx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multivendorx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mundi-mail-mypid-injection-mock" {
   name       = "mundi-mail-mypid-injection-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29472,6 +29497,24 @@ target "nuuo-nvrmini2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nuxt-devtools-mock" {
+  name       = "nuxt-devtools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-devtools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-devtools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-island-mock" {
+  name       = "nuxt-island-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-island-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-island-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nvidia-dynamo-mock" {
   name       = "nvidia-dynamo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30349,6 +30392,15 @@ target "openshift-console-mock" {
   context    = "../docker/openshift-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openshift-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensign-server-mock" {
+  name       = "opensign-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensign-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensign-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35857,6 +35909,15 @@ target "responsive-filemanager-mock" {
   context    = "../docker/responsive-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/responsive-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rest-api-log-mock" {
+  name       = "rest-api-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rest-api-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rest-api-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44704,6 +44765,15 @@ target "winstone-mock" {
   context    = "../docker/winstone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winstone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wisecampaign-mock" {
+  name       = "wisecampaign-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisecampaign-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisecampaign-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

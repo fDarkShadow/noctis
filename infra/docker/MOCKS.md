@@ -9533,6 +9533,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
 - wordpress-bold-page-builder/CVE-2022-2089
+- wordpress-booking-activities/CVE-2026-28176
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-booktics/CVE-2026-57621
@@ -9556,6 +9557,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
+- wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
@@ -9762,6 +9764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
+- wordpress-hydra-booking/CVE-2026-28188
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
@@ -9823,6 +9826,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-50550
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
+- wordpress-login-with-google/CVE-2026-28185
 - wordpress-loginizer/CVE-2017-12650
 - wordpress-loginizer/CVE-2017-12651
 - wordpress-loginizer/CVE-2018-11366
@@ -10096,6 +10100,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-safe-svg/CVE-2022-1091
 - wordpress-safe-svg/CVE-2024-8378
 - wordpress-sagepay-server-gateway-for-woocommerce/CVE-2018-5316
+- wordpress-salon-booking/CVE-2026-66453
 - wordpress-sassy-social-share/CVE-2021-39321
 - wordpress-sassy-social-share/CVE-2022-4451
 - wordpress-seo-by-rank-math/CVE-2019-14786
@@ -10145,6 +10150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-smart-slider-3/CVE-2023-0660
 - wordpress-smart-slider-3/CVE-2024-3027
 - wordpress-sms-alert/CVE-2026-59540
+- wordpress-sms-alert/CVE-2026-66424
 - wordpress-snow-monkey-forms/CVE-2026-1056
 - wordpress-so-widgets-bundle/CVE-2023-6295
 - wordpress-so-widgets-bundle/CVE-2024-0961
@@ -11357,6 +11363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
+
+## iot-php-mock
+- iot-php/CVE-2026-71237
 
 ## ip-camera-chklogin-config-disclosure-mock
 - chklogin-ip-cameras/ip-camera-chklogin-config-disclosure
@@ -13693,6 +13702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
 
+## multivendorx-mock
+- wordpress-multivendorx/CVE-2026-66441
+
 ## mundi-mail-mypid-injection-mock
 - mundi-mail/mundi-mail-status-mypid-command-injection
 
@@ -15572,6 +15584,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## nuxt-devtools-mock
+- nuxt/CVE-2026-71319
+
+## nuxt-island-mock
+- nuxt/CVE-2026-71321
+
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
 
@@ -15883,6 +15901,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openshift-console-mock
 - openshift-console/CVE-2026-75887
+
+## opensign-server-mock
+- opensign/CVE-2026-72688
+- opensign/CVE-2026-72691
+- opensign/CVE-2026-72692
 
 ## opensis-mock
 - opensis/CVE-2014-8366
@@ -16717,6 +16740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpfm-mock
 - phpfm/CVE-2026-72592
+- phpfm/CVE-2026-72593
 
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion
@@ -17796,6 +17820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
+
+## rest-api-log-mock
+- wordpress-rest-api-log/CVE-2026-66443
 
 ## restaurant-seafile-2026-mock
 - seafile/CVE-2026-56768
@@ -20954,6 +20981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## winstone-mock
 - winstone/CVE-2026-56122
+
+## wisecampaign-mock
+- wisecampaign/CVE-2026-7529
 
 ## wisegiga-nas-detect-mock
 - wisegiga-nas/wisegiga-nas-detect
