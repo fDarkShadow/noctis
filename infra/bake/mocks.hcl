@@ -318,6 +318,7 @@ group "default" {
     "aventail-asap-mock",
     "aver-ptc-40624-mock",
     "aviatrix-mock",
+    "avideo-147617-mock",
     "avideo-encoder-mock",
     "avideo-live-88874-mock",
     "avideo-mock",
@@ -797,6 +798,7 @@ group "default" {
     "count-per-day-3434-mock",
     "count-per-day-download-lfi-mock",
     "count-per-day-notes-xss-mock",
+    "couponapi-mock",
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
@@ -2154,6 +2156,7 @@ group "default" {
     "kener-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerberos-agent-147670-mock",
     "kerberos-agent-147675-mock",
     "kerberos-agent-mock",
     "kerberos-detect-mock",
@@ -2602,6 +2605,8 @@ group "default" {
     "mojolicious-mock",
     "mollify-mock",
     "mondosearch-mock",
+    "mongodb-147581-mock",
+    "mongodb-147582-mock",
     "mongodb-mock",
     "mongodb-rest-api-mock",
     "mongodb-rest-mock",
@@ -8214,6 +8219,15 @@ target "aviatrix-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "avideo-147617-mock" {
+  name       = "avideo-147617-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avideo-147617-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avideo-147617-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "avideo-encoder-mock" {
   name       = "avideo-encoder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12496,6 +12510,15 @@ target "count-per-day-notes-xss-mock" {
   context    = "../docker/count-per-day-notes-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-notes-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "couponapi-mock" {
+  name       = "couponapi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/couponapi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/couponapi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24628,6 +24651,15 @@ target "kentico-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kerberos-agent-147670-mock" {
+  name       = "kerberos-agent-147670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerberos-agent-147670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerberos-agent-147670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kerberos-agent-147675-mock" {
   name       = "kerberos-agent-147675-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28630,6 +28662,22 @@ target "mondosearch-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mondosearch-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mongodb-147581-mock" {
+  name       = "mongodb-147581-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-147581-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-147581-mock:${variant}"]
+}
+
+target "mongodb-147582-mock" {
+  name       = "mongodb-147582-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-147582-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-147582-mock:${variant}"]
 }
 
 target "mongodb-mock" {

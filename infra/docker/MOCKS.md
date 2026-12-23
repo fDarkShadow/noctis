@@ -1007,6 +1007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
+## avideo-147617-mock
+- avideo/CVE-2026-147617
+
 ## avideo-encoder-mock
 - avideo-encoder/CVE-2026-29058
 
@@ -2938,6 +2941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## count-per-day-notes-xss-mock
 - wordpress-count-per-day/count-per-day-notes-stored-xss
+
+## couponapi-mock
+- coupon-api/CVE-2026-127023
 
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
@@ -12810,6 +12816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerberos-agent-147670-mock
+- kerberos-agent/CVE-2026-147670
+
 ## kerberos-agent-147675-mock
 - kerberos-agent/CVE-2026-147675
 
@@ -14254,6 +14263,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mondosearch-mock
 - mondosearch/CVE-2002-1528
+
+## mongodb-147581-mock
+- mongodb/CVE-2026-147581
+
+## mongodb-147582-mock
+- mongodb/CVE-2026-147582
 
 ## mongodb-mock
 - general/mongodb-unauth
