@@ -651,6 +651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
+## apitable-mock
+- apitable/CVE-2026-84485
+
 ## apoll-lostpass-mock
 - apoll/apoll-lost-pass-sqli
 
@@ -984,6 +987,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-84187
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
+- avideo/CVE-2026-85155
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
 
@@ -19069,6 +19073,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
+- sonicwall-sma1000/CVE-2026-83548
 
 ## sonicwall-soho-1006-mock
 - sonicwall-soho/CVE-2005-1006
@@ -21401,6 +21406,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-outranking/CVE-2026-73385
 - wordpress-pay-with-contact-form-7/CVE-2026-73384
 - wordpress-track-geolocation-contact-form-7/CVE-2026-73386
+
+## wordpress-2026-lot446-mock
+- wordpress-authorizer/CVE-2026-81294
+- wordpress-ninja-forms-style/CVE-2026-81772
 
 ## wordpress-2026-lot447-mock
 - wordpress-mail-mint/CVE-2026-84753
