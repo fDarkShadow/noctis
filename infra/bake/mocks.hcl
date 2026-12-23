@@ -1967,6 +1967,7 @@ group "default" {
     "jrun-mock",
     "jserv-jsp-xss-mock",
     "jshop-2084-mock",
+    "jtl-shop-mock",
     "juggle-mock",
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
@@ -3951,6 +3952,7 @@ group "default" {
     "tiny-http-server-mock",
     "tinybb-mock",
     "tinyice-mock",
+    "tinyproxy-mock",
     "tinyweb-mock",
     "tinywebgallery-admin-mock",
     "tippingpoint-sms-detect-mock",
@@ -22473,6 +22475,15 @@ target "jshop-2084-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jtl-shop-mock" {
+  name       = "jtl-shop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jtl-shop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jtl-shop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "juggle-mock" {
   name       = "juggle-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40172,6 +40183,15 @@ target "tinyice-mock" {
   context    = "../docker/tinyice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinyproxy-mock" {
+  name       = "tinyproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinyproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinyproxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

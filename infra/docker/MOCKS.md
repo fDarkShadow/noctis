@@ -11925,6 +11925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 
+## jtl-shop-mock
+- jtl-shop/CVE-2026-54390
+
 ## juggle-mock
 - juggle/CVE-2026-67208
 
@@ -19310,6 +19313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyice-mock
 - tinyice/CVE-2026-45327
 
+## tinyproxy-mock
+- tinyproxy/CVE-2026-55202
+
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
@@ -21112,11 +21118,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
+- wordpress-betterdocs-pro/CVE-2026-7515
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-golo-framework/CVE-2026-28150
 - wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
+- wordpress-moderno/CVE-2026-49108
 - wordpress-mrseo/CVE-2026-39568
 - wordpress-ninja-forms-uploads/CVE-2026-13369
 - wordpress-pearl/CVE-2026-27412
