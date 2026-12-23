@@ -3,6 +3,7 @@
 
 REQUIRENODE_MODE=vuln        : 2.0.x, any ../ module name reaches require()
 REQUIRENODE_MODE=vuln_folder : 1.3.x, the name must start with the module folder (/srv/)
+REQUIRENODE_MODE=vuln_alias  : 2.0.x with base {api: dir}, the name must start with api/
 REQUIRENODE_MODE=patched     : 2.0.4, ../ refused
 REQUIRENODE_MODE=echo        : the request body is reflected
 """
@@ -40,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
         name = json.loads(raw)[0]
         if MODE == "patched" and "/../" in name:
             err = {"message": "Forbidden Module:" + name, "statusCode": 403}
-        elif MODE == "vuln" or (MODE == "vuln_folder" and name.startswith("/srv/")):
+        elif MODE == "vuln" or (MODE == "vuln_folder" and name.startswith("/srv/")) or (MODE == "vuln_alias" and name.startswith("api/")):
             err = {"message": "Cannot find module '/opt/app/srv" + name + "'", "code": "MODULE_NOT_FOUND"}
         else:
             err = {"message": "Not Found Module:" + name, "statusCode": 404}

@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
             return
         value = unquote(self.path.split("?id=", 1)[1]).replace("master", "")
-        found = re.fullmatch(r"-1 union select top 1 UserID,GroupID,(\d+)\+(\d+),null,now\(\),null,1 from \{prefix\}user", value)
+        found = re.fullmatch(r"-1 union select top 1 UserID,GroupID,(\d+)\+(\d+),\1\+\2,now\(\),null,1 from \{prefix\}user", value)
         if MODE == "vuln" and found:
             self._send(200, "<li><b>%d</b></li>" % (int(found[1]) + int(found[2])))
         else:
