@@ -19340,6 +19340,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
 
+## wordpress-themes-lfi-2026-mock
+- wordpress-aperitif/CVE-2026-39549
+- wordpress-getaway/CVE-2026-39547
+- wordpress-listingpro/CVE-2026-39438
+- wordpress-solene/CVE-2026-39522
+
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
 
