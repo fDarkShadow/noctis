@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV SYSDESCR="Juniper Networks, Inc. srx340 internet router, kernel JUNOS 23.4R2-S7.4, Build date: 2026-01-01 00:00:00 UTC Copyright (c) 1996-2026 Juniper Networks, Inc."
+EXPOSE 161/udp
+CMD ["python3", "/app/server.py"]
