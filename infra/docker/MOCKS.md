@@ -21115,6 +21115,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-user-registration-stripe/CVE-2026-49081
 - wordpress-wp-jobsearch/CVE-2026-49057
 
+## wordpress-2026-lot427-mock
+- wordpress-kalles-addons/CVE-2026-73389
+- wordpress-outranking/CVE-2026-73385
+- wordpress-pay-with-contact-form-7/CVE-2026-73384
+- wordpress-track-geolocation-contact-form-7/CVE-2026-73386
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
