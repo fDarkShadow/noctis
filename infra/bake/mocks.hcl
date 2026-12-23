@@ -3470,6 +3470,7 @@ group "default" {
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
     "repomix-web-mock",
+    "reportico-52608-mock",
     "request-a-quote-14249-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
@@ -4565,11 +4566,13 @@ group "default" {
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-system-eventslist-xss-mock",
     "wordpress-bookly-mock",
+    "wordpress-broken-link-checker-18937-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
+    "wordpress-charitable-73994-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudsafe365-mock",
@@ -4654,6 +4657,7 @@ group "default" {
     "wordpress-pix-mock",
     "wordpress-pma-mod-mock",
     "wordpress-pods-ajax-mock",
+    "wordpress-popup-by-supsystic-73381-mock",
     "wordpress-premium-2026-mock",
     "wordpress-printcart-9725-mock",
     "wordpress-product-designer-mock",
@@ -36076,6 +36080,15 @@ target "repomix-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reportico-52608-mock" {
+  name       = "reportico-52608-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reportico-52608-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reportico-52608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-a-quote-14249-mock" {
   name       = "request-a-quote-14249-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45867,6 +45880,15 @@ target "wordpress-bookly-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-broken-link-checker-18937-mock" {
+  name       = "wordpress-broken-link-checker-18937-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-broken-link-checker-18937-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-broken-link-checker-18937-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-buddystream-sharebox-content-xss-mock" {
   name       = "wordpress-buddystream-sharebox-content-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45909,6 +45931,15 @@ target "wordpress-cf7integrations-6445-mock" {
   context    = "../docker/wordpress-cf7integrations-6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-charitable-73994-mock" {
+  name       = "wordpress-charitable-73994-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-charitable-73994-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-charitable-73994-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46665,6 +46696,15 @@ target "wordpress-pods-ajax-mock" {
   context    = "../docker/wordpress-pods-ajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pods-ajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-popup-by-supsystic-73381-mock" {
+  name       = "wordpress-popup-by-supsystic-73381-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-popup-by-supsystic-73381-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-popup-by-supsystic-73381-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

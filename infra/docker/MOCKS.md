@@ -5620,6 +5620,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-crowd/CVE-2022-26136
 - atlassian-crowd/CVE-2022-26137
 - atlassian-crowd/CVE-2022-43782
+- atlassian-crowd/CVE-2026-21582
 - atlassian-crowd/CVE-2026-21589
 - atlassian-fisheye-crucible/CVE-2017-14587
 - atlassian-fisheye-crucible/CVE-2017-14588
@@ -17883,6 +17884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## repomix-web-mock
 - repomix/CVE-2026-59703
 
+## reportico-52608-mock
+- reportico/CVE-2026-52608
+
 ## request-a-quote-14249-mock
 - wordpress-request-a-quote/CVE-2026-14249
 
@@ -21452,6 +21456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-bookly-mock
 - wordpress-bookly/CVE-2026-13395
 
+## wordpress-broken-link-checker-18937-mock
+- wordpress-broken-link-checker/CVE-2026-18937
+
 ## wordpress-buddystream-sharebox-content-xss-mock
 - wordpress-buddystream/wordpress-buddystream-sharebox-content-xss
 
@@ -21467,6 +21474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
+
+## wordpress-charitable-73994-mock
+- wordpress-charitable/CVE-2026-73994
 
 ## wordpress-click-n-chat-mock
 - wordpress-click-n-chat/CVE-2026-92997
@@ -21777,6 +21787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pods-ajax-mock
 - wordpress-pods/CVE-2026-19598
+
+## wordpress-popup-by-supsystic-73381-mock
+- wordpress-popup-by-supsystic/CVE-2026-73381
 
 ## wordpress-premium-2026-mock
 - wordpress-betterdocs-pro/CVE-2026-4348
