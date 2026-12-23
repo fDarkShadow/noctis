@@ -1498,6 +1498,7 @@
   "CVE-2013-1111": {"primary":[],"secondary":[]},
   "CVE-2013-1359": {"primary":[9.8],"secondary":[]},
   "CVE-2013-1360": {"primary":[9.8],"secondary":[]},
+  "CVE-2026-154738": {"primary":[],"secondary":[9.8]},
   "CVE-2013-1389": {"primary":[],"secondary":[]},
   "CVE-2013-1469": {"primary":[],"secondary":[]},
   "CVE-2013-1594": {"primary":[7.5],"secondary":[]},

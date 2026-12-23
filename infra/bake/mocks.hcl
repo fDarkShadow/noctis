@@ -2337,6 +2337,7 @@ group "default" {
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
+    "lot595-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -26229,6 +26230,15 @@ target "lot558-2026-mock" {
   context    = "../docker/lot558-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot558-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot595-2026-mock" {
+  name       = "lot595-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot595-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot595-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

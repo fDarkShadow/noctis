@@ -7805,12 +7805,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-dropfiles/CVE-2026-146806
 - joomla-dropfiles/CVE-2026-146807
 - joomla-easy-file-uploader/CVE-2026-107904
 - joomla-edocman/CVE-2026-133348
 - joomla-edocman/CVE-2026-136336
 - joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
+- joomla-joomcrm/CVE-2026-149331
 - joomla-joominvoice/CVE-2026-136369
 - joomla-joommedia/CVE-2026-136358
 - joomla-osgallery/CVE-2026-88854
@@ -13420,6 +13422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dialoqbase/CVE-2026-63189
 - phpgurukul-elms/CVE-2026-128662
 - wordpress-immonex-kickstart/CVE-2026-123419
+
+## lot595-2026-mock
+- headlessx/CVE-2026-154738
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
