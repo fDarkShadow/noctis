@@ -27,6 +27,11 @@ if SMA_VERSION:
     ).encode()
 
 
+# SONICWALL_SMA_MODE=other: another product printing a lower version on the same path.
+if os.environ.get("SONICWALL_SMA_MODE") == "other":
+    VULN_BODY = PATCHED_BODY = b"<html><head><title>Portal</title></head><body>Version 12.4.3-02000</body></html>"
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
