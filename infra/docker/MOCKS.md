@@ -302,6 +302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## aistore-mock
+- aistore/CVE-2026-65103
+
 ## aitemi-m300-mock
 - aitemi-m300/CVE-2026-58457
 
@@ -11575,6 +11578,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kolibri-mock
 - kolibri/CVE-2010-5301
 
+## komodo-periphery-mock
+- komodo/CVE-2026-110631
+
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
@@ -11751,6 +11757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
+
+## lightllm-embed-cache-mock
+- lightllm/CVE-2026-103041
 
 ## lightllm-mock
 - lightllm/CVE-2026-26220
@@ -16500,6 +16509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## radar-terminal-mock
+- radar/CVE-2026-82026
+
 ## radius-detect-mock
 - general/radius-detect
 
@@ -17257,6 +17269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-flash-video-xss-mock
 - wordpress-simple-flash-video/simple-flash-video-stats-action-xss
+
+## simple-form-ajax-mock
+- simple-form/CVE-2026-104748
 
 ## simple-form-mock
 - simple-form/simple-form-mail-relaying
@@ -19015,6 +19030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vlc-9743-mock
 - vlc/CVE-2014-9743
 
+## vlife-jwt-mock
+- vlife/CVE-2026-110612
+
 ## vmax-web-viewer-mock
 - vmax-web-viewer/vmax-web-viewer-empty-admin-password
 
@@ -20073,6 +20091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
 
+## wordpress-product-designer-mock
+- wordpress-product-designer-app/CVE-2026-75098
+
 ## wordpress-radius-booking-mock
 - wordpress-radius-booking/CVE-2026-39764
 
@@ -20175,6 +20196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
+
+## wordpress-zella-theme-mock
+- wordpress-zella-theme/CVE-2026-75873
 
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
@@ -21122,6 +21146,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ziproxy/CVE-2010-1513
 
 ## zitadel-mock
+- zitadel/CVE-2026-109373
 - zitadel/CVE-2026-32130
 
 ## zkbiosecurity-tomcat-manager-mock
