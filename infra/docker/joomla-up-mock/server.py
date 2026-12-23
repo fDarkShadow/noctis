@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/plugins/content/up/up.xml":
             code, ct = 200, "application/xml"
             body = ('<?xml version="1.0" encoding="utf-8"?>\n<extension version="3.4" type="plugin" group="content" '
-                    f'method="upgrade">\n<name>UP</name>\n<author>LOMART</author>\n<version>{VERSION}</version>\n</extension>\n')
+                    f'method="upgrade">\n<name>Content - UP</name>\n<author>LOMART</author>\n<version>{VERSION}</version>\n</extension>\n')
         data = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)

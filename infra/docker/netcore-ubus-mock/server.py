@@ -3,6 +3,7 @@
 
 NETCORE_MODE: vuln (the anonymous session may write wificfg, system, auto_update), patched
 (no write at all), other (answers result 4 to every request).
+NETCORE_RPCD=old: a permitted write to a missing section answers 0 (rpcd before August 2018).
 """
 import json
 import os
@@ -36,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/ubus":
             return self._send(404, "{}")
         allowed = MODE == "vuln" and config in ("wificfg", "system", "auto_update")
-        result = 4 if allowed or MODE == "other" else 6
+        missing = 0 if os.environ.get("NETCORE_RPCD") == "old" else 4
+        result = missing if allowed or MODE == "other" else 6
         self._send(200, json.dumps({"jsonrpc": "2.0", "id": ident, "result": [result]}, separators=(",", ":")))
 
 
