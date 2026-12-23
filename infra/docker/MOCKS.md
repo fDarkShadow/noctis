@@ -4993,6 +4993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
+## getsimple-53952-mock
+- getsimple/CVE-2026-53952
+
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
 
@@ -18049,6 +18052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## rtmedia-16482-mock
+- wordpress-rtmedia/CVE-2026-16482
+
 ## rtsp-detect-mock
 - general/rtsp-detect
 
@@ -19579,6 +19585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teamspeak3-udp-detect-mock
 - teamspeak/teamspeak3-udp-detect
+
+## tec-78006-mock
+- wordpress-the-events-calendar/CVE-2026-78006
 
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
@@ -22640,6 +22649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wpstorecart-84099-mock
+- wordpress-wpstorecart/CVE-2026-84099
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
