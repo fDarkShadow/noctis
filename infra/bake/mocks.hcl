@@ -798,6 +798,7 @@ group "default" {
     "cve-2026-lot236-mock",
     "cve-2026-lot260-mock",
     "cve-2026-lot332-mock",
+    "cve-2026-lot369-mock",
     "cve-2026-lot374-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -3375,6 +3376,7 @@ group "default" {
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "reddoxx-web-detect-mock",
+    "redeight-cms-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -12064,6 +12066,15 @@ target "cve-2026-lot332-mock" {
   context    = "../docker/cve-2026-lot332-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot332-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot369-mock" {
+  name       = "cve-2026-lot369-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot369-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot369-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35076,6 +35087,15 @@ target "reddoxx-web-detect-mock" {
   context    = "../docker/reddoxx-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redeight-cms-mock" {
+  name       = "redeight-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redeight-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redeight-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
