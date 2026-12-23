@@ -1924,6 +1924,7 @@ group "default" {
     "inim-smartlan-telnet-mock",
     "innbox-mock",
     "innoedit-mock",
+    "inout-easyrooms-mock",
     "inserter-cgi-mock",
     "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
@@ -2051,6 +2052,7 @@ group "default" {
     "jetformbuilder-12793-mock",
     "jetsmartfilters-56067-mock",
     "jetspeed-mock",
+    "jettweb-haber-mock",
     "jettweb-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
@@ -22816,6 +22818,15 @@ target "innoedit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inout-easyrooms-mock" {
+  name       = "inout-easyrooms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inout-easyrooms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inout-easyrooms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "inserter-cgi-mock" {
   name       = "inserter-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23943,6 +23954,15 @@ target "jetspeed-mock" {
   context    = "../docker/jetspeed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetspeed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jettweb-haber-mock" {
+  name       = "jettweb-haber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jettweb-haber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jettweb-haber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
