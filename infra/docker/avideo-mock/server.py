@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028, -33043, -33513, -40911).
+-89250, -126542, -145028, -33043, -33513, -40911, -84187, -85155).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -12,6 +12,7 @@ AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026
 AVIDEO_VIDEOS=none: no public video.
 AVIDEO_LOCALE=echo: the locale API returns translations whatever language is asked (control).
 AVIDEO_SOCKET=off: the YPTSocket plugin is disabled.
+AVIDEO_CALLBACK=guarded: on_publish.php refuses outside callers; lan: the caller is on a private network.
 A request without User-Agent gets no WordPress form, as on a real server.
 """
 import itertools
@@ -26,6 +27,7 @@ from mocklib import serve
 
 MODE = os.environ.get("AVIDEO_MODE", "patched")
 VULN = MODE == "vuln"
+CALLBACK = os.environ.get("AVIDEO_CALLBACK", "open")
 VERSION = os.environ.get("AVIDEO_VERSION") or ("26.0" if VULN else "29.0")
 SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
 
@@ -133,6 +135,18 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, json.dumps({"current": None, "rowCount": None, "total": total, "videos": videos},
                                    separators=(",", ":")), "application/json")
 
+    def _channels(self, body):
+        # CVE-2026-85155: a vulnerable server puts any sort key into ORDER BY and prints the failed statement.
+        names = [n[5:-1] for n in parse_qs(body) if n.startswith("sort[") and n.endswith("]")]
+        if VULN and names and re.fullmatch(r"noctis\w+", names[0]):
+            self._send(200, "SELECT u.*,  (SELECT count(v.id) FROM videos v where v.users_id = u.id) as total_videos  "
+                       "FROM users u  HAVING total_videos > 0  AND u.status = 'a'  ORDER BY  "
+                       f"{names[0]} ASC  LIMIT 0, 1000 \\nError : (1054) Unknown column '{names[0]}' in 'ORDER BY'",
+                       "application/json")
+            return
+        self._send(200, json.dumps({"error": False, "message": "", "response": []}, separators=(",", ":")),
+                   "application/json")
+
     def do_GET(self):
         url = urlsplit(self.path)
         if MODE == "other":
@@ -213,9 +227,18 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, json.dumps({"users_id": 0, "catName": cat, "current": 1, "rowCount": 1000,
                                         "total": 0, "rows": [], "status": "", "process_duration": 0.01}),
                        "application/json")
+        elif url.path == "/plugin/API/get.json.php" and parse_qs(url.query).get("APIName") == ["channels"]:
+            self._channels(body)
         elif url.path == "/plugin/Live/on_publish.php":
+            # AVIDEO_CALLBACK=guarded: 29.1.0 and later refuse outside callers (CVE-2026-84187).
+            if CALLBACK == "guarded":
+                self._send(403, "")
+                return
             sleep_of(parse_qs(body).get("name", [""])[0])
             self._send(401, "")
+        elif url.path == "/plugin/Live/on_record_done.php":
+            # Guarded since 29.0; a private-network caller (CALLBACK=lan) gets through.
+            self._send(200 if CALLBACK == "lan" else 403, "")
         else:
             self._send(404, "Not found")
 

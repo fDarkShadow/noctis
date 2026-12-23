@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HPE Networking Fabric Composer GET /api/versions (CVE-2026-95750).
 
-MODE: vuln | patched. VARIANT: "" | 73 (7.3 branch) | other
+MODE: vuln | patched. VARIANT: "" | 73 (7.3 branch) | 733 (7.3.3 / 7.3.4) | other
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         if VARIANT == "73":
             ver = "7.3.4-13000" if VULN else "7.3.5-13100"
+        elif VARIANT == "733":
+            ver = "7.3.3-12000" if VULN else "7.3.4-13000"
         else:
             ver = "7.4.0-14000" if VULN else "7.4.1-14100"
         if VARIANT == "other":
