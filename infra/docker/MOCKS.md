@@ -264,6 +264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## afs-callback-mock
 - afs/afs-client-version
 
+## agenta-mock
+- agenta/CVE-2026-155908
+
 ## agentchat-36719-mock
 - agentchat/CVE-2026-36719
 
@@ -4140,6 +4143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
 
+## fab-manager-mock
+- fab-manager/CVE-2026-146752
+
 ## fabric-composer-mock
 - aruba-fabric-composer/CVE-2026-95750
 
@@ -4926,6 +4932,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - guardian-language-system/CVE-2026-34099
 - guardian-language-system/CVE-2026-34106
 - guardian-language-system/CVE-2026-34107
+
+## guppy-2026-mock
+- guppy/CVE-2026-146750
+- guppy/CVE-2026-146751
 
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
@@ -6317,6 +6327,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - smf/smf-1-1-13-multiple
 - smf/smf-1-1-7-multiple
 - smf/smf-2-0-3-file-disclosure
+- snipe-it/CVE-2026-156125
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -8749,6 +8760,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
+- siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
@@ -9275,6 +9288,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-ecoblue-theme/CVE-2026-22338
+- wordpress-elasticpress/CVE-2026-116518
 - wordpress-elementor/CVE-2020-13864
 - wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
@@ -9899,6 +9913,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-waiting/CVE-2023-28659
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
+- wordpress-wcfm-membership/CVE-2026-120526
 - wordpress-wcfm-rest-api/CVE-2026-39794
 - wordpress-web-stories/CVE-2023-1979
 - wordpress-webp-converter-for-media/CVE-2021-25074
@@ -12103,6 +12118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linknat-vos-sqli-mock
 - linknat-vos/linknat-vos-login-sqli
+
+## linkpi-encoder-mock
+- linkpi-encoder/CVE-2026-155912
 
 ## linkspheric-mock
 - linkspheric/CVE-2009-3510
@@ -15290,6 +15308,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openpro/CVE-2008-7087
 
 ## openremote-mock
+- openremote/CVE-2026-134287
 - openremote/CVE-2026-66013
 - openremote/CVE-2026-66013-active
 
@@ -16767,6 +16786,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
 
+## pvr-media-reviews-mock
+- wordpress-pvr-media-reviews/CVE-2026-128900
+
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
@@ -17486,6 +17508,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - seportal/CVE-2008-5191
 
 ## seppmail-mock
+- seppmail/CVE-2026-130637
 - seppmail/CVE-2026-44127
 - seppmail/CVE-2026-44128
 
@@ -17857,6 +17880,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sitex/CVE-2009-1846
 
 ## siyuan-mock
+- siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 
@@ -19149,6 +19174,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
+
+## twenty-bazarr-2026-mock
+- bazarr/CVE-2026-137585
+- twenty/CVE-2026-137584
+- wordpress-swift-performance-lite/CVE-2026-119153
+- wordpress-wp-file-upload/CVE-2026-134173
 
 ## twiki-1838-mock
 - twiki/CVE-2011-1838
@@ -21764,6 +21795,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zitadel-mock
 - zitadel/CVE-2026-109373
+- zitadel/CVE-2026-155593
 - zitadel/CVE-2026-32130
 
 ## zkbiosecurity-tomcat-manager-mock
