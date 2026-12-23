@@ -952,6 +952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avideo-encoder-mock
 - avideo-encoder/CVE-2026-29058
 
+## avideo-live-88874-mock
+- avideo/CVE-2026-88874
+
 ## avideo-mock
 - avideo/CVE-2026-126542
 - avideo/CVE-2026-145028
@@ -3596,6 +3599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
+
+## dnd-elementor-18351-mock
+- wordpress-drag-and-drop-elementor/CVE-2026-18351
 
 ## dnd-wc-upload-mock
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
@@ -12956,6 +12962,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magento-2461-mock
 - magento/CVE-2011-2461
+
+## magento-ext-2026-mock
+- magefan-blog-graphql/CVE-2026-79323
+- mageplaza-blog/CVE-2026-79322
+- mageplaza-gdpr/CVE-2026-79324
 
 ## magento-local-xml-mock
 - magento/magento-local-xml-disclosure

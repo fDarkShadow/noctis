@@ -303,6 +303,7 @@ group "default" {
     "aver-ptc-40624-mock",
     "aviatrix-mock",
     "avideo-encoder-mock",
+    "avideo-live-88874-mock",
     "avideo-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
@@ -1003,6 +1004,7 @@ group "default" {
     "dmxready-sdl-mock",
     "dnalims-detect-mock",
     "dnalims-mock",
+    "dnd-elementor-18351-mock",
     "dnd-wc-upload-mock",
     "dnet-live-stats-mock",
     "dnp3-detect-mock",
@@ -2254,6 +2256,7 @@ group "default" {
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "magento-2461-mock",
+    "magento-ext-2026-mock",
     "magento-local-xml-mock",
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
@@ -7765,6 +7768,15 @@ target "avideo-encoder-mock" {
   context    = "../docker/avideo-encoder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avideo-encoder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avideo-live-88874-mock" {
+  name       = "avideo-live-88874-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avideo-live-88874-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avideo-live-88874-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14032,6 +14044,15 @@ target "dnalims-mock" {
   context    = "../docker/dnalims-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnalims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnd-elementor-18351-mock" {
+  name       = "dnd-elementor-18351-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnd-elementor-18351-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnd-elementor-18351-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25198,6 +25219,15 @@ target "magento-2461-mock" {
   context    = "../docker/magento-2461-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magento-2461-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magento-ext-2026-mock" {
+  name       = "magento-ext-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-ext-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-ext-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
