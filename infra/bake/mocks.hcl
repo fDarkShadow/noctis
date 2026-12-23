@@ -4721,6 +4721,7 @@ group "default" {
     "webmin-mock",
     "webnms-framework-detect-mock",
     "webnms-mock",
+    "webofisi-search-sqli-mock",
     "weborf-mock",
     "weborf-webdav-mock",
     "webp-server-go-53779-mock",
@@ -47671,6 +47672,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webofisi-search-sqli-mock" {
+  name       = "webofisi-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webofisi-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webofisi-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
