@@ -843,6 +843,7 @@ group "default" {
     "dasblog-mock",
     "databasus-mock",
     "databuff-mock",
+    "datacycle-32820-mock",
     "datalife-1412-mock",
     "datalogics-mock",
     "datalore-mock",
@@ -1506,6 +1507,7 @@ group "default" {
     "hermes-webui-terminal-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
+    "heyform-63429-mock",
     "hfs-mock",
     "hfs-session-61500-mock",
     "hidden-www-server-mock",
@@ -3859,6 +3861,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
+    "surrealdb-63757-mock",
     "surya-mock",
     "suse-sdbsearch-mock",
     "sveltekit-114063-mock",
@@ -12514,6 +12517,15 @@ target "databuff-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datacycle-32820-mock" {
+  name       = "datacycle-32820-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datacycle-32820-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datacycle-32820-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datalife-1412-mock" {
   name       = "datalife-1412-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18435,6 +18447,15 @@ target "hesk-5287-mock" {
   context    = "../docker/hesk-5287-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hesk-5287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "heyform-63429-mock" {
+  name       = "heyform-63429-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/heyform-63429-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/heyform-63429-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39437,6 +39458,15 @@ target "surgemail-web-interface-detect-mock" {
   context    = "../docker/surgemail-web-interface-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surgemail-web-interface-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surrealdb-63757-mock" {
+  name       = "surrealdb-63757-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surrealdb-63757-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surrealdb-63757-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
