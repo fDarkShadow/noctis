@@ -3401,6 +3401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dcerpc-epmapper-mock
 - general/dcerpc-endpoint-mapper
 
+## dcm4che-mock
+- dcm4che/CVE-2026-144471
+
 ## dcp-portal-2511-mock
 - dcp-portal/CVE-2004-2511
 
@@ -13049,6 +13052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lam-selfservicesaveok-xss-mock
 - ldap-account-manager/login-selfservicesaveok-xss
+
+## laminar-mock
+- laminar/CVE-2026-156142
 
 ## lamp-cloud-mock
 - lamp-cloud/CVE-2026-91996
@@ -24171,6 +24177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xedus-mock
 - xedus/CVE-2004-1646
+
+## xen-orchestra-mock
+- xen-orchestra/CVE-2026-91976
 
 ## xenforo-detect-mock
 - xenforo/xenforo-detect
