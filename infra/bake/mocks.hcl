@@ -4132,6 +4132,7 @@ group "default" {
     "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
+    "widzialnicms-mock",
     "wificam-mock",
     "wikidforum-mock",
     "wikiwebhelp-links-mock",
@@ -4224,6 +4225,7 @@ group "default" {
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
+    "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
@@ -4257,6 +4259,7 @@ group "default" {
     "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
+    "wordpress-local-sync-mock",
     "wordpress-lot113-mock",
     "wordpress-lot133-mock",
     "wordpress-lot144-mock",
@@ -41546,6 +41549,15 @@ target "wideimage-5519-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "widzialnicms-mock" {
+  name       = "widzialnicms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/widzialnicms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/widzialnicms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wificam-mock" {
   name       = "wificam-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42372,6 +42384,15 @@ target "wordpress-cf7-salesforce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cf7-upload-mock" {
+  name       = "wordpress-cf7-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cf7-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cf7-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cf7integrations-6445-mock" {
   name       = "wordpress-cf7integrations-6445-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42666,6 +42687,15 @@ target "wordpress-library-management-system-mock" {
   context    = "../docker/wordpress-library-management-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-library-management-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-local-sync-mock" {
+  name       = "wordpress-local-sync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-local-sync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-local-sync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

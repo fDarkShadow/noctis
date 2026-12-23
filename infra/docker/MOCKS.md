@@ -8939,6 +8939,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- widzialnicms/CVE-2026-110468
+- widzialnicms/CVE-2026-110469
 - winstone/CVE-2026-56122
 - wirtualna-uczelnia/CVE-2026-34906
 - woocommerce-simple-auctions/CVE-2026-42635
@@ -9062,6 +9064,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-complianz-gdpr/CVE-2023-33333
 - wordpress-contact-form-7-simple-recaptcha/CVE-2022-2187
 - wordpress-contact-form-7/CVE-2020-35489
+- wordpress-contact-form-7/CVE-2026-114432
 - wordpress-contact-form-builder/CVE-2019-11557
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
@@ -9809,6 +9812,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-db-backup/CVE-2026-4030
 - wordpress-wp-duplicate-page/CVE-2022-2093
+- wordpress-wp-duplicate/CVE-2026-123751
 - wordpress-wp-editor/CVE-2016-10885
 - wordpress-wp-editor/CVE-2016-10886
 - wordpress-wp-extra-file-types/CVE-2021-24936
@@ -19712,6 +19716,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wideimage-5519-mock
 - wideimage/CVE-2015-5519
 
+## widzialnicms-mock
+- widzialnicms/CVE-2026-110468
+- widzialnicms/CVE-2026-110469
+
 ## wificam-mock
 - wificam/CVE-2017-8225
 
@@ -20039,6 +20047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cf7-salesforce-mock
 - wordpress-cf7-salesforce/CVE-2026-49109
 
+## wordpress-cf7-upload-mock
+- wordpress-contact-form-7/CVE-2026-114432
+
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
 
@@ -20138,6 +20149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2026-12582
+
+## wordpress-local-sync-mock
+- wordpress-wp-duplicate/CVE-2026-123751
 
 ## wordpress-lot113-mock
 - wordpress-cubewp-framework/CVE-2026-13339
