@@ -28,7 +28,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found", "text/plain")
         elif MODE == "any_bearer" and auth.startswith("Bearer "):
             self._send(415, {"title": "Unsupported Media Type", "status": 415})
-        elif MODE == "vuln" and auth == "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFkbWluIiwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjQxMDI0NDQ4MDAsImlzcyI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLklzc3VlciIsImF1ZCI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLkF1ZGllbmNlIn0.IUm89tSc6twhp9CoEfEnv0Cb0I9Df47Yz9uyyEtGXt0":
+        elif MODE == "vuln_old" and auth == "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFkbWluIiwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjIxNDc0ODMwMDAsImlzcyI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLklzc3VlciIsImF1ZCI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLkF1ZGllbmNlIn0.Lk3P0mVvuaFGH8NhRFT2-Gv6HEQurElRmcXU5s4tRu0":
+            self._send(415, {"title": "Unsupported Media Type", "status": 415})
+        elif MODE == "vuln_norole" and auth == "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFkbWluIiwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjIxNDc0ODMwMDAsImlzcyI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLklzc3VlciIsImF1ZCI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLkF1ZGllbmNlIn0.EXRXA_Fh4vW9jWR10VXn4AJxMmQ1Ni4d-aMMDrhX-EY":
+            self._send(403, "Forbidden", "text/plain")
+        elif MODE == "vuln" and auth == "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6ImFkbWluIiwibmJmIjoxNzAwMDAwMDAwLCJleHAiOjIxNDc0ODMwMDAsImlzcyI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLklzc3VlciIsImF1ZCI6IlpLRUFDTVMuU2VjdXJpdHkuVG9rZW5zLkF1ZGllbmNlIn0.EXRXA_Fh4vW9jWR10VXn4AJxMmQ1Ni4d-aMMDrhX-EY":
             self._send(415, {"title": "Unsupported Media Type", "status": 415})
         else:
             self._send(401, "", "text/plain")

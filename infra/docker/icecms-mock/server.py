@@ -23,9 +23,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         prefix = "/WebResource/findresourcebynum/"
-        if not self.path.startswith(prefix):
+        path = self.path
+        if MODE == "vuln_api":
+            if not path.startswith("/api/"):
+                self._send(200, "<!doctype html><title>IceCMS</title>", "text/html")
+                return
+            path = path[4:]
+        if not path.startswith(prefix):
             self._send(404, {"status": 404})
-        elif MODE == "vuln":
+        elif MODE in ("vuln", "vuln_api"):
             word = self.path.rsplit("%20", 1)[-1]
             self._send(200, {"code": 500, "msg": "\n### Error querying database.  Cause: "
                              "java.sql.SQLSyntaxErrorException: You have an error in your SQL syntax; check the "
