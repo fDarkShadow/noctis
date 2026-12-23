@@ -25,10 +25,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/api/system" and MODE == "vuln":
-            self._send(200, '{"__v":0,"_id":"1","version":"1.7.8","contentsServer":{"url":"http://192.0.2.1:8080"},'
+        if self.path == "/api/system" and MODE in ("vuln", "newer"):
+            self._send(200, '{"__v":0,"_id":"1","version":"%s","contentsServer":{"url":"http://192.0.2.1:8080"},'
                        '"networkInterfaces":{"eth0":[{"address":"192.0.2.10","mac":"00:00:5e:00:53:01"}]},'
-                       '"serverTime":"2020-12-01T00:00:00.000Z","os":"linux","hostIp":"192.0.2.10"}', "application/json")
+                       '"serverTime":"2020-12-01T00:00:00.000Z","os":"linux","hostIp":"192.0.2.10"}'
+                       % ("2.0.10" if MODE == "newer" else "1.7.8"), "application/json")
         elif self.path == "/api/system":
             self._send(401, '{"message":"Unauthorized"}', "application/json")
         else:
