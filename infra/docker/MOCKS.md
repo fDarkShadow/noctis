@@ -4735,6 +4735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glfusion-mock
 - glfusion/CVE-2009-4796
 
+## glpi-139990-mock
+- glpi/CVE-2026-139990
+
 ## glpi-26263-mock
 - glpi/CVE-2026-26263
 
@@ -7025,6 +7028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-dj-classifieds/CVE-2026-61424
 - joomla-dropfiles/CVE-2026-146807
 - joomla-easy-file-uploader/CVE-2026-107904
+- joomla-edocman/CVE-2026-133348
+- joomla-edocman/CVE-2026-136336
+- joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027

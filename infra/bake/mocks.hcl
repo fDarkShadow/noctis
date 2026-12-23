@@ -1360,6 +1360,7 @@ group "default" {
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
+    "glpi-139990-mock",
     "glpi-26263-mock",
     "glpi-lfi-mock",
     "gmfeed-mock",
@@ -16871,6 +16872,15 @@ target "glfusion-mock" {
   context    = "../docker/glfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-139990-mock" {
+  name       = "glpi-139990-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-139990-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-139990-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
