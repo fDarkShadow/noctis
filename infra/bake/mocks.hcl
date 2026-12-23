@@ -349,6 +349,7 @@ group "default" {
     "berta-cms-mock",
     "bestshoppro-nowosci-str-xss-mock",
     "betsy-ress-page-lfi-mock",
+    "better-auth-mock",
     "beward-cgi-view-image-unauthenticated-mock",
     "beward-fileread-mock",
     "beward-ip-camera-default-credentials-mock",
@@ -781,6 +782,7 @@ group "default" {
     "databasus-mock",
     "datalife-1412-mock",
     "datalogics-mock",
+    "datalore-mock",
     "datatrack-mock",
     "datum-psm-mock",
     "db-gpt-73034-mock",
@@ -1725,6 +1727,7 @@ group "default" {
     "jobhut-mock",
     "jobscheduler-mock",
     "jojo-cms-mock",
+    "jooan-mock",
     "joodb-2026-mock",
     "joomla-0005-mock",
     "joomla-1018-mock",
@@ -7720,6 +7723,15 @@ target "betsy-ress-page-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "better-auth-mock" {
+  name       = "better-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/better-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/better-auth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "beward-cgi-view-image-unauthenticated-mock" {
   name       = "beward-cgi-view-image-unauthenticated-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11583,6 +11595,15 @@ target "datalogics-mock" {
   context    = "../docker/datalogics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datalogics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datalore-mock" {
+  name       = "datalore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalore-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20008,6 +20029,15 @@ target "jojo-cms-mock" {
   context    = "../docker/jojo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jojo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jooan-mock" {
+  name       = "jooan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jooan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jooan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
