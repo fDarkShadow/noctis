@@ -62,7 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         raw = self._body()
         secret = "nodepress-secret" if VULN else "3c0e7a52d1b94f6c8a1e"
         token = (self.headers.get("Authorization") or "").removeprefix("Bearer ")
-        if self.path == "/admin/login":
+        # MOCK_VARIANT=oldroute: releases 7.0.0 to 8.1.1
+        route = "/admin/check-token" if VARIANT == "oldroute" else "/admin/verify-token"
+        if self.path == "/admin/verify-token" and route != self.path:
+            self._json(404, {"status": "error", "message": "Cannot POST /admin/verify-token"})
+        elif self.path == "/admin/login":
             password = "cm9vdA==" if VULN else "Y2hhbmdlZC1wYXNzd29yZA=="
             if json.loads(raw or "{}").get("password") == password:
                 self._json(201, {"status": "success", "message": "Login succeeded", "result": {
@@ -72,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(401, {"status": "error", "message": "Password incorrect"})
         elif self.path == "/admin/logout":
             self._json(201, {"status": "success", "message": "Logout succeeded", "result": "ok"})
-        elif self.path == "/admin/verify-token" and valid(token, secret):
+        elif self.path == route and valid(token, secret):
             self._json(201, {"status": "success", "message": "Token is valid", "result": "ok"})
         else:
             self._json(401, {"status": "error", "message": "Authentication failed"})

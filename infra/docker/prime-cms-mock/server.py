@@ -40,6 +40,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, json.dumps({"data": {"isOnboarding": False}}))
         elif "createUser" in query:
             message = "Username or Email is required" if VULN else "No authentication"
+            # MOCK_VARIANT=scalar: accounts 0.19, createUser returns an ID and takes no selection
+            selected = "userId" in query
+            if selected == (VARIANT == "scalar"):
+                self._send(400, json.dumps({"errors": [{"message": "Invalid selection set on createUser"}]}))
+                return
             self._send(200, json.dumps({"errors": [{"message": message}], "data": {"createUser": None}}))
         else:
             self._send(400, "Bad request", "text/plain")
