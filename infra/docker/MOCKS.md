@@ -12184,6 +12184,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - craftcms/CVE-2026-115934
 - kubero/CVE-2026-125370
 
+## lot274-2026-mock
+- hcl-bigfix-remote-control/CVE-2026-67136
+- ictbroadcast/CVE-2026-73689
+- joomla-fileman/CVE-2026-144191
+- monibuca/CVE-2026-154382
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
