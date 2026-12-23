@@ -21400,6 +21400,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-syncee-global-dropshipping/CVE-2026-54846
 - wordpress-trinity-backup/CVE-2026-54839
 
+## wordpress-lot419-mock
+- wordpress-cartify-theme/CVE-2026-66465
+- wordpress-icarry/CVE-2026-66463
+- wordpress-journalist-ai/CVE-2026-66469
+- wordpress-nokri-theme/CVE-2026-66691
+- wordpress-storegrowth-sales-booster/CVE-2026-66466
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
