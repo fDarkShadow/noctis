@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Parse Server mock (CVE-2026-30947). PARSE_MODE: vuln (< 8.6.16), patched, open (classes readable) or nolivequery; PARSE_MOUNT (default /parse). Replies copied from parseplatform/parse-server 8.6.15 and 8.6.16."""
+"""Parse Server mock (CVE-2026-30947). PARSE_MODE: vuln (< 8.6.16), patched, open (classes readable), getclosed (only "get" closed on _User) or nolivequery; PARSE_MOUNT (default /parse). Replies copied from parseplatform/parse-server 8.6.15 and 8.6.16."""
 import base64
 import hashlib
 import json
 import os
 import struct
+from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from mocklib import serve
@@ -38,7 +39,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not Found")
         if self.headers.get("X-Parse-Application-Id") != "myAppId":
             return self._send(403, '{"error":"unauthorized"}', "application/json")
-        if MODE == "open" or path.endswith("_Role"):
+        where = json.loads(parse_qs(urlsplit(self.path).query).get("where", ["{}"])[0])
+        op = "get" if list(where) == ["objectId"] and isinstance(where["objectId"], str) else "find"
+        closed = "get" if MODE == "getclosed" else "find"
+        if MODE == "open" or path.endswith("_Role") or op != closed:
             return self._send(200, '{"results":[]}', "application/json")
         self._send(400, '{"code":119,"error":"Permission denied"}', "application/json")
 
@@ -76,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
                 if msg.get("op") == "connect":
                     self._push({"op": "connected", "clientId": "mock"})
                 elif msg.get("op") == "subscribe":
-                    if MODE != "vuln" and MODE != "open" and msg["query"]["className"] == "_User":
+                    if MODE == "patched" and msg["query"]["className"] == "_User":
                         self._push({"op": "error", "error": "Permission denied", "code": 119, "reconnect": False, "requestId": 1})
                     else:
                         self._push({"op": "subscribed", "clientId": "mock", "requestId": 1})
