@@ -3184,6 +3184,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2018-lot693-mock
+- easyndexer/CVE-2018-25178
+- edtv/CVE-2018-25171
+- gps-tracking-system/CVE-2018-25192
+- gumbo-cms/CVE-2018-25179
+- rmedia-sms/CVE-2018-25173
+
 ## cve-2019-lot687-mock
 - joomla-jbusinessdirectory/CVE-2019-25752
 - joomla-jclassifiedsmanager/CVE-2019-25751
