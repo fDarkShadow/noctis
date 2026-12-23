@@ -1666,6 +1666,7 @@ group "default" {
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
+    "hongjing-ehr-mock",
     "hoppscotch-mock",
     "horde-0932-mock",
     "horde-2741-mock",
@@ -1851,6 +1852,7 @@ group "default" {
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
+    "infoticketing-mock",
     "infusedwoo-2026-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
@@ -1863,6 +1865,7 @@ group "default" {
     "innbox-mock",
     "innoedit-mock",
     "inserter-cgi-mock",
+    "inspur-hcm-cloud-mock",
     "instantforum-9468-mock",
     "integra32-mock",
     "intel-amt-5689-mock",
@@ -3676,6 +3679,7 @@ group "default" {
     "rdp-detect-mock",
     "rdp-starttls-detect-mock",
     "readyecommerce-mock",
+    "readymade-unilevel-mock",
     "realestate7-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
@@ -3689,6 +3693,7 @@ group "default" {
     "redis-commander-mock",
     "redis-mock",
     "redis-wannamine-mock",
+    "redsea-ehr-mock",
     "redvector-136168-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
@@ -5367,6 +5372,7 @@ group "default" {
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
     "yoco-logs-mock",
+    "yonyou-u8-crm-mock",
     "youdatasum-cpas-57529-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
@@ -20341,6 +20347,15 @@ target "honeywell-xlweb-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hongjing-ehr-mock" {
+  name       = "hongjing-ehr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hongjing-ehr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hongjing-ehr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hoppscotch-mock" {
   name       = "hoppscotch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21993,6 +22008,15 @@ target "informix-detect-mock" {
   tags       = ["noctis/informix-detect-mock:${variant}"]
 }
 
+target "infoticketing-mock" {
+  name       = "infoticketing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoticketing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoticketing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "infusedwoo-2026-mock" {
   name       = "infusedwoo-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22094,6 +22118,15 @@ target "inserter-cgi-mock" {
   context    = "../docker/inserter-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/inserter-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inspur-hcm-cloud-mock" {
+  name       = "inspur-hcm-cloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inspur-hcm-cloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inspur-hcm-cloud-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38291,6 +38324,15 @@ target "readyecommerce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "readymade-unilevel-mock" {
+  name       = "readymade-unilevel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/readymade-unilevel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/readymade-unilevel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "realestate7-mock" {
   name       = "realestate7-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38404,6 +38446,15 @@ target "redis-wannamine-mock" {
   context    = "../docker/redis-wannamine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redis-wannamine-mock:${variant}"]
+}
+
+target "redsea-ehr-mock" {
+  name       = "redsea-ehr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redsea-ehr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redsea-ehr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "redvector-136168-mock" {
@@ -53434,6 +53485,15 @@ target "yoco-logs-mock" {
   context    = "../docker/yoco-logs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yoco-logs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yonyou-u8-crm-mock" {
+  name       = "yonyou-u8-crm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yonyou-u8-crm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yonyou-u8-crm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
