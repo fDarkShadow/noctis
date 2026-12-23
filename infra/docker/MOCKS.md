@@ -2511,6 +2511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clearbudget/clearbudget-sqlite-database-exposure
 
 ## clearpass-snmp-mock
+- aruba-clearpass/CVE-2026-76750
+- aruba-clearpass/CVE-2026-76752
+- aruba-clearpass/CVE-2026-79796
 - aruba-clearpass/CVE-2026-79801
 
 ## clearsite-mock
@@ -19474,6 +19477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spip-acs-mock
 - spip/CVE-2026-104071
+
+## spip-crayons-mock
+- spip/CVE-2026-104070
 
 ## spip-filtre-mock
 - spip/CVE-2026-77647

@@ -3926,6 +3926,7 @@ group "default" {
     "spip-72708-mock",
     "spip-72709-mock",
     "spip-acs-mock",
+    "spip-crayons-mock",
     "spip-filtre-mock",
     "spip-mock",
     "spip-plugins-mock",
@@ -40274,6 +40275,15 @@ target "spip-acs-mock" {
   context    = "../docker/spip-acs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spip-acs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-crayons-mock" {
+  name       = "spip-crayons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-crayons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-crayons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
