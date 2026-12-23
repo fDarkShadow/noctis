@@ -4024,6 +4024,7 @@ group "default" {
     "wordpress-bonuspressx-xss-mock",
     "wordpress-booking-system-eventslist-xss-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
+    "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
@@ -40317,6 +40318,15 @@ target "wordpress-buddystream-sharebox-content-xss-mock" {
   context    = "../docker/wordpress-buddystream-sharebox-content-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-buddystream-sharebox-content-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cargo-events-2026-mock" {
+  name       = "wordpress-cargo-events-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cargo-events-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cargo-events-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
