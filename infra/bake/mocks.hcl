@@ -955,6 +955,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "dedecms-referer-mock",
     "deepaudit-mock",
     "deepcode-mock",
     "deepofix-mock",
@@ -1771,6 +1772,7 @@ group "default" {
     "http-put-delete-mock",
     "http-security-headers-inventory-mock",
     "http-server-banner-mock",
+    "http-server-spa-mock",
     "http-trace-mock",
     "http-version-mock",
     "http-version-page-mock",
@@ -3768,6 +3770,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "redsea-ehr-mock",
+    "redv-signage-mock",
     "redvector-136168-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
@@ -3818,6 +3821,7 @@ group "default" {
     "rlogin-detect-mock",
     "rm-safetynet-snpfiltered-xss-mock",
     "robots-txt-mock",
+    "rocketchat-loadhistory-mock",
     "rocketchat-mock",
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
@@ -4728,6 +4732,7 @@ group "default" {
     "weaver-ecology-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
+    "weaver-exportimport-mock",
     "web-at-all-404-url-xss-mock",
     "web-crawl-mock",
     "web-directory-free-28142-mock",
@@ -14110,6 +14115,15 @@ target "dd-wrt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dedecms-referer-mock" {
+  name       = "dedecms-referer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dedecms-referer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dedecms-referer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deepaudit-mock" {
   name       = "deepaudit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21402,6 +21416,15 @@ target "http-server-banner-mock" {
   context    = "../docker/http-server-banner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/http-server-banner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-server-spa-mock" {
+  name       = "http-server-spa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-server-spa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-server-spa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39240,6 +39263,15 @@ target "redsea-ehr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redv-signage-mock" {
+  name       = "redv-signage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redv-signage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redv-signage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redvector-136168-mock" {
   name       = "redvector-136168-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39682,6 +39714,15 @@ target "robots-txt-mock" {
   context    = "../docker/robots-txt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/robots-txt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rocketchat-loadhistory-mock" {
+  name       = "rocketchat-loadhistory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rocketchat-loadhistory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rocketchat-loadhistory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47815,6 +47856,15 @@ target "weaver-eoffice-mock" {
   context    = "../docker/weaver-eoffice-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weaver-eoffice-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weaver-exportimport-mock" {
+  name       = "weaver-exportimport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-exportimport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-exportimport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
