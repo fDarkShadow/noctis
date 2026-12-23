@@ -2221,7 +2221,7 @@
   "ea-gbook/CVE-2009-5095.yaml": "3ac09b1b644f35977deee61228cd1d62897757dc75127afc414d5daea6ab7234",
   "easy-file-sharing/CVE-2006-5714.yaml": "93fea4acd26437f09f07c493abf0254763f32cee1353eff5fbb9f66926f7ee34",
   "easy-paypal-events-tickets/CVE-2026-32834.yaml": "1e40843e3cda68c5df1ba8d630fcc0cae3b366add64f2c73a344ea3ed4dbfa5a",
-  "easyappointments/CVE-2026-108758.yaml": "ecf1d44adbb73cea5e87eba617b1274ccd219714ed5e3e55617ef7922bcc00b1",
+  "easyappointments/CVE-2026-108758.yaml": "d4c3f07666e042f7596aceea0e1d9ad2f8238f75ceb38c96d5717cf5a8c75dcf",
   "easycafe/CVE-2025-34119.yaml": "ecf8b35c0dd0d27b4b6111fef9d99a5e27113d88ced5bcd09ac182ff237da586",
   "easyio/easyio-bacnet-discover-devices-command-injection.yaml": "e46dd46d5e91c21cee992cdb23144b1c83f7be9a0ef320c2598528f08db904e2",
   "easyio/easyio-detect.yaml": "24315c8c62dbde418c23d027732621bd53de71819c6616deffb3a174b28f8595",
