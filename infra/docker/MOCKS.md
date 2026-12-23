@@ -5206,6 +5206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freerdp-input-mock
 - freerdp/CVE-2026-137457
 
+## freesms-mock
+- freesms/CVE-2019-25506
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
@@ -19938,6 +19941,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
+
+## simple-job-script-mock
+- simple-job-script/CVE-2019-25498
+- simple-job-script/CVE-2019-25499
+- simple-job-script/CVE-2019-25500
 
 ## simple-search-mock
 - simple-search/CVE-2009-4866
