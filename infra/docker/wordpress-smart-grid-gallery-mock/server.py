@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Video Gallery (smart-grid-gallery) readme. Modes (SGG_MODE): vuln, patched, other (another plugin), catchall."""
+"""Video Gallery (smart-grid-gallery) readme. Modes (SGG_MODE): vuln, patched, first (1.0.2, short title), other (another title), catchall."""
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from mocklib import serve
 
 MODE = os.environ.get("SGG_MODE", "patched")
-READMES = {'vuln': '=== Video Gallery - Vimeo and YouTube Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.1.7\nLicense: GPLv2\n\n== Description ==\n', 'patched': '=== Video Gallery - Vimeo and YouTube Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.1.8\nLicense: GPLv2\n\n== Description ==\n', 'other': '=== Video Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.0.0\nLicense: GPLv2\n\n== Description ==\n'}
+READMES = {'vuln': '=== Video Gallery - Vimeo and YouTube Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.1.7\nLicense: GPLv2\n\n== Description ==\n', 'patched': '=== Video Gallery - Vimeo and YouTube Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.1.8\nLicense: GPLv2\n\n== Description ==\n', 'other': '=== Video Gallery Pro ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.0.0\nLicense: GPLv2\n\n== Description ==\n', 'first': '=== Video Gallery ===\nContributors: noctis\nRequires at least: 5.0\nStable tag: 1.0.2\nLicense: GPLv2\n\n== Description ==\n'}
 
 
 class Handler(BaseHTTPRequestHandler):
