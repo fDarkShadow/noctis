@@ -1822,6 +1822,7 @@ group "default" {
     "joomla-xshop-mock",
     "joomla-yjcontactus-view-lfi-mock",
     "joomla-youtube-gallery-mock",
+    "joomla-youtube-gallery-search-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
     "joostina-search-xss-mock",
@@ -20789,6 +20790,15 @@ target "joomla-youtube-gallery-mock" {
   context    = "../docker/joomla-youtube-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-youtube-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-youtube-gallery-search-mock" {
+  name       = "joomla-youtube-gallery-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-youtube-gallery-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-youtube-gallery-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
