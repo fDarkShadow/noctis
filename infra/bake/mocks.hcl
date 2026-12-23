@@ -64,6 +64,7 @@ group "default" {
     "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
     "admentor-mock",
+    "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
     "adminsystems-cms-mock",
@@ -2911,6 +2912,7 @@ group "default" {
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
     "pcworx-tcp-detect-mock",
+    "pdfding-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
     "pearweb-mock",
@@ -4641,6 +4643,7 @@ group "default" {
     "wp-viewheadline-sqli-mock",
     "wp-vwpresent-4570-mock",
     "wp-w3-total-cache-8724-mock",
+    "wp-w3tc-5032-mock",
     "wp-w3tc-9282-mock",
     "wp-webengage-4574-mock",
     "wp-wpml-mock",
@@ -5395,6 +5398,15 @@ target "admentor-mock" {
   context    = "../docker/admentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admidio-htaccess-mock" {
+  name       = "admidio-htaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admidio-htaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admidio-htaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30830,6 +30842,15 @@ target "pcworx-tcp-detect-mock" {
   tags       = ["noctis/pcworx-tcp-detect-mock:${variant}"]
 }
 
+target "pdfding-mock" {
+  name       = "pdfding-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pdfding-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pdfding-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pdg-shopping-cart-mock" {
   name       = "pdg-shopping-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46300,6 +46321,15 @@ target "wp-w3-total-cache-8724-mock" {
   context    = "../docker/wp-w3-total-cache-8724-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-w3-total-cache-8724-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-w3tc-5032-mock" {
+  name       = "wp-w3tc-5032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-w3tc-5032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-w3tc-5032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

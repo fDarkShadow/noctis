@@ -200,6 +200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admentor-mock
 - admentor/CVE-2002-0308
 
+## admidio-htaccess-mock
+- admidio/CVE-2026-34381
+
 ## admidio-mock
 - admidio/CVE-2008-5209
 
@@ -7701,6 +7704,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opencast/CVE-2025-55202
 - opencast/CVE-2025-61788
 - opencast/CVE-2025-61906
+- openclaw/CVE-2026-32916
+- openclaw/CVE-2026-35638
 - openclaw/CVE-2026-41394
 - openclaw/CVE-2026-44109
 - openemr/CVE-2017-1000240
@@ -15976,6 +15981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pcworx-tcp-detect-mock
 - general/pcworx-tcp-detect
 
+## pdfding-mock
+- pdfding/CVE-2026-34376
+
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
 
@@ -21567,6 +21575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-w3-total-cache-8724-mock
 - wordpress/CVE-2014-8724
+
+## wp-w3tc-5032-mock
+- wordpress-w3-total-cache/CVE-2026-5032
 
 ## wp-w3tc-9282-mock
 - wordpress-w3-total-cache/CVE-2026-9282-file-read
