@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "v2":
             return self._send(200, '{"error":{"code":-32601,"message":"Method not found"}}', headers=head)
         if MODE == "vuln":
-            return self._send(200, '{"result":[]}', headers=head)
+            return self._send(200, '{"result":["00000000-0000-4000-8000-000000000001"]}', headers=head)
         self._send(200, '{"error":{"code":-32602,"kind":"NotAllowed","message":"Method not allowed"},"id":1}', headers=head)
 
 
