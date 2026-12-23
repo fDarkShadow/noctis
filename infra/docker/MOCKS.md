@@ -24000,6 +24000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-dsidxpress-4521-mock
 - wp-dsidxpress/CVE-2014-4521
 
+## wp-duplicator-11738-mock
+- wordpress-duplicator/CVE-2020-11738
+
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207
 
