@@ -9454,7 +9454,7 @@
   "webedition/webedition-detect.yaml": "4f598aa2519fc8d90aaf3e99840357ca034325d9f7d485a35100c5d30c2a0d0c",
   "weberp/weberp-accountsections-xss.yaml": "4341c255418fba7b80c31ab63bda0860425cc319f71d99c42e1fffbaaa30d7f6",
   "weberp/weberp-pathprefix-lfi.yaml": "8987f33ced634fb777620b00abfb46f8899b7198f334acd22f969b4b3265c74b",
-  "weberpmesv2/CVE-2026-49827.yaml": "59331c90dfaca005f7a18785e530791bc51a4a312118bcf95295e1e27349b721",
+  "weberpmesv2/CVE-2026-49827.yaml": "473cb90512f533c334432d66aa80dbd8b032be9a5c90ece43f2c62238337e3b9",
   "webfileexplorer/CVE-2009-1323.yaml": "3f91615283690995ec5a23b3154768515817a33c84c377d92862774a272e4ea1",
   "webgrind/CVE-2018-12909.yaml": "96d93f0362282fac1317e323a7d5bdaeeb775969d695f9e33b52772dc6e40be9",
   "webgrind/webgrind-index-datafile-xss.yaml": "2f59afecafab9138225963de3406da328e351ec6da25554da2fe48d6a681bea5",

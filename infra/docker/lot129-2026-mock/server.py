@@ -14,7 +14,7 @@ OTHER = os.environ.get("LOT129_OTHER") == "1"
 CATCHALL = os.environ.get("LOT129_CATCHALL") == "1"
 
 LOGIN = ('<html><head><title>WEB ERP MES</title>'
-         '<link rel="stylesheet" href="/css/theme-nest2prod.css"></head>'
+         '<link rel="stylesheet" href="/vendor/adminlte/dist/css/adminlte.min.css"></head>'
          '<body><form action="/login" method="post"></form></body></html>')
 EXPENSE_FILE = re.compile(r"^/en/human-resources/expense/file/[a-f0-9\-]+\.(jpeg|jpg|png|gif|pdf)$")
 
