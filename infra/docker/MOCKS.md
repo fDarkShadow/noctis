@@ -1002,6 +1002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
+## axxon-one-mock
+- axxon-one/CVE-2026-121022
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -1779,6 +1782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## busybox-telnet-mock
 - busybox/unprotected-telnet-console
+
+## busybox-tftpd-mock
+- busybox/CVE-2026-136411
 
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
@@ -2786,6 +2792,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quentn-wp/CVE-2026-84068
 - siam-server/CVE-2026-71809
 - spms-server/CVE-2026-71801
+
+## cve-2026-lot231-mock
+- ofbiz/CVE-2026-105330
+- wordpress-elex-helpdesk/CVE-2026-114630
+- wordpress-gs-jwt-auth/CVE-2026-113615
+- wordpress-mail-mage/CVE-2026-110532
 
 ## cve-2026-lot232-mock
 - craftcms/CVE-2026-123488
@@ -3933,6 +3945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventlog-16900-mock
+- manageengine/CVE-2026-16900
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -4088,6 +4103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
+
+## fabric-composer-mock
+- aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-76571
@@ -4773,6 +4791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
+
+## gpustack-102895-mock
+- gpustack/CVE-2026-102895
 
 ## gpustack-mock
 - gpustack/CVE-2026-58658
@@ -6490,6 +6511,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-version-page-mock
 - aja-helo-plus/CVE-2026-47097
+- anticsrf/CVE-2026-131914
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
 - apache-jspwiki/CVE-2021-44140
@@ -6964,6 +6986,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-11767
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
+- hortusfox/CVE-2026-134034
 - joomcck/CVE-2026-154683
 - joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
@@ -8940,6 +8963,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25124
 - vllm/CVE-2026-41523
 - vulnity/CVE-2026-75903
+- wavelog/CVE-2026-55508
 - webinfos/CVE-2026-12872
 - webmin/CVE-2006-3392
 - webmin/CVE-2006-4542
@@ -9004,6 +9028,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2024-36452
 - webmin/CVE-2024-45692
 - webmin/CVE-2025-61541
+- webmin/CVE-2026-134644
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
@@ -9061,6 +9086,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-ambient-theme/CVE-2026-66566
 - wordpress-anual-archive/CVE-2023-0178
+- wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
 - wordpress-astra-sites/CVE-2021-42360
@@ -10024,6 +10050,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2021-24281
 - wordpress-wpcf7-redirect/CVE-2021-24282
 - wordpress-wpcf7-redirect/CVE-2022-0250
+- wordpress-wpconnect/CVE-2026-135202
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
 - wordpress-wpdiscuz/CVE-2023-3869
@@ -14618,6 +14645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-http-detect-mock
 - nginx/nginx-http-detect
 
+## nginxpulse-mock
+- nginxpulse/CVE-2026-129171
+
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect
 
@@ -19041,10 +19071,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uddi-http-detect-mock
 - uddi/uddi-http-detect
 
-## udraw-mock
-- wordpress-udraw/CVE-2026-128857
-- wordpress-udraw/CVE-2026-128857-upload
-
 ## uebimiau-install-stage-lfi-mock
 - uebimiau/uebimiau-install-stage-lfi
 
@@ -19491,6 +19517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
+
+## wavelog-mock
+- wavelog/CVE-2026-55508
 
 ## wavlink-sync-mock
 - wavlink/CVE-2026-89010
@@ -20058,6 +20087,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vtables/CVE-2026-89216
 - woo-telegram/CVE-2026-109516
 
+## wordpress-2026-lot241-mock
+- wordpress-give-peer-to-peer/CVE-2026-82568
+- wordpress-give-peer-to-peer/CVE-2026-82663
+- wordpress-optimole/CVE-2026-124969
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -20298,6 +20332,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-local-sync-mock
 - wordpress-wp-duplicate/CVE-2026-123751
+- wordpress-wp-duplicate/CVE-2026-14491
 
 ## wordpress-lot113-mock
 - wordpress-cubewp-framework/CVE-2026-13339
@@ -20517,6 +20552,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
+
+## wordpress-udraw-mock
+- wordpress-udraw/CVE-2026-128853
+- wordpress-udraw/CVE-2026-128857
+- wordpress-udraw/CVE-2026-128857-upload
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
