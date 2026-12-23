@@ -54,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, run_id, "text/plain")
 
     def do_DELETE(self):
-        found = re.fullmatch(r"/api/workflow/([0-9a-f-]{36})/remove", self.path)
+        found = re.fullmatch(r"/api/workflow/([0-9a-f-]{36})/remove\?archiveWorkflow=false", self.path)
         if found and RUNS.pop(found[1], None):
             self._send(200, "")
         else:

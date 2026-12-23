@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gorse dashboard mock. Modes: vuln (dashboard login, dump open), vuln_open (nothing protected),
-patched (dump behind the login), other (another product answering 405 the same way)."""
+patched (dump behind the login),
+patched_open (0.5.10 with no login at all), other (another product answering 405 the same way)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -27,6 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             title = "Some Admin Console" if MODE == "other" else "Gorse Dashboard"
             self._send(200, f"<!doctype html><html><head><title>{title}</title></head></html>", "text/html")
+        elif self.path == "/api/dashboard/stats" and MODE in ("vuln_open", "patched_open"):
+            version = "v0.5.8" if MODE == "vuln_open" else "v0.5.10"
+            self._send(200, '{"BinaryVersion": "%s"}' % version, "application/json")
         elif self.path == "/api/dashboard/userinfo":
             if MODE in ("vuln", "patched"):
                 self._send(401, "unauthorized")
