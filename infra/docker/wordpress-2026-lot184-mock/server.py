@@ -2,7 +2,8 @@
 """WordPress endpoints for the lot 184 tests (CVE-2026-81809, -62071, -89296).
 
 LOT184_TARGET selects the plugin: paytm, fileupload or prolike.
-MOCK_VARIANT: other (another plugin), noinject (affected Pro Like Button, injection blocked).
+MOCK_VARIANT: other (another plugin), noinject (affected Pro Like Button, injection blocked),
+trunk (old release: "Stable tag: trunk", version only in the changelog).
 """
 import os
 import re
@@ -44,6 +45,8 @@ class Handler(BaseHTTPRequestHandler):
             slug_name = name
         if self.path == f"/wp-content/plugins/{slug}/readme.txt":
             version = affected if VULN else fixed
+            if VARIANT == "trunk":
+                version = f"trunk\n\n== Changelog ==\n\n= {'4.25.0' if VULN else fixed} =\n* notes"
             self._send(200, f"=== {slug_name} ===\nContributors: x\nStable tag: {version}\n", "text/plain")
             return
         if TARGET == "prolike" and self.path == "/":

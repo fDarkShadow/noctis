@@ -5,6 +5,7 @@ TASKCLUSTER_MODE:    vuln (100.2.0, $where filters run) | patched (100.3.0, no f
 TASKCLUSTER_VARIANT: "" | denied (anonymous role grants nothing) | echo (not Taskcluster, repeats the request)
                      | providers (only the worker provider list is readable)
                      | csp (100.2.0 with CSP_ENABLED)
+                     | providers_csp (same, only the provider list readable)
 """
 import json
 import os
@@ -50,10 +51,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, json.dumps({"errors": [{"message": "Bad request"}]}))
         if not VULN:
             return self._send(400, json.dumps({"errors": [{"message": 'Unknown argument "filter" on field "Query.roles".'}]}))
-        if VARIANT == "csp":
+        if VARIANT == "csp" or (VARIANT == "providers_csp" and "WorkerManagerProviders" in query):
             return self._send(200, json.dumps({"errors": [{"message": 'In CSP mode, sift does not support strings in "$where" condition'}], "data": None}))
         providers = "WorkerManagerProviders" in query
-        if VARIANT == "denied" or (VARIANT == "providers" and not providers):
+        if VARIANT == "denied" or (VARIANT in ("providers", "providers_csp") and not providers):
             return self._send(200, json.dumps({"errors": [{"message": "You do not have sufficient scopes.",
                                                             "code": "InsufficientScopes"}], "data": None}))
         found = WHERE.fullmatch(where)
