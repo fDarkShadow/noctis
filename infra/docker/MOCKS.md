@@ -2914,6 +2914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cudy-mock
+- cudy/CVE-2026-71960
+
 ## cultbooking-detect-mock
 - cultbooking/cultbooking-detect
 
@@ -4596,6 +4599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
+
+## formie-mock
+- formie/CVE-2026-52889
 
 ## formmail-mock
 - formmail/CVE-2009-1776
@@ -19081,6 +19087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sths-mock
 - sths/CVE-2012-1217
 
+## stigmem-mock
+- stigmem/CVE-2026-76243
+
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
 
@@ -22321,6 +22330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
 
+## wp-stitch-express-mock
+- wp-stitch-express/CVE-2026-73394
+
 ## wp-support-plus-mock
 - wp-support-plus/CVE-2026-11590
 
@@ -22939,6 +22951,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-zoo/CVE-2026-74803
 - joomla-zoo/CVE-2026-74804
 - wp-nikstore-core/CVE-2026-73388
+- wp-total-donations/CVE-2026-73390
 - wp-total-donations/CVE-2026-73391
 
 ## zookeeper-mock
