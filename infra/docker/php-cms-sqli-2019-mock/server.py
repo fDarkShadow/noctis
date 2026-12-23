@@ -6,6 +6,7 @@ SQL_MODE   vuln (the injected SELECT is evaluated) | patched (input bound: only 
 SQL_PREFIX directory the application lives under (default "")
 SQL_VERSION version announced by the JHotelReservation manifest (default 6.0.7 / 6.0.8)
 SQL_BLIND  "1": vulnerable search whose result is never displayed (jhotel version fallback)
+SQL_LEGACY "1": jhotel only answers the older controller=search&task=searchHotels form
 """
 import html
 import os
@@ -69,7 +70,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         form = parse_qs(raw)
         if (APP == "jhotel" and url.path == PREFIX + "/index.php" and "option=com_jhotelreservation" in url.query
-                and form.get("task") == ["hotels.searchHotels"]):
+                and (form.get("controller") == ["search"] and form.get("task") == ["searchHotels"]
+                     if os.environ.get("SQL_LEGACY") == "1" else form.get("task") == ["hotels.searchHotels"])):
             self._query(form.get("rooms", [""])[0])
         else:
             self._send(404, "Not found")
