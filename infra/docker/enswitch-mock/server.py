@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Integrics Enswitch JSON API mock for CVE-2026-107640.
 ENSWITCH_MODE: vuln (unknown user answers 204), patched (403), catchall (204 on every API path),
-other (another product)."""
+other (another product), vuln_multiline (vuln, reply spread over several lines)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -13,7 +13,8 @@ MODE = os.environ.get("ENSWITCH_MODE", "patched")
 
 
 def reply(code, key, message):
-    return json.dumps({"responses": [{"code": code, "key": key, "message": message}]})
+    indent = 2 if MODE == "vuln_multiline" else None
+    return json.dumps({"responses": [{"code": code, "key": key, "message": message}]}, indent=indent)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -38,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(url.query)
             if "username" not in query or "password" not in query:
                 self._send(200, reply(400, "error_parameter_missing", "A required parameter is missing."))
-            elif MODE == "vuln":
+            elif MODE.startswith("vuln"):
                 # No such user: the unfixed handler answers 204 and changes nothing.
                 self._send(200, reply("204", "", "OK"))
             else:
