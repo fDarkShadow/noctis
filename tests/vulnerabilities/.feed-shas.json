@@ -360,6 +360,8 @@
   "articlesetup/articlesetup-search-xss-sqli.yaml": "c39607bc4a130f5ae9ee0f6fadd277bba614deb387dc0e78c092876603072469",
   "artmedic-links/artmedic-links-index-file-read.yaml": "e2ce1b7c725ce713597c7bd1634d72360392017ef142fea1c3e54dc51cd0bd46",
   "aruba-fabric-composer/CVE-2026-95750.yaml": "2e2fd045a94c779fac9df6e24a975d4cc67e23e0044dad4ad6fe8662d3c66c03",
+  "arubaos-cx/CVE-2026-73749.yaml": "3602f7d07954601b02a913a5e77abf7eb93b5c28eff191e5ad37d424a2626086",
+  "arubaos-cx/CVE-2026-73778.yaml": "2935050e1e4e00dbc74eeb98a41e7f5ff78455d408592d48fdd544b86355c603",
   "arubaos/CVE-2026-79844.yaml": "2bb7b927b0c730a942f30670915c3ffe0efc2a00359470ef6dba32ad3fe2bc77",
   "arubaos/CVE-2026-79846.yaml": "e547d4d8f701787f73aa39e85f3739f0cca53296efec625a04dbdbcdbc33ba64",
   "arubaos/CVE-2026-79848.yaml": "dc27f932652303dc8851cceee56eb6cb5f906595853e57b50c4efb2b5aaa88d9",
