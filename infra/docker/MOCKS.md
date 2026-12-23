@@ -13710,6 +13710,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
 
+## lot665-2026-mock
+- gsoap/CVE-2019-25355
+- labcollector/CVE-2019-25438
+- thesystem/CVE-2019-25441
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
