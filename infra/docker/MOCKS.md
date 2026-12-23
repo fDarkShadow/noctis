@@ -2588,6 +2588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26217
 
+## crawlab-mock
+- crawlab/CVE-2026-90945
+
 ## crawltrack-mock
 - crawltrack/CVE-2010-4537
 
@@ -2858,6 +2861,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## deepwiki-open-mock
 - deepwiki-open/CVE-2026-72602
+- deepwiki-open/CVE-2026-90946
 
 ## delegate-mock
 - delegate/CVE-2005-0861
@@ -3356,6 +3360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolphin-viewfriends-xss-mock
 - dolphin/dolphin-viewfriends-xss
+
+## domain-for-sale-mock
+- domain-for-sale/CVE-2026-89023
 
 ## domoticz-mock
 - domoticz/no-password
@@ -11651,6 +11658,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lightllm-mock
 - lightllm/CVE-2026-26220
+- lightllm/CVE-2026-90919
 
 ## lightneasy-1937-mock
 - lightneasy/CVE-2009-1937

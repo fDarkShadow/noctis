@@ -701,6 +701,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-mock",
     "crawl4ai-mock",
+    "crawlab-mock",
     "crawltrack-mock",
     "cre-loaded-mock",
     "creasito-mock",
@@ -937,6 +938,7 @@ group "default" {
     "dolphin-mock",
     "dolphin-modules-upload-mock",
     "dolphin-viewfriends-xss-mock",
+    "domain-for-sale-mock",
     "domoticz-mock",
     "dorg-detect-mock",
     "dorg-results-mock",
@@ -10805,6 +10807,15 @@ target "crawl4ai-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crawlab-mock" {
+  name       = "crawlab-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crawlab-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crawlab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crawltrack-mock" {
   name       = "crawltrack-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12911,6 +12922,15 @@ target "dolphin-viewfriends-xss-mock" {
   context    = "../docker/dolphin-viewfriends-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-viewfriends-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "domain-for-sale-mock" {
+  name       = "domain-for-sale-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/domain-for-sale-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/domain-for-sale-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
