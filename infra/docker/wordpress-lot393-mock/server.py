@@ -3,7 +3,7 @@
 
 LOT393_PRODUCT: cf7post | thrive | byteflows | xendit | wpfts
 LOT393_MODE:    vuln | patched
-LOT393_VARIANT: "" | other (another product) | asset (version only in a page asset) | nohook (the request gives no verdict)
+LOT393_VARIANT: "" | old (xendit 5.x readme, the callback would save the payload) | other (another product) | asset (version only in a page asset) | nohook (the request gives no verdict)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -24,6 +24,8 @@ PRODUCTS = {
 }
 SLUG, README, TITLE, ASSET, VULN_VERSION, FIXED_VERSION = PRODUCTS[PRODUCT]
 VERSION = VULN_VERSION if VULN else FIXED_VERSION
+if VARIANT == "old":
+    VERSION = "5.1.2"
 BASE = "/wp-content/plugins/%s/" % SLUG
 
 

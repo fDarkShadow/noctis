@@ -11875,7 +11875,7 @@
   "wordpress-wpvivid-backuprestore/CVE-2023-5121.yaml": "16efd86daa40a394f9ddd526bbc4defb329186a4054814973bcfde9c35342d0c",
   "wordpress-wpvivid-backuprestore/CVE-2023-5576.yaml": "e3696dabf95a12d2f220cec3b9572f016d0044a4fa0bb13b8feb0df2eb5f9303",
   "wordpress-wpvivid-backuprestore/CVE-2026-1357.yaml": "f0b9d24147ba5f44b1e9424a9d37dc7561736f0a0031e558aa5a22e636b541e2",
-  "wordpress-xendit-payment/CVE-2026-66473.yaml": "c5c166bb4cd070a3c02c14cf8b0833b99a5c93a1e234fb88ef34e5cd00286663",
+  "wordpress-xendit-payment/CVE-2026-66473.yaml": "60e3378a8d61ff63c0bfceec0a6f94079ce39d62e310718a16d7ffa236abf8f2",
   "wordpress-xili-language/wordpress-xili-language-lang-xss.yaml": "ac685bacf8f854157bc6cc174e49eb6d86dfcda64617d70b15f322e583ae4604",
   "wordpress-xstore/CVE-2026-3326.yaml": "b8699741a57e7eb193c9baf1080eb1a1a5e43de79f6bf325fdbadb7d13c038b1",
   "wordpress-yet-another-related-posts-plugin/CVE-2022-45374.yaml": "3009c24c919275c28f1cf13f16841f696297ffbdd68f5643817ce021a2bb89a4",
