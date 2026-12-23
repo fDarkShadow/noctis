@@ -434,6 +434,7 @@ group "default" {
     "bitweaver-5192-mock",
     "bitweaver-mock",
     "bitweaver-register-xss-mock",
+    "bitzoom-mock",
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
@@ -1301,6 +1302,7 @@ group "default" {
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "evershop-mock",
+    "eversync-mock",
     "evidently-75111-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
@@ -2597,6 +2599,7 @@ group "default" {
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
+    "meneame-pligg-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -2769,6 +2772,7 @@ group "default" {
     "musebot-mock",
     "music-daemon-mock",
     "musicbox-xss-mock",
+    "musicco-mock",
     "muster-mock",
     "muucmf-mock",
     "mvnforum-1183-mock",
@@ -3324,6 +3328,7 @@ group "default" {
     "pearl-ip-camera-mock",
     "pearweb-mock",
     "pecio-cms-xss-mock",
+    "pedidos-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
@@ -9436,6 +9441,15 @@ target "bitweaver-register-xss-mock" {
   context    = "../docker/bitweaver-register-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bitweaver-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitzoom-mock" {
+  name       = "bitzoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitzoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitzoom-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17191,6 +17205,15 @@ target "evershop-mock" {
   context    = "../docker/evershop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/evershop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eversync-mock" {
+  name       = "eversync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eversync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eversync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28776,6 +28799,15 @@ target "memphis-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "meneame-pligg-mock" {
+  name       = "meneame-pligg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meneame-pligg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meneame-pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "merak-webmail-1503-mock" {
   name       = "merak-webmail-1503-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30306,6 +30338,15 @@ target "musicbox-xss-mock" {
   context    = "../docker/musicbox-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/musicbox-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "musicco-mock" {
+  name       = "musicco-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musicco-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musicco-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35267,6 +35308,15 @@ target "pecio-cms-xss-mock" {
   context    = "../docker/pecio-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pedidos-mock" {
+  name       = "pedidos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pedidos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pedidos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
