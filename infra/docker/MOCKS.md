@@ -5219,6 +5219,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-67441
 
 ## fuxa-mock
+- fuxa/CVE-2025-69985
 - fuxa/CVE-2026-13207
 - fuxa/CVE-2026-25752
 - fuxa/CVE-2026-25893
@@ -23023,6 +23024,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geya-theme/CVE-2025-58924
 - wordpress-joly-theme/CVE-2025-58953
 - wordpress-neuronet-theme/CVE-2025-58952
+
+## wordpress-lot634-mock
+- wordpress-listee/CVE-2025-12981
+- wordpress-tutor-lms/CVE-2025-13673
 
 ## wordpress-lot69-mock
 - wordpress-atomlab/CVE-2026-39590
