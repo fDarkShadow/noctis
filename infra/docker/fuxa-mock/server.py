@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43946, -43947, -72586), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2025-69985, CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43946, -43947, -72586), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
 editor-only (login required for the editor alone),
-nr-open (Node-RED settings public) or other (same answers behind another product's page).
+nr-open (Node-RED settings public),
+no-scripts (like vuln, empty script list) or other (same answers behind another product's page).
 """
 import base64
 import hashlib
@@ -17,7 +18,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("FUXA_MODE", "patched")
-VULN = MODE in ("vuln", "open", "editor-only")
+VULN = MODE in ("vuln", "open", "editor-only", "no-scripts")
 SECRET = b"frangoteam751" if VULN else b"4f9c2b0d7a1e4c55a6f0d3b98e2c1a77"
 SOCKETS = {}  # engine.io sid -> pending packets (CVE-2026-72586)
 USERS = [{"username": "admin", "fullname": "Administrator Account", "password": "$2a$10$mockmockmockmock", "groups": -1}]
@@ -62,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _gated(self):
         """1.2.9 with Node-RED enabled: its guard sits in front of the whole server and only trusts the Referer."""
-        return MODE == "vuln" and "/fuxa" not in self.headers.get("Referer", "")
+        return MODE in ("vuln", "no-scripts") and "/fuxa" not in self.headers.get("Referer", "")
 
     def _is_admin(self):
         if MODE == "open":
@@ -103,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/project":
             project = {"version": "1.00", "scripts": [{"id": "s_mock-1", "name": "calc", "sync": False,
                                                        "parameters": [], "mode": "SERVER"}]}
+            if MODE == "no-scripts":
+                project["scripts"] = []
             self._send(200, json.dumps(project, separators=(",", ":")))
         elif self.path == "/api/settings":
             cfg = {"version": 1.4, "language": "en", "uiPort": 1881, "secureEnabled": MODE != "open"}
@@ -185,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r'return "NOCTIS" \+ \((\d+) \* (\d+)\);', str(script.get("code")))
             if not (VULN or MODE == "other") or not script.get("test"):
                 self._denied()
-            elif script.get("id") != "s_mock-1" or not m:
+            elif MODE == "no-scripts" or script.get("id") != "s_mock-1" or not m:
                 self._send(400, {"error": "unauthorized_error", "message": "Unauthorized!"})
             else:
                 self._send(200, "NOCTIS%d" % (int(m[1]) * int(m[2])))
