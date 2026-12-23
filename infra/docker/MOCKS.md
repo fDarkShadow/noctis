@@ -11571,6 +11571,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
 
+## joomla-wp-2026-lot253-mock
+- joomla-chronoforms/CVE-2026-133336
+- joomla-chronoforms/CVE-2026-133337
+- joomla-event-booking/CVE-2026-133342
+- wordpress-music-player-for-woocommerce/CVE-2026-135266
+- wordpress-premmerce-brands/CVE-2026-135630
+
 ## joomla-xball-mock
 - joomla/joomla-com-xball-sqli
 

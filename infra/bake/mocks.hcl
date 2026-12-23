@@ -1882,6 +1882,7 @@ group "default" {
     "joomla-timereturns-sqli-mock",
     "joomla-virtuemart-mock",
     "joomla-weblinks-mock",
+    "joomla-wp-2026-lot253-mock",
     "joomla-xball-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
@@ -21524,6 +21525,15 @@ target "joomla-weblinks-mock" {
   context    = "../docker/joomla-weblinks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-weblinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-wp-2026-lot253-mock" {
+  name       = "joomla-wp-2026-lot253-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-wp-2026-lot253-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-wp-2026-lot253-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
