@@ -4495,6 +4495,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-jobsearch-54186-mock",
+    "wp-joomla-lot276-mock",
     "wp-jsrestaurant-mock",
     "wp-jssor-eventer-plugins-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
@@ -44924,6 +44925,15 @@ target "wp-jobsearch-54186-mock" {
   context    = "../docker/wp-jobsearch-54186-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-jobsearch-54186-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-joomla-lot276-mock" {
+  name       = "wp-joomla-lot276-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-joomla-lot276-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-joomla-lot276-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
