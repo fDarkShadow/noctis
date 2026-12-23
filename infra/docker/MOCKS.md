@@ -12494,6 +12494,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
 
+## moos-mock
+- moos/CVE-2026-85427
+- moos/CVE-2026-85428
+
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
@@ -16251,6 +16255,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
 
+## r2r-mock
+- r2r/CVE-2026-82526
+- r2r/CVE-2026-82527
+
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
@@ -18904,6 +18912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
+## wazuh-authd-mock
+- wazuh/CVE-2026-74038
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -19627,6 +19638,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-core/CVE-2026-66656
 - wordpress-multiparcels/CVE-2026-66655
 
+## wordpress-lot144-mock
+- wordpress-locatoraid/CVE-2026-66680
+- wordpress-paymob-for-woocommerce/CVE-2026-66611
+- wordpress-swatchly/CVE-2026-66605
+- wordpress-thegem/CVE-2026-66609
+
 ## wordpress-lot147-mock
 - wordpress-affiliate-pro/CVE-2026-32558
 - wordpress-tonda-core/CVE-2026-28152
@@ -19718,6 +19735,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read
+
+## wordpress-readabler-dinatur-mock
+- wordpress-dinatur/CVE-2026-12983
+- wordpress-mp-restaurant-menu/CVE-2026-73400
+- wordpress-readabler/CVE-2026-74015
+- wordpress-simple-file-list/CVE-2026-16616
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402

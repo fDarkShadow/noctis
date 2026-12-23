@@ -2228,6 +2228,7 @@ group "default" {
     "moodle-mock",
     "moodle-phpcoverage-home-xss-mock",
     "moonlit-backdoor-mock",
+    "moos-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
@@ -3074,6 +3075,7 @@ group "default" {
     "quotes-llama-56062-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
+    "r2r-mock",
     "rabbitmq-9494-mock",
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
@@ -3907,6 +3909,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -4134,6 +4137,7 @@ group "default" {
     "wordpress-library-management-system-mock",
     "wordpress-lot113-mock",
     "wordpress-lot133-mock",
+    "wordpress-lot144-mock",
     "wordpress-lot147-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
@@ -4155,6 +4159,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
+    "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
@@ -24393,6 +24398,15 @@ target "moonlit-backdoor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moos-mock" {
+  name       = "moos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moosocial-tags-view-xss-mock" {
   name       = "moosocial-tags-view-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31942,6 +31956,15 @@ target "qwikiwiki-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "r2r-mock" {
+  name       = "r2r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/r2r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/r2r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rabbitmq-9494-mock" {
   name       = "rabbitmq-9494-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39371,6 +39394,15 @@ target "watson-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wazuh-authd-mock" {
+  name       = "wazuh-authd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wazuh-authd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wazuh-authd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41410,6 +41442,15 @@ target "wordpress-lot133-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot144-mock" {
+  name       = "wordpress-lot144-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot144-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot144-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-lot147-mock" {
   name       = "wordpress-lot147-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41596,6 +41637,15 @@ target "wordpress-rb-agency-mock" {
   context    = "../docker/wordpress-rb-agency-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-readabler-dinatur-mock" {
+  name       = "wordpress-readabler-dinatur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-readabler-dinatur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-readabler-dinatur-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
