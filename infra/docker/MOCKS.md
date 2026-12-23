@@ -2827,6 +2827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
 
+## danmu-api-mock
+- danmu-api/CVE-2026-116485
+
 ## darwin-streaming-server-mock
 - darwin-streaming-server/darwin-parse-xml-cgi
 
@@ -12077,6 +12080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
+## maccms-mock
+- maccms/CVE-2026-116214
+
 ## machform-detect-mock
 - machform/machform-detect
 
@@ -16617,6 +16623,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rcblog-mock
 - rcblog/rcblog-post-traversal
 
+## rclone-mock
+- rclone/CVE-2026-116191
+- rclone/CVE-2026-41176
+
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220
@@ -21060,6 +21070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-116207-mock
+- yeswiki/CVE-2026-116207
 
 ## yeswiki-52770-mock
 - yeswiki/CVE-2026-52770
