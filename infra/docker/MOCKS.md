@@ -2796,6 +2796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfyui-56671-mock
 - comfyui/CVE-2026-56671
 
+## comfyui-manager-mock
+- comfyui-manager/CVE-2026-156189
+
 ## comfyui-mock
 - comfyui/CVE-2026-68771
 - comfyui/CVE-2026-68771-rce
@@ -5621,6 +5624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hcl-domino-detect-mock
 - lotus-domino/hcl-domino-http-detect
+
+## headlessx-redis-mock
+- headlessx/CVE-2026-156301
 
 ## healthd-detect-mock
 - healthd/healthd-detect
@@ -13805,6 +13811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maxsite-87927-mock
 - maxsite-cms/CVE-2026-87927
 
+## maxun-mock
+- maxun/CVE-2026-156298
+
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
 
@@ -18067,6 +18076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## portix-print-page-lfi-mock
 - portix-cms/portix-print-page-lfi
 
+## portkey-gateway-mock
+- portkey-gateway/CVE-2026-156320
+
 ## posh-login-xss-mock
 - posh/posh-login-message-xss
 
@@ -18322,6 +18334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qa-heatmap-analytics-27544-mock
 - wordpress-qa-heatmap-analytics/CVE-2026-27544
+
+## qcadoo-mes-mock
+- qcadoo-mes/CVE-2026-148632
 
 ## qexo-mock
 - qexo/CVE-2026-44828

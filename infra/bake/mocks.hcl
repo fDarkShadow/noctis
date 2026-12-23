@@ -751,6 +751,7 @@ group "default" {
     "comfortable-mexican-sofa-default-credentials-mock",
     "comfortable-mexican-sofa-detect-mock",
     "comfyui-56671-mock",
+    "comfyui-manager-mock",
     "comfyui-mock",
     "comicshout-mock",
     "communigate-detect-mock",
@@ -1607,6 +1608,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "hcl-domino-detect-mock",
+    "headlessx-redis-mock",
     "healthd-detect-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
@@ -2456,6 +2458,7 @@ group "default" {
     "mattermost-detect-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
+    "maxun-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
@@ -3464,6 +3467,7 @@ group "default" {
     "portainer-mock",
     "portainer-noauth-mock",
     "portix-print-page-lfi-mock",
+    "portkey-gateway-mock",
     "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
@@ -3548,6 +3552,7 @@ group "default" {
     "pygeoapi-stac-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
+    "qcadoo-mes-mock",
     "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
@@ -12074,6 +12079,15 @@ target "comfyui-56671-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "comfyui-manager-mock" {
+  name       = "comfyui-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfyui-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfyui-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "comfyui-mock" {
   name       = "comfyui-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19726,6 +19740,14 @@ target "hcl-domino-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "headlessx-redis-mock" {
+  name       = "headlessx-redis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/headlessx-redis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/headlessx-redis-mock:${variant}"]
+}
+
 target "healthd-detect-mock" {
   name       = "healthd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27308,6 +27330,15 @@ target "maxsite-87927-mock" {
   context    = "../docker/maxsite-87927-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maxsite-87927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maxun-mock" {
+  name       = "maxun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxun-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36324,6 +36355,15 @@ target "portix-print-page-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "portkey-gateway-mock" {
+  name       = "portkey-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portkey-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portkey-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "posh-login-xss-mock" {
   name       = "posh-login-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37064,6 +37104,15 @@ target "qa-heatmap-analytics-27544-mock" {
   context    = "../docker/qa-heatmap-analytics-27544-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qa-heatmap-analytics-27544-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qcadoo-mes-mock" {
+  name       = "qcadoo-mes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qcadoo-mes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qcadoo-mes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
