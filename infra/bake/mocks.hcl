@@ -799,6 +799,7 @@ group "default" {
     "cve-2026-lot260-mock",
     "cve-2026-lot332-mock",
     "cve-2026-lot369-mock",
+    "cve-2026-lot374-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -2130,6 +2131,7 @@ group "default" {
     "linux-rootkit-nginx-mock",
     "listdom-conekta-knitpay-2026-mock",
     "listserv-showtpl-mock",
+    "litellm-mock",
     "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -2230,6 +2232,7 @@ group "default" {
     "mambo-site-server-mock",
     "manageengine-10189-mock",
     "manageengine-1049-mock",
+    "manageengine-11374-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -4678,6 +4681,7 @@ group "default" {
     "wp-lot248-mock",
     "wp-lot250-mock",
     "wp-lot287-mock",
+    "wp-lot367-2026-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -4769,6 +4773,7 @@ group "default" {
     "wsal-54806-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
+    "wso2-apim-mock",
     "wso2-carbon-detect-mock",
     "wsus-admin-console-detect-mock",
     "wu-imapd-1782-mock",
@@ -12076,6 +12081,15 @@ target "cve-2026-lot369-mock" {
   context    = "../docker/cve-2026-lot369-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot369-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot374-mock" {
+  name       = "cve-2026-lot374-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot374-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot374-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23964,6 +23978,15 @@ target "listserv-showtpl-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "litellm-mock" {
+  name       = "litellm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litellm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litellm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "literadius-mock" {
   name       = "literadius-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24855,6 +24878,15 @@ target "manageengine-1049-mock" {
   context    = "../docker/manageengine-1049-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-1049-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-11374-mock" {
+  name       = "manageengine-11374-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-11374-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-11374-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46743,6 +46775,15 @@ target "wp-lot287-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot367-2026-mock" {
+  name       = "wp-lot367-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot367-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot367-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot61-mock" {
   name       = "wp-lot61-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47558,6 +47599,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wso2-apim-mock" {
+  name       = "wso2-apim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wso2-apim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wso2-apim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

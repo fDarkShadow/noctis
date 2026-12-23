@@ -1938,6 +1938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## capgo-mock
 - capgo/CVE-2026-56238
+- capgo/CVE-2026-56323
 
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
@@ -2785,6 +2786,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
+- crawl4ai/CVE-2026-56258
 
 ## crawlab-mock
 - crawlab/CVE-2026-90945
@@ -2945,6 +2947,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-elements/CVE-2026-56028
 - wordpress-paytium/CVE-2026-56030
 - wordpress-uncanny-automator/CVE-2026-56031
+
+## cve-2026-lot374-mock
+- wordpress-divi-form-builder/CVE-2026-5524
+- wordpress-pos-entegrator/CVE-2026-57688
 
 ## cvs-pserver-mock
 - general/cvs-pserver
@@ -12466,6 +12472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
+## litellm-mock
+- litellm/CVE-2026-49468
+
 ## literadius-mock
 - literadius/literadius-locator-sqli
 
@@ -12811,6 +12820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-1049-mock
 - manageengine/CVE-2012-1049
+
+## manageengine-11374-mock
+- manageengine/CVE-2026-11374
 
 ## manageengine-37415-mock
 - manageengine/CVE-2021-37415
@@ -21826,6 +21838,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photostack-gallery/CVE-2026-2024
 - wpnakama/CVE-2026-2495
 
+## wp-lot367-2026-mock
+- wordpress-food-and-drink-menu/CVE-2026-54835
+- wordpress-gutenverse-companion/CVE-2026-54832
+- wordpress-object-cache-4-everyone/CVE-2026-54834
+- wordpress-quick-adsense-reloaded/CVE-2026-54824
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
@@ -22106,6 +22124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wso2-apim-mock
+- wso2/CVE-2026-2053
 
 ## wso2-carbon-detect-mock
 - wso2/wso2-carbon-detect
