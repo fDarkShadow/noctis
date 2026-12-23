@@ -5139,6 +5139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fuxa-42922-mock
 - fuxa/CVE-2026-42922
 
+## fuxa-67441-mock
+- fuxa/CVE-2026-67441
+
 ## fuxa-mock
 - fuxa/CVE-2026-13207
 - fuxa/CVE-2026-25752
@@ -13835,6 +13838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
 
+## mcp-python-interpreter-mock
+- mcp-python-interpreter/CVE-2026-155815
+
 ## mcp-toolbox-93328-mock
 - mcp-toolbox/CVE-2026-93328
 
@@ -16602,6 +16608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
 
+## openequella-mock
+- openequella/CVE-2026-138610
+
 ## openfiler-phpinfo-mock
 - openfiler/openfiler-phpinfo-exposure
 
@@ -18600,6 +18609,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redeight-cms-mock
 - redeight-cms/CVE-2026-53690
+
+## redis-commander-mock
+- redis-commander/CVE-2026-157031
 
 ## redis-mock
 - general/redis-unauthenticated
