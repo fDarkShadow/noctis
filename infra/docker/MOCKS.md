@@ -20803,6 +20803,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-mcp/CVE-2026-40775
 - wordpress-wpforo/CVE-2026-40767
 
+## wordpress-2026-lot353-mock
+- wordpress-laurits/CVE-2026-40736
+- wordpress-micdrop/CVE-2026-39580
+- wordpress-mildhill/CVE-2026-39573
+- wordpress-reina/CVE-2026-40735
+- wordpress-user-registration-stripe/CVE-2026-40726
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
