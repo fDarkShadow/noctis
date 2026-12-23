@@ -1319,6 +1319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-web-filter-detect-mock
 - barracuda/barracuda-web-filter-detect
 
+## bartender-mock
+- bartender/CVE-2026-25550
+
 ## bas-device-detect-mock
 - ba-systems/bas-device-detect
 
@@ -4586,6 +4589,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
+
+## hippoo-mock
+- wordpress-hippoo/CVE-2026-10580
 
 ## hirschmann-webui-detect-mock
 - hirschmann/hirschmann-webui-detect
@@ -11464,6 +11470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## luxcal-sqli-mock
 - luxcal/index-id-sqli
 
+## lyrion-mock
+- logitech-media-server/CVE-2026-50234
+
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
@@ -15717,6 +15726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quagga-vty-mock
 - quagga/quagga-vty-no-password
 
+## quantastor-mock
+- quantastor/CVE-2026-10880
+
 ## quantum-mock
 - quantum/quantum-scalar-lfi
 
@@ -16944,6 +16956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
+
+## spcdm-10737-mock
+- wordpress-sp-client-document-manager/CVE-2026-10737
 
 ## speakout-mock
 - wordpress-speakout/CVE-2026-39530
