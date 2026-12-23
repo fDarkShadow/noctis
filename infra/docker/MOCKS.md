@@ -1826,6 +1826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chapterone-40731-mock
+- wordpress-chapterone/CVE-2026-40731
+
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
@@ -8729,6 +8732,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-monitor/CVE-2023-34007
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2020-12800
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-3459
+- wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5710
 - wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718
 - wordpress-duplicate-page/CVE-2021-24681
@@ -8884,6 +8888,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jet-engine/CVE-2026-12360
+- wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
 - wordpress-kadence-woocommerce-email-designer/CVE-2023-47186
@@ -9114,6 +9119,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
+- wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-promo-theme/CVE-2026-22325
@@ -9325,6 +9331,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2020-11727
 - wordpress-woo-order-export-lite/CVE-2022-35275
 - wordpress-woo-order-export-lite/CVE-2022-40128
+- wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
@@ -10564,8 +10571,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-script-console-mock
 - jenkins/jenkins-script-console-exposed
 
+## jet-engine-49084-mock
+- wordpress-jet-engine/CVE-2026-49084
+
 ## jet-engine-54187-mock
 - wordpress-jet-engine/CVE-2026-54187
+
+## jet-search-49079-mock
+- wordpress-jet-search/CVE-2026-49079
+
+## jet-smart-filters-48875-mock
+- wordpress-jet-smart-filters/CVE-2026-48875
 
 ## jetbooking-mock
 - wordpress-jet-booking/CVE-2026-54820
@@ -10866,6 +10882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-nonumber-lfi-mock
 - joomla/nonumber-extension-manager-lfi
 
+## joomla-pagebuilderck-mock
+- joomla-page-builder-ck/CVE-2026-56290
+
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 
@@ -11072,6 +11091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
+
+## kestra-mock
+- kestra/CVE-2026-49869
 
 ## keycloak-http-detect-mock
 - keycloak/keycloak-http-detect
@@ -12129,6 +12151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
+
+## montonio-connection-mock
+- wordpress-montonio-for-woocommerce/CVE-2026-48873
 
 ## moodle-1711-mock
 - moodle/CVE-2004-1711
@@ -14138,6 +14163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## old-post-spinner-logview-lfi-mock
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
 
+## ollama-mock
+- ollama/CVE-2026-5757
+
 ## ollance-member-login-mock
 - ollance/ollance-member-login-cookie-sqli
 
@@ -15328,6 +15356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpunity-newsmanager-mock
 - phpunity-newsmanager/CVE-2010-0799
+
+## phpuploader-mock
+- phpuploader/CVE-2026-56124
 
 ## phpvideopro-medialist-xss-mock
 - phpvideopro/medialist-path-xss
@@ -18969,6 +19000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
+## wordpress-advance-product-search-mock
+- wordpress-advance-product-search/CVE-2026-56070
+
 ## wordpress-advanced-301-redirect-mock
 - wordpress-advanced-301-redirect/CVE-2026-49067
 
@@ -19621,6 +19655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpdatatables-49080-mock
+- wordpress-wpdatatables/CVE-2026-49080
 
 ## wpn-xm-xss-mock
 - wpn-xm/wpn-xm-webinterface-page-xss
