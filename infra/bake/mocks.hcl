@@ -1775,6 +1775,7 @@ group "default" {
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
     "joomla-memorix-sqli-mock",
+    "joomla-miniorange-saml-mock",
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
@@ -1842,6 +1843,7 @@ group "default" {
     "kace-mock",
     "kajona-4742-mock",
     "kaltura-mock",
+    "kaltura-mwembed-mock",
     "kanboard-default-credentials-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
@@ -3713,6 +3715,7 @@ group "default" {
     "trane-tracer-28254-mock",
     "trane-tracer-sc-web-detect-mock",
     "transform-fs-2577-mock",
+    "translatepress-19632-mock",
     "traq-plugin-injection-mock",
     "trend-iwsva-detect-mock",
     "trend-micro-imss-console-mock",
@@ -20337,6 +20340,15 @@ target "joomla-memorix-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-miniorange-saml-mock" {
+  name       = "joomla-miniorange-saml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-miniorange-saml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-miniorange-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-minitek-faqbook-mock" {
   name       = "joomla-minitek-faqbook-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20935,6 +20947,15 @@ target "kaltura-mock" {
   context    = "../docker/kaltura-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaltura-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaltura-mwembed-mock" {
+  name       = "kaltura-mwembed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaltura-mwembed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaltura-mwembed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37622,6 +37643,15 @@ target "transform-fs-2577-mock" {
   context    = "../docker/transform-fs-2577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/transform-fs-2577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "translatepress-19632-mock" {
+  name       = "translatepress-19632-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/translatepress-19632-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/translatepress-19632-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
