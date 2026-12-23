@@ -10989,7 +10989,7 @@
   "wordpress-wp-fastest-cache/CVE-2023-1931.yaml": "ac79e2d63952af25b8cafbaffdaf1190af80ae60cf228d69784ccaea58a7df7f",
   "wordpress-wp-fastest-cache/CVE-2023-1938.yaml": "437a391f1592c971a205c4e186a9d08a8c15381154849adf523e60f15d7de986",
   "wordpress-wp-fastest-cache/CVE-2023-6063.yaml": "ab9e7d2db78a2f85ca678038b3cdc8cf6a6839096129012b2ab666eac39266bd",
-  "wordpress-wp-file-download/CVE-2026-39799.yaml": "d138c5f588a45bd4115f1a59864c48d0c1629ea24800383398e32ad1b42e1a34",
+  "wordpress-wp-file-download/CVE-2026-39799.yaml": "2a8d69ad8afaf6de0296c9a774003196df60229cc2d94b24987f464be0cf9af5",
   "wordpress-wp-file-manager/CVE-2020-24312.yaml": "e91403079c14a12be8dbe7603c4c7425853a8a9c3eb8be45307149415f314f55",
   "wordpress-wp-file-manager/CVE-2021-24177.yaml": "cc3aa60994045b01b3b6645b983268d74b37334b15b6e605ebb7f7ec77fd6fef",
   "wordpress-wp-file-manager/CVE-2024-0761.yaml": "d4bd394cdd800eb022bad87953b9734fc5cd7c50d08f2988dc98483b39408368",
