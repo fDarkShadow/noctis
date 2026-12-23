@@ -12436,6 +12436,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
+- langflow/CVE-2026-85025
 
 ## langflow-12940-mock
 - langflow/CVE-2026-12940
@@ -15955,6 +15956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennetadmin-log-poison-mock
 - opennetadmin/opennetadmin-add-module-log-code-execution
+
+## opennms-89054-mock
+- opennms/CVE-2026-89054
 
 ## opennms-detect-mock
 - opennms/opennms-detect
@@ -22543,6 +22547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-universal-post-manager-mock
 - wordpress/wordpress-universal-post-manager-number-xss
+
+## wp-unlimited-elements-mock
+- wordpress-unlimited-elements/CVE-2026-18561
 
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli
