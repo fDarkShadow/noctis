@@ -1345,6 +1345,7 @@ group "default" {
     "helpdezk-logo-upload-mock",
     "herberlin-bremsserver-mock",
     "hermes-webui-mock",
+    "hermes-webui-terminal-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
@@ -16373,6 +16374,15 @@ target "hermes-webui-mock" {
   context    = "../docker/hermes-webui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hermes-webui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hermes-webui-terminal-mock" {
+  name       = "hermes-webui-terminal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hermes-webui-terminal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hermes-webui-terminal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
