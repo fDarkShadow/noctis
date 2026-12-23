@@ -634,6 +634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aproxengine-include-mock
 - aproxengine/aproxengine-v6-vulnerable-release
 
+## aptabase-mock
+- aptabase/CVE-2026-125758
+
 ## ar-wp-mock
 - wordpress-ar-for-woocommerce/CVE-2026-14352-file-read
 - wordpress-ar-for-wordpress/CVE-2026-14327-file-read
@@ -892,6 +895,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aviatrix/CVE-2024-50603
 
 ## avideo-mock
+- avideo/CVE-2026-126542
 - avideo/CVE-2026-28501
 - avideo/CVE-2026-33292
 - avideo/CVE-2026-33352
@@ -14189,6 +14193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nameko-webmail-mock
 - nameko-webmail/nameko-webmail-fontsize-xss
 
+## nango-orchestrator-mock
+- nango/CVE-2026-125759
+
 ## nango-runner-mock
 - nango/CVE-2026-9317
 
@@ -20068,6 +20075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
+
+## wordpress-everest-forms-mock
+- wordpress-everest-forms/CVE-2026-115483
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
