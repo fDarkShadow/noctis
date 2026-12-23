@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mock of the ADK web server (CVE-2026-4810). Modes: vuln (1.28.0), old (1.20.0, no /version),
-patched (1.28.1), newer (2.17.1, builder gone), lax (a later release answering false), catchall."""
+nover (1.22.0, no /version, answers false), patched (1.28.1), newer (2.17.1, builder gone), lax (a later release answering false), catchall."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
