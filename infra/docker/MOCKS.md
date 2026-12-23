@@ -3009,6 +3009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
+## devpi-web-mock
+- devpi/CVE-2026-134167
+
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
@@ -20745,6 +20748,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fundiin/CVE-2026-81649
 - mobile-builder/CVE-2026-103695
 - tcard-wp/CVE-2026-81420
+
+## wp-lot248-mock
+- wordpress-give/CVE-2026-82675
+- wordpress-mangboard/CVE-2026-125059
+- wordpress-mega-forms/CVE-2026-126716
+- wordpress-wp-fastest-cache/CVE-2026-119114
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
