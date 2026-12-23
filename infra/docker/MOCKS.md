@@ -21434,6 +21434,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xweb-evo/CVE-2026-124002
 - xweb-evo/CVE-2026-124004
 - xweb-evo/CVE-2026-124007
+- xweb-evo/CVE-2026-124010
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
