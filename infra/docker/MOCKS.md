@@ -7915,6 +7915,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opencast/CVE-2025-55202
 - opencast/CVE-2025-61788
 - opencast/CVE-2025-61906
+- openchoreo/CVE-2026-73666
 - openclaw/CVE-2026-32916
 - openclaw/CVE-2026-35638
 - openclaw/CVE-2026-41394
@@ -10277,6 +10278,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-widget-google-reviews/CVE-2022-45369
 - wordpress-widget-logic/CVE-2019-12826
 - wordpress-wise-chat/CVE-2019-6780
+- wordpress-wishlist-member/CVE-2026-12949
 - wordpress-wonderm00ns-simple-facebook-open-graph-tags/CVE-2018-0579
 - wordpress-woo-bulk-price-update/CVE-2023-28665
 - wordpress-woo-checkout-field-editor-pro/CVE-2022-3490
@@ -10898,6 +10900,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zabbix/CVE-2011-4615
 - zabbix/CVE-2011-5027
 - zarinpal-woocommerce/CVE-2026-2592
+- zimbra/CVE-2026-73570
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
@@ -10938,6 +10941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
+
+## hue-bridge-pro-mock
+- philips-hue-bridge/CVE-2026-73669
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
@@ -17955,6 +17961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rstatd-mock
 - rstatd/CVE-1999-0624
+
+## rsync-53791-mock
+- rsync/CVE-2026-53791
 
 ## rsync-detect-mock
 - rsync/rsync-detect
