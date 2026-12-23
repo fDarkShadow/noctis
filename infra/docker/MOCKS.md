@@ -4774,6 +4774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-95750
 - aruba-fabric-composer/CVE-2026-95751
 
+## fabrik-37219-mock
+- joomla-fabrik/CVE-2020-37219
+
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-145514
 - joomla-fabrik/CVE-2026-66915
@@ -5916,6 +5919,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## homeseer-hs2-mock
 - homeseer/CVE-2011-4836
+
+## homey-bnb-670-mock
+- homey-bnb/CVE-2019-25490
+- homey-bnb/CVE-2019-25494
 
 ## honeywell-ip-camera-detect-mock
 - honeywell-ip-camera/honeywell-ip-camera-detect
@@ -10607,6 +10614,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mdtf/CVE-2026-54843
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
+- wordpress-membership-by-supsystic/CVE-2020-37244
 - wordpress-meta-box/CVE-2019-14793
 - wordpress-meta-box/CVE-2019-14794
 - wordpress-metform/CVE-2022-1442
@@ -10806,6 +10814,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
 - wordpress-premmerce-wishlist/CVE-2026-97273
+- wordpress-pricing-table-by-supsystic/CVE-2020-37243
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
@@ -10977,6 +10986,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-for-gutenberg/CVE-2023-49833
 - wordpress-ultimate-faqs/CVE-2019-15643
 - wordpress-ultimate-form-builder-lite/CVE-2017-15919
+- wordpress-ultimate-maps-by-supsystic/CVE-2020-37242
 - wordpress-ultimate-member/CVE-2015-8354
 - wordpress-ultimate-member/CVE-2018-0585
 - wordpress-ultimate-member/CVE-2018-0586
@@ -11700,6 +11710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## https-cookie-secure-mock
 - general/https-cookie-missing-secure
+
+## huawei-hg630-mock
+- huawei-hg630/CVE-2020-37220
 
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
