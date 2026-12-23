@@ -3,7 +3,7 @@
 
 vuln: expressions are eval'ed (5.0.0 Polars server) and ../ escapes the asset root;
 patched: expressions are refused and paths stay confined;
-other: an unrelated server that echoes WebSocket frames back.
+other: an unrelated traversal-prone server whose WebSocket echoes frames back.
 """
 import os
 import re
@@ -59,6 +59,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._reply(msg)
                 continue
             msg_id = msg[:2]
+            if msg[2:] == b"\x1a\x00":
+                self._reply(msg_id + field(3, field(2, b"count")))
+                continue
             if msg[2:] == b"\x22\x00":
                 self._reply(msg_id + field(4, field(1, field(1, TABLE))))
                 continue
@@ -76,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/websocket" and self.headers.get("Upgrade") == "websocket":
             return self._websocket()
-        if MODE == "vuln" and self.path.startswith("/../") and self.path.endswith("/etc/passwd"):
+        if MODE in ("vuln", "other") and self.path.startswith("/../") and self.path.endswith("/etc/passwd"):
             self._send(200, b"root:x:0:0:root:/root:/bin/bash\n", cors=True)
         else:
             self._send(404, b"")
