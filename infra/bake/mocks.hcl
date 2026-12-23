@@ -4166,6 +4166,7 @@ group "default" {
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
     "wordpress-lot85-mock",
+    "wordpress-midtrans-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-music-store-welcart-mock",
     "wordpress-newsletter-subscription-xss-mock",
@@ -4173,6 +4174,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-object-sync-mock",
     "wordpress-paymob-sqli-mock",
+    "wordpress-payplug-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
@@ -41732,6 +41734,15 @@ target "wordpress-lot85-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-midtrans-mock" {
+  name       = "wordpress-midtrans-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-midtrans-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-midtrans-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-mobilechief-captcha-xss-mock" {
   name       = "wordpress-mobilechief-captcha-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41792,6 +41803,15 @@ target "wordpress-paymob-sqli-mock" {
   context    = "../docker/wordpress-paymob-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-paymob-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-payplug-mock" {
+  name       = "wordpress-payplug-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-payplug-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-payplug-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
