@@ -807,6 +807,7 @@ group "default" {
     "devana-mock",
     "device42-appliance-manager-mock",
     "deviceexpert-traversal-mock",
+    "devkit-pro-mock",
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
@@ -11738,6 +11739,15 @@ target "deviceexpert-traversal-mock" {
   context    = "../docker/deviceexpert-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deviceexpert-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "devkit-pro-mock" {
+  name       = "devkit-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/devkit-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/devkit-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

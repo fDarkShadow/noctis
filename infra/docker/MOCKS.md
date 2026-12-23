@@ -2911,6 +2911,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deviceexpert-traversal-mock
 - manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
 
+## devkit-pro-mock
+- wordpress-devkit-pro/CVE-2026-14378
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
@@ -8932,6 +8935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cyr3lat/CVE-2022-4290
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12075
 - wordpress-data-tables-generator-by-supsystic/CVE-2020-12076
+- wordpress-devkit-pro/CVE-2026-14378
 - wordpress-download-monitor/CVE-2021-23174
 - wordpress-download-monitor/CVE-2021-24786
 - wordpress-download-monitor/CVE-2021-31567
@@ -9346,6 +9350,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-premium-addons-for-elementor/CVE-2024-24831
 - wordpress-premium-seo/CVE-2026-14812
 - wordpress-premmerce-wishlist/CVE-2026-54849
+- wordpress-premmerce-wishlist/CVE-2026-97268
+- wordpress-premmerce-wishlist/CVE-2026-97273
 - wordpress-pricing-table-by-supsystic/CVE-2020-9392
 - wordpress-pricing-table-by-supsystic/CVE-2020-9393
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
@@ -16080,6 +16086,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
+- wordpress-premmerce-wishlist/CVE-2026-97268
+- wordpress-premmerce-wishlist/CVE-2026-97273
 
 ## preprojects-sqli-mock
 - preprojects/page-id-sqli
