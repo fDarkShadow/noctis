@@ -3,6 +3,7 @@
 
 PAYPLUG_MODE    vuln    3.1.0: update_applepay_order goes on with an unknown order and fails with HTTP 500
                 patched 3.1.1: HTTP 403 "Invalid order."
+                waf     a firewall answers 403 with its own block page
                 absent  no Apple Pay handler: wc-ajax falls through to the home page (200)
 PAYPLUG_VERSION version announced by the readme (default 3.1.0 vuln / 3.1.1 patched)
 PAYPLUG_PREFIX  directory WordPress lives under (default "")
@@ -49,6 +50,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, CRITICAL)
         elif self.path == PREFIX + "/?wc-ajax=update_applepay_order" and MODE == "patched":
             self._send(403, '{"success":false,"data":"Invalid order."}', "application/json")
+        elif self.path == PREFIX + "/?wc-ajax=update_applepay_order" and MODE == "waf":
+            self._send(403, "<html><body>Request blocked</body></html>")
         else:
             self._send(200, "<html><body>Shop</body></html>")
 
