@@ -12502,6 +12502,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
 
+## jettweb-mock
+- jettweb-haber-sitesi/CVE-2019-25510
+- jettweb-haber-sitesi/CVE-2019-25511
+- jettweb-haber-sitesi/CVE-2019-25513
+- jettweb-haber-sitesi/CVE-2019-25518
+- jettweb-rent-a-car/CVE-2019-25488
+
 ## jetty-2080-mock
 - jetty/CVE-2015-2080
 
