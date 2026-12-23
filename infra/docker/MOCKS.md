@@ -9489,6 +9489,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ai-engine/CVE-2026-15988
 - wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-search-lite/CVE-2026-16258
+- wordpress-alisha-williams-theme/CVE-2026-65572
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
 - wordpress-all-in-one-seo-pack/CVE-2020-35946
 - wordpress-all-in-one-seo-pack/CVE-2021-24307
@@ -9567,6 +9568,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
+- wordpress-clothing69-theme/CVE-2026-65571
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
 - wordpress-cocart/CVE-2026-59536
@@ -10171,6 +10173,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-softlab-core/CVE-2026-34895
 - wordpress-soledad-theme/CVE-2026-121684
 - wordpress-speedycache/CVE-2023-49746
+- wordpress-staff-training/CVE-2026-65541
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-string-locator/CVE-2022-0493
 - wordpress-string-locator/CVE-2022-2434
@@ -10178,6 +10181,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-strong-testimonials/CVE-2022-4717
 - wordpress-strong-testimonials/CVE-2023-52123
 - wordpress-sucuri-scanner/CVE-2022-29489
+- wordpress-super-socializer/CVE-2026-65542
 - wordpress-supportcandy/CVE-2019-11223
 - wordpress-suretriggers/CVE-2023-49749
 - wordpress-suretriggers/CVE-2024-5485
@@ -10497,6 +10501,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-user-avatar/CVE-2024-2867
 - wordpress-wp-user-avatar/CVE-2024-3210
 - wordpress-wp-whatsapp-chat/CVE-2022-2361
+- wordpress-wpbruiser/CVE-2026-65556
 - wordpress-wpcargo/CVE-2026-12713
 - wordpress-wpcf7-redirect/CVE-2021-24278
 - wordpress-wpcf7-redirect/CVE-2021-24279
@@ -22230,6 +22235,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-paypal-gateway/CVE-2026-59547
 - wordpress-wpdm-premium-packages/CVE-2026-61943
 - wordpress-ziina/CVE-2026-59554
+
+## wp-lot406-mock
+- wordpress-alisha-williams-theme/CVE-2026-65572
+- wordpress-clothing69-theme/CVE-2026-65571
+- wordpress-staff-training/CVE-2026-65541
+- wordpress-super-socializer/CVE-2026-65542
+- wordpress-wpbruiser/CVE-2026-65556
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
