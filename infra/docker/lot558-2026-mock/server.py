@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def dagu(self):
         if self.path == "/api/v2/health":
-            version = "1.30.3" if VULN else "2.0.2"
+            version = "1.30.3-d1c0a0f" if VULN else "2.0.2"
             if VARIANT in ("auth", "old"):
                 version = "1.30.3" if VARIANT == "auth" else "1.22.0"
             return self._send(200, '{"status":"healthy","uptime":8,"version":"%s"}' % version, "application/json")
