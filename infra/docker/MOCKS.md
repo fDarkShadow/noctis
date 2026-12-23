@@ -2703,6 +2703,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codeastro-attendance-mock
 - codeastro-attendance/CVE-2026-37749
 
+## codeastro-membership-mock
+- codeastro-membership/CVE-2025-70148
+- codeastro-membership/CVE-2025-70150
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
@@ -22739,6 +22743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-charitable-73994-mock
 - wordpress-charitable/CVE-2026-73994
 
+## wordpress-clasifico-listing-mock
+- wordpress-clasifico-listing/CVE-2025-12882
+
 ## wordpress-click-n-chat-mock
 - wordpress-click-n-chat/CVE-2026-92997
 - wordpress-click-n-chat/CVE-2026-92998
@@ -22841,6 +22848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-gd-star-rating-mock
 - wordpress/wordpress-gd-star-rating-ajax-votes-sqli
 
+## wordpress-gdpr-cookie-consent-api-mock
+- wordpress-gdpr-cookie-consent/CVE-2025-11754
+
 ## wordpress-gf-multi-uploader-5581-mock
 - wordpress-gf-multi-uploader/CVE-2026-5581
 
@@ -22896,6 +22906,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/wordpress-levelfour-storefront-backup-sqli
 
 ## wordpress-library-management-system-mock
+- wordpress-library-management-system/CVE-2025-12707
 - wordpress-library-management-system/CVE-2026-12582
 
 ## wordpress-local-sync-mock

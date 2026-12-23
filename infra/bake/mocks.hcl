@@ -720,6 +720,7 @@ group "default" {
     "cockpit-cms-mock",
     "code100x-8890-mock",
     "codeastro-attendance-mock",
+    "codeastro-membership-mock",
     "codemeter-help-traversal-mock",
     "codesys-detect-mock",
     "codesys-mock",
@@ -4872,6 +4873,7 @@ group "default" {
     "wordpress-cf7-upload-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-charitable-73994-mock",
+    "wordpress-clasifico-listing-mock",
     "wordpress-click-n-chat-mock",
     "wordpress-clockstone-upload-mock",
     "wordpress-cloudsafe365-mock",
@@ -4905,6 +4907,7 @@ group "default" {
     "wordpress-fundengine-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
+    "wordpress-gdpr-cookie-consent-api-mock",
     "wordpress-gf-multi-uploader-5581-mock",
     "wordpress-ghost-mock",
     "wordpress-gravity-smtp-mock",
@@ -11881,6 +11884,15 @@ target "codeastro-attendance-mock" {
   context    = "../docker/codeastro-attendance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codeastro-attendance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codeastro-membership-mock" {
+  name       = "codeastro-membership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codeastro-membership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codeastro-membership-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48991,6 +49003,15 @@ target "wordpress-charitable-73994-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-clasifico-listing-mock" {
+  name       = "wordpress-clasifico-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-clasifico-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-clasifico-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-click-n-chat-mock" {
   name       = "wordpress-click-n-chat-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49285,6 +49306,15 @@ target "wordpress-gd-star-rating-mock" {
   context    = "../docker/wordpress-gd-star-rating-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-gd-star-rating-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-gdpr-cookie-consent-api-mock" {
+  name       = "wordpress-gdpr-cookie-consent-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gdpr-cookie-consent-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gdpr-cookie-consent-api-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
