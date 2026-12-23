@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Mock for CVE-2026-116861.
-Modes (FC_MODE): vuln (1.1.0), patched (1.1.1), other (not WordPress), noconnect (vuln release, chat not connected), stale (fixed code, old readme)."""
+Modes (FC_MODE): vuln (1.1.0), patched (1.1.1), other (not WordPress), noconnect (vuln release, chat not connected), stale (fixed code, old readme), old (1.0.5, no key)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
 MODE = os.environ.get("FC_MODE", "patched")
-VERSIONS = {"vuln": "1.1.0", "noconnect": "1.1.0", "patched": "1.1.1", "stale": "1.1.0"}
+VERSIONS = {"vuln": "1.1.0", "noconnect": "1.1.0", "patched": "1.1.1", "stale": "1.1.0", "old": "1.0.5"}
 TITLE = "Flexible Chat – AI chatbot plugin for WordPress and WooCommerce"
 
 
