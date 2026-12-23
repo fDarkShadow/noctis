@@ -1922,7 +1922,7 @@
   "dolibarr/CVE-2019-17577.yaml": "2085e68604d341410bbdbfcea365cefed66dca8665b0229f4cc215836af89d24",
   "dolibarr/CVE-2019-17578.yaml": "f277406eef88cd716bc870cf0cbbdf7c8bb9c5bcd67afa85660883040b7390aa",
   "dolibarr/CVE-2019-19206.yaml": "576fb15dc12cc09b9defa1ec5cad0d9df385bebbea1f355bcddda09ae4936daf",
-  "dolibarr/CVE-2026-142691.yaml": "4f4664978f2d5e525a33fbbc4ba760cf39c23782456b742976fcdbf7e61810b4",
+  "dolibarr/CVE-2026-142691.yaml": "d67dfa857eabffc933b9c4bec66c57679de8fb04b4ba343c8d08583aec6f9036",
   "dolibarr/dolibarr-404-mult-vuln.yaml": "43f323780efb874241631ae0591f750ef058158c0a9decb9a9adf7034b9d911f",
   "dolibarr/dolibarr-document-lang-xss.yaml": "e1dae765a7ccbadf4d0349f52b699939320b6409c40691069883841d77f7d313",
   "dolphin/CVE-2011-3728.yaml": "1158739ba5c108bfb608a805908c9c60e4ee5e8bd296a172f7be184019bd43e7",
