@@ -5382,6 +5382,7 @@ group "default" {
     "zen-time-tracking-mock",
     "zencart-install-sql-mock",
     "zend-application-ini-mock",
+    "zenith-tracker-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -53556,6 +53557,15 @@ target "zend-application-ini-mock" {
   context    = "../docker/zend-application-ini-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zend-application-ini-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenith-tracker-mock" {
+  name       = "zenith-tracker-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenith-tracker-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenith-tracker-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
