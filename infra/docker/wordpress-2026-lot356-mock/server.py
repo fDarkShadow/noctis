@@ -41,7 +41,8 @@ def files():
     readme = "=== %s ===\nStable tag: %s\n" % (NAME, VERSION)
     if VARIANT == "readme":
         return {BASE + "readme.txt": readme}
-    return {"/": "<html>" + script(ASSET, VERSION) + "</html>", BASE + "readme.txt": readme}
+    return {"/": "<html>" + script(ASSET, VERSION) + '<script src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>'
+            + '<script src="/wp-content/themes/x/js/slick.js"></script><a href="/bootstrap-guide/">x</a></html>', BASE + "readme.txt": readme}
 
 
 FILES = files()
