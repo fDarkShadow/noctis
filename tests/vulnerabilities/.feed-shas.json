@@ -1,7 +1,7 @@
 {
   "bagisto/CVE-2026-9506.yaml": "bfbad8adee212472f22d6b9a652d1e3efc8143ffe9fc8eb853abe99d6bb29d94",
-  "pipecat/CVE-2026-44716.yaml": "d90dc24a2d42de9f52cce765ce38ac2f8cdee50f81ca93a0174afa7143cc41ae",
-  "wordpress-6storage-rentals/CVE-2026-9185.yaml": "6e081334c6871c282a2d5b8c185426d5eb766929838a9c454a1e5df0560c7587",
+  "pipecat/CVE-2026-44716.yaml": "6c5c0938ce3ecc7cbc744456e0759648157e6a571641076c22b53a5f7f508074",
+  "wordpress-6storage-rentals/CVE-2026-9185.yaml": "d6a60e24b1ba3977ca72680fd2e53922aae079e0d24ee449a850d66084b5772e",
   "wordpress-infusedwoo/CVE-2026-6514.yaml": "d5d316b1f4cb62ec94a7d1e0706caacb849c62a92c7551a4a714bf9d655f4076",
   "wordpress-infusedwoo/CVE-2026-6512.yaml": "42e31199dc2809cd86306222099f9b54abcd0a224a155287577790212dca8a3c",
   "wordpress-infusedwoo/CVE-2026-6510.yaml": "23bb09c044f8e1679cd1779e7c70e99a1c1dbd199b0bf9ee1013f8fc473be617",
