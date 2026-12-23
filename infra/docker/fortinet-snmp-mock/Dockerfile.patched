@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV SNMP_OBJECTS="1.3.6.1.4.1.12356.103.2.1.7.0=v7.6.8-build0001 260101 (GA)"
+EXPOSE 161/udp
+CMD ["python3", "/app/server.py"]
