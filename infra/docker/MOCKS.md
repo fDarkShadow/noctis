@@ -10092,6 +10092,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-apppresser/CVE-2026-121852
 - wordpress-ar-for-woocommerce/CVE-2026-14352
 - wordpress-ar-for-wordpress/CVE-2026-14327
+- wordpress-as-password-field/CVE-2025-14996
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
@@ -10324,6 +10325,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2026-5192
 - wordpress-forminator/CVE-2026-66583
 - wordpress-forminator/CVE-2026-92229
+- wordpress-frontend-admin/CVE-2025-14736
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
@@ -10596,6 +10598,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-option-tree/CVE-2019-15319
 - wordpress-option-tree/CVE-2019-15320
 - wordpress-option-tree/CVE-2019-15321
+- wordpress-optional-email/CVE-2025-15018
 - wordpress-order-delivery-date-for-woocommerce/CVE-2026-42386
 - wordpress-orpheus-theme/CVE-2025-69171
 - wordpress-otp-login/CVE-2026-8760
@@ -23394,6 +23397,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geodirectory-location-manager/CVE-2026-85705
 - wordpress-multi-store-locator-pro/CVE-2026-15275
 - wordpress-wcfm-marketplace/CVE-2026-18442
+
+## wp-2026-lot625-mock
+- wordpress-money-space/CVE-2025-13371
+- wordpress-registration-password/CVE-2025-15001
 
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
