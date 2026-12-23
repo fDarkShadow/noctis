@@ -4,7 +4,7 @@
 VIRTUALIZOR_MODE: vuln (3.2.9 patch 8), patched (3.2.9 patch 9), v300 (3.0.0,
 unaffected), v330 (3.3.0 without patch level), nopatch
 (3.2.8 without patch level), other (another Softaculous
-product using the same stylesheet loader).
+product using the same stylesheet loader), otherold (the same with release 3.2.8).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -26,12 +26,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    VERSIONS = {"vuln": "3.2.9.8", "patched": "3.2.9.9", "v300": "3.0.0.4", "v330": "3.3.0.", "nopatch": "3.2.8.", "other": "3.2.9.1"}
+    VERSIONS = {"vuln": "3.2.9.8", "patched": "3.2.9.9", "v300": "3.0.0.4", "v330": "3.3.0.", "nopatch": "3.2.8.", "other": "3.2.9.1", "otherold": "3.2.8."}
 
     def do_GET(self):
         if self.path != "/index.php?act=login":
             return self._send(404, "Not found")
-        name = "Webuzo" if MODE == "other" else "Virtualizor"
+        name = "Webuzo" if MODE in ("other", "otherold") else "Virtualizor"
         self._send(200, "<html><head><title>Login</title><link rel=\"stylesheet\" type=\"text/css\" "
                    "href=\"/themes/default/css/givecss.php?givecss%%5B0%%5D=bootstrap.min.css&givecss%%5B1%%5D=style.css&%s\" />"
                    "</head><body><svg><title>%s</title></svg><form name=\"loginform\" method=\"post\"></form></body></html>"

@@ -1231,6 +1231,7 @@ group "default" {
     "erlang-inets-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
+    "erxes-insurance-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
@@ -1775,6 +1776,7 @@ group "default" {
     "ident-service-mock",
     "idoit-lang-mock",
     "idurar-mock",
+    "ifm-o3d-mock",
     "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -4617,6 +4619,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "wegia-login-mock",
@@ -16326,6 +16329,15 @@ target "erp-daily-ashx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "erxes-insurance-mock" {
+  name       = "erxes-insurance-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/erxes-insurance-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/erxes-insurance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "escortservice-sqli-mock" {
   name       = "escortservice-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21188,6 +21200,15 @@ target "idurar-mock" {
   context    = "../docker/idurar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idurar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ifm-o3d-mock" {
+  name       = "ifm-o3d-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ifm-o3d-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ifm-o3d-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46573,6 +46594,15 @@ target "webwasher-mock" {
   context    = "../docker/webwasher-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weddingshare-mock" {
+  name       = "weddingshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weddingshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weddingshare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

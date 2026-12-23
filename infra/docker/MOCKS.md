@@ -4365,6 +4365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## erp-daily-ashx-mock
 - erp-system/erp-daily-ashx-title-oracle-sqli
 
+## erxes-insurance-mock
+- erxes/CVE-2026-134826
+
 ## escortservice-sqli-mock
 - escortservice/show-profile-sqli
 
@@ -9479,6 +9482,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
 - siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
@@ -11587,6 +11591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## idurar-mock
 - idurar/CVE-2026-72600
+
+## ifm-o3d-mock
+- ifm-o3d/CVE-2026-121613
 
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
@@ -19442,6 +19449,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siyuan-mock
 - siyuan/CVE-2026-100644
 - siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
@@ -21203,6 +21211,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - viralator/CVE-2001-0849
 
 ## virtualizor-mock
+- virtualizor/CVE-2026-135174
 - virtualizor/CVE-2026-43641
 - virtualizor/CVE-2026-43642
 
@@ -21723,6 +21732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
+
+## weddingshare-mock
+- weddingshare/CVE-2026-134679
 
 ## wedgeos-management-console-detect-mock
 - wedgeos/wedgeos-management-console-detect
