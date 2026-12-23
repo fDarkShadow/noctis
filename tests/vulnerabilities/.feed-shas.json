@@ -1,4 +1,6 @@
 {
+  "career-section/CVE-2025-14868.yaml": "b8b84b2880bc272840d55dc7811b7a4edaef1d1e3baf88bad2f1aab7a785695a",
+  "synway-smg/CVE-2025-71284.yaml": "e7ed97847fb6c6a46de026bc32131bffa815b8d07de421cd416f9bcf118e84d4",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
