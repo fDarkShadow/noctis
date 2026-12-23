@@ -2892,11 +2892,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nik-voice-ticketing-ai/CVE-2026-143966
 - wordpress-retainful/CVE-2026-143968
 
-## cve-2026-lot303-mock
-- fonts-manager-custom-fonts/CVE-2026-1800
-- jetformbuilder/CVE-2026-4373
-- quentn-wp/CVE-2026-2468
-
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -17063,6 +17058,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi
+
+## quentn-fontsmgr-jfb-mock
+- fonts-manager-custom-fonts/CVE-2026-1800
+- jetformbuilder/CVE-2026-4373
+- quentn-wp/CVE-2026-2468
 
 ## quest-dr-series-default-credentials-mock
 - quest-dr-series/quest-dr-series-default-credentials

@@ -786,7 +786,6 @@ group "default" {
     "cve-2026-lot232-mock",
     "cve-2026-lot236-mock",
     "cve-2026-lot260-mock",
-    "cve-2026-lot303-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -3263,6 +3262,7 @@ group "default" {
     "quagga-vty-mock",
     "quantastor-mock",
     "quantum-mock",
+    "quentn-fontsmgr-jfb-mock",
     "quest-dr-series-default-credentials-mock",
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
@@ -11861,15 +11861,6 @@ target "cve-2026-lot260-mock" {
   context    = "../docker/cve-2026-lot260-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot260-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "cve-2026-lot303-mock" {
-  name       = "cve-2026-lot303-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/cve-2026-lot303-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/cve-2026-lot303-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33979,6 +33970,15 @@ target "quantum-mock" {
   context    = "../docker/quantum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quantum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quentn-fontsmgr-jfb-mock" {
+  name       = "quentn-fontsmgr-jfb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quentn-fontsmgr-jfb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quentn-fontsmgr-jfb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
