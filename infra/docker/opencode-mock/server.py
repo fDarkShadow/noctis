@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """OpenCode server mock (CVE-2026-22812), replies copied from opencode-ai 1.0.215 and 1.0.216.
 
+MOCK_VARIANT=old is a release up to 1.0.142: no health endpoint and no "home" in /path.
 MOCK_VARIANT=nocors is an old version without the permissive CORS header; MOCK_VARIANT=catchall
 answers every path with 200, the CORS header and an unrelated JSON document.
 """
@@ -36,6 +37,10 @@ class Handler(BaseHTTPRequestHandler):
         js = "application/json"
         if VARIANT == "catchall":
             return self._send(200, '{"ok":true}', js, {"Access-Control-Allow-Origin": "*"})
+        if VARIANT == "old" and path == "/path":
+            return self._send(200, '{"state":"/s","config":"/c","worktree":"/srv/app","directory":"/srv/app"}', js, cors)
+        if VARIANT == "old":
+            return self._send(404, "Not Found", "text/plain", cors)
         if path == "/global/health":
             version = "1.0.215" if VULN else "1.0.216"
             return self._send(200, '{"healthy":true,"version":"%s"}' % version, js, cors)
