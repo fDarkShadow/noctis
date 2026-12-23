@@ -3,6 +3,7 @@
 
 LOT627_MODE     vuln | patched
 LOT627_VARIANT  "" | catchall (every template returns OPML) | slow (every query is slow)
+                | spike (only the first 6 second query is delayed, by the server, not the database)
                 | stable (shipping readme with a Stable tag 2.0.0)
 LOT627_DIR      sub-directory the WordPress site is installed in
 """
@@ -18,6 +19,7 @@ VULN = os.environ.get("LOT627_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("LOT627_VARIANT", "")
 DIR = os.environ.get("LOT627_DIR", "")
 NONCE = "2fc6238b8f"
+SPIKED = []
 OPML = '{"success":1,"data":"<?xml version=\\"1.0\\"?>\\n<opml version=\\"1.0\\">\\n<\\/opml>\\n","count":1}'
 
 
@@ -59,7 +61,10 @@ class Handler(BaseHTTPRequestHandler):
             m = re.search(r"SLEEP\((\d+)\)", sql)
             if VARIANT == "slow":
                 time.sleep(7)
-            elif VULN and m:
+            elif VARIANT == "spike" and m and m.group(1) != "0" and not SPIKED:
+                SPIKED.append(1)
+                time.sleep(7)
+            elif VULN and m and VARIANT != "spike":
                 time.sleep(int(m.group(1)))
             return self._send(200, '{"response_code":200,"error":"","data":[]}', "application/json")
         self._send(404, "Not found")

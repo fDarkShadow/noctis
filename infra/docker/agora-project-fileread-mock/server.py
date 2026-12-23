@@ -40,7 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, SOURCE, "application/octet-stream")
         if not VULN:
             return self._send(200, "<h1>Page introuvable : Action 'actionExternalGetFile'</h1>")
-        if q.get("_id[_id]") == ["../../index"] and q.get("_id[name]") == ["index.php"]:
+        if q.get("_id[_id]") == ["../../index"] and q.get("_id[name]") == ["index.php"] \
+                and q.get("_id[objectType]") == ["fileFolder"]:
             return self._send(200, SOURCE, "application/octet-stream")
         self._send(200, "")
 
