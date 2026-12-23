@@ -6915,7 +6915,7 @@
   "netapp/netapp-data-ontap-detect.yaml": "816ea637c4c995ead998ca533d5d38cb8a12cda8a62b03b33660e7025ec3d078",
   "netart-car-portal/CVE-2010-3418.yaml": "777541117b7de2ccf9614d5944bc0c610b81dc4e0f7baa117e141c8e7a0149ea",
   "netart-car-portal/login-sqli.yaml": "6ff2874e028af8c94e3d737a7e2a9c5e3dfc1672803512a911811d1f86e96776",
-  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "c6a8db695843588b81ec4fee764ebe89eed8a3c98b5460be0e54e89f0b575de3",
+  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "9eee1e7ca0f6f5809add050e2b74df8195ac94b6803c4b927bc1054ee765da6b",
   "netartmedia-vlog-system/CVE-2019-25641.yaml": "28be9b46e99349e04e5b625b82984fa2bf3822a7155e1aa6e1f5dab0b4bf7245",
   "netartmedia-websiteadmin/CVE-2010-3688.yaml": "c5477fe33b42efd108f2c01642e471a1130104d1f5298a6834a01a6b12056e15",
   "netasq/netasq-detect.yaml": "53dfd96cab6c4be70920ebd5c6b0c0af1fa9d6dc41081a8c66dbf5a131f38cbc",
