@@ -173,6 +173,7 @@ group "default" {
     "anima-gallery-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
+    "ansibleforms-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
@@ -896,6 +897,7 @@ group "default" {
     "dangerous-cgis-mock",
     "danmu-api-mock",
     "daptin-olric-mock",
+    "daptin-sort-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
     "dasan-gpon-grant-cookie-mock",
@@ -3294,6 +3296,7 @@ group "default" {
     "phpgraphy-theme-xss-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
+    "phpgurukul-news-portal-mock",
     "phpinfo-output-detect-mock",
     "phpip-management-detect-mock",
     "phpip-management-mock",
@@ -4031,6 +4034,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "springboot-sell-mock",
+    "sprout-track-mock",
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlchat-mock",
@@ -6889,6 +6893,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ansibleforms-mock" {
+  name       = "ansibleforms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ansibleforms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ansibleforms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13354,6 +13367,15 @@ target "daptin-olric-mock" {
   context    = "../docker/daptin-olric-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/daptin-olric-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daptin-sort-mock" {
+  name       = "daptin-sort-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daptin-sort-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daptin-sort-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34786,6 +34808,15 @@ target "phpgroupware-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpgurukul-news-portal-mock" {
+  name       = "phpgurukul-news-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgurukul-news-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgurukul-news-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpinfo-output-detect-mock" {
   name       = "phpinfo-output-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41353,6 +41384,15 @@ target "springboot-sell-mock" {
   context    = "../docker/springboot-sell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/springboot-sell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sprout-track-mock" {
+  name       = "sprout-track-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sprout-track-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sprout-track-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
