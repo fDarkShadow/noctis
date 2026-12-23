@@ -3156,6 +3156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## dgraph-alpha-mock
+- dgraph/CVE-2026-40173
+
 ## dgraph-zero-mock
 - dgraph/CVE-2026-142181
 
@@ -15232,6 +15235,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
 
+## oauth2-proxy-mock
+- oauth2-proxy/CVE-2026-34457
+- oauth2-proxy/CVE-2026-41059
+
 ## obby-service-detect-mock
 - general/obby-service-detect
 
@@ -21029,6 +21036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-register-plus-redux-path-disclosure-mock
 - wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
+
+## wordpress-riaxe-mock
+- wordpress-riaxe-product-customizer/CVE-2026-3596
 
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
