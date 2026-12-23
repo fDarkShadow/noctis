@@ -6,9 +6,11 @@ from urllib.parse import parse_qs
 
 from mocklib import serve
 
-# vuln | patched | catchall | noreadme | libsonly
+# vuln | patched | catchall | noreadme | libsonly | stalecache
 MODE = os.environ.get("WPLOT406_MODE", "patched")
 VULN = MODE != "patched"
+# stalecache: patched readme, home page still cached with the old asset URLs
+STALE = MODE == "stalecache"
 
 SORT = "mystaff_training_staff_training_sort_learning_section"
 THEMES = {
@@ -41,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             title = "WPBruiser {no- Captcha anti-Spam}"
             self._send(200, f"=== {title} ===\nContributors: mihche\nStable tag: {version}\n")
         elif path == "/wp-content/plugins/super-socializer/readme.txt" and MODE not in ("noreadme", "libsonly"):
-            version = "7.14.5" if VULN else "7.14.6"
+            version = "7.14.5" if VULN and not STALE else "7.14.6"
             title = "Social Share, Social Login and Social Comments Plugin - Super Socializer"
             self._send(200, f"\ufeff=== {title} ===\nContributors: Heateor\nStable tag: {version}\n")
         elif path == "/":
@@ -59,14 +61,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
-        form = parse_qs(self.rfile.read(length).decode(errors="replace"))
+        form = parse_qs(self.rfile.read(length).decode(errors="replace"), keep_blank_values=True)
         action = form.get("action", [""])[0]
         if self.path != "/wp-admin/admin-ajax.php":
             self._send(404, "Not found")
         elif MODE == "catchall":
             self._send(200, "success")
-        elif action == SORT and VULN:
-            self._send(200, "success", "text/html")
+        elif action == SORT and VULN and form.get("sortingorder") == [""]:
+            # PHP 8 with display_errors warns about the empty list before answering.
+            warning = "<br />\n<b>Warning</b>:  foreach() argument must be of type array|object, string given in <b>functions.php</b><br />\n"
+            self._send(200, warning + "success", "text/html")
         else:
             self._send(400, "0", "text/html")
 
