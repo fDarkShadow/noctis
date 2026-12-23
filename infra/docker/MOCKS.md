@@ -3277,6 +3277,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
 
+## design-scuole-circolari-mock
+- design-scuole-italia/CVE-2026-87792
+
 ## desknow-mock
 - desknow/CVE-2005-0332
 
@@ -4982,6 +4985,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - geoclassifieds/geoclassifieds-lite-c-xss
 
 ## geonetwork-mock
+- geonetwork/CVE-2026-55864
 - geonetwork/CVE-2026-63219
 
 ## geoserver-mock
@@ -12447,6 +12451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lam-selfservicesaveok-xss-mock
 - ldap-account-manager/login-selfservicesaveok-xss
 
+## lamp-cloud-mock
+- lamp-cloud/CVE-2026-91996
+
 ## lancom-detect-mock
 - lancom/lancom-detect
 
@@ -15894,6 +15901,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencode-studio-mock
 - opencode-studio/CVE-2026-69110
+
+## opendj-jmx-mock
+- opendj/CVE-2026-46495
 
 ## opendocman-mock
 - opendocman/CVE-2009-3789
@@ -20461,6 +20471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
+
+## vikunja-mock
+- vikunja/CVE-2026-91973
 
 ## viralator-mock
 - viralator/CVE-2001-0849
