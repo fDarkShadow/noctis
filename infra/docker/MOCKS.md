@@ -21682,6 +21682,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-fast-total-search/CVE-2026-84821
 - wordpress-zhbackup/CVE-2026-81804
 
+## wordpress-2026-lot509-mock
+- wordpress-bp-profile-search/CVE-2026-104995
+- wordpress-click-to-chat-for-whatsapp/CVE-2026-92097
+- wordpress-woocommerce-abandoned-cart-pro/CVE-2026-102251
+- wordpress-woocommerce-abandoned-cart-pro/CVE-2026-97668
+- wordpress-wp-site-age-gate/CVE-2026-104800
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
