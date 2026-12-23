@@ -2018,6 +2018,7 @@ group "default" {
     "kilerrat-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
+    "kirki-mock",
     "kivicare-mock",
     "kiwi-syslog-mock",
     "kiwix-1032-mock",
@@ -2774,6 +2775,7 @@ group "default" {
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmairie-openregistrecil-mock",
+    "openmed-mock",
     "openmediavault-default-credentials-mock",
     "openmeetings-mock",
     "openmeetings-services-detect-mock",
@@ -3240,6 +3242,7 @@ group "default" {
     "pragyan-cms-mock",
     "praisonai-bridge-mock",
     "praisonai-mock",
+    "prefect-mock",
     "premmerce-wishlist-mock",
     "preprojects-sqli-mock",
     "prestashop-1175-mock",
@@ -3616,6 +3619,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "sitefinity-mock",
     "siteframe-search-xss-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
@@ -22942,6 +22946,15 @@ target "kimai-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kirki-mock" {
+  name       = "kirki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kirki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kirki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kivicare-mock" {
   name       = "kivicare-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29691,6 +29704,15 @@ target "openmairie-openregistrecil-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmed-mock" {
+  name       = "openmed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmediavault-default-credentials-mock" {
   name       = "openmediavault-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33859,6 +33881,15 @@ target "praisonai-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "prefect-mock" {
+  name       = "prefect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prefect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prefect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "premmerce-wishlist-mock" {
   name       = "premmerce-wishlist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37199,6 +37230,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitefinity-mock" {
+  name       = "sitefinity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitefinity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitefinity-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
