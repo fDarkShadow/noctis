@@ -6981,6 +6981,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
 - joomla-tf-content/CVE-2026-102779
+- joomla-vikappointments/CVE-2026-141957
+- joomla-vikappointments/CVE-2026-141960
 - joomla-visforms/CVE-2026-129402
 - joomla-visforms/CVE-2026-129411
 - joomla/CVE-2015-5608
@@ -9118,6 +9120,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-calendar/CVE-2018-18872
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
+- wordpress-cfdb-form-notifier/CVE-2026-125310
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
@@ -20433,6 +20436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-product-designer-mock
 - wordpress-product-designer-app/CVE-2026-75098
 
+## wordpress-qrcdr-mock
+- wordpress-qrcdr/CVE-2026-130009
+
 ## wordpress-radius-booking-mock
 - wordpress-radius-booking/CVE-2026-39764
 
@@ -21217,6 +21223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
+
+## xiaomi-miwifi-mock
+- xiaomi-mi-router/CVE-2026-135497
 
 ## xiaomusic-mock
 - xiaomusic/CVE-2026-10108
