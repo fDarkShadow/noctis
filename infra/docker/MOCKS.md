@@ -3115,12 +3115,24 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2025-lot606-mock
+- dokans/CVE-2025-70841
+- newgen-omnidocs/CVE-2025-69907
+- wordpress-kalrav-ai-agent/CVE-2025-13374
+
 ## cve-2025-lot610-mock
 - wordpress-homeroofer-theme/CVE-2025-58954
 - wordpress-learnify-theme/CVE-2025-60085
 - wordpress-modernee-theme/CVE-2025-69105
 - wordpress-raiderspirit-theme/CVE-2025-69109
 - wordpress-rosaleen-theme/CVE-2025-69107
+
+## cve-2025-lot618-mock
+- wordpress-advanced-ads-tracking/CVE-2025-59554
+- wordpress-imba-theme/CVE-2025-69106
+- wordpress-luxmed-theme/CVE-2025-69115
+- wordpress-roneous-theme/CVE-2025-69177
+- wordpress-truemag-theme/CVE-2025-69178
 
 ## cve-2025-lot619-mock
 - wordpress-dazzle-theme/CVE-2025-69120
@@ -7122,6 +7134,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomee/CVE-2026-111244
 - tomee/CVE-2026-111256
 - tomee/CVE-2026-111264
+- wordpress-abelle-theme/CVE-2025-69142
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-agora-theme/CVE-2026-65578
 - wordpress-agricola-theme/CVE-2026-65579
@@ -7146,6 +7159,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-divi-ajax-filter/CVE-2026-11613
 - wordpress-divi-membership/CVE-2026-19660
 - wordpress-doctreat-core/CVE-2026-39773
+- wordpress-dom-theme/CVE-2025-69146
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-drone-media-theme/CVE-2026-66482
 - wordpress-education-theme/CVE-2026-66483
@@ -7157,6 +7171,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-fcunited-theme/CVE-2026-66565
 - wordpress-food-drop-theme/CVE-2025-69125
+- wordpress-gat-theme/CVE-2025-69145
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-ingenioso-theme/CVE-2025-69117
 - wordpress-kapee-theme/CVE-2026-39446
@@ -7166,6 +7181,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-marcell/CVE-2026-62001
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
+- wordpress-mission-theme/CVE-2025-69143
 - wordpress-mission-theme/CVE-2026-62003
 - wordpress-motorix-theme/CVE-2026-62004
 - wordpress-muzicon-theme/CVE-2026-62005
@@ -7181,6 +7197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-preservation-theme/CVE-2026-54859
 - wordpress-printy-theme/CVE-2026-54858
+- wordpress-putter-theme/CVE-2025-69147
 - wordpress-quirky-theme/CVE-2026-54857
 - wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-shiftcv-theme/CVE-2026-66564
@@ -13629,6 +13646,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lantronix/CVE-2026-147700
 - servicenow/CVE-2026-138442
 - sonicwall-sma1000/CVE-2026-152654
+
+## lot608-2026-mock
+- career-section/CVE-2025-14868
+- synway-smg/CVE-2025-71284
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -20824,6 +20845,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## theia-mock
 - theia/CVE-2026-60009
 - theia/CVE-2026-61891
+
+## themerex-lfi-lot616-mock
+- wordpress-choreo-theme/CVE-2025-69165
+- wordpress-eros-theme/CVE-2025-69167
+- wordpress-grecko-theme/CVE-2025-69162
+- wordpress-snowy-theme/CVE-2025-69161
+- wordpress-wineshop-theme/CVE-2025-69163
 
 ## theserver-mock
 - theserver/CVE-2002-2389

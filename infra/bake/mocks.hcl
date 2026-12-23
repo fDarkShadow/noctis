@@ -854,7 +854,9 @@ group "default" {
     "cutenews-1659-mock",
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
+    "cve-2025-lot606-mock",
     "cve-2025-lot610-mock",
+    "cve-2025-lot618-mock",
     "cve-2025-lot619-mock",
     "cve-2025-lot620-mock",
     "cve-2026-lot165-mock",
@@ -2377,6 +2379,7 @@ group "default" {
     "lot582-2026-mock",
     "lot595-2026-mock",
     "lot596-mock",
+    "lot608-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -4295,6 +4298,7 @@ group "default" {
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theia-mock",
+    "themerex-lfi-lot616-mock",
     "theserver-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
@@ -13076,12 +13080,30 @@ target "cutenews-search-path-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2025-lot606-mock" {
+  name       = "cve-2025-lot606-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot606-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot606-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2025-lot610-mock" {
   name       = "cve-2025-lot610-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/cve-2025-lot610-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2025-lot610-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2025-lot618-mock" {
+  name       = "cve-2025-lot618-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot618-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot618-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26674,6 +26696,15 @@ target "lot596-mock" {
   context    = "../docker/lot596-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot596-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot608-2026-mock" {
+  name       = "lot608-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot608-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot608-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43802,6 +43833,15 @@ target "theia-mock" {
   context    = "../docker/theia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "themerex-lfi-lot616-mock" {
+  name       = "themerex-lfi-lot616-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themerex-lfi-lot616-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themerex-lfi-lot616-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
