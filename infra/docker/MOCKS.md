@@ -3013,6 +3013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
 
+## dlink-dap1360-mock
+- dlink-dap/CVE-2026-95675
+
 ## dlink-dap1522-mock
 - dlink-dap/CVE-2020-15896
 
@@ -16975,6 +16978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sglang-15969-mock
 - sglang/CVE-2026-15969
 
+## sglang-diffusion-mock
+- sglang/CVE-2026-93088
+
 ## sglang-mock
 - sglang/CVE-2026-3059
 - sglang/CVE-2026-3060
@@ -17430,6 +17436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-lem-web-detect-mock
 - solarwinds-lem/solarwinds-lem-web-detect
+
+## solarwinds-observability-mock
+- solarwinds-orion/CVE-2026-28324
 
 ## solarwinds-orion-npm-mock
 - solarwinds-orion-npm/solarwinds-orion-npm-detect
@@ -18817,6 +18826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## viralator-mock
 - viralator/CVE-2001-0849
+
+## virtualizor-mock
+- virtualizor/CVE-2026-43641
 
 ## visa-acceptance-mock
 - wordpress-visa-acceptance-solutions/CVE-2026-3461
