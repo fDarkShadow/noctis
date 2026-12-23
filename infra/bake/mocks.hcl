@@ -459,6 +459,7 @@ group "default" {
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "calibre-static-traversal-mock",
+    "callbackery-mock",
     "cambium-cnpilot-detect-mock",
     "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
@@ -690,6 +691,7 @@ group "default" {
     "copyscape-sqli-mock",
     "core-ftp-mock",
     "corehttp-mock",
+    "coreshop-mock",
     "cotonti-mock",
     "coturn-mock",
     "couchdb-erlang-mock",
@@ -2308,6 +2310,7 @@ group "default" {
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
     "mundi-mail-mypid-injection-mock",
+    "musebot-mock",
     "music-daemon-mock",
     "musicbox-xss-mock",
     "muster-mock",
@@ -8695,6 +8698,15 @@ target "calibre-static-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "callbackery-mock" {
+  name       = "callbackery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/callbackery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/callbackery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cambium-cnpilot-detect-mock" {
   name       = "cambium-cnpilot-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10757,6 +10769,15 @@ target "corehttp-mock" {
   context    = "../docker/corehttp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/corehttp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coreshop-mock" {
+  name       = "coreshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coreshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coreshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25203,6 +25224,15 @@ target "mundi-mail-mypid-injection-mock" {
   context    = "../docker/mundi-mail-mypid-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mundi-mail-mypid-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "musebot-mock" {
+  name       = "musebot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musebot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musebot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

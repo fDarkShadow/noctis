@@ -1777,6 +1777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calibre-static-traversal-mock
 - calibre/calibre-static-traversal
 
+## callbackery-mock
+- callbackery/CVE-2026-118988
+
 ## cambium-cnpilot-detect-mock
 - cambium-cnpilot/cambium-cnpilot-detect
 
@@ -2559,6 +2562,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 - corehttp/corehttp-cgi-command-execution
+
+## coreshop-mock
+- coreshop/CVE-2026-119655
+- coreshop/CVE-2026-119656
 
 ## cotonti-mock
 - cotonti/CVE-2013-4789
@@ -4375,6 +4382,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftp-auth-tls-detect-mock
 - general/ftp-auth-tls-detect
+- vsftpd/CVE-2026-119568
 
 ## ftp-cleartext-login-mock
 - general/ftp-cleartext-login
@@ -12799,6 +12807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mundi-mail-mypid-injection-mock
 - mundi-mail/mundi-mail-status-mypid-command-injection
+
+## musebot-mock
+- musebot/CVE-2026-119660
 
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
