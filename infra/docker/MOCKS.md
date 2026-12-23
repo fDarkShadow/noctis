@@ -20093,6 +20093,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-forms/CVE-2026-15896
 - wordpress-visitors-traffic-pro/CVE-2026-93367
 
+## wordpress-lot207-mock
+- wordpress-fast-courier/CVE-2026-89288
+- wordpress-file-upload-to-order/CVE-2026-107594
+- wordpress-form-maker/CVE-2026-95808
+- wordpress-printcart/CVE-2026-93388
+- wordpress-walletdoc/CVE-2026-103307
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
