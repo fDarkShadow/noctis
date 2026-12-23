@@ -292,6 +292,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aitemi-m300-mock
 - aitemi-m300/CVE-2026-58457
 
+## aiwu-mock
+- wordpress-aiwu/CVE-2026-6639
+
+## ajax-load-more-mock
+- wordpress-ajax-load-more/CVE-2026-15360
+
 ## ajax-store-locator-download-lfi-mock
 - wordpress-ajax-store-locator/ajax-store-locator-download-lfi
 
@@ -17821,6 +17827,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thecartpress-postids-xss-mock
 - wordpress-thecartpress/thecartpress-tcp-post-ids-xss
+
+## theia-mock
+- theia/CVE-2026-60009
+- theia/CVE-2026-61891
 
 ## theserver-mock
 - theserver/CVE-2002-2389
