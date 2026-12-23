@@ -862,6 +862,7 @@ group "default" {
     "cve-2026-lot518-mock",
     "cve-2026-lot529-mock",
     "cve-2026-lot547-mock",
+    "cve-2026-lot572-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -13043,6 +13044,15 @@ target "cve-2026-lot547-mock" {
   context    = "../docker/cve-2026-lot547-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot547-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot572-mock" {
+  name       = "cve-2026-lot572-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot572-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot572-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
