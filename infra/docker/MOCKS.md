@@ -5416,6 +5416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gpt-researcher-mock
 - gpt-researcher/CVE-2026-37006
 
+## gpt-sovits-mock
+- gpt-sovits/CVE-2026-140281
+
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
 
@@ -14262,6 +14265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
 
+## movabletype-wizard-mock
+- movabletype/CVE-2026-125615
+
 ## moveit-mock
 - moveit/CVE-2023-34362
 
@@ -16636,6 +16642,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openshift-console-mock
 - openshift-console/CVE-2026-75887
+
+## openshift-oauth-proxy-mock
+- openshift-oauth-proxy/CVE-2026-140330
 
 ## opensign-cloud-mock
 - opensign/CVE-2026-72543
@@ -21273,6 +21282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## visualware-2043-mock
 - visualware-myconnection/CVE-2015-2043
+
+## vite-mock
+- vite/CVE-2026-140097
 
 ## vitec-flamingo-mock
 - vitec-flamingo/CVE-2026-60121
