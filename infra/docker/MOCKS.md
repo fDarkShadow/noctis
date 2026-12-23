@@ -29,6 +29,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
+## 9router-56681-mock
+- 9router/CVE-2026-56681
+
 ## 9router-59800-mock
 - 9router/CVE-2026-59800
 - 9router/CVE-2026-59800-rce
@@ -795,6 +798,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arubaos-snmp-mock
 - arista-eos/CVE-2026-73456
+- aruba-aos-s/CVE-2026-76742
+- aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
 - arubaos/CVE-2026-79844
@@ -3104,6 +3109,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve2026-lot468-mock
+- chartbrew/CVE-2026-65980
+- mailu/CVE-2026-85751
+- wordpress-botiga-pro/CVE-2026-86591
+- wordpress-meta-box-aio/CVE-2026-13355
+- wordpress-woocommerce-products-filter/CVE-2026-92969
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -4479,6 +4491,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-73706
 - aruba-fabric-composer/CVE-2026-73711
 - aruba-fabric-composer/CVE-2026-73717
+- aruba-fabric-composer/CVE-2026-95731
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
@@ -13438,6 +13451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
 
+## mcp-atlassian-77242-mock
+- mcp-atlassian/CVE-2026-77242
+
 ## mcp-gitlab-mock
 - mcp-gitlab/CVE-2026-61560
 
@@ -20760,6 +20776,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## virtualizor-mock
 - virtualizor/CVE-2026-43641
+- virtualizor/CVE-2026-43642
 
 ## visa-acceptance-mock
 - wordpress-visa-acceptance-solutions/CVE-2026-3461
@@ -21725,6 +21742,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-8584-mock
 - wordpress/CVE-2014-8584
+
+## wordpress-87902-mock
+- wordpress/CVE-2026-87902
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
