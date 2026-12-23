@@ -4,6 +4,7 @@
 HPV_PAGES is a JSON object {"/path": {"body": "...", "status": 200, "ct": "text/html", "headers": {"Name": "value"}}}.
 Every listed path answers GET (and POST) with that page, every other path answers 404. A key with a query string
 ("/?rest_route=/x") answers that exact request first; otherwise the query string is ignored.
+A key ending in "*" answers every path with that prefix that no exact key lists (for feeds that request a random path).
 The same server runs in vuln and patched mode: the announced version is chosen by the inventory, not by the image.
 """
 import json
@@ -25,6 +26,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         page = PAGES.get(self.path) or PAGES.get(urlsplit(self.path).path)
+        if page is None:
+            prefixes = [k for k in PAGES if k.endswith("*") and self.path.startswith(k[:-1])]
+            page = PAGES[max(prefixes, key=len)] if prefixes else None
         if page is None:
             code, body, ct, extra = 404, b"Not found", "text/plain", {}
         else:
