@@ -428,6 +428,7 @@ group "default" {
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
+    "booking-2026-lot345-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
     "botsharp-mock",
@@ -8718,6 +8719,15 @@ target "booked-scheduler-from-xss-mock" {
   context    = "../docker/booked-scheduler-from-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/booked-scheduler-from-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booking-2026-lot345-mock" {
+  name       = "booking-2026-lot345-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booking-2026-lot345-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booking-2026-lot345-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

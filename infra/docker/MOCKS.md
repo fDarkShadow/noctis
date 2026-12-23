@@ -1702,6 +1702,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## booked-scheduler-from-xss-mock
 - booked-scheduler/booked-scheduler-index-from-xss
 
+## booking-2026-lot345-mock
+- wordpress-amelia/CVE-2026-40789
+- wordpress-bookly/CVE-2026-42667
+- wordpress-cloudsecure-wp-security/CVE-2026-42411
+- wordpress-salon-booking/CVE-2026-42666
+- wordpress-simply-schedule-appointments/CVE-2026-42384
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
