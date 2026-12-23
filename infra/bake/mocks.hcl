@@ -2935,6 +2935,7 @@ group "default" {
     "phpmydirectory-mock",
     "phpmyfaq-35675-mock",
     "phpmyfaq-46364-mock",
+    "phpmyfaq-56737-mock",
     "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -3236,6 +3237,7 @@ group "default" {
     "rpcbind-dump-detect-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
+    "rsdoctor-mock",
     "rsh-service-detect-mock",
     "rstatd-mock",
     "rsync-detect-mock",
@@ -4154,6 +4156,7 @@ group "default" {
     "wordpress-2026-lot153-mock",
     "wordpress-2026-lot168-mock",
     "wordpress-2026-lot173-mock",
+    "wordpress-2026-lot177-mock",
     "wordpress-2026-lot182-mock",
     "wordpress-2026-lot184-mock",
     "wordpress-2026-lot197-mock",
@@ -30838,6 +30841,15 @@ target "phpmyfaq-46364-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyfaq-56737-mock" {
+  name       = "phpmyfaq-56737-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-56737-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-56737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-index-xss-mock" {
   name       = "phpmyfaq-index-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33507,6 +33519,15 @@ target "rsa-authentication-agent-1118-mock" {
   context    = "../docker/rsa-authentication-agent-1118-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsa-authentication-agent-1118-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsdoctor-mock" {
+  name       = "rsdoctor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsdoctor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsdoctor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41711,6 +41732,15 @@ target "wordpress-2026-lot173-mock" {
   context    = "../docker/wordpress-2026-lot173-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot173-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot177-mock" {
+  name       = "wordpress-2026-lot177-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot177-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot177-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
