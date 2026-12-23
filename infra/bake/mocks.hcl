@@ -159,6 +159,7 @@ group "default" {
     "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
@@ -362,6 +363,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-ip-camera-detect-mock",
     "beward-mock",
+    "beyondtrust-2026-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
     "bifrost-mock",
@@ -4309,6 +4311,7 @@ group "default" {
     "wordpress-hippoo-mock",
     "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-image-viewer-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-ipaymu-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -6136,6 +6139,15 @@ target "anti-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-answer-2026-mock" {
+  name       = "apache-answer-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-answer-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-answer-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-archiva-mock" {
   name       = "apache-archiva-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7945,6 +7957,15 @@ target "beward-mock" {
   context    = "../docker/beward-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beyondtrust-2026-mock" {
+  name       = "beyondtrust-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beyondtrust-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beyondtrust-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43202,6 +43223,15 @@ target "wordpress-image-export-download-traversal-mock" {
   context    = "../docker/wordpress-image-export-download-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-image-viewer-mock" {
+  name       = "wordpress-image-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-image-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-image-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
