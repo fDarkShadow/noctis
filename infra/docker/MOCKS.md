@@ -3161,6 +3161,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dgraph-alpha-mock
 - dgraph/CVE-2026-40173
+- dgraph/CVE-2026-41492
 
 ## dgraph-zero-mock
 - dgraph/CVE-2026-142181
