@@ -3362,6 +3362,7 @@ group "default" {
     "resin-44138-mock",
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
+    "responsive-filemanager-mock",
     "restrict-content-mock",
     "reviewpost-mock",
     "revsense-mock",
@@ -34894,6 +34895,15 @@ target "resin-doc-viewfile-mock" {
   context    = "../docker/resin-doc-viewfile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-doc-viewfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "responsive-filemanager-mock" {
+  name       = "responsive-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/responsive-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/responsive-filemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -17399,6 +17399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
 
+## responsive-filemanager-mock
+- responsive-filemanager/CVE-2026-5482
+
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321
 
@@ -19673,6 +19676,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## user-registration-1779-mock
 - wordpress-user-registration/CVE-2026-1779
+- wordpress-user-registration/CVE-2026-25425
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
