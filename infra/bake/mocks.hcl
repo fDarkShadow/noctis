@@ -89,6 +89,7 @@ group "default" {
     "agentflow-mock",
     "agenticseek-mock",
     "agora-mock",
+    "agora-project-mock",
     "ai-goofish-monitor-mock",
     "aihs-mock",
     "aiocp-mock",
@@ -3194,6 +3195,7 @@ group "default" {
     "rip-table-mock",
     "rips-scanner-mock",
     "risearch-mock",
+    "risesoft-filemanager-mock",
     "ritsblog-login-sqli-mock",
     "riverbed-steelcentral-mock",
     "rlogin-detect-mock",
@@ -4480,6 +4482,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xoops-myheader-xss-mock",
+    "xoscar-mock",
     "xot-detect-mock",
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
@@ -5372,6 +5375,15 @@ target "agora-mock" {
   context    = "../docker/agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agora-project-mock" {
+  name       = "agora-project-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agora-project-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agora-project-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33100,6 +33112,15 @@ target "risearch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "risesoft-filemanager-mock" {
+  name       = "risesoft-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/risesoft-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/risesoft-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ritsblog-login-sqli-mock" {
   name       = "ritsblog-login-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44608,6 +44629,15 @@ target "xoops-myheader-xss-mock" {
   context    = "../docker/xoops-myheader-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-myheader-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoscar-mock" {
+  name       = "xoscar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoscar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoscar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
