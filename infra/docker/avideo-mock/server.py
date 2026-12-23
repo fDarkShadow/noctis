@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542).
+-89250, -126542, -145028).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
 AVIDEO_VERSION overrides the footer release (version tests).
 AVIDEO_REGIONS=absent: the User_Location table is not installed.
+AVIDEO_PROTECTED=none: no password-protected video. AVIDEO_PROMPT=always: every watch page asks.
 AVIDEO_SOCIAL=none: no social login plugin is enabled on /view/user.php.
 AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026-145051).
 AVIDEO_VIDEOS=none: no public video.
@@ -82,6 +83,21 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, json.dumps({"current": 1, "rowCount": 1000, "total": 1, "rows": rows,
                                     "onlyWithVideos": False, "sameUserGroupAsMe": False}), "application/json")
 
+    def _roku(self):
+        # Releases before 29.9.0 keep password-protected videos (id 2) in the public feeds.
+        ids = [1, 2] if VULN and os.environ.get("AVIDEO_PROTECTED") != "none" else [1]
+        movies = [{"id": f"video_{i}", "videos_id": i, "title": f"clip {i}",
+                   "content": {"videos": [{"url": f"http://{self.headers.get('Host')}/videos/v{i}/v{i}_HD.mp4"}]}}
+                  for i in ids]
+        body = json.dumps({"providerName": "AVideo", "movies": movies}, separators=(",", ":"))
+        self._send(200, body.replace("/", "\\/"), "application/json")
+
+    def _watch(self, query):
+        video = parse_qs(query).get("videos_id", [""])[0]
+        prompt = video == "2" or os.environ.get("AVIDEO_PROMPT") == "always"
+        field = '<input type="password" name="video_password">' if prompt else "<video></video>"
+        self._send(200, f"<!DOCTYPE html><html><body>{field}</body></html>")
+
     def _listing(self, query):
         # ORDER BY keys: fixed servers accept one column or alias.column and ignore anything else.
         videos = [] if os.environ.get("AVIDEO_VIDEOS") == "none" else [{"id": 1, "title": "one", "users_id": 1}]
@@ -97,6 +113,10 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if MODE == "other":
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
+        elif url.path == "/feed/index.php" and parse_qs(url.query).get("roku") == ["1"]:
+            self._roku()
+        elif url.path == "/view/modeYoutube.php":
+            self._watch(url.query)
         elif url.path in ("/view/about.php", "/view/help.php"):
             self._page("About" if "about" in url.path else "Help")
         elif url.path == "/view/user.php":

@@ -3793,6 +3793,7 @@ group "default" {
     "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
+    "thanos-receive-mock",
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theia-mock",
@@ -3968,6 +3969,7 @@ group "default" {
     "urcs-mock",
     "usc-e-shop-27539-mock",
     "usvn-4719-mock",
+    "uz801-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -38598,6 +38600,15 @@ target "tftgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thanos-receive-mock" {
+  name       = "thanos-receive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thanos-receive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thanos-receive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thecartpress-mock" {
   name       = "thecartpress-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40165,6 +40176,15 @@ target "usvn-4719-mock" {
   context    = "../docker/usvn-4719-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uz801-mock" {
+  name       = "uz801-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uz801-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uz801-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

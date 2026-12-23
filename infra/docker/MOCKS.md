@@ -902,6 +902,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avideo-mock
 - avideo/CVE-2026-126542
+- avideo/CVE-2026-145028
 - avideo/CVE-2026-145040
 - avideo/CVE-2026-145051
 - avideo/CVE-2026-28501
@@ -7048,6 +7049,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-edocman/CVE-2026-136336
 - joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
+- joomla-joominvoice/CVE-2026-136369
+- joomla-joommedia/CVE-2026-136358
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
 - joomla-tf-content/CVE-2026-102779
@@ -18752,6 +18755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## thanos-receive-mock
+- thanos/CVE-2026-144679
+
 ## thecartpress-mock
 - wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion
 
@@ -19295,6 +19301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
+
+## uz801-mock
+- elinktek-uz801/CVE-2026-105104
 
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
