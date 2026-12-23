@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Mock of the Web To Print Shop : uDraw plugin. UDRAW_MODE: vuln (template_id reaches the SQL statement),
 patched (template_id cast to an integer), noajax (vulnerable release whose action is not registered:
-readme only), echo (catch-all reflecting the request body), absent (no plugin)."""
+readme only), echo (catch-all reflecting the request body), absent (no plugin), noexec (the written .php
+file is served as text). In vuln mode the download_image action writes a file and runs it (CVE-2026-128857).
+UDRAW_TITLE overrides the readme title."""
+import base64
 import json
 import os
 import re
@@ -13,6 +16,9 @@ from mocklib import serve
 MODE = os.environ.get("UDRAW_MODE", "patched")
 VERSION = os.environ.get("UDRAW_VERSION", "3.4.0")
 PREFIX = os.environ.get("UDRAW_PREFIX", "")
+TITLE = os.environ.get("UDRAW_TITLE", "Web To Print Shop : uDraw")
+STORAGE = PREFIX + "/wp-content/udraw/storage/"
+FILES = {}
 KEYS = ["ID", "name", "design_path", "preview", "design_summary", "date", "create_user_id",
         "access_key", "tags", "category"]
 
@@ -31,7 +37,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if MODE != "absent" and self.path == PREFIX + "/wp-content/plugins/udraw/readme.txt":
-            self._send(200, "=== Web To Print Shop : uDraw ===\nStable tag: %s\n" % VERSION, "text/plain")
+            self._send(200, "=== %s ===\nStable tag: %s\n" % (TITLE, VERSION), "text/plain")
+        elif self.path.startswith(STORAGE) and self.path[len(STORAGE):] in FILES:
+            content = FILES[self.path[len(STORAGE):]]
+            product = re.search(r"'NOCTIS'\.\((\d+)\*(\d+)\)", content)
+            if MODE == "vuln" and product:
+                del FILES[self.path[len(STORAGE):]]
+                return self._send(200, "NOCTIS%d" % (int(product.group(1)) * int(product.group(2))))
+            self._send(200, content, "text/plain")
         else:
             self._send(404, "Not found")
 
@@ -40,6 +53,13 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._send(200, raw)
         form = parse_qs(raw)
+        if (MODE in ("vuln", "noexec") and self.path == PREFIX + "/wp-admin/admin-ajax.php"
+                and form.get("action") == ["udraw_SVGDesigner_download_image"]):
+            source, name = form.get("source", [""])[0], form.get("image_name", [""])[0]
+            if source.startswith("data://text/plain;base64,") and form.get("upload_path") == [STORAGE] and name:
+                FILES[name] = base64.b64decode(source.split(",", 1)[1]).decode("latin-1")
+                return self._send(200, json.dumps(name))
+            return self._send(200, "false")
         if (MODE in ("absent", "noajax") or self.path != PREFIX + "/wp-admin/admin-ajax.php"
                 or form.get("action") != ["udraw_svg_get_template"]):
             return self._send(400, "0")
