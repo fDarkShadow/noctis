@@ -502,6 +502,7 @@ group "default" {
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
     "capgo-mock",
+    "capgo-rescind-mock",
     "care-everywhere-gateway-mock",
     "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
@@ -3245,6 +3246,7 @@ group "default" {
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "praisonai-bridge-mock",
+    "praisonai-call-mock",
     "praisonai-mock",
     "prefect-mock",
     "premmerce-wishlist-mock",
@@ -9414,6 +9416,15 @@ target "capgo-mock" {
   context    = "../docker/capgo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "capgo-rescind-mock" {
+  name       = "capgo-rescind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capgo-rescind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capgo-rescind-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33920,6 +33931,15 @@ target "praisonai-bridge-mock" {
   context    = "../docker/praisonai-bridge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/praisonai-bridge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "praisonai-call-mock" {
+  name       = "praisonai-call-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-call-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-call-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
