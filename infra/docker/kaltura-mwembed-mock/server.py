@@ -12,7 +12,7 @@ import os
 import ssl
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
@@ -27,14 +27,12 @@ def fetch(service_url):
     ctx = ssl._create_unverified_context()
     opener = urllib.request.build_opener(
         urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ctx))
-    for target in (url, "http://127.0.0.1:80" + urlsplit(url).path):
-        try:
-            return opener.open(target, timeout=5).read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            return e.read().decode("utf-8", "replace")
-        except Exception:
-            continue
-    return ""
+    try:
+        return opener.open(url, timeout=5).read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.read().decode("utf-8", "replace")
+    except Exception:
+        return None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -59,7 +57,11 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "broken":
             error = ERR + "failed to unserialize server result\n<html>"
         elif "ServiceUrl" in q and MODE == "vuln":
-            error = ERR + "failed to unserialize server result\n" + fetch(q["ServiceUrl"][0])[:200]
+            reply = fetch(q["ServiceUrl"][0])
+            if reply is None:
+                error = ERR + "curl error: connection failed"
+            else:
+                error = ERR + "failed to unserialize server result\n" + reply[:200]
         elif "uiconf_id" in q:
             error = ERR + "Invalid id"
         out = ""
@@ -71,4 +73,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    serve(Handler, HTTPServer)
+    serve(Handler, ThreadingHTTPServer)
