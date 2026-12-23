@@ -84,9 +84,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps({"major": 3, "minor": 14, "patch": patch}, indent=2), "application/json")
         if url.path == "/ftsmon/linkinfo":
             source = parse_qs(url.query).get("source_se", [""])[0]
-            m = re.search(r"'\s*OR\s*\(SELECT 1 FROM \(SELECT SLEEP\((\d+)\)\)a\)=2-- -", source)
+            m = re.search(r"'\s*UNION SELECT SLEEP\((\d+)\)-- -", source)
             if VULN and m and VARIANT != "nodelay":
-                time.sleep(3 * min(int(m.group(1)), 5))
+                time.sleep(2 * min(int(m.group(1)), 5))
             return self._send(500, "A server error occurred.  Please contact the administrator.")
         return self._send(404, "Not Found")
 
