@@ -285,6 +285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## aitemi-m300-mock
+- aitemi-m300/CVE-2026-58457
+
 ## ajax-store-locator-download-lfi-mock
 - wordpress-ajax-store-locator/ajax-store-locator-download-lfi
 
@@ -4497,6 +4500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gradio-mock
 - gradio/CVE-2026-28414
+- gradio/CVE-2026-49119
 
 ## grafana-26148-mock
 - grafana/CVE-2022-26148
@@ -4643,6 +4647,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hermes-webui-mock
 - hermes-webui/CVE-2026-55196
 
+## hermes-webui-terminal-mock
+- hermes-webui/CVE-2026-58122
+- hermes-webui/CVE-2026-58123
+
 ## hero-framework-login-xss-mock
 - hero-framework/hero-framework-login-username-xss
 
@@ -4667,6 +4675,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hippoo-mock
 - wordpress-hippoo/CVE-2026-10580
+
+## hireflow-mock
+- hireflow/CVE-2026-45336
 
 ## hirschmann-webui-detect-mock
 - hirschmann/hirschmann-webui-detect
@@ -6631,6 +6642,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
+- joomla-balbooa-forms/CVE-2026-56291
 - joomla-dj-classifieds/CVE-2026-61424
 - joomla-quix/CVE-2026-60027
 - joomla/CVE-2015-5608
@@ -9006,6 +9018,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-0710
 - wordpress-metform/CVE-2023-1843
 - wordpress-metform/CVE-2023-2517
+- wordpress-miniorange-otp-verification/CVE-2026-14245
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
 - wordpress-modern-events-calendar-lite/CVE-2021-24925
@@ -10944,6 +10957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-query-string-xss-mock
 - joomla/joomla-query-string-param-xss
 
+## joomla-quix-mock
+- joomla-quix/CVE-2026-58078
+
 ## joomla-rsfiles-mock
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
 
@@ -11251,6 +11267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
+
+## langflow-9103-mock
+- langflow/CVE-2026-9103
 
 ## langflow-mock
 - langflow/CVE-2025-3248
@@ -16557,6 +16576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
 
+## sglang-14890-mock
+- sglang/CVE-2026-14890
+
 ## sglang-mock
 - sglang/CVE-2026-3059
 - sglang/CVE-2026-3060
@@ -17388,6 +17410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
+
+## switchvox-mock
+- switchvox/CVE-2026-9586
 
 ## sxdesign-sipd-status-server-detect-mock
 - sxdesign-sipd/sxdesign-sipd-status-server-detect
@@ -19051,6 +19076,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
 
+## wordpress-57624-57625-57679-mock
+- wordpress-admin-site-enhancements-pro/CVE-2026-57625
+- wordpress-blocksy-companion-pro/CVE-2026-57624
+- wordpress-geekybot/CVE-2026-57679
+
+## wordpress-57677-mock
+- wordpress-novalnet-payment-gateway/CVE-2026-57677
+
+## wordpress-57683-mock
+- wordpress-wp-fast-total-search/CVE-2026-57683
+
 ## wordpress-6858-mock
 - wordpress-transbank-webpay/CVE-2026-6858
 
@@ -19243,6 +19279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
+- wordpress-ninja-forms-uploads/CVE-2026-13369
+- wordpress-pearl/CVE-2026-27412
+- wordpress-perfmatters/CVE-2026-13251
 - wordpress-ppv-live-webcams/CVE-2026-27333
 - wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
