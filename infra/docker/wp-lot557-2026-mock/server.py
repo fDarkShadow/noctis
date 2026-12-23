@@ -35,6 +35,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         if MODE == "other":
             return self._send(200 if url.path == "/" else 404, "<title>Another site</title>")
+        if MOCK == "nocodb" and MODE == "old":
+            if url.path == "/api/v1/db/meta/nocodb/info":
+                doc = {"authType": "jwt", "projectHasAdmin": True, "version": "0.111.0"}
+                return self._send(200, json.dumps(doc, separators=(",", ":")), "application/json")
+            return self._send(404, "Not found")
         if MOCK == "nocodb" and url.path == "/api/v2/meta/nocodb/info":
             version = "2026.08.0" if MODE == "patched" else "0.265.1"
             doc = {"authType": "jwt", "baseHasAdmin": True, "version": version}
