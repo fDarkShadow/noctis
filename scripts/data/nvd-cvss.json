@@ -6641,5 +6641,7 @@
   "CVE-2026-129171": {"primary":[],"secondary":[9.8]},
   "CVE-2026-124969": {"primary":[],"secondary":[7.1]},
   "CVE-2026-82568": {"primary":[],"secondary":[7.5]},
-  "CVE-2026-82663": {"primary":[],"secondary":[7.5]}
+  "CVE-2026-82663": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-151642": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-151643": {"primary":[],"secondary":[7.5]}
 }
