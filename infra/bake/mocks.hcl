@@ -287,6 +287,7 @@ group "default" {
     "aventail-asap-mock",
     "aver-ptc-40624-mock",
     "aviatrix-mock",
+    "avideo-encoder-mock",
     "avideo-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
@@ -3437,6 +3438,7 @@ group "default" {
     "shopplus-mock",
     "shopzilla-search-xss-mock",
     "shttp-detect-mock",
+    "sick-lector-mock",
     "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
@@ -7291,6 +7293,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avideo-encoder-mock" {
+  name       = "avideo-encoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avideo-encoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avideo-encoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35416,6 +35427,15 @@ target "shttp-detect-mock" {
   context    = "../docker/shttp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shttp-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sick-lector-mock" {
+  name       = "sick-lector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sick-lector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sick-lector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
