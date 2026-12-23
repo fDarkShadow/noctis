@@ -1174,6 +1174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - babygekko/CVE-2012-5699
 - babygekko/CVE-2012-5700
 
+## backup-migration-mock
+- wordpress-backup-backup/CVE-2023-54346
+
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
@@ -12510,6 +12513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
 
+## joomla-bookit-mock
+- joomla-book-it/CVE-2023-54357
+
 ## joomla-bt-media-categories-sqli-mock
 - joomla/joomla-bt-media-categories-sqli
 
@@ -12876,6 +12882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## js-support-ticket-sqli-mock
+- wordpress-js-support-ticket/CVE-2023-7337
+
 ## jserv-jsp-xss-mock
 - jserv/jserv-jsp-path-xss
 
@@ -12971,6 +12980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
+
+## kedacom-phoenix-mock
+- kedacom-phoenix/CVE-2023-54425
 
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
@@ -22079,6 +22091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webgrind-mock
 - webgrind/CVE-2018-12909
+
+## webgrind-rce-mock
+- webgrind/CVE-2023-54339
 
 ## webgui-search-xss-mock
 - webgui/webgui-search-keywords-xss
