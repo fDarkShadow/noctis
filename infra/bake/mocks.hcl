@@ -909,6 +909,7 @@ group "default" {
     "dcshop-mock",
     "dd-wrt-info-live-mock",
     "dd-wrt-mock",
+    "deepaudit-mock",
     "deepcode-mock",
     "deepofix-mock",
     "deepseek-harness-mock",
@@ -1507,6 +1508,7 @@ group "default" {
     "gnew-mock",
     "gnutella-servent-detect-mock",
     "gnutella-servent-mock",
+    "go1cms-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
     "goahead-53155-mock",
@@ -3312,6 +3314,7 @@ group "default" {
     "phpmyfaq-56737-mock",
     "phpmyfaq-index-xss-mock",
     "phpmyfaq-mock",
+    "phpmyfaq-reinstall-mock",
     "phpmygallery-conf-mock",
     "phpmyrealty-49250-mock",
     "phpmyrealty-mock",
@@ -13421,6 +13424,15 @@ target "dd-wrt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "deepaudit-mock" {
+  name       = "deepaudit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepaudit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepaudit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deepcode-mock" {
   name       = "deepcode-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18761,6 +18773,15 @@ target "gnutella-servent-mock" {
   context    = "../docker/gnutella-servent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnutella-servent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "go1cms-mock" {
+  name       = "go1cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/go1cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/go1cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34895,6 +34916,15 @@ target "phpmyfaq-mock" {
   context    = "../docker/phpmyfaq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyfaq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyfaq-reinstall-mock" {
+  name       = "phpmyfaq-reinstall-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-reinstall-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-reinstall-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
