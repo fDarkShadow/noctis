@@ -1456,6 +1456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bgp-service-mock
 - general/bgp-service
 
+## bifrost-mock
+- bifrost/CVE-2026-86242
+
 ## bigace-cms-404-url-xss-mock
 - bigace-cms/bigace-cms-404-url-xss
 
@@ -2286,6 +2289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clipbucket-4187-mock
 - clipbucket/CVE-2014-4187
+
+## clipbucket-96272-mock
+- clipbucket/CVE-2026-96272
 
 ## clipbucket-mock
 - clipbucket/CVE-2012-5849
@@ -6550,6 +6556,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2024-27623
 - cms-made-simple/CVE-2024-27625
 - cms-made-simple/CVE-2025-5153
+- cmsimple/CVE-2026-88418
 - concrete5/CVE-2015-4721
 - concrete5/CVE-2015-4724
 - concrete5/CVE-2017-18195
@@ -7546,6 +7553,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmeetings/CVE-2023-28936
 - openmeetings/CVE-2023-29032
 - openmeetings/CVE-2023-29246
+- openshift-console/CVE-2026-75887
 - ordasoft-joomla-cck/CVE-2026-102427
 - otrs/CVE-2017-14635
 - otrs/CVE-2017-15864
@@ -7662,6 +7670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
 - pangolin/CVE-2026-72001
+- photoview/CVE-2026-96673
 - phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
 - phpipam/CVE-2018-1000869
@@ -9640,6 +9649,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woo-order-export-lite/CVE-2022-40128
 - wordpress-woo-product-bundle/CVE-2026-48883
 - wordpress-woo-product-filter/CVE-2026-32554
+- wordpress-woo-product-filter/CVE-2026-95601
 - wordpress-woo-smart-wishlist/CVE-2023-34386
 - wordpress-woocommerce-abandoned-cart/CVE-2023-2986
 - wordpress-woocommerce-checkout-manager/CVE-2019-11807
@@ -11504,6 +11514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## knowledge-builder-mock
 - knowledge-builder/knowledge-builder-index-rfi
 
+## knowns-mock
+- knowns/CVE-2026-86538
+
 ## knx-detect-mock
 - general/knx-udp-detect
 
@@ -11627,6 +11640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-webmanager-noauth-mock
 - lantronix/lantronix-webmanager-unprotected
 
+## lara-dashboard-mock
+- lara-dashboard/CVE-2026-86184
+
 ## laravel-http-detect-mock
 - laravel/laravel-http-detect
 
@@ -11681,6 +11697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## librenms-mock
+- librenms/CVE-2026-86426
 
 ## libupnp-detect-mock
 - libupnp/libupnp-detect
@@ -14846,6 +14865,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openremote/CVE-2026-66013
 - openremote/CVE-2026-66013-active
 
+## openshift-console-mock
+- openshift-console/CVE-2026-75887
+
 ## opensis-mock
 - opensis/CVE-2014-8366
 
@@ -15429,6 +15451,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## photosmash-action-xss-mock
 - wordpress-photosmash/photosmash-galleries-action-xss
+
+## photoview-mock
+- photoview/CVE-2026-96673
 
 ## php-17082-mock
 - php/CVE-2018-17082
@@ -20850,6 +20875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
+
+## youtrack-mock
+- youtrack/CVE-2026-86478
 
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
