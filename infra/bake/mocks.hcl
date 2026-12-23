@@ -1618,6 +1618,7 @@ group "default" {
     "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ispy-detect-mock",
+    "itop-exec-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
@@ -18884,6 +18885,15 @@ target "ispy-detect-mock" {
   context    = "../docker/ispy-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ispy-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "itop-exec-mock" {
+  name       = "itop-exec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/itop-exec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/itop-exec-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

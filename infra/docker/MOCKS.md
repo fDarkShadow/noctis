@@ -6050,9 +6050,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- wordpress-automation-web-platform/CVE-2026-77264
+- wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-vikappointments/CVE-2026-15918
+- wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -10579,6 +10582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ispy-detect-mock
 - ispy/ispy-detect
+
+## itop-exec-mock
+- itop/CVE-2026-34741
 
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
