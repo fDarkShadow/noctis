@@ -16,7 +16,7 @@ ONLY = os.environ.get("WO_PARAM", "")
 TARGETS = {
     "CVE-2019-25460": ("/arama", "GET", ["q"], "0'XOR("),
     "CVE-2019-25461": ("/ajax/productsFilterSearch", "POST", ["q"], "0'XOR("),
-    "CVE-2019-25459": ("/emlak-ara.html", "GET", ["emlak_tipi", "il", "kelime"], "0'XOR("),
+    "CVE-2019-25459": ("/emlak-ara.html", "GET", ["emlak_durumu", "emlak_tipi", "il", "ilce", "kelime", "semt"], "0'XOR("),
     "CVE-2019-25458": ("/firmalar.html", "GET", ["il", "kat", "kelime"], "0'XOR("),
     "CVE-2018-25210": ("/arama.html", "GET", ["urun"], 'test") XOR ('),
 }
@@ -44,7 +44,8 @@ class Handler(BaseHTTPRequestHandler):
             value = params.get(name, [""])[0]
             if ONLY and name != ONLY:
                 continue
-            runs = value.startswith(PREFIX) and "SELECT(SLEEP(IF(1=1,4,0))))a)" in value
+            tail = ' AND ("a"="a' if PREFIX.startswith("test") else "XOR'Z"
+            runs = value == PREFIX + "SELECT*FROM(SELECT(SLEEP(IF(1=1,4,0))))a)" + tail
             if (MODE == "vuln" and runs) or (MODE == "laggy" and "SLEEP(" in value):
                 time.sleep(4)
                 break
