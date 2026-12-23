@@ -3164,6 +3164,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2019-lot687-mock
+- joomla-jbusinessdirectory/CVE-2019-25752
+- joomla-jclassifiedsmanager/CVE-2019-25751
+- joomla-vmap/CVE-2019-25753
+- joomla-vrestaurant/CVE-2019-25754
+
 ## cve-2025-lot606-mock
 - dokans/CVE-2025-70841
 - newgen-omnidocs/CVE-2025-69907
@@ -3493,6 +3499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
+
+## dedecms-referer-mock
+- dedecms/CVE-2021-48016
 
 ## deepaudit-mock
 - deepaudit/CVE-2026-129877
@@ -7537,6 +7546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zope/CVE-2010-1104
 - zope/CVE-2010-3198
 
+## http-server-spa-mock
+- http-server-spa/CVE-2021-48030
+
 ## http-trace-mock
 - general/http-trace-enabled
 
@@ -8445,6 +8457,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - modula/CVE-2026-107659
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
+- netartmedia-php-scripts/netartmedia-scripts-login-sqli
 - netis/CVE-2026-36540
 - newsblogger/CVE-2025-12821
 - nextcloud/CVE-2018-3761
@@ -10057,6 +10070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2025-59020
 - typo3/CVE-2025-59021
 - typo3/CVE-2025-59022
+- uhotelbooking/CVE-2019-25530
 - usebb/usebb-rss-forum-permission-bypass
 - usermin/CVE-2007-3156
 - usermin/CVE-2014-3883
@@ -13871,6 +13885,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-download-from-files/CVE-2021-47940
 - wordpress-mstore-api/CVE-2021-47933
 
+## lot678-sqli-mock
+- netartmedia-php-scripts/netartmedia-scripts-login-sqli
+- uhotelbooking/CVE-2019-25530
+
 ## lot682-sqli-mock
 - endonesia-portal/CVE-2019-25643
 - inout-article-base/CVE-2019-25640
@@ -16259,6 +16277,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
+
+## netart-lot679-mock
+- 202cms/202cms-login-sqli
+- netartmedia-car-dealer/CVE-2019-25534
+- netartmedia-real-estate-agency/CVE-2019-25536
+- netartmedia-real-estate-portal/CVE-2019-25543
 
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
@@ -19157,6 +19181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## redsea-ehr-mock
 - redsea-ehr/CVE-2024-14037
 
+## redv-signage-mock
+- red-v-signage/CVE-2020-36921
+
 ## redvector-136168-mock
 - redvector/CVE-2026-136168
 
@@ -19317,6 +19344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## robots-txt-mock
 - general/robots-txt-exposed
+
+## rocketchat-loadhistory-mock
+- rocket-chat/CVE-2021-48022
 
 ## rocketchat-mock
 - rocket-chat/CVE-2026-56845
@@ -22241,6 +22271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-eoffice-mock
 - weaver-eoffice/CVE-2022-50993
+
+## weaver-exportimport-mock
+- weaver-ecology/CVE-2021-48023
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
