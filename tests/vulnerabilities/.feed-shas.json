@@ -11265,7 +11265,7 @@
   "wordpress-funnel-builder/CVE-2026-47100.yaml": "d40ba14bd8322f2f3ead04319cdc7c3b9b953fb13aef6f9b1c8384802e6031fb",
   "wordpress-gamezone-theme/CVE-2026-62015.yaml": "1f20f3e1facf56460832db5e981e0c614b9de1de1cbf0f7889307ef9d51b2b61",
   "wordpress-gamic-theme/CVE-2026-62016.yaml": "f577a07df8cf7bf86b012f36c33fe180f47f3af760012843c16fd0f996bf0580",
-  "wordpress-gamipress/CVE-2026-149121.yaml": "3f13145bbcbfbdb481db7c06cd6a284194e5b30b486d07d2ff51c77e053b37f8",
+  "wordpress-gamipress/CVE-2026-149121.yaml": "8db0a96cd3ef47e78127d9d936774604b9dcc0ea3af12ea53c395a5d131b322d",
   "wordpress-gamipress/CVE-2026-59538.yaml": "733c312ab6998bc2712da1d1c11a5cdfc6596dd48c6a740799efb5bbf334e345",
   "wordpress-gd-rating-system/CVE-2026-42639.yaml": "5554f80be1ef48453d157e6efc66ed3c907b3337f62ce0ef8ca50bc06f7823a7",
   "wordpress-gdpr-compliant-recaptcha/CVE-2026-16145.yaml": "620dbad36190ed852db734663ddb386e301c65040936d9f3e700a9810663d1a9",
