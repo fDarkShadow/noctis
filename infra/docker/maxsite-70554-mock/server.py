@@ -2,7 +2,8 @@
 """MaxSite CMS login page as it reacts to the maxsite_comuser cookie (CVE-2026-70554).
 
 MAXSITE_MODE: vuln (cookie unserialized with any class), patched (classes refused, 109.6),
-ignore (cookie never read), other (not MaxSite). A serialized object used as an array is a PHP fatal
+ignore (cookie never read), legacy (vulnerable, login page of the older releases),
+other (not MaxSite, though its pages react to the cookies the same way). A serialized object used as an array is a PHP fatal
 error: the reply keeps status 200 with an empty body, as a production install does.
 """
 import os
@@ -15,6 +16,10 @@ MODE = os.environ.get("MAXSITE_MODE", "patched")
 
 LOGIN = (b'<!DOCTYPE HTML>\n<html class="loginform"><head>\n<meta charset="UTF-8">\n'
          b'<meta name="generator" content="MaxSite CMS">\n<title>MaxSite CMS</title>\n</head><body></body></html>\n')
+
+LEGACY = (b'<html>\n<head>\n<meta name="generator" content="MaxSite CMS">\n</head>\n<body>\n'
+          b'<div id="login">\n</div></body></html>\n')
+OTHER = b'<html><body class="loginform">Welcome</body></html>'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -29,8 +34,6 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if MODE == "other":
-            return self._send(200, b"<html><body>Welcome</body></html>")
         if self.path.split("?")[0] != "/index.php/admin":
             return self._send(404, b"Not found")
         value = ""
@@ -40,11 +43,11 @@ class Handler(BaseHTTPRequestHandler):
                 value = unquote(raw)
         is_object = value.startswith(("O:", "C:"))
         array_like = value.startswith('C:11:"ArrayObject"')
-        if MODE == "vuln" and is_object and not array_like:
+        if MODE in ("vuln", "legacy", "other") and is_object and not array_like:
             return self._send(200, b"")
         if MODE == "patched" and is_object:
             return self._send(200, b"")
-        return self._send(200, LOGIN)
+        return self._send(200, {"legacy": LEGACY, "other": OTHER}.get(MODE, LOGIN))
 
 
 if __name__ == "__main__":
