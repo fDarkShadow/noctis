@@ -11282,6 +11282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-tem-6113-mock
 - ibm-tivoli-endpoint-manager/CVE-2014-6113
 
+## ibm-verify-access-mock
+- ibm-verify-access/ibm-verify-access-deserialization-rce
+
 ## ibm-wcm-0714-mock
 - ibm-wcm/CVE-2010-0714
 
