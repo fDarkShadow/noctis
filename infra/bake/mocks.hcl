@@ -226,6 +226,7 @@ group "default" {
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arkoon-mock",
+    "armember-7649-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
@@ -1351,6 +1352,7 @@ group "default" {
     "generic-http-xss-mock",
     "genixcms-mock",
     "genixcms-xss-mock",
+    "geo-mashup-4060-mock",
     "geo-my-wp-52715-mock",
     "geoclassifieds-49475-mock",
     "geonetwork-mock",
@@ -6811,6 +6813,15 @@ target "arkoon-mock" {
   context    = "../docker/arkoon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkoon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "armember-7649-mock" {
+  name       = "armember-7649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/armember-7649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/armember-7649-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16865,6 +16876,15 @@ target "genixcms-xss-mock" {
   context    = "../docker/genixcms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/genixcms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geo-mashup-4060-mock" {
+  name       = "geo-mashup-4060-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geo-mashup-4060-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geo-mashup-4060-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
