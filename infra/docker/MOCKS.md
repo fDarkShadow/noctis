@@ -3494,6 +3494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## dedecms-referer-mock
+- dedecms/CVE-2021-48016
+
 ## deepaudit-mock
 - deepaudit/CVE-2026-129877
 
@@ -5206,6 +5209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freerdp-input-mock
 - freerdp/CVE-2026-137457
 
+## freesms-mock
+- freesms/CVE-2019-25506
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
@@ -5923,6 +5929,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homey-bnb-670-mock
 - homey-bnb/CVE-2019-25490
 - homey-bnb/CVE-2019-25494
+
+## homey-bnb-mock
+- homey-bnb/CVE-2019-25489
+- homey-bnb/CVE-2019-25491
+- homey-bnb/CVE-2019-25492
+- homey-bnb/CVE-2019-25493
 
 ## honeywell-ip-camera-detect-mock
 - honeywell-ip-camera/honeywell-ip-camera-detect
@@ -7528,6 +7540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zope/CVE-2010-1104
 - zope/CVE-2010-3198
 
+## http-server-spa-mock
+- http-server-spa/CVE-2021-48030
+
 ## http-trace-mock
 - general/http-trace-enabled
 
@@ -7989,6 +8004,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
+- ei-tube/CVE-2019-25732
 - erlang-inets/CVE-2026-28808
 - eusurvey/CVE-2026-101871
 - fastgpt/CVE-2026-42302
@@ -8044,6 +8060,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
+- idoit/CVE-2019-25581
 - iobroker-lovelace/CVE-2026-130841
 - jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
@@ -8070,6 +8087,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-edocman/CVE-2026-136336
 - joomla-edocman/CVE-2026-136337
 - joomla-edocman/CVE-2026-57832
+- joomla-jhotelreservation/CVE-2019-25748-25750
 - joomla-joomcrm/CVE-2026-149331
 - joomla-joominvoice/CVE-2026-136369
 - joomla-joommedia/CVE-2026-136358
@@ -8350,6 +8368,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42903
 - link-library/CVE-2026-16532
 - link-library/CVE-2026-18855
+- listing-hub-cms/CVE-2019-25730
 - logmytrip/CVE-2026-16572
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
@@ -8921,6 +8940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- owndms/CVE-2019-25580
 - pangolin/CVE-2026-136132
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
@@ -11180,6 +11200,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-google-maps/CVE-2021-24383
 - wordpress-wp-google-maps/CVE-2021-36870
 - wordpress-wp-google-maps/CVE-2023-6627
+- wordpress-wp-google-places-review-slider/CVE-2019-25745
 - wordpress-wp-inject/CVE-2018-5284
 - wordpress-wp-inject/CVE-2018-5285
 - wordpress-wp-maintenance-mode/CVE-2018-20154
@@ -12497,6 +12518,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
+
+## jettweb-mock
+- jettweb-haber-sitesi/CVE-2019-25510
+- jettweb-haber-sitesi/CVE-2019-25511
+- jettweb-haber-sitesi/CVE-2019-25513
+- jettweb-haber-sitesi/CVE-2019-25518
+- jettweb-rent-a-car/CVE-2019-25488
 
 ## jetty-2080-mock
 - jetty/CVE-2015-2080
@@ -13851,6 +13879,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opencats/CVE-2021-47936
 - wordpress-download-from-files/CVE-2021-47940
 - wordpress-mstore-api/CVE-2021-47933
+
+## lot682-sqli-mock
+- endonesia-portal/CVE-2019-25643
+- inout-article-base/CVE-2019-25640
+- matrimony-m-plus/CVE-2019-25639
+- netartmedia-vlog-system/CVE-2019-25641
+- zeeways-jobsite-cms/CVE-2019-25636
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -16230,6 +16265,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
 
+## netart-lot679-mock
+- 202cms/202cms-login-sqli
+- netartmedia-car-dealer/CVE-2019-25534
+- netartmedia-real-estate-agency/CVE-2019-25536
+- netartmedia-real-estate-portal/CVE-2019-25543
+
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
 
@@ -17873,6 +17914,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-charts-wizard-mock
 - php-charts/php-charts-wizard-code-injection
 
+## php-cms-sqli-2019-mock
+- ei-tube/CVE-2019-25732
+- joomla-jhotelreservation/CVE-2019-25748-25750
+- listing-hub-cms/CVE-2019-25730
+
 ## php-coupon-script-mock
 - php-coupon-script/php-coupon-script-viewbus-sqli
 
@@ -19128,6 +19174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## redsea-ehr-mock
 - redsea-ehr/CVE-2024-14037
 
+## redv-signage-mock
+- red-v-signage/CVE-2020-36921
+
 ## redvector-136168-mock
 - redvector/CVE-2026-136168
 
@@ -19288,6 +19337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## robots-txt-mock
 - general/robots-txt-exposed
+
+## rocketchat-loadhistory-mock
+- rocket-chat/CVE-2021-48022
 
 ## rocketchat-mock
 - rocket-chat/CVE-2026-56845
@@ -19921,6 +19973,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
 
+## simple-job-script-mock
+- simple-job-script/CVE-2019-25498
+- simple-job-script/CVE-2019-25499
+- simple-job-script/CVE-2019-25500
+
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
@@ -20527,6 +20584,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
+
+## sqli-probe-2019-mock
+- bootstrapy/CVE-2019-25642
+- meeplace/CVE-2019-25638
+- zeeways-matrimony/CVE-2019-25635
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
@@ -22206,6 +22268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-eoffice-mock
 - weaver-eoffice/CVE-2022-50993
 
+## weaver-exportimport-mock
+- weaver-ecology/CVE-2021-48023
+
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
@@ -22413,6 +22478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webnms-mock
 - webnms/CVE-2016-6601
+
+## webofisi-rentacar-mock
+- web-ofisi-rent-a-car/CVE-2019-25462
 
 ## weborf-mock
 - weborf/weborf-traversal
@@ -23002,6 +23070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-acymailing-120466-mock
 - wordpress-acymailing/CVE-2026-120466
+
+## wordpress-ad-manager-wd-mock
+- wordpress-ad-manager-wd/CVE-2019-25727
 
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
