@@ -9056,6 +9056,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-capability-manager-enhanced/CVE-2021-25032
 - wordpress-capability-manager-enhanced/CVE-2022-3366
 - wordpress-chatbot-chatgpt/CVE-2026-32579
+- wordpress-checkout-files-upload/CVE-2026-103688
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
@@ -9323,6 +9324,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress/CVE-2019-15872
 - wordpress-loginpress/CVE-2022-0347
 - wordpress-loginpress/CVE-2022-41839
+- wordpress-lumise/CVE-2026-15323
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2267
 - wordpress-mailchimp-for-woocommerce/CVE-2022-2556
 - wordpress-maintenance/CVE-2021-24533
@@ -9373,6 +9375,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-multi-step-form/CVE-2018-14846
 - wordpress-mw-wp-form/CVE-2026-4347
 - wordpress-mw-wp-form/CVE-2026-5436
+- wordpress-mxchat/CVE-2026-110662
 - wordpress-my-calendar/CVE-2019-15713
 - wordpress-newsletter-subscription-form/CVE-2026-41555
 - wordpress-newsletter/CVE-2020-35933
@@ -11551,6 +11554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kace-mock
 - kace/CVE-2025-32975
+
+## kafka-connect-admin-mock
+- kafka-connect/CVE-2026-115644
 
 ## kajona-4742-mock
 - kajona/kajona-downloads-systemid-xss
@@ -20475,6 +20481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-cforms-3977-mock
 - wordpress/CVE-2010-3977
+
+## wp-checkout-files-upload-mock
+- wordpress-checkout-files-upload/CVE-2026-103688-file-upload
 
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877

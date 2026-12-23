@@ -1889,6 +1889,7 @@ group "default" {
     "jv2-folder-gallery-mock",
     "jvc-camera-mock",
     "kace-mock",
+    "kafka-connect-admin-mock",
     "kajona-4742-mock",
     "kaltura-mock",
     "kaltura-mwembed-mock",
@@ -4345,6 +4346,7 @@ group "default" {
     "wp-businessdirectory-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
+    "wp-checkout-files-upload-mock",
     "wp-cm-download-manager-mock",
     "wp-comment-rating-sqli-mock",
     "wp-comment-rating-xss-mock",
@@ -21527,6 +21529,15 @@ target "kace-mock" {
   context    = "../docker/kace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kafka-connect-admin-mock" {
+  name       = "kafka-connect-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kafka-connect-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kafka-connect-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43465,6 +43476,15 @@ target "wp-cforms-3977-mock" {
   context    = "../docker/wp-cforms-3977-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cforms-3977-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-checkout-files-upload-mock" {
+  name       = "wp-checkout-files-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-checkout-files-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-checkout-files-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
