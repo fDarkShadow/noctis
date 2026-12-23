@@ -7031,6 +7031,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cms-made-simple/CVE-2024-27625
 - cms-made-simple/CVE-2025-5153
 - cmsimple/CVE-2026-88418
+- cognee/CVE-2026-58473
 - concrete5/CVE-2015-4721
 - concrete5/CVE-2015-4724
 - concrete5/CVE-2017-18195
@@ -7284,6 +7285,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2024-33210
 - flatpress/CVE-2025-44108
 - free5gc/CVE-2026-42083
+- ghostfolio/CVE-2026-59708
 - github-enterprise/CVE-2026-17556
 - github-enterprise/CVE-2026-9312
 - gogs/CVE-2018-18925
@@ -9461,6 +9463,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2023-2113
 - wordpress-awp-classifieds/CVE-2026-59550
 - wordpress-back-button-widget/CVE-2023-51399
+- wordpress-backstage/CVE-2026-9842
 - wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
 - wordpress-backuply/CVE-2024-0697
@@ -21219,6 +21222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
+
+## wordpress-duoshuo-mock
+- wordpress-duoshuo/CVE-2026-14482
 
 ## wordpress-duplicator-installer-mock
 - wordpress-duplicator/installer-files-exposed
