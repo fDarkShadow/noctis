@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Simply Schedule Appointments mock: plugin readme and injection point. MODE: vuln, patched, other, lagging (vulnerable tag, injection blocked)."""
+"""Simply Schedule Appointments mock: plugin readme and injection point. MODE: vuln, patched, other, lagging (vulnerable tag, injection blocked).
+CVE-2026-65508 modes: case (lowercase route filtered, /SSA/ injectable), case-patched, case-other, case-lagging."""
 import os
 import re
 import time
@@ -24,26 +25,37 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _inject(self, value):
+    def _sleep(self, value):
         m = re.search(r"SLEEP\((\d)\)", value)
-        if m and MODE in ("vuln", "other"):
+        if m:
             time.sleep(int(m.group(1)))
+
+    def _inject(self, value):
+        if MODE in ("vuln", "other"):
+            self._sleep(value)
 
     def do_GET(self):
         url = urlsplit(self.path)
         version = "1.6.9.29" if MODE == "patched" else "1.6.9.27"
+        if MODE.startswith("case"):
+            version = "1.6.12.11" if MODE == "case-patched" else "1.6.12.10"
         if url.path == "/wp-content/plugins/simply-schedule-appointments/readme.txt":
-            name = "Some Other Plugin" if MODE == "other" else "Simply Schedule Appointments"
+            name = "Some Other Plugin" if MODE in ("other", "case-other") else "Simply Schedule Appointments"
             return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, version))
         route = parse_qs(url.query).get("rest_route", [""])[0]
         if route == "/ssa/v1/embed-inner":
             return self._send(200, '<script>var ssa={"nonce":"0123456789"};</script>', "text/html")
-        if route == "/ssa/v1/appointment_types":
+        if route in ("/ssa/v1/appointment_types", "/SSA/v1/appointment_types"):
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
             if self.headers.get("X-WP-Nonce") != "0123456789":
                 return self._send(403, "{}", "application/json")
             if "append_where_sql" in body:
-                self._inject(body)
+                # the plugin filtered the member only for routes starting with the lowercase /ssa/
+                if MODE.startswith("case"):
+                    if route.startswith("/SSA/") and MODE in ("case", "case-other"):
+                        self._sleep(body)
+                else:
+                    self._inject(body)
             return self._send(200, '{"response_code":200,"data":[]}', "application/json")
         self._send(404, "Not found")
 
