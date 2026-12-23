@@ -13134,6 +13134,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
 
+## lot494-mock
+- lmcache/CVE-2026-107205
+- lmcache/CVE-2026-107206
+- movabletype/CVE-2026-103668
+- movabletype/CVE-2026-96408
+- sonicwall-sma1000/CVE-2026-102255
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
