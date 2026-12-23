@@ -108,6 +108,7 @@ group "default" {
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
+    "aircontrol-mock",
     "airflow-13927-mock",
     "airleader-mock",
     "airlink101-skyipcam-mock",
@@ -1958,6 +1959,7 @@ group "default" {
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
+    "iscripts-reservelogic-mock",
     "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ispy-detect-mock",
@@ -3387,6 +3389,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-script-directory-mock",
     "php-server-monitor-xss-mock",
+    "php-stock-news-gallery-mock",
     "php-support-tickets-page-mock",
     "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
@@ -4319,6 +4322,7 @@ group "default" {
     "tdarr-mock",
     "tdiary-mock",
     "teachpress-feed-root-lfi-mock",
+    "tealatex-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -5420,6 +5424,8 @@ group "default" {
     "xmpp-starttls-detect-mock",
     "xmysql-mock",
     "xoda-mock",
+    "xoodigital-mock",
+    "xoogallery-mock",
     "xoops-2756-mock",
     "xoops-3822-mock",
     "xoops-4565-mock",
@@ -6513,6 +6519,15 @@ target "aiocp-mock" {
   context    = "../docker/aiocp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiocp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aircontrol-mock" {
+  name       = "aircontrol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aircontrol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aircontrol-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23055,6 +23070,15 @@ target "iscripts-autohoster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iscripts-reservelogic-mock" {
+  name       = "iscripts-reservelogic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iscripts-reservelogic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iscripts-reservelogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ispcp-net2ftp-mock" {
   name       = "ispcp-net2ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35825,6 +35849,15 @@ target "php-server-monitor-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-stock-news-gallery-mock" {
+  name       = "php-stock-news-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-stock-news-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-stock-news-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-support-tickets-page-mock" {
   name       = "php-support-tickets-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44133,6 +44166,15 @@ target "teachpress-feed-root-lfi-mock" {
   context    = "../docker/teachpress-feed-root-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teachpress-feed-root-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tealatex-mock" {
+  name       = "tealatex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tealatex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tealatex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -54019,6 +54061,24 @@ target "xoda-mock" {
   context    = "../docker/xoda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoodigital-mock" {
+  name       = "xoodigital-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoodigital-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoodigital-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoogallery-mock" {
+  name       = "xoogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoogallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
