@@ -6885,11 +6885,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-marcell/CVE-2026-62001
 - wordpress-meta-box-aio/CVE-2026-39761
 - wordpress-miniorange-otp-verification/CVE-2026-85984
+- wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-preservation-theme/CVE-2026-54859
+- wordpress-printy-theme/CVE-2026-54858
+- wordpress-quirky-theme/CVE-2026-54857
+- wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-shiftcv-theme/CVE-2026-66564
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
