@@ -2244,6 +2244,7 @@ group "default" {
     "laravel-token-guard-mock",
     "lasernet-cms-sqli-mock",
     "latepoint-sqli-mock",
+    "latest-registered-users-mock",
     "lazyown-mock",
     "lcdproc-detect-mock",
     "ldap-mock",
@@ -3588,6 +3589,7 @@ group "default" {
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
+    "qloapps-review-mock",
     "qmtp-detect-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
@@ -3753,6 +3755,7 @@ group "default" {
     "s3-bucket-listing-mock",
     "s3-proxy-mock",
     "s40-cms-xss-mock",
+    "saas-composer-mock",
     "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
@@ -5333,6 +5336,7 @@ group "default" {
     "yii2-mock",
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
+    "yoco-logs-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yt-dlp-web-ui-mock",
@@ -25465,6 +25469,15 @@ target "latepoint-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "latest-registered-users-mock" {
+  name       = "latest-registered-users-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/latest-registered-users-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/latest-registered-users-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lazyown-mock" {
   name       = "lazyown-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37473,6 +37486,15 @@ target "qlik-sense-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qloapps-review-mock" {
+  name       = "qloapps-review-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qloapps-review-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qloapps-review-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qmtp-detect-mock" {
   name       = "qmtp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38934,6 +38956,15 @@ target "s40-cms-xss-mock" {
   context    = "../docker/s40-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/s40-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "saas-composer-mock" {
+  name       = "saas-composer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saas-composer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saas-composer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53093,6 +53124,15 @@ target "yishaadmin-mock" {
   context    = "../docker/yishaadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yishaadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yoco-logs-mock" {
+  name       = "yoco-logs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yoco-logs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yoco-logs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -13117,6 +13117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## latepoint-sqli-mock
 - wordpress-latepoint/CVE-2026-96662
 
+## latest-registered-users-mock
+- wordpress-latest-registered-users/CVE-2025-13493
+
 ## lazyown-mock
 - lazyown/CVE-2026-68502
 
@@ -18490,6 +18493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
+## qloapps-review-mock
+- qloapps/CVE-2025-67325
+
 ## qmtp-detect-mock
 - qmtp/qmtp-detect
 
@@ -19026,6 +19032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
+
+## saas-composer-mock
+- advantech-saas-composer/CVE-2025-52694
 
 ## safenet-sas-owa-agent-detect-mock
 - safenet-sas/safenet-sas-owa-agent-detect
@@ -24334,6 +24343,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yishaadmin-mock
 - yishaadmin/CVE-2026-149095
+
+## yoco-logs-mock
+- wordpress-yoco-payment-gateway/CVE-2025-13801
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
