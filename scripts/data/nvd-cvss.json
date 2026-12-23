@@ -1,4 +1,8 @@
 {
+  "CVE-2019-25751": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25752": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25753": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25754": {"primary":[],"secondary":[8.2]},
   "CVE-2021-47941": {"primary":[8.2],"secondary":[]},
   "CVE-2021-47942": {"primary":[7.5],"secondary":[]},
   "CVE-2025-70148": {"primary":[],"secondary":[7.5]},
