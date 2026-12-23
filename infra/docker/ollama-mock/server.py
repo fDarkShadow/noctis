@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Ollama API mock for CVE-2026-5757.
+Modes (OLLAMA_MODE): vuln (0.13.5), patched (0.14.0), other (another product on the same routes)."""
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+from mocklib import serve
+
+MODE = os.environ.get("OLLAMA_MODE", "patched")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html; charset=utf-8"):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        version = "0.13.5" if MODE == "vuln" else "0.14.0"
+        if MODE == "other":
+            if self.path == "/api/version":
+                self._send(200, '{"version":"0.1.0"}', "application/json")
+            else:
+                self._send(200, "It works")
+        elif self.path == "/":
+            self._send(200, "Ollama is running", "text/plain; charset=utf-8")
+        elif self.path == "/api/version":
+            self._send(200, '{"version":"%s"}' % version, "application/json")
+        else:
+            self._send(404, "404 page not found", "text/plain")
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
