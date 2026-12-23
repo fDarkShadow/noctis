@@ -2,13 +2,12 @@
 """Softaculous Virtualizor admin login mock (CVE-2026-43641).
 
 VIRTUALIZOR_MODE: vuln (3.2.9 patch 8), patched (3.2.9 patch 9), v300 (3.0.0,
-unaffected), v330 (3.3.0 without patch level), other (another Softaculous
+unaffected), v330 (3.3.0 without patch level), nopatch
+(3.2.8 without patch level), other (another Softaculous
 product using the same stylesheet loader).
 """
 import os
-import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs
 
 from mocklib import serve
 
@@ -27,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    VERSIONS = {"vuln": "3.2.9.8", "patched": "3.2.9.9", "v300": "3.0.0.4", "v330": "3.3.0.", "other": "3.2.9.1"}
+    VERSIONS = {"vuln": "3.2.9.8", "patched": "3.2.9.9", "v300": "3.0.0.4", "v330": "3.3.0.", "nopatch": "3.2.8.", "other": "3.2.9.1"}
 
     def do_GET(self):
         if self.path != "/index.php?act=login":

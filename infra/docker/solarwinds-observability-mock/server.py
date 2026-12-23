@@ -5,9 +5,7 @@ SWOSH_MODE: vuln (2026.2.2), legacy (Orion Platform 2020.2.6), patched
 (2026.2.3), other (another product that mentions a version).
 """
 import os
-import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs
 
 from mocklib import serve
 
@@ -28,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
 
     PAGES = {
         "vuln": "SolarWinds Platform 2026.2.2",
-        "legacy": "Orion Platform 2020.2.6",
+        "legacy": "Orion Platform HF2, NCM, VMAN, NTA 2020.2.6",
         "patched": "SolarWinds Platform 2026.2.3",
         "other": "Acme Platform 2024.1",
     }
