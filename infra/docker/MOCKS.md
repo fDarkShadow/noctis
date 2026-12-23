@@ -9040,6 +9040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jet-engine/CVE-2026-12360
+- wordpress-jet-engine/CVE-2026-66613
 - wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
@@ -9093,6 +9094,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mainwp-child/CVE-2023-3132
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12077
 - wordpress-mappress-google-maps-for-wordpress/CVE-2020-12675
+- wordpress-maps-marker-pro/CVE-2026-73183
 - wordpress-maxbuttons/CVE-2022-36346
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
@@ -9153,6 +9155,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nextgen-gallery/CVE-2023-3155
 - wordpress-nextgen-gallery/CVE-2023-3279
 - wordpress-nextgen-gallery/CVE-2023-48328
+- wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-ninja-forms/CVE-2018-19287
 - wordpress-ninja-forms/CVE-2018-19796
 - wordpress-ninja-forms/CVE-2018-7280
@@ -9281,6 +9284,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pricing-table-by-supsystic/CVE-2020-9394
 - wordpress-print-invoices-packing-slip-labels-for-woocommerce/CVE-2026-49056
 - wordpress-print-my-blog/CVE-2019-11565
+- wordpress-product-shortlist/CVE-2026-16950
 - wordpress-profile-builder/CVE-2014-8492
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-quick-event-manager/CVE-2023-23491
@@ -9298,6 +9302,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-remove-footer-credit/CVE-2021-24446
 - wordpress-remove-footer-credit/CVE-2021-25050
 - wordpress-reprizo-theme/CVE-2026-22326
+- wordpress-resido/CVE-2026-73387
 - wordpress-responsive-lightbox/CVE-2023-49174
 - wordpress-responsive-menu/CVE-2017-18513
 - wordpress-responsive-menu/CVE-2022-25602
@@ -19845,6 +19850,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - link-library/CVE-2026-16532
 - logmytrip/CVE-2026-16572
 - webinfos/CVE-2026-12872
+
+## wp-lot141-mock
+- wordpress-jet-engine/CVE-2026-66613
+- wordpress-maps-marker-pro/CVE-2026-73183
+- wordpress-ngg-smart-image-search/CVE-2026-73185
+- wordpress-product-shortlist/CVE-2026-16950
+- wordpress-resido/CVE-2026-73387
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
