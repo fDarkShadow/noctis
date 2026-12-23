@@ -538,6 +538,7 @@ group "default" {
     "chamilo-pens-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
+    "charx-mock",
     "chatdev-mock",
     "chatwoot-mock",
     "checkpoint-cpm-mock",
@@ -708,6 +709,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comfortable-mexican-sofa-detect-mock",
+    "comfyui-56671-mock",
     "comicshout-mock",
     "communigate-detect-mock",
     "community-cms-mock",
@@ -2309,6 +2311,7 @@ group "default" {
     "mcafee-mycio-mock",
     "mcp-atlassian-mock",
     "mcp-memory-service-mock",
+    "mcp-toolbox-mock",
     "mcshoutbox-mock",
     "mdaemon-detect-mock",
     "mdns-udp-detect-mock",
@@ -2930,6 +2933,7 @@ group "default" {
     "otrs-faq-mock",
     "ourwebftp-xss-mock",
     "outreach-project-tool-mock",
+    "outstatic-mock",
     "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
     "owls-mock",
@@ -3780,6 +3784,7 @@ group "default" {
     "sphider-5211-mock",
     "sphider-mock",
     "sphpblog-mock",
+    "spikster-mock",
     "spip-4557-mock",
     "spip-72708-mock",
     "spip-acs-mock",
@@ -9791,6 +9796,15 @@ target "chargen-0639-mock" {
   tags       = ["noctis/chargen-0639-mock:${variant}"]
 }
 
+target "charx-mock" {
+  name       = "charx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/charx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/charx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chatdev-mock" {
   name       = "chatdev-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11309,6 +11323,15 @@ target "comfortable-mexican-sofa-detect-mock" {
   context    = "../docker/comfortable-mexican-sofa-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comfortable-mexican-sofa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comfyui-56671-mock" {
+  name       = "comfyui-56671-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfyui-56671-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfyui-56671-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25616,6 +25639,15 @@ target "mcp-memory-service-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcp-toolbox-mock" {
+  name       = "mcp-toolbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-toolbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcshoutbox-mock" {
   name       = "mcshoutbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31160,6 +31192,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "outstatic-mock" {
+  name       = "outstatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/outstatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/outstatic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38739,6 +38780,15 @@ target "sphpblog-mock" {
   context    = "../docker/sphpblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sphpblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spikster-mock" {
+  name       = "spikster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spikster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spikster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
