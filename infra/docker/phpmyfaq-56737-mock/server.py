@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlparse
 from mocklib import serve
 
 VULN = os.environ.get("PMF_MODE", "patched") == "vuln"
+VARIANT = os.environ.get("MOCK_VARIANT", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -26,7 +27,10 @@ class Handler(BaseHTTPRequestHandler):
             '<body><form method="post"><input type="password" name="faqpassword"></form></body></html>')
 
     def do_GET(self):
-        if self.path == "/index.php":
+        if self.path == "/index.php" and VARIANT == "tokenhome":
+            # a home page that already carries a token input proves nothing
+            self._send(200, self.HOME % "4.1.6" + '<input type="text" name="token">')
+        elif self.path == "/index.php":
             self._send(200, self.HOME % ("4.1.5" if VULN else "4.1.6"))
         else:
             self._send(404, "Not found")
@@ -35,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         data = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode())
         if self.path != "/index.php":
             self._send(404, "Not found")
-        elif VULN and "user-id" in data and "token" in data:
+        elif (VULN or VARIANT == "tokenhome") and "user-id" in data and "token" in data:
             self._send(200, '<form method="post"><input type="hidden" name="userid" value="0">'
                             '<input type="text" class="form-control" name="token"></form>')
         else:
