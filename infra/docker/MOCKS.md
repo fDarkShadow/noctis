@@ -1442,6 +1442,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
 
+## better-auth-mock
+- better-auth/CVE-2026-110862
+- better-auth/CVE-2026-110864
+
 ## beward-cgi-view-image-unauthenticated-mock
 - beward/beward-cgi-view-image-unauthenticated
 
@@ -2840,6 +2844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalogics-mock
 - wordpress-datalogics/CVE-2026-39583
 
+## datalore-mock
+- datalore/CVE-2026-111093
+
 ## datatrack-mock
 - datatrack/CVE-2010-2043
 
@@ -3033,6 +3040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## distcc-mock
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
+
+## divi-plus-mock
+- divi-plus/CVE-2026-91136
 
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
@@ -4146,6 +4156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filerise-mock
 - filerise/CVE-2026-25231
 - filerise/CVE-2026-33072
+- filerise/CVE-2026-61843
 
 ## finderview-api-callback-xss-mock
 - finderview/finderview-api-callback-xss
@@ -11002,6 +11013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## jooan-mock
+- jooan/CVE-2026-111281
+
 ## joodb-2026-mock
 - joomla-joodatabase/CVE-2026-78080
 
@@ -12010,6 +12024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loytec-lweb802-mock
 - loytec-lweb802/CVE-2026-55729
+
+## ltl-freight-quotes-mock
+- ltl-freight-quotes/CVE-2026-87781
 
 ## lucee-http-detect-mock
 - lucee/lucee-http-detect
@@ -16227,6 +16244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## ppom-mock
+- ppom/CVE-2026-104801
+
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
@@ -16264,6 +16284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## presto-pagemanager-mock
 - presto-pagemanager/presto-pagemanager-file-read
+
+## presto-player-mock
+- presto-player/CVE-2026-96682
 
 ## pretty-link-mock
 - wordpress-pretty-link/pretty-link-pretty-bar-xss
@@ -20702,6 +20725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpcom-member-mock
+- wpcom-member/CVE-2026-104803
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
