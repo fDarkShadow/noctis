@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, '{"error":"not found"}')
         if MODE == "vuln":
             return self._send(200, STATUS)
+        if MODE == "old":  # 2026.3.x has no "pid" field
+            return self._send(200, STATUS.replace('"pid":7,', "").replace("2026.5.29", "2026.3.21"))
         self._send(401, '{"error":"unauthorized"}')
 
 
