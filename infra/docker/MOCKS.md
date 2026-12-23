@@ -21919,6 +21919,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-object-cache-4-everyone/CVE-2026-54834
 - wordpress-quick-adsense-reloaded/CVE-2026-54824
 
+## wp-lot377-mock
+- wordpress-bookingpress/CVE-2026-12378
+- wordpress-eventer/CVE-2026-9700
+- wordpress-learn-manager/CVE-2026-12153
+- wordpress-my-calendar/CVE-2026-6854
+- wordpress-tainacan/CVE-2026-6230
+
 ## wp-lot380-2026-mock
 - idirect/CVE-2026-38059
 - wordpress-escortwp/CVE-2026-12685
