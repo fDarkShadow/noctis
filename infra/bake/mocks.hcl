@@ -3905,6 +3905,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -4152,6 +4153,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
+    "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
@@ -39349,6 +39351,15 @@ target "watson-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wazuh-authd-mock" {
+  name       = "wazuh-authd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wazuh-authd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wazuh-authd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41565,6 +41576,15 @@ target "wordpress-rb-agency-mock" {
   context    = "../docker/wordpress-rb-agency-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-readabler-dinatur-mock" {
+  name       = "wordpress-readabler-dinatur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-readabler-dinatur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-readabler-dinatur-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
