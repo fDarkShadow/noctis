@@ -12,7 +12,7 @@
   "CVE-2017-3308": {"primary":[7.7],"secondary":[]},
   "CVE-2026-0953": {"primary":[],"secondary":[9.8]},
   "CVE-2026-66050": {"primary":[],"secondary":[7.5]},
-  "CVE-2026-63077": {"primary":[9.8],"secondary":[]},
+  "CVE-2026-63077": {"primary":[],"secondary":[9.8]},
   "CVE-2026-59550": {"primary":[],"secondary":[9.3]},
   "CVE-2026-13251": {"primary":[],"secondary":[7.5]},
   "CVE-2026-13369": {"primary":[],"secondary":[7.5]},
