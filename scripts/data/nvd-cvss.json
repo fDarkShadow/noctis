@@ -2254,6 +2254,8 @@
   "CVE-2017-15360": {"primary":[5.4],"secondary":[]},
   "CVE-2017-15917": {"primary":[6.5],"secondary":[]},
   "CVE-2017-9816": {"primary":[6.1],"secondary":[]},
+  "CVE-2026-0702": {"primary":[],"secondary":[7.5]},
+  "CVE-2026-1280": {"primary":[],"secondary":[7.5]},
   "CVE-2018-10253": {"primary":[7.5],"secondary":[]},
   "CVE-2019-11074": {"primary":[7.2],"secondary":[]},
   "CVE-2019-9206": {"primary":[6.1],"secondary":[]},

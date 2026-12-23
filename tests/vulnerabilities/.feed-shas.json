@@ -3,6 +3,8 @@
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
   "3com-nbx/CVE-2002-2300.yaml": "aba01fa1a3cddbc013b47f545f7440a6a86295a08fa81e3e73e59cf5a4375e03",
+  "wordpress-frontend-file-manager/CVE-2026-1280.yaml": "cb976ca374e11e43e74bc64adfd3841d92bac227d9ab33cc236b4c5142612ab3",
+  "wordpress-vidshop/CVE-2026-0702.yaml": "aa5bc52272d5bc1fdac2c83c296f44b125ce2091bc84f567cb9dca748d08b169",
   "3com-nbx/CVE-2004-1977.yaml": "2f16be91a67dafb4e514becf4f5aac1453cd0d6fd5ef0529b50c1330acf234c3",
   "3com-officeconnect/3com-officeconnect-vpn-firewall-detect.yaml": "321ff91ab2f4c4107ff8ac1f401af97834a0d0cd4bae25988e90b85ced94a705",
   "3cx/3cx-phone-system-detect.yaml": "22bb36f9c2b6981b4f3a75d5dae2cb84a3546da2c51aa11ef472f81b52fc8cf1",
