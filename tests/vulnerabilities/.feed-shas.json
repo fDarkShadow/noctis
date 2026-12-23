@@ -2815,7 +2815,7 @@
   "idocview/CVE-2023-54422.yaml": "29f706a03dfdd3610b97cdec742e78d0cc18e9dd313ed347d6f13cf36513649d",
   "jielink/CVE-2023-54424.yaml": "a96d8c3c1a13bde8ca6995221a14153310c6d3f7bb5abcc677951651b44e9c41",
   "livebos/CVE-2023-54420.yaml": "769065d21c9d559092ac55ab8f44be9730c4cd66b3c644e2a40e086eaafe45de",
-  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "63b34e282871ae23b94c0db32b257bed800a2e632f4da8ab831bb9ecd496b958",
+  "netartmedia-php-scripts/netartmedia-scripts-login-sqli.yaml": "c6a8db695843588b81ec4fee764ebe89eed8a3c98b5460be0e54e89f0b575de3",
   "nginxwebui/CVE-2023-54419.yaml": "c19ad5c15f5e550699d3908c0fc80844ad56f485ffbdee831859bc2a43657f50",
   "nuxt/CVE-2023-54417.yaml": "6c48dca09540418842da3c9b0bea4bff3ee53fd81046ed64c554b86fb1152f47",
   "uhotelbooking/CVE-2019-25530.yaml": "db2127dfb1e93f7c2c3ebc35491c0f0d87a137e11fffcdb88971396fbafdfa3c",
