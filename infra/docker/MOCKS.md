@@ -191,6 +191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adforest-mock
 - adforest/CVE-2026-1729
 
+## adguard-h2c-mock
+- adguard-home/CVE-2026-32136
+
 ## adh-web-server-variable-cgi-mock
 - adh-web-server/adh-web-server-variable-cgi-config-disclosure
 
@@ -17409,6 +17412,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## runtipi-mock
 - runtipi/CVE-2026-25116
+- runtipi/CVE-2026-31881
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
@@ -21018,6 +21022,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wowza-streaming-engine-detect-mock
 - wowza-streaming-engine/wowza-streaming-engine-detect
+
+## wp-2026-lot300-mock
+- wordpress-my-sticky-bar/CVE-2026-3657
+- wordpress-simply-schedule-appointments/CVE-2026-3045
 
 ## wp-2click-xing-url-xss-mock
 - wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
