@@ -4398,6 +4398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eventlog-16900-mock
 - manageengine/CVE-2026-16900
 
+## events-manager-118203-mock
+- wordpress-events-manager/CVE-2026-118203
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -6647,6 +6650,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/joomla-3-6-5-multiple
 - kibana/CVE-2015-4093
 - kibana/CVE-2015-8131
+- lookyloo/CVE-2026-146430
 - magento/CVE-2009-0541
 - magento/CVE-2011-5240
 - magento/CVE-2015-8707
@@ -6958,6 +6962,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-27372
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
+- tbed/CVE-2026-145831
 - tinywebgallery/tinywebgallery-1-8-2-xss
 - wordpress-advanced-posts-listing/CVE-2026-39796
 - wordpress-agora-theme/CVE-2026-65578
@@ -6985,6 +6990,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-education-theme/CVE-2026-66483
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
+- wordpress-essential-widgets/CVE-2026-142685
 - wordpress-eventon/CVE-2026-9711
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-fcunited-theme/CVE-2026-66565
@@ -15651,6 +15657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## near-login-mock
 - near-login/CVE-2026-8994
+
+## nebula-metad-mock
+- nebulagraph/CVE-2026-145810
 
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
