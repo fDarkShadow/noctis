@@ -6,6 +6,7 @@ LOT112_MODE:    vuln | patched
 LOT112_VARIANT: "" | other (same paths, another plugin) | lagging (vulnerable readme, fixed code)
                 | noroute (readme only) | old (kirki 6.0.6, before the deserialising code)
 """
+import base64
 import json
 import os
 import re
@@ -83,6 +84,18 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path, route = self._route()
         body = self._body()
+        query = parse_qs(urlsplit(self.path).query)
+        if (PRODUCT == "formgent" and route == "/formgent/responses/attachments" and query.get("_method") == ["DELETE"]
+                and VARIANT not in ("noroute", "other")):
+            try:
+                named = base64.b64decode(json.loads(body)["file_token"], validate=True).decode()
+            except (ValueError, KeyError, TypeError):
+                named = ""
+            if not named.startswith("formgent/"):
+                return self._send(400, '{"code":"rest_missing_callback_param"}', "application/json")
+            message = "Invalid file path" if EXPLOITABLE else "Invalid file token"
+            return self._send(400, json.dumps({"data": {"status_code": 400}, "message": message},
+                                              separators=(",", ":")), "application/json")
         if PRODUCT == "kirki" and route == "/kirki/v1/frontend/collection" and VARIANT != "noroute":
             if EXPLOITABLE:
                 data = json.loads(json.loads(body)["kirki_data"])
@@ -95,15 +108,6 @@ class Handler(BaseHTTPRequestHandler):
                 time.sleep(injected_sleep(form.get("value[]", [""])[0]))
             return self._send(200, FORM)
         self._send(404, "Not found")
-
-    def do_DELETE(self):
-        _, route = self._route()
-        self._body()
-        if PRODUCT == "formgent" and route == "/formgent/responses/attachments" and VARIANT not in ("noroute", "other"):
-            message = "Invalid file path" if EXPLOITABLE else "Invalid file token"
-            return self._send(400, json.dumps({"data": {"status_code": 400}, "message": message},
-                                              separators=(",", ":")), "application/json")
-        self._send(404, '{"code":"rest_no_route"}', "application/json")
 
 
 if __name__ == "__main__":
