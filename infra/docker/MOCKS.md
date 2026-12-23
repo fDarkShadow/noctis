@@ -2460,6 +2460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## code100x-8890-mock
 - code100x/CVE-2026-8890
 
+## codeastro-attendance-mock
+- codeastro-attendance/CVE-2026-37749
+
 ## codemeter-help-traversal-mock
 - codemeter/codemeter-webadmin-help-traversal
 
@@ -15871,6 +15874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## path-disclosure-mock
 - general/404-path-disclosure
 
+## pay-uz-mock
+- pay-uz/CVE-2026-31843
+
 ## payara-mock
 - payara/CVE-2021-41381
 - payara/CVE-2026-90908
@@ -21301,6 +21307,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-responsive-images-mock
 - wordpress-wp-responsive-images/CVE-2026-1557
+
+## wp-riaxe-directorypress-2026-mock
+- wordpress-directorypress/CVE-2026-3489
+- wordpress-riaxe-product-customizer/CVE-2026-3599
 
 ## wp-rokbox-xss-mock
 - wordpress-rokbox/wordpress-rokbox-thumb-xss
