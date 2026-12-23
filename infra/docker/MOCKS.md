@@ -8212,6 +8212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
 - netis/CVE-2026-36540
+- newsblogger/CVE-2025-12821
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
 - nextcloud/CVE-2019-15613
@@ -11787,6 +11788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## indusoft-web-studio-detect-mock
 - schneider-indusoft/indusoft-web-studio-detect
+
+## infility-global-mock
+- infility-global/CVE-2025-15268
 
 ## infoblox-netmri-detect-mock
 - infoblox-netmri/infoblox-netmri-detect
@@ -19620,6 +19624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smallftpd-mock
 - smallftpd/smallftpd-retr-directory-traversal
+
+## smanga-mock
+- smanga/CVE-2025-70833
 
 ## smart-php-poll-auth-bypass-mock
 - smart-php-poll/smart-php-poll-auth-bypass
