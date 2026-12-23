@@ -3055,6 +3055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - databuff/CVE-2026-111692
 - databuff/CVE-2026-111693
 
+## datacycle-32820-mock
+- datacycle/CVE-2026-32820
+
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
@@ -5185,6 +5188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
+
+## heyform-63429-mock
+- heyform/CVE-2026-63429
 
 ## hfs-mock
 - hfs/CVE-2014-6287
@@ -18952,6 +18958,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## surgemail-web-interface-detect-mock
 - surgemail/surgemail-web-interface-detect
+
+## surrealdb-63757-mock
+- surrealdb/CVE-2026-63757
 
 ## surya-mock
 - surya/CVE-2026-85687
