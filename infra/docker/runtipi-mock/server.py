@@ -36,6 +36,9 @@ class Handler(Base):
             self.send(404, '{"error":"not found"}')
         elif self.path == "/api/app-context":
             self.reply(401, "Unauthorized")
+        elif self.path == "/api/auth/reset-password" and MODE in ("vuln", "dberror"):
+            # CVE-2026-31881: public pending-reset status, removed in 4.8.0 (falls to the 404 below)
+            self.send(200, '{"isRequestPending":false}')
         elif self.path.startswith("/api/user-config/"):
             if MODE == "vuln":
                 self.reply(404, "APP_ERROR_APP_NOT_FOUND")
