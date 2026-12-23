@@ -3324,6 +3324,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - facturascripts/CVE-2026-45693
 - wordpress-wp-businessdirectory/CVE-2026-89272
 
+## cve-2026-lot680-mock
+- kepler-wallpaper/CVE-2019-25576
+- netartmedia-real-estate-portal/CVE-2019-25542
+- phptransformer/CVE-2019-25579
+- simplepress-cms/CVE-2019-25575
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
