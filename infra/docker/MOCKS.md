@@ -3005,6 +3005,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-truebooker/CVE-2026-14364
 - wordpress-truebooker/CVE-2026-14365
 
+## cve-2026-lot429-mock
+- multicluster-engine/CVE-2026-66794
+- wordpress-json-options/CVE-2026-75860
+- wordpress-truebooker/CVE-2026-18315
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -9123,6 +9128,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - splunk/CVE-2016-4859
 - splunk/CVE-2017-5607
 - splunk/CVE-2017-5880
+- splunk/CVE-2026-76262
+- splunk/CVE-2026-76321
 - squid/CVE-2016-10003
 - squid/CVE-2016-2569
 - squid/CVE-2016-2570
