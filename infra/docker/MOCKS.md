@@ -641,6 +641,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## archibus-mock
+- archibus/CVE-2026-107187
+- archibus/CVE-2026-107188
+
 ## areca-raid-default-credentials-mock
 - areca-raid/default-credentials
 
@@ -19564,6 +19568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wepresent-wipg-mock
 - wepresent-wipg/wepresent-wipg-login-cgi-file-read
+
+## whaticket-mock
+- whaticket/CVE-2026-111708
 
 ## whatsup-gold-detect-mock
 - whatsupgold/progress-whatsup-gold-detect

@@ -207,6 +207,7 @@ group "default" {
     "aproxengine-include-mock",
     "ar-wp-mock",
     "arbor-peakflow-4685-mock",
+    "archibus-mock",
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
@@ -4094,6 +4095,7 @@ group "default" {
     "weknora-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
+    "whaticket-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -6461,6 +6463,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "archibus-mock" {
+  name       = "archibus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/archibus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/archibus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41171,6 +41182,15 @@ target "wepresent-wipg-mock" {
   context    = "../docker/wepresent-wipg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wepresent-wipg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whaticket-mock" {
+  name       = "whaticket-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whaticket-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whaticket-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
