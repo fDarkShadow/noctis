@@ -1831,6 +1831,7 @@ group "default" {
     "ident-bot-4207-mock",
     "ident-service-mock",
     "idocview-54402-mock",
+    "idocview-mock",
     "idoit-lang-mock",
     "idurar-mock",
     "ifm-filemanager-mock",
@@ -2017,6 +2018,7 @@ group "default" {
     "jgs-portal-mock",
     "jhttpd-traversal-mock",
     "jibble-web-server-mock",
+    "jielink-mock",
     "jimureport-mock",
     "jira-8442-mock",
     "jira-mock",
@@ -2355,6 +2357,7 @@ group "default" {
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "live555-http-detect-mock",
+    "livebos-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
@@ -2913,6 +2916,7 @@ group "default" {
     "nginx-ui-setup-mock",
     "nginx-ui-version-mock",
     "nginxpulse-mock",
+    "nginxwebui-mock",
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "ninja-forms-1239-mock",
@@ -2990,6 +2994,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "nuxt-devtools-mock",
     "nuxt-island-mock",
+    "nuxt-vitenode-mock",
     "nvidia-dynamo-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -21884,6 +21889,15 @@ target "idocview-54402-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "idocview-mock" {
+  name       = "idocview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idocview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idocview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "idoit-lang-mock" {
   name       = "idoit-lang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23534,6 +23548,15 @@ target "jibble-web-server-mock" {
   context    = "../docker/jibble-web-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jibble-web-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jielink-mock" {
+  name       = "jielink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jielink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jielink-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26556,6 +26579,15 @@ target "live555-http-detect-mock" {
   context    = "../docker/live555-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/live555-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livebos-mock" {
+  name       = "livebos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livebos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livebos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31542,6 +31574,15 @@ target "nginxpulse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginxwebui-mock" {
+  name       = "nginxwebui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginxwebui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginxwebui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ni-grpc-device-mock" {
   name       = "ni-grpc-device-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32226,6 +32267,15 @@ target "nuxt-island-mock" {
   context    = "../docker/nuxt-island-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuxt-island-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-vitenode-mock" {
+  name       = "nuxt-vitenode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-vitenode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-vitenode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
