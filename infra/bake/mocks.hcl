@@ -231,6 +231,7 @@ group "default" {
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arkoon-mock",
+    "armember-7649-mock",
     "armember-sqli-mock",
     "arris-2307-mock",
     "arris-docsis-snmp-mock",
@@ -1382,6 +1383,7 @@ group "default" {
     "genixcms-mock",
     "genixcms-xss-mock",
     "geo-mashup-2416-mock",
+    "geo-mashup-4060-mock",
     "geo-my-wp-52715-mock",
     "geoclassifieds-49475-mock",
     "geonetwork-mock",
@@ -2164,6 +2166,7 @@ group "default" {
     "lot244-2026-mock",
     "lot258-2026-mock",
     "lot274-2026-mock",
+    "lot339-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -3204,6 +3207,7 @@ group "default" {
     "polycom-hdx-telnet-mock",
     "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
+    "polyscope-dashboard-mock",
     "pop2-mock",
     "pop3-mock",
     "pop3-starttls-detect-mock",
@@ -3281,6 +3285,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "pygeoapi-stac-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
     "qianbo-search-mock",
@@ -4533,6 +4538,7 @@ group "default" {
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-poi-2026-mock",
     "wordpress-themes-poi-355-mock",
+    "wordpress-themes-poi-358-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -6965,6 +6971,15 @@ target "arkoon-mock" {
   context    = "../docker/arkoon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkoon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "armember-7649-mock" {
+  name       = "armember-7649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/armember-7649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/armember-7649-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17255,6 +17270,15 @@ target "geo-mashup-2416-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geo-mashup-4060-mock" {
+  name       = "geo-mashup-4060-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geo-mashup-4060-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geo-mashup-4060-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geo-my-wp-52715-mock" {
   name       = "geo-my-wp-52715-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24232,6 +24256,15 @@ target "lot274-2026-mock" {
   context    = "../docker/lot274-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot274-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot339-2026-mock" {
+  name       = "lot339-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot339-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot339-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33540,6 +33573,15 @@ target "polyfill-cdn-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polyscope-dashboard-mock" {
+  name       = "polyscope-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polyscope-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polyscope-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pop2-mock" {
   name       = "pop2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34213,6 +34255,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pygeoapi-stac-mock" {
+  name       = "pygeoapi-stac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pygeoapi-stac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pygeoapi-stac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45406,6 +45457,15 @@ target "wordpress-themes-poi-355-mock" {
   context    = "../docker/wordpress-themes-poi-355-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-poi-355-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-poi-358-mock" {
+  name       = "wordpress-themes-poi-358-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-poi-358-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-poi-358-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

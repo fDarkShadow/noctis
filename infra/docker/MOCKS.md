@@ -716,6 +716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkoon-mock
 - arkoon/arkoon-appliance-detect
 
+## armember-7649-mock
+- armember/CVE-2026-7649
+
 ## armember-sqli-mock
 - armember/CVE-2026-5073
 
@@ -4826,6 +4829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geo-mashup-2416-mock
 - wordpress-geo-mashup/CVE-2026-2416
 
+## geo-mashup-4060-mock
+- wordpress-geo-mashup/CVE-2026-4060
+
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
 
@@ -6786,6 +6792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-33879
 - armember/CVE-2026-42417
 - armember/CVE-2026-5076
+- armember/CVE-2026-7649
 - avada-builder/CVE-2026-4798
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
@@ -6820,6 +6827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-8813
 - catdv/CVE-2026-156441
 - centreon/CVE-2026-129145
+- chartbrew/CVE-2026-40601
 - checkmk/CVE-2020-28919
 - checkmk/CVE-2022-24564
 - checkmk/CVE-2022-24565
@@ -9156,6 +9164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
+- traefik/CVE-2026-40912
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -9583,6 +9592,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
+- wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
@@ -12562,6 +12572,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ictbroadcast/CVE-2026-73689
 - joomla-fileman/CVE-2026-144191
 - monibuca/CVE-2026-154382
+
+## lot339-2026-mock
+- bagisto/CVE-2026-9506
+- pipecat/CVE-2026-44716
+- wordpress-6storage-rentals/CVE-2026-9185
+- wordpress-wp-user-manager/CVE-2026-9290
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -16917,6 +16933,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
+## polyscope-dashboard-mock
+- universal-robots-polyscope/CVE-2026-8153
+
 ## pop2-mock
 - general/pop2-cleartext-login
 
@@ -17149,6 +17168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
+
+## pygeoapi-stac-mock
+- pygeoapi/CVE-2026-42351
 
 ## python-http-detect-mock
 - python/python-http-detect
@@ -18596,6 +18618,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sparkleblog/sparkleblog-journal-id-sqli
 
 ## sparkview-mock
+- sparkview/CVE-2026-6213
 - sparkview/CVE-2026-8326
 
 ## spcdm-10737-mock
@@ -21254,6 +21277,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-esmee-theme/CVE-2026-40759
 - wordpress-leonie-theme/CVE-2026-40758
 - wordpress-valeska-theme/CVE-2026-40761
+
+## wordpress-themes-poi-358-mock
+- wordpress-alukas-theme/CVE-2026-39445
+- wordpress-hiroshi-theme/CVE-2026-39560
+- wordpress-konsept-theme/CVE-2026-39556
+- wordpress-pressmart-theme/CVE-2026-39442
+- wordpress-singlemalt-theme/CVE-2026-39576
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
