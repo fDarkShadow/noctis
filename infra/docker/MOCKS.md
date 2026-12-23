@@ -5223,6 +5223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grav-form-mock
 - grav/CVE-2026-42845
 
+## grav-webconfig-mock
+- grav/CVE-2026-100669
+
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
@@ -12158,6 +12161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-up-mock
+- joomla-up/CVE-2026-97163
+
 ## joomla-virtuemart-mock
 - joomla-virtuemart/CVE-2026-133335
 
@@ -15249,6 +15255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netcat-cms-redir-open-redirect-mock
 - netcat-cms/netcat-cms-redir-open-redirect
+
+## netcore-ubus-mock
+- netcore/CVE-2026-101000
 
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
@@ -18842,6 +18851,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sitex/CVE-2009-1846
 
 ## siyuan-mock
+- siyuan/CVE-2026-100644
 - siyuan/CVE-2026-134245
 - siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
