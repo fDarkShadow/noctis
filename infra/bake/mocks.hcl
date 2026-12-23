@@ -723,6 +723,7 @@ group "default" {
     "cloudpaste-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cms-sqli-lot696-mock",
     "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
@@ -2457,6 +2458,7 @@ group "default" {
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
+    "lot683-2026-mock",
     "lot699-2018-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -4763,6 +4765,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
+    "web-ofisi-listing-sqli-mock",
     "web-ofisi-mock",
     "web-plura-backup-mock",
     "web-remote-viewer-mock",
@@ -12054,6 +12057,15 @@ target "cms-made-simple-mock" {
   context    = "../docker/cms-made-simple-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cms-made-simple-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cms-sqli-lot696-mock" {
+  name       = "cms-sqli-lot696-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-sqli-lot696-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-sqli-lot696-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27550,6 +27562,15 @@ target "lot682-sqli-mock" {
   context    = "../docker/lot682-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot682-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot683-2026-mock" {
+  name       = "lot683-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot683-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot683-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48156,6 +48177,15 @@ target "web-installers-mock" {
   context    = "../docker/web-installers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-installers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-ofisi-listing-sqli-mock" {
+  name       = "web-ofisi-listing-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-ofisi-listing-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-ofisi-listing-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

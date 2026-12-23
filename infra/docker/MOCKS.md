@@ -2704,6 +2704,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cms-made-simple-mock
 - cms-made-simple/CVE-2010-2797
 
+## cms-sqli-lot696-mock
+- jvideo-kit/CVE-2018-25205
+- library-cms/CVE-2018-25204
+- online-store-system-cms/CVE-2018-25203
+- qdpm/CVE-2018-25208
+- shipping-system-cms/CVE-2018-25183
+
 ## cmscout-ibrowser-mock
 - cmscout/cmscout-ibrowser-lang-lfi
 
@@ -13934,6 +13941,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - netartmedia-vlog-system/CVE-2019-25641
 - zeeways-jobsite-cms/CVE-2019-25636
 
+## lot683-2026-mock
+- advance-gift-shop-pro-script/CVE-2019-25680
+- ask-expert-script/CVE-2019-25676
+- kados/CVE-2019-25688
+- news-website-script/CVE-2019-25668
+- resourcespace/CVE-2019-25662
+
 ## lot699-2018-mock
 - collectric-cmu/CVE-2018-25379
 - joomla-ek-rishta/CVE-2018-25348
@@ -22372,6 +22386,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-installers-mock
 - general/unprotected-web-app-installers
+
+## web-ofisi-listing-sqli-mock
+- web-ofisi-emlak/CVE-2019-25459
+- web-ofisi-eticaret/CVE-2018-25210
+- web-ofisi-firma-rehberi/CVE-2019-25458
+- web-ofisi-platinum-eticaret/CVE-2019-25460
+- web-ofisi-platinum-eticaret/CVE-2019-25461
 
 ## web-ofisi-mock
 - web-ofisi-emlak/CVE-2019-25456
