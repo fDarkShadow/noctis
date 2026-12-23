@@ -3006,6 +3006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devkit-pro-mock
 - wordpress-devkit-pro/CVE-2026-14378
 
+## devolutions-server-mock
+- devolutions-server/CVE-2026-138114
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
@@ -3014,6 +3017,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
+
+## dgraph-zero-mock
+- dgraph/CVE-2026-142181
 
 ## dhcart-mock
 - dhcart/CVE-2008-6297
@@ -3413,6 +3419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
+
+## dolibarr-dav-mock
+- dolibarr/CVE-2026-142691
 
 ## dolibarr-document-xss-mock
 - dolibarr/dolibarr-document-lang-xss
@@ -19647,6 +19656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weborf-mock
 - weborf/weborf-traversal
+
+## weborf-webdav-mock
+- weborf/CVE-2026-142488
 
 ## webp-server-go-53779-mock
 - webp-server-go/CVE-2026-53779
