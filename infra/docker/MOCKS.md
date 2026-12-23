@@ -17988,6 +17988,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - production-ssm/CVE-2026-31271
 
 ## profilegrid-mock
+- wordpress-profilegrid/CVE-2026-103693
 - wordpress-profilegrid/CVE-2026-12073
 - wordpress-profilegrid/CVE-2026-12687
 
@@ -21707,6 +21708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-detect-mock
 - wikyblog/wikyblog-detect
 
+## wildfly-iiop-mock
+- wildfly/CVE-2026-114488
+
 ## wili-cms-4475-mock
 - wili-cms/wili-cms-lfi-content-dir
 
@@ -22949,6 +22953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 
+## wp-frontend-dashboard-mock
+- wordpress-frontend-dashboard/CVE-2026-103693
+
 ## wp-fsml-lfi-mock
 - wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi
 
@@ -23285,6 +23292,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
+- wordpress-sendpress/CVE-2026-93855
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
@@ -23330,6 +23338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
+
+## wp-ssl-wireless-sms-mock
+- wordpress-ssl-wireless-sms/CVE-2026-96228
 
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
