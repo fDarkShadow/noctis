@@ -73,6 +73,8 @@ class Handler(BaseHTTPRequestHandler):
             "/premmerce/wishlist/add"
         ]:
             return self._send(404, "Not found", "text/plain")
+        if self.headers.get("X-Requested-With") != "XMLHttpRequest":
+            return self._send(302, "", "text/html", [("Location", "/")])
         name = form.get("wishlist_name", [""])[0]
         if MODE != "vuln":
             name = re.sub(r"<[^>]*>", "", name).strip()

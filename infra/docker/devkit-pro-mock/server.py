@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(404, "Not found", "text/plain")
             version = "2.3.0" if VULN else "3.0.0"
             return self._send(200, "=== DevKit Pro ===\nStable tag: " + version + "\n", "text/plain")
-        if self.path != DIR + "/":
+        if self.path.split("?")[0] != DIR + "/":
             return self._send(404, "Not found", "text/plain")
         form = ""
         if VULN and os.environ.get("DEVKIT_FORM") != "none" and "original_user_id=" in self.headers.get("Cookie", ""):
