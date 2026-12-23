@@ -3878,6 +3878,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -4097,6 +4098,7 @@ group "default" {
     "wordpress-kuantokusta-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
+    "wordpress-lot140-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
@@ -39061,6 +39063,15 @@ target "watson-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wazuh-authd-mock" {
+  name       = "wazuh-authd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wazuh-authd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wazuh-authd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41025,6 +41036,15 @@ target "wordpress-library-management-system-mock" {
   context    = "../docker/wordpress-library-management-system-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-library-management-system-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot140-mock" {
+  name       = "wordpress-lot140-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot140-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot140-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

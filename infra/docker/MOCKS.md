@@ -18774,6 +18774,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
 
+## wazuh-authd-mock
+- wazuh/CVE-2026-74038
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -19453,6 +19456,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2026-12582
+
+## wordpress-lot140-mock
+- wordpress-dinatur/CVE-2026-12983
+- wordpress-mp-restaurant-menu/CVE-2026-73400
+- wordpress-readabler/CVE-2026-74015
+- wordpress-simple-file-list/CVE-2026-16616
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
