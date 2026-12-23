@@ -791,6 +791,7 @@ group "default" {
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
+    "core-php-admin-panel-70758-mock",
     "corehttp-mock",
     "coreshop-mock",
     "cost-calculator-builder-pro-mock",
@@ -2403,6 +2404,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
@@ -5378,6 +5380,7 @@ group "default" {
     "yishaadmin-mock",
     "yoco-logs-mock",
     "yonyou-u8-crm-mock",
+    "youdatasum-cpas-57529-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
     "yt-dlp-web-ui-mock",
@@ -12525,6 +12528,15 @@ target "core-ftp-mock" {
   context    = "../docker/core-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/core-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "core-php-admin-panel-70758-mock" {
+  name       = "core-php-admin-panel-70758-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/core-php-admin-panel-70758-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/core-php-admin-panel-70758-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26925,6 +26937,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lupsonline-link-netwerk-15285-mock" {
+  name       = "lupsonline-link-netwerk-15285-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lupsonline-link-netwerk-15285-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lupsonline-link-netwerk-15285-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53543,6 +53564,15 @@ target "yonyou-u8-crm-mock" {
   context    = "../docker/yonyou-u8-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yonyou-u8-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "youdatasum-cpas-57529-mock" {
+  name       = "youdatasum-cpas-57529-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/youdatasum-cpas-57529-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/youdatasum-cpas-57529-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
