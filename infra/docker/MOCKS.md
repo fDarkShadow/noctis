@@ -12436,6 +12436,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
 
+## listdom-conekta-knitpay-2026-mock
+- wordpress-cf7-infusionsoft/CVE-2026-49104
+- wordpress-cf7-insightly/CVE-2026-49085
+- wordpress-conekta-payment-gateway/CVE-2026-49066
+- wordpress-knit-pay/CVE-2026-49070
+- wordpress-listdom/CVE-2026-49063
+
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
@@ -20823,6 +20830,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-reviewx/CVE-2026-40781
 - wordpress-royal-mcp/CVE-2026-40775
 - wordpress-wpforo/CVE-2026-40767
+
+## wordpress-2026-lot346-mock
+- wordpress-embedpress/CVE-2026-48872
+- wordpress-eventprime/CVE-2026-42687
+- wordpress-really-simple-ssl/CVE-2026-48970
+- wordpress-truebooker/CVE-2026-48881
+- wordpress-wpforms-lite/CVE-2026-48835
 
 ## wordpress-2026-lot353-mock
 - wordpress-laurits/CVE-2026-40736
