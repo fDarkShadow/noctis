@@ -12581,6 +12581,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot105-2026-mock
 - joomla-sp-page-builder/CVE-2026-65766
 - joomla-sp-page-builder/CVE-2026-65876
+- joomla-sp-page-builder/CVE-2026-65879
 - joomla-sp-page-builder/CVE-2026-67285
 - wordpress-facturaone/CVE-2026-14289
 - wordpress-mapsvg/CVE-2026-59527
