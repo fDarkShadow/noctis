@@ -1707,6 +1707,7 @@ group "default" {
     "ivanti-saml-mock",
     "ivanti-sentry-38035-mock",
     "ivanti-sentry-mock",
+    "ivanti-vtm-141275-mock",
     "ivanti-vtm-mock",
     "iweb-4053-mock",
     "iwp-15038-mock",
@@ -1832,6 +1833,7 @@ group "default" {
     "joomla-jomsocial-mock",
     "joomla-jomtube-mock",
     "joomla-joomdoc-path-mock",
+    "joomla-joommap-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-joomshopping-wfl-mock",
@@ -2238,6 +2240,7 @@ group "default" {
     "meteocontrol-weblog-detect-mock",
     "meteocontrol-weblog-mock",
     "metinfo-mock",
+    "metz-ewio2-mock",
     "micollab-mock",
     "microfocus-filr-admin-detect-mock",
     "microfocus-filr-detect-mock",
@@ -3508,6 +3511,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartos-mock",
     "smartwares-home-easy-detect-mock",
     "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
@@ -19967,6 +19971,15 @@ target "ivanti-sentry-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ivanti-vtm-141275-mock" {
+  name       = "ivanti-vtm-141275-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ivanti-vtm-141275-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ivanti-vtm-141275-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-vtm-mock" {
   name       = "ivanti-vtm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21080,6 +21093,15 @@ target "joomla-joomdoc-path-mock" {
   context    = "../docker/joomla-joomdoc-path-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-joomdoc-path-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joommap-mock" {
+  name       = "joomla-joommap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joommap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joommap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24707,6 +24729,15 @@ target "metinfo-mock" {
   context    = "../docker/metinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metz-ewio2-mock" {
+  name       = "metz-ewio2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metz-ewio2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metz-ewio2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36034,6 +36065,15 @@ target "smartertrack-mock" {
   context    = "../docker/smartertrack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smartertrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartos-mock" {
+  name       = "smartos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

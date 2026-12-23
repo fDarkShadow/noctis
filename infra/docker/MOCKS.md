@@ -11035,6 +11035,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-sentry-mock
 - ivanti-sentry/CVE-2026-10520
 
+## ivanti-vtm-141275-mock
+- ivanti-vtm/CVE-2026-141275
+- ivanti-vtm/CVE-2026-141275-saml-session
+
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
@@ -11421,6 +11425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-joomdoc-path-mock
 - joomla/com-joomdoc-path-disclosure
+
+## joomla-joommap-mock
+- joomla-joommap/CVE-2026-136379
 
 ## joomla-joomnik-mock
 - joomla/joomnik-album-sqli
@@ -12692,6 +12699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metinfo-mock
 - metinfo/CVE-2026-29014
+
+## metz-ewio2-mock
+- metz-ewio2/CVE-2026-113473
 
 ## micollab-mock
 - micollab/CVE-2024-41713
@@ -17840,6 +17850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
+
+## smartos-mock
+- adtran-smartos/CVE-2026-132152
 
 ## smartwares-home-easy-detect-mock
 - smartweares/smartwares-home-easy-detect
