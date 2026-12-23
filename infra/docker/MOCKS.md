@@ -9980,6 +9980,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-affiliates-manager/CVE-2026-52692
 - wordpress-ai-engine/CVE-2026-15988
+- wordpress-air-supply-theme/CVE-2025-69110
 - wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-alisha-williams-theme/CVE-2026-65572
@@ -10314,6 +10315,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-intuitive-custom-post-order/CVE-2022-4385
 - wordpress-intuitive-custom-post-order/CVE-2022-4386
 - wordpress-intuitive-custom-post-order/CVE-2023-1016
+- wordpress-iona-theme/CVE-2025-69116
 - wordpress-iwp-client/CVE-2020-8772
 - wordpress-jet-booking/CVE-2026-54820
 - wordpress-jet-engine/CVE-2026-12360
@@ -10387,6 +10389,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-maxbuttons/CVE-2022-36346
 - wordpress-maxbuttons/CVE-2022-38703
 - wordpress-maxbuttons/CVE-2023-36503
+- wordpress-maxinet-theme/CVE-2025-69114
 - wordpress-mdtf/CVE-2026-54843
 - wordpress-mdtf/CVE-2026-54845
 - wordpress-media-from-ftp/CVE-2018-5310
@@ -10438,6 +10441,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-newstatpress/CVE-2015-9313
 - wordpress-newstatpress/CVE-2015-9314
 - wordpress-newstatpress/CVE-2015-9315
+- wordpress-nexio-theme/CVE-2025-69113
 - wordpress-nextgen-gallery/CVE-2016-10889
 - wordpress-nextgen-gallery/CVE-2016-6565
 - wordpress-nextgen-gallery/CVE-2020-35942
@@ -10541,6 +10545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578
+- wordpress-planty-theme/CVE-2025-69112
 - wordpress-pods/CVE-2021-24338
 - wordpress-pods/CVE-2021-24339
 - wordpress-polldaddy/CVE-2023-51488
