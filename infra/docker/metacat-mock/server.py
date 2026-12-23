@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Metacat getversion, session and harvesterRegistration.
+"""Metacat getversion, session, harvesterRegistration and the action=read archive entry.
 
 METACAT_MODE:    vuln (2.19.1, injection evaluated) | patched (3.0.0: servlets gone)
 METACAT_VARIANT: "" | escaped (2.x release with quoted parameters) | other (not Metacat)
+                 | catchall (2.x release answering passwd to every read)
 METACAT_PREFIX:  servlet context, /metacat by default
 """
 import os
 import re
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("METACAT_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("METACAT_VARIANT", "")
 PREFIX = os.environ.get("METACAT_PREFIX", "/metacat")
+PASSWD = "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+FILES = {"../etc/passwd": PASSWD, "../etc/hosts": "127.0.0.1\tlocalhost\n"}
 INJECT = re.compile(r"^'\|\|CAST\(pg_sleep\((\d+)\)::text AS integer\)\|\|'$")
 
 
@@ -41,6 +44,14 @@ class Handler(BaseHTTPRequestHandler):
         if VULN and self.path == PREFIX + "/metacat?action=getloggedinuserinfo":
             return self._send(200, '<?xml version="1.0"?>\n<user></user>',
                               cookie="JSESSIONID=0123456789ABCDEF; Path=%s; HttpOnly" % PREFIX)
+        url = urlsplit(self.path)
+        query = parse_qs(url.query)
+        if VULN and url.path == PREFIX + "/metacat" and query.get("action") == ["read"]:
+            entry = query.get("archiveEntryName", [""])[0]
+            if VARIANT == "catchall":
+                return self._send(200, PASSWD, "application/octet-stream")
+            if query.get("docid", [""])[0].endswith("../etc") and entry in FILES:
+                return self._send(200, FILES[entry], "application/octet-stream")
         self._send(404, "Not found", "text/html")
 
     def do_POST(self):
