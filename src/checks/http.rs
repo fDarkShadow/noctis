@@ -38,6 +38,37 @@ fn body_md5_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
+/// Decode a response body (lossy UTF-8). Textual replies (`text/*`, or no
+/// `Content-Type`) also get regular line endings: a run of CR before LF
+/// becomes one CRLF and a lone CR becomes LF. Real files mix these up (WordPress
+/// readmes ending lines with `\r\r\n`), which defeats line-anchored patterns.
+pub(crate) fn decode_body(bytes: &[u8], content_type: Option<&str>) -> String {
+    let text = String::from_utf8_lossy(bytes).into_owned();
+    let textual =
+        content_type.is_none_or(|c| c.trim_start().to_ascii_lowercase().starts_with("text/"));
+    if !textual || !text.contains('\r') {
+        return text;
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c != '\r' {
+            out.push(c);
+            continue;
+        }
+        let mut run = 1;
+        while chars.next_if_eq(&'\r').is_some() {
+            run += 1;
+        }
+        if chars.peek() == Some(&'\n') {
+            out.push('\r');
+        } else {
+            out.extend(std::iter::repeat_n('\n', run));
+        }
+    }
+    out
+}
+
 /// Protocol version a step asks for (`http_version:`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum HttpVersion {
@@ -191,10 +222,9 @@ impl HttpCheck {
             resp_headers.insert(k.to_string(), v.to_str().unwrap_or("<binary>").to_string());
         }
 
-        // reqwest is built without its `charset` feature, so `text()` is a lossy
-        // UTF-8 decode of these same bytes: reading the bytes changes nothing.
         let raw = resp.bytes().await.map_err(NoctisError::Http)?;
-        let body = String::from_utf8_lossy(&raw).into_owned();
+        let content_type = resp_headers.get("content-type").map(String::as_str);
+        let body = decode_body(&raw, content_type);
         let body_md5 = body_md5_hex(&raw);
         // Timed after the body read, not when the headers arrive: a target that
         // streams its reply (unbuffered PHP/CGI, chunked) flushes headers before
@@ -304,10 +334,12 @@ impl HttpCheck {
             .map_err(|e| e.to_string())?
             .to_bytes();
         let duration_ms = start.elapsed().as_millis() as u64;
+        let content_type = resp_headers.get("content-type").map(String::as_str);
+        let body = decode_body(&bytes, content_type);
         Ok(HttpResult {
             status,
             headers: resp_headers,
-            body: String::from_utf8_lossy(&bytes).into_owned(),
+            body,
             body_md5: body_md5_hex(&bytes),
             duration_ms,
             url: final_url.to_string(),
@@ -455,6 +487,63 @@ mod tests {
         // md5 of the bytes ff 00 fe 80, not of the replacement characters
         assert_eq!(res.body_md5, md5_of_hex("ff00fe80"));
         assert_ne!(res.body_md5, body_md5_hex(res.body.as_bytes()));
+    }
+
+    /// Serve one reply with `content_type` and `body`, return what `run` reads.
+    async fn fetch_once(content_type: &str, body: &'static [u8]) -> HttpResult {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let head = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+            body.len()
+        );
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            sock.write_all(head.as_bytes()).await.unwrap();
+            sock.write_all(body).await.unwrap();
+            sock.flush().await.unwrap();
+        });
+        let check = HttpCheck::new(false, true, 10, HttpVersion::Http11).unwrap();
+        check
+            .run("GET", &format!("http://{addr}/"), &IndexMap::new(), None)
+            .await
+            .unwrap()
+    }
+
+    /// Readmes ending their lines with `\r\r\n` or a lone `\r` must still match
+    /// the line-anchored pattern version feeds use.
+    #[tokio::test]
+    async fn text_body_line_endings_are_normalised() {
+        let re = regex::Regex::new(r"(?m)Stable tag:[ \t]*([0-9.]+)[ \t]*\r?$").unwrap();
+        for body in [
+            &b"=== X ===\r\r\nStable tag: 1.1\r\r\nLicense: GPL\r\r\n"[..],
+            b"=== X ===\r\r\r\nStable tag: 1.1\r\r\r\nLicense: GPL\r\r\r\n",
+            b"=== X ===\rStable tag: 1.1\rLicense: GPL\r",
+        ] {
+            let res = fetch_once("text/plain; charset=utf-8", body).await;
+            assert_eq!(&re.captures(&res.body).expect("Stable tag")[1], "1.1");
+            // the digest stays that of the bytes on the wire
+            assert_eq!(res.body_md5, body_md5_hex(body));
+        }
+    }
+
+    #[tokio::test]
+    async fn non_text_body_line_endings_are_kept() {
+        let res = fetch_once("application/octet-stream", b"a\r\r\nb\rc").await;
+        assert_eq!(res.body, "a\r\r\nb\rc");
+    }
+
+    #[test]
+    fn decode_body_line_endings() {
+        let text = Some("text/html");
+        assert_eq!(decode_body(b"a\nb\r\nc", text), "a\nb\r\nc");
+        assert_eq!(decode_body(b"a\r\r\nb\r\n\r\nc", text), "a\r\nb\r\n\r\nc");
+        assert_eq!(decode_body(b"a\r\rb\r", text), "a\n\nb\n");
+        assert_eq!(decode_body(b"a\r\r\n", None), "a\r\n");
+        assert_eq!(decode_body(b"a\r\r\n", Some("TEXT/Plain")), "a\r\n");
+        assert_eq!(decode_body(b"a\r\r\n", Some("image/png")), "a\r\r\n");
     }
 
     fn md5_of_hex(hex: &str) -> String {
