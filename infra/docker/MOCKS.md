@@ -11050,6 +11050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi
 
+## idurar-mock
+- idurar/CVE-2026-72600
+
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
 
@@ -11297,6 +11300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
+
+## iot2050-mock
+- simatic-iot2050/CVE-2026-58115
 
 ## ip-camera-chklogin-config-disclosure-mock
 - chklogin-ip-cameras/ip-camera-chklogin-config-disclosure
@@ -18071,6 +18077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
 
+## seaweedfs-mock
+- seaweedfs/CVE-2026-73080
+
 ## security-txt-mock
 - general/security-txt-detect
 
@@ -19132,6 +19141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swe-agent-inspector-mock
 - swe-agent/CVE-2026-75482
+
+## swingmusic-mock
+- swingmusic/CVE-2026-72605
 
 ## switchvox-mock
 - switchvox/CVE-2026-9586

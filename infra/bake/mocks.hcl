@@ -1669,6 +1669,7 @@ group "default" {
     "ident-bot-4207-mock",
     "ident-service-mock",
     "idoit-lang-mock",
+    "idurar-mock",
     "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
@@ -1751,6 +1752,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "iot2050-mock",
     "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
@@ -3549,6 +3551,7 @@ group "default" {
     "seagull-mock",
     "search-network-query-xss-mock",
     "searchblox-3597-mock",
+    "seaweedfs-mock",
     "security-txt-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
@@ -3868,6 +3871,7 @@ group "default" {
     "svn-entries-mock",
     "swdesk-signin-mock",
     "swe-agent-inspector-mock",
+    "swingmusic-mock",
     "switchvox-mock",
     "sxdesign-sipd-status-server-detect-mock",
     "sybase-asa-default-password-mock",
@@ -19899,6 +19903,15 @@ target "idoit-lang-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "idurar-mock" {
+  name       = "idurar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idurar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idurar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igallery-xss-mock" {
   name       = "igallery-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20626,6 +20639,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iot2050-mock" {
+  name       = "iot2050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iot2050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iot2050-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36675,6 +36697,15 @@ target "searchblox-3597-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seaweedfs-mock" {
+  name       = "seaweedfs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seaweedfs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seaweedfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "security-txt-mock" {
   name       = "security-txt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39521,6 +39552,15 @@ target "swe-agent-inspector-mock" {
   context    = "../docker/swe-agent-inspector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/swe-agent-inspector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "swingmusic-mock" {
+  name       = "swingmusic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/swingmusic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/swingmusic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
