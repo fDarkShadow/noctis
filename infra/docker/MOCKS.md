@@ -15048,6 +15048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-27350-mock
 - papercut/CVE-2023-27350
 
+## papercut-81578-mock
+- papercut/CVE-2026-81578
+
 ## papercut-mock
 - papercut/CVE-2023-27351
 
@@ -16160,6 +16163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quotes-llama-56062-mock
 - wordpress-quotes-llama/CVE-2026-56062
+
+## qwen-agent-mock
+- qwen-agent/CVE-2026-82275
 
 ## qwerty-cms-mock
 - qwerty-cms/qwerty-cms-sqli
@@ -18164,6 +18170,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## totaljs-mock
 - totaljs/CVE-2019-8903
+
+## totolink-t6-mock
+- totolink-t6/CVE-2026-51617
+- totolink-t6/CVE-2026-51625
 
 ## towerblog-admin-bypass-mock
 - towerblog/admin-cookie-bypass
@@ -20419,6 +20429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zavio-mock
 - zavio/CVE-2013-2567
+
+## zbtlink-infosrvd-mock
+- zbtlink/CVE-2026-74233
 
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials

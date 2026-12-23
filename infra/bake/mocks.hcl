@@ -2692,6 +2692,7 @@ group "default" {
     "panos-mock",
     "panos-ztp-mock",
     "papercut-27350-mock",
+    "papercut-81578-mock",
     "papercut-mock",
     "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
@@ -3055,6 +3056,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quotes-llama-56062-mock",
+    "qwen-agent-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
@@ -3678,6 +3680,7 @@ group "default" {
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "totolink-t6-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
     "tp-link-config-bin-disclosure-mock",
@@ -4395,6 +4398,7 @@ group "default" {
     "zabbix-tcp-detect-mock",
     "zavio-ip-camera-mock",
     "zavio-mock",
+    "zbtlink-infosrvd-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
@@ -28497,6 +28501,15 @@ target "papercut-27350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "papercut-81578-mock" {
+  name       = "papercut-81578-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/papercut-81578-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/papercut-81578-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "papercut-mock" {
   name       = "papercut-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31732,6 +31745,15 @@ target "quotes-llama-56062-mock" {
   context    = "../docker/quotes-llama-56062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quotes-llama-56062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwen-agent-mock" {
+  name       = "qwen-agent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwen-agent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwen-agent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37281,6 +37303,15 @@ target "totaljs-mock" {
   context    = "../docker/totaljs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totolink-t6-mock" {
+  name       = "totolink-t6-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-t6-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-t6-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43713,6 +43744,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zbtlink-infosrvd-mock" {
+  name       = "zbtlink-infosrvd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zbtlink-infosrvd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zbtlink-infosrvd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
