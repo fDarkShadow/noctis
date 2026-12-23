@@ -1374,6 +1374,7 @@ group "default" {
     "foscam-default-credentials-mock",
     "foscam-mock",
     "fotoweb-login-xss-mock",
+    "foxel-mock",
     "foxweb-mock",
     "fprime-gds-mock",
     "frankenphp-mock",
@@ -2326,6 +2327,7 @@ group "default" {
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
+    "madong-mock",
     "magento-2461-mock",
     "magento-ext-2026-mock",
     "magento-local-xml-mock",
@@ -17519,6 +17521,15 @@ target "fotoweb-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "foxel-mock" {
+  name       = "foxel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foxel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foxel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "foxweb-mock" {
   name       = "foxweb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26019,6 +26030,15 @@ target "macosx-finder-mock" {
   context    = "../docker/macosx-finder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/macosx-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "madong-mock" {
+  name       = "madong-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/madong-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/madong-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

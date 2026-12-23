@@ -4847,6 +4847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fotoweb-login-xss-mock
 - fotoweb/fotoweb-login-to-xss
 
+## foxel-mock
+- foxel/CVE-2026-121555
+
 ## foxweb-mock
 - foxweb/CVE-2003-0762
 
@@ -13296,6 +13299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
+## madong-mock
+- madong/CVE-2026-120446
+
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
@@ -19430,6 +19436,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-gms/CVE-2014-0332
 
 ## sonicwall-gms-66147-mock
+- sonicwall-gms/CVE-2026-109593
 - sonicwall-gms/CVE-2026-66147
 
 ## sonicwall-gms-mock
