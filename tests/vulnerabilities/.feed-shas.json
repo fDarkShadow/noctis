@@ -295,7 +295,7 @@
   "apache-traffic-server/CVE-2022-47184.yaml": "b79e696d7621c89b81f90668e67fab362f7a951a3d78de9fbd368f61f93cbb98",
   "apache-traffic-server/CVE-2023-30631.yaml": "062bff0dd8c26b3d7e8fe6d091fde4b74a854403527de5cc4b426c429d8ea011",
   "apache-wicket/apache-wicket-detect.yaml": "de97d49f57ec7d4fbe969080030760e01476764e87db8399567cf937c1822222",
-  "apartment-visitors-management-system/CVE-2026-39109.yaml": "c2063ff1a4119f5324482ce3f6a4e16de870bcd9711c337b487d31c9d3e78e52",
+  "apartment-visitors-management-system/CVE-2026-39109.yaml": "4433ccb3b96d022492dec1499c8e17533611df5ccb8524dbc0aa936b32a2cbc6",
   "apartment-visitors-management-system/CVE-2026-39110.yaml": "d65f37fdc084dabcd54e445c6d2db5029e533ef8ac4ecba47c48873444beb685",
   "apartment-visitors-management-system/CVE-2026-39111.yaml": "fd17111ff9e09fb1748165d3319ce614771c4d3f2b0f552b410910da3b7d4533",
   "apc-nmc/apc-nmc-telnet-default-credentials.yaml": "a0c2e52f6c5d2098cbac4cc8bff7aecb47c9f5d49f56744ec9dbcd84c8d048c1",
