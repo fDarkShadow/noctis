@@ -552,6 +552,7 @@ group "default" {
     "cctiddly-mock",
     "cdp-storage-lot573-mock",
     "celerbb-mock",
+    "centreon-awie-15029-mock",
     "centreon-awie-mock",
     "centreon-login-injection-mock",
     "centreon-mock",
@@ -1805,6 +1806,7 @@ group "default" {
     "iis5-sample-form-mock",
     "iis5-sample-servervariables-mock",
     "ikaros-mock",
+    "ikaros-subsonic-mock",
     "ike-aggressive-mock",
     "ike-detect-mock",
     "ikiwiki-detect-mock",
@@ -5151,6 +5153,7 @@ group "default" {
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
+    "wp-tlp-team-mock",
     "wp-tours-analyser-2026-mock",
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
@@ -5284,6 +5287,7 @@ group "default" {
     "yeswiki-116207-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
+    "yii2-grid-mock",
     "yii2-mock",
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
@@ -10296,6 +10300,15 @@ target "celerbb-mock" {
   context    = "../docker/celerbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/celerbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "centreon-awie-15029-mock" {
+  name       = "centreon-awie-15029-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/centreon-awie-15029-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/centreon-awie-15029-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21499,6 +21512,15 @@ target "ikaros-mock" {
   context    = "../docker/ikaros-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ikaros-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ikaros-subsonic-mock" {
+  name       = "ikaros-subsonic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ikaros-subsonic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ikaros-subsonic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51421,6 +51443,15 @@ target "wp-titan-6444-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-tlp-team-mock" {
+  name       = "wp-tlp-team-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-tlp-team-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-tlp-team-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-tours-analyser-2026-mock" {
   name       = "wp-tours-analyser-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52609,6 +52640,15 @@ target "yeswiki-mock" {
   context    = "../docker/yeswiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yeswiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yii2-grid-mock" {
+  name       = "yii2-grid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yii2-grid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yii2-grid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
