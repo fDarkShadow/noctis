@@ -3184,6 +3184,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2018-lot693-mock
+- easyndexer/CVE-2018-25178
+- edtv/CVE-2018-25171
+- gps-tracking-system/CVE-2018-25192
+- gumbo-cms/CVE-2018-25179
+- rmedia-sms/CVE-2018-25173
+
 ## cve-2019-lot687-mock
 - joomla-jbusinessdirectory/CVE-2019-25752
 - joomla-jclassifiedsmanager/CVE-2019-25751
@@ -6574,6 +6581,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - getsimple/CVE-2026-53953
 - ghost/CVE-2026-103271
 - ghost/CVE-2026-103272
+- gitbucket/CVE-2018-25332
 - gitea/CVE-2018-1000803
 - gitea/CVE-2018-18926
 - gitea/CVE-2019-1000002
@@ -12177,6 +12185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
+## inout-easyrooms-mock
+- inout-easyrooms/CVE-2019-25527
+
 ## inserter-cgi-mock
 - inserter-cgi/inserter-cgi-file-inclusion
 
@@ -12577,6 +12588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171
+
+## jettweb-haber-mock
+- jettweb-haber-sitesi/CVE-2019-25515
 
 ## jettweb-mock
 - jettweb-haber-sitesi/CVE-2019-25510
@@ -13956,6 +13970,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kados/CVE-2019-25688
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
+
+## lot698-mock
+- wordpress-peugeot-music/CVE-2018-25335
+- wordpress-wp-with-spritz/CVE-2018-25329
+- zechat/CVE-2018-25338
+- zechat/CVE-2018-25339
 
 ## lot699-2018-mock
 - collectric-cmu/CVE-2018-25379
@@ -16698,6 +16718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nominas-mock
+- nominas/CVE-2018-25194
+
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
@@ -17981,6 +18004,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-17082-mock
 - php/CVE-2018-17082
 
+## php-2018-sqli-mock
+- alive-parish/CVE-2018-25176
+- oop-cms-blog/CVE-2018-25199
+- silurus/CVE-2018-25182
+- tina4-stack/CVE-2018-25187
+- webiness-inventory/CVE-2018-25188
+
 ## php-address-book-2903-mock
 - php-address-book/CVE-2012-2903
 
@@ -18094,6 +18124,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
+
+## php-script-sqli-677-mock
+- inout-easyrooms/CVE-2019-25525
+- inout-easyrooms/CVE-2019-25526
+- inout-easyrooms/CVE-2019-25528
+- jettweb-hazir-haber/CVE-2019-25520
+- netartmedia-business-directory/CVE-2019-25533
 
 ## php-server-monitor-xss-mock
 - php-server-monitor/php-server-monitor-stored-xss
@@ -18614,6 +18651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## play-framework-mock
 - play-framework/play-framework-public-traversal
+
+## playjoom-mock
+- playjoom/CVE-2018-25197
 
 ## playsms-mock
 - playsms/CVE-2004-2263
@@ -19848,6 +19888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
+
+## serverzilla-mock
+- serverzilla/CVE-2018-25196
 
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
@@ -22680,6 +22723,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
 
+## wecodex-cms-mock
+- wecodex-hotel-cms/CVE-2018-25195
+- wecodex-restaurant-cms/CVE-2018-25185
+
 ## weddingshare-mock
 - weddingshare/CVE-2026-134679
 
@@ -24921,7 +24968,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - xoodigital/CVE-2019-25509
 
 ## xoogallery-mock
+- xoogallery/CVE-2019-25521
+- xoogallery/CVE-2019-25522
 - xoogallery/CVE-2019-25523
+- xoogallery/CVE-2019-25524
 
 ## xoops-2756-mock
 - xoops/CVE-2004-2756
