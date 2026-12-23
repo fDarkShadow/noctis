@@ -5402,6 +5402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
 
+## haproxy-dpapi-mock
+- haproxy-dataplaneapi/CVE-2026-109575
+
 ## harmonic-nsg-9000-detect-mock
 - harmonic-nsg/harmonic-nsg-9000-detect
 
@@ -8762,6 +8765,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2025-62519
 - phpmyfaq/CVE-2025-68951
 - phpmyfaq/CVE-2025-69200
+- phpmyfaq/CVE-2026-109573
 - phpmyfaq/CVE-2026-24420
 - phpmyfaq/CVE-2026-24421
 - phpmyfaq/CVE-2026-24422
@@ -17844,6 +17848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qa-heatmap-analytics-27544-mock
 - wordpress-qa-heatmap-analytics/CVE-2026-27544
+
+## qexo-mock
+- qexo/CVE-2026-44828
 
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
