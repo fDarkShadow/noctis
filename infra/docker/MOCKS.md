@@ -3118,6 +3118,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-raiderspirit-theme/CVE-2025-69109
 - wordpress-rosaleen-theme/CVE-2025-69107
 
+## cve-2025-lot620-mock
+- wordpress-etude-theme/CVE-2025-69174
+- wordpress-eventicity-theme/CVE-2025-69170
+- wordpress-granola-theme/CVE-2025-69158
+- wordpress-gunslinger-theme/CVE-2025-69166
+- wordpress-skyward-theme/CVE-2025-69164
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
