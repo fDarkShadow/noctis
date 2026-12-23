@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "patched":
             self._json(200, [])
             return
-        n = 2 if " OR 1=1 OR " in form.get("search", "") and MODE != "empty" else 0
+        n = 2 if " OR (1=1 AND " in form.get("search", "") and MODE != "empty" else 0
         self._json(200, {"search": form.get("search", ""), "attr": "", "products": [{}] * n,
                          "total_product": n, "tax_terms": []})
 
