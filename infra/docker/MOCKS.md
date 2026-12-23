@@ -20257,6 +20257,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wp-shortcut-link/CVE-2026-87767
 - yo/CVE-2026-87963
 
+## wp-lot200-2026-mock
+- anton-extensions/CVE-2026-104028
+- fundiin/CVE-2026-81649
+- mobile-builder/CVE-2026-103695
+- tcard-wp/CVE-2026-81420
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
@@ -20511,6 +20517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wu-imapd-1782-mock
 - wu-imapd/CVE-2002-1782
+
+## wukong-hrm-mock
+- wukong-hrm/CVE-2026-108707
 
 ## wwwboard-mock
 - wwwboard/CVE-1999-0953
