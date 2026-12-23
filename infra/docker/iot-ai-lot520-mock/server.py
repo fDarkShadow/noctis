@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "<title>Vigor</title>", {"Last-Modified": date})
         if PRODUCT == "wavlink" and url.path == "/protocol.csp" and not OTHER:
             query = parse_qs(url.query)
-            if self.headers.get("IP-FROM") != "127.0.0.1":
+            if "IP-FROM" not in self.headers.keys() or self.headers["IP-FROM"] != "127.0.0.1":
                 return self._send(200, '{"error":10007}')
             if VULN and query.get("opt") == ["ovpn_file"] and query.get("type") == ["del"]:
                 found = re.search(r"\$\(wget -q -O /dev/null (http://[^ )]+)\)", query.get("file_id", [""])[0])
