@@ -4910,6 +4910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
 
+## gotenberg-2026-mock
+- gotenberg/CVE-2026-42589
+
 ## gpac-mock
 - gpac/CVE-2026-138294
 
@@ -10968,6 +10971,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## informix-detect-mock
 - informix/ibm-informix-detect
+
+## infusedwoo-2026-mock
+- wordpress-infusedwoo/CVE-2026-6510
+- wordpress-infusedwoo/CVE-2026-6512
+- wordpress-infusedwoo/CVE-2026-6514
 
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
@@ -18496,6 +18504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
+
+## strapi-2026-mock
+- strapi/CVE-2026-27886
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868
