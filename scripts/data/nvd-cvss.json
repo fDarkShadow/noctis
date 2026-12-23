@@ -6333,5 +6333,8 @@
   "CVE-2026-58479": {"primary":[],"secondary":[9.8]},
   "CVE-2026-13001": {"primary":[],"secondary":[9.8]},
   "CVE-2026-12512": {"primary":[],"secondary":[8.6]},
-  "CVE-2026-56062": {"primary":[],"secondary":[9.3]}
+  "CVE-2026-56062": {"primary":[],"secondary":[9.3]},
+  "CVE-2026-13714": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-14289": {"primary":[],"secondary":[9.0]},
+  "CVE-2026-59527": {"primary":[],"secondary":[9.3]}
 }
