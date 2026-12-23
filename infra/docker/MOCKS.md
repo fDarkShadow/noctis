@@ -337,6 +337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aiocp-mock
 - aiocp/CVE-2009-4747
 
+## aircontrol-mock
+- ubiquiti-aircontrol/CVE-2020-37052
+
 ## airflow-13927-mock
 - airflow/CVE-2020-13927
 
@@ -7188,6 +7191,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/CVE-2009-1171
 - moodle/moodle-1-9-8-multiple
 - nerves-hub/CVE-2026-119446
+- opencti/CVE-2020-37041
 - openfire/openfire-3-10-2-multiple
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
@@ -7200,7 +7204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - punbb/profile-xss-version
 - punbb/url-quote-xss-version
 - qanything/CVE-2026-85671
+- ruijie/CVE-2020-37015
 - sap-netweaver/CVE-2026-89103
+- sickbeard/CVE-2020-37027
 - siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
 - smf/CVE-2008-6971
@@ -20926,6 +20932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teachpress-feed-root-lfi-mock
 - wordpress-teachpress/teachpress-feed-root-lfi
+
+## tealatex-mock
+- tealatex/CVE-2020-37012
 
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199

@@ -108,6 +108,7 @@ group "default" {
     "aihs-mock",
     "aio-sandbox-mock",
     "aiocp-mock",
+    "aircontrol-mock",
     "airflow-13927-mock",
     "airleader-mock",
     "airlink101-skyipcam-mock",
@@ -4318,6 +4319,7 @@ group "default" {
     "tdarr-mock",
     "tdiary-mock",
     "teachpress-feed-root-lfi-mock",
+    "tealatex-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -6512,6 +6514,15 @@ target "aiocp-mock" {
   context    = "../docker/aiocp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aiocp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aircontrol-mock" {
+  name       = "aircontrol-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aircontrol-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aircontrol-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44123,6 +44134,15 @@ target "teachpress-feed-root-lfi-mock" {
   context    = "../docker/teachpress-feed-root-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teachpress-feed-root-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tealatex-mock" {
+  name       = "tealatex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tealatex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tealatex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
