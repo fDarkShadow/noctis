@@ -21251,6 +21251,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-icontrolwp/CVE-2026-34901
 - wordpress-simple-membership/CVE-2026-34886
 
+## wordpress-lot393-mock
+- wordpress-byteflows-travel-booking/CVE-2026-59548
+- wordpress-post-my-cf7-form/CVE-2026-59534
+- wordpress-thrive-product-manager/CVE-2026-59535
+- wordpress-wp-fast-total-search/CVE-2026-12741
+- wordpress-xendit-payment/CVE-2026-66473
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
