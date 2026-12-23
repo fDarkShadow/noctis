@@ -537,6 +537,7 @@ group "default" {
     "chamilo-pens-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
+    "chaskiq-mock",
     "chatdev-mock",
     "chatwoot-mock",
     "checkpoint-cpm-mock",
@@ -3509,6 +3510,7 @@ group "default" {
     "sangoma-sbc-detect-mock",
     "santafox-mock",
     "sanyo-camera-mock",
+    "sap-commerce-datahub-mock",
     "sap-configservlet-mock",
     "sap-db-vserver-detect-mock",
     "sap-diag-detect-mock",
@@ -9771,6 +9773,15 @@ target "chargen-0639-mock" {
   context    = "../docker/chargen-0639-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chargen-0639-mock:${variant}"]
+}
+
+target "chaskiq-mock" {
+  name       = "chaskiq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chaskiq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chaskiq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "chatdev-mock" {
@@ -36312,6 +36323,15 @@ target "sanyo-camera-mock" {
   context    = "../docker/sanyo-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sanyo-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-commerce-datahub-mock" {
+  name       = "sap-commerce-datahub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-commerce-datahub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-commerce-datahub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

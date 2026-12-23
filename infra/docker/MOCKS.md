@@ -2052,6 +2052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## chaskiq-mock
+- chaskiq/CVE-2026-72535
+
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
@@ -17941,6 +17944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sanyo-camera-mock
 - sanyo/default-credentials
+
+## sap-commerce-datahub-mock
+- hybris/CVE-2026-58231
 
 ## sap-configservlet-mock
 - sap-netweaver/sap-configservlet-command-execution
