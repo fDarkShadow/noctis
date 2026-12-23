@@ -2986,6 +2986,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodepress-mock",
     "nodesforum-mock",
+    "nominas-mock",
     "nordex-nc2-5408-mock",
     "norman-security-suite-detect-mock",
     "nortel-annex-telnet-mock",
@@ -3592,6 +3593,7 @@ group "default" {
     "plantvisor-mock",
     "platform-cgi-mock",
     "play-framework-mock",
+    "playjoom-mock",
     "playsms-mock",
     "playsms-page-forgot-mock",
     "plesk-4878-mock",
@@ -3982,6 +3984,7 @@ group "default" {
     "serimux-console-switch-mock",
     "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
+    "serverzilla-mock",
     "servicenow-0542-mock",
     "servicenow-13016-mock",
     "servicenow-fileread-mock",
@@ -4857,6 +4860,7 @@ group "default" {
     "webtrees-100006-mock",
     "webui-mock",
     "webwasher-mock",
+    "wecodex-cms-mock",
     "weddingshare-mock",
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
@@ -32294,6 +32298,15 @@ target "nodesforum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nominas-mock" {
+  name       = "nominas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nominas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nominas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nordex-nc2-5408-mock" {
   name       = "nordex-nc2-5408-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37725,6 +37738,15 @@ target "play-framework-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "playjoom-mock" {
+  name       = "playjoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/playjoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/playjoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "playsms-mock" {
   name       = "playsms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41186,6 +41208,15 @@ target "serva32-traversal-mock" {
   context    = "../docker/serva32-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serva32-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serverzilla-mock" {
+  name       = "serverzilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serverzilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serverzilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49014,6 +49045,15 @@ target "webwasher-mock" {
   context    = "../docker/webwasher-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webwasher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wecodex-cms-mock" {
+  name       = "wecodex-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wecodex-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wecodex-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
