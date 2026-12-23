@@ -2387,6 +2387,7 @@ group "default" {
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nitroshare-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
@@ -25720,6 +25721,15 @@ target "niteserver-ftp-mock" {
   context    = "../docker/niteserver-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nitroshare-mock" {
+  name       = "nitroshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nitroshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nitroshare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
