@@ -4833,6 +4833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
+## glances-mock
+- glances/CVE-2026-32596
+
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
@@ -11891,6 +11894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mwembed-mock
 - kaltura/CVE-2026-19912
 
+## kan-mock
+- kan/CVE-2026-32255
+
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
 
@@ -11968,6 +11974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kimai-mock
 - kimai/CVE-2013-10033
+
+## kivicare-mock
+- kivicare/CVE-2026-2991
 
 ## kiwi-syslog-mock
 - kiwi-syslog/kiwi-syslog-login-user-enumeration
@@ -21061,6 +21070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wowstore-mock
+- wowstore/CVE-2026-2579
 
 ## wowza-engine-manager-web-detect-mock
 - wowza-streaming-engine/wowza-engine-manager-web-detect
