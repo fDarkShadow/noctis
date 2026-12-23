@@ -2491,6 +2491,7 @@ group "default" {
     "mcp-gitlab-mock",
     "mcp-memory-service-mock",
     "mcp-python-interpreter-mock",
+    "mcp-toolbox-115487-mock",
     "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
     "mcshoutbox-mock",
@@ -5307,6 +5308,7 @@ group "default" {
     "xweb-evo-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
+    "xwiki-promacros-mock",
     "xx-net-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -27667,6 +27669,15 @@ target "mcp-python-interpreter-mock" {
   context    = "../docker/mcp-python-interpreter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-python-interpreter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-toolbox-115487-mock" {
+  name       = "mcp-toolbox-115487-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-toolbox-115487-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-toolbox-115487-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52856,6 +52867,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xwiki-promacros-mock" {
+  name       = "xwiki-promacros-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xwiki-promacros-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xwiki-promacros-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
