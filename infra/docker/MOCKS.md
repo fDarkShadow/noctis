@@ -822,6 +822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arubaos/CVE-2026-79855
 - arubaos/CVE-2026-79858
 - arubaos/CVE-2026-79887
+- arubaos/CVE-2026-95787
 - sonicwall-sonicos/CVE-2026-107154
 - sonicwall-sonicos/CVE-2026-107155
 
@@ -1584,6 +1585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## batavi-mock
 - batavi/batavi-info-module-lfi
+
+## batflat-mock
+- batflat/CVE-2026-111559
 
 ## bblog-mock
 - bblog/CVE-2004-1570
@@ -4364,6 +4368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## erp-daily-ashx-mock
 - erp-system/erp-daily-ashx-title-oracle-sqli
+
+## erxes-insurance-mock
+- erxes/CVE-2026-134826
 
 ## escortservice-sqli-mock
 - escortservice/show-profile-sqli
@@ -9479,6 +9486,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2019-11870
 - shiny/CVE-2026-123729
 - siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
@@ -9903,6 +9911,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-auto-affiliate-links/CVE-2026-7330
+- wordpress-automatorwp/CVE-2026-126173
 - wordpress-autoparts-theme/CVE-2026-22331
 - wordpress-autoptimize/CVE-2020-24948
 - wordpress-autoptimize/CVE-2021-24332
@@ -9964,6 +9973,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
+- wordpress-checkout-files-upload/CVE-2026-123122
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
@@ -11587,6 +11597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## idurar-mock
 - idurar/CVE-2026-72600
+
+## ifm-o3d-mock
+- ifm-o3d/CVE-2026-121613
 
 ## igallery-xss-mock
 - i-gallery/igallery-d-parameter-xss
@@ -13363,6 +13376,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot558-2026-mock
+- dagu/CVE-2026-126752
+- dialoqbase/CVE-2026-63189
+- phpgurukul-elms/CVE-2026-128662
+- wordpress-immonex-kickstart/CVE-2026-123419
 
 ## lot570-mock
 - meeplestats/CVE-2026-141328
@@ -17019,6 +17038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagespeed-admin-mock
 - general/pagespeed-admin-pages
 
+## paicoding-mock
+- paicoding/CVE-2026-129143
+
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
@@ -19446,6 +19468,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siyuan-mock
 - siyuan/CVE-2026-100644
 - siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134247
 - siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
@@ -20388,6 +20411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tenda-w15e-config-mock
 - tenda-w15e/CVE-2026-30140
 
+## tensei-mock
+- tensei/CVE-2026-129552
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
@@ -21207,6 +21233,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - viralator/CVE-2001-0849
 
 ## virtualizor-mock
+- virtualizor/CVE-2026-135174
 - virtualizor/CVE-2026-43641
 - virtualizor/CVE-2026-43642
 
@@ -21727,6 +21754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
+
+## weddingshare-mock
+- weddingshare/CVE-2026-134679
 
 ## wedgeos-management-console-detect-mock
 - wedgeos/wedgeos-management-console-detect
@@ -22990,6 +23020,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-checkout-files-upload-mock
 - wordpress-checkout-files-upload/CVE-2026-103688-file-upload
+- wordpress-checkout-files-upload/CVE-2026-123122-file-upload
 
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
