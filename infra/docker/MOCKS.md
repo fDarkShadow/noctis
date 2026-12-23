@@ -3189,6 +3189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discloser-mock
 - discloser/CVE-2009-4719
 
+## discourse-26265-mock
+- discourse/CVE-2026-26265
+
 ## discourse-detect-mock
 - discourse/discourse-detect
 
@@ -4738,6 +4741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## genixcms-xss-mock
 - genixcms/genixcms-page-param-xss
+
+## geo-mashup-2416-mock
+- wordpress-geo-mashup/CVE-2026-2416
 
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
@@ -17683,6 +17689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## servicenow-0542-mock
+- servicenow/CVE-2026-0542
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 
@@ -19514,6 +19523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## usc-e-shop-27539-mock
 - wordpress-usc-e-shop/CVE-2026-27539
 
+## user-registration-1779-mock
+- wordpress-user-registration/CVE-2026-1779
+
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
 
@@ -20192,6 +20204,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## wekan-mock
+- wekan/CVE-2026-30845
+- wekan/CVE-2026-30846
+
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
@@ -20614,11 +20630,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cloudsafe365-mock
 - wordpress/wordpress-cloudsafe365-file-disclosure
 
+## wordpress-contact-form-by-supsystic-mock
+- wordpress-contact-form-by-supsystic/CVE-2026-4257
+
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
+
+## wordpress-debugger-troubleshooter-mock
+- wordpress-debugger-troubleshooter/CVE-2026-5130
 
 ## wordpress-designfolio-plus-mock
 - wordpress/wordpress-designfolio-plus-upload-file
@@ -20640,6 +20662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-everest-forms-mock
 - wordpress-everest-forms/CVE-2026-115483
+
+## wordpress-everest-forms-pro-mock
+- wordpress-everest-forms-pro/CVE-2026-3300
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
@@ -20664,6 +20689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-gravity-smtp-mock
+- wordpress-gravity-smtp/CVE-2026-4020
 
 ## wordpress-hb-audio-gallery-mock
 - wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal
