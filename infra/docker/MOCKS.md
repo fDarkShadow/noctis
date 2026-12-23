@@ -4428,6 +4428,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
 
+## eusurvey-authz-mock
+- eusurvey/CVE-2026-101866
+- eusurvey/CVE-2026-101868
+- eusurvey/CVE-2026-101869
+- eusurvey/CVE-2026-101870
+
 ## evaria-ecms-poll-config-traversal-mock
 - evaria-ecms/evaria-ecms-poll-config-traversal
 
@@ -20288,6 +20294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ta-cms-lang-lfi-mock
 - ta-cms/ta-cms-lang-local-file-inclusion
+
+## tabbycat-mock
+- tabbycat/CVE-2026-135429
 
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727

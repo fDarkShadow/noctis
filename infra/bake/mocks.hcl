@@ -1248,6 +1248,7 @@ group "default" {
     "etiko-cms-mock",
     "etomite-mock",
     "etouch-samepage-mock",
+    "eusurvey-authz-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
     "eventlog-16900-mock",
@@ -4151,6 +4152,7 @@ group "default" {
     "sysaid-mock",
     "syspass-mock",
     "ta-cms-lang-lfi-mock",
+    "tabbycat-mock",
     "taifajobs-mock",
     "taiko-ag1000-mock",
     "talkd-detect-mock",
@@ -16502,6 +16504,15 @@ target "etouch-samepage-mock" {
   context    = "../docker/etouch-samepage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etouch-samepage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eusurvey-authz-mock" {
+  name       = "eusurvey-authz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eusurvey-authz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eusurvey-authz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42425,6 +42436,15 @@ target "ta-cms-lang-lfi-mock" {
   context    = "../docker/ta-cms-lang-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ta-cms-lang-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tabbycat-mock" {
+  name       = "tabbycat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tabbycat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tabbycat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
