@@ -426,6 +426,7 @@ group "default" {
     "burden-mock",
     "burning-board-dereferrer-mock",
     "burst-statistics-mainwp-mock",
+    "bus-ticket-mock",
     "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
@@ -1234,6 +1235,7 @@ group "default" {
     "geeklog-1470-mock",
     "geekybot-mock",
     "gemitel-mock",
+    "gen3c-mock",
     "geneko-confile-mock",
     "geneko-router-detect-mock",
     "generic-http-dir-trav-mock",
@@ -1331,6 +1333,7 @@ group "default" {
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
     "herberlin-bremsserver-mock",
+    "hermes-webui-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
@@ -2826,6 +2829,7 @@ group "default" {
     "phreebooks-soap-db-lfi-mock",
     "phreedom-erp-mock",
     "phux-download-manager-mock",
+    "piaf-hms-mock",
     "pialert-44888-mock",
     "pialert-mock",
     "pie-register-7377-mock",
@@ -8130,6 +8134,15 @@ target "burst-statistics-mainwp-mock" {
   context    = "../docker/burst-statistics-mainwp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burst-statistics-mainwp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bus-ticket-mock" {
+  name       = "bus-ticket-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bus-ticket-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bus-ticket-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15348,6 +15361,15 @@ target "gemitel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gen3c-mock" {
+  name       = "gen3c-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gen3c-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gen3c-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geneko-confile-mock" {
   name       = "geneko-confile-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16213,6 +16235,15 @@ target "herberlin-bremsserver-mock" {
   context    = "../docker/herberlin-bremsserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/herberlin-bremsserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hermes-webui-mock" {
+  name       = "hermes-webui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hermes-webui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hermes-webui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29564,6 +29595,15 @@ target "phux-download-manager-mock" {
   context    = "../docker/phux-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phux-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "piaf-hms-mock" {
+  name       = "piaf-hms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/piaf-hms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/piaf-hms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

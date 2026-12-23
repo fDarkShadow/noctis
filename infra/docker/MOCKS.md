@@ -1667,6 +1667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burst-statistics-mainwp-mock
 - wordpress-burst-statistics/CVE-2026-8181
 
+## bus-ticket-mock
+- bus-ticket/CVE-2026-55740
+
 ## busybox-telnet-mock
 - busybox/unprotected-telnet-console
 
@@ -4296,6 +4299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gemitel-mock
 - gemitel/CVE-2004-1934
 
+## gen3c-mock
+- gen3c/CVE-2026-53805
+
 ## geneko-confile-mock
 - geneko/confile-backup-disclosure
 
@@ -4593,6 +4599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
+
+## hermes-webui-mock
+- hermes-webui/CVE-2026-55196
 
 ## hero-framework-login-xss-mock
 - hero-framework/hero-framework-login-username-xss
@@ -15379,6 +15388,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
+
+## piaf-hms-mock
+- piaf-hms/CVE-2026-54419
 
 ## pialert-44888-mock
 - pialert/CVE-2026-44888
