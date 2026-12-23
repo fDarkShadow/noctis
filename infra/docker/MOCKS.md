@@ -4473,6 +4473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-4191-mock
 - gitlab/CVE-2021-4191
 
+## gitlab-85706-mock
+- gitlab/CVE-2026-85706
+
 ## gitlab-ci-mock
 - gitlab/CVE-2021-22175
 
@@ -19332,6 +19335,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-appointments/CVE-2026-73365
 - wordpress-wp-compress/CVE-2026-73343
 - wordpress-youzify/CVE-2026-73397
+
+## wordpress-2026-lot168-mock
+- album-cover-finder/CVE-2026-84047
+- ds-ad-rotator/CVE-2026-81402
+- piclect/CVE-2026-84171
+- samo-forms/CVE-2026-80491
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533

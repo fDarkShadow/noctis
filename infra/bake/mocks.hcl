@@ -1290,6 +1290,7 @@ group "default" {
     "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
+    "gitlab-85706-mock",
     "gitlab-ci-mock",
     "gitlab-detect-mock",
     "gitlab-mock",
@@ -4046,6 +4047,7 @@ group "default" {
     "wordpress-1409-mock",
     "wordpress-2026-lot112-mock",
     "wordpress-2026-lot139-mock",
+    "wordpress-2026-lot168-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -15998,6 +16000,15 @@ target "gitlab-4191-mock" {
   context    = "../docker/gitlab-4191-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-4191-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-85706-mock" {
+  name       = "gitlab-85706-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-85706-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-85706-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40598,6 +40609,15 @@ target "wordpress-2026-lot139-mock" {
   context    = "../docker/wordpress-2026-lot139-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot139-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot168-mock" {
+  name       = "wordpress-2026-lot168-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot168-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot168-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
