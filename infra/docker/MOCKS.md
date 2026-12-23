@@ -4487,6 +4487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - filebrowser/CVE-2026-54088
 - filebrowser/CVE-2026-54091
 
+## filecodebox-mock
+- filecodebox/CVE-2026-64619
+
 ## filecopa-ftp-mock
 - filecopa/filecopa-ftp-dir-traversal
 
@@ -17258,6 +17261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## praisonai-a2a-mock
+- praisonai/CVE-2026-47391
+
 ## praisonai-agentos-mock
 - praisonai/CVE-2026-61426
 
@@ -21303,6 +21309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dzs-videogallery-xss-mock
 - wordpress/wordpress-dzs-videogallery-ajax-xss
+
+## wordpress-easy-form-builder-mock
+- wordpress-easy-form-builder/CVE-2026-13439
 
 ## wordpress-ebook-download-mock
 - wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal
