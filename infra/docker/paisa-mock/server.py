@@ -2,7 +2,7 @@
 """Mock of the Paisa ledger editor (CVE-2026-116067).
 
 PAISA_MODE: vuln (0.7.7, absolute journal path), patched (0.7.8), vuln_relative and
-patched_relative (relative journal path: version only), catchall (returns a password file to every
+patched_relative (relative journal path: version only), vuln_macos (password file with leading comment lines), catchall (returns a password file to every
 POST), other (another product)."""
 import json
 import os
@@ -14,6 +14,8 @@ from mocklib import serve
 MODE = os.environ.get("PAISA_MODE", "patched")
 
 PASSWD = "root:x:0:0:root:/root:/bin/sh\nnobody:x:65534:65534:nobody:/:/sbin/nologin\n"
+if MODE == "vuln_macos":  # macOS password files start with comment lines
+    PASSWD = "##\n# User Database\n# \"Open Directory\"\n##\nroot:*:0:0:System Administrator:/var/root:/bin/sh\n"
 FIXED = MODE.startswith("patched")
 
 
