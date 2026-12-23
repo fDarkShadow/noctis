@@ -3452,6 +3452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
+## datalog-mock
+- wiki-plugin-datalog/CVE-2019-25788
+
 ## datalogics-mock
 - wordpress-datalogics/CVE-2026-39583
 
@@ -3632,6 +3635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dialup-admin-detect-mock
 - dialup-admin/dialup-admin-detect
+
+## diarise-mock
+- wordpress-diarise/CVE-2019-25779
 
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
@@ -4961,7 +4967,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finderview-detect-mock
 - finderview/finderview-detect
 
+## finecms-mock
+- finecms/CVE-2019-25784
+
 ## finereport-mock
+- finereport/CVE-2019-25785
 - finereport/CVE-2021-48014
 
 ## finger-mock
