@@ -269,6 +269,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## agentflow-mock
 - agentflow/CVE-2026-2095
+- agentflow/CVE-2026-2096
 
 ## agenticseek-mock
 - agenticseek/CVE-2026-72776
@@ -4557,6 +4558,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
 - fuxa/CVE-2026-43947
 
