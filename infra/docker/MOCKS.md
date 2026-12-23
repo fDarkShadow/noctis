@@ -22246,6 +22246,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
+## wordpress-activitypub-mock
+- wordpress-activitypub/CVE-2026-131965
+
 ## wordpress-acymailing-118495-mock
 - wordpress-acymailing/CVE-2026-118495
 
@@ -22282,6 +22285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-blog-floating-button-mock
+- wordpress-blog-floating-button/CVE-2026-131841
 
 ## wordpress-bonuspressx-xss-mock
 - wordpress-bonuspressx/wordpress-bonuspressx-ar-submit-xss
@@ -22761,6 +22767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-sitevault-log-mock
 - wordpress-sitevault/CVE-2026-105071
+
+## wordpress-smart-grid-gallery-mock
+- wordpress-smart-grid-gallery/CVE-2026-135643
 
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
@@ -23707,6 +23716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpvivid-1357-mock
 - wordpress-wpvivid-backuprestore/CVE-2026-1357
+
+## wrenam-mock
+- wrenam/CVE-2026-142005
 
 ## writesrv-mock
 - general/writesrv-exposed
