@@ -45,6 +45,11 @@ class Handler(BaseHTTPRequestHandler):
         if ECHO_MODE:
             return self._echo()
         path = urlparse(self.path).path
+        # CVE-2026-25201: unauthenticated web client configuration carrying the server build.
+        if path == "/MagicInfo/config.js":
+            build = "21.1040.2" if VULN_MODE else "21.1090.1"
+            return self._send(200, "window.globalConfig = {\n  'magicInfoFrontEndVersion': 'MagicINFO 9 Server "
+                              + build + "',\n}\n", "application/javascript")
         m = re.fullmatch(r"/MagicInfo/([\w.-]+\.jsp)", path)
         if VULN_MODE and m:
             with LOCK:
