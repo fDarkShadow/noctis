@@ -291,6 +291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
 
+## aio-sandbox-mock
+- aio-sandbox/CVE-2026-147579
+
 ## aiocp-mock
 - aiocp/CVE-2009-4747
 
@@ -993,6 +996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
+
+## axigen-webadmin-mock
+- axigen/CVE-2026-157299
 
 ## axis-camera-8256-mock
 - axis-camera/CVE-2015-8256
@@ -2436,6 +2442,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
 
+## cmssw-ecal-conddb-mock
+- cmssw/CVE-2026-157272
+
 ## cobalt-qube-webmail-mock
 - cobalt-qube/CVE-2001-1408
 
@@ -3180,11 +3189,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
 
+## divi-booster-mock
+- divi-booster/CVE-2026-2626
+
 ## divi-plus-mock
 - divi-plus/CVE-2026-91136
 
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
+
+## dki-omega-5000-mock
+- dki-omega-5000/CVE-2026-76636
 
 ## dl-stats-mock
 - dl-stats/CVE-2010-1497
@@ -4545,6 +4560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
 
+## froxlor-147652-mock
+- froxlor/CVE-2026-147652
+
 ## froxlor-mock
 - froxlor/CVE-2015-5959
 
@@ -5016,6 +5034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
+
+## helpgent-mock
+- helpgent/CVE-2026-126674
 
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
@@ -7936,6 +7957,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-versions-ocs-7-0-12
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
+- pharos-mosaic/CVE-2026-2417
 - photoview/CVE-2026-96673
 - phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
@@ -9478,6 +9500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-booking/CVE-2026-54820
 - wordpress-jet-engine/CVE-2026-12360
 - wordpress-jet-engine/CVE-2026-66613
+- wordpress-js-support-ticket/CVE-2026-2511
 - wordpress-js-support-ticket/CVE-2026-48886
 - wordpress-kadence-starter-templates/CVE-2022-3679
 - wordpress-kadence-woocommerce-email-designer/CVE-2022-3335
@@ -12059,6 +12082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## leaguemanager-mock
 - leaguemanager/CVE-2013-1852
 
+## leemons-mock
+- leemons/CVE-2026-157314
+
 ## lerobot-mock
 - lerobot/CVE-2026-25874
 
@@ -12695,6 +12721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
+
+## mcp-memory-service-mock
+- mcp-memory-service/CVE-2026-157277
 
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
@@ -15086,6 +15115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## nvidia-dynamo-mock
+- nvidia-dynamo/CVE-2026-67467
+
 ## obby-service-detect-mock
 - general/obby-service-detect
 
@@ -15263,6 +15295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
+
+## openclaw-feishu-mock
+- openclaw/CVE-2026-32974
 
 ## opencode-mock
 - opencode/CVE-2026-22812
@@ -15823,6 +15858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## parse-server-30941-mock
 - parse-server/CVE-2026-30941
+
+## parse-server-30947-mock
+- parse-server/CVE-2026-30947
 
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
@@ -18823,6 +18861,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tenable-nessus-detect-mock
 - nessus/tenable-nessus-detect
+
+## tenda-getimage-mock
+- tenda-d151/CVE-2021-47802
+
+## tenda-w15e-config-mock
+- tenda-w15e/CVE-2026-30140
 
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
