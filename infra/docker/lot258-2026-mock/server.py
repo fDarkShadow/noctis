@@ -12,6 +12,7 @@ OTHER = os.environ.get("LOT258_OTHER") == "1"  # a site without any of these plu
 NOREADME = os.environ.get("LOT258_NOREADME") == "1"  # plugin readme files not served
 NOPROBE = os.environ.get("LOT258_NOPROBE") == "1"  # request parameters filtered in front of the site
 CATCHALL = os.environ.get("LOT258_CATCHALL") == "1"  # answers every request with the same redirect
+RATELIMIT = os.environ.get("LOT258_RATELIMIT") == "1"  # the request for an unknown order is dropped
 
 READMES = {
     "immersive-shopping-and-videos": ("=== Immersive Shopping and Videos ===", "1.16", "1.14"),
@@ -62,6 +63,9 @@ class Handler(BaseHTTPRequestHandler):
                                   + re.sub(r"[<>\"']", "", q["message_error"]) + "</div>\n" + PAGE)
             if q.get("klarna_order") and q.get("key"):
                 oid = q.get("order-received", "")
+                if RATELIMIT and oid == "999999999":
+                    self.close_connection = True
+                    return
                 if oid == str(ORDER_ID) and (VULN or q["key"] == ORDER_KEY):
                     return self._send(302, "", location=f"/?xlwcty_thankyou=ty&key={ORDER_KEY}&order_id={oid}")
                 return self._send(404, PAGE)
