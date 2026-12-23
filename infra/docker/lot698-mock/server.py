@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Mock of Peugeot Music upload (CVE-2018-25335), WP with Spritz (CVE-2018-25329) and Zechat (CVE-2018-25338/25339).
+"""Mock of Peugeot Music presence (CVE-2018-25335), WP with Spritz (CVE-2018-25329) and Zechat (CVE-2018-25338/25339).
 
-LOT698_MODE: vuln, patched, echo (the upload is served back as text, not executed), catchall (every page returns
-/etc/passwd)."""
+LOT698_MODE: vuln, patched, catchall (every page returns /etc/passwd and the library marker)."""
 import os
 import re
 import time
@@ -12,10 +11,9 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("LOT698_MODE", "patched")
-UP = "/wp-content/plugins/peugeot-music-plugin/js/plupload/examples"
+LIB = "/wp-content/plugins/peugeot-music-plugin/js/plupload/js/plupload.full.js"
 SPRITZ = "/wp-content/plugins/wp-with-spritz"
 PASSWD = "root:x:0:0:root:/root:/bin/bash\n"
-FILES = {}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -34,17 +32,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         path, query = url.path, parse_qs(url.query)
         if MODE == "catchall":
-            return self._send(200, "=== WP with Spritz ===\njsonrpc\n" + PASSWD)
-        if path == UP + "/upload.php" and MODE != "patched":
-            return self._send(200, '{"jsonrpc" : "2.0", "result" : null, "id" : "id"}')
-        if path.startswith(UP + "/uploads/"):
-            src = FILES.pop(path.rsplit("/", 1)[1], None)
-            if src is None:
-                return self._send(404, "Not found")
-            m = re.search(r"\((\d+)\*(\d+)\)", src)
-            if MODE == "vuln" and m:
-                return self._send(200, "NOCTIS%dEND" % (int(m.group(1)) * int(m.group(2))))
-            return self._send(200, src, "text/plain")
+            return self._send(200, "=== WP with Spritz ===\nwindow.plupload\n" + PASSWD)
+        if path == LIB and MODE == "vuln":
+            return self._send(200, "(function(){window.plupload={}})();", "application/javascript")
         if path == SPRITZ + "/readme.txt":
             return self._send(200, "=== WP with Spritz ===\nStable tag: 4.2.4\n", "text/plain")
         if path == SPRITZ + "/wp.spritz.content.filter.php":
@@ -60,17 +50,6 @@ class Handler(BaseHTTPRequestHandler):
                 time.sleep(int(m.group(1)))
             return self._send(200, "<html><body>profile</body></html>")
         return self._send(404, "Not found")
-
-    def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
-        if urlsplit(self.path).path == UP + "/upload.php" and MODE != "patched":
-            name = re.search(r'name="name"\r\n\r\n([^\r]+)', body)
-            src = re.search(r"(<\?php.*\?>)", body)
-            if name and src:
-                FILES[name.group(1)] = src.group(1)
-            return self._send(200, '{"jsonrpc" : "2.0", "result" : null, "id" : "id"}')
-        return self.do_GET()
-
 
 if __name__ == "__main__":
     serve(Handler, ThreadingHTTPServer)
