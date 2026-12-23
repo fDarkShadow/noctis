@@ -1148,6 +1148,7 @@ group "default" {
     "famd-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "fastapiadmin-mock",
     "fastcgi-echo-xss-mock",
     "fastchat-mock",
     "favicon-fingerprint-mock",
@@ -1534,6 +1535,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "ibsng-show-multistr-xss-mock",
+    "icecms-mock",
     "icecoder-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
@@ -2222,6 +2224,7 @@ group "default" {
     "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
+    "misaka-danmu-server-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
     "mldonkey-http-detect-mock",
@@ -2387,6 +2390,7 @@ group "default" {
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdecision-traversal-mock",
+    "netdisk-fast-download-mock",
     "netdynamics-mock",
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
@@ -4555,6 +4559,7 @@ group "default" {
     "ziproxy-mock",
     "zitadel-mock",
     "zkbiosecurity-tomcat-manager-mock",
+    "zkeacms-mock",
     "zksoftware-webserver-mock",
     "zlmediakit-mock",
     "zml-cgi-mock",
@@ -14835,6 +14840,15 @@ target "faqmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fastapiadmin-mock" {
+  name       = "fastapiadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastapiadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastapiadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fastcgi-echo-xss-mock" {
   name       = "fastcgi-echo-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18285,6 +18299,15 @@ target "ibsng-show-multistr-xss-mock" {
   context    = "../docker/ibsng-show-multistr-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icecms-mock" {
+  name       = "icecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icecms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24427,6 +24450,15 @@ target "mirth-connect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "misaka-danmu-server-mock" {
+  name       = "misaka-danmu-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/misaka-danmu-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/misaka-danmu-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mitel-awc-vcs-mock" {
   name       = "mitel-awc-vcs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25893,6 +25925,15 @@ target "netdecision-traversal-mock" {
   context    = "../docker/netdecision-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netdecision-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netdisk-fast-download-mock" {
+  name       = "netdisk-fast-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdisk-fast-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdisk-fast-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45273,6 +45314,15 @@ target "zkbiosecurity-tomcat-manager-mock" {
   context    = "../docker/zkbiosecurity-tomcat-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zkbiosecurity-tomcat-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zkeacms-mock" {
+  name       = "zkeacms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zkeacms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zkeacms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
