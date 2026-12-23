@@ -582,6 +582,7 @@ group "default" {
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chromadb-mock",
+    "chronoframe-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -1727,6 +1728,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "ibsng-show-multistr-xss-mock",
+    "icecms-111673-mock",
     "icecms-111686-mock",
     "icecms-mock",
     "icecoder-mock",
@@ -2516,6 +2518,7 @@ group "default" {
     "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
+    "misaka-111644-mock",
     "misaka-danmu-server-mock",
     "mitel-awc-vcs-mock",
     "mitel-enterprise-manager-detect-mock",
@@ -3743,6 +3746,7 @@ group "default" {
     "sgallery-mock",
     "sgdynamo-htname-mock",
     "sgdynamo-mock",
+    "sglang-111391-mock",
     "sglang-14890-mock",
     "sglang-15969-mock",
     "sglang-diffusion-mock",
@@ -4816,6 +4820,7 @@ group "default" {
     "wordpress-store-locator-plus-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
+    "wordpress-theme-my-login-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-poi-2026-mock",
@@ -10427,6 +10432,15 @@ target "chromadb-mock" {
   context    = "../docker/chromadb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chromadb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chronoframe-mock" {
+  name       = "chronoframe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chronoframe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chronoframe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20671,6 +20685,15 @@ target "ibsng-show-multistr-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icecms-111673-mock" {
+  name       = "icecms-111673-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icecms-111673-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icecms-111673-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icecms-111686-mock" {
   name       = "icecms-111686-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27715,6 +27738,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "misaka-111644-mock" {
+  name       = "misaka-111644-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/misaka-111644-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/misaka-111644-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38665,6 +38697,15 @@ target "sgdynamo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sglang-111391-mock" {
+  name       = "sglang-111391-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglang-111391-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglang-111391-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sglang-14890-mock" {
   name       = "sglang-14890-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48273,6 +48314,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-theme-my-login-mock" {
+  name       = "wordpress-theme-my-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-theme-my-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-theme-my-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
