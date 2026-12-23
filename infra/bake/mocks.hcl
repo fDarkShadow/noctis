@@ -215,6 +215,7 @@ group "default" {
     "aphpkb-4212-mock",
     "aphpkb-login-xss-mock",
     "aphpkb-mock",
+    "apisix-2026-mock",
     "apisix-24112-mock",
     "apitable-mock",
     "apoll-lostpass-mock",
@@ -567,6 +568,7 @@ group "default" {
     "charx-mqtt-mock",
     "chaskiq-mock",
     "chatdev-mock",
+    "chatterbug-125055-mock",
     "chatwoot-mock",
     "checkcle-112292-mock",
     "checkpoint-cpm-mock",
@@ -2950,6 +2952,7 @@ group "default" {
     "openforum-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
+    "openmage-custom-options-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmairie-opencourrier-mock",
@@ -4006,6 +4009,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "strapi-2026-mock",
+    "streamit-plugin-mock",
     "streamit-theme-mock",
     "stronghold-mock",
     "stronghold-swish-mock",
@@ -7191,6 +7195,15 @@ target "aphpkb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apisix-2026-mock" {
+  name       = "apisix-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apisix-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apisix-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apisix-24112-mock" {
   name       = "apisix-24112-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10333,6 +10346,15 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chatterbug-125055-mock" {
+  name       = "chatterbug-125055-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chatterbug-125055-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chatterbug-125055-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31628,6 +31650,15 @@ target "openinferno-oiblogs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmage-custom-options-mock" {
+  name       = "openmage-custom-options-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmage-custom-options-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmage-custom-options-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmairie-openannuaire-mock" {
   name       = "openmairie-openannuaire-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41051,6 +41082,15 @@ target "strapi-2026-mock" {
   context    = "../docker/strapi-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/strapi-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "streamit-plugin-mock" {
+  name       = "streamit-plugin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/streamit-plugin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/streamit-plugin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
