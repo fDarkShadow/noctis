@@ -6074,7 +6074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 
@@ -10828,6 +10830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jibble-web-server-mock
 - jibble-web-server/jibble-web-server-1-0
 
+## jimureport-mock
+- jimureport/CVE-2026-75479
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 
@@ -11152,6 +11157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-smartformer-mock
 - joomla-smartformer/joomla-smartformer-2-4-1
+
+## joomla-sourcerer-mock
+- joomla-sourcerer/CVE-2026-74253
 
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
@@ -17665,6 +17673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
+
+## swe-agent-inspector-mock
+- swe-agent/CVE-2026-75482
 
 ## switchvox-mock
 - switchvox/CVE-2026-9586
