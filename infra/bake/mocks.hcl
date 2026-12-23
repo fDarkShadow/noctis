@@ -1265,6 +1265,7 @@ group "default" {
     "fastchat-mock",
     "fastgpt-login-mock",
     "fastify-http-proxy-mock",
+    "fatpipe-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
@@ -4837,6 +4838,7 @@ group "default" {
     "wp-lot390-mock",
     "wp-lot406-mock",
     "wp-lot416-mock",
+    "wp-lot464-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -16405,6 +16407,15 @@ target "fastify-http-proxy-mock" {
   context    = "../docker/fastify-http-proxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastify-http-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fatpipe-mock" {
+  name       = "fatpipe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fatpipe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fatpipe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48335,6 +48346,15 @@ target "wp-lot416-mock" {
   context    = "../docker/wp-lot416-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot416-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot464-mock" {
+  name       = "wp-lot464-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot464-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot464-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

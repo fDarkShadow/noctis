@@ -981,6 +981,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-84478
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
+- avideo/CVE-2026-92913
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -4449,6 +4450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastify-http-proxy-mock
 - fastify-http-proxy/CVE-2026-85124
+
+## fatpipe-mock
+- fatpipe/CVE-2026-90822
 
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
@@ -22475,6 +22479,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-miniorange-oauth-client/CVE-2026-28008
 - wordpress-mstore-api/CVE-2026-13447
 - wordpress-mstore-api/CVE-2026-27543
+
+## wp-lot464-mock
+- eduadmin-booking/CVE-2026-62101
+- wordpress-headless-sso/CVE-2026-62108
+- wpshopgermany-itrecht/CVE-2026-88795
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
