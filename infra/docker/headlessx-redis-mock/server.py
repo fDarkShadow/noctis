@@ -2,13 +2,14 @@
 """Redis as published by the HeadlessX compose stack (CVE-2026-156301).
 
 HX_MODE:    vuln (no password) | patched (requirepass)
-HX_VARIANT: "" | other (open Redis without the HeadlessX queue)
+HX_VARIANT: "" | other (open Redis without the HeadlessX queue) | catchall (":1" to everything)
 """
 import os
 import socketserver
 
 VULN = os.environ.get("HX_MODE", "patched") == "vuln"
 OTHER = os.environ.get("HX_VARIANT", "") == "other"
+CATCHALL = os.environ.get("HX_VARIANT", "") == "catchall"
 
 
 class Handler(socketserver.StreamRequestHandler):
@@ -17,7 +18,9 @@ class Handler(socketserver.StreamRequestHandler):
             words = line.decode(errors="replace").split()
             if not words:
                 continue
-            if not VULN:
+            if CATCHALL:
+                self.wfile.write(b":1\r\n")
+            elif not VULN:
                 self.wfile.write(b"-NOAUTH Authentication required.\r\n")
             elif words[0].upper() == "EXISTS":
                 keys = () if OTHER else ("bull:headlessx-jobs:meta", "bull:headlessx-jobs:stalled-check")
