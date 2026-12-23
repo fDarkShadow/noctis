@@ -60,9 +60,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "*** WooCommerce Subscriptions Changelog ***\n\n2026-06-23 - version %s\n* Fix: x.\n\n2026-06-04 - version 8.8.1\n* Fix: y.\n" % v, "text/plain")
         if path == P + "giftware/readme.txt" and MODE != "asset":
             return self._send(200, readme("Gift Cards For WooCommerce Pro", "4.2.9" if VULN else "4.2.10"), "text/plain")
-        if path == P + "wpdirectorykit/README.txt" or path == P + "wpdirectorykit/readme.txt":
+        if path == P + "wpdirectorykit/README.txt":
             return self._send(200, readme("WP Directory Kit", "1.5.5" if VULN else "1.5.6"), "text/plain")
-        if path == "/directory-search/":
+        if path == "/results-listings/":
             body = ""
             for field in ("search_location", "search_category"):
                 value = query.get(field + "[]", [""])[0]
