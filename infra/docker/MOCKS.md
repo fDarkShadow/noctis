@@ -1971,6 +1971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## bytebase-mock
+- bytebase/CVE-2022-51026
+
 ## c2s-dvr-mock
 - c2s-dvr/c2s-dvr-credentials-disclosure
 
@@ -12920,6 +12923,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
+## kavita-mock
+- kavita/CVE-2022-51024
+
 ## kayako-mock
 - kayako/CVE-2004-1412
 
@@ -18007,6 +18013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpnuxbill-mock
 - phpnuxbill/CVE-2026-108107
 
+## phpok-mock
+- phpok/CVE-2022-51023
+
 ## phportfolio-mock
 - phportfolio/CVE-2008-4348
 
@@ -20607,6 +20616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## syntax-desktop-mock
 - syntax-desktop/CVE-2009-0448
+
+## synway-downphp-mock
+- synway-smg/CVE-2022-51029
 
 ## sysaid-mock
 - sysaid/CVE-2014-9436
@@ -24503,6 +24515,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yii2-starter-kit/CVE-2026-103475
 
 ## yishaadmin-mock
+- yishaadmin/CVE-2022-51022
 - yishaadmin/CVE-2026-149095
 
 ## yoco-logs-mock
