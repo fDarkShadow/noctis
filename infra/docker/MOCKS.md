@@ -20927,6 +20927,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zoneminder/CVE-2016-10140
 - zoneminder/CVE-2017-5595
 
+## zoo-donations-2026-mock
+- joomla-zoo/CVE-2026-74803
+- joomla-zoo/CVE-2026-74804
+- wp-nikstore-core/CVE-2026-73388
+- wp-total-donations/CVE-2026-73391
+
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 

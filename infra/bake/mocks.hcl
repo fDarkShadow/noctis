@@ -4525,6 +4525,7 @@ group "default" {
     "znc-web-detect-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
+    "zoo-donations-2026-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
     "zope-error-page-path-disclosure-mock",
@@ -44965,6 +44966,15 @@ target "zoneminder-mock" {
   context    = "../docker/zoneminder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoneminder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zoo-donations-2026-mock" {
+  name       = "zoo-donations-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoo-donations-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoo-donations-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
