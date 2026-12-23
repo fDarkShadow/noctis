@@ -467,6 +467,7 @@ group "default" {
     "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
     "cassandra-thrift-mock",
+    "cast-localvideo-mock",
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
@@ -810,6 +811,7 @@ group "default" {
     "directory-listing-mock",
     "directory-manager-mock",
     "directory-php-mock",
+    "directory-serve-mock",
     "dirphp-mock",
     "discard-service-tcp-mock",
     "discloser-mock",
@@ -1190,6 +1192,7 @@ group "default" {
     "foscam-mock",
     "fotoweb-login-xss-mock",
     "foxweb-mock",
+    "fprime-gds-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
     "free-hosting-manager-mock",
@@ -2779,6 +2782,7 @@ group "default" {
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
     "phpfinance-detect-mock",
+    "phpfm-mock",
     "phpgedview-rfi-mock",
     "phpgenealogie-mock",
     "phpgraphy-theme-xss-mock",
@@ -4302,6 +4306,7 @@ group "default" {
     "xm-events-diary-mock",
     "xmpp-detect-mock",
     "xmpp-starttls-detect-mock",
+    "xmysql-mock",
     "xoda-mock",
     "xoops-2756-mock",
     "xoops-3822-mock",
@@ -8579,6 +8584,15 @@ target "cassandra-thrift-mock" {
   tags       = ["noctis/cassandra-thrift-mock:${variant}"]
 }
 
+target "cast-localvideo-mock" {
+  name       = "cast-localvideo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cast-localvideo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cast-localvideo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cauposhop-mock" {
   name       = "cauposhop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11643,6 +11657,15 @@ target "directory-php-mock" {
   context    = "../docker/directory-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directory-serve-mock" {
+  name       = "directory-serve-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directory-serve-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directory-serve-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15034,6 +15057,15 @@ target "foxweb-mock" {
   context    = "../docker/foxweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/foxweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fprime-gds-mock" {
+  name       = "fprime-gds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fprime-gds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fprime-gds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29224,6 +29256,15 @@ target "phpfinance-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpfm-mock" {
+  name       = "phpfm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpfm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpfm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpgedview-rfi-mock" {
   name       = "phpgedview-rfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42830,6 +42871,15 @@ target "xmpp-starttls-detect-mock" {
   context    = "../docker/xmpp-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xmpp-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xmysql-mock" {
+  name       = "xmysql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xmysql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xmysql-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
