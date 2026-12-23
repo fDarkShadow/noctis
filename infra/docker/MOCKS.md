@@ -9258,6 +9258,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wirtualna-uczelnia/CVE-2026-34906
 - woocommerce-simple-auctions/CVE-2026-42635
 - wordpress-404-to-301/CVE-2021-24766
+- wordpress-abc-crypto-checkout/CVE-2026-52695
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
 - wordpress-acf-to-rest-api/CVE-2020-13700
@@ -9293,6 +9294,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2021-24844
 - wordpress-affiliates-manager/CVE-2021-25078
 - wordpress-affiliates-manager/CVE-2022-2799
+- wordpress-affiliates-manager/CVE-2026-52692
 - wordpress-ai-engine/CVE-2026-15988
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
@@ -9562,6 +9564,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
+- wordpress-happyforms/CVE-2026-49768
 - wordpress-header-footer-code-manager/CVE-2021-24791
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
@@ -9969,6 +9972,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-suretriggers/CVE-2025-27007
 - wordpress-suretriggers/CVE-2025-3102
 - wordpress-suretriggers/CVE-2026-4935
+- wordpress-suretriggers/CVE-2026-49781
 - wordpress-survey-maker/CVE-2023-23490
 - wordpress-svg-support/CVE-2021-24686
 - wordpress-svg-support/CVE-2022-1755
@@ -10245,6 +10249,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-super-cache/CVE-2021-24209
 - wordpress-wp-super-cache/CVE-2021-24312
 - wordpress-wp-super-cache/CVE-2021-24329
+- wordpress-wp-travel-engine/CVE-2026-49770
 - wordpress-wp-ultimate-recipe/CVE-2019-15836
 - wordpress-wp-user-avatar/CVE-2021-24450
 - wordpress-wp-user-avatar/CVE-2021-24522
