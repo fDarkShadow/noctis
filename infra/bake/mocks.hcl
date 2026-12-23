@@ -1507,6 +1507,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "ibsng-show-multistr-xss-mock",
+    "icecoder-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
     "icewarp-detect-mock",
@@ -17909,6 +17910,15 @@ target "ibsng-show-multistr-xss-mock" {
   context    = "../docker/ibsng-show-multistr-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icecoder-mock" {
+  name       = "icecoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icecoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icecoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
