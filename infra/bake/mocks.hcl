@@ -207,6 +207,7 @@ group "default" {
     "aphpkb-login-xss-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
+    "apitable-mock",
     "apoll-lostpass-mock",
     "apoll-mock",
     "apphp-microblog-mock",
@@ -4503,6 +4504,7 @@ group "default" {
     "wordpress-2026-lot353-mock",
     "wordpress-2026-lot356-mock",
     "wordpress-2026-lot427-mock",
+    "wordpress-2026-lot446-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -6896,6 +6898,15 @@ target "apisix-24112-mock" {
   context    = "../docker/apisix-24112-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apisix-24112-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apitable-mock" {
+  name       = "apitable-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apitable-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apitable-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45277,6 +45288,15 @@ target "wordpress-2026-lot427-mock" {
   context    = "../docker/wordpress-2026-lot427-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot427-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot446-mock" {
+  name       = "wordpress-2026-lot446-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot446-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot446-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
