@@ -712,6 +712,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - artmedic-links/artmedic-links-index-file-read
 
 ## arubaos-snmp-mock
+- arubaos/CVE-2026-79844
+- arubaos/CVE-2026-79846
+- arubaos/CVE-2026-79848
+- arubaos/CVE-2026-79849
+- arubaos/CVE-2026-79852
 - arubaos/CVE-2026-79853
 - arubaos/CVE-2026-79854
 - arubaos/CVE-2026-79855
