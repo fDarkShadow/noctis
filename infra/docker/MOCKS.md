@@ -3467,6 +3467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dbman-mock
 - dbman/CVE-2000-0381
 
+## dbpower-c300-mock
+- dbpower/CVE-2020-37157
+
 ## dcerpc-epmapper-mock
 - general/dcerpc-endpoint-mapper
 
@@ -4321,6 +4324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
+
+## edimax-ew7438-mock
+- edimax/CVE-2020-37125
 
 ## edimax-ew7438rpn-wizard-mock
 - edimax/CVE-2020-37150
@@ -16304,6 +16310,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
 
+## netis-e1-mock
+- netis/CVE-2020-37092
+- netis/CVE-2020-37093
+
 ## netis-http-detect-mock
 - netis/netis-http-detect
 
@@ -19489,6 +19499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
+
+## school-erp-mock
+- school-erp/CVE-2020-37088
 
 ## scm-files-mock
 - general/scm-files-accessible-http

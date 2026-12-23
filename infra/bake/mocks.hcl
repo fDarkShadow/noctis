@@ -946,6 +946,7 @@ group "default" {
     "db4web-mock",
     "db4web-relay-mock",
     "dbman-mock",
+    "dbpower-c300-mock",
     "dcerpc-epmapper-mock",
     "dcm4che-mock",
     "dcp-portal-2511-mock",
@@ -1209,6 +1210,7 @@ group "default" {
     "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
+    "edimax-ew7438-mock",
     "edimax-ew7438rpn-wizard-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
@@ -2876,6 +2878,7 @@ group "default" {
     "netiq-pum-mock",
     "netiq-sentinel-detect-mock",
     "netis-backdoor-mock",
+    "netis-e1-mock",
     "netis-http-detect-mock",
     "netis-noauth-mock",
     "netjukebox-message-xss-mock",
@@ -3885,6 +3888,7 @@ group "default" {
     "scalar-30118-mock",
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
+    "school-erp-mock",
     "scm-files-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -13994,6 +13998,15 @@ target "dbman-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dbpower-c300-mock" {
+  name       = "dbpower-c300-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dbpower-c300-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dbpower-c300-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dcerpc-epmapper-mock" {
   name       = "dcerpc-epmapper-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16340,6 +16353,15 @@ target "edgecore-es3526xa-mock" {
   context    = "../docker/edgecore-es3526xa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edgecore-es3526xa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edimax-ew7438-mock" {
+  name       = "edimax-ew7438-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edimax-ew7438-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edimax-ew7438-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31235,6 +31257,15 @@ target "netis-backdoor-mock" {
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
 }
 
+target "netis-e1-mock" {
+  name       = "netis-e1-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netis-e1-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netis-e1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netis-http-detect-mock" {
   name       = "netis-http-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40238,6 +40269,15 @@ target "schneider-quantum-ftp-mock" {
   context    = "../docker/schneider-quantum-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/schneider-quantum-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "school-erp-mock" {
+  name       = "school-erp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/school-erp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/school-erp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
