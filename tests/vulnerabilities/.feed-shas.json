@@ -3548,7 +3548,7 @@
   "idirect/CVE-2026-38059.yaml": "40a43a8f68ed78711ba0ba03fb2a64ee7135d80b67a27386bb74bab77db65028",
   "idoit/idoit-lang-lfi.yaml": "3abe37b6ff779a4427bb2eb9a5206769c74fe7d73b9aabefd11633d24137b05d",
   "idurar/CVE-2026-72600.yaml": "fc59517043c94bad49ee6b7e92f816de26abe8833d43bcb470fda5436f0ac6ff",
-  "ifm-filemanager/CVE-2026-32855.yaml": "f935b7ae0ce6ad5475d833d0c8babc9dc196dfff775c4efc7b16f4557c463735",
+  "ifm-filemanager/CVE-2026-32855.yaml": "c102df5339870c9e1c9d9ee876a67674cd7e19a3fa86c53441cf713367462928",
   "ifm-o3d/CVE-2026-121613.yaml": "c810abc62f4ed89f38f0a30b150816b053e817d6ba24c3df4c96817de87c33cd",
   "ignition/ignition-comment-blog-lfi.yaml": "faeb963606f8075fe0121cae86febc4f8bea003c692d6207f4c9b1914c379156",
   "ignition/ignition-page-php-file-read.yaml": "e961adc0990ab05aa867fb21daee0e52f17f8064d7c445d2b74c8bed8660ac89",

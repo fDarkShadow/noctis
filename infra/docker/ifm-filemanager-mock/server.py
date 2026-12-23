@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IFM mock: vuln (4.1.2), patched (4.2.0, CSRF token), auth (login required) or other (no IFM)."""
+"""IFM mock: vuln (4.1.2), patched (4.2.0, CSRF token), nocurl, auth (login required) or other."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -39,7 +39,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, error("Not authenticated"), "application/json")
         if MODE == "patched":
             return self._send(200, error("Invalid CSRF token"), "application/json")
+        # a name without a slash, or another method, would let a real IFM fetch and write a file
+        if form.get("method") != ["curl"] or "/" not in form.get("filename", [""])[0]:
+            return self._send(200, '{"status":"OK","message":"File successfully uploaded."}', "application/json")
         url = form.get("url", [""])[0]
+        if MODE == "nocurl" and "@1.1.1.1" in url:
+            return self._send(200, error("Error: cURL extention not installed."), "application/json")
         # 4.1.2 checks the host of the URL as sent, before urldecode()
         msg = "Invalid filename given." if "@1.1.1.1" in url else "This URL is not allowed."
         self._send(200, error(msg), "application/json")
