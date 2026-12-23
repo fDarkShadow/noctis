@@ -728,6 +728,7 @@ group "default" {
     "cmsms-2784-mock",
     "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
+    "cmssite-mock",
     "cmssw-ecal-conddb-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -940,6 +941,7 @@ group "default" {
     "datacycle-32820-mock",
     "datagear-mock",
     "datalife-1412-mock",
+    "datalog-mock",
     "datalogics-mock",
     "datalore-mock",
     "datatrack-mock",
@@ -998,6 +1000,7 @@ group "default" {
     "dhcart-mock",
     "dhcp-detect-mock",
     "dialup-admin-detect-mock",
+    "diarise-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
     "dify-remote-files-mock",
@@ -1221,6 +1224,7 @@ group "default" {
     "edimax-function-script-mock",
     "edimax-router-mock",
     "edirectory-dhost-detect-mock",
+    "edirectory-mock",
     "editeurscripts-mock",
     "editwrx-download-injection-mock",
     "edrys-mock",
@@ -1400,6 +1404,7 @@ group "default" {
     "filerise-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
+    "finecms-mock",
     "finereport-mock",
     "finger-mock",
     "fins-tcp-detect-mock",
@@ -12085,6 +12090,15 @@ target "cmsqlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cmssite-mock" {
+  name       = "cmssite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmssite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmssite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmssw-ecal-conddb-mock" {
   name       = "cmssw-ecal-conddb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13985,6 +13999,15 @@ target "datalife-1412-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalog-mock" {
+  name       = "datalog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datalogics-mock" {
   name       = "datalogics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14502,6 +14525,15 @@ target "dialup-admin-detect-mock" {
   context    = "../docker/dialup-admin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dialup-admin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "diarise-mock" {
+  name       = "diarise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diarise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diarise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16496,6 +16528,15 @@ target "edirectory-dhost-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edirectory-mock" {
+  name       = "edirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "editeurscripts-mock" {
   name       = "editeurscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18094,6 +18135,15 @@ target "finderview-detect-mock" {
   context    = "../docker/finderview-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finderview-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finecms-mock" {
+  name       = "finecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finecms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
