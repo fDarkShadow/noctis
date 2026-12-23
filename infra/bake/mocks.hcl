@@ -848,6 +848,7 @@ group "default" {
     "cve-2026-lot409-mock",
     "cve-2026-lot421-mock",
     "cve-2026-lot429-mock",
+    "cve-2026-lot518-mock",
     "cve-2026-lot529-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
@@ -5014,6 +5015,7 @@ group "default" {
     "wp-lot499-mock",
     "wp-lot502-mock",
     "wp-lot532-mock",
+    "wp-lot536-2026-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -12869,6 +12871,15 @@ target "cve-2026-lot429-mock" {
   context    = "../docker/cve-2026-lot429-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot429-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot518-mock" {
+  name       = "cve-2026-lot518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot518-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50111,6 +50122,15 @@ target "wp-lot532-mock" {
   context    = "../docker/wp-lot532-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot532-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot536-2026-mock" {
+  name       = "wp-lot536-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot536-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot536-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
