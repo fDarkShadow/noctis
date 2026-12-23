@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flowise routes. FLOWISE_MODE: vuln (2.2.7, open) | login (3.0.5) | patched (3.0.6) | other | honeypot"""
+"""Flowise routes. FLOWISE_MODE: vuln (2.2.7, open) | login (3.0.5) | patched (3.0.6) | old (2.2.6, no Custom MCP) | other | honeypot"""
 import json
 import os
 import re
@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         js = "application/json"
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
-        version = {"login": "3.0.5", "patched": "3.0.6"}.get(MODE, "2.2.7-patch.1")
+        version = {"login": "3.0.5", "patched": "3.0.6", "old": "2.2.6"}.get(MODE, "2.2.7-patch.1")
         title = "Other App" if MODE == "other" else "Flowise - Low-code LLM apps builder"
         if path == "/":
             return self._send(200, "<html><head><title>%s</title></head></html>" % title)

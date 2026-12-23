@@ -23,8 +23,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         mode, _, theme = MODE.partition("-")
-        slug, name, old, new = {"reisen": ("reisen", "Reisen", "1.4.1", "1.5.15"),
-                                "plumbing": ("plumbing-parts", "Plumbing", "1.6", "4.20.0")}.get(theme or "reisen")
+        slug, name, old, new = {"reisen": ("reisen", "Reisen", "1.4.1", "1.4.2"),
+                                "plumbing": ("plumbing-parts", "Plumbing", "1.6", "1.6.1")}.get(theme or "reisen")
         if self.path.split("?", 1)[0] != "/wp-content/themes/%s/style.css" % slug:
             return self._send(404, "Not found")
         author = "Another Author" if mode == "other" else "ThemeREX"
