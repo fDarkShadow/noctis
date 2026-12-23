@@ -457,6 +457,7 @@ group "default" {
     "burst-statistics-mainwp-mock",
     "bus-ticket-mock",
     "busybox-telnet-mock",
+    "busybox-tftpd-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
@@ -763,6 +764,7 @@ group "default" {
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
     "cve-2026-lot236-mock",
+    "cve-2026-lot260-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -2053,6 +2055,7 @@ group "default" {
     "livezilla-mock",
     "lm-starmail-mock",
     "lmcache-mock",
+    "lmdeploy-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
@@ -2518,6 +2521,7 @@ group "default" {
     "nfs-mock",
     "nginx-error-page-mock",
     "nginx-http-detect-mock",
+    "nginxpulse-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
@@ -4223,6 +4227,7 @@ group "default" {
     "wordpress-2026-lot202-mock",
     "wordpress-2026-lot203-mock",
     "wordpress-2026-lot223-mock",
+    "wordpress-2026-lot241-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -4353,6 +4358,7 @@ group "default" {
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
+    "wordpress-udraw-mock",
     "wordpress-videowall-xss-mock",
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
@@ -4451,6 +4457,7 @@ group "default" {
     "wp-lot195-2026-mock",
     "wp-lot199-mock",
     "wp-lot200-2026-mock",
+    "wp-lot226-mock",
     "wp-lot248-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
@@ -8780,6 +8787,14 @@ target "busybox-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "busybox-tftpd-mock" {
+  name       = "busybox-tftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/busybox-tftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/busybox-tftpd-mock:${variant}"]
+}
+
 target "butterfly-organizer-mock" {
   name       = "butterfly-organizer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11514,6 +11529,15 @@ target "cve-2026-lot236-mock" {
   context    = "../docker/cve-2026-lot236-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot236-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot260-mock" {
+  name       = "cve-2026-lot260-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot260-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot260-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23033,6 +23057,15 @@ target "lmcache-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lmdeploy-mock" {
+  name       = "lmdeploy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmdeploy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmdeploy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lmtp-detect-mock" {
   name       = "lmtp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27179,6 +27212,15 @@ target "nginx-http-detect-mock" {
   context    = "../docker/nginx-http-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nginx-http-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nginxpulse-mock" {
+  name       = "nginxpulse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginxpulse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginxpulse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42411,6 +42453,15 @@ target "wordpress-2026-lot223-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2026-lot241-mock" {
+  name       = "wordpress-2026-lot241-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot241-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot241-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-proof-mock" {
   name       = "wordpress-2026-proof-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43581,6 +43632,15 @@ target "wordpress-twitter-feed-4825-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-udraw-mock" {
+  name       = "wordpress-udraw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-udraw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-udraw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-videowall-xss-mock" {
   name       = "wordpress-videowall-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44460,6 +44520,15 @@ target "wp-lot200-2026-mock" {
   context    = "../docker/wp-lot200-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot200-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot226-mock" {
+  name       = "wp-lot226-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot226-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot226-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
