@@ -311,6 +311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aiwu-mock
 - wordpress-aiwu/CVE-2026-6639
 
+## aj-report-mock
+- aj-report/CVE-2026-120209
+
 ## ajax-load-more-mock
 - wordpress-ajax-load-more/CVE-2026-15360
 
@@ -584,6 +587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
+
+## ape-volo-admin-mock
+- ape-volo-admin/CVE-2026-120442
 
 ## aperisolve-mock
 - aperisolve/CVE-2026-34977
@@ -11392,6 +11398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jpgraph-mock
 - jpgraph/CVE-2009-4422
 
+## jpom-mock
+- jpom/CVE-2026-120201
+
 ## jquery-detect-mock
 - jquery/jquery-detect
 
@@ -18348,6 +18357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thingino-mock
 - thingino/CVE-2026-26213
 
+## thinglinks-mock
+- thinglinks/CVE-2026-62849
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -20653,6 +20665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-spider-analyser/CVE-2026-65553
 - wordpress-typehub/CVE-2026-66665
 - wordpress-wp-file-upload/CVE-2026-66447
+
+## wp-uncanny-toolkit-mock
+- wordpress-uncanny-toolkit/CVE-2026-119096
 
 ## wp-universal-post-manager-mock
 - wordpress/wordpress-universal-post-manager-number-xss
