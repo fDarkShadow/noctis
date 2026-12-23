@@ -272,6 +272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## agentflow-mock
 - agentflow/CVE-2026-2095
+- agentflow/CVE-2026-2096
 
 ## agenticseek-mock
 - agenticseek/CVE-2026-72776
@@ -3784,6 +3785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## editwrx-download-injection-mock
 - editwrx/editwrx-wrx-cgi-download-command-injection
 
+## edrys-mock
+- edrys/CVE-2026-155018
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
@@ -4582,6 +4586,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
 - fuxa/CVE-2026-43947
 
@@ -5088,6 +5093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
+
+## hoppscotch-mock
+- hoppscotch/CVE-2026-28215
 
 ## horde-0932-mock
 - horde/CVE-2009-0932
@@ -5614,10 +5622,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - flowise/CVE-2026-30821
+- flowise/CVE-2026-30824
 - flowise/CVE-2026-41268
 - flowise/CVE-2026-41273
+- flowise/CVE-2026-56270
+- flowise/CVE-2026-69250
 - flowise/CVE-2026-69264
 - flowise/CVE-2026-70636
+- flowise/CVE-2026-71962
+- flowise/CVE-2026-73485
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
@@ -12376,6 +12389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ltl-freight-quotes-mock
 - ltl-freight-quotes/CVE-2026-87781
 
+## lucee-admincfc-mock
+- lucee/CVE-2026-157914
+
 ## lucee-http-detect-mock
 - lucee/lucee-http-detect
 
@@ -13048,6 +13064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
+
+## monoscope-mock
+- monoscope/CVE-2026-154827
 
 ## monsta-ftp-openfolder-xss-mock
 - monsta-ftp/monsta-ftp-openfolder-xss
@@ -15228,6 +15247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
 
+## opencode-mock
+- opencode/CVE-2026-22812
+
 ## opencode-studio-mock
 - opencode-studio/CVE-2026-69110
 
@@ -15374,6 +15396,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openvas-oap-detect-mock
 - greenbone/openvas-administrator-detect
+
+## openviking-mock
+- openviking/CVE-2026-22207
 
 ## openvpn-as-detect-mock
 - openvpn/openvpn-as-detect
@@ -16951,6 +16976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
+
+## racktables-mock
+- racktables/CVE-2026-74910
 
 ## radar-terminal-mock
 - radar/CVE-2026-82026
@@ -19873,6 +19901,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
 
+## weberpmesv2-api-mock
+- weberpmesv2/CVE-2026-22788
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
@@ -20802,6 +20833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
+
+## workadventure-mock
+- workadventure/CVE-2026-157911
 
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
