@@ -3,6 +3,7 @@
   "CVE-2026-73711": {"primary":[],"secondary":[8.1]},
   "CVE-2026-73717": {"primary":[],"secondary":[7.5]},
   "CVE-2026-76708": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-84187": {"primary":[],"secondary":[8.2]},
   "CVE-2026-73384": {"primary":[],"secondary":[7.5]},
   "CVE-2026-73385": {"primary":[],"secondary":[7.5]},
   "CVE-2026-73386": {"primary":[],"secondary":[7.5]},

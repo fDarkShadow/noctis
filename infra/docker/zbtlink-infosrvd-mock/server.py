@@ -11,6 +11,7 @@ import os
 import socket
 
 MODE = os.environ.get("ZBT_MODE", "patched")
+INFO = os.environ.get("ZBT_INFO", "WE826-T2;19.1101")
 
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 s.bind(("0.0.0.0", 9992))
@@ -19,4 +20,4 @@ while True:
     if MODE == "echo":
         s.sendto(data, peer)
     elif MODE == "vuln" and len(data) == 19 and data[:3] == b"\x0c\x16\x1f":
-        s.sendto(b"\x0c\x16\x1fWE826-T2;19.1101;020000000001;733752;;0;0;", peer)
+        s.sendto(b"\x0c\x16\x1f" + INFO.encode() + b";020000000001;733752;;0;0;", peer)
