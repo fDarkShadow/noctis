@@ -2126,6 +2126,7 @@ group "default" {
     "linksys-unsecured-enable-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
+    "listdom-conekta-knitpay-2026-mock",
     "listserv-showtpl-mock",
     "literadius-mock",
     "litespeed-2333-mock",
@@ -23914,6 +23915,15 @@ target "linux-rootkit-nginx-mock" {
   context    = "../docker/linux-rootkit-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "listdom-conekta-knitpay-2026-mock" {
+  name       = "listdom-conekta-knitpay-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/listdom-conekta-knitpay-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/listdom-conekta-knitpay-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

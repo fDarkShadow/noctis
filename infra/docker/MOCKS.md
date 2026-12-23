@@ -12436,6 +12436,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
 
+## listdom-conekta-knitpay-2026-mock
+- wordpress-cf7-infusionsoft/CVE-2026-49104
+- wordpress-cf7-insightly/CVE-2026-49085
+- wordpress-conekta-payment-gateway/CVE-2026-49066
+- wordpress-knit-pay/CVE-2026-49070
+- wordpress-listdom/CVE-2026-49063
+
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
