@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+import itertools
 import os
 import re
+import secrets
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -8,7 +10,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 # vuln | patched | echo (input reflected, never evaluated) | slow (every reply delayed)
+# token (vulnerable, a fresh random token in every page) | alternate (two pages in turn)
 MODE = os.environ.get("RENTACAR_MODE", "patched")
+
+
+HITS = itertools.count()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -16,6 +22,8 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _send(self, code, body):
+        if MODE == "token":
+            body += "<input type='hidden' value='%s'>" % secrets.token_hex(16)
         body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -26,6 +34,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         query = parse_qs(url.query)
+        if MODE == "alternate":
+            extra = "<p>served by the first backend of this cluster</p>" if next(HITS) % 2 == 0 else ""
+            self._send(200, "<html><body>Welcome</body></html>" + extra)
+            return
         if MODE == "slow":
             time.sleep(4)
         if MODE == "echo":
@@ -34,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/arac-listesi.html":
             value = query.get("klima[]", [""])[0]
             found = re.fullmatch(r"1 AND (\d)\*(\d)=(\d) AND 695=695", value)
-            if MODE == "vuln" and found:
+            if MODE in ("vuln", "token") and found:
                 match = int(found[1]) * int(found[2]) == int(found[3])
             else:
                 match = value.startswith("1")
