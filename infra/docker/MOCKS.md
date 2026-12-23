@@ -4349,6 +4349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fprime-gds-mock
 - fprime-gds/CVE-2026-72577
 
+## frankenphp-mock
+- frankenphp/CVE-2026-128023
+
 ## free-articles-directory-mock
 - free-articles-directory/CVE-2006-1350
 
@@ -10733,6 +10736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
+## integra32-mock
+- integra32/CVE-2026-63079
+
 ## intel-amt-5689-mock
 - intel-amt/CVE-2017-5689
 
@@ -14930,6 +14936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openaev-24467-mock
 - openaev/CVE-2026-24467
 
+## openbao-mock
+- openbao/CVE-2026-126310
+
 ## openbb-board-fid-xss-mock
 - openbb/openbb-board-fid-xss
 
@@ -18313,6 +18322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sysaid/CVE-2015-2996
 - sysaid/CVE-2015-2997
 
+## syspass-mock
+- syspass/CVE-2026-129110
+
 ## ta-cms-lang-lfi-mock
 - ta-cms/ta-cms-lang-local-file-inclusion
 
@@ -19332,6 +19344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
+
+## vvveb-126377-mock
+- vvveb/CVE-2026-126377
 
 ## vvveb-39918-mock
 - vvveb/CVE-2026-39918

@@ -1241,6 +1241,7 @@ group "default" {
     "fotoweb-login-xss-mock",
     "foxweb-mock",
     "fprime-gds-mock",
+    "frankenphp-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
     "free-hosting-manager-mock",
@@ -1620,6 +1621,7 @@ group "default" {
     "innoedit-mock",
     "inserter-cgi-mock",
     "instantforum-9468-mock",
+    "integra32-mock",
     "intel-amt-5689-mock",
     "intel-me-detect-mock",
     "intelbras-ncloud-detect-mock",
@@ -2608,6 +2610,7 @@ group "default" {
     "open-xchange-mock",
     "open-xchange-server-detect-mock",
     "openaev-24467-mock",
+    "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
     "opencart-1621-mock",
@@ -3676,6 +3679,7 @@ group "default" {
     "synology-srm-http-detect-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
+    "syspass-mock",
     "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
     "taiko-ag1000-mock",
@@ -4006,6 +4010,7 @@ group "default" {
     "vtiger-graph-mock",
     "vtiger-service-xss-mock",
     "vtls-virtua-mock",
+    "vvveb-126377-mock",
     "vvveb-39918-mock",
     "vvveb-41930-mock",
     "vwebserver-mock",
@@ -15753,6 +15758,15 @@ target "fprime-gds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "frankenphp-mock" {
+  name       = "frankenphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frankenphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frankenphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "free-articles-directory-mock" {
   name       = "free-articles-directory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19135,6 +19149,15 @@ target "instantforum-9468-mock" {
   context    = "../docker/instantforum-9468-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/instantforum-9468-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "integra32-mock" {
+  name       = "integra32-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/integra32-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/integra32-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27951,6 +27974,15 @@ target "openaev-24467-mock" {
   context    = "../docker/openaev-24467-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openaev-24467-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openbao-mock" {
+  name       = "openbao-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openbao-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openbao-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37479,6 +37511,15 @@ target "sysaid-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "syspass-mock" {
+  name       = "syspass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syspass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syspass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ta-cms-lang-lfi-mock" {
   name       = "ta-cms-lang-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40431,6 +40472,15 @@ target "vtls-virtua-mock" {
   context    = "../docker/vtls-virtua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtls-virtua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vvveb-126377-mock" {
+  name       = "vvveb-126377-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vvveb-126377-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vvveb-126377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
