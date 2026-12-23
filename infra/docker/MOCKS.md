@@ -716,6 +716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkoon-mock
 - arkoon/arkoon-appliance-detect
 
+## armember-7649-mock
+- armember/CVE-2026-7649
+
 ## armember-sqli-mock
 - armember/CVE-2026-5073
 
@@ -4826,6 +4829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geo-mashup-2416-mock
 - wordpress-geo-mashup/CVE-2026-2416
 
+## geo-mashup-4060-mock
+- wordpress-geo-mashup/CVE-2026-4060
+
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
 
@@ -6786,6 +6792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-33879
 - armember/CVE-2026-42417
 - armember/CVE-2026-5076
+- armember/CVE-2026-7649
 - avada-builder/CVE-2026-4798
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
@@ -6820,6 +6827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-8813
 - catdv/CVE-2026-156441
 - centreon/CVE-2026-129145
+- chartbrew/CVE-2026-40601
 - checkmk/CVE-2020-28919
 - checkmk/CVE-2022-24564
 - checkmk/CVE-2022-24565
@@ -9156,6 +9164,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
+- traefik/CVE-2026-40912
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -9583,6 +9592,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
+- wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
