@@ -29,6 +29,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
+## 9router-56681-mock
+- 9router/CVE-2026-56681
+
 ## 9router-59800-mock
 - 9router/CVE-2026-59800
 - 9router/CVE-2026-59800-rce
@@ -13443,6 +13446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
 
+## mcp-atlassian-77242-mock
+- mcp-atlassian/CVE-2026-77242
+
 ## mcp-gitlab-mock
 - mcp-gitlab/CVE-2026-61560
 
@@ -20762,6 +20768,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## virtualizor-mock
 - virtualizor/CVE-2026-43641
+- virtualizor/CVE-2026-43642
 
 ## visa-acceptance-mock
 - wordpress-visa-acceptance-solutions/CVE-2026-3461
@@ -21727,6 +21734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-8584-mock
 - wordpress/CVE-2014-8584
+
+## wordpress-87902-mock
+- wordpress/CVE-2026-87902
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801

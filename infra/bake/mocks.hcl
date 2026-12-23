@@ -10,6 +10,7 @@ group "default" {
     "3com-officeconnect-mock",
     "4images-mock",
     "68kb-show-mock",
+    "9router-56681-mock",
     "9router-59800-mock",
     "9router-62328-mock",
     "9router-63732-mock",
@@ -2390,6 +2391,7 @@ group "default" {
     "mcafee-intrushield-console-mock",
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
+    "mcp-atlassian-77242-mock",
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
     "mcp-memory-service-mock",
@@ -4632,6 +4634,7 @@ group "default" {
     "wordpress-6858-mock",
     "wordpress-7241-mock",
     "wordpress-8584-mock",
+    "wordpress-87902-mock",
     "wordpress-8801-mock",
     "wordpress-abtest-mock",
     "wordpress-adsense-49713-mock",
@@ -5260,6 +5263,15 @@ target "68kb-show-mock" {
   context    = "../docker/68kb-show-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/68kb-show-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "9router-56681-mock" {
+  name       = "9router-56681-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/9router-56681-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/9router-56681-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26536,6 +26548,15 @@ target "mcafee-mycio-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcp-atlassian-77242-mock" {
+  name       = "mcp-atlassian-77242-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-atlassian-77242-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-atlassian-77242-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcp-atlassian-mock" {
   name       = "mcp-atlassian-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46563,6 +46584,15 @@ target "wordpress-8584-mock" {
   context    = "../docker/wordpress-8584-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-8584-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-87902-mock" {
+  name       = "wordpress-87902-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-87902-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-87902-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
