@@ -486,6 +486,8 @@ group "default" {
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "chatdev-mock",
+    "checkpoint-cpm-mock",
+    "checkpoint-cpmi-mock",
     "checkpoint-fw1-detect-mock",
     "checkpoint-fw1-webauth-mock",
     "checkpoint-gaia-portal-detect-mock",
@@ -8741,6 +8743,24 @@ target "chatdev-mock" {
   context    = "../docker/chatdev-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chatdev-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-cpm-mock" {
+  name       = "checkpoint-cpm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-cpm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-cpm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-cpmi-mock" {
+  name       = "checkpoint-cpmi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-cpmi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-cpmi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

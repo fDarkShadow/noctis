@@ -1855,6 +1855,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
+## checkpoint-cpm-mock
+- checkpoint/CVE-2026-93616
+
+## checkpoint-cpmi-mock
+- checkpoint/CVE-2026-16232
+
 ## checkpoint-fw1-detect-mock
 - checkpoint/checkpoint-fw1-secureremote-detect
 
@@ -8939,6 +8945,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2023-51415
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
+- wordpress-godam/CVE-2026-14282
 - wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
