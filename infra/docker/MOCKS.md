@@ -11736,6 +11736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## idurar-mock
 - idurar/CVE-2026-72600
 
+## ifm-filemanager-mock
+- ifm-filemanager/CVE-2026-32855
+
 ## ifm-o3d-mock
 - ifm-o3d/CVE-2026-121613
 
@@ -13252,6 +13255,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - linknat-vos/linknat-vos-login-sqli
 
 ## linkpi-encoder-mock
+- linkpi-encoder/CVE-2026-155911
 - linkpi-encoder/CVE-2026-155912
 
 ## linkspheric-mock
@@ -23895,6 +23899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
+
+## wp-time-capsule-mock
+- wordpress-wp-time-capsule/CVE-2026-107236
 
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
