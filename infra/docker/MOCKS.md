@@ -1606,6 +1606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boonex-dolphin-detect-mock
 - boonex-dolphin/boonex-dolphin-detect
 
+## botsharp-mock
+- botsharp/CVE-2026-108860
+
 ## brainkeeper-corp-search-xss-mock
 - brainkeeper/brainkeeper-corp-search-xss
 
@@ -11871,6 +11874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-filter-xss-mock
 - adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
+## logicaldoc-mock
+- logicaldoc/CVE-2026-109205
+
 ## logitech-media-server-cli-detect-mock
 - logitech-media-server/logitech-media-server-cli-detect
 
@@ -16042,6 +16048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planex-mock
 - planex/CVE-2017-12574
 
+## plano-mock
+- plano/CVE-2026-108863
+
 ## plantvisor-mock
 - plantvisor/CVE-2011-3487
 
@@ -18285,6 +18294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thirtybees-mock
+- thirtybees/CVE-2026-109394
+
 ## thomson-cablehome-snmp-mock
 - thomson-cablehome/thomson-cablehome-snmp-credential-disclosure
 
@@ -18735,6 +18747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
+
+## unla-mock
+- unla/CVE-2026-108865
 
 ## unraid-detect-mock
 - unraid/unraid-detect

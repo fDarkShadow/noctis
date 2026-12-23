@@ -404,6 +404,7 @@ group "default" {
     "booked-scheduler-from-xss-mock",
     "bookreview-mock",
     "boonex-dolphin-detect-mock",
+    "botsharp-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "breakcalendar-version-mock",
@@ -2011,6 +2012,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "loganalyzer-filter-xss-mock",
+    "logicaldoc-mock",
     "logitech-media-server-cli-detect-mock",
     "logitech-media-server-detect-mock",
     "logitech-slimproto-detect-mock",
@@ -2989,6 +2991,7 @@ group "default" {
     "planet-ip-camera-mock",
     "planex-csw50hd-detect-mock",
     "planex-mock",
+    "plano-mock",
     "plantvisor-mock",
     "platform-cgi-mock",
     "play-framework-mock",
@@ -3688,6 +3691,7 @@ group "default" {
     "thin-webserver-detect-mock",
     "thingino-mock",
     "thinkphp-20062-mock",
+    "thirtybees-mock",
     "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
     "threecx-phone-system-mock",
@@ -3834,6 +3838,7 @@ group "default" {
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
+    "unla-mock",
     "unraid-detect-mock",
     "unraid-mock",
     "unrealircd-mock",
@@ -8177,6 +8182,15 @@ target "boonex-dolphin-detect-mock" {
   context    = "../docker/boonex-dolphin-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/boonex-dolphin-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "botsharp-mock" {
+  name       = "botsharp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/botsharp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/botsharp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22532,6 +22546,15 @@ target "loganalyzer-filter-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logicaldoc-mock" {
+  name       = "logicaldoc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logicaldoc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logicaldoc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logitech-media-server-cli-detect-mock" {
   name       = "logitech-media-server-cli-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31277,6 +31300,15 @@ target "planex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plano-mock" {
+  name       = "plano-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plano-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plano-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "plantvisor-mock" {
   name       = "plantvisor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37492,6 +37524,15 @@ target "thinkphp-20062-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thirtybees-mock" {
+  name       = "thirtybees-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thirtybees-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thirtybees-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thomson-cablehome-snmp-mock" {
   name       = "thomson-cablehome-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38799,6 +38840,15 @@ target "unitrends-bpserverd-mock" {
   context    = "../docker/unitrends-bpserverd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
+}
+
+target "unla-mock" {
+  name       = "unla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "unraid-detect-mock" {
