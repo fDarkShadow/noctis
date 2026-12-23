@@ -4122,7 +4122,6 @@ group "default" {
     "wordpress-library-management-system-mock",
     "wordpress-lot113-mock",
     "wordpress-lot133-mock",
-    "wordpress-lot140-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
@@ -4142,6 +4141,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
+    "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
@@ -41287,15 +41287,6 @@ target "wordpress-lot133-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-lot140-mock" {
-  name       = "wordpress-lot140-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot140-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot140-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-lot57-mock" {
   name       = "wordpress-lot57-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41464,6 +41455,15 @@ target "wordpress-rb-agency-mock" {
   context    = "../docker/wordpress-rb-agency-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-readabler-dinatur-mock" {
+  name       = "wordpress-readabler-dinatur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-readabler-dinatur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-readabler-dinatur-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -19571,12 +19571,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-core/CVE-2026-66656
 - wordpress-multiparcels/CVE-2026-66655
 
-## wordpress-lot140-mock
-- wordpress-dinatur/CVE-2026-12983
-- wordpress-mp-restaurant-menu/CVE-2026-73400
-- wordpress-readabler/CVE-2026-74015
-- wordpress-simple-file-list/CVE-2026-16616
-
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
@@ -19659,6 +19653,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read
+
+## wordpress-readabler-dinatur-mock
+- wordpress-dinatur/CVE-2026-12983
+- wordpress-mp-restaurant-menu/CVE-2026-73400
+- wordpress-readabler/CVE-2026-74015
+- wordpress-simple-file-list/CVE-2026-16616
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
