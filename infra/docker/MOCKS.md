@@ -15763,6 +15763,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pandora-itsm-mock
 - pandora-itsm/CVE-2026-75789
+- pandora-itsm/CVE-2026-75790
 
 ## pandora-mock
 - pandora-fms/CVE-2014-125115
