@@ -3,6 +3,7 @@
 
 LOT_MODE  vuln     each endpoint behaves like the flawed product (digest or product computed here)
           patched  same endpoints, input rejected or login required
+          catchall serves the same author list on every address: must stay clean
           echo     catch-all server that reflects the request: must stay clean
 """
 import hashlib
@@ -40,6 +41,9 @@ class Handler(BaseHTTPRequestHandler):
         vuln = MODE == "vuln"
         if MODE == "echo":
             return self._send(200, "<p>you asked %s %s</p>" % (unquote(self.path), unquote(form)))
+        if MODE == "catchall":
+            row = {"id": "1", "author_name": "Mock User", "author_email": "user@example.invalid"}
+            return self._send(200, json.dumps([row]), "application/json")
         if path.endswith("/index.php") and q.get("option") == "com_vreview" and q.get("task") == "editReview":
             cm = parse_qs(form).get("cmId", [""])[0]
             m = re.match(r"^0 UNION SELECT MD5\((\d+)\)-- -$", cm)
