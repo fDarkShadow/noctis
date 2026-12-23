@@ -11652,6 +11652,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
+## iot-ai-lot520-mock
+- draytek/CVE-2026-113396
+- draytek/CVE-2026-113397
+- trigger-dev/CVE-2026-114087
+- vibe-trading/CVE-2026-114108
+- wavlink/CVE-2026-113802
+
 ## iot-php-mock
 - iot-php/CVE-2026-71237
 

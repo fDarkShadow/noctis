@@ -1822,6 +1822,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "iot-ai-lot520-mock",
     "iot-php-mock",
     "iot2050-mock",
     "ip-camera-chklogin-config-disclosure-mock",
@@ -21484,6 +21485,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iot-ai-lot520-mock" {
+  name       = "iot-ai-lot520-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iot-ai-lot520-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iot-ai-lot520-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
