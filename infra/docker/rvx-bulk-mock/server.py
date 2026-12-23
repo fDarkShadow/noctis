@@ -8,6 +8,9 @@ from mocklib import serve
 VULN = os.environ.get("RVX_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("RVX_VARIANT", "")
 
+PRETTY = "/wp-json/reviewx/api/v1/reviews/bulk/ten/response"
+PLAIN = "/?rest_route=/reviewx/api/v1/reviews/bulk/ten/response"
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -43,7 +46,9 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1")
         if VARIANT == "catchall":
             self._send(200, "<html>Welcome</html>")
-        elif self.path != prefix + "/?rest_route=/reviewx/api/v1/reviews/bulk/ten/response":
+        elif self.path not in (prefix + PRETTY, prefix + PLAIN):
+            self._send(404, "Not found")
+        elif self.path == prefix + PRETTY and VARIANT == "plain":
             self._send(404, "Not found")
         elif VARIANT == "readme_only" or not VULN:
             self._send(401, '{"code":"rest_forbidden","message":"Sorry, you are not allowed to do that."}', "application/json")
@@ -53,8 +58,12 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, TypeError):
                 self._send(400, '{"code":"rest_invalid_json"}', "application/json")
                 return
+            error = "Call to undefined method %s::%s()" % (cls, method)
+            if self.path == prefix + PLAIN and VARIANT != "plain":
+                # With pretty permalinks WordPress keeps rest_route among the parameters.
+                error = "Array callback must have exactly two elements"
             reply = {"status": "ERROR", "code": 0, "message": "Latest ten reviews fails",
-                     "data": {"error": "Call to undefined method %s::%s()" % (cls, method)}}
+                     "data": {"error": error}}
             self._send(200, json.dumps(reply), "application/json")
 
 

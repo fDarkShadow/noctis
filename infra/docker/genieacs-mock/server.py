@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
         elif not VULN:
             self._send(401, "Unauthorized", "text/plain", [("WWW-Authenticate", 'Basic realm="nbi"')])
         else:
-            version = "1.2.16+250101abcdef" if VARIANT == "other_version" else "1.2.13+240606fc80"
+            version = {"later": "1.2.16+250101abcdef", "older": "1.2.9+210101abcdef"}.get(VARIANT, "1.2.13+240606fc80")
             headers = [("GenieACS-Version", version)]
             if self.path.startswith("/presets/"):
                 self._send(200, "[\n\n]", "application/json", headers + [("total", "0")])
