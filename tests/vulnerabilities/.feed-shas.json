@@ -1,4 +1,8 @@
 {
+  "wordpress-restrict-content/CVE-2025-14844.yaml": "c996ee266c6de7c5cf0961e796737e4a96aa823a1ee0585a7ef43d2dcd610522",
+  "wordpress-academy/CVE-2025-15521.yaml": "3fbcb3d20ae64ce1a561400a76138e32c74a2fd2f99ec1b84d2191e5a0ca1b8b",
+  "wordpress-acf-extended/CVE-2025-14533.yaml": "775f09c9a2eab62f47cca3937736448bf4875811c52470c12da2b6f4a9d03f91",
+  "wordpress-mobile-phone-login/CVE-2025-10484.yaml": "71273b259e83304e3642f835c2091cd49f7814fbdf9bd5ef45bcc29c04b76a80",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",
