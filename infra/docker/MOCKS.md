@@ -209,6 +209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admentor-mock
 - admentor/CVE-2002-0308
 
+## admidio-82655-mock
+- admidio/CVE-2026-82655
+
 ## admidio-htaccess-mock
 - admidio/CVE-2026-34381
 
@@ -12280,6 +12283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
 
+## keep-backup-daily-75133-mock
+- wordpress-keep-backup-daily/CVE-2026-75133
+
 ## kemal-range-mock
 - kemal/CVE-2026-151760
 
@@ -13511,6 +13517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minio-mock
 - minio/CVE-2023-28432
+
+## miniorange-78074-mock
+- joomla-miniorange/CVE-2026-78074
 
 ## minishare-mock
 - minishare/CVE-2004-2271
@@ -18472,6 +18481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271
+
+## shinobi-82448-mock
+- shinobi/CVE-2026-82448
 
 ## shopplus-mock
 - shopplus/CVE-2001-0992
