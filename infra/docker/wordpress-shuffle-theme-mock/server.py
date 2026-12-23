@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shuffle theme style.css mock (CVE-2025-15637). Modes: vuln (1.8), patched (1.9), other (another theme in that folder)."""
+"""Shuffle theme style.css mock (CVE-2025-15637). Modes: vuln (1.8), patched (1.9), other (a theme of the same name by another author)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -22,9 +22,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/wp-content/themes/shuffle/style.css":
             self._send(404, "Not found")
             return
-        name = "Shuffle Child Demo" if MODE == "other" else "Shuffle"
+        author = "Someone Else" if MODE == "other" else "Edge Themes"
         version = "1.9" if MODE == "patched" else "1.8"
-        self._send(200, "/*\nTheme Name: %s\nAuthor: Edge Themes\nVersion: %s\n*/\n" % (name, version), "text/css")
+        self._send(200, "/*\nTheme Name: Shuffle\nAuthor: %s\nVersion: %s\n*/\n" % (author, version), "text/css")
 
 
 if __name__ == "__main__":
