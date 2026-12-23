@@ -2492,6 +2492,7 @@ group "default" {
     "opencart-route-lfi-mock",
     "opencast-login-mock",
     "opencatalogue-mock",
+    "openchamber-mock",
     "opencimetiere-mock",
     "opendocman-mock",
     "openemr-0991-mock",
@@ -26642,6 +26643,15 @@ target "opencatalogue-mock" {
   context    = "../docker/opencatalogue-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencatalogue-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openchamber-mock" {
+  name       = "openchamber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openchamber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openchamber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
