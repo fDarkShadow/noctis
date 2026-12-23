@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WP Time Capsule mock: vuln (1.22.29), patched (1.22.30) or other (no plugin).
 
-WPTC_VERSION overrides the announced release. Before 1.21.16 a POST holding IWP_JSON_PREFIX returns login cookies.
+WPTC_VERSION overrides the announced release. From 1.20.6 to 1.21.15 a POST holding IWP_JSON_PREFIX returns login cookies.
 WPTC_MODE=cookies answers every request with such a cookie (the control request must rule it out)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        old = tuple(int(x) for x in VERSION.split(".")) < (1, 21, 16)
+        old = (1, 20, 6) <= tuple(int(x) for x in VERSION.split(".")) < (1, 21, 16)
         if MODE == "cookies" or (MODE != "other" and old and b"IWP_JSON_PREFIX" in data):
             self._cookie()
         else:

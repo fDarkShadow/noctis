@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path
         if MODE == "catchall":
-            self._send(200, PASSWD, [("Content-Disposition", "attachment; filename=noctis.txt")])
+            self._send(200, PASSWD + '{"id":"x"}', [("Content-Disposition", "attachment; filename=noctis.txt")])
         elif path.startswith("/wxjsapi/saveYZJFile?") and MODE in ("vuln", "other", "windows"):
             if "etc/passwd" in path and MODE != "windows":
                 self._send(200, '{"id":"abc123","filepath":"x"}')
