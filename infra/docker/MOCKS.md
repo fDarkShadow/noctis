@@ -17091,6 +17091,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pandora-fms/pandora-fms-estado-agente-search-xss
 
 ## pandora-itsm-mock
+- pandora-itsm/CVE-2026-107109
+- pandora-itsm/CVE-2026-75788
 - pandora-itsm/CVE-2026-75789
 - pandora-itsm/CVE-2026-75790
 
@@ -21096,6 +21098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## user-registration-1779-mock
 - wordpress-user-registration/CVE-2026-1779
 - wordpress-user-registration/CVE-2026-25425
+
+## userpro-mock
+- userpro/CVE-2026-120523
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719

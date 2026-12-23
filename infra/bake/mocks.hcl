@@ -4410,6 +4410,7 @@ group "default" {
     "urcs-mock",
     "usc-e-shop-27539-mock",
     "user-registration-1779-mock",
+    "userpro-mock",
     "usvn-4719-mock",
     "uz801-mock",
     "v-webmail-mock",
@@ -44743,6 +44744,15 @@ target "user-registration-1779-mock" {
   context    = "../docker/user-registration-1779-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/user-registration-1779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "userpro-mock" {
+  name       = "userpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/userpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/userpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
