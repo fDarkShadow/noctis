@@ -30,6 +30,16 @@ class Handler(BaseHTTPRequestHandler):
             version = "1.4.5" if MODE == "patched" else "1.4.4"
             self._send(200, "====== Advance Product Search- Voice & Ajax Search for WooCommerce ========\n"
                             "Stable tag: %s\n" % version, "text/plain")
+        elif url.path == "/wp-admin/admin-ajax.php":
+            query = parse_qs(url.query)
+            if query.get("action", [""])[0] != "thaps_ajax_get_search_value":
+                self._send(400, "0")
+            elif MODE == "vuln" and "'/**/OR/**/7=7/**/OR/**/'a'='b" in query.get("match", [""])[0]:
+                self._send(200, '{"suggestions":[{"value":"Product","type":"heading"},{"value":"Blue Shirt","id":11,'
+                                '"url":"http:\\/\\/shop\\/product\\/blue-shirt\\/","type":"product"}]}', "application/json")
+            else:
+                self._send(200, '{"suggestions":[{"value":"Product","type":"heading"},'
+                                '{"value":"No Result Found","type":"no-result"}]}', "application/json")
         elif url.path == "/" and "rest_route" in parse_qs(url.query):
             term = parse_qs(url.query).get("search", [""])[0]
             if MODE == "norest":
