@@ -1877,6 +1877,7 @@ group "default" {
     "joomla-teams-mock",
     "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
+    "joomla-virtuemart-mock",
     "joomla-weblinks-mock",
     "joomla-xball-mock",
     "joomla-xmap-mock",
@@ -2659,6 +2660,7 @@ group "default" {
     "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
@@ -21474,6 +21476,15 @@ target "joomla-timereturns-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-virtuemart-mock" {
+  name       = "joomla-virtuemart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-virtuemart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-virtuemart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-weblinks-mock" {
   name       = "joomla-weblinks-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28448,6 +28459,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openimis-mock" {
+  name       = "openimis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openimis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openimis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

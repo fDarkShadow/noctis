@@ -11556,6 +11556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-virtuemart-mock
+- joomla-virtuemart/CVE-2026-133335
+
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
 
@@ -15127,6 +15130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openimis-mock
+- openimis/CVE-2026-82489
 
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
@@ -20574,6 +20580,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-udraw-mock
 - wordpress-udraw/CVE-2026-128853
+- wordpress-udraw/CVE-2026-128857
+- wordpress-udraw/CVE-2026-128857-upload
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
