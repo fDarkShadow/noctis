@@ -45,7 +45,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path != prefix + "/":
             return self._send(404, "Not found")
         if query.get("rest_route") == ["/wp/v2/pages"]:
-            links = [] if MODE == "noform" else [{"link": f"http://wp.example{prefix}/?page_id=6"}]
+            # The wizard page holds [submit_tickets]; a search for another term does not find it.
+            links = [] if MODE == "noform" or query.get("search") != ["submit_tickets"] else [{"link": f"http://wp.example{prefix}/?page_id=6"}]
             return self._send(200, json.dumps(links, separators=(",", ":")).replace("/", "\\/"), "application/json")
         if query.get("page_id") == ["6"] and MODE != "noform":
             return self._send(200, FORM)

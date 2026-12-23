@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Mock of Joomla with Convert Forms (CVE-2026-65758). Replies follow a Joomla 5.2 lab.
 
+nonsef is 5.2.2 with SEF URLs off (menu link index.php?option=com_convertforms&view=form).
+
 CF_MODE: vuln (5.2.2), patched (5.2.3), nopage (5.2.2 without a form page), subdir (5.2.2 under
 /joomla), joomla3 (4.4.16, fixed branch, no form page), public (5.2.3 with a submissions menu item
 that is public by choice), echo (catch-all)."""
@@ -39,8 +41,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, LIST)
         if url.path == PREFIX + "/administrator/components/com_convertforms/convertforms.xml":
             return self._send(200, MANIFEST, "application/xml")
+        if MODE == "nonsef" and url.path == "/index.php":
+            if query.get("option") != ["com_convertforms"]:
+                return self._send(404, "Not found")
+            return self._send(200, LIST if query.get("view") == ["submissions"] else FORM)
         if url.path == "/":
             links = [] if MODE in ("nopage", "joomla3") else [PREFIX + "/index.php/contact-us?id=1"]
+            if MODE == "nonsef":
+                links = ["/index.php?option=com_convertforms&amp;view=form&amp;id=1"]
             if MODE == "public":
                 links = [PREFIX + "/index.php/entries"]
             anchors = "".join(f'<a href="{link}">page</a>' for link in links)
