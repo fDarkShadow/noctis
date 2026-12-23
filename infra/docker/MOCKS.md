@@ -11596,6 +11596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loxone-detect-mock
 - loxone/loxone-miniserver-detect
 
+## loytec-lweb802-mock
+- loytec-lweb802/CVE-2026-55729
+
 ## lucee-http-detect-mock
 - lucee/lucee-http-detect
 
@@ -12057,6 +12060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
+
+## microweber-mock
+- microweber/CVE-2026-65694
 
 ## midi-synth-mock
 - wordpress-midi-synth/CVE-2026-1306
@@ -14437,6 +14443,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openpro-mock
 - openpro/CVE-2008-7087
+
+## openremote-mock
+- openremote/CVE-2026-66013
+- openremote/CVE-2026-66013-active
 
 ## opensis-mock
 - opensis/CVE-2014-8366
@@ -19324,6 +19334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
+
+## wordpress-software-issue-manager-mock
+- wordpress-software-issue-manager/CVE-2026-12877
 
 ## wordpress-spider-calendar-xss-mock
 - wordpress-spider-calendar/wordpress-spider-calendar-date-xss
