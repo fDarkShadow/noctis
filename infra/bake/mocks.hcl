@@ -1135,6 +1135,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
+    "fastchat-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
@@ -2318,6 +2319,7 @@ group "default" {
     "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
+    "nango-runner-mock",
     "nanocms-pagesdata-mock",
     "napster-detect-mock",
     "narcissus-mock",
@@ -2989,6 +2991,7 @@ group "default" {
     "postgresql-weak-password-mock",
     "postiz-19264-mock",
     "power-phlogger-mock",
+    "powerjob-mock",
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
@@ -3526,6 +3529,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
+    "surya-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -3612,6 +3616,7 @@ group "default" {
     "teltonika-router-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
+    "ten-framework-mock",
     "tenable-nessus-detect-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
@@ -14634,6 +14639,15 @@ target "fastcgi-echo-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fastchat-mock" {
+  name       = "fastchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "favicon-fingerprint-mock" {
   name       = "favicon-fingerprint-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25196,6 +25210,15 @@ target "nameko-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nango-runner-mock" {
+  name       = "nango-runner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nango-runner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nango-runner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nanocms-pagesdata-mock" {
   name       = "nanocms-pagesdata-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31190,6 +31213,15 @@ target "power-phlogger-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "powerjob-mock" {
+  name       = "powerjob-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powerjob-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powerjob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "powerportal-mock" {
   name       = "powerportal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35965,6 +35997,15 @@ target "surgemail-web-interface-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surya-mock" {
+  name       = "surya-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surya-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surya-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "suse-sdbsearch-mock" {
   name       = "suse-sdbsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36727,6 +36768,15 @@ target "tembria-3684-mock" {
   context    = "../docker/tembria-3684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tembria-3684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ten-framework-mock" {
+  name       = "ten-framework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ten-framework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ten-framework-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
