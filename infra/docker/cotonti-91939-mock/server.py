@@ -2,6 +2,7 @@
 """Mock Cotonti 1.0.0 comments widget (CVE-2026-91939).
 
 vuln: a serialized Closure in ci breaks the request, as unserialize() does. patched: allowed_classes=false.
+production: vulnerable with display_errors off, the error is a 503.
 other: a page that fails on any long ci value.
 """
 import base64
@@ -40,8 +41,10 @@ class Handler(BaseHTTPRequestHandler):
             ci = base64.b64decode(q.get("ci", [""])[0])
         except ValueError:
             ci = b""
-        breaks = (MODE == "vuln" and b'O:7:"Closure"' in ci) or (MODE == "other" and len(ci) > 0)
+        breaks = (MODE in ("vuln", "production") and b'O:7:"Closure"' in ci) or (MODE == "other" and len(ci) > 0)
         if breaks:
+            if MODE == "production":
+                return self._send(503, "<h2>503 Service Unavailable</h2>")
             return self._send(500, "<h2>500 Internal Server Error</h2>")
         self._send(200, '<div id="comments-block" class="block comments-block"><div class="warning">No comments yet</div></div>')
 

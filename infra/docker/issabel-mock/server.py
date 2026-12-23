@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mock Issabel /pbxapi (CVE-2026-89026).
 
-vuln: accepts tokens signed with the key hard-coded in index.php. patched: per-installation key.
+vuln: accepts tokens signed with the key hard-coded in index.php. package: key set by an official RPM.
+patched: per-installation key.
 other: an API that accepts any bearer token.
 """
 import base64
@@ -32,7 +33,9 @@ class Handler(BaseHTTPRequestHandler):
     def _body(self):
         return self.rfile.read(int(self.headers.get("Content-Length") or 0))
 
-    KEY = b"da893kasdfam43k29akdkfaFFlsdfhj23rasdf" if MODE != "patched" else os.urandom(48)
+    KEY = {"vuln": b"da893kasdfam43k29akdkfaFFlsdfhj23rasdf",
+           # value written by the %post script of issabel-framework 5.0.0-3
+           "package": b"ZmYyMDJkYzVhYWZjMjI4MDliOGU0ZTZkNGU3MDVjMzQ1OWYwMTJkNWI3NjQwZjVh"}.get(MODE) or os.urandom(48)
 
     def _valid(self):
         token = self.headers.get("Authorization", "").partition(" ")[2]
