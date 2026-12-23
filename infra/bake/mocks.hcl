@@ -504,6 +504,7 @@ group "default" {
     "canon-mf-access-bypass-mock",
     "canon-printer-http-detect-mock",
     "capgo-mock",
+    "capgo-rescind-mock",
     "care-everywhere-gateway-mock",
     "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
@@ -1505,6 +1506,7 @@ group "default" {
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
+    "hfs-session-61500-mock",
     "hidden-www-server-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
@@ -3266,6 +3268,7 @@ group "default" {
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "praisonai-bridge-mock",
+    "praisonai-call-mock",
     "praisonai-mock",
     "prefect-mock",
     "premmerce-wishlist-mock",
@@ -4705,7 +4708,9 @@ group "default" {
     "wp-lot250-mock",
     "wp-lot287-mock",
     "wp-lot367-2026-mock",
+    "wp-lot377-mock",
     "wp-lot380-2026-mock",
+    "wp-lot390-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -9466,6 +9471,15 @@ target "capgo-mock" {
   context    = "../docker/capgo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/capgo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "capgo-rescind-mock" {
+  name       = "capgo-rescind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/capgo-rescind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/capgo-rescind-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18412,6 +18426,15 @@ target "hfs-mock" {
   context    = "../docker/hfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hfs-session-61500-mock" {
+  name       = "hfs-session-61500-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hfs-session-61500-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hfs-session-61500-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34145,6 +34168,15 @@ target "praisonai-bridge-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "praisonai-call-mock" {
+  name       = "praisonai-call-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-call-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-call-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "praisonai-mock" {
   name       = "praisonai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47014,12 +47046,30 @@ target "wp-lot367-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot377-mock" {
+  name       = "wp-lot377-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot377-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot377-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot380-2026-mock" {
   name       = "wp-lot380-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wp-lot380-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot380-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot390-mock" {
+  name       = "wp-lot390-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot390-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot390-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

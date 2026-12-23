@@ -1948,6 +1948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - capgo/CVE-2026-56253
 - capgo/CVE-2026-56323
 
+## capgo-rescind-mock
+- capgo/CVE-2026-56339
+
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
@@ -5219,6 +5222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
 - hfs/CVE-2026-97359
+
+## hfs-session-61500-mock
+- hfs/CVE-2026-61500
 
 ## hidden-www-server-mock
 - general/hidden-www-server
@@ -15181,6 +15187,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - newscoop/CVE-2012-1935
 
 ## newsletters-lite-3018-mock
+- wordpress-newsletters-lite/CVE-2026-12583
 - wordpress-newsletters-lite/CVE-2026-3018
 
 ## newsportal-post-xss-mock
@@ -17165,6 +17172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## praisonai-bridge-mock
 - praisonai/CVE-2026-40289
 
+## praisonai-call-mock
+- praisonai/CVE-2026-61435
+
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
@@ -18115,6 +18125,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
+- servicenow/CVE-2026-6875
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
@@ -21934,12 +21945,26 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-object-cache-4-everyone/CVE-2026-54834
 - wordpress-quick-adsense-reloaded/CVE-2026-54824
 
+## wp-lot377-mock
+- wordpress-bookingpress/CVE-2026-12378
+- wordpress-eventer/CVE-2026-9700
+- wordpress-learn-manager/CVE-2026-12153
+- wordpress-my-calendar/CVE-2026-6854
+- wordpress-tainacan/CVE-2026-6230
+
 ## wp-lot380-2026-mock
 - idirect/CVE-2026-38059
 - wordpress-escortwp/CVE-2026-12685
 - wordpress-salon-booking/CVE-2026-15070
 - wordpress-super-forms/CVE-2026-14894
 - wordpress-ultimate-member/CVE-2026-15290
+
+## wp-lot390-mock
+- wordpress-miniorange-discord-integration/CVE-2026-59545
+- wordpress-thrive-quiz-builder/CVE-2026-59544
+- wordpress-woo-paypal-gateway/CVE-2026-59547
+- wordpress-wpdm-premium-packages/CVE-2026-61943
+- wordpress-ziina/CVE-2026-59554
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
