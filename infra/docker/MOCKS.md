@@ -11664,6 +11664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## lightllm-embed-cache-mock
+- lightllm/CVE-2026-103041
+
 ## lightllm-mock
 - lightllm/CVE-2026-26220
 - lightllm/CVE-2026-90919
@@ -19903,6 +19906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
 
+## wordpress-product-designer-mock
+- wordpress-product-designer-app/CVE-2026-75098
+
 ## wordpress-rapisafe-recaptcha-mock
 - wordpress-gdpr-compliant-recaptcha/CVE-2026-16145
 - wordpress-rapisafe-multi-file-cf7/CVE-2026-14484
@@ -19997,6 +20003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-xili-language-lang-xss-mock
 - wordpress-xili-language/wordpress-xili-language-lang-xss
+
+## wordpress-zella-theme-mock
+- wordpress-zella-theme/CVE-2026-75873
 
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
