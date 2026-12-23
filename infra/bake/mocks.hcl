@@ -86,6 +86,7 @@ group "default" {
     "afs-callback-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
+    "agenticseek-mock",
     "agora-mock",
     "ai-goofish-monitor-mock",
     "aihs-mock",
@@ -390,6 +391,7 @@ group "default" {
     "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
+    "bold-reports-mock",
     "boltwire-2651-mock",
     "bonita-bpm-detect-mock",
     "bonita-mock",
@@ -780,6 +782,7 @@ group "default" {
     "dd-wrt-mock",
     "deepcode-mock",
     "deepofix-mock",
+    "deepwiki-mock",
     "deepwiki-open-mock",
     "delegate-mock",
     "dell-avamar-detection-mock",
@@ -3005,6 +3008,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "prosolution-wp-client-19053-mock",
     "prosolution-wp-client-mock",
     "prowiki-id-xss-mock",
     "proxmox-ve-http-detect-mock",
@@ -4074,6 +4078,7 @@ group "default" {
     "wordpress-booking-system-eventslist-xss-mock",
     "wordpress-bookly-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
+    "wordpress-cargo-events-2026-mock",
     "wordpress-cf7-salesforce-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
@@ -4106,6 +4111,7 @@ group "default" {
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
     "wordpress-lot113-mock",
+    "wordpress-lot133-mock",
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
@@ -4183,6 +4189,7 @@ group "default" {
     "wp-custom-pages-mock",
     "wp-db-backup-4029-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
+    "wp-directory-kit-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
     "wp-duplicator-17207-mock",
@@ -4225,6 +4232,7 @@ group "default" {
     "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
     "wp-lot114-2026-mock",
+    "wp-lot138-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -5216,6 +5224,15 @@ target "agentflow-mock" {
   context    = "../docker/agentflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agentflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agenticseek-mock" {
+  name       = "agenticseek-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agenticseek-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agenticseek-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7933,6 +7950,15 @@ target "bofra-mock" {
   context    = "../docker/bofra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bofra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bold-reports-mock" {
+  name       = "bold-reports-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bold-reports-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bold-reports-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11422,6 +11448,15 @@ target "deepofix-mock" {
   context    = "../docker/deepofix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deepofix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deepwiki-mock" {
+  name       = "deepwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31286,6 +31321,15 @@ target "proquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "prosolution-wp-client-19053-mock" {
+  name       = "prosolution-wp-client-19053-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prosolution-wp-client-19053-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prosolution-wp-client-19053-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prosolution-wp-client-mock" {
   name       = "prosolution-wp-client-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40831,6 +40875,15 @@ target "wordpress-buddystream-sharebox-content-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-cargo-events-2026-mock" {
+  name       = "wordpress-cargo-events-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cargo-events-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cargo-events-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-cf7-salesforce-mock" {
   name       = "wordpress-cf7-salesforce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41116,6 +41169,15 @@ target "wordpress-lot113-mock" {
   context    = "../docker/wordpress-lot113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot133-mock" {
+  name       = "wordpress-lot133-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot133-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot133-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41812,6 +41874,15 @@ target "wp-dhtmlxspreadsheet-page-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-directory-kit-mock" {
+  name       = "wp-directory-kit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-directory-kit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-directory-kit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-download-shortcode-mock" {
   name       = "wp-download-shortcode-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42187,6 +42258,15 @@ target "wp-lot114-2026-mock" {
   context    = "../docker/wp-lot114-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-lot114-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-lot138-mock" {
+  name       = "wp-lot138-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot138-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot138-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
