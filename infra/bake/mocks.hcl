@@ -898,6 +898,7 @@ group "default" {
     "deepcode-mock",
     "deepofix-mock",
     "deepseek-harness-mock",
+    "deeptutor-mock",
     "deepwiki-mock",
     "deepwiki-open-mock",
     "delegate-mock",
@@ -13204,6 +13205,15 @@ target "deepseek-harness-mock" {
   context    = "../docker/deepseek-harness-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deepseek-harness-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deeptutor-mock" {
+  name       = "deeptutor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deeptutor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deeptutor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
