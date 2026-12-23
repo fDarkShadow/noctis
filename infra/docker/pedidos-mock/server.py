@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("PEDIDOS_MODE", "patched")
+PREFIX = os.environ.get("PEDIDOS_PREFIX", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -28,6 +29,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
+        if PREFIX:
+            if not self.path.startswith(PREFIX + "/"):
+                return self._send(404, "Not Found")
+            self.path = self.path[len(PREFIX):]
         url = urlsplit(self.path)
         if MODE == "other":
             return self._send(200, unquote(self.path))

@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("BITZOOM_MODE", "patched")
+PREFIX = os.environ.get("BITZOOM_PREFIX", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -28,6 +29,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self):
+        if PREFIX:
+            if not self.path.startswith(PREFIX + "/"):
+                return self._send(404, "Not Found")
+            self.path = self.path[len(PREFIX):]
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace")
         if MODE == "other":
             return self._send(200, unquote(raw))
