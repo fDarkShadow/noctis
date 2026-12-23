@@ -13957,6 +13957,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - news-website-script/CVE-2019-25668
 - resourcespace/CVE-2019-25662
 
+## lot704-sqli-mock
+- aiopmsd/CVE-2018-25420
+- tickets-cad/CVE-2018-25398
+- tickets-cad/CVE-2018-25402
+- tickets-cad/CVE-2018-25404
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
