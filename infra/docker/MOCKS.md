@@ -5033,6 +5033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
 
+## freerdp-input-mock
+- freerdp/CVE-2026-137457
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
@@ -9730,6 +9733,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - traefik/CVE-2026-114640
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
+- traefik/CVE-2026-137480
 - traefik/CVE-2026-40912
 - traefik/CVE-2026-54762
 - typo3-html5videoplayer-powermail/CVE-2026-77138
@@ -10196,6 +10200,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-geo-my-wp/CVE-2026-85200
+- wordpress-geodirectory/CVE-2026-136488
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
@@ -10426,6 +10431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2026-1239
 - wordpress-ninja-forms/CVE-2026-2268
 - wordpress-ninja-forms/CVE-2026-91827
+- wordpress-ninja-tables/CVE-2026-124211
 - wordpress-nitropack/CVE-2023-52121
 - wordpress-ocean-extra/CVE-2019-16250
 - wordpress-ocean-extra/CVE-2021-25104

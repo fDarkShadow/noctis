@@ -1423,6 +1423,7 @@ group "default" {
     "freepbx-recordings-mock",
     "freepbx-ucp-mock",
     "freephpblogsoftware-mock",
+    "freerdp-input-mock",
     "freeswitch-19911-mock",
     "freeswitch-event-socket-detect-mock",
     "freeswitch-http-detect-mock",
@@ -18070,6 +18071,15 @@ target "freephpblogsoftware-mock" {
   context    = "../docker/freephpblogsoftware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freephpblogsoftware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freerdp-input-mock" {
+  name       = "freerdp-input-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freerdp-input-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freerdp-input-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
