@@ -21740,6 +21740,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photostack-gallery/CVE-2026-2024
 - wpnakama/CVE-2026-2495
 
+## wp-lot377-mock
+- wordpress-bookingpress/CVE-2026-12378
+- wordpress-eventer/CVE-2026-9700
+- wordpress-learn-manager/CVE-2026-12153
+- wordpress-my-calendar/CVE-2026-6854
+- wordpress-tainacan/CVE-2026-6230
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
