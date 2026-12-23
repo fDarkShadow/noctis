@@ -273,6 +273,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-mock
 - agora/CVE-2001-1199
 
+## agora-project-mock
+- agora-project/CVE-2026-63146
+- agora-project/CVE-2026-63163
+
 ## ai-goofish-monitor-mock
 - ai-goofish-monitor/CVE-2026-10044
 
@@ -16610,6 +16614,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risearch-mock
 - risearch/CVE-2004-2061
 
+## risesoft-filemanager-mock
+- risesoft-digital-infrastructure/CVE-2026-110115
+- risesoft-digital-infrastructure/CVE-2026-110116
+
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
 
@@ -20709,6 +20717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-myheader-xss-mock
 - xoops/xoops-mylinks-myheader-url-xss
+
+## xoscar-mock
+- xoscar/CVE-2026-49950
 
 ## xot-detect-mock
 - xot/xot-detect
