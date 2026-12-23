@@ -11211,6 +11211,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ivanti-epmm-mock
 - ivanti-epmm/CVE-2023-35082
+- ivanti-epmm/CVE-2026-5788
 
 ## ivanti-ics-0282-mock
 - ivanti-ics/CVE-2025-0282
@@ -12780,7 +12781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - marmite/CVE-2026-102810
 
 ## masa-cms-mock
+- masa-cms/CVE-2026-40329
 - masa-cms/CVE-2026-40330
+- masa-cms/CVE-2026-40331
 
 ## master-ip-camera-detect-mock
 - master-ip-camera/master-ip-camera-detect
@@ -14964,6 +14967,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nginx-ui-mock
 - nginx-ui/CVE-2026-27944
+
+## nginx-ui-setup-mock
+- nginx-ui/CVE-2026-42221
+- nginx-ui/CVE-2026-42238
 
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
@@ -17519,6 +17526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## salescart-login-mock
 - salescart/salescart-login-sqli
+
+## salon-booking-mock
+- wordpress-salon-booking/CVE-2026-6320
 
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
@@ -20940,8 +20950,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pods/CVE-2026-19598
 
 ## wordpress-premium-2026-mock
+- wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-golo-framework/CVE-2026-28150
+- wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
@@ -21285,6 +21297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173
+
+## wp-geo-mashup-4062-mock
+- wordpress-geo-mashup/CVE-2026-4062
 
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692

@@ -2592,6 +2592,7 @@ group "default" {
     "nginx-error-page-mock",
     "nginx-http-detect-mock",
     "nginx-ui-mock",
+    "nginx-ui-setup-mock",
     "nginxpulse-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
@@ -3406,6 +3407,7 @@ group "default" {
     "sahana-xml-mock",
     "saleor-mock",
     "salescart-login-mock",
+    "salon-booking-mock",
     "saltstack-16846-mock",
     "samba-swat-detect-mock",
     "sambar-default-accounts-mock",
@@ -4559,6 +4561,7 @@ group "default" {
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
+    "wp-geo-mashup-4062-mock",
     "wp-google-maps-10692-mock",
     "wp-hash-form-mock",
     "wp-hide-my-wp-lite-mock",
@@ -27996,6 +27999,15 @@ target "nginx-ui-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginx-ui-setup-mock" {
+  name       = "nginx-ui-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-ui-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-ui-setup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nginxpulse-mock" {
   name       = "nginxpulse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35258,6 +35270,15 @@ target "salescart-login-mock" {
   context    = "../docker/salescart-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/salescart-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "salon-booking-mock" {
+  name       = "salon-booking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/salon-booking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/salon-booking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45580,6 +45601,15 @@ target "wp-gde-mock" {
   context    = "../docker/wp-gde-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-gde-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-geo-mashup-4062-mock" {
+  name       = "wp-geo-mashup-4062-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-geo-mashup-4062-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-geo-mashup-4062-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
