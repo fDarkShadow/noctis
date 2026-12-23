@@ -720,6 +720,7 @@ group "default" {
     "contec-smart-home-mock",
     "contenido-9433-mock",
     "copilot-mock",
+    "coppermine-3013-mock",
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
@@ -3211,6 +3212,7 @@ group "default" {
     "prochatrooms-mock",
     "proconos-detect-mock",
     "prodigy-commerce-mock",
+    "product-table-search-sqli-mock",
     "production-ssm-mock",
     "profilepress-66047-mock",
     "proftpd-backdoor-mock",
@@ -11268,6 +11270,15 @@ target "copilot-mock" {
   context    = "../docker/copilot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/copilot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coppermine-3013-mock" {
+  name       = "coppermine-3013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coppermine-3013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coppermine-3013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33517,6 +33528,15 @@ target "prodigy-commerce-mock" {
   context    = "../docker/prodigy-commerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prodigy-commerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "product-table-search-sqli-mock" {
+  name       = "product-table-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/product-table-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/product-table-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
