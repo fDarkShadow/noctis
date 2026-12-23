@@ -6292,12 +6292,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-wp-stats-manager/CVE-2026-96267
+- wordpress-wpml/CVE-2026-76877
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
@@ -12149,6 +12151,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - j2store/CVE-2026-81567
 - pepperl-fuchs-io-link-master/CVE-2026-27546
 - wordpress-ni-woocommerce-sales-report/CVE-2026-78472
+
+## lot234-2026-mock
+- bird-lg-go/CVE-2026-63644
+- craftcms/CVE-2026-115934
+- kubero/CVE-2026-125370
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
