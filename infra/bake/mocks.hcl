@@ -162,6 +162,7 @@ group "default" {
     "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
@@ -368,6 +369,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-ip-camera-detect-mock",
     "beward-mock",
+    "beyondtrust-2026-mock",
     "beyondtrust-mock",
     "bgp-service-mock",
     "bifrost-mock",
@@ -4526,6 +4528,7 @@ group "default" {
     "wp-hide-my-wp-lite-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
+    "wp-image-viewer-mock",
     "wp-import-csv-mock",
     "wp-instant-appointment-mock",
     "wp-instasqueeze-9176-mock",
@@ -6247,6 +6250,15 @@ target "anti-web-mock" {
   context    = "../docker/anti-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anti-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-answer-2026-mock" {
+  name       = "apache-answer-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-answer-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-answer-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8086,6 +8098,15 @@ target "beward-mock" {
   context    = "../docker/beward-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beyondtrust-2026-mock" {
+  name       = "beyondtrust-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beyondtrust-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beyondtrust-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45241,6 +45262,15 @@ target "wp-html5avmanager-upload-mock" {
   context    = "../docker/wp-html5avmanager-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-html5avmanager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-image-viewer-mock" {
+  name       = "wp-image-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-image-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-image-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

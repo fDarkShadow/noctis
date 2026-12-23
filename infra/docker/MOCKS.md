@@ -501,6 +501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
 
+## apache-answer-2026-mock
+- apache-answer/CVE-2026-24735
+
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
 - apache-archiva/CVE-2011-1077
@@ -1517,6 +1520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## beward-mock
 - beward/CVE-2025-34042
+
+## beyondtrust-2026-mock
+- beyondtrust/CVE-2026-1731
 
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
@@ -4630,6 +4636,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fusion-sbx/CVE-2005-1596
 
 ## fuxa-mock
+- fuxa/CVE-2026-25752
 - fuxa/CVE-2026-25893
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
@@ -12515,6 +12522,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
+- magicinfo/CVE-2026-25201
 
 ## magmi-download-file-mock
 - magmi/magmi-download-file-local-file-disclosure
@@ -21159,6 +21167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
+
+## wp-image-viewer-mock
+- wordpress-image-viewer/CVE-2026-1294
 
 ## wp-import-csv-mock
 - wordpress-import-csv/wordpress-import-csv-fichier-traversal
