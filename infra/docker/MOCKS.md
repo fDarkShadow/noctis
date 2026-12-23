@@ -4183,6 +4183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flex-io-0647-mock
 - rockwell-flex-io/CVE-2026-0647
 
+## flexnet-lmadmin-mock
+- flexnet-lmadmin/CVE-2026-19572
+
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
@@ -11271,6 +11274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
 
+## joomla-simplemembership-mock
+- joomla-simplemembership/CVE-2026-102782
+
 ## joomla-simplephotogallery-mock
 - joomla/joomla-simplephotogallery-uploadfile-exposure
 
@@ -11807,6 +11813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lm-starmail-mock
 - lm-starmail/CVE-2009-4992
 - lm-starmail/CVE-2009-4993
+
+## lmcache-mock
+- lmcache/CVE-2026-107204
 
 ## lmtp-detect-mock
 - general/lmtp-detect

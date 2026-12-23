@@ -1193,6 +1193,7 @@ group "default" {
     "flatchat-mock",
     "flatpress-xss-mock",
     "flex-io-0647-mock",
+    "flexnet-lmadmin-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
@@ -1819,6 +1820,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-shadowbox-mock",
     "joomla-simple-photo-gallery-mock",
+    "joomla-simplemembership-mock",
     "joomla-simplephotogallery-mock",
     "joomla-smartformer-mock",
     "joomla-sourcerer-mock",
@@ -1994,6 +1996,7 @@ group "default" {
     "livezilla-7033-mock",
     "livezilla-mock",
     "lm-starmail-mock",
+    "lmcache-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
@@ -15214,6 +15217,15 @@ target "flex-io-0647-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flexnet-lmadmin-mock" {
+  name       = "flexnet-lmadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flexnet-lmadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flexnet-lmadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "flexwatch-mock" {
   name       = "flexwatch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20806,6 +20818,15 @@ target "joomla-simple-photo-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-simplemembership-mock" {
+  name       = "joomla-simplemembership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-simplemembership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-simplemembership-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-simplephotogallery-mock" {
   name       = "joomla-simplephotogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22362,6 +22383,15 @@ target "lm-starmail-mock" {
   context    = "../docker/lm-starmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lm-starmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lmcache-mock" {
+  name       = "lmcache-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmcache-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmcache-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
