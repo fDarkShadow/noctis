@@ -835,6 +835,7 @@ group "default" {
     "dlguard-5115-mock",
     "dlink-dap-detection-mock",
     "dlink-dap1320-mock",
+    "dlink-dap1360-mock",
     "dlink-dap1522-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
@@ -3279,6 +3280,7 @@ group "default" {
     "sgdynamo-mock",
     "sglang-14890-mock",
     "sglang-15969-mock",
+    "sglang-diffusion-mock",
     "sglang-mock",
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
@@ -3404,6 +3406,7 @@ group "default" {
     "solarwinds-fsm-detect-mock",
     "solarwinds-fsm-mock",
     "solarwinds-lem-web-detect-mock",
+    "solarwinds-observability-mock",
     "solarwinds-orion-npm-mock",
     "solarwinds-srm-mock",
     "solarwinds-storage-manager-sqli-mock",
@@ -3850,6 +3853,7 @@ group "default" {
     "viewvc-mock",
     "vigorconnect-mock",
     "viralator-mock",
+    "virtualizor-mock",
     "visa-acceptance-mock",
     "visual-synapse-mock",
     "visualware-2043-mock",
@@ -11959,6 +11963,15 @@ target "dlink-dap1320-mock" {
   context    = "../docker/dlink-dap1320-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dap1320-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dap1360-mock" {
+  name       = "dlink-dap1360-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap1360-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap1360-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33767,6 +33780,15 @@ target "sglang-15969-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sglang-diffusion-mock" {
+  name       = "sglang-diffusion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglang-diffusion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglang-diffusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sglang-mock" {
   name       = "sglang-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34877,6 +34899,15 @@ target "solarwinds-lem-web-detect-mock" {
   context    = "../docker/solarwinds-lem-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-lem-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-observability-mock" {
+  name       = "solarwinds-observability-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-observability-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-observability-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38866,6 +38897,15 @@ target "viralator-mock" {
   context    = "../docker/viralator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viralator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "virtualizor-mock" {
+  name       = "virtualizor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/virtualizor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/virtualizor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
