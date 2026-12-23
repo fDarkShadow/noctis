@@ -37,7 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found")
         # "patched" refuses a remote client; "patched-open" mimics a scanner on a private
         # network, which the fixed release still lets bootstrap.
-        if MODE in ("patched", "password"):
+        # "vuln-refused": an old release whose enrollment is blocked (backport, proxy rule).
+        if MODE in ("patched", "password", "vuln-refused"):
             return self._send(401, '{"error":"Authentication required"}', "application/json")
         self._send(200, json.dumps({"ok": True, "publicKey": {"challenge": "bm9jdGlz", "rp": {"name": "Hermes WebUI"}}}), "application/json")
 
