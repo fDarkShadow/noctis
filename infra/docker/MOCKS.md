@@ -976,6 +976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
+## axxon-one-mock
+- axxon-one/CVE-2026-121022
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -3855,6 +3858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventlog-16900-mock
+- manageengine/CVE-2026-16900
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -4010,6 +4016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
+
+## fabric-composer-mock
+- aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-76571
@@ -4682,6 +4691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
+
+## gpustack-102895-mock
+- gpustack/CVE-2026-102895
 
 ## gpustack-mock
 - gpustack/CVE-2026-58658
