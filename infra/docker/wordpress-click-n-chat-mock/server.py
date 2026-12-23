@@ -18,7 +18,7 @@ WIDGET = os.environ.get("CNC_WIDGET", "1") == "1"
 SLOW = float(os.environ.get("CNC_SLOW", "0"))
 OTHER = os.environ.get("CNC_OTHER", "0") == "1"
 NONCE = "3f9a1c0b7d"
-VERSION = "1.1.2" if VULN else "1.1.3"
+VERSION = os.environ.get("CNC_VERSION", "1.1.2" if VULN else "1.1.3")
 README = ("=== Click n Chat (Chat Widget Integration) ===\nContributors: flag92\nStable tag: %s\n\n"
           "== Changelog ==\n\n= %s =\n* Maintenance release.\n" % (VERSION, VERSION))
 
