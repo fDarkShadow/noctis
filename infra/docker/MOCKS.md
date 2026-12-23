@@ -5332,6 +5332,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## graphite-mock
 - graphite/CVE-2013-5093
 
+## grav-109325-mock
+- grav/CVE-2026-109325
+
+## grav-109326-mock
+- grav/CVE-2026-109326
+
 ## grav-form-mock
 - grav/CVE-2026-42845
 
@@ -16984,6 +16990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
+## ph7builder-mock
+- ph7builder/CVE-2026-108905
+
 ## phd-help-desk-mock
 - phd-help-desk/phd-help-desk-login-sqli
 
@@ -19604,6 +19613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sqlqhit-mock
 - sqlqhit/CVE-2001-0986
+
+## squash-mock
+- squash/CVE-2026-109391
 
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710
