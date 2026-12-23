@@ -23218,6 +23218,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
 
+## wp-moxa-lot560-mock
+- moxa-eds/CVE-2026-130493
+- wordpress-rtmedia/CVE-2026-128102
+
 ## wp-newfold-mock
 - wordpress-newfold/CVE-2026-80099
 
