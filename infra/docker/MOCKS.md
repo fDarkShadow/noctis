@@ -670,6 +670,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 
+## apisix-2026-mock
+- apisix/CVE-2026-124679
+- apisix/CVE-2026-124680
+
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
@@ -2164,6 +2168,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chatdev-mock
 - chatdev/CVE-2026-58166
+
+## chatterbug-125055-mock
+- wordpress-chatterbug-forms/CVE-2026-125055
+- wordpress-chatterbug-forms/CVE-2026-125055-upload-probe
 
 ## chatwiki-mock
 - chatwiki/CVE-2026-124027
@@ -4873,6 +4881,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2026-126160
 - fortimail/CVE-2026-126162
 - fortimail/CVE-2026-126163
+- fortimail/CVE-2026-126164
 
 ## fortimanager-mock
 - fortimanager/CVE-2024-47575
@@ -16512,6 +16521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
 
+## openmage-custom-options-mock
+- openmage/CVE-2026-128046
+
 ## openmairie-openannuaire-mock
 - openmairie-openannuaire/CVE-2010-1920
 - openmairie-openannuaire/CVE-2010-1921
@@ -19910,6 +19922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
+
+## streamit-plugin-mock
+- wordpress-streamit/CVE-2026-126119
 
 ## streamit-theme-mock
 - wordpress-streamit/CVE-2026-13423
