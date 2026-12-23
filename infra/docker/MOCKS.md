@@ -1723,6 +1723,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bscw/CVE-2014-2301
 
 ## budibase-mock
+- budibase/CVE-2026-137497
+- budibase/CVE-2026-137499
 - budibase/CVE-2026-35216
 - budibase/CVE-2026-72851
 
@@ -4811,6 +4813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
+
+## gpac-mock
+- gpac/CVE-2026-138294
 
 ## gpt-crawler-mock
 - gpt-crawler/CVE-2026-82286
@@ -8920,6 +8925,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tikiwiki/CVE-2024-51509
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
 - traefik/CVE-2026-114656
+- traefik/CVE-2026-137478
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748

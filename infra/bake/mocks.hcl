@@ -1384,6 +1384,7 @@ group "default" {
     "goollery-2246-mock",
     "gorse-mock",
     "gosmart-mock",
+    "gpac-mock",
     "gpt-crawler-mock",
     "gpt4free-mcp-mock",
     "gpustack-102895-mock",
@@ -17091,6 +17092,15 @@ target "gosmart-mock" {
   context    = "../docker/gosmart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gosmart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gpac-mock" {
+  name       = "gpac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gpac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gpac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
