@@ -13474,6 +13474,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgurukul-elms/CVE-2026-128662
 - wordpress-immonex-kickstart/CVE-2026-123419
 
+## lot570-mock
+- meeplestats/CVE-2026-141328
+- zitadel/CVE-2026-140409
+
 ## lot581-2026-mock
 - kerberos-agent/CVE-2026-147671
 - openl-tablets/CVE-2026-147791
