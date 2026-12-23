@@ -42,26 +42,23 @@ class Handler(BaseHTTPRequestHandler):
         head = ""
         if not OTHER:
             ver = READMES["host-google-fonts-pro"][1 if VULN else 2]
-            head = f'<script src="/wp-content/plugins/host-google-fonts-pro/assets/js/front.min.js?ver={ver}"></script>'
+            head = f'<meta name="generator" content="WordPress 6.8.3" /><script src="/wp-content/plugins/host-google-fonts-pro/assets/js/front.min.js?ver={ver}"></script>'
         self._send(200, PAGE % head + extra)
 
     def do_GET(self):
         url = urlsplit(self.path)
-        if CATCHALL:
-            # Looks like every product at once: readme gates and probe markers in one reply
-            return self._send(200, "\n".join(r[0] for r in READMES.values()) + "\n" + OPML
-                              + '<div class="woot-data-table woot-woocommerces-show-cart"></div>{"total":1}' + "x" * 600)
         m = re.fullmatch(r"/wp-content/plugins/([^/]+)/readme\.txt", url.path)
+        if CATCHALL:
+            # Fixed releases in the readmes, every probe marker in every other reply
+            if m and m[1] in READMES:
+                return self._send(200, f"{READMES[m[1]][0]}\nStable tag: {READMES[m[1]][2]}\n", "text/plain")
+            return self._send(200, OPML
+                              + '<div class="woot-data-table woot-woocommerces-show-cart"></div>{"total":1}' + "x" * 600)
         if m and m[1] in READMES and not OTHER and not NOREADME:
             name, old, new = READMES[m[1]]
             return self._send(200, f"{name}\nStable tag: {old if VULN else new}\n", "text/plain")
         if url.path != "/":
             return self._send(404, "Not found")
-        if parse_qs(url.query).get("action_app") == ["error_scrape"] and not OTHER:
-            if BLOCK:
-                return self._send(403, "Forbidden")
-            if VULN:
-                return self._send(200, "")
         self._page()
 
     def do_POST(self):
