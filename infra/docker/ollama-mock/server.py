@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Ollama API mock for CVE-2026-5757.
-Modes (OLLAMA_MODE): vuln (0.13.5), patched (0.14.0), other (another product on the same routes)."""
+Modes (OLLAMA_MODE): vuln (0.13.5), patched (0.14.0), other (another product on the same routes).
+For CVE-2026-103663: pull_vuln (0.34.4), pull_first (0.14.3), pull_before (0.14.2), pull_rc0 (0.35.0-rc0),
+pull_patched (0.35.0)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -22,7 +24,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        version = "0.13.5" if MODE == "vuln" else "0.14.0"
+        version = {"vuln": "0.13.5", "pull_vuln": "0.34.4", "pull_patched": "0.35.0",
+                   "pull_first": "0.14.3", "pull_before": "0.14.2", "pull_rc0": "0.35.0-rc0"}.get(MODE, "0.14.0")
         if MODE == "other":
             if self.path == "/api/version":
                 self._send(200, '{"version":"0.1.0"}', "application/json")
