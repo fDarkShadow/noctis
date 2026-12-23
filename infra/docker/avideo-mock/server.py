@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028, -33043, -33513, -40911).
+-89250, -126542, -145028, -33043, -33513, -40911, -84187).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -12,6 +12,7 @@ AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026
 AVIDEO_VIDEOS=none: no public video.
 AVIDEO_LOCALE=echo: the locale API returns translations whatever language is asked (control).
 AVIDEO_SOCKET=off: the YPTSocket plugin is disabled.
+AVIDEO_CALLBACK=guarded: on_publish.php refuses outside callers; lan: the caller is on a private network.
 A request without User-Agent gets no WordPress form, as on a real server.
 """
 import itertools
@@ -26,6 +27,7 @@ from mocklib import serve
 
 MODE = os.environ.get("AVIDEO_MODE", "patched")
 VULN = MODE == "vuln"
+CALLBACK = os.environ.get("AVIDEO_CALLBACK", "open")
 VERSION = os.environ.get("AVIDEO_VERSION") or ("26.0" if VULN else "29.0")
 SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
 
@@ -214,8 +216,15 @@ class Handler(BaseHTTPRequestHandler):
                                         "total": 0, "rows": [], "status": "", "process_duration": 0.01}),
                        "application/json")
         elif url.path == "/plugin/Live/on_publish.php":
+            # AVIDEO_CALLBACK=guarded: 29.1.0 and later refuse outside callers (CVE-2026-84187).
+            if CALLBACK == "guarded":
+                self._send(403, "")
+                return
             sleep_of(parse_qs(body).get("name", [""])[0])
             self._send(401, "")
+        elif url.path == "/plugin/Live/on_record_done.php":
+            # Guarded since 29.0; a private-network caller (CALLBACK=lan) gets through.
+            self._send(200 if CALLBACK == "lan" else 403, "")
         else:
             self._send(404, "Not found")
 
