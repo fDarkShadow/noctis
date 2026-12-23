@@ -10895,7 +10895,7 @@
   "wordpress-mega-forms/CVE-2026-126716.yaml": "df978f717563108374ac247d9601a6331520fe5c49d4b3d494ebfac3f7b94a61",
   "wordpress-meta-box/CVE-2019-14793.yaml": "c8a244877e43f23ca294326bea8a820a44cf276dc0128942bfd0e7b0eb339c7f",
   "wordpress-meta-box/CVE-2019-14794.yaml": "b6c6084df4e2d23cda29dcfc6c6a1c327c17a9bf4ae612158d017879e8d4d4cf",
-  "wordpress-metform-pro/CVE-2026-24611.yaml": "df5b8c9366beb61f35e6a0066b27f76517682b9b24ceee7704d8ef044d4453ac",
+  "wordpress-metform-pro/CVE-2026-24611.yaml": "abed453a91b22cdf318552716fed785768942719950c21c93c67337f75960838",
   "wordpress-metform/CVE-2022-1442.yaml": "d3969e10a2003cb3d22401b155f9850ae9e8d2f5df2f3eeb076cc0034ba319f7",
   "wordpress-metform/CVE-2023-0084.yaml": "63d1c41e8d50c897bd616e60dea7ad621e7a1bfac3e340bf498f4f48c54a59e0",
   "wordpress-metform/CVE-2023-0688.yaml": "c12c85ad1052672364b70d166eeef6dce5e0cfc694a8ea94878f10a601f4cc8c",
