@@ -12,7 +12,7 @@ from mocklib import serve
 
 PRODUCT = os.environ.get("LOT172_PRODUCT", "yo")
 VULN = os.environ.get("LOT172_MODE", "patched") == "vuln"
-# vuln release whose injection or installer is filtered out: only the version remains
+# vuln release whose injection or installer log is filtered out: only the version remains
 BLOCKED = os.environ.get("LOT172_BLOCKED", "") == "1"
 
 READMES = {
@@ -43,9 +43,9 @@ class Handler(BaseHTTPRequestHandler):
                 version = vuln if VULN else fixed
                 return self._send(200, f"=== {name} ===\nStable tag: {version}\n", "text/plain")
         if PRODUCT == "migratico" and VULN and not BLOCKED \
-                and url.path == "/wp-content/plugins/migratico-lite/installer/migratico-server-copy.php":
-            return self._send(200, "<title>Migratico Lite - Installation Wizard</title>\n"
-                                   "<h2>Step 1: Environment Check</h2>")
+                and url.path == "/wp-content/plugins/migratico-lite/installer/installer-log.txt":
+            return self._send(200, "[2026-01-30 16:26:10] ==== Spuštění instalačního skriptu: 2026-01-30 ====\n",
+                              "text/plain; charset=utf-8")
         if url.path == "/":
             username = parse_qs(url.query).get("username", [""])[0]
             m = re.search(r"' UNION SELECT SLEEP\((\d)\),0,0,1-- ", username)
