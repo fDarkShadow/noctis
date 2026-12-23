@@ -37,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, {"error": "Missing required parameter: address"})
         if "://" not in address:
             address = "http://" + address
+        if MODE == "patched" and ("?" in address or "#" in address):
+            return self._json(400, {"error": "Invalid URL", "success": False})
         if MODE == "patched":
             return self._json(400, {"error": "URL host is not allowed", "success": False})
         try:
