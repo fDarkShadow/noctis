@@ -1169,6 +1169,7 @@ group "default" {
     "epmm-mock",
     "epractize-showimg-mock",
     "epson-printer-detection-mock",
+    "erlang-inets-mock",
     "erlang-otp-ssh-mock",
     "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
@@ -15486,6 +15487,15 @@ target "epson-printer-detection-mock" {
   context    = "../docker/epson-printer-detection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epson-printer-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "erlang-inets-mock" {
+  name       = "erlang-inets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/erlang-inets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/erlang-inets-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
