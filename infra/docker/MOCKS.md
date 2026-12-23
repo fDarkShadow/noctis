@@ -3034,6 +3034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - distcc/CVE-2004-2687
 - distcc/distcc-detect
 
+## divi-plus-mock
+- divi-plus/CVE-2026-91136
+
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
 
@@ -12011,6 +12014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loytec-lweb802-mock
 - loytec-lweb802/CVE-2026-55729
 
+## ltl-freight-quotes-mock
+- ltl-freight-quotes/CVE-2026-87781
+
 ## lucee-http-detect-mock
 - lucee/lucee-http-detect
 
@@ -16227,6 +16233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## ppom-mock
+- ppom/CVE-2026-104801
+
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
@@ -16264,6 +16273,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## presto-pagemanager-mock
 - presto-pagemanager/presto-pagemanager-file-read
+
+## presto-player-mock
+- presto-player/CVE-2026-96682
 
 ## pretty-link-mock
 - wordpress-pretty-link/pretty-link-pretty-bar-xss
@@ -20702,6 +20714,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpad-mock
 - wpad/wpad-dat-exposed
+
+## wpcom-member-mock
+- wpcom-member/CVE-2026-104803
 
 ## wpdatatables-49080-mock
 - wordpress-wpdatatables/CVE-2026-49080
