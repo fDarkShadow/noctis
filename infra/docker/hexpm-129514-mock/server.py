@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Page not found")
         if MODE != "authall" and self.headers.get("Content-Type") == "application/vnd.hex+erlang":
             if not body.startswith(bytes([131])) or (MODE == "patched" and b"__struct__" in body):
-                return self._send(400, "bad binary_to_term")
+                return self._send(400, "Bad request")
         self._send(401, "missing authentication information")
 
 
