@@ -971,6 +971,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-84478
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
+- avideo/CVE-2026-90537
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -4968,6 +4969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
+
+## geo-my-wp-85200-mock
+- wordpress-geo-my-wp/CVE-2026-85200
 
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
@@ -9779,6 +9783,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2026-52715
+- wordpress-geo-my-wp/CVE-2026-85200
 - wordpress-giftware/CVE-2026-15039
 - wordpress-give/CVE-2019-13578
 - wordpress-give/CVE-2019-15317
@@ -12401,6 +12406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kotaemon-mock
 - kotaemon/CVE-2026-69098
+
+## krayin-inbound-mock
+- krayin-crm/CVE-2026-90944
 
 ## krayin-mock
 - krayin-crm/CVE-2026-41452
@@ -17408,6 +17416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## praisonai-call-mock
 - praisonai/CVE-2026-61435
+
+## praisonai-jobs-mock
+- praisonai/CVE-2026-57131
 
 ## praisonai-mock
 - praisonai/CVE-2026-140348
