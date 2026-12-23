@@ -3,7 +3,8 @@
 
 PRODUCT: oopblog | silurus | webiness | tina4 | parish
 SQLI_MODE: vuln (the injected product is computed; parish announces v2.0) |
-patched (input ignored; parish announces v2.1) | echo (the request is reflected, nothing is computed)
+patched (input ignored; parish announces v2.1) | nodb (tina4 whose kim.db does not exist yet: a raw "/kim"
+request builds it, which the feed must not do) | echo (the request is reflected, nothing is computed)
 """
 import os
 import re
@@ -33,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    created = False
+
     def handle_any(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1")
         path = self.path.split("?")[0]
@@ -51,7 +54,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(500, "<b>Fatal error</b>:  WsDatabase: <code>SQLSTATE[HY000]: General error: "
                                        "1105 XPATH syntax error: '~%s~'</code>" % value)
             return self._send(200, "<tr><td>no data found</td></tr>")
-        if PRODUCT == "tina4" and path == "/kim.db" and MODE == "vuln":
+        if PRODUCT == "tina4" and MODE == "nodb":
+            if "/kim" in self.path:
+                Handler.created = True
+            if Handler.created and unquote(path) == "/kim.db":
+                return self._send(200, b"SQLite format 3\x00", "application/octet-stream")
+            return self._send(200, "<title>Tina4</title>")
+        if PRODUCT == "tina4" and unquote(path) == "/kim.db" and MODE == "vuln":
             return self._send(206, b"SQLite format 3\x00", "application/octet-stream")
         if PRODUCT == "tina4" and path.startswith("/kim/menu/get/"):
             if value:
