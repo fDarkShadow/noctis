@@ -3959,6 +3959,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fastcgi-echo-xss-mock
 - fastcgi-samples/fastcgi-echo-xss
 
+## fastchat-mock
+- fastchat/CVE-2026-85695
+
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
 
@@ -13899,6 +13902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nameko-webmail-mock
 - nameko-webmail/nameko-webmail-fontsize-xss
 
+## nango-runner-mock
+- nango/CVE-2026-9317
+
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
 
@@ -15139,6 +15145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-27350-mock
 - papercut/CVE-2023-27350
 
+## papercut-81578-mock
+- papercut/CVE-2026-81578
+
 ## papercut-mock
 - papercut/CVE-2023-27351
 
@@ -15997,6 +16006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
 
+## powerjob-mock
+- powerjob/CVE-2026-75429
+
 ## powerportal-mock
 - powerportal/CVE-2004-0662
 
@@ -16251,6 +16263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quotes-llama-56062-mock
 - wordpress-quotes-llama/CVE-2026-56062
+
+## qwen-agent-mock
+- qwen-agent/CVE-2026-82275
 
 ## qwerty-cms-mock
 - qwerty-cms/qwerty-cms-sqli
@@ -17733,6 +17748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## surgemail-web-interface-detect-mock
 - surgemail/surgemail-web-interface-detect
 
+## surya-mock
+- surya/CVE-2026-85687
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
@@ -18006,6 +18024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tembria-3684-mock
 - tembria/CVE-2011-3684
 
+## ten-framework-mock
+- ten-framework/CVE-2026-85688
+
 ## tenable-nessus-detect-mock
 - nessus/tenable-nessus-detect
 
@@ -18274,6 +18295,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## totaljs-mock
 - totaljs/CVE-2019-8903
+
+## totolink-t6-mock
+- totolink-t6/CVE-2026-51617
+- totolink-t6/CVE-2026-51625
 
 ## towerblog-admin-bypass-mock
 - towerblog/admin-cookie-bypass
@@ -20607,6 +20632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zavio-mock
 - zavio/CVE-2013-2567
+
+## zbtlink-infosrvd-mock
+- zbtlink/CVE-2026-74233
 
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials
