@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("WPFORMIFY_MODE", "patched")
-VERSIONS = {"vuln": "1.1.1", "noposts": "1.1.1", "noroute": "1.1.1", "patched": "1.1.2", "stale": "1.1.1", "release2": "1.4.13"}
+VERSIONS = {"vuln": "1.1.1", "noroute": "1.1.1", "patched": "1.1.2"}
 TITLE = "WPFormify – Stripe Payments with Form and Checkout"
 
 

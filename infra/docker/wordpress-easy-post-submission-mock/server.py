@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("EPS_MODE", "patched")
-VERSIONS = {"vuln": "2.3.0", "noposts": "2.3.0", "noroute": "2.3.0", "patched": "2.4.0", "stale": "2.3.0", "release2": "1.4.13"}
+VERSIONS = {"vuln": "2.3.0", "patched": "2.4.0"}
 TITLE = "Easy Post Submission - Frontend Posting, Guest Publishing & Submit Content for WordPress"
 
 

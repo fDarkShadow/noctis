@@ -8,7 +8,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("TABLEON_MODE", "patched")
-VERSIONS = {"vuln": "1.0.5.1", "noposts": "1.0.5.1", "noroute": "1.0.5.1", "patched": "1.0.6", "stale": "1.0.5.1", "release2": "1.4.13"}
+VERSIONS = {"vuln": "1.0.5.1", "noposts": "1.0.5.1", "noroute": "1.0.5.1", "patched": "1.0.6", "stale": "1.0.5.1"}
 TITLE = "TableOn - WordPress Posts Table Filterable"
 
 

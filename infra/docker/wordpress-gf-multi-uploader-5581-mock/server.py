@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("GFMU_MODE", "patched")
-VERSIONS = {"vuln": "1.1.8", "noposts": "1.1.8", "noroute": "1.1.8", "patched": "1.1.9", "stale": "1.1.8", "release2": "1.4.13"}
+VERSIONS = {"vuln": "1.1.8", "patched": "1.1.9"}
 TITLE = "Multi Uploader for Gravity Forms"
 
 
