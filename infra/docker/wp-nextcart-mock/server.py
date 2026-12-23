@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         ok = MODE == "anytoken" or (MODE == "vuln" and token == "__token__")
         msg = "Action not found" if ok else "Invalid secret token"
         reply = f'a:3:{{s:6:"result";s:5:"error";s:3:"msg";s:{len(msg)}:"{msg}";s:4:"data";N;}}'
-        self._send(200, base64.b64encode(reply.encode()).decode(), "text/plain")
+        self._send(200, "\n" + base64.b64encode(reply.encode()).decode(), "text/plain")
 
 if __name__ == "__main__":
     serve(Handler, HTTPServer)
