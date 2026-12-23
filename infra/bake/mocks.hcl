@@ -899,6 +899,7 @@ group "default" {
     "deepcode-mock",
     "deepofix-mock",
     "deepseek-harness-mock",
+    "deeptutor-mock",
     "deepwiki-mock",
     "deepwiki-open-mock",
     "delegate-mock",
@@ -1708,6 +1709,7 @@ group "default" {
     "ibm-storwize-detect-mock",
     "ibm-symphony-mock",
     "ibm-tem-6113-mock",
+    "ibm-verify-access-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
     "iboutique-mock",
@@ -2917,6 +2919,7 @@ group "default" {
     "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
+    "opennms-89054-mock",
     "opennms-detect-mock",
     "opennms-mock",
     "openobserve-63645-mock",
@@ -4976,6 +4979,7 @@ group "default" {
     "wp-tours-analyser-2026-mock",
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
+    "wp-unlimited-elements-mock",
     "wp-upm-polls-mock",
     "wp-upsell-bump-mock",
     "wp-userpro-16562-mock",
@@ -13217,6 +13221,15 @@ target "deepseek-harness-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "deeptutor-mock" {
+  name       = "deeptutor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deeptutor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deeptutor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deepwiki-mock" {
   name       = "deepwiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20446,6 +20459,15 @@ target "ibm-tem-6113-mock" {
   context    = "../docker/ibm-tem-6113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-tem-6113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-verify-access-mock" {
+  name       = "ibm-verify-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-verify-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-verify-access-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31240,6 +31262,15 @@ target "opennetadmin-log-poison-mock" {
   context    = "../docker/opennetadmin-log-poison-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennms-89054-mock" {
+  name       = "opennms-89054-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-89054-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-89054-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49662,6 +49693,15 @@ target "wp-universal-post-manager-mock" {
   context    = "../docker/wp-universal-post-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-universal-post-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-unlimited-elements-mock" {
+  name       = "wp-unlimited-elements-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-unlimited-elements-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-unlimited-elements-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
