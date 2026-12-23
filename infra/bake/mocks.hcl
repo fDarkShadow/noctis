@@ -2900,6 +2900,7 @@ group "default" {
     "open-xchange-mock",
     "open-xchange-server-detect-mock",
     "openaev-24467-mock",
+    "openaev-lessons-mock",
     "openam-33439-mock",
     "openam-62379-mock",
     "openbao-mock",
@@ -31145,6 +31146,15 @@ target "openaev-24467-mock" {
   context    = "../docker/openaev-24467-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openaev-24467-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openaev-lessons-mock" {
+  name       = "openaev-lessons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openaev-lessons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openaev-lessons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
