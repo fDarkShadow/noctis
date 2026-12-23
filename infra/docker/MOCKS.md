@@ -6951,6 +6951,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
 - fastgpt/CVE-2026-42302
+- flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
 - flatpress/CVE-2021-41432
 - flatpress/CVE-2022-24588
@@ -6985,6 +6986,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gogs/CVE-2022-1992
 - gogs/CVE-2022-1993
 - gogs/CVE-2022-31038
+- greaterwms/CVE-2026-130867
 - hadoop/CVE-2016-3086
 - hadoop/CVE-2016-5393
 - hadoop/CVE-2017-15718
@@ -6994,6 +6996,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - hortusfox/CVE-2026-134034
+- iobroker-lovelace/CVE-2026-130841
 - joomcck/CVE-2026-154683
 - joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
@@ -7006,6 +7009,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-easy-file-uploader/CVE-2026-107904
 - joomla-edocman/CVE-2026-57832
 - joomla-osgallery/CVE-2026-88854
 - joomla-quix/CVE-2026-60027
@@ -9729,6 +9733,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-social-rocket/CVE-2020-5611
 - wordpress-social-warfare/CVE-2019-9978
 - wordpress-softlab-core/CVE-2026-34895
+- wordpress-soledad-theme/CVE-2026-121684
 - wordpress-speedycache/CVE-2023-49746
 - wordpress-stops-core-theme-and-plugin-updates/CVE-2019-15650
 - wordpress-string-locator/CVE-2022-0493
@@ -12193,6 +12198,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bird-lg-go/CVE-2026-63644
 - craftcms/CVE-2026-115934
 - kubero/CVE-2026-125370
+
+## lot244-2026-mock
+- flagr/CVE-2026-130860
+- greaterwms/CVE-2026-130867
+- iobroker-lovelace/CVE-2026-130841
+- joomla-easy-file-uploader/CVE-2026-107904
+- wordpress-soledad-theme/CVE-2026-121684
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
