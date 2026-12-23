@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         if not front or VARIANT == "other":
             return self._send(200, "<html><title>Just another WordPress site</title></html>")
         if VARIANT == "captcha":
-            return self._send(200, '{"message":"Wrong captcha","type":"error","code":"0"}', "application/json")
+            return self._send(200, '{"message":"Wrong captcha","type":"error","code":"1"}', "application/json")
         email = q.get("user[email]", [""])[0]
         if MODE == "vuln":
             msg = {"message": "The e-mail address %s is not in the list of subscribers" % email, "type": "error", "code": "1"}

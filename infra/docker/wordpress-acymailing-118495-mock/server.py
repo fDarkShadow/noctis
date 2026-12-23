@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
@@ -39,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
                 target = target.replace("{user:key}", "Ab3dEf6hIj9kLm")
             else:
                 target = target.replace("{user:key}", "user:key")
+            if VARIANT == "slow":
+                time.sleep(5)
             return self._send(302, "", headers={"Location": target})
         self._send(200, "<html><title>Just another WordPress site</title></html>")
 
