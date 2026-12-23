@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""WP Time Capsule mock: vuln (1.22.29), patched (1.22.30) or other (no plugin)."""
+"""WP Time Capsule mock: vuln (1.22.29), patched (1.22.30) or other (no plugin).
+
+WPTC_VERSION overrides the announced release. Before 1.21.16 a POST holding IWP_JSON_PREFIX returns login cookies.
+WPTC_MODE=cookies answers every request with such a cookie (the control request must rule it out)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -7,7 +10,7 @@ from mocklib import serve
 MODE = os.environ.get("WPTC_MODE", "patched")
 DIR = os.environ.get("WPTC_DIR", "")
 FILE = "/wp-content/plugins/wp-time-capsule/readme.txt"
-VERSION = "1.22.30" if MODE == "patched" else "1.22.29"
+VERSION = os.environ.get("WPTC_VERSION") or ("1.22.30" if MODE == "patched" else "1.22.29")
 README = ("=== Backup and Staging by WP Time Capsule ===\n\nContributors: WPTimeCapsule\nStable tag: "
           + VERSION + "\n")
 
@@ -24,9 +27,27 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _cookie(self):
+        self.send_response(200)
+        self.send_header("Set-Cookie", "wordpress_logged_in_0a1b2c=NOCTIS_PLACEHOLDER%7C1%7Cx; path=/")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_POST(self):
+        data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        old = tuple(int(x) for x in VERSION.split(".")) < (1, 21, 16)
+        if MODE == "cookies" or (MODE != "other" and old and b"IWP_JSON_PREFIX" in data):
+            self._cookie()
+        else:
+            self._send(200, "<html></html>", "text/html")
+
     def do_GET(self):
-        if MODE != "other" and self.path.split("?")[0] == DIR + FILE:
+        if MODE == "cookies" and self.path == "/":
+            self._cookie()
+        elif MODE != "other" and self.path.split("?")[0] == DIR + FILE:
             self._send(200, README)
+        elif self.path == DIR + "/":
+            self._send(200, "<html></html>", "text/html")
         else:
             self._send(404, "Not Found")
 
