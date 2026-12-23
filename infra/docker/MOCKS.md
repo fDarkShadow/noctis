@@ -3551,6 +3551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
+## dnd-wc-upload-mock
+- wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
+
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
@@ -7324,6 +7327,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
 - iobroker-lovelace/CVE-2026-130841
+- jetformbuilder/CVE-2026-28140
 - joomcck/CVE-2026-154650
 - joomcck/CVE-2026-154683
 - joomcck/CVE-2026-154684
@@ -9442,6 +9446,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2022-2799
 - wordpress-affiliates-manager/CVE-2026-52692
 - wordpress-ai-engine/CVE-2026-15988
+- wordpress-aiwu/CVE-2026-65507
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
 - wordpress-all-in-one-seo-pack/CVE-2020-35946
@@ -9499,6 +9504,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-booktics/CVE-2026-57621
 - wordpress-boost/CVE-2026-32555
+- wordpress-box-now-delivery-croatia/CVE-2026-65504
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
