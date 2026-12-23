@@ -635,6 +635,7 @@ group "default" {
     "clicknet-cms-mock",
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
+    "clipbucket-45060-mock",
     "clipbucket-96272-mock",
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
@@ -2580,6 +2581,7 @@ group "default" {
     "netwin-webnews-mock",
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
+    "newsletters-lite-3018-mock",
     "newsportal-post-xss-mock",
     "nextgen-gallery-filetree-mock",
     "nextgen-smooth-gallery-xss-mock",
@@ -4045,6 +4047,7 @@ group "default" {
     "upb-2217-mock",
     "upb-chat-xss-mock",
     "upb-mock",
+    "updraftplus-10795-mock",
     "upnp-ssdp-detect-mock",
     "upnp-tcp-mock",
     "uptime-firsttime-mock",
@@ -10517,6 +10520,15 @@ target "clipbucket-4187-mock" {
   context    = "../docker/clipbucket-4187-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-4187-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-45060-mock" {
+  name       = "clipbucket-45060-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-45060-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-45060-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27890,6 +27902,15 @@ target "newscoop-1935-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "newsletters-lite-3018-mock" {
+  name       = "newsletters-lite-3018-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newsletters-lite-3018-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newsletters-lite-3018-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "newsportal-post-xss-mock" {
   name       = "newsportal-post-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40968,6 +40989,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "updraftplus-10795-mock" {
+  name       = "updraftplus-10795-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/updraftplus-10795-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/updraftplus-10795-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
