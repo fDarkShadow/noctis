@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748).
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
+-89250).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
-AVIDEO_VERSION overrides the footer release (CVE-2026-72748 version test).
+AVIDEO_VERSION overrides the footer release (version tests).
+AVIDEO_REGIONS=absent: the User_Location table is not installed.
 """
+import itertools
 import json
 import os
 import re
@@ -18,6 +21,9 @@ MODE = os.environ.get("AVIDEO_MODE", "patched")
 VULN = MODE == "vuln"
 VERSION = os.environ.get("AVIDEO_VERSION") or ("26.0" if VULN else "29.0")
 SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
+
+
+ATTEMPTS = itertools.count(1)
 
 
 def sleep_of(value, factor=1):
@@ -50,6 +56,17 @@ class Handler(BaseHTTPRequestHandler):
                    f'<script src="/view/js/addView.js" type="text/javascript"></script>\n'
                    f"<!--\n\nv:{VERSION}\n\n--></body></html>")
 
+    def _preauthorize(self):
+        # Fixed servers count these credential checks against the sign-in limit of 10.
+        if not VULN and next(ATTEMPTS) > 10:
+            self._send(429, json.dumps({"error": True, "msg": "Rate limit exceeded. Try again later",
+                                        "users_id": 0}), "application/json")
+            return
+        result = {"error": True, "msg": "Invalid credentials", "rtmpUrl": "", "expiresIn": 60}
+        self._send(200, json.dumps({"error": True, "msg": "Invalid credentials", "response": result,
+                                    "users_id": 0, "user_age": None, "session_id": None},
+                                   separators=(",", ":")), "application/json")
+
     def _categories(self, query):
         values = parse_qs(query).get("doNotShowCats[]", [])
         rows = [{"id": 1, "name": "Default", "clean_name": "default", "hierarchyAndName": "/Default"}]
@@ -67,6 +84,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
         elif url.path in ("/view/about.php", "/view/help.php"):
             self._page("About" if "about" in url.path else "Help")
+        elif url.path == "/plugin/Live/standAloneFiles/getRecordedFile.php":
+            if not VULN:
+                self._send(403, "forbidden")
+            elif not parse_qs(url.query).get("file"):
+                self._send(200, "<br />\n<b>Warning</b>:  Undefined array key \"file\"<br />\nfile not found")
+            else:
+                self._send(200, "file does not exists")
         elif url.path == "/view/hls.php":
             directory = parse_qs(url.query).get("videoDirectory", [""])[0]
             if not VULN and ".." in directory:
@@ -75,6 +99,19 @@ class Handler(BaseHTTPRequestHandler):
             base = f"http://{self.headers.get('Host')}/plugin/Live/view/loopBGHLS"
             self._send(200, f"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=300000\n{base}/res240/index.m3u8\n",
                        "text/plain;charset=UTF-8")
+        elif url.path == "/plugin/API/get.json.php" and parse_qs(url.query).get("APIName") == ["preauthorize"]:
+            self._preauthorize()
+        elif url.path == "/plugin/User_Location/regions.json.php":
+            absent = os.environ.get("AVIDEO_REGIONS") == "absent"
+            self._send(200, "false" if absent else "[]", "application/json")
+        elif url.path == "/plugin/API/get.json.php":
+            code = parse_qs(url.query).get("code", [""])[0]
+            # The fixed release trims the value before looking for a file.
+            if not VULN:
+                code = code.strip()
+            message = "Code not found" if code else "You need to provide a code"
+            self._send(200, json.dumps({"error": True, "message": message, "response": False}, separators=(",", ":")),
+                       "application/json")
         elif url.path == "/objects/categories.json.php":
             self._categories(url.query)
         else:
