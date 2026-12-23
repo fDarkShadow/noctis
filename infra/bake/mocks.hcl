@@ -2652,6 +2652,7 @@ group "default" {
     "nginxpulse-mock",
     "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
+    "ninja-forms-1239-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
     "nitroshare-mock",
@@ -3415,6 +3416,7 @@ group "default" {
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
     "repomix-web-mock",
+    "request-a-quote-14249-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "reservo-detect-mock",
@@ -4740,6 +4742,7 @@ group "default" {
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
     "wp-responsive-images-mock",
+    "wp-review-slider-pro-mock",
     "wp-riaxe-directorypress-2026-mock",
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
@@ -28663,6 +28666,15 @@ target "niagara-fox-detect-mock" {
   tags       = ["noctis/niagara-fox-detect-mock:${variant}"]
 }
 
+target "ninja-forms-1239-mock" {
+  name       = "ninja-forms-1239-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ninja-forms-1239-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ninja-forms-1239-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nisd-mock" {
   name       = "nisd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35475,6 +35487,15 @@ target "repomix-web-mock" {
   context    = "../docker/repomix-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/repomix-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "request-a-quote-14249-mock" {
+  name       = "request-a-quote-14249-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/request-a-quote-14249-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/request-a-quote-14249-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47337,6 +47358,15 @@ target "wp-responsive-images-mock" {
   context    = "../docker/wp-responsive-images-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-responsive-images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-review-slider-pro-mock" {
+  name       = "wp-review-slider-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-review-slider-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-review-slider-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
