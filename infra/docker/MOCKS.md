@@ -4095,6 +4095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
 
+## dolibarr-25357-mock
+- dolibarr/CVE-2018-25357
+
 ## dolibarr-89013-mock
 - dolibarr/CVE-2026-89013
 
@@ -4455,6 +4458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ejabberd-detect-mock
 - ejabberd/ejabberd-http-detect
+
+## ekrishta-25351-mock
+- ekrishta/CVE-2018-25351
 
 ## ektron-mock
 - ektron/CVE-2012-5357
@@ -13369,6 +13375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## landesk-management-agent-detect-mock
 - landesk/landesk-management-agent-detect
 
+## landray-oa-treexml-mock
+- landray-oa/CVE-2022-51036
+
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
@@ -14378,6 +14387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mec-11349-mock
 - wordpress-modern-events-calendar-lite/CVE-2026-11349
 
+## meddream-25374-mock
+- meddream/CVE-2018-25374
+
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi
 
@@ -14493,6 +14505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
+
+## metersphere-plugin-mock
+- metersphere/CVE-2022-51027
 
 ## metinfo-mock
 - metinfo/CVE-2026-29014
@@ -18206,6 +18221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpix-mock
 - phpix/CVE-2000-0919
 
+## phpkf-mock
+- phpkf/CVE-2021-47753
+
 ## phpkick-mock
 - phpkick/CVE-2010-3029
 
@@ -18519,6 +18537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ping-asp-exposed-mock
 - ping-asp/ping-asp-exposed
+
+## pingsheng-reservoir-mock
+- pingsheng-reservoir/CVE-2022-51034
 
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
@@ -20287,6 +20308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartos-mock
 - adtran-smartos/CVE-2026-132152
 
+## smartshop-25341-mock
+- smartshop/CVE-2018-25341
+
 ## smartwares-home-easy-detect-mock
 - smartweares/smartwares-home-easy-detect
 
@@ -21716,6 +21740,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
 
+## twitter-clone-25364-mock
+- twitter-clone/CVE-2018-25364
+
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
 
@@ -22336,6 +22363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-ebridge-mock
 - weaver-ebridge/CVE-2020-37278
+
+## weaver-ecology-50997-mock
+- weaver-ecology/CVE-2022-50997
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2021-48013
