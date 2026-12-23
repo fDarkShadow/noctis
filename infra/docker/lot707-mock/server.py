@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
     def autosuggest(self, path, query):
         if path != "/wp-content/plugins/wp-autosuggest/autosuggest.php":
             return self._send(404, "Not found")
-        m = re.search(r"(\d+)\*(\d+)=(\d+)\)#$", query.get("wpas_keys", ""))
+        m = re.search(r"(\d+)\*(\d+)=(\d+)\)/\*\*/LIMIT/\*\*/1#$", query.get("wpas_keys", ""))
         listed = VARIANT == "always" or (VULN and m and int(m[1]) * int(m[2]) == int(m[3]))
         rows = '<rs id="http://mock/?p=1" info="Welcome">Hello world!</rs>' if listed else ""
         self._send(200, f"<results>{rows}</results>", "text/xml")
