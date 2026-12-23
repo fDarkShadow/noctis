@@ -8,6 +8,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("DGRAPH_MODE", "patched")
+# /health version (CVE-2026-54061); unset: no /health.
+VERSION = os.environ.get("DGRAPH_VERSION", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -29,6 +31,9 @@ class Handler(BaseHTTPRequestHandler):
             "notoken": ["dgraph", "alpha", "--my=a:7080", "--security", "whitelist=0.0.0.0/0;"],
             "other": ["/usr/bin/exporter", "alpha", "--security", "token=abc;"],
         }.get(MODE)
+        if self.path == "/health" and VERSION:
+            return self._send(200, '[{"instance":"%s","status":"healthy","version":"v%s","uptime":15}]'
+                              % (os.environ.get("DGRAPH_INSTANCE", "alpha"), VERSION), "application/json")
         if self.path == "/debug/pprof/cmdline" and args:
             return self._send(200, "\0".join(args))
         self._send(404, "404 page not found\n")
