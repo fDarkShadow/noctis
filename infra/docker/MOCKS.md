@@ -2939,6 +2939,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-elements/CVE-2026-7284
 - wordpress-wp-erp-pro/CVE-2026-4834
 
+## cve-2026-lot369-mock
+- wordpress-block-for-mailchimp/CVE-2026-56063
+- wordpress-dokan-pro/CVE-2026-56033
+- wordpress-easy-elements/CVE-2026-56028
+- wordpress-paytium/CVE-2026-56030
+- wordpress-uncanny-automator/CVE-2026-56031
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -12625,11 +12632,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-base-booking/CVE-2026-39587
 - wordpress-wp-directory-kit/CVE-2026-39534
 
-## lot366-2026-mock
-- seafile/CVE-2026-56768
-- wordpress-checkview/CVE-2026-54844
-- wordpress-restaurant-reservations/CVE-2026-54830
-- wordpress-vitepos/CVE-2026-54841
+## lot365-mock
+- cacti/CVE-2026-39955
+- wordpress-dokan/CVE-2026-12077
+- wordpress-mainwp-child/CVE-2026-27366
+- wordpress-motors/CVE-2026-54828
+- wordpress-motors/CVE-2026-54828-write
+- wordpress-tourfic/CVE-2026-12937
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -17568,6 +17577,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## responsive-filemanager-mock
 - responsive-filemanager/CVE-2026-5482
+
+## restaurant-seafile-2026-mock
+- seafile/CVE-2026-56768
+- wordpress-checkview/CVE-2026-54844
+- wordpress-restaurant-reservations/CVE-2026-54830
+- wordpress-vitepos/CVE-2026-54841
 
 ## restrict-content-mock
 - wordpress-restrict-content/CVE-2026-1321

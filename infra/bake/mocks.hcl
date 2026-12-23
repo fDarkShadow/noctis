@@ -798,6 +798,7 @@ group "default" {
     "cve-2026-lot236-mock",
     "cve-2026-lot260-mock",
     "cve-2026-lot332-mock",
+    "cve-2026-lot369-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
     "cwmail-mock",
@@ -2173,7 +2174,7 @@ group "default" {
     "lot274-2026-mock",
     "lot339-2026-mock",
     "lot343-2026-mock",
-    "lot366-2026-mock",
+    "lot365-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -3398,6 +3399,7 @@ group "default" {
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
+    "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "reviewpost-mock",
     "revsense-mock",
@@ -12065,6 +12067,15 @@ target "cve-2026-lot332-mock" {
   context    = "../docker/cve-2026-lot332-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot332-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot369-mock" {
+  name       = "cve-2026-lot369-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot369-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot369-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24343,12 +24354,12 @@ target "lot343-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot366-2026-mock" {
-  name       = "lot366-2026-mock-${variant}"
+target "lot365-mock" {
+  name       = "lot365-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot366-2026-mock"
+  context    = "../docker/lot365-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot366-2026-mock:${variant}"]
+  tags       = ["noctis/lot365-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35281,6 +35292,15 @@ target "responsive-filemanager-mock" {
   context    = "../docker/responsive-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/responsive-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "restaurant-seafile-2026-mock" {
+  name       = "restaurant-seafile-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restaurant-seafile-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restaurant-seafile-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
