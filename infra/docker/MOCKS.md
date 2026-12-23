@@ -16266,6 +16266,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 
+## ofbiz-store-mock
+- ofbiz/CVE-2026-134928
+- ofbiz/CVE-2026-135072
+- ofbiz/CVE-2026-136802
+
 ## officewatch-traversal-mock
 - officewatch/officewatch-directory-traversal
 
@@ -19876,6 +19881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## storecalc-traversal-mock
 - storecalc/storecalc-simple-web-server-traversal
+
+## storeengine-mock
+- storeengine/CVE-2026-145179
 
 ## strapi-2026-mock
 - strapi/CVE-2026-27886

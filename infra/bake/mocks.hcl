@@ -2901,6 +2901,7 @@ group "default" {
     "ofbiz-82904-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
+    "ofbiz-store-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
     "offiria-detect-mock",
@@ -4031,6 +4032,7 @@ group "default" {
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
+    "storeengine-mock",
     "strapi-2026-mock",
     "streamit-theme-mock",
     "stronghold-mock",
@@ -31233,6 +31235,15 @@ target "ofbiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ofbiz-store-mock" {
+  name       = "ofbiz-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "officewatch-traversal-mock" {
   name       = "officewatch-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41320,6 +41331,15 @@ target "storecalc-traversal-mock" {
   context    = "../docker/storecalc-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/storecalc-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storeengine-mock" {
+  name       = "storeengine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storeengine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storeengine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
