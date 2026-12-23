@@ -3258,6 +3258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cwp-57517-mock
 - cwp/CVE-2026-57517
 
+## cwp-67888-mock
+- cwp/CVE-2025-67888
+
 ## cwp-detect-mock
 - cwp/cwp-detect
 

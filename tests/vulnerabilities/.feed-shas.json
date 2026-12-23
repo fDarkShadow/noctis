@@ -1614,6 +1614,7 @@
   "cwmail/CVE-2002-0273.yaml": "dfe61dcb9b5d47f3f9ad75385a358ccbe3aaba4dce51bf9549aab17e17985dec",
   "cwp/CVE-2022-44877.yaml": "9667bddfb50242c960361c5f5fe7f139c76bcc2a6dfc69ee0fcd2231bdafc9f8",
   "cwp/CVE-2025-48703.yaml": "81b480615e12af9596a799fb36880df1bbbd241f1111f924aa118424d89b000b",
+  "cwp/CVE-2025-67888.yaml": "bdbee6eca0596eee81f9d17919532c12cc3468a2cf396dde2e78b10119271c19",
   "cwp/CVE-2026-57517.yaml": "b52d517c9dfaa2855cd3bcde4f3fffeb9de96d50ff674bd2deeee3ad9491a17e",
   "cwp/cwp-detect.yaml": "f4a0ec3766065452478e633b135c3251dcfb503fa79031b9b1a956bd06ce82cf",
   "cyberoam-ccc/sophos-cyberoam-central-console-detect.yaml": "f913e6bf9d857a1071fa803e4ae12a40d81f97d3e9c4f021116511a318d0a62e",
