@@ -1002,6 +1002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-xsd-traversal-mock
 - axis2/xsd-config-disclosure
 
+## axxon-one-mock
+- axxon-one/CVE-2026-121022
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -3939,6 +3942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventlog-16900-mock
+- manageengine/CVE-2026-16900
+
 ## eventum-forgot-password-xss-mock
 - eventum/eventum-forgot-password-xss
 
@@ -4094,6 +4100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f5-tts-mock
 - f5-tts/CVE-2026-43624
+
+## fabric-composer-mock
+- aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-76571
@@ -4779,6 +4788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gpt4free-mcp-mock
 - gpt4free/CVE-2026-156570
+
+## gpustack-102895-mock
+- gpustack/CVE-2026-102895
 
 ## gpustack-mock
 - gpustack/CVE-2026-58658
@@ -14627,6 +14639,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-http-detect-mock
 - nginx/nginx-http-detect
 
+## nginxpulse-mock
+- nginxpulse/CVE-2026-129171
+
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect
 
@@ -20063,11 +20078,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vtables/CVE-2026-89216
 - woo-telegram/CVE-2026-109516
 
-## wordpress-2026-lot226-mock
-- wordpress-acf-extended/CVE-2026-110305
-- wordpress-ecommerce-product-catalog/CVE-2026-116851
-- wordpress-email-templates/CVE-2026-107630
-- wordpress-wp-easy-pay/CVE-2026-39734
+## wordpress-2026-lot241-mock
+- wordpress-give-peer-to-peer/CVE-2026-82568
+- wordpress-give-peer-to-peer/CVE-2026-82663
+- wordpress-optimole/CVE-2026-124969
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
@@ -20860,6 +20874,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fundiin/CVE-2026-81649
 - mobile-builder/CVE-2026-103695
 - tcard-wp/CVE-2026-81420
+
+## wp-lot226-mock
+- wordpress-acf-extended/CVE-2026-110305
+- wordpress-ecommerce-product-catalog/CVE-2026-116851
+- wordpress-email-templates/CVE-2026-107630
+- wordpress-wp-easy-pay/CVE-2026-39734
 
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
