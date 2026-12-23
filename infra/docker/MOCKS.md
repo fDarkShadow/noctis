@@ -3063,6 +3063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devkit-pro-mock
 - wordpress-devkit-pro/CVE-2026-14378
 
+## devolutions-server-mock
+- devolutions-server/CVE-2026-138114
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
@@ -3071,6 +3074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
+
+## dgraph-zero-mock
+- dgraph/CVE-2026-142181
 
 ## dhcart-mock
 - dhcart/CVE-2008-6297
@@ -3470,6 +3476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
+
+## dolibarr-dav-mock
+- dolibarr/CVE-2026-142691
 
 ## dolibarr-document-xss-mock
 - dolibarr/dolibarr-document-lang-xss
@@ -11560,8 +11569,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-virtuemart-mock
+- joomla-virtuemart/CVE-2026-133335
+
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
+
+## joomla-wp-2026-lot253-mock
+- joomla-chronoforms/CVE-2026-133336
+- joomla-chronoforms/CVE-2026-133337
+- joomla-event-booking/CVE-2026-133342
+- wordpress-music-player-for-woocommerce/CVE-2026-135266
+- wordpress-premmerce-brands/CVE-2026-135630
 
 ## joomla-xball-mock
 - joomla/joomla-com-xball-sqli
@@ -12211,6 +12230,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iobroker-lovelace/CVE-2026-130841
 - joomla-easy-file-uploader/CVE-2026-107904
 - wordpress-soledad-theme/CVE-2026-121684
+
+## lot258-2026-mock
+- wordpress-immersive-shopping-videos/CVE-2026-120569
+- wordpress-listdom/CVE-2026-126756
+- wordpress-nextmove-lite/CVE-2026-109389
+- wordpress-tilopay/CVE-2026-136586
+- wordpress-woocommerce-multilingual/CVE-2026-130325
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -15135,6 +15161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openforum-mock
 - openforum/CVE-2008-7066
 
+## openimis-mock
+- openimis/CVE-2026-82489
+
 ## openinferno-oiblogs-mock
 - openinferno/openinferno-oiblogs-loadscripts-lfi
 
@@ -16540,6 +16569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
+
+## praisonai-mock
+- praisonai/CVE-2026-140348
 
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
@@ -19782,6 +19814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weborf-mock
 - weborf/weborf-traversal
 
+## weborf-webdav-mock
+- weborf/CVE-2026-142488
+
 ## webp-server-go-53779-mock
 - webp-server-go/CVE-2026-53779
 
@@ -20581,6 +20616,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-udraw-mock
 - wordpress-udraw/CVE-2026-128853
+- wordpress-udraw/CVE-2026-128857
+- wordpress-udraw/CVE-2026-128857-upload
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
