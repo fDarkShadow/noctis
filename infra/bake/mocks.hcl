@@ -435,6 +435,7 @@ group "default" {
     "bitweaver-5192-mock",
     "bitweaver-mock",
     "bitweaver-register-xss-mock",
+    "bitzoom-mock",
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
@@ -722,6 +723,7 @@ group "default" {
     "cloudpaste-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cms-sqli-lot696-mock",
     "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
@@ -898,6 +900,7 @@ group "default" {
     "cve-2026-lot547-mock",
     "cve-2026-lot572-mock",
     "cve-2026-lot576-mock",
+    "cve-2026-lot680-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -1309,6 +1312,7 @@ group "default" {
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "evershop-mock",
+    "eversync-mock",
     "evidently-75111-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
@@ -2454,6 +2458,7 @@ group "default" {
     "lot654-multi-mock",
     "lot678-sqli-mock",
     "lot682-sqli-mock",
+    "lot683-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -2613,6 +2618,7 @@ group "default" {
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
+    "meneame-pligg-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -2785,6 +2791,7 @@ group "default" {
     "musebot-mock",
     "music-daemon-mock",
     "musicbox-xss-mock",
+    "musicco-mock",
     "muster-mock",
     "muucmf-mock",
     "mvnforum-1183-mock",
@@ -3342,6 +3349,7 @@ group "default" {
     "pearl-ip-camera-mock",
     "pearweb-mock",
     "pecio-cms-xss-mock",
+    "pedidos-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
@@ -4408,6 +4416,7 @@ group "default" {
     "theia-mock",
     "themerex-lfi-lot616-mock",
     "theserver-mock",
+    "thesystem-gsoap-labc-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
     "thinglinks-mock",
@@ -4756,6 +4765,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
+    "web-ofisi-listing-sqli-mock",
     "web-ofisi-mock",
     "web-plura-backup-mock",
     "web-remote-viewer-mock",
@@ -9474,6 +9484,15 @@ target "bitweaver-register-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bitzoom-mock" {
+  name       = "bitzoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitzoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitzoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bizdb-mock" {
   name       = "bizdb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12041,6 +12060,15 @@ target "cms-made-simple-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cms-sqli-lot696-mock" {
+  name       = "cms-sqli-lot696-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-sqli-lot696-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-sqli-lot696-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmscout-ibrowser-mock" {
   name       = "cmscout-ibrowser-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13618,6 +13646,15 @@ target "cve-2026-lot576-mock" {
   context    = "../docker/cve-2026-lot576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cve-2026-lot576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cve-2026-lot680-mock" {
+  name       = "cve-2026-lot680-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot680-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot680-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17289,6 +17326,15 @@ target "evershop-mock" {
   context    = "../docker/evershop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/evershop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eversync-mock" {
+  name       = "eversync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eversync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eversync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27519,6 +27565,15 @@ target "lot682-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot683-2026-mock" {
+  name       = "lot683-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot683-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot683-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lotus-domino-0009-mock" {
   name       = "lotus-domino-0009-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28943,6 +28998,15 @@ target "memphis-mock" {
   context    = "../docker/memphis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memphis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meneame-pligg-mock" {
+  name       = "meneame-pligg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meneame-pligg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meneame-pligg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30476,6 +30540,15 @@ target "musicbox-xss-mock" {
   context    = "../docker/musicbox-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/musicbox-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "musicco-mock" {
+  name       = "musicco-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musicco-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musicco-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35455,6 +35528,15 @@ target "pecio-cms-xss-mock" {
   context    = "../docker/pecio-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pedidos-mock" {
+  name       = "pedidos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pedidos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pedidos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44970,6 +45052,15 @@ target "theserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thesystem-gsoap-labc-mock" {
+  name       = "thesystem-gsoap-labc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thesystem-gsoap-labc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thesystem-gsoap-labc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thin-webserver-detect-mock" {
   name       = "thin-webserver-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48086,6 +48177,15 @@ target "web-installers-mock" {
   context    = "../docker/web-installers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-installers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-ofisi-listing-sqli-mock" {
+  name       = "web-ofisi-listing-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-ofisi-listing-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-ofisi-listing-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
