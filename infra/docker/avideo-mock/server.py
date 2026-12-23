@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485).
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
+AVIDEO_VERSION overrides the footer release (CVE-2026-72748 version test).
 """
 import json
 import os
@@ -15,7 +16,7 @@ from mocklib import serve
 
 MODE = os.environ.get("AVIDEO_MODE", "patched")
 VULN = MODE == "vuln"
-VERSION = "26.0" if VULN else "29.0"
+VERSION = os.environ.get("AVIDEO_VERSION") or ("26.0" if VULN else "29.0")
 SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
 
 
