@@ -1425,6 +1425,7 @@ group "default" {
     "goollery-2246-mock",
     "gorse-mock",
     "gosmart-mock",
+    "gotenberg-2026-mock",
     "gpac-mock",
     "gpt-crawler-mock",
     "gpt4free-mcp-mock",
@@ -1678,6 +1679,7 @@ group "default" {
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
+    "infusedwoo-2026-mock",
     "infusionsoft-gravityforms-mock",
     "ingate-siparator-detect-mock",
     "ingres-iigcd-detect-mock",
@@ -3733,6 +3735,7 @@ group "default" {
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
+    "strapi-2026-mock",
     "stronghold-mock",
     "stronghold-swish-mock",
     "struts-0094-mock",
@@ -17605,6 +17608,15 @@ target "gosmart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gotenberg-2026-mock" {
+  name       = "gotenberg-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gotenberg-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gotenberg-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gpac-mock" {
   name       = "gpac-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19865,6 +19877,15 @@ target "informix-detect-mock" {
   context    = "../docker/informix-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/informix-detect-mock:${variant}"]
+}
+
+target "infusedwoo-2026-mock" {
+  name       = "infusedwoo-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infusedwoo-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infusedwoo-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "infusionsoft-gravityforms-mock" {
@@ -38202,6 +38223,15 @@ target "storecalc-traversal-mock" {
   context    = "../docker/storecalc-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/storecalc-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "strapi-2026-mock" {
+  name       = "strapi-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/strapi-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/strapi-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
