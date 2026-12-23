@@ -8,7 +8,7 @@
   "3cx/3cx-phone-system-detect.yaml": "22bb36f9c2b6981b4f3a75d5dae2cb84a3546da2c51aa11ef472f81b52fc8cf1",
   "4images/CVE-2006-0899.yaml": "8bc32858681bfc2e7ab4e43bdbcf930ec968a03c5fce7afbaf16331a15296110",
   "68kb/68kb-show-php-file-read.yaml": "57a6005d007325fb213ea9011a6fb4ca162dce9375821542c3700c7145759a04",
-  "9router/CVE-2026-59800.yaml": "e0accf0057046661a32c82250fa6eb9e63ce75d1d1b5c89306f6f59104267580",
+  "9router/CVE-2026-59800.yaml": "2721ec434ef205a0840a1748f03698411baf451fb6fd15d2a09a4f6d685bb393",
   "a-blog/CVE-2010-4917.yaml": "5745b6ac52ff2c1d30c7374afe715f9bf7a91d4089ab29da52ddbcdfd08f77fd",
   "a2billing/a2billing-entity-backup-exposure.yaml": "51462f98a66744687470388de99f8dffa492e4557018cdeea0bc9639b702c1d3",
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
