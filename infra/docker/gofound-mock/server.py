@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GoFound API mock (CVE-2026-120444).
 
-GOFOUND_MODE: vuln (no auth, traversal accepted) | patched (names with ".." rejected) |
+GOFOUND_MODE: vuln (no auth, traversal accepted) | vuln11 (1.1.x, nil pointer on unknown names) | patched (names with ".." rejected) |
 auth (Basic auth on /api) | other (another service).
 """
 import os
@@ -41,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, '{"state":false,"message":"database is empty"}')
             if MODE == "patched" and ".." in name:
                 return self._send(200, '{"state":false,"message":"invalid database name"}')
+            if MODE == "vuln11":
+                return self._send(200, '{"state":false,"message":"runtime error: invalid memory address or nil pointer dereference"}')
             return self._send(200, '{"state":false,"message":"数据库不存在"}')
         return self._send(404, "404 page not found")
 

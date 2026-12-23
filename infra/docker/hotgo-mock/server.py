@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HotGo OpenAPI mock (CVE-2026-120447).
 
-HOTGO_MODE: vuln (SendSmsReq accepts code) | patched (field removed) | other (another GoFrame app
+HOTGO_MODE: vuln (SendSmsReq accepts code) | vuln_old (same, schema of GoFrame 2.7.0 and older) | patched (field removed) | other (another GoFrame app
 whose MobileLoginReq has a code field).
 """
 import json
@@ -14,13 +14,15 @@ MODE = os.environ.get("HOTGO_MODE", "patched")
 
 
 def field(text):
+    if MODE == "vuln_old":
+        return {"description": text, "format": "string", "properties": {}, "type": "string"}
     return {"description": text, "format": "string", "type": "string"}
 
 
 def document():
     prefix = "demo" if MODE == "other" else "hotgo"
     send = {"event": field("event"), "mobile": field("mobile")}
-    if MODE in ("vuln", "other"):
+    if MODE in ("vuln", "vuln_old", "other"):
         send["code"] = field("code")
     schemas = {
         prefix + ".api.admin.common.MobileLoginReq": {
