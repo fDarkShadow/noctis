@@ -902,6 +902,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avideo-mock
 - avideo/CVE-2026-126542
+- avideo/CVE-2026-145040
+- avideo/CVE-2026-145051
 - avideo/CVE-2026-28501
 - avideo/CVE-2026-33292
 - avideo/CVE-2026-33352
@@ -20732,6 +20734,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-businessdirectory-mock
 - wordpress-wp-businessdirectory/CVE-2026-6070
+- wordpress-wp-businessdirectory/CVE-2026-89273
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
@@ -21087,6 +21090,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-saveto-wishlist-mock
 - wordpress-saveto-wishlist-lite/CVE-2026-89236
+
+## wp-sendpress-2026-mock
+- wordpress-sendpress/CVE-2026-92988
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
