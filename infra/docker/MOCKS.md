@@ -322,6 +322,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aitemi-m300/CVE-2026-58457
 
 ## aiwu-mock
+- wordpress-aiwu/CVE-2026-2993
 - wordpress-aiwu/CVE-2026-6639
 
 ## aj-report-mock
@@ -9346,6 +9347,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
+- wordpress-court-reservation/CVE-2026-1250
 - wordpress-court-reservation/CVE-2026-127001
 - wordpress-creative-mail-by-constant-contact/CVE-2022-44740
 - wordpress-creative-mail-by-constant-contact/CVE-2026-3430
@@ -17423,6 +17425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## s3-bucket-listing-mock
 - general/s3-bucket-public-listing
 
+## s3-proxy-mock
+- s3-proxy/CVE-2026-42882
+
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
@@ -20226,6 +20231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## werss-mock
 - werss/CVE-2026-111687
+
+## wgdashboard-mock
+- wgdashboard/CVE-2026-44343
 
 ## whaticket-mock
 - whaticket/CVE-2026-111708
