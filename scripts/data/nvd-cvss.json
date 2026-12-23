@@ -3227,6 +3227,8 @@
   "CVE-2026-75429": {"primary":[],"secondary":[9.8]},
   "CVE-2026-9317": {"primary":[],"secondary":[8.1]},
   "CVE-2021-22136": {"primary":[3.5],"secondary":[]},
+"CVE-2026-81737": {"primary":[],"secondary":[8.8]},
+"CVE-2026-81286": {"primary":[],"secondary":[9.3]},
   "CVE-2015-8628": {"primary":[5.3],"secondary":[]},
   "CVE-2016-6337": {"primary":[7.5],"secondary":[]},
   "CVE-2017-8808": {"primary":[6.1],"secondary":[]},
