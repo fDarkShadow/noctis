@@ -85,6 +85,7 @@ group "default" {
     "aflog-mock",
     "afp-dsi-mock",
     "afs-callback-mock",
+    "agenta-mock",
     "agentchat-36719-mock",
     "agentflow-mock",
     "agenticseek-mock",
@@ -2042,6 +2043,7 @@ group "default" {
     "link-station-pro-login-mock",
     "linknat-vos-mock",
     "linknat-vos-sqli-mock",
+    "linkpi-encoder-mock",
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
@@ -3175,6 +3177,7 @@ group "default" {
     "pulse-secure-mock",
     "punbb-install-xss-mock",
     "puppet-enterprise-detect-mock",
+    "pvr-media-reviews-mock",
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
@@ -5493,6 +5496,15 @@ target "afs-callback-mock" {
   context    = "../docker/afs-callback-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/afs-callback-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agenta-mock" {
+  name       = "agenta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agenta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agenta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22979,6 +22991,15 @@ target "linknat-vos-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linkpi-encoder-mock" {
+  name       = "linkpi-encoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linkpi-encoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linkpi-encoder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "linkspheric-mock" {
   name       = "linkspheric-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33094,6 +33115,15 @@ target "puppet-enterprise-detect-mock" {
   context    = "../docker/puppet-enterprise-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/puppet-enterprise-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pvr-media-reviews-mock" {
+  name       = "pvr-media-reviews-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pvr-media-reviews-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pvr-media-reviews-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
