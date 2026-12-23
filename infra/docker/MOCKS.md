@@ -820,6 +820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## autoagent-mock
+- autoagent/CVE-2026-86124
+
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
 
@@ -866,6 +869,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-72748
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
+- avideo/CVE-2026-86729
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -2836,6 +2840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deepofix-mock
 - deepofix/CVE-2013-6796
 
+## deepseek-harness-mock
+- deepseek-harness/CVE-2026-82533
+
 ## deepwiki-mock
 - deepwiki/CVE-2026-72567
 
@@ -4019,6 +4026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
+## fiftyone-80426-mock
+- fiftyone/CVE-2026-80426
+
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
 - apache-httpd/CVE-2021-42013
@@ -4573,6 +4583,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gollem-3447-mock
 - horde/CVE-2010-3447
+
+## google-adk-mock
+- google-adk/CVE-2026-79707
 
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
@@ -10425,6 +10438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
+## ilias-80428-mock
+- ilias/CVE-2026-80428
+
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
@@ -12084,6 +12100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## marimo-mock
 - marimo/CVE-2026-39987
+
+## marker-mock
+- marker/CVE-2026-85684
 
 ## masa-cms-mock
 - masa-cms/CVE-2026-40330
@@ -16815,6 +16834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
 
+## senaite-54569-mock
+- senaite/CVE-2026-54569
+
 ## sendcard-mock
 - sendcard/CVE-2005-2404
 
@@ -19607,6 +19629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
 
+## wordpress-formidable-charts-mock
+- wordpress-formidable-charts/CVE-2026-15990
+
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
 
@@ -19708,6 +19733,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
+
+## wordpress-music-store-welcart-mock
+- wordpress-music-store/CVE-2026-82304
+- wordpress-welcart/CVE-2026-19887
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
@@ -20484,6 +20513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xikestor-25070-mock
 - xikestor-sks8310/CVE-2026-25070
 
+## xinference-mock
+- xinference/CVE-2026-85668
+
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
 
@@ -20602,6 +20634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-52770-mock
+- yeswiki/CVE-2026-52770
 
 ## yeswiki-mock
 - yeswiki/CVE-2026-46670

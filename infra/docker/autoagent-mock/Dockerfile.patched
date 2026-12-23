@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV AUTOAGENT_MODE=patched
+EXPOSE 12347
+CMD ["python3", "/app/server.py"]
