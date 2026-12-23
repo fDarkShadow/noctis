@@ -1534,6 +1534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory
 - xlight-ftp/CVE-2010-2695
 
+## barracuda-esg-116606-mock
+- barracuda-esg/CVE-2026-116606
+
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
 
@@ -2977,6 +2980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cs121-ups-mock
 - cs121-ups/cs121-ups-default-credentials
+
+## csghub-mock
+- csghub/CVE-2026-120426
 
 ## cslu-mock
 - cslu/CVE-2024-20439
@@ -15777,6 +15783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netwin-webnews-mock
 - netwin-webnews/CVE-2002-0290
 
+## network-ai-mock
+- network-ai/CVE-2026-120314
+
 ## network-query-tool-1964-mock
 - network-query-tool/CVE-2004-1964
 
@@ -23340,6 +23349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpdirectorykit-2026-mock
 - wordpress-wpdirectorykit/CVE-2026-27538
 - wordpress-wpdirectorykit/CVE-2026-28001
+
+## wpdirectorykit-idfield-mock
+- wordpress-wp-directory-kit/CVE-2026-109197
 
 ## wpdm-61948-mock
 - wordpress-wpdm-premium-packages/CVE-2026-61948
