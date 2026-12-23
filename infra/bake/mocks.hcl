@@ -1783,6 +1783,7 @@ group "default" {
     "jrun-mock",
     "jserv-jsp-xss-mock",
     "jshop-2084-mock",
+    "juggle-mock",
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
@@ -1848,6 +1849,7 @@ group "default" {
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
     "langflow-10561-mock",
+    "langflow-12940-mock",
     "langflow-mock",
     "language-system-34108-mock",
     "lanproxy-mock",
@@ -1860,6 +1862,7 @@ group "default" {
     "laravel-http-detect-mock",
     "laravel-mock",
     "lasernet-cms-sqli-mock",
+    "lazyown-mock",
     "lcdproc-detect-mock",
     "ldap-mock",
     "ldap-ntds-info-mock",
@@ -3010,6 +3013,7 @@ group "default" {
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
+    "rails-66066-mock",
     "rails-detect-mock",
     "rails-mock",
     "rainloop-mock",
@@ -3195,6 +3199,7 @@ group "default" {
     "sgallery-mock",
     "sgdynamo-htname-mock",
     "sgdynamo-mock",
+    "sglang-15969-mock",
     "sglang-mock",
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
@@ -20283,6 +20288,15 @@ target "jshop-2084-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "juggle-mock" {
+  name       = "juggle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/juggle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/juggle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jung-smart-visu-traversal-mock" {
   name       = "jung-smart-visu-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20861,6 +20875,15 @@ target "langflow-10561-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "langflow-12940-mock" {
+  name       = "langflow-12940-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-12940-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-12940-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "langflow-mock" {
   name       = "langflow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20964,6 +20987,15 @@ target "lasernet-cms-sqli-mock" {
   context    = "../docker/lasernet-cms-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lasernet-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lazyown-mock" {
+  name       = "lazyown-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lazyown-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lazyown-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31226,6 +31258,15 @@ target "rails-3224-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rails-66066-mock" {
+  name       = "rails-66066-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rails-66066-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rails-66066-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rails-detect-mock" {
   name       = "rails-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32866,6 +32907,15 @@ target "sgdynamo-mock" {
   context    = "../docker/sgdynamo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgdynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sglang-15969-mock" {
+  name       = "sglang-15969-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglang-15969-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglang-15969-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

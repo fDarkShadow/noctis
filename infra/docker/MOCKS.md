@@ -11043,6 +11043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 
+## juggle-mock
+- juggle/CVE-2026-67208
+
 ## jung-smart-visu-traversal-mock
 - jung-smart-visu/jung-smart-visu-path-traversal
 
@@ -11240,6 +11243,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## langflow-10561-mock
 - langflow/CVE-2026-10561
 
+## langflow-12940-mock
+- langflow/CVE-2026-12940
+- langflow/CVE-2026-12940-mcp-stdio-rce
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 - langflow/CVE-2026-21445
@@ -11282,6 +11289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
+
+## lazyown-mock
+- lazyown/CVE-2026-68502
 
 ## lcdproc-detect-mock
 - lcdproc/lcdproc-detect
@@ -15960,6 +15970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rails-3224-mock
 - rails/CVE-2015-3224
 
+## rails-66066-mock
+- rails/CVE-2026-66066
+
 ## rails-detect-mock
 - rails/rails-detect
 
@@ -16541,6 +16554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
+
+## sglang-15969-mock
+- sglang/CVE-2026-15969
 
 ## sglang-mock
 - sglang/CVE-2026-3059
