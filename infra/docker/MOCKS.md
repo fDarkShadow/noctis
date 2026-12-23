@@ -16259,6 +16259,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
 
+## netart-lot679-mock
+- 202cms/202cms-login-sqli
+- netartmedia-car-dealer/CVE-2019-25534
+- netartmedia-real-estate-agency/CVE-2019-25536
+- netartmedia-real-estate-portal/CVE-2019-25543
+
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
 

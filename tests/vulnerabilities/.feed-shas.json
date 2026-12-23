@@ -1,4 +1,8 @@
 {
+  "202cms/202cms-login-sqli.yaml": "459830b8049ffded8b501f6c7195ba02ce5340de166153934241b90d54bd7aaa",
+  "netartmedia-car-dealer/CVE-2019-25534.yaml": "d85c0940d8278e09a8bee9485c237dbb6579624f8a60785826ac1882ac6f0f04",
+  "netartmedia-real-estate-agency/CVE-2019-25536.yaml": "40d84acde9279b6388a877b1ac73a4845447c712df55240bf8902fadf072ef5b",
+  "netartmedia-real-estate-portal/CVE-2019-25543.yaml": "5440765c85025f03d0073d9c4fe19c18620eec6b080cdc0d3d549196bcf3dd24",
   "1024cms/1024cms-force-download-lfi.yaml": "4065529c6dce8cac77817c8bd8bade1f0fa792d3f9b0d4a2e245b6da1640b707",
   "11in1/CVE-2012-0996.yaml": "9b968f770d7df1cf162d10eb5ebb91cb6a155987175d614041461b7ea86f77c9",
   "12planet-chat/CVE-2004-0678.yaml": "4f62f6f94804f47f0c27e6ca986aa8ee8c8e493bbc45a075601590d85e54fe86",

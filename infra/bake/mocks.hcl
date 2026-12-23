@@ -2854,6 +2854,7 @@ group "default" {
     "netapp-ontap-detect-mock",
     "netart-car-portal-login-mock",
     "netart-car-portal-mock",
+    "netart-lot679-mock",
     "netartmedia-websiteadmin-mock",
     "netasq-detect-mock",
     "netatalk-mock",
@@ -31079,6 +31080,15 @@ target "netart-car-portal-mock" {
   context    = "../docker/netart-car-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netart-car-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netart-lot679-mock" {
+  name       = "netart-lot679-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netart-lot679-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netart-lot679-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
