@@ -129,6 +129,7 @@ group "default" {
     "alcatel-omnivista-mock",
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
+    "ale-mock",
     "alefmentor-mock",
     "alerta-mock",
     "alfresco-transform-mock",
@@ -6190,6 +6191,15 @@ target "alchemy-eye-mock" {
   context    = "../docker/alchemy-eye-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alchemy-eye-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ale-mock" {
+  name       = "ale-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ale-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ale-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
