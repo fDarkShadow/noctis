@@ -4955,6 +4955,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fortinet-snmp-mock
 - fortianalyzer/CVE-2026-126262
+- fortianalyzer/CVE-2026-147577
 - fortiauthenticator/CVE-2026-126238
 - fortiauthenticator/CVE-2026-126257
 - fortiauthenticator/CVE-2026-149138
@@ -13518,6 +13519,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-nav-menu-manager/CVE-2026-146629
 - wordpress-sonaar-mp3-audio-player/CVE-2026-136897
 - wordpress-woo-payping-gateway/CVE-2026-128063
+
+## lot582-2026-mock
+- lakasir/CVE-2026-149105
+- openl-tablets/CVE-2026-147792
+- openl-tablets/CVE-2026-147792-rce
+- spiral/CVE-2026-77402
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
