@@ -4996,6 +4996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
 
+## fuxa-42922-mock
+- fuxa/CVE-2026-42922
+
 ## fuxa-mock
 - fuxa/CVE-2026-13207
 - fuxa/CVE-2026-25752
@@ -9824,6 +9827,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
+- wordpress-bricks-theme/CVE-2026-118803
+- wordpress-bricks-theme/CVE-2026-118804
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -10301,6 +10306,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
+- wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578

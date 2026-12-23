@@ -1421,6 +1421,7 @@ group "default" {
     "funnel-builder-checkout-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
+    "fuxa-42922-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
@@ -17934,6 +17935,15 @@ target "fusion-sbx-mock" {
   context    = "../docker/fusion-sbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fusion-sbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fuxa-42922-mock" {
+  name       = "fuxa-42922-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuxa-42922-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuxa-42922-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
