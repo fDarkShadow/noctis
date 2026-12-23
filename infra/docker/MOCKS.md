@@ -16860,6 +16860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pialert/CVE-2026-44886
 - pialert/CVE-2026-44887
 
+## pickplugins-qa-mock
+- wordpress-pickplugins-question-answer/CVE-2026-10207
+
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
 
@@ -18138,6 +18141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/shttp-detect
 
 ## sick-lector-mock
+- sick-inspector/CVE-2026-11841
 - sick-lector/CVE-2026-2330
 - sick-lector/CVE-2026-2331
 
@@ -20540,6 +20544,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webshop-hun/CVE-2015-2244
 
 ## websphere-giop-detect-mock
+- websphere/CVE-2026-16184
 - websphere/ibm-websphere-giop-detect
 
 ## websphere-http-detect-mock

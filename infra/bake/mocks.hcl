@@ -3171,6 +3171,7 @@ group "default" {
     "piaf-hms-mock",
     "pialert-44888-mock",
     "pialert-mock",
+    "pickplugins-qa-mock",
     "pie-register-7377-mock",
     "pihole-dns-detect-mock",
     "pineapp-4067-mock",
@@ -33277,6 +33278,15 @@ target "pialert-mock" {
   context    = "../docker/pialert-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pialert-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pickplugins-qa-mock" {
+  name       = "pickplugins-qa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pickplugins-qa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pickplugins-qa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
