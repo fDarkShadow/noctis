@@ -9703,7 +9703,7 @@
   "wordpress-affiliates-manager/CVE-2021-24844.yaml": "01c0fac8db7d3ca367c1dc7bc9e782ddfb866f674fed727f2f9a1bc07b72e049",
   "wordpress-affiliates-manager/CVE-2021-25078.yaml": "687741b23293ebeeb6108d3bd3b4c54b866a91a731ab4ba14b58d9aef0924d73",
   "wordpress-affiliates-manager/CVE-2022-2799.yaml": "0364e0a49ceabbed0a7d91ebd7a19994658b7585408b4005c8999eea0626f4b9",
-  "wordpress-affiliates-manager/CVE-2026-73355.yaml": "d0fa9b600ee4de9fc611a26030046254a23b4a47af2ef6fba815c1e3143e75fc",
+  "wordpress-affiliates-manager/CVE-2026-73355.yaml": "8ace8f769ad7d0efb5415b20f274915aef9872de108508dee595dcbe64e9a3d0",
   "wordpress-ai-engine/CVE-2026-15988.yaml": "91606be97019dab29f00928736258bdca4667acdb918b21775b47ca06b207c48",
   "wordpress-aiwu/CVE-2026-6639.yaml": "6c61eec30cadc40091eba749faf3407ba93c6d9434b465d73674ecfb2ac24dd8",
   "wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss.yaml": "97571965e9797865385c1f508bc4bc240c6e5c11f8c874a53235b2ce5fca240c",
