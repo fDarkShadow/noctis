@@ -1435,6 +1435,7 @@ group "default" {
     "geo-mashup-2416-mock",
     "geo-mashup-4060-mock",
     "geo-my-wp-52715-mock",
+    "geo-my-wp-85200-mock",
     "geoclassifieds-49475-mock",
     "geonetwork-mock",
     "geoserver-mock",
@@ -2112,6 +2113,7 @@ group "default" {
     "korgo-worm-mock",
     "koschtit-mock",
     "kotaemon-mock",
+    "krayin-inbound-mock",
     "krayin-mock",
     "kronos-telnet-mock",
     "ktransformers-sched-mock",
@@ -3359,6 +3361,7 @@ group "default" {
     "praisonai-bridge-mock",
     "praisonai-call-agents-mock",
     "praisonai-call-mock",
+    "praisonai-jobs-mock",
     "praisonai-mock",
     "praisonai-ts-mcp-mock",
     "prefect-mock",
@@ -17965,6 +17968,15 @@ target "geo-my-wp-52715-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geo-my-wp-85200-mock" {
+  name       = "geo-my-wp-85200-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geo-my-wp-85200-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geo-my-wp-85200-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geoclassifieds-49475-mock" {
   name       = "geoclassifieds-49475-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24011,6 +24023,15 @@ target "kotaemon-mock" {
   context    = "../docker/kotaemon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kotaemon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "krayin-inbound-mock" {
+  name       = "krayin-inbound-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/krayin-inbound-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/krayin-inbound-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35154,6 +35175,15 @@ target "praisonai-call-mock" {
   context    = "../docker/praisonai-call-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/praisonai-call-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "praisonai-jobs-mock" {
+  name       = "praisonai-jobs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-jobs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-jobs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
