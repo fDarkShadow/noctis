@@ -8736,6 +8736,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-cmp-coming-soon-maintenance/CVE-2022-0188
 - wordpress-cmp-coming-soon-maintenance/CVE-2023-2159
+- wordpress-cocart/CVE-2026-59536
 - wordpress-code-snippets/CVE-2020-8417
 - wordpress-code-snippets/CVE-2021-25008
 - wordpress-code-snippets/CVE-2022-25617
@@ -8875,6 +8876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2025-6464
 - wordpress-forminator/CVE-2026-5192
 - wordpress-funnel-builder/CVE-2026-42381
+- wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-give/CVE-2019-13578
@@ -18994,6 +18996,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
+
+## wordpress-2026-proof-mock
+- wordpress-relevanssi-light/CVE-2026-59533
+- wordpress-rtmedia/CVE-2026-59549
+- wordpress-woo-stripe-payment/CVE-2026-59530
 
 ## wordpress-2287-mock
 - wordpress/CVE-2013-2287
