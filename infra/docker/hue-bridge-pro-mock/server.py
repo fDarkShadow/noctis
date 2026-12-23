@@ -3,7 +3,7 @@
 
 HUE_MODE  vuln (affected software, anonymous MQTT) | patched (fixed software, MQTT refused)
 HUE_MODEL model reported by /api/config (default BSB003)
-HUE_MQTT  overrides the broker: accept | refuse | off
+HUE_MQTT  overrides the broker: accept | refuse | drop (accepts then closes) | off
 """
 import json
 import os
@@ -40,6 +40,8 @@ def mqtt_client(conn):
     try:
         conn.settimeout(5)
         conn.recv(1024)
+        if MQTT == "drop":
+            return
         conn.sendall(bytes([0x20, 0x02, 0x00, 0x00 if MQTT == "accept" else 0x05]))
     except OSError:
         pass
