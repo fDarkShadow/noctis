@@ -1590,6 +1590,7 @@ group "default" {
     "hermes-webui-terminal-mock",
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
+    "hexpm-129514-mock",
     "heyform-63429-mock",
     "hfs-97360-mock",
     "hfs-mock",
@@ -3589,6 +3590,7 @@ group "default" {
     "redeight-cms-mock",
     "redis-mock",
     "redis-wannamine-mock",
+    "redvector-136168-mock",
     "refbase-mock",
     "register-plus-redux-xss-mock",
     "registration-form-woocommerce-54807-mock",
@@ -19501,6 +19503,15 @@ target "hesk-5287-mock" {
   context    = "../docker/hesk-5287-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hesk-5287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hexpm-129514-mock" {
+  name       = "hexpm-129514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hexpm-129514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hexpm-129514-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37354,6 +37365,15 @@ target "redis-wannamine-mock" {
   context    = "../docker/redis-wannamine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redis-wannamine-mock:${variant}"]
+}
+
+target "redvector-136168-mock" {
+  name       = "redvector-136168-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redvector-136168-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redvector-136168-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "refbase-mock" {
