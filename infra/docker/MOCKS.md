@@ -14534,6 +14534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-http-detect-mock
 - nginx/nginx-http-detect
 
+## nginxpulse-mock
+- nginxpulse/CVE-2026-129171
+
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect
 
@@ -19934,6 +19937,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loja-automatica/CVE-2026-89297
 - wordpress-post-voting-system/CVE-2026-89302
 - wordpress-wp-verify-api/CVE-2026-89299
+
+## wordpress-2026-lot241-mock
+- wordpress-give-peer-to-peer/CVE-2026-82568
+- wordpress-give-peer-to-peer/CVE-2026-82663
+- wordpress-optimole/CVE-2026-124969
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
