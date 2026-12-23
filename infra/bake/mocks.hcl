@@ -2443,7 +2443,6 @@ group "default" {
     "lot608-2026-mock",
     "lot624-2026-mock",
     "lot654-multi-mock",
-    "lot673-mock",
     "lot682-sqli-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -2870,6 +2869,7 @@ group "default" {
     "netdisk-fast-download-mock",
     "netdynamics-mock",
     "netgain-download-mock",
+    "netgain-inout-jettweb-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgn2200-detect-mock",
@@ -27408,15 +27408,6 @@ target "lot654-multi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "lot673-mock" {
-  name       = "lot673-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot673-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot673-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "lot682-sqli-mock" {
   name       = "lot682-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31223,6 +31214,15 @@ target "netgain-download-mock" {
   context    = "../docker/netgain-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgain-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgain-inout-jettweb-mock" {
+  name       = "netgain-inout-jettweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgain-inout-jettweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgain-inout-jettweb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
