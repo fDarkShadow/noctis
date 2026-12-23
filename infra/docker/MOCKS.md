@@ -3197,6 +3197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dgraph-alpha-mock
 - dgraph/CVE-2026-40173
+- dgraph/CVE-2026-54061
 
 ## dgraph-zero-mock
 - dgraph/CVE-2026-142181
@@ -5260,6 +5261,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hoppscotch-mock
 - hoppscotch/CVE-2026-28215
+- hoppscotch/CVE-2026-59720
 
 ## horde-0932-mock
 - horde/CVE-2009-0932
@@ -17487,6 +17489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reos-jobs-lang-lfi-mock
 - reos/reos-jobs-lang-lfi
 
+## repomix-web-mock
+- repomix/CVE-2026-59703
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -17667,6 +17672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+
+## ruflo-mcp-bridge-mock
+- ruflo/CVE-2026-59726
 
 ## runtipi-mock
 - runtipi/CVE-2026-25116

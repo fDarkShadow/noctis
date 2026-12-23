@@ -3381,6 +3381,7 @@ group "default" {
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
     "reos-jobs-lang-lfi-mock",
+    "repomix-web-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "reservo-detect-mock",
@@ -3438,6 +3439,7 @@ group "default" {
     "ruby-cgi-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
+    "ruflo-mcp-bridge-mock",
     "runtipi-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
@@ -35122,6 +35124,15 @@ target "reos-jobs-lang-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "repomix-web-mock" {
+  name       = "repomix-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/repomix-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/repomix-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-tracker-mock" {
   name       = "request-tracker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35624,6 +35635,15 @@ target "ruckus-unleashed-mock" {
   context    = "../docker/ruckus-unleashed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruflo-mcp-bridge-mock" {
+  name       = "ruflo-mcp-bridge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruflo-mcp-bridge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruflo-mcp-bridge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
