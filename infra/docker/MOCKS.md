@@ -5682,6 +5682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gw-security-camera-default-mock
 - gw-security/gw-security-camera-default-credentials
 
+## gym-management-mock
+- gym-management-system/CVE-2025-67146
+
 ## h2ogpt-mock
 - h2ogpt/CVE-2026-65700
 
@@ -10310,6 +10313,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-essential-blocks/CVE-2023-4386
 - wordpress-essential-blocks/CVE-2023-4402
 - wordpress-event-tickets-manager-for-woocommerce/CVE-2026-34898
+- wordpress-eventin/CVE-2025-14657
 - wordpress-events-made-easy/CVE-2023-28660
 - wordpress-events-manager/CVE-2018-0576
 - wordpress-events-manager/CVE-2023-48326
@@ -10356,6 +10360,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2026-66583
 - wordpress-forminator/CVE-2026-92229
 - wordpress-frontend-admin/CVE-2025-14736
+- wordpress-frontend-admin/CVE-2025-14741
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
