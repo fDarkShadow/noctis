@@ -104,7 +104,28 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(200, "<html><title>HFS - HTTP File Server</title></html>")
 
-    def do_POST(self): self.do_GET()
+    def do_POST(self):
+        if not self.headers.get("Content-Type", "").startswith("multipart/form-data"):
+            return self.do_GET()
+        # CVE-2026-97359: the refused upload's file name is rendered through the
+        # template engine on vulnerable builds; fixed builds escape it.
+        data = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1")
+        if ECHO_MODE:
+            self._send(200, "<html><body><pre>" + data + "</pre></body></html>")
+            return
+        m = re.search(r'filename="([^"]*)"', data)
+        name = m.group(1) if m else ""
+        if VULN_MODE:
+            name = expand_math(name)
+        else:
+            name = name.replace("%", "&#37;").replace("{", "&#123;")
+        body = ('[{ "err":"Not allowed.", "name":"%s" }\n]\n' % name).encode("latin-1")
+        self.send_response_only(200)
+        self.send_header("Server", "HFS 2.4.0 RC7")
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
 
 if __name__ == "__main__":
