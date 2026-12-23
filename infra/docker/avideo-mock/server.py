@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250).
+-89250, -126542).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
 AVIDEO_VERSION overrides the footer release (version tests).
 AVIDEO_REGIONS=absent: the User_Location table is not installed.
+AVIDEO_SOCIAL=none: no social login plugin is enabled on /view/user.php.
 """
 import itertools
 import json
@@ -84,6 +85,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
         elif url.path in ("/view/about.php", "/view/help.php"):
             self._page("About" if "about" in url.path else "Help")
+        elif url.path == "/view/user.php":
+            button = ""
+            if os.environ.get("AVIDEO_SOCIAL") != "none":
+                button = "<script>var popup = window.open('/login?type=Yahoo&redirectUri=', 'loginYPT');</script>"
+            self._send(200, f'<!DOCTYPE html><html><body><form id="loginForm"></form>{button}</body></html>')
         elif url.path == "/plugin/Live/standAloneFiles/getRecordedFile.php":
             if not VULN:
                 self._send(403, "forbidden")

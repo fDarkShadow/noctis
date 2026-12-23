@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
             if AGP:
                 page += ('<form id="gallery_upload" method="post"><input type="file" name="gallery[]">'
                          '<input type="hidden" id="name_of_nonce_field" name="name_of_nonce_field" value="0a1b2c3d4e" />'
-                         "</form><script>var data = {action: \"remove_attach\", security: '5f6a7b8c9d'}</script>")
+                         "</form><script>function remove_attach(id){ var data = {action: \"remove_attach\", security: '5f6a7b8c9d'} }</script>")
             nonce = "" if MODE == "vuln_norest" else ',"nonce":"1122334455"'
             page += ('<script>window.EasyDragDropUploader = {"labelIdle":"Browse"%s};</script>'
                      '<script src="/wp-content/plugins/easy-file-uploader/dist/main.min.js?ver=%s"></script>'
