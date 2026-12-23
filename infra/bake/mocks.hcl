@@ -4043,6 +4043,7 @@ group "default" {
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
+    "wordpress-lot85-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -40469,6 +40470,15 @@ target "wordpress-lot76-mock" {
   context    = "../docker/wordpress-lot76-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-lot76-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-lot85-mock" {
+  name       = "wordpress-lot85-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot85-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot85-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
