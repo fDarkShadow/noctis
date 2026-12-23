@@ -1623,6 +1623,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bold-reports-mock
 - bold-reports/CVE-2026-65687
 
+## bolo-mock
+- bolo/CVE-2026-129493
+
 ## boltwire-2651-mock
 - boltwire/CVE-2013-2651
 
@@ -2359,6 +2362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cloudflare-trace-mock
 - general/cloudflare-cdn-cgi-trace
 
+## cloudpaste-mock
+- cloudpaste/CVE-2026-129494
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -2820,6 +2826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cyrus-imsp-abook-overflow-mock
 - cyrus-imsp/cyrus-imsp-abook-overflow
+
+## cyrus-sasl-srp-mock
+- cyrus-sasl/CVE-2026-129483
 
 ## dabber-4393-mock
 - dabber/dabber-worm-backdoor
@@ -11601,6 +11610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kajona-4742-mock
 - kajona/kajona-downloads-systemid-xss
+
+## kalmia-mock
+- kalmia/CVE-2026-129547
 
 ## kaltura-mock
 - kaltura/CVE-2016-15044
