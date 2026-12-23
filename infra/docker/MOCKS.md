@@ -6747,6 +6747,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - checkmk/CVE-2023-6157
 - checkmk/CVE-2023-6251
 - churchcrm/CVE-2026-39337
+- cleantalk-anti-spam/CVE-2026-1490
 - cms-made-simple/CVE-2016-7904
 - cms-made-simple/CVE-2017-11404
 - cms-made-simple/CVE-2017-11405
@@ -10634,6 +10635,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zabbix/CVE-2011-3265
 - zabbix/CVE-2011-4615
 - zabbix/CVE-2011-5027
+- zarinpal-woocommerce/CVE-2026-2592
 
 ## httpcombiner-mock
 - httpcombiner/httpcombiner-web-config-disclosure
@@ -21302,6 +21304,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-lot250-mock
 - wordpress-nexter-blocks-pro/CVE-2026-125294
 - wordpress-wordform/CVE-2026-127024
+
+## wp-lot287-mock
+- business-directory-plugin/CVE-2026-2576
+- photostack-gallery/CVE-2026-2024
+- wpnakama/CVE-2026-2495
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
