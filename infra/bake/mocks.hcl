@@ -101,6 +101,7 @@ group "default" {
     "agenticseek-mock",
     "agno-agentos-mock",
     "agora-mock",
+    "agora-project-fileread-mock",
     "agora-project-mock",
     "ai-goofish-monitor-mock",
     "aihs-mock",
@@ -792,6 +793,7 @@ group "default" {
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
     "core-ftp-mock",
+    "core-php-admin-panel-70758-mock",
     "corehttp-mock",
     "coreshop-mock",
     "cost-calculator-builder-pro-mock",
@@ -2406,6 +2408,7 @@ group "default" {
     "lucee-http-detect-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lupsonline-link-netwerk-15285-mock",
     "lutron-detect-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
@@ -2895,6 +2898,7 @@ group "default" {
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
+    "noaa-las-mock",
     "nodebb-9286-mock",
     "nodepress-mock",
     "nodesforum-mock",
@@ -4824,6 +4828,7 @@ group "default" {
     "wordpress-2026-lot491-mock",
     "wordpress-2026-lot509-mock",
     "wordpress-2026-lot589-mock",
+    "wordpress-2026-lot627-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -5379,6 +5384,7 @@ group "default" {
     "yishaadmin-mock",
     "yoco-logs-mock",
     "yonyou-u8-crm-mock",
+    "youdatasum-cpas-57529-mock",
     "youdatasum-cpas-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
@@ -6356,6 +6362,15 @@ target "agora-mock" {
   context    = "../docker/agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agora-project-fileread-mock" {
+  name       = "agora-project-fileread-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agora-project-fileread-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agora-project-fileread-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12536,6 +12551,15 @@ target "core-ftp-mock" {
   context    = "../docker/core-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/core-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "core-php-admin-panel-70758-mock" {
+  name       = "core-php-admin-panel-70758-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/core-php-admin-panel-70758-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/core-php-admin-panel-70758-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26957,6 +26981,15 @@ target "lucent-vitalsuite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lupsonline-link-netwerk-15285-mock" {
+  name       = "lupsonline-link-netwerk-15285-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lupsonline-link-netwerk-15285-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lupsonline-link-netwerk-15285-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lutron-detect-mock" {
   name       = "lutron-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31321,6 +31354,15 @@ target "nntp-starttls-detect-mock" {
   context    = "../docker/nntp-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nntp-starttls-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "noaa-las-mock" {
+  name       = "noaa-las-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noaa-las-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noaa-las-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48568,6 +48610,15 @@ target "wordpress-2026-lot589-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2026-lot627-mock" {
+  name       = "wordpress-2026-lot627-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot627-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot627-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-proof-mock" {
   name       = "wordpress-2026-proof-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -53554,6 +53605,15 @@ target "yonyou-u8-crm-mock" {
   context    = "../docker/yonyou-u8-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yonyou-u8-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "youdatasum-cpas-57529-mock" {
+  name       = "youdatasum-cpas-57529-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/youdatasum-cpas-57529-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/youdatasum-cpas-57529-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

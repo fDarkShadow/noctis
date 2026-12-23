@@ -314,6 +314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agora-mock
 - agora/CVE-2001-1199
 
+## agora-project-fileread-mock
+- agora-project/CVE-2025-67076
+
 ## agora-project-mock
 - agora-project/CVE-2026-63146
 - agora-project/CVE-2026-63163
@@ -2916,6 +2919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## core-ftp-mock
 - core-ftp/core-ftp-dir-traversal
+
+## core-php-admin-panel-70758-mock
+- core-php-admin-panel/CVE-2025-70758
 
 ## corehttp-mock
 - corehttp/CVE-2009-3586
@@ -13724,6 +13730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lupsonline-link-netwerk-15285-mock
+- wordpress-lupsonline-link-netwerk/CVE-2025-15285
+
 ## lutron-detect-mock
 - lutron/lutron-detect
 
@@ -16341,6 +16350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nntp-starttls-detect-mock
 - general/nntp-starttls-detect
+
+## noaa-las-mock
+- noaa-las/CVE-2025-62193
 
 ## nodebb-9286-mock
 - nodebb/CVE-2015-9286
@@ -22577,6 +22589,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ali2woo-lite/CVE-2026-148824-include
 - wordpress-simple-user-registration/CVE-2026-9020
 
+## wordpress-2026-lot627-mock
+- wordpress-news-and-blog-designer-bundle/CVE-2025-14502
+- wordpress-shipping-rate-by-cities/CVE-2025-14770
+- wordpress-simply-schedule-appointments/CVE-2025-12166
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -24525,6 +24542,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yonyou-u8-crm-mock
 - yonyou-u8-crm/CVE-2024-58385
+
+## youdatasum-cpas-57529-mock
+- youdatasum-cpas/CVE-2025-57529
 
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
