@@ -2765,6 +2765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
+## db-gpt-73034-mock
+- db-gpt/CVE-2026-73034
+
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
@@ -17157,6 +17160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-gms-0332-mock
 - sonicwall-gms/CVE-2014-0332
 
+## sonicwall-gms-66147-mock
+- sonicwall-gms/CVE-2026-66147
+
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
 
@@ -19116,6 +19122,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
+
+## wordpress-2026-lot128-mock
+- wordpress-giftware/CVE-2026-15039
+- wordpress-woocommerce-subscriptions/CVE-2026-18391
+- wordpress-wp-directory-kit/CVE-2026-18474
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
