@@ -9,6 +9,7 @@ VNC_MODE
   none      RFB 003.008, security type 1 (None) only: no challenge to answer
 VNC_PASSWORD  override the password (default: "vnc" / strong one for patched)
 VNC_PORT      listening port (default 5900)
+VNC_DESKTOP   when set, answer ClientInit after a successful login with a ServerInit carrying this desktop name
 
 Single DES is implemented here (FIPS 46-3) because the base image has no crypto module;
 it is checked against the classic known-answer vector in selftest().
@@ -148,6 +149,12 @@ def handle(conn, peer):
         expect = des_encrypt_block(key, challenge[:8]) + des_encrypt_block(key, challenge[8:])
         if resp == expect:
             conn.sendall((0).to_bytes(4, "big"))
+            desktop = os.environ.get("VNC_DESKTOP", "").encode()
+            if desktop and recv_exact(conn, 1):
+                # width, height, 32 bpp little-endian true-colour pixel format, name
+                pixel = bytes([32, 24, 0, 1, 0, 255, 0, 255, 0, 255, 16, 8, 0, 0, 0, 0])
+                conn.sendall((1024).to_bytes(2, "big") + (768).to_bytes(2, "big") + pixel
+                             + len(desktop).to_bytes(4, "big") + desktop)
             conn.recv(4096)
         else:
             with LOCK:
