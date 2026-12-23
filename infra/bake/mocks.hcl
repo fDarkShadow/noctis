@@ -71,6 +71,7 @@ group "default" {
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
+    "adminer-dsn-mock",
     "adminsystems-cms-mock",
     "adobe-aem-detect-mock",
     "adobe-aem-mock",
@@ -3731,6 +3732,7 @@ group "default" {
     "siteengine-mock",
     "sitefinity-mock",
     "siteframe-search-xss-mock",
+    "siteleads-mock",
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
@@ -4189,6 +4191,7 @@ group "default" {
     "typemill-71518-mock",
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
+    "typo3-html5vp-mock",
     "typo3-mock",
     "typo3-scripts-download-mock",
     "typo3-translations-mock",
@@ -4450,6 +4453,7 @@ group "default" {
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "wegia-login-mock",
+    "weidmueller-router-mock",
     "wekan-mock",
     "weknora-mock",
     "wepresent-wipg-detect-mock",
@@ -5728,6 +5732,15 @@ target "admin-news-tools-mock" {
   context    = "../docker/admin-news-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admin-news-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adminer-dsn-mock" {
+  name       = "adminer-dsn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adminer-dsn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adminer-dsn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38420,6 +38433,15 @@ target "siteframe-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siteleads-mock" {
+  name       = "siteleads-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteleads-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteleads-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitemagic-smtpl-traversal-mock" {
   name       = "sitemagic-smtpl-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42515,6 +42537,15 @@ target "typo3-fileadmin-download-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-html5vp-mock" {
+  name       = "typo3-html5vp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-html5vp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-html5vp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-mock" {
   name       = "typo3-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44849,6 +44880,15 @@ target "wegia-login-mock" {
   context    = "../docker/wegia-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weidmueller-router-mock" {
+  name       = "weidmueller-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weidmueller-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weidmueller-router-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

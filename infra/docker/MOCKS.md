@@ -221,6 +221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## adminer-dsn-mock
+- adminer/CVE-2026-56705
+
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
@@ -6937,6 +6940,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- adminer/CVE-2026-56705
 - aja-helo-plus/CVE-2026-47097
 - anticsrf/CVE-2026-131914
 - apache-jspwiki/CVE-2018-20242
@@ -9357,6 +9361,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - traefik/CVE-2026-137478
 - traefik/CVE-2026-40912
 - traefik/CVE-2026-54762
+- typo3-html5videoplayer-powermail/CVE-2026-77138
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -9510,6 +9515,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- weidmueller-ie-sr-2tx/CVE-2026-63586
 - widzialnicms/CVE-2026-110468
 - widzialnicms/CVE-2026-110469
 - winstone/CVE-2026-56122
@@ -10219,6 +10225,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
+- wordpress-siteleads/CVE-2026-78268
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
 - wordpress-slide-anything/CVE-2022-1303
@@ -18781,6 +18788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteframe-search-xss-mock
 - siteframe/siteframe-search-xss
 
+## siteleads-mock
+- wordpress-siteleads/CVE-2026-78268
+
 ## sitemagic-smtpl-traversal-mock
 - sitemagic-cms/sitemagic-smtpl-traversal
 
@@ -20202,6 +20212,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-fileadmin-download-mock
 - typo3/typo3-fileadmin-download-localconf-disclosure
 
+## typo3-html5vp-mock
+- typo3-html5videoplayer-powermail/CVE-2026-77138
+
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
@@ -21023,6 +21036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wegia-login-mock
 - wegia/CVE-2026-28411
+
+## weidmueller-router-mock
+- weidmueller-ie-sr-2tx/CVE-2026-63586
 
 ## wekan-mock
 - wekan/CVE-2026-30845
