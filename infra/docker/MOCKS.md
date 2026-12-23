@@ -3457,6 +3457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## dedecms-referer-mock
+- dedecms/CVE-2021-48016
+
 ## deepaudit-mock
 - deepaudit/CVE-2026-129877
 
@@ -7434,6 +7437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zope/CVE-2008-5102
 - zope/CVE-2010-1104
 - zope/CVE-2010-3198
+
+## http-server-spa-mock
+- http-server-spa/CVE-2021-48030
 
 ## http-trace-mock
 - general/http-trace-enabled
@@ -18910,6 +18916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## redsea-ehr-mock
 - redsea-ehr/CVE-2024-14037
 
+## redv-signage-mock
+- red-v-signage/CVE-2020-36921
+
 ## redvector-136168-mock
 - redvector/CVE-2026-136168
 
@@ -19070,6 +19079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## robots-txt-mock
 - general/robots-txt-exposed
+
+## rocketchat-loadhistory-mock
+- rocket-chat/CVE-2021-48022
 
 ## rocketchat-mock
 - rocket-chat/CVE-2026-56845
@@ -21936,6 +21948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
+
+## weaver-exportimport-mock
+- weaver-ecology/CVE-2021-48023
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
