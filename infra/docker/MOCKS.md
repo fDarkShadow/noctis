@@ -23103,6 +23103,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-tillkit-mock
 - wordpress-tillkit/CVE-2026-91078
 
+## wordpress-tinyhttp-lot588-2026-mock
+- tinyhttp/CVE-2026-150205
+- wordpress-gamipress/CVE-2026-149121
+- wordpress-jet-appointments/CVE-2026-144346
+- wordpress-wp-directory-kit/CVE-2026-147825
+
 ## wordpress-toolspack-53366-mock
 - wordpress/toolspack-backdoor-rce
 

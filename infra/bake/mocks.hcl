@@ -4974,6 +4974,7 @@ group "default" {
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-tillkit-mock",
+    "wordpress-tinyhttp-lot588-2026-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-udraw-mock",
@@ -49855,6 +49856,15 @@ target "wordpress-tillkit-mock" {
   context    = "../docker/wordpress-tillkit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tillkit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-tinyhttp-lot588-2026-mock" {
+  name       = "wordpress-tinyhttp-lot588-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tinyhttp-lot588-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tinyhttp-lot588-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
