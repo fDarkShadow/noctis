@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Kali Forms mock (CVE-2026-3584). KALI_MODE: vuln, patched, other (another plugin's readme), noform (vulnerable
-readme, no public form)."""
+readme, no public form),
+noreadme (vulnerable, readme denied)."""
 import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -28,14 +29,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/wp-content/plugins/kali-forms/README.txt":
+            if MODE == "noreadme":
+                return self._send(403, "denied")
             name = "Some Other Plugin" if MODE == "other" else "Kali Forms \u2014 Contact Form & Drag-and-Drop Builder"
             version = "2.4.10" if MODE == "patched" else "2.4.9"
             return self._send(200, f"=== {name} ===\nStable tag: {version}\n", "text/plain; charset=UTF-8")
         if path == "/":
             return self._send(200, '<html><body class="home blog"><a href="/get-in-touch/">Contact</a></body></html>')
-        if path == "/get-in-touch/" and MODE != "noform":
+        if path in ("/get-in-touch/", "/contact/") and MODE not in ("noform", "other"):
             return self._send(200, '<html><head><link href="/wp-content/plugins/kali-forms/public/frontend.css"></head>'
-                              f'<body class="page page-id-{PAGE_ID}"><script>var KaliFormsObject = '
+                              f'<body class="page page-id-{PAGE_ID}"><script>var other = {{"ajax_nonce":"aaaaaaaaaa"}};</script>\n<script>var KaliFormsObject = '
                               f'{{"ajaxurl":"/wp-admin/admin-ajax.php","ajax_nonce":"{NONCE}"}};</script></body></html>')
         self._send(404, "Not found")
 
@@ -47,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         if data.get("data[nonce]") != NONCE:
             return self._send(200, '{"error":"Sneaky sneaky"}')
         form = data.get("data[formId]", "")
-        if (MODE in ("vuln", "other") and re.fullmatch(r"\d+", form)
+        if (MODE in ("vuln", "noreadme") and re.fullmatch(r"\d+", form)
                 and data.get("data[entryCounter]") == "var_dump" and data.get("data[thisPermalink]") == "wp_die"):
             return self._send(200, f"int({form})\n")
         self._send(200, '{"status":"ok","thank_you_message":""}')
