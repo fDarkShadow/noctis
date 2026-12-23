@@ -4417,6 +4417,7 @@ group "default" {
     "theia-mock",
     "themerex-lfi-lot616-mock",
     "theserver-mock",
+    "thesystem-gsoap-labc-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
     "thinglinks-mock",
@@ -4766,6 +4767,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
+    "web-ofisi-listing-sqli-mock",
     "web-ofisi-mock",
     "web-plura-backup-mock",
     "web-remote-viewer-mock",
@@ -45061,6 +45063,15 @@ target "theserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thesystem-gsoap-labc-mock" {
+  name       = "thesystem-gsoap-labc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thesystem-gsoap-labc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thesystem-gsoap-labc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thin-webserver-detect-mock" {
   name       = "thin-webserver-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -48186,6 +48197,15 @@ target "web-installers-mock" {
   context    = "../docker/web-installers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-installers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-ofisi-listing-sqli-mock" {
+  name       = "web-ofisi-listing-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-ofisi-listing-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-ofisi-listing-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
