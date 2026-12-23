@@ -10884,7 +10884,7 @@
   "wordpress-w3-total-cache/CVE-2026-9282-file-read.yaml": "7ec880ff4f571883b3cb3475d830f33357c0c7f8262eb9e5d2c409a64939da8f",
   "wordpress-w3-total-cache/CVE-2026-9282.yaml": "6e42bc9101d898b1bf0cb10abbeb0781467c7b06ebff86332aef684fea327f33",
   "wordpress-waiting/CVE-2023-28659.yaml": "f30f8b354d6882a6e01b081b6039972b32014ff613b6387bccc73d8ea2f198c3",
-  "wordpress-walletdoc/CVE-2026-103307.yaml": "3f700c4ca3f6f01e218e311561f8b47ec32f0dd47ee44fcdf284c9caae3533d7",
+  "wordpress-walletdoc/CVE-2026-103307.yaml": "1cae7e3c1febd8790287d73aab5bacbffc67fa2a958354d4468fd9e00aea5bb5",
   "wordpress-wc-product-table-lite/CVE-2026-34902.yaml": "71c50395eb96b309589a4e4cfce2ff20fd8ab573814016185830e0f5a69fcb06",
   "wordpress-wc-product-table-lite/CVE-2026-96814.yaml": "bb4121dfdbe475f9bdaf7fd69d1a4378c3ff01478f6485d810f0f3d1cd1a4e3f",
   "wordpress-wcfm-rest-api/CVE-2026-39794.yaml": "62f2252d95adc5678a98dbb20b6d152e787853565f7ab7a3bfebdea8c1f0af4b",
