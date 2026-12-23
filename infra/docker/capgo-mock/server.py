@@ -6,6 +6,8 @@ CAPGO_MODE
   patched   permission denied for the anon role
   empty     the table answers an empty list
   catchall  every path answers the same page
+  current   database functions: later schema, is_trial_org answers 0 (CVE-2026-56214 fixed)
+The vuln and patched modes also serve the is_trial_org and get_org_members functions (CVE-2026-56214, CVE-2026-56253).
 """
 import os
 import json
@@ -56,6 +58,24 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(401, '{"code":"42501","message":"permission denied for table global_stats"}', "application/json")
         else:
             self._send(404, "Not found")
+
+    def do_POST(self):
+        self._body()
+        u = urlsplit(self.path)
+        if MODE == "catchall":
+            self._send(200, "<html>Capgo</html>")
+        elif u.path not in ("/rest/v1/rpc/is_trial_org", "/rest/v1/rpc/get_org_members"):
+            self._send(404, "Not found")
+        elif self.headers.get("apikey") != KEY:
+            self._send(401, '{"message":"No API key found in request"}', "application/json")
+        elif MODE == "vuln":
+            self._send(200, "null" if u.path.endswith("is_trial_org") else "[]", "application/json")
+        elif MODE == "current" and u.path.endswith("is_trial_org"):
+            self._send(200, "0", "application/json")
+        elif u.path.endswith("is_trial_org"):
+            self._send(401, '{"code":"42501","message":"permission denied for function is_trial_org"}', "application/json")
+        else:
+            self._send(400, '{"code":"P0001","message":"NO_RIGHTS"}', "application/json")
 
 
 if __name__ == "__main__":
