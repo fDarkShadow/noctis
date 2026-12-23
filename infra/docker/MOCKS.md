@@ -7009,6 +7009,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - limesurvey/CVE-2024-42902
 - limesurvey/CVE-2024-42903
 - link-library/CVE-2026-16532
+- link-library/CVE-2026-18855
 - logmytrip/CVE-2026-16572
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
@@ -8059,6 +8060,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - prestashop/CVE-2020-5287
 - prestashop/CVE-2020-5288
 - prestashop/CVE-2020-5293
+- prosolution-wp-client/CVE-2026-14524
 - prosolution-wp-client/CVE-2026-6555
 - prtg/CVE-2016-5078
 - prtg/CVE-2017-12879
@@ -9302,6 +9304,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-print-my-blog/CVE-2019-11565
 - wordpress-product-input-fields-for-woocommerce/CVE-2026-19089
 - wordpress-profile-builder/CVE-2014-8492
+- wordpress-profile-builder/CVE-2026-15826
 - wordpress-promo-theme/CVE-2026-22325
 - wordpress-quick-event-manager/CVE-2023-23491
 - wordpress-quick-pagepost-redirect-plugin/CVE-2023-25063
@@ -10976,6 +10979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
+## joomla-icagenda-mock
+- joomla-icagenda/CVE-2026-67365
+
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
 
@@ -11084,6 +11090,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
+
+## joomla-phoca-cart-mock
+- joomla-phoca-cart/CVE-2026-74251
 
 ## joomla-publisher-sqli-mock
 - joomla/joomla-com-publisher-sql-injection
@@ -11714,6 +11723,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-fabrik/CVE-2026-67282
 - weberpmesv2/CVE-2026-49827
 - wordpress-ecab-taxi-booking-manager/CVE-2026-27345
+
+## lot131-2026-mock
+- wordpress-active-products-tables/CVE-2026-66436
+- wordpress-geo-mashup/CVE-2026-66450
+- wordpress-listdom/CVE-2026-61969
+- wordpress-omgf-pro/CVE-2026-61980
+- wordpress-wp-base-booking/CVE-2026-61962
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -14529,6 +14545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openchamber-mock
 - openchamber/CVE-2026-53975
 - openchamber/CVE-2026-53976
+- openchamber/openchamber-unauthenticated-command-execution
 
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
@@ -19275,6 +19292,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kirki/CVE-2026-12721
 - participants-database/CVE-2026-13596
 
+## wordpress-2026-lot139-mock
+- wordpress-affiliates-manager/CVE-2026-73355
+- wordpress-google-maps-easy/CVE-2026-73367
+- wordpress-jet-appointments/CVE-2026-73365
+- wordpress-wp-compress/CVE-2026-73343
+- wordpress-youzify/CVE-2026-73397
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -19548,6 +19572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
+## wordpress-object-sync-mock
+- wordpress-object-sync-for-salesforce/CVE-2026-15162
+
 ## wordpress-paymob-sqli-mock
 - wordpress-paymob-for-woocommerce/CVE-2026-15205
 
@@ -19566,6 +19593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
+## wordpress-pods-ajax-mock
+- wordpress-pods/CVE-2026-19598
+
 ## wordpress-premium-2026-mock
 - wordpress-blocksy-companion-pro/CVE-2026-39596
 - wordpress-hitek/CVE-2026-39582
@@ -19580,6 +19610,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-printcart-9725-mock
 - wordpress-printcart/CVE-2026-9725
+
+## wordpress-rapisafe-recaptcha-mock
+- wordpress-gdpr-compliant-recaptcha/CVE-2026-16145
+- wordpress-rapisafe-multi-file-cf7/CVE-2026-14484
 
 ## wordpress-rb-agency-mock
 - wordpress/wp-rb-agency-forcedownload-file-read
