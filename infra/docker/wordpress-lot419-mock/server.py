@@ -79,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         if path and PRODUCT == "icarry" and VARIANT == "" and VULN and path.startswith(LOG_DIR):
             today = datetime.now(timezone.utc).date().toordinal()
             logged = date.fromordinal(today - 3).isoformat()
-            if unquote(path[len(LOG_DIR):]) == "icarry_getRates-Request-[%s].log" % logged:
+            if unquote(path[len(LOG_DIR):]) == "icarry_orderDataToICarryRequest-[%s].log" % logged:
                 return self._send(200, LOG_BODY)
         if PRODUCT == "storegrowth" and VARIANT in ("", "other"):
             if path == "/" and VARIANT == "":
