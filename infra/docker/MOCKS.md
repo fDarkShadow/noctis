@@ -16574,6 +16574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nominas-mock
+- nominas/CVE-2018-25194
+
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
@@ -18482,6 +18485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## play-framework-mock
 - play-framework/play-framework-public-traversal
 
+## playjoom-mock
+- playjoom/CVE-2018-25197
+
 ## playsms-mock
 - playsms/CVE-2004-2263
 
@@ -19709,6 +19715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
+
+## serverzilla-mock
+- serverzilla/CVE-2018-25196
 
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
@@ -22505,6 +22514,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webwasher-mock
 - webwasher/webwasher-conf-xss
+
+## wecodex-cms-mock
+- wecodex-hotel-cms/CVE-2018-25195
+- wecodex-restaurant-cms/CVE-2018-25185
 
 ## weddingshare-mock
 - weddingshare/CVE-2026-134679
