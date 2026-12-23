@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Amelia events API (CVE-2026-116751). Modes: vuln (Lite 2.4.12, the sleep is obeyed), patched (Lite 2.4.13),
 noreadme (injectable, no readme), blocked (2.4.12 announced, not injectable), pro (9.9.1 announced, not
-injectable), other (another plugin answering nothing)."""
+injectable), oldpro (3.9.0, outside the range), other (another plugin answering nothing)."""
 import os
 import re
 import time
@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/wp-content/plugins/ameliabooking/readme.txt":
             if MODE in ("noreadme", "other"):
                 return self._send(404, "Not found")
-            version = {"patched": "2.4.13", "pro": "9.9.1"}.get(MODE, "2.4.12")
+            version = {"patched": "2.4.13", "pro": "9.9.1", "oldpro": "3.9.0"}.get(MODE, "2.4.12")
             return self._send(200, "=== Booking for Appointments and Events Calendar - Amelia ===\nStable tag: %s\n"
                               % version)
         query = parse_qs(url.query)

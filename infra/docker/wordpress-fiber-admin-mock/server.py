@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fiber Admin readme (CVE-2026-121491). Modes: vuln (4.0.0), patched (4.0.1), other (another plugin)."""
+"""Fiber Admin readme (CVE-2026-121491). Modes: vuln (4.0.0), patched (4.0.1), old (3.0.0, before the flaw), other (another plugin)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/wp-content/plugins/fiber-admin/readme.txt":
             return self._send(404, "Not found")
         name = "Some Other Plugin" if MODE == "other" else "Fiber Admin"
-        version = "4.0.1" if MODE == "patched" else "4.0.0"
+        version = {"patched": "4.0.1", "old": "3.0.0"}.get(MODE, "4.0.0")
         self._send(200, "=== %s ===\nContributors: daomapsieucap\nStable tag: %s\n" % (name, version))
 
 

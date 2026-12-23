@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """wpForo member template action (CVE-2026-119155). Modes: vuln (3.2.2, the sleep is obeyed), patched (3.2.3),
-noforum (3.2.2, readme only), other (another plugin)."""
+noforum (3.2.2, readme only), noreadme (injectable, no readme),
+canonical (injectable, the site is configured under another host name), other (another plugin)."""
 import os
 import re
 import time
@@ -11,6 +12,7 @@ from mocklib import serve
 
 MODE = os.environ.get("WPFORO119155_MODE", "patched")
 NONCE = "7c1b0e9a52"
+CANONICAL = "forum.example.com"
 SLEEP = re.compile(r"^x'\) OR \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a\d+\)=2-- -$")
 
 
@@ -29,12 +31,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/wp-content/plugins/wpforo/readme.txt":
+            if MODE == "noreadme":
+                return self._send(404, "Not found")
             name = "Some Other Plugin" if MODE == "other" else "wpForo Forum"
             version = "3.2.3" if MODE == "patched" else "3.2.2"
             return self._send(200, "=== %s ===\nStable tag: %s\n" % (name, version))
         if path == "/community/" and MODE not in ("noforum", "other"):
-            page = ('<html><div id="wpforo-wrap"></div><script>var wpforo = {"nonces":'
-                    '{"wpforo_get_member_template":"%s"}};</script></html>' % NONCE)
+            host = CANONICAL if MODE == "canonical" else self.headers.get("Host", "")
+            page = ('<html><div id="wpforo-wrap"></div><script>var wpforo = {"ajax_url":'
+                    '"http:\/\/%s\/wp-admin\/admin-ajax.php","nonces":'
+                    '{"wpforo_get_member_template":"%s"}};</script></html>' % (host, NONCE))
             return self._send(200, page, "text/html")
         self._send(404, "Not found")
 
@@ -44,10 +50,10 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/wp-admin/admin-ajax.php" or MODE in ("noforum", "other"):
             return self._send(404, "Not found")
         referer = urlsplit(self.headers.get("Referer", "")).netloc
-        if form.get("_wpfnonce") != NONCE or referer != self.headers.get("Host"):
+        if form.get("_wpfnonce") != NONCE or referer != (CANONICAL if MODE == "canonical" else self.headers.get("Host")):
             return self._send(403, "-1")
         match = SLEEP.search(form.get("href[locale]", ""))
-        if match and MODE == "vuln":
+        if match and MODE in ("vuln", "noreadme", "canonical"):
             time.sleep(int(match.group(1)))
         self._send(200, '{"success":false}', "application/json")
 
