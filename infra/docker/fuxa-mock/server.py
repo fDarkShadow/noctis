@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
 nr-open (Node-RED settings public) or other (same answers behind another product's page).
@@ -75,6 +75,21 @@ class Handler(BaseHTTPRequestHandler):
             project = {"version": "1.00", "scripts": [{"id": "s_mock-1", "name": "calc", "sync": False,
                                                        "parameters": [], "mode": "SERVER"}]}
             self._send(200, json.dumps(project, separators=(",", ":")))
+        elif self.path == "/api/settings":
+            cfg = {"version": 1.4, "language": "en", "uiPort": 1881, "secureEnabled": MODE != "open"}
+            if not VULN:
+                cfg["editorSectionMessages"] = {"hideDevicePluginsNotice": False}
+            self._send(200, cfg)
+        elif self.path == "/plugins":
+            if VULN:
+                self._send(404, "<!DOCTYPE html><pre>Cannot GET /plugins</pre>", "text/html")
+            else:
+                self.send_response(301)
+                self.send_header("Location", "/plugins/")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+        elif self.path == "/plugins/":
+            self._send(200, "<!doctype html><html><head><title>FUXA</title></head><body></body></html>", "text/html")
         elif self.path != "/nodered/settings" and self._gated():
             self._denied("Authentication required!")
         elif self.path == "/":

@@ -1614,6 +1614,7 @@ group "default" {
     "ibill-pm-mock",
     "ibm-clearquest-mock",
     "ibm-db2-das-detect-mock",
+    "ibm-db2-drda-mock",
     "ibm-director-mock",
     "ibm-endpoint-manager-mdm-detect-mock",
     "ibm-flashsystem-detect-mock",
@@ -19342,6 +19343,14 @@ target "ibm-db2-das-detect-mock" {
   context    = "../docker/ibm-db2-das-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-db2-das-detect-mock:${variant}"]
+}
+
+target "ibm-db2-drda-mock" {
+  name       = "ibm-db2-drda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-db2-drda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-db2-drda-mock:${variant}"]
 }
 
 target "ibm-director-mock" {
