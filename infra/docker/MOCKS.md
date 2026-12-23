@@ -4774,6 +4774,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hfs-mock
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
+- hfs/CVE-2026-97359
 
 ## hidden-www-server-mock
 - general/hidden-www-server
@@ -15692,6 +15693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyfaq-46364-mock
 - phpmyfaq/CVE-2026-46364
 
+## phpmyfaq-56737-mock
+- phpmyfaq/CVE-2026-56737
+
 ## phpmyfaq-index-xss-mock
 - phpmyfaq/phpmyfaq-index-xss
 
@@ -16605,6 +16609,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118
+
+## rsdoctor-mock
+- rsdoctor/CVE-2026-61782
 
 ## rsh-service-detect-mock
 - general/rsh-service-detect
@@ -19495,6 +19502,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-product-question-and-answer/CVE-2026-87771
 - wordpress-tz-weekly-radio-schedule/CVE-2026-87774
 - wordpress-tz-weekly-radio-schedule/CVE-2026-87775
+
+## wordpress-2026-lot177-mock
+- wordpress-eesy-id2wp/CVE-2026-77193
+- wordpress-visual-composer/CVE-2026-12227
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
