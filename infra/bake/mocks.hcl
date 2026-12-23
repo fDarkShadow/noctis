@@ -4233,6 +4233,7 @@ group "default" {
     "uebimiau-mock",
     "uebimiau-session-listing-mock",
     "uhttp-traversal-mock",
+    "ultimate-member-93428-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "ultravnc-dsm-mock",
@@ -5055,6 +5056,7 @@ group "default" {
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
+    "yeswiki-104457-mock",
     "yeswiki-116207-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
@@ -42951,6 +42953,15 @@ target "uhttp-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ultimate-member-93428-mock" {
+  name       = "ultimate-member-93428-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultimate-member-93428-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultimate-member-93428-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultra-protect-mock" {
   name       = "ultra-protect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50326,6 +50337,15 @@ target "yealink-servlet-login-mock" {
   context    = "../docker/yealink-servlet-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-104457-mock" {
+  name       = "yeswiki-104457-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-104457-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-104457-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
