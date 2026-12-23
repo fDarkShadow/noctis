@@ -12864,6 +12864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - langflow/CVE-2026-10561
 - langflow/CVE-2026-85025
 
+## langflow-120068-mock
+- langflow/CVE-2026-120068
+
 ## langflow-12940-mock
 - langflow/CVE-2026-12940
 - langflow/CVE-2026-12940-mcp-stdio-rce
@@ -15618,6 +15621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nas4free-detect-mock
 - nas4free/nas4free-detect
+
+## nasa-trick-mock
+- nasa-trick/CVE-2026-141353
 
 ## nasdeluxe-ndl2400r-mock
 - nasdeluxe/nasdeluxe-ndl2400r-rce
@@ -20493,6 +20499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tine-jama-xss-mock
 - tine/tine-jama-download-xss
 
+## tinkerpop-134067-mock
+- apache-tinkerpop/CVE-2026-134067
+
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
@@ -23027,6 +23036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-emember-54811-mock
 - wordpress-wp-emember/CVE-2026-54811
+
+## wp-event-aggregator-mock
+- wordpress-wp-event-aggregator/CVE-2026-141455
 
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
