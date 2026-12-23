@@ -909,6 +909,7 @@ group "default" {
     "deluxebb-mock",
     "demium-cms-lfi-mock",
     "deonix-web-templates-mock",
+    "design-scuole-circolari-mock",
     "desknow-mock",
     "devana-mock",
     "device42-appliance-manager-mock",
@@ -2126,6 +2127,7 @@ group "default" {
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
+    "lamp-cloud-mock",
     "lancom-detect-mock",
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
@@ -2866,6 +2868,7 @@ group "default" {
     "openclaw-feishu-mock",
     "opencode-mock",
     "opencode-studio-mock",
+    "opendj-jmx-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
@@ -4318,6 +4321,7 @@ group "default" {
     "viewvc-0736-mock",
     "viewvc-mock",
     "vigorconnect-mock",
+    "vikunja-mock",
     "viralator-mock",
     "virtualizor-mock",
     "visa-acceptance-mock",
@@ -13268,6 +13272,15 @@ target "deonix-web-templates-mock" {
   context    = "../docker/deonix-web-templates-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deonix-web-templates-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "design-scuole-circolari-mock" {
+  name       = "design-scuole-circolari-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/design-scuole-circolari-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/design-scuole-circolari-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24142,6 +24155,15 @@ target "lam-selfservicesaveok-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lamp-cloud-mock" {
+  name       = "lamp-cloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lamp-cloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lamp-cloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lancom-detect-mock" {
   name       = "lancom-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30747,6 +30769,14 @@ target "opencode-studio-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencode-studio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opendj-jmx-mock" {
+  name       = "opendj-jmx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opendj-jmx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opendj-jmx-mock:${variant}"]
 }
 
 target "opendocman-mock" {
@@ -43714,6 +43744,15 @@ target "vigorconnect-mock" {
   context    = "../docker/vigorconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vigorconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vikunja-mock" {
+  name       = "vikunja-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vikunja-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vikunja-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
