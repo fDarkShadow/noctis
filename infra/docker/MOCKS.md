@@ -4350,6 +4350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## evershop-mock
+- evershop/CVE-2026-115323
+
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
 
@@ -9531,6 +9534,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tikiwiki/CVE-2024-51508
 - tikiwiki/CVE-2024-51509
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
+- traefik/CVE-2026-114635
+- traefik/CVE-2026-114640
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
 - traefik/CVE-2026-40912
@@ -22935,6 +22940,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eduadmin-booking/CVE-2026-62101
 - wordpress-headless-sso/CVE-2026-62108
 - wpshopgermany-itrecht/CVE-2026-88795
+
+## wp-lot499-mock
+- contact-form-7-dynamic-text-extension/CVE-2026-62043
+- eroom/CVE-2026-62038
+- wordpress-cleanskin/CVE-2026-42723
+- wordpress-dk/CVE-2026-42706
+- wordpress-tonda-membership/CVE-2026-62022
 
 ## wp-lot502-mock
 - wordpress-asia-garden-theme/CVE-2026-62125
