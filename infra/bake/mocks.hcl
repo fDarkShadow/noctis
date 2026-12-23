@@ -100,6 +100,7 @@ group "default" {
     "aistore-mock",
     "aitemi-m300-mock",
     "aiwu-mock",
+    "aj-report-mock",
     "ajax-load-more-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
@@ -189,6 +190,7 @@ group "default" {
     "apc-powerchute-xss-mock",
     "apc-ups-http-detect-mock",
     "apc-web-default-credentials-mock",
+    "ape-volo-admin-mock",
     "aperisolve-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
@@ -1875,6 +1877,7 @@ group "default" {
     "joostina-search-xss-mock",
     "jotty-mock",
     "jpgraph-mock",
+    "jpom-mock",
     "jquery-detect-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
@@ -3755,6 +3758,7 @@ group "default" {
     "theserver-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
+    "thinglinks-mock",
     "thinkphp-20062-mock",
     "thirtybees-mock",
     "thomson-cablehome-snmp-mock",
@@ -4484,6 +4488,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-tours-analyser-2026-mock",
+    "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
     "wp-upm-polls-mock",
     "wp-userpro-16562-mock",
@@ -5564,6 +5569,15 @@ target "aiwu-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aj-report-mock" {
+  name       = "aj-report-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aj-report-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aj-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ajax-load-more-mock" {
   name       = "ajax-load-more-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6357,6 +6371,15 @@ target "apc-web-default-credentials-mock" {
   context    = "../docker/apc-web-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-web-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ape-volo-admin-mock" {
+  name       = "ape-volo-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ape-volo-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ape-volo-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21423,6 +21446,15 @@ target "jpgraph-mock" {
   context    = "../docker/jpgraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jpgraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jpom-mock" {
+  name       = "jpom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jpom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jpom-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38194,6 +38226,15 @@ target "thingino-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thinglinks-mock" {
+  name       = "thinglinks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thinglinks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thinglinks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thinkphp-20062-mock" {
   name       = "thinkphp-20062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44735,6 +44776,15 @@ target "wp-tours-analyser-2026-mock" {
   context    = "../docker/wp-tours-analyser-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-tours-analyser-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-uncanny-toolkit-mock" {
+  name       = "wp-uncanny-toolkit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-uncanny-toolkit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-uncanny-toolkit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
