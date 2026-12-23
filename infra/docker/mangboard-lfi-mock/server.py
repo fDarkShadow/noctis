@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mang Board file inclusion mock. MANGLFI_MODE: vuln | patched | version | version_patched | echo | other."""
+"""Mang Board file inclusion mock. MANGLFI_MODE: vuln | patched | version | version_patched | echo | theme | other."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,24 +33,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if MODE == "other":
             return self._send(200, self.BOARD + self.OPML)
-        if self.path.startswith("/?rest_route=/wp/v2/pages") and MODE in ("vuln", "patched", "echo"):
+        if self.path.startswith("/?rest_route=/wp/v2/pages") and MODE in ("vuln", "patched", "echo", "theme"):
             page = [{"link": "http://" + self._host() + "/?page_id=5", "content": {"rendered": self.BOARD}}]
             return self._send(200, json.dumps(page, separators=(",", ":")).replace("/", "\\/"), "application/json")
-        if self.path == "/?page_id=5" and MODE in ("vuln", "patched", "echo"):
+        if self.path == "/?page_id=5" and MODE in ("vuln", "patched", "echo", "theme"):
             return self._send(200, "<html><body>" + self.BOARD + "</body></html>")
-        if self.path == "/wp-content/plugins/mangboard/readme.txt":
+        if self.path == "/wp-content/plugins/mangboard/readme.txt" and MODE != "echo":
             version = "2.4.4" if MODE in ("patched", "version_patched") else "2.4.3"
             return self._send(200, "=== Mang Board===\r\nStable tag: " + version + "\r\n", "text/plain")
         return self._send(404, "Not found")
 
     def do_POST(self):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode())
-        if self.path != "/?page_id=5" or MODE not in ("vuln", "patched", "echo", "other"):
+        if self.path != "/?page_id=5" or MODE not in ("vuln", "patched", "echo", "theme", "other"):
             return self._send(404, "Not found")
         page = "<html><body>" + self.BOARD
         mode = form.get("mode", [""])[0]
         wanted = form.get(mode + "_type", [""])[0]
         if MODE == "vuln" and wanted == "../../../../../wp-links-opml":
+            page += self.OPML
+        if MODE == "theme" and wanted == "../../../../../../wp-links-opml":
             page += self.OPML
         if MODE in ("echo", "other"):
             page += self.OPML

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""woo-jtl-connector readme mock. JTL_MODE: vuln | patched | other."""
+"""woo-jtl-connector readme mock. JTL_MODE: vuln | patched | stale | other."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -28,6 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         title = "=== Another Plugin ===" if MODE == "other" else "=== JTL-Connector for WooCommerce ==="
         version = "2.4.5" if MODE == "patched" else "2.4.4"
         readme = title + "\r\nStable tag: " + version + "\r\n\r\n== Changelog ==\r\n"
+        if MODE == "stale":
+            # Stable tag left behind: the changelog already lists the fixed release
+            readme += "\r\n= 2.4.5 =\r\n* release\r\n"
         return self._send(200, readme, "text/plain")
 
 
