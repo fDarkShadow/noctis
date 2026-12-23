@@ -3160,6 +3160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## discloser-mock
 - discloser/CVE-2009-4719
 
+## discourse-26265-mock
+- discourse/CVE-2026-26265
+
 ## discourse-detect-mock
 - discourse/discourse-detect
 
@@ -4686,6 +4689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## genixcms-xss-mock
 - genixcms/genixcms-page-param-xss
+
+## geo-mashup-2416-mock
+- wordpress-geo-mashup/CVE-2026-2416
 
 ## geo-my-wp-52715-mock
 - wordpress-geo-my-wp/CVE-2026-52715
@@ -17590,6 +17596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
+## servicenow-0542-mock
+- servicenow/CVE-2026-0542
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 
@@ -19407,6 +19416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## usc-e-shop-27539-mock
 - wordpress-usc-e-shop/CVE-2026-27539
+
+## user-registration-1779-mock
+- wordpress-user-registration/CVE-2026-1779
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
