@@ -8155,6 +8155,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2024-34506
 - mediawiki/CVE-2024-34507
 - mennekes-amtron/CVE-2026-8979
+- mistserver/CVE-2026-143980
 - modula/CVE-2026-107659
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
@@ -13781,6 +13782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
 
+## mcp-atlassian-152966-mock
+- mcp-atlassian/CVE-2026-152966
+
 ## mcp-atlassian-77242-mock
 - mcp-atlassian/CVE-2026-77242
 
@@ -16872,6 +16876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
+
+## orbit-voice-mock
+- orbit/CVE-2026-152635
 
 ## ordasoft-cck-upload-mock
 - ordasoft-joomla-cck/CVE-2026-102427-upload
@@ -21262,6 +21269,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
+
+## vikappointments-guest-mock
+- wordpress-vikappointments/CVE-2026-145201
+- wordpress-vikappointments/CVE-2026-151959
 
 ## vikunja-mock
 - vikunja/CVE-2026-91973
