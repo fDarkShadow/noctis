@@ -345,6 +345,7 @@ group "default" {
     "axis-commerce-search-xss-mock",
     "axis-devices-default-credentials-mock",
     "axis-devices-detection-mock",
+    "axis1-mock",
     "axis2-mock",
     "axis2-version-mock",
     "axis2-web-services-detect-mock",
@@ -478,6 +479,7 @@ group "default" {
     "browsercrm-mock",
     "brpc-auth-mock",
     "bscw-mock",
+    "btcpay-mock",
     "budibase-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
@@ -794,6 +796,7 @@ group "default" {
     "cpp-http-server-mock",
     "cradlepoint-detect-mock",
     "craftcms-56145-mock",
+    "craftcms-graphql-mock",
     "craftcms-mock",
     "crawl4ai-mock",
     "crawlab-mock",
@@ -4988,6 +4991,7 @@ group "default" {
     "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-levelfourstorefront-mock",
+    "wp-libre-form-mock",
     "wp-light-post-lfi-mock",
     "wp-loadmore-theme-mock",
     "wp-lot114-2026-mock",
@@ -8372,6 +8376,15 @@ target "axis-devices-detection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis1-mock" {
+  name       = "axis1-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis1-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis2-mock" {
   name       = "axis2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9560,6 +9573,15 @@ target "bscw-mock" {
   context    = "../docker/bscw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bscw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "btcpay-mock" {
+  name       = "btcpay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/btcpay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/btcpay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12384,6 +12406,15 @@ target "craftcms-56145-mock" {
   context    = "../docker/craftcms-56145-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-56145-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "craftcms-graphql-mock" {
+  name       = "craftcms-graphql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/craftcms-graphql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/craftcms-graphql-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49879,6 +49910,15 @@ target "wp-levelfourstorefront-mock" {
   context    = "../docker/wp-levelfourstorefront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-levelfourstorefront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-libre-form-mock" {
+  name       = "wp-libre-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-libre-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-libre-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
