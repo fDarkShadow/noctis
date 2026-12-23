@@ -717,6 +717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aptabase-mock
 - aptabase/CVE-2026-125758
 
+## aptsys-gemscms-mock
+- aptsys-gemscms/CVE-2025-52026
+
 ## ar-wp-mock
 - wordpress-ar-for-woocommerce/CVE-2026-14352-file-read
 - wordpress-ar-for-wordpress/CVE-2026-14327-file-read
@@ -14409,6 +14412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modbus-detect-mock
 - general/modbus-detect
 
+## modern-image-gallery-app-mock
+- modern-image-gallery-app/CVE-2025-70457
+
 ## modicon-m340-web-mock
 - schneider-modicon/modicon-m340-default-web-credentials
 
@@ -22225,6 +22231,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whd-28987-mock
 - whd/CVE-2024-28987
+
+## whd-40551-mock
+- whd/CVE-2025-40551
+- whd/CVE-2025-40553
 
 ## whd-mock
 - whd/CVE-2024-28986
