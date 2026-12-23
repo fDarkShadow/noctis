@@ -2794,6 +2794,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-productive-commerce/CVE-2026-109925
 - wordpress-registration-form-for-woocommerce/CVE-2026-119075
 
+## cve-2026-lot236-mock
+- nextscan/CVE-2026-126797
+- rooxis-rxr12/CVE-2026-126720
+- traccar/CVE-2026-126777
+- wordpress-ninja-forms-uploads/CVE-2026-126537
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
