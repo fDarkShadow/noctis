@@ -1533,6 +1533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigtree-4879-mock
 - bigtree/CVE-2013-4879
 
+## bisheng-mock
+- bisheng/CVE-2026-135211
+
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
@@ -6289,6 +6292,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
 - punbb/url-quote-xss-version
+- siyuan/CVE-2026-126266
 - smf/CVE-2008-6741
 - smf/CVE-2008-6971
 - smf/smf-1-1-13-multiple
@@ -6328,6 +6332,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-marcell/CVE-2026-62001
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -11577,6 +11582,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-weblinks-mock
 - joomla/joomla-weblinks-categories-id-sqli
 
+## joomla-wp-2026-lot253-mock
+- joomla-chronoforms/CVE-2026-133336
+- joomla-chronoforms/CVE-2026-133337
+- joomla-event-booking/CVE-2026-133342
+- wordpress-music-player-for-woocommerce/CVE-2026-135266
+- wordpress-premmerce-brands/CVE-2026-135630
+
 ## joomla-xball-mock
 - joomla/joomla-com-xball-sqli
 
@@ -11725,6 +11737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kentico-mock
 - kentico/CVE-2025-2747
+
+## kerberos-agent-mock
+- kerberos-agent/CVE-2026-135208
 
 ## kerberos-detect-mock
 - general/kerberos-kdc-detect-udp
@@ -12225,6 +12240,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iobroker-lovelace/CVE-2026-130841
 - joomla-easy-file-uploader/CVE-2026-107904
 - wordpress-soledad-theme/CVE-2026-121684
+
+## lot258-2026-mock
+- wordpress-immersive-shopping-videos/CVE-2026-120569
+- wordpress-listdom/CVE-2026-126756
+- wordpress-nextmove-lite/CVE-2026-109389
+- wordpress-tilopay/CVE-2026-136586
+- wordpress-woocommerce-multilingual/CVE-2026-130325
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -20944,11 +20966,19 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-templates/CVE-2026-107630
 - wordpress-wp-easy-pay/CVE-2026-39734
 
+## wp-lot239-2026-mock
+- wordpress-advance-guest-post/CVE-2026-118063
+- wordpress-easy-file-uploader/CVE-2026-124822
+
 ## wp-lot248-mock
 - wordpress-give/CVE-2026-82675
 - wordpress-mangboard/CVE-2026-125059
 - wordpress-mega-forms/CVE-2026-126716
 - wordpress-wp-fastest-cache/CVE-2026-119114
+
+## wp-lot250-mock
+- wordpress-nexter-blocks-pro/CVE-2026-125294
+- wordpress-wordform/CVE-2026-127024
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
