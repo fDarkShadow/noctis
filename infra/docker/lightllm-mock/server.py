@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""LightLLM PD master control channels: vuln (/pd_report, /kv_move_status), legacy (only /kv_move_status, text frames), patched (426), catchall."""
+"""LightLLM PD master control channels: vuln (/pd_report, /kv_move_status), legacy (only /kv_move_status, text frames), patched (426), catchall.
+Config server (CVE-2026-90919): GET /registered_visual_objects and /visual_register (vuln only)."""
 import os
 import base64
 import hashlib
@@ -30,8 +31,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if (self.headers.get("Upgrade") or "").lower() != "websocket":
+            if self.path == "/registered_visual_objects":
+                return self._send(200, '{"data":"gAR9lC4="}', "application/json")
             return self._send(404, "Not found")
-        paths = ["/kv_move_status"] if MODE == "legacy" else ["/pd_report", "/kv_move_status"]
+        paths = ["/kv_move_status"] if MODE == "legacy" else ["/pd_report", "/kv_move_status", "/visual_register"]
         if MODE == "patched" and self.path in ("/pd_report", "/pd_register"):
             return self._send(426, "")
         if MODE != "catchall" and (MODE == "patched" or self.path not in paths):
