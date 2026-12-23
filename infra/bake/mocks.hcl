@@ -2330,6 +2330,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "mattermost-detect-mock",
     "maxsite-70554-mock",
+    "maxsite-87927-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
@@ -4807,6 +4808,8 @@ group "default" {
     "wp-medialib-categories-mock",
     "wp-mobile-detector-mock",
     "wp-mobile-pack-5337-mock",
+    "wp-newfold-mock",
+    "wp-nextcart-mock",
     "wp-nmedia-conversation-3577-mock",
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
@@ -25878,6 +25881,15 @@ target "maxsite-70554-mock" {
   context    = "../docker/maxsite-70554-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maxsite-70554-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maxsite-87927-mock" {
+  name       = "maxsite-87927-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxsite-87927-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxsite-87927-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48024,6 +48036,24 @@ target "wp-mobile-pack-5337-mock" {
   context    = "../docker/wp-mobile-pack-5337-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mobile-pack-5337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-newfold-mock" {
+  name       = "wp-newfold-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-newfold-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-newfold-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-nextcart-mock" {
+  name       = "wp-nextcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-nextcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-nextcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
