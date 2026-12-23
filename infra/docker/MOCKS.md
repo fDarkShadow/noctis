@@ -15217,6 +15217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-webadmin-mock
 - peplink-balance/peplink-balance-webadmin-detect
 
+## pepperl-iolm-mock
+- pepperl-fuchs-io-link-master/CVE-2026-27557
+
 ## perl-http-detect-mock
 - perl/perl-http-detect
 
@@ -20043,6 +20046,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ngg-smart-image-search/CVE-2026-73185
 - wordpress-product-shortlist/CVE-2026-16950
 - wordpress-resido/CVE-2026-73387
+
+## wp-lot171-mock
+- wordpress-gf-multi-uploader/CVE-2026-87796
+- wordpress-paid-downloads/CVE-2026-87935
+- wordpress-todo-lists-for-membership-sites/CVE-2026-86801
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
