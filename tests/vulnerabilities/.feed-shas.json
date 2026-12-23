@@ -11262,7 +11262,7 @@
   "wordpress-wp-file-manager/CVE-2021-24177.yaml": "cc3aa60994045b01b3b6645b983268d74b37334b15b6e605ebb7f7ec77fd6fef",
   "wordpress-wp-file-manager/CVE-2024-0761.yaml": "d4bd394cdd800eb022bad87953b9734fc5cd7c50d08f2988dc98483b39408368",
   "wordpress-wp-file-manager/CVE-2024-1538.yaml": "5df11cb3f8d5adb8774ce0bba54352c666fd0ff5ee462fb5564ddc9f25ba5fad",
-  "wordpress-wp-file-upload/CVE-2026-134173.yaml": "2e711f27b3cef45f700e4cd31c3715ce49b189d7f3386966887bfa275dc3c160",
+  "wordpress-wp-file-upload/CVE-2026-134173.yaml": "c455ca12d209fac11a5e28b36275aa63a7d8c91d4b20e25915adb2f10c8401ce",
   "wordpress-wp-file-upload/CVE-2026-66447.yaml": "8208e816298c6e25651eb3125ec829abd67e6bbbd10c531042f8be2567905033",
   "wordpress-wp-forms-connector/CVE-2026-9178.yaml": "f0cee18c306bb9bd5311a51cdda5fa566f686886e76413bb90a40bb42c02021f",
   "wordpress-wp-gdpr-compliance/CVE-2018-19207.yaml": "927b715446a80a81ed36eb2363d22947691f34ced581a084d4bb5d5926886943",
