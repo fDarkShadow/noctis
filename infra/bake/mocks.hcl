@@ -1335,6 +1335,7 @@ group "default" {
     "f5-tts-mock",
     "fab-manager-mock",
     "fabric-composer-mock",
+    "fabrik-37219-mock",
     "fabrik-472-mock",
     "fabrik-folders-mock",
     "facilcms-albums-mock",
@@ -1753,6 +1754,7 @@ group "default" {
     "httpdx-mock",
     "https-cookie-secure-mock",
     "huatian-oa8000-mock",
+    "huawei-hg630-mock",
     "huawei-hg659-traversal-mock",
     "huawei-ibmc-detect-mock",
     "huawei-vrp-http-detect-mock",
@@ -17414,6 +17416,15 @@ target "fabric-composer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fabrik-37219-mock" {
+  name       = "fabrik-37219-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fabrik-37219-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fabrik-37219-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fabrik-472-mock" {
   name       = "fabrik-472-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21148,6 +21159,15 @@ target "huatian-oa8000-mock" {
   context    = "../docker/huatian-oa8000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/huatian-oa8000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-hg630-mock" {
+  name       = "huawei-hg630-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-hg630-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-hg630-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
