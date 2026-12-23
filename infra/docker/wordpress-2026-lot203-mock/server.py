@@ -88,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, '"0"')
 
         if APP == "loja" and path == "/wp-admin/admin-post.php" and action == "campaign-run":
-            sleep_of(params.get("id", ""), SUBQUERY)
+            sleep_of(params.get("id", ""), re.compile(r"999999999\+" + SUBQUERY.pattern))
             return self.reply(400, "")
 
         if APP == "verify" and path == "/" and params.get("rest_route") == "/wva/v1/verify":
