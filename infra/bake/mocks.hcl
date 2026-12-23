@@ -772,6 +772,7 @@ group "default" {
     "daloradius-dologin-xss-mock",
     "dameware-mini-remote-control-os-disclosure-mock",
     "dangerous-cgis-mock",
+    "danmu-api-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
     "dasan-gpon-grant-cookie-mock",
@@ -2053,6 +2054,7 @@ group "default" {
     "luxcal-sqli-mock",
     "lyrion-mock",
     "lyris-5188-mock",
+    "maccms-mock",
     "machform-detect-mock",
     "machform-mock",
     "macos-ds-store-mock",
@@ -3148,6 +3150,7 @@ group "default" {
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
+    "rclone-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "rdp-detect-mock",
@@ -4509,6 +4512,7 @@ group "default" {
     "yealink-ip-phone-detect-mock",
     "yealink-mock",
     "yealink-servlet-login-mock",
+    "yeswiki-116207-mock",
     "yeswiki-52770-mock",
     "yeswiki-mock",
     "yii2-mock",
@@ -11485,6 +11489,15 @@ target "dangerous-cgis-mock" {
   context    = "../docker/dangerous-cgis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dangerous-cgis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "danmu-api-mock" {
+  name       = "danmu-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/danmu-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/danmu-api-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22923,6 +22936,15 @@ target "lyris-5188-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "maccms-mock" {
+  name       = "maccms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maccms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maccms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "machform-detect-mock" {
   name       = "machform-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32695,6 +32717,15 @@ target "rcblog-mock" {
   context    = "../docker/rcblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rcblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rclone-mock" {
+  name       = "rclone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rclone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rclone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44871,6 +44902,15 @@ target "yealink-servlet-login-mock" {
   context    = "../docker/yealink-servlet-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yeswiki-116207-mock" {
+  name       = "yeswiki-116207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yeswiki-116207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yeswiki-116207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
