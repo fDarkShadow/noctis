@@ -3210,6 +3210,7 @@ group "default" {
     "prochatrooms-mock",
     "proconos-detect-mock",
     "prodigy-commerce-mock",
+    "product-table-search-sqli-mock",
     "production-ssm-mock",
     "profilepress-66047-mock",
     "proftpd-backdoor-mock",
@@ -33507,6 +33508,15 @@ target "prodigy-commerce-mock" {
   context    = "../docker/prodigy-commerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prodigy-commerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "product-table-search-sqli-mock" {
+  name       = "product-table-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/product-table-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/product-table-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
