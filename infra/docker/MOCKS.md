@@ -1998,6 +1998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chamilo-pens-mock
+- chamilo/CVE-2026-34160
+
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
 
@@ -9577,6 +9580,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2022-45808
 - wordpress-learnpress/CVE-2022-45820
 - wordpress-learnpress/CVE-2022-47615
+- wordpress-learnpress/CVE-2026-4365
 - wordpress-library-viewer/CVE-2026-127049
 - wordpress-lifterlms/CVE-2019-15896
 - wordpress-lifterlms/CVE-2020-6008
@@ -16839,6 +16843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## praisonai-bridge-mock
+- praisonai/CVE-2026-40289
+
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
@@ -20168,6 +20175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
+
+## webperfect-mock
+- unisys-webperfect/CVE-2026-39907
 
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
