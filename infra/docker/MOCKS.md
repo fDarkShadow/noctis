@@ -2695,6 +2695,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2026-lot165-mock
+- elex-request-a-quote/CVE-2026-14962
+- lz-litchi/CVE-2026-71805
+- quentn-wp/CVE-2026-84068
+- siam-server/CVE-2026-71809
+- spms-server/CVE-2026-71801
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -4467,6 +4474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
 
+## geonetwork-mock
+- geonetwork/CVE-2026-63219
+
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
@@ -6113,11 +6123,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-geodirectory/CVE-2026-84813
+- wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-yith-request-a-quote/CVE-2026-84238
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -19491,6 +19504,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-rest-routes/CVE-2026-16061
 - wordpress-uix-usercenter/CVE-2026-16259
 
+## wordpress-2026-lot173-mock
+- wordpress-gravityforms/CVE-2026-84434
+- wordpress-printcart/CVE-2026-14323
+- wordpress-product-question-and-answer/CVE-2026-87771
+- wordpress-tz-weekly-radio-schedule/CVE-2026-87774
+- wordpress-tz-weekly-radio-schedule/CVE-2026-87775
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -20193,6 +20213,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gf-multi-uploader/CVE-2026-87796
 - wordpress-paid-downloads/CVE-2026-87935
 - wordpress-todo-lists-for-membership-sites/CVE-2026-86801
+
+## wp-lot172-2026-mock
+- migratico-lite/CVE-2026-62104
+- woo-price-drop-alert/CVE-2026-87770
+- wp-shortcut-link/CVE-2026-87767
+- yo/CVE-2026-87963
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
