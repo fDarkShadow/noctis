@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         if mode is None:
             return self._error("INVALID_USERNAME")
         if mode == "hashed":
-            injected = re.search(r";sleep (\d+)", password)
+            injected = re.search(r"\$\(sleep (\d+)\)", password)
             if injected:
                 time.sleep(min(int(injected.group(1)), 10))
         if mode == "daily" and password == "xwebevonewgeneration":
