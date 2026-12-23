@@ -556,12 +556,14 @@ group "default" {
     "cisco-dpc2420-config-disclosure-mock",
     "cisco-esa-detect-mock",
     "cisco-finesse-detect-mock",
+    "cisco-fmc-20079-mock",
     "cisco-fmc-detect-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ids-dm-mock",
     "cisco-ios-ftp-mock",
     "cisco-ip-phone-detection-mock",
+    "cisco-ise-76460-mock",
     "cisco-ise-detect-mock",
     "cisco-ise-mock",
     "cisco-mse-detect-mock",
@@ -2551,6 +2553,7 @@ group "default" {
     "nfs-mock",
     "nginx-error-page-mock",
     "nginx-http-detect-mock",
+    "nginx-ui-mock",
     "nginxpulse-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
@@ -3294,6 +3297,7 @@ group "default" {
     "resin-44138-mock",
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
+    "restrict-content-mock",
     "reviewpost-mock",
     "revsense-mock",
     "rexec-service-detect-mock",
@@ -9734,6 +9738,15 @@ target "cisco-finesse-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-fmc-20079-mock" {
+  name       = "cisco-fmc-20079-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-fmc-20079-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-fmc-20079-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-fmc-detect-mock" {
   name       = "cisco-fmc-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9785,6 +9798,15 @@ target "cisco-ip-phone-detection-mock" {
   context    = "../docker/cisco-ip-phone-detection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ip-phone-detection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ise-76460-mock" {
+  name       = "cisco-ise-76460-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ise-76460-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ise-76460-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27550,6 +27572,15 @@ target "nginx-http-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nginx-ui-mock" {
+  name       = "nginx-ui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nginx-ui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nginx-ui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nginxpulse-mock" {
   name       = "nginxpulse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34181,6 +34212,15 @@ target "resin-doc-viewfile-mock" {
   context    = "../docker/resin-doc-viewfile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-doc-viewfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "restrict-content-mock" {
+  name       = "restrict-content-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/restrict-content-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/restrict-content-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

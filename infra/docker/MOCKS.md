@@ -2098,6 +2098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-finesse-detect-mock
 - cisco-finesse/cisco-finesse-detect
 
+## cisco-fmc-20079-mock
+- cisco-fmc/CVE-2026-20079
+
 ## cisco-fmc-detect-mock
 - cisco-fmc/cisco-fmc-detect
 
@@ -2115,6 +2118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ip-phone-detection-mock
 - cisco-ip-phone/cisco-ip-phone-detection
+
+## cisco-ise-76460-mock
+- cisco-ise/CVE-2026-76460
 
 ## cisco-ise-detect-mock
 - cisco-ise/cisco-ise-login-detect
@@ -14817,6 +14823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-http-detect-mock
 - nginx/nginx-http-detect
 
+## nginx-ui-mock
+- nginx-ui/CVE-2026-27944
+
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
@@ -17155,6 +17164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-doc-viewfile-mock
 - resin/resin-doc-viewfile-source-disclosure
+
+## restrict-content-mock
+- wordpress-restrict-content/CVE-2026-1321
 
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
