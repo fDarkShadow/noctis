@@ -3,7 +3,8 @@
 
 CPM_MODE: vuln (dispatches any targetVersion), patched (validation fault), legacy (pre-R81.10 build: refuses the
 new parameters while unmarshalling, dispatches the old shape), other (an unrelated SOAP server),
-split (patched build whose reply stalls in the middle of the validation message).
+split (patched build whose reply stalls in the middle of the validation message),
+legacy_refused (refuses both parameter shapes while unmarshalling).
 """
 import os
 import time
@@ -52,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         new_shape = "<targetVersion>" in body
         if MODE in ("patched", "split") and new_shape:
             return self._send(500, fault(METHOD + ": targetVersion contains illegal characters"))
-        if MODE == "legacy" and new_shape:
+        if MODE == "legacy_refused" or (MODE == "legacy" and new_shape):
             return self._send(500, fault(METHOD + ": unexpected element at com.sun.xml.bind.v2.runtime.unmarshaller.UnmarshallerImpl.handleStreamException"))
         self._send(500, fault(METHOD + ": java.lang.NullPointerException"))
 
