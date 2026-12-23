@@ -11053,7 +11053,7 @@
   "wordpress-ninja-forms/CVE-2023-38393.yaml": "bf7854f04f1190a9c6020310e14b8ad47470f855ff636f0a73e4a95d1d1daff1",
   "wordpress-ninja-forms/CVE-2023-4109.yaml": "63619d3bffb7ee2c966ea9b971070b2f5181afedd67c74f6cc60e47720908a7a",
   "wordpress-ninja-forms/CVE-2023-5530.yaml": "2b23af5ce7a3ceb5f295848123b07d39243aa4e6625ddc9f17df2bef063e1fd1",
-  "wordpress-ninja-forms/CVE-2026-1239.yaml": "600026428bf277492eec033f3e7f44bf0da92524f94be8b4a6f8e88e0b474cb5",
+  "wordpress-ninja-forms/CVE-2026-1239.yaml": "0a47553b90d71f2dff5770e23ee46895ad2d14d6103f49430b7822b43621f051",
   "wordpress-ninja-forms/CVE-2026-2268.yaml": "f321d4f72da4a7075dd82a747d8d8424f50f6efdc15a9fd1b619ef6d26ec784d",
   "wordpress-ninja-forms/CVE-2026-91827.yaml": "b5aa841cc091e06e5c8339d89bd32b4a4a3ec9c56b70e942ea9566e18df50ffc",
   "wordpress-nitropack/CVE-2023-52121.yaml": "a11a6b69c50124a72cc0cfff696180571722ae471cc3493309e3ae95c10d7ed2",
