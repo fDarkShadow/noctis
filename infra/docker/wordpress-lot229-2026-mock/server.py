@@ -24,6 +24,7 @@ MODE = os.environ.get("L229_MODE", "patched")
 
 def readme():
     title, affected, fixed = PLUGINS[SLUG]
+    title = os.environ.get("L229_TITLE", title)  # title of older releases
     version = affected if MODE == "vuln" else (fixed or "3.2.0")
     if os.environ.get("L229_VARIANT") == "other":
         title, version = "Some Other Plugin", "1.0.0"
