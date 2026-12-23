@@ -498,6 +498,7 @@ group "default" {
     "canon-printer-http-detect-mock",
     "capgo-mock",
     "care-everywhere-gateway-mock",
+    "career-section-6271-mock",
     "carel-pcoweb-http-user-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
@@ -547,6 +548,7 @@ group "default" {
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
+    "chromadb-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -1940,6 +1942,7 @@ group "default" {
     "joomla-youtube-gallery-search-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
+    "joomsport-6929-mock",
     "joostina-search-xss-mock",
     "jotty-mock",
     "jpgraph-mock",
@@ -9315,6 +9318,15 @@ target "care-everywhere-gateway-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "career-section-6271-mock" {
+  name       = "career-section-6271-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/career-section-6271-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/career-section-6271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "carel-pcoweb-http-user-mock" {
   name       = "carel-pcoweb-http-user-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9746,6 +9758,15 @@ target "chipmunk-pwngame-mock" {
   context    = "../docker/chipmunk-pwngame-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chromadb-mock" {
+  name       = "chromadb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chromadb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chromadb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22196,6 +22217,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomsport-6929-mock" {
+  name       = "joomsport-6929-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomsport-6929-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomsport-6929-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
