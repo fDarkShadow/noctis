@@ -20573,6 +20573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
 
+## ultimate-member-93428-mock
+- wordpress-ultimate-member/CVE-2026-93428
+
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal
 
@@ -23427,6 +23430,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-104457-mock
+- yeswiki/CVE-2026-104457
+- yeswiki/CVE-2026-104462
+- yeswiki/CVE-2026-104472
 
 ## yeswiki-116207-mock
 - yeswiki/CVE-2026-116207
