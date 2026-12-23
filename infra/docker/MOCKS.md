@@ -5665,6 +5665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
 
+## hinemos-mock
+- hinemos/CVE-2026-142765
+
 ## hippoo-mock
 - wordpress-hippoo/CVE-2026-10580
 
@@ -16593,6 +16596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openforum-mock
 - openforum/CVE-2008-7066
 
+## opengist-mock
+- opengist/CVE-2026-155359
+
 ## openimis-mock
 - openimis/CVE-2026-82489
 
@@ -20990,6 +20996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-mock
 - twonky/CVE-2025-13315
+
+## tycon-tpdin-mock
+- tycon-tpdin-sc48-20/CVE-2026-149932
 
 ## typemill-71518-mock
 - typemill/CVE-2026-71518

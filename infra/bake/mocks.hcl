@@ -1623,6 +1623,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hinemos-mock",
     "hippoo-mock",
     "hireflow-mock",
     "hirschmann-webui-detect-mock",
@@ -2990,6 +2991,7 @@ group "default" {
     "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "opengist-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmage-custom-options-mock",
@@ -4376,6 +4378,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
+    "tycon-tpdin-mock",
     "typemill-71518-mock",
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
@@ -19868,6 +19871,15 @@ target "hikvision-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hinemos-mock" {
+  name       = "hinemos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hinemos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hinemos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hippoo-mock" {
   name       = "hippoo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32073,6 +32085,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opengist-mock" {
+  name       = "opengist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opengist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opengist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44452,6 +44473,15 @@ target "twonky-mock" {
   context    = "../docker/twonky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tycon-tpdin-mock" {
+  name       = "tycon-tpdin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tycon-tpdin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tycon-tpdin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
