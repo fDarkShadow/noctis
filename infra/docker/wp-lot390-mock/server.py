@@ -35,6 +35,9 @@ def home():
             '<script src="/wp-content/themes/hello/assets/theme.js?ver=99.0.0"></script>',
             '<script src="%sassets/lib/select2.min.js?ver=4.0.13"></script>' % BASE,
             '<script src="%sthrive-dashboard/js/dist/frontend.min.js?ver=10.9.3"></script>' % BASE]
+    if MODE == "libs":
+        tags.append('<script src="%sassets/js/unversioned.js?ver=6.8.1"></script>' % BASE)
+        tags = tags[1:]
     if PRODUCT == "thrive-quiz-builder" and MODE != "libs":
         tags.append('<link href="%stcb-bridge/assets/css/x.css?ver=1.0.0" rel="stylesheet">' % BASE)
         tags.append('<script src="%sassets/js/tqb-frontend.min.js?ver=%s"></script>' % (BASE, VERSION))
@@ -76,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, '{"code":"rest_invalid_json","message":"Invalid JSON body passed."}', "application/json")
         signature = self.headers.get("X-Hmac-Signature")
         if signature is None and MODE != "patched":
+            if MODE == "emptybody":
+                return self._send(200, "", "application/json")
             return self._send(200, '{"message":"Webhook processed successfully"}', "application/json")
         message = "Missing or invalid signature" if MODE == "patched" else "Missing signature"
         self._send(400, '{"code":"Invalid signature","message":"%s","data":{"status":400}}' % message, "application/json")
