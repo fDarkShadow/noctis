@@ -5,6 +5,7 @@ FILERISE_MODE     vuln | patched
 FILERISE_VERSION  version announced by js/version.js
 FILERISE_KEY      tokens key; defaults to the built-in key in vuln mode and to a random-looking one in patched mode
 FILERISE_TRASH    "1": /uploads/trash/trash.json exists
+FILERISE_AUTH_BYPASS "1": proxy-header login enabled (vuln mode trusts X-Remote-User from anyone)
 """
 import hashlib
 import hmac
@@ -19,6 +20,7 @@ VULN = os.environ.get("FILERISE_MODE", "patched") == "vuln"
 VERSION = os.environ.get("FILERISE_VERSION", "3.2.4" if VULN else "3.9.1")
 KEY = os.environ.get("FILERISE_KEY", "default_please_change_this_key" if VULN else "0b1f4c9e7d2a4f86a1c35e9d8b7f6a50")
 TRASH = os.environ.get("FILERISE_TRASH", "0") == "1"
+AUTH_BYPASS = os.environ.get("FILERISE_AUTH_BYPASS", "0") == "1"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -43,6 +45,12 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/api/siteConfig.php":
             self._json(200, {"header_title": "FileRise", "loginOptions": {"disableFormLogin": False}})
+        elif path == "/api/auth/checkAuth.php":
+            user = self.headers.get("X-Remote-User")
+            if VULN and AUTH_BYPASS and user:
+                self._json(200, {"authenticated": True, "isAdmin": False, "username": user})
+            else:
+                self._json(200, {"authenticated": False})
         elif path == "/js/version.js":
             self._send(200, "window.APP_VERSION = 'v%s';\n" % VERSION, "application/javascript")
         elif path.startswith("/uploads/"):
