@@ -1174,6 +1174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - babygekko/CVE-2012-5699
 - babygekko/CVE-2012-5700
 
+## backup-migration-mock
+- wordpress-backup-backup/CVE-2023-54346
+
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
@@ -2065,6 +2068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
+
+## capella-mock
+- capella/CVE-2025-15688
 
 ## capgo-mock
 - capgo/CVE-2026-56214
@@ -3540,6 +3546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## devana-mock
 - devana/CVE-2010-2673
+
+## developer-tools-mock
+- developer-tools/CVE-2025-9314
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
@@ -12495,6 +12504,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
 
+## joomla-bookit-mock
+- joomla-book-it/CVE-2023-54357
+
 ## joomla-bt-media-categories-sqli-mock
 - joomla/joomla-bt-media-categories-sqli
 
@@ -12861,6 +12873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## js-support-ticket-sqli-mock
+- wordpress-js-support-ticket/CVE-2023-7337
+
 ## jserv-jsp-xss-mock
 - jserv/jserv-jsp-path-xss
 
@@ -12956,6 +12971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kbpublisher-52252-mock
 - kbpublisher/kbpublisher-sid-xss
+
+## kedacom-phoenix-mock
+- kedacom-phoenix/CVE-2023-54425
 
 ## keene-kspx-xss-mock
 - keene-dms/keene-kspx-xss
@@ -13466,6 +13484,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lmcache/CVE-2026-107204
 
 ## lmdeploy-mock
+- lmdeploy/CVE-2025-66455
 - lmdeploy/CVE-2026-119706
 
 ## lmfdb-mock
@@ -18747,6 +18766,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
+## quirky-gita-themerex-mock
+- wordpress-gita-theme/CVE-2025-69160
+- wordpress-medeus-theme/CVE-2025-69150
+- wordpress-printo-theme/CVE-2025-69159
+- wordpress-quirky-theme/CVE-2025-69148
+- wordpress-top-dog-theme/CVE-2025-69149
+
 ## quixplorer-download-mock
 - quixplorer/quixplorer-download-item-directory-traversal
 
@@ -21789,6 +21815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## vtenext-mock
+- vtenext/CVE-2025-71457
+
 ## vtiger-4670-mock
 - vtiger-crm/CVE-2011-4670
 
@@ -21947,6 +21976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wdr201a-mock
 - wdr201a/CVE-2026-41925
 
+## weaver-doc-list-mock
+- weaver-ecology/CVE-2025-71434
+
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
 
@@ -22061,6 +22093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webgrind-mock
 - webgrind/CVE-2018-12909
+
+## webgrind-rce-mock
+- webgrind/CVE-2023-54339
 
 ## webgui-search-xss-mock
 - webgui/webgui-search-keywords-xss
