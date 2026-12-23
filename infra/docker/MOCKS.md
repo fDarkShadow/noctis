@@ -19776,6 +19776,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - logmytrip/CVE-2026-16572
 - webinfos/CVE-2026-12872
 
+## wp-lot132-2026-mock
+- wordpress-church-admin/CVE-2026-66478
+- wordpress-everest-backup/CVE-2026-66472
+- wordpress-realpress/CVE-2026-66458
+- wordpress-smepay-upi/CVE-2026-66461
+- wordpress-woocommerce-appointments/CVE-2026-66462
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
