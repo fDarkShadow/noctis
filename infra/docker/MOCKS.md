@@ -3876,6 +3876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - femitter-http/femitter-http-backslash-traversal
 - femitter-http/femitter-http-slashrun-traversal
 
+## feng-office-36669-mock
+- feng-office/CVE-2026-36669
+
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
 
@@ -6565,6 +6568,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - joomcck/CVE-2026-154683
+- joomla-dj-classifieds/CVE-2026-61424
+- joomla-quix/CVE-2026-60027
 - joomla/CVE-2015-5608
 - joomla/CVE-2017-11612
 - joomla/CVE-2017-14595
@@ -6799,6 +6804,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kibana/CVE-2023-31415
 - kibana/CVE-2023-31422
 - kibana/CVE-2023-46671
+- langflow/CVE-2026-13448
 - limesurvey/CVE-2017-18358
 - limesurvey/CVE-2018-1000658
 - limesurvey/CVE-2018-1000659
@@ -11757,6 +11763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
+
+## mec-11349-mock
+- wordpress-modern-events-calendar-lite/CVE-2026-11349
 
 ## media-in-spot-page-lfi-mock
 - media-in-spot/media-in-spot-page-lfi

@@ -1111,6 +1111,7 @@ group "default" {
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
     "femitter-traversal-mock",
+    "feng-office-36669-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "feng-office-upload-mock",
@@ -2023,6 +2024,7 @@ group "default" {
     "mdns-udp-detect-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "mec-11349-mock",
     "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
@@ -14238,6 +14240,15 @@ target "femitter-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "feng-office-36669-mock" {
+  name       = "feng-office-36669-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-36669-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-36669-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "feng-office-5744-mock" {
   name       = "feng-office-5744-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22374,6 +22385,15 @@ target "measuresoft-scadapro-mock" {
   context    = "../docker/measuresoft-scadapro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/measuresoft-scadapro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mec-11349-mock" {
+  name       = "mec-11349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mec-11349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mec-11349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
