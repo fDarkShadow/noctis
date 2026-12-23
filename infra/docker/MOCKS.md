@@ -12370,6 +12370,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ltl-freight-quotes-mock
 - ltl-freight-quotes/CVE-2026-87781
 
+## lucee-admincfc-mock
+- lucee/CVE-2026-157914
+
 ## lucee-http-detect-mock
 - lucee/lucee-http-detect
 
@@ -15218,6 +15221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencimetiere-mock
 - opencimetiere/CVE-2010-1944
+
+## opencode-mock
+- opencode/CVE-2026-22812
 
 ## opencode-studio-mock
 - opencode-studio/CVE-2026-69110
@@ -19867,6 +19873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
 
+## weberpmesv2-api-mock
+- weberpmesv2/CVE-2026-22788
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
@@ -20796,6 +20805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
+
+## workadventure-mock
+- workadventure/CVE-2026-157911
 
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
