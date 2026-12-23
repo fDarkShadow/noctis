@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mock of the LMDeploy API server (CVE-2026-119706).
+"""Mock of the LMDeploy API server (CVE-2026-119706, CVE-2025-66455).
 
 LMDEPLOY_MODE: vuln (no API keys), patched (API keys required), other (a different
-OpenAI-compatible server that rejects the same request body)."""
+OpenAI-compatible server that rejects the same request body), fixed (no API keys, 0.16.0 routes)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,6 +38,9 @@ class Handler(BaseHTTPRequestHandler):
             owner = "vllm" if MODE == "other" else "lmdeploy"
             return self._send(200, {"object": "list", "data": [
                 {"id": "Qwen/Qwen2-7B", "object": "model", "owned_by": owner}]})
+        # Routes of releases before 0.16.0 (CVE-2025-66455); LMDEPLOY_MODE=fixed is 0.16.0 or later.
+        if self.path == "/distserve/p2p_connect" or (self.path == "/v1/chat/interactive" and MODE != "fixed"):
+            return self._send(405, {"detail": "Method Not Allowed"})
         self._send(404, {"detail": "Not Found"})
 
     def do_POST(self):
