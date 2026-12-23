@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Mock of the DocsGPT API.
-# DOCSGPT_MODE: vuln (0.15.0) | patched (0.16.0: sandboxed, /api/health) | old (0.14.0) | other
+# DOCSGPT_MODE: vuln (0.15.0) | patched (0.16.0: sandboxed, /api/health) | old (0.14.0) | lookalike (only /api/config) | other
 import json, os, re, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "Not found", "text/plain")
         if self.path == "/api/config":
             return self._send(200, '{"auth_type":null,"requires_auth":false}')
+        if MODE == "lookalike":
+            return self._send(404, "Not found", "text/plain")
         if self.path == "/swagger.json":
             paths = {"/api/create_prompt": {}, "/stream": {}}
             if MODE != "old":

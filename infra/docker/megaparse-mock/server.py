@@ -40,12 +40,13 @@ class Handler(BaseHTTPRequestHandler):
         fail = json.dumps({"detail": f"{url} : Failed to download the file"})
         if local and target.port == 1:
             return self._send(500, "Internal Server Error", "text/plain")
-        if target.path.endswith(".pdf") or url.endswith(".pdf"):
-            if not local and MODE != "patched":
-                try:
-                    urllib.request.urlopen(url, timeout=5)
-                except OSError:
-                    pass
+        if not local and MODE != "patched":
+            # Both the download and the page-rendering paths fetch the address.
+            try:
+                urllib.request.urlopen(url, timeout=5)
+            except OSError:
+                pass
+        if url.endswith(".pdf"):
             return self._send(400, fail)
         if MODE == "vuln" and local and target.path == "/healthz":
             return self._send(200, json.dumps({"message": "Website content parsed successfully", "result": '{"status":"ok"}'}, separators=(",", ":")))

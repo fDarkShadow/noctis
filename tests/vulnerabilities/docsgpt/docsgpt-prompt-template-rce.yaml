@@ -5,7 +5,7 @@ description: |
   Proves that DocsGPT evaluates code placed in a custom prompt. The test needs an out-of-band server and runs only when
   destructive checks are allowed, because it writes to the target.
 
-  It creates a prompt under a random name whose template sends one HTTP request to the out-of-band server, asks one question
+  It acts only on an API recognised as the affected release. It creates a prompt under a random name whose template sends one HTTP request to the out-of-band server, asks one question
   with that prompt (without saving the conversation), then deletes the prompt. The finding is confirmed when the request
   arrives. No command is run and no existing data is touched.
 cves: [CVE-2026-31020]
@@ -38,6 +38,36 @@ steps:
     condition: "oob_enabled"
     store_as: cfg
 
+  - id: init-spec
+    action: set_var
+    var_name: spec
+    var_value: {status: 0, body: ""}
+
+  - id: swagger
+    action: http_request
+    method: GET
+    path: "/swagger.json"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'oob_enabled && cfg.status == 200 && cfg.body.contains("\"requires_auth\"")'
+    store_as: spec
+
+  - id: init-health
+    action: set_var
+    var_name: health
+    var_value: {status: 0, body: ""}
+
+  - id: health
+    action: http_request
+    method: GET
+    path: "/api/health"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    condition: "oob_enabled && spec.status == 200"
+    store_as: health
+
   - id: init-tok
     action: set_var
     var_name: tok
@@ -50,7 +80,7 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 10
-    condition: 'cfg.status == 200 && cfg.body.contains("session_jwt")'
+    condition: 'spec.status == 200 && cfg.body.contains("session_jwt")'
     store_as: tok
 
   - id: prepare
@@ -59,7 +89,9 @@ steps:
     condition: "oob_enabled"
     code: |
       let c = if cfg.status == 200 { cfg.body } else { "" };
-      let is_dg = c.contains("\"requires_auth\"") && c.contains("\"auth_type\"");
+      // Only an affected release is written to.
+      let d = if spec.status == 200 { spec.body } else { "" };
+      let is_dg = c.contains("\"requires_auth\"") && c.contains("\"auth_type\"") && d.contains("DocsGPT API") && d.contains("\"/api/create_prompt\"") && d.contains("\"/api/connectors/auth\"") && !d.contains("\"/api/health\"") && health.status == 404;
       let auth = "";
       let m = eregmatch("\"token\"\\s*:\\s*\"([A-Za-z0-9._-]+)\"", tok.body);
       if type_of(m) == "array" && m.len() > 1 { auth = "Bearer " + m[1]; }
