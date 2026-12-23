@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Crawl4AI Docker API mock (CVE-2026-26217).
+"""Crawl4AI Docker API mock (CVE-2026-26217, CVE-2026-26216).
 
 CRAWL4AI_MODE:
   vuln      /html reads file:// URLs (0.7.8 reply shapes)
   patched   file:// refused with 400 (0.8.0)
   catchall  every /html request answers the passwd page (the absent-file control must suppress the finding)
+  /crawl    vuln runs the hook arithmetic (0.7.8 error report), patched answers 403, echo returns the request
 """
 import os
 import json
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -29,7 +31,20 @@ class Handler(BaseHTTPRequestHandler):
     def _body(self):
         return self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("latin-1")
 
+    def _crawl(self):
+        body = self._body()
+        m = re.search(r"mul\((\d+), (\d+)\)", body)
+        if MODE == "echo":
+            self._send(200, body, "application/json")
+        elif MODE == "vuln" and m:
+            err = "Failed to compile hook: 'NOCTIS%dZ'" % (int(m.group(1)) * int(m.group(2)))
+            self._send(200, json.dumps({"success": True, "hooks": {"errors": [{"type": "compilation_error", "error": err}]}}), "application/json")
+        else:
+            self._send(403, '{"detail":"Hooks are disabled. Set CRAWL4AI_HOOKS_ENABLED=true to enable."}', "application/json")
+
     def do_POST(self):
+        if self.path == "/crawl":
+            return self._crawl()
         try:
             url = json.loads(self._body()).get("url", "")
         except ValueError:
