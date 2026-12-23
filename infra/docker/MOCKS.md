@@ -4022,6 +4022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
+## fiftyone-80426-mock
+- fiftyone/CVE-2026-80426
+
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
 - apache-httpd/CVE-2021-42013
@@ -10422,6 +10425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
+## ilias-80428-mock
+- ilias/CVE-2026-80428
+
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
@@ -16812,6 +16818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
 
+## senaite-54569-mock
+- senaite/CVE-2026-54569
+
 ## sendcard-mock
 - sendcard/CVE-2005-2404
 
@@ -19603,6 +19612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
+
+## wordpress-formidable-charts-mock
+- wordpress-formidable-charts/CVE-2026-15990
 
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
