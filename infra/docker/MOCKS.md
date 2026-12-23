@@ -1783,6 +1783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## busybox-telnet-mock
 - busybox/unprotected-telnet-console
 
+## busybox-tftpd-mock
+- busybox/CVE-2026-136411
+
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
@@ -6985,6 +6988,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-11767
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
+- hortusfox/CVE-2026-134034
 - iobroker-lovelace/CVE-2026-130841
 - joomcck/CVE-2026-154683
 - joomcode-jctables/CVE-2026-76570
@@ -9028,6 +9032,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2024-36452
 - webmin/CVE-2024-45692
 - webmin/CVE-2025-61541
+- webmin/CVE-2026-134644
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
@@ -10050,6 +10055,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpcf7-redirect/CVE-2021-24281
 - wordpress-wpcf7-redirect/CVE-2021-24282
 - wordpress-wpcf7-redirect/CVE-2022-0250
+- wordpress-wpconnect/CVE-2026-135202
 - wordpress-wpdiscuz/CVE-2020-13640
 - wordpress-wpdiscuz/CVE-2020-24186
 - wordpress-wpdiscuz/CVE-2023-3869
@@ -20552,6 +20558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
+
+## wordpress-udraw-mock
+- wordpress-udraw/CVE-2026-128853
 
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
