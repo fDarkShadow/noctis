@@ -779,6 +779,7 @@ group "default" {
     "dd-wrt-mock",
     "deepcode-mock",
     "deepofix-mock",
+    "deepwiki-open-mock",
     "delegate-mock",
     "dell-avamar-detection-mock",
     "dell-drac-default-credentials-mock",
@@ -3064,6 +3065,7 @@ group "default" {
     "rconfig-sqli-mock",
     "rdp-detect-mock",
     "rdp-starttls-detect-mock",
+    "readyecommerce-mock",
     "realestate7-mock",
     "realty-web-base-mock",
     "redatam-detect-mock",
@@ -11388,6 +11390,15 @@ target "deepofix-mock" {
   context    = "../docker/deepofix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deepofix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deepwiki-open-mock" {
+  name       = "deepwiki-open-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepwiki-open-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepwiki-open-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31780,6 +31791,15 @@ target "rdp-starttls-detect-mock" {
   context    = "../docker/rdp-starttls-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rdp-starttls-detect-mock:${variant}"]
+}
+
+target "readyecommerce-mock" {
+  name       = "readyecommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/readyecommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/readyecommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "realestate7-mock" {
