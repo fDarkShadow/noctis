@@ -2205,6 +2205,7 @@ group "default" {
     "land-down-under-mock",
     "landesk-management-agent-detect-mock",
     "langflow-10561-mock",
+    "langflow-120068-mock",
     "langflow-12940-mock",
     "langflow-9103-mock",
     "langflow-9198-mock",
@@ -2719,6 +2720,7 @@ group "default" {
     "narcissus-mock",
     "nas4free-default-credentials-mock",
     "nas4free-detect-mock",
+    "nasa-trick-mock",
     "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-banner-overflow-mock",
@@ -4261,6 +4263,7 @@ group "default" {
     "timthumb-mock",
     "tinacms-mock",
     "tine-jama-xss-mock",
+    "tinkerpop-134067-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
@@ -5012,6 +5015,7 @@ group "default" {
     "wp-ecommerce-cart-messages-xss-mock",
     "wp-email-subscribers-mock",
     "wp-emember-54811-mock",
+    "wp-event-aggregator-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -25062,6 +25066,15 @@ target "langflow-10561-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "langflow-120068-mock" {
+  name       = "langflow-120068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-120068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-120068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "langflow-12940-mock" {
   name       = "langflow-12940-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29651,6 +29664,15 @@ target "nas4free-detect-mock" {
   context    = "../docker/nas4free-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nas4free-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nasa-trick-mock" {
+  name       = "nasa-trick-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nasa-trick-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nasa-trick-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43417,6 +43439,15 @@ target "tine-jama-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinkerpop-134067-mock" {
+  name       = "tinkerpop-134067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinkerpop-134067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinkerpop-134067-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tinx-cms-mock" {
   name       = "tinx-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -50158,6 +50189,15 @@ target "wp-emember-54811-mock" {
   context    = "../docker/wp-emember-54811-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-emember-54811-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-event-aggregator-mock" {
+  name       = "wp-event-aggregator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-event-aggregator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-event-aggregator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
