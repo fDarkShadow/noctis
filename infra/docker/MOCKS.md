@@ -3315,6 +3315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## deepaudit-mock
+- deepaudit/CVE-2026-129877
+
 ## deepcode-mock
 - deepcode/CVE-2026-32847
 
@@ -5255,6 +5258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gnutella-servent-mock
 - gnutella/gnutella-servent-export-exposure
+
+## go1cms-mock
+- go1cms/CVE-2026-130071
 
 ## goahead-1603-mock
 - goahead/CVE-2002-1603
@@ -17482,6 +17488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
+
+## phpmyfaq-reinstall-mock
+- phpmyfaq/CVE-2026-130371
 
 ## phpmygallery-conf-mock
 - phpmygallery/phpmygallery-conf-file-disclosure
