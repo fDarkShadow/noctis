@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SigmaForms Pro mock for CVE-2026-52705. SIGMAFORMS_MODE: vuln | patched | readme (no asset on the home page) | wpver (patched, asset versioned by WordPress) | other (another product only)."""
+"""SigmaForms Pro mock for CVE-2026-52705. SIGMAFORMS_MODE: vuln | patched | readme (no asset on the home page) | wpver (patched, asset versioned by WordPress) | other (another product only). SIGMAFORMS_VERSION overrides the release."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("SIGMAFORMS_MODE", "patched")
-VERSION = "1.4.5" if MODE in ("vuln", "readme") else "1.4.6"
+VERSION = os.environ.get("SIGMAFORMS_VERSION") or ("1.4.5" if MODE in ("vuln", "readme") else "1.4.6")
 SLUG = "sigmaforms-pro"
 ASSET = "/wp-content/plugins/sigmaforms-pro/assets/css/sigma-forms-frontend.css"
 
