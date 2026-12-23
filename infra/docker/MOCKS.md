@@ -913,6 +913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
+## avideo-encoder-mock
+- avideo-encoder/CVE-2026-29058
+
 ## avideo-mock
 - avideo/CVE-2026-126542
 - avideo/CVE-2026-145028
@@ -17743,6 +17746,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shttp-detect-mock
 - general/shttp-detect
+
+## sick-lector-mock
+- sick-lector/CVE-2026-2330
+- sick-lector/CVE-2026-2331
 
 ## sicunet-lfi-mock
 - sicunet-access-controller/sicunet-access-controller-file-read
