@@ -955,6 +955,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avms-39111-mock
 - apartment-visitors-management-system/CVE-2026-39111
 
+## avms-login-mock
+- apartment-visitors-management-system/CVE-2026-39109
+- apartment-visitors-management-system/CVE-2026-39110
+
 ## avocent-kvm-default-credentials-mock
 - avocent-kvm/default-credentials
 
@@ -4254,6 +4258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastchat-mock
 - fastchat/CVE-2026-85695
+
+## fastgpt-login-mock
+- fastgpt/CVE-2026-40351
 
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
@@ -14951,6 +14958,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nginx-ui-mock
 - nginx-ui/CVE-2026-27944
 
+## nginx-ui-setup-mock
+- nginx-ui/CVE-2026-42221
+- nginx-ui/CVE-2026-42238
+
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
 
@@ -17509,6 +17520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## salescart-login-mock
 - salescart/salescart-login-sqli
+
+## salon-booking-mock
+- wordpress-salon-booking/CVE-2026-6320
 
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
@@ -20545,6 +20559,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-2026-lot293-mock
 - wordpress-login-with-azure/CVE-2026-2628
 
+## wordpress-2026-lot311-mock
+- wordpress-smart-slider-3/CVE-2026-34424
+- wordpress-tutor-lms/CVE-2026-3360
+- wordpress-users-manager-pn/CVE-2026-4003
+- wordpress-wcapf/CVE-2026-3396
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -21039,6 +21059,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-videowall-xss-mock
 - wordpress-videowall/wordpress-videowall-page-id-xss
 
+## wordpress-vidshop-filemanager-mock
+- wordpress-frontend-file-manager/CVE-2026-1280
+- wordpress-vidshop/CVE-2026-0702
+
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
 
@@ -21268,6 +21292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173
+
+## wp-geo-mashup-4062-mock
+- wordpress-geo-mashup/CVE-2026-4062
 
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
