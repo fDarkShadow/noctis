@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OpenChamber mock (CVE-2026-53975, CVE-2026-53976). OPENCHAMBER_MODE: vuln, patched (1.13.0), auth (1.11.7 with a UI
 password), windows (cmd shell: the arithmetic is not evaluated), other (another product), catchall (every read answers
-with passwd, exec echoes the request)."""
+with passwd, exec echoes the request), recent (1.13.0 without password: exec wants ?directory=)."""
 import json
 import os
 import re
@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/system/info":
             if MODE == "other":
                 return self._send(200, '{"version":"1.11.7"}')
-            version = "1.13.0" if MODE == "patched" else "1.11.7"
+            version = "1.13.0" if MODE in ("patched", "recent") else "1.11.7"
             return self._send(200, json.dumps({"openchamberVersion": version, "runtime": "web"}, separators=(",", ":")))
         if url.path == "/api/fs/read":
             if MODE == "auth":
@@ -52,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "{}")
         if MODE == "auth":
             return self._send(401, '{"error":"Authentication required"}')
-        if MODE == "patched":
+        if MODE == "patched" or (MODE == "recent" and "directory=" not in self.path):
             return self._send(403, '{"error":"Directory parameter or active project is required"}')
         if MODE == "catchall":
             return self._send(200, raw)

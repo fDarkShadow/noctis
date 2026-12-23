@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
             title = "Other App" if MODE == "other" else "Budibase"
             self._send(200, "<!doctype html><html><head><title>%s</title></head></html>" % title, "text/html")
         elif self.path == "/version":
-            self._send(200, "3.33.4" if MODE == "patched" else "3.30.6")
+            self._send(200, os.environ.get("BUDIBASE_VERSION") or ("3.33.4" if MODE == "patched" else "3.30.6"))
         else:
             self._send(404, "Not Found")
 
