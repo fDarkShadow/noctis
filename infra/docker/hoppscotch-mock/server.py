@@ -14,6 +14,8 @@ MODE = os.environ.get("HOPPSCOTCH_MODE", "patched")
 PREFIX = os.environ.get("HOPPSCOTCH_PREFIX", "")
 COMPLETED = os.environ.get("HOPPSCOTCH_COMPLETED", "1") == "1"
 RERUN = os.environ.get("HOPPSCOTCH_RERUN") == "1"
+# Version in the desktop bundle manifest of the web app (CVE-2026-59720); unset: no manifest.
+VERSION = os.environ.get("HOPPSCOTCH_VERSION", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -33,7 +35,11 @@ class Handler(BaseHTTPRequestHandler):
                          "error": "Not Found", "statusCode": 404})
 
     def do_GET(self):
-        if self.path == PREFIX + "/v1/onboarding/status":
+        if VERSION and self.path == PREFIX + "/api/v1/manifest":
+            self._send(200, {"success": True, "data": {
+                "version": VERSION, "created_at": "2026-12-23T11:02:25Z", "signature": "bm9jdGlz",
+                "manifest": {"files": [{"path": "CNAME", "size": 13, "hash": "x", "mime_type": None}]}}})
+        elif self.path == PREFIX + "/v1/onboarding/status":
             self._send(200, {"onboardingCompleted": COMPLETED, "canReRunOnboarding": RERUN})
         else:
             self._not_found()
