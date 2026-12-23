@@ -9808,6 +9808,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2024-36452
 - webmin/CVE-2024-45692
 - webmin/CVE-2025-61541
+- webmin/CVE-2026-134642
 - webmin/CVE-2026-134644
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
@@ -13337,6 +13338,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tektronix-mdo3/CVE-2026-111855
 - wordpress-learnpress/CVE-2026-104736
 - wordpress-user-registration/CVE-2026-92798
+
+## lot565-2026-mock
+- digit-platform/CVE-2026-136706
+- electerm/CVE-2026-136630
+- joomla/CVE-2026-123214
+- prestashop/CVE-2026-114346
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
