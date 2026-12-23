@@ -5308,6 +5308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grafana-mock
 - grafana/CVE-2021-43798
 
+## grand-media-mock
+- wordpress-grand-media/CVE-2026-96661
+
 ## grandnews-theme-mock
 - wordpress-grandnews-theme/CVE-2026-42705
 
@@ -13447,6 +13450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manga-image-translator-mock
 - manga-image-translator/CVE-2026-26215
 
+## mangboard-lfi-mock
+- wordpress-mangboard/CVE-2026-104909
+
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
@@ -21207,6 +21213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webalizer-mock
 - webalizer/CVE-2001-0835
 
+## weballiance-mock
+- weballiance-ecommerce/CVE-2026-108065
+
 ## webapp-mock
 - webapp/CVE-2005-1628
 
@@ -21590,6 +21599,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wonderdesk-1788-mock
 - wonderdesk/CVE-2012-1788
+
+## woo-jtl-connector-mock
+- wordpress-woo-jtl-connector/CVE-2026-78193
+- wordpress-woo-jtl-connector/CVE-2026-87855
 
 ## woo-product-filter-mock
 - wordpress-woo-product-filter/CVE-2026-3830
