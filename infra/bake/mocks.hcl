@@ -780,6 +780,7 @@ group "default" {
     "dd-wrt-mock",
     "deepcode-mock",
     "deepofix-mock",
+    "deepwiki-mock",
     "deepwiki-open-mock",
     "delegate-mock",
     "dell-avamar-detection-mock",
@@ -3002,6 +3003,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "prosolution-wp-client-19053-mock",
     "prosolution-wp-client-mock",
     "prowiki-id-xss-mock",
     "proxmox-ve-http-detect-mock",
@@ -4178,6 +4180,7 @@ group "default" {
     "wp-custom-pages-mock",
     "wp-db-backup-4029-mock",
     "wp-dhtmlxspreadsheet-page-xss-mock",
+    "wp-directory-kit-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
     "wp-duplicator-17207-mock",
@@ -11418,6 +11421,15 @@ target "deepofix-mock" {
   context    = "../docker/deepofix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deepofix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deepwiki-mock" {
+  name       = "deepwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31255,6 +31267,15 @@ target "proquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "prosolution-wp-client-19053-mock" {
+  name       = "prosolution-wp-client-19053-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prosolution-wp-client-19053-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prosolution-wp-client-19053-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prosolution-wp-client-mock" {
   name       = "prosolution-wp-client-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41760,6 +41781,15 @@ target "wp-dhtmlxspreadsheet-page-xss-mock" {
   context    = "../docker/wp-dhtmlxspreadsheet-page-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-dhtmlxspreadsheet-page-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-directory-kit-mock" {
+  name       = "wp-directory-kit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-directory-kit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-directory-kit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
