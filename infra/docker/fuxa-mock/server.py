@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2026-25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
 nr-open (Node-RED settings public) or other (same answers behind another product's page).
@@ -106,6 +106,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "", "text/plain")
                 return
             user = json.loads(self.headers.get("x-auth-user") or "null")
+            if VULN and payload.get("params") and user is None:
+                # <= 1.2.9 refreshes only from x-auth-user: without it the reply is empty (CVE-2026-25752 marker).
+                self._send(200, "", "text/plain")
+                return
             if VULN and payload.get("params") and user and user.get("groups") == "guest":
                 token = sign({"id": user.get("user"), "groups": user.get("groups")})
             else:
