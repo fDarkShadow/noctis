@@ -1,0 +1,10 @@
+---
+- name: "SAP Commerce default Data Hub Adapter OAuth client"
+  hosts: sap_commerce_datahub_default_client
+  gather_facts: false
+  vars:
+    cve_id: "sap-commerce-datahub-default-client"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hybris/sap-commerce-datahub-default-client.yaml"
+  roles:
+    - common_docker
