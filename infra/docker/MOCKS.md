@@ -1776,6 +1776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-printer-http-detect-mock
 - canon/canon-printer-http-detect
 
+## capgo-mock
+- capgo/CVE-2026-56238
+
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
 
@@ -6685,6 +6688,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-balbooa-forms/CVE-2026-102424
 - joomla-balbooa-forms/CVE-2026-102425
 - joomla-balbooa-forms/CVE-2026-56291
+- joomla-balbooa-forms/CVE-2026-65880
 - joomla-balbooa-gridbox/CVE-2026-65886
 - joomla-balbooa-gridbox/CVE-2026-65890
 - joomla-dj-classifieds/CVE-2026-61424
@@ -8489,6 +8493,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/CVE-2018-14955
 - suitecrm/CVE-2026-33289
 - symetrix-edge/CVE-2026-156190
+- teamcity/CVE-2026-63077
 - teampass/CVE-2015-7562
 - teampass/CVE-2015-7563
 - teampass/CVE-2015-7564
@@ -8760,6 +8765,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
+- wordpress-awp-classifieds/CVE-2026-59550
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backup-backup/CVE-2023-6553
 - wordpress-backup-backup/CVE-2023-6972
@@ -11024,6 +11030,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-quix/CVE-2026-58078
 
 ## joomla-rsfiles-mock
+- joomla-rsfiles/CVE-2026-57827
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
 
 ## joomla-rsform-mock
@@ -14038,6 +14045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
+
+## nitroshare-mock
+- nitroshare/CVE-2026-66050
 
 ## nntp-detect-mock
 - nntp/nntp-detect
@@ -18494,6 +18504,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## visualware-2043-mock
 - visualware-myconnection/CVE-2015-2043
 
+## vitec-flamingo-mock
+- vitec-flamingo/CVE-2026-60121
+- vitec-flamingo/CVE-2026-61498
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -19342,6 +19356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
+
+## wordpress-library-management-system-mock
+- wordpress-library-management-system/CVE-2026-12582
 
 ## wordpress-lot113-mock
 - wordpress-cubewp-framework/CVE-2026-13339
