@@ -64,11 +64,14 @@ class Handler(BaseHTTPRequestHandler):
             mask = self.rfile.read(4)
             body = bytes(b ^ mask[i % 4] for i, b in enumerate(self.rfile.read(head[1] & 0x7F)))
             request = json.loads(body)
-            text = "Error: No messages provided" if not request.get("messages") else "Error: unsupported"
+            errors = [] if "messages" in request else ["messages\n  Field required [type=missing]"]
             if not VULN:
-                text = "Error preparing retriever: local repositories are not allowed"
+                errors.append("repo_url\n  Value error, local repositories are not allowed [type=value_error]")
+            text = "Error preparing retriever: %d validation error%s for ChatCompletionRequest\n%s" % (
+                len(errors), "" if len(errors) == 1 else "s", "\n".join(errors))
             data = text.encode()
-            self.wfile.write(bytes([0x81, len(data)]) + data)
+            size = bytes([len(data)]) if len(data) < 126 else b"\x7e" + len(data).to_bytes(2, "big")
+            self.wfile.write(b"\x81" + size + data)
         except (OSError, ValueError):
             pass
 
