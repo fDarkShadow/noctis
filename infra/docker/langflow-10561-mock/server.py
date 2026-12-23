@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/v1/version":
-            version = "1.9.4" if MODE == "patched" else "1.9.3"
+            version = os.environ.get("MOCK_VERSION") or ("1.9.4" if MODE == "patched" else "1.9.3")
             package = "Other" if MODE == "other" else "Langflow"
             return self._send(200, json.dumps({"version": version, "main_version": version, "package": package},
                                               separators=(",", ":")), "application/json")
