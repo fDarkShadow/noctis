@@ -9421,6 +9421,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bold-page-builder/CVE-2022-2089
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-booktics/CVE-2026-57621
 - wordpress-boost/CVE-2026-32555
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
@@ -9815,6 +9816,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms/CVE-2023-38393
 - wordpress-ninja-forms/CVE-2023-4109
 - wordpress-ninja-forms/CVE-2023-5530
+- wordpress-ninja-forms/CVE-2026-1239
 - wordpress-ninja-forms/CVE-2026-2268
 - wordpress-ninja-forms/CVE-2026-91827
 - wordpress-nitropack/CVE-2023-52121
@@ -9948,10 +9950,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-remove-footer-credit/CVE-2021-24446
 - wordpress-remove-footer-credit/CVE-2021-25050
 - wordpress-reprizo-theme/CVE-2026-22326
+- wordpress-request-a-quote/CVE-2026-14249
 - wordpress-resido/CVE-2026-73387
 - wordpress-responsive-lightbox/CVE-2023-49174
 - wordpress-responsive-menu/CVE-2017-18513
 - wordpress-responsive-menu/CVE-2022-25602
+- wordpress-review-slider-pro/CVE-2026-8441
 - wordpress-rightway-theme/CVE-2026-22330
 - wordpress-royal-elementor-addons/CVE-2022-4102
 - wordpress-royal-elementor-addons/CVE-2022-4103
@@ -15109,6 +15113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect
 
+## ninja-forms-1239-mock
+- wordpress-ninja-forms/CVE-2026-1239
+
 ## nisd-mock
 - solaris/CVE-1999-0008
 
@@ -17479,6 +17486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reos-jobs-lang-lfi-mock
 - reos/reos-jobs-lang-lfi
+
+## request-a-quote-14249-mock
+- wordpress-request-a-quote/CVE-2026-14249
 
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
@@ -21807,6 +21817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-responsive-images-mock
 - wordpress-wp-responsive-images/CVE-2026-1557
+
+## wp-review-slider-pro-mock
+- wordpress-review-slider-pro/CVE-2026-8441
 
 ## wp-riaxe-directorypress-2026-mock
 - wordpress-directorypress/CVE-2026-3489
