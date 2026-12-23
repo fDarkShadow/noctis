@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FineReport mock: ReportServer design_save_svg (CVE-2021-48014)."""
+"""FineReport mock: ReportServer design_save_svg (CVE-2021-48014) and get_geo_json (CVE-2019-25785)."""
 import json
 import os
 import re
@@ -26,6 +26,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        query = parse_qs(urlsplit(self.path).query)
+        if query.get("cmd") == ["get_geo_json"] and path == os.environ.get("FINEREPORT_APP", "/WebReport") + "/ReportServer":
+            # CVE-2019-25785. FINEREPORT_GEO=catchall answers the privilege file for any name.
+            name = query.get("resourcepath", [""])[0]
+            if os.environ.get("FINEREPORT_GEO") == "catchall" or (MODE == "vuln" and name == "privilege.xml"):
+                return self._send(200, '<PrivilegeManager releaseVersion="8.0.0">\n<rootManagerName>\n<![CDATA[mock]]></rootManagerName>\n'
+                                  "<rootManagerPassword>\n<![CDATA[___0000]]></rootManagerPassword>\n</PrivilegeManager>")
+            return self._send(200, "")
         if path == "/WebReport/ReportServer":
             return self._send(200, "FineReport ReportServer")
         jsp = FILES.get(path)
