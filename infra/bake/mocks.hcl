@@ -1058,6 +1058,7 @@ group "default" {
     "enigma2-mock",
     "enip-detect-mock",
     "enquiry-59512-mock",
+    "enswitch-mock",
     "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmd-detect-mock",
@@ -13979,6 +13980,15 @@ target "enquiry-59512-mock" {
   context    = "../docker/enquiry-59512-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enquiry-59512-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enswitch-mock" {
+  name       = "enswitch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enswitch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enswitch-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
