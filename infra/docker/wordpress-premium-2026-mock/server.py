@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version files of commercial WordPress themes and plugins (static pages only).
 
-WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl | cleantalk | golo
+WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl | cleantalk | golo | gf-bookings | betterdocs-pro
 WPPREM_MODE:    vuln | patched
 WPPREM_VARIANT: "" | bom (old cleantalk header) | other (same paths, another product) | assets (no readme) | changelog (no readme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -20,7 +20,11 @@ VERSIONS = {"malmo": ("2.2", "2.3"), "mrseo": ("2.0", "2.1"), "hitek": ("1.8.2",
             "blocksy-pro": ("2.1.28", "2.1.29"), "wcpf": ("2.0.5", "2.0.6"),
             "perfmatters": ("2.6.4", "2.6.5"), "nf-uploads": ("3.3.29", "3.3.30"), "pearl": ("3.4.10", "3.4.11"),
             "idpay": ("2.2.5", "2.2.6"), "ppv": ("7.3.23", "7.3.24"),
-            "cleantalk": ("2.184", "2.185"), "golo": ("1.7.4", "1.7.5")}
+            "cleantalk": ("2.184", "2.185"), "golo": ("1.7.4", "1.7.5"),
+            "gf-bookings": ("2.5.9", "2.6"), "betterdocs-pro": ("3.7.0", "3.7.1")}
+# paid plugins read from readme.txt, else from their asset version: slug, readme title, asset path
+ASSET_PLUGINS = {"gf-bookings": ("gf-bookings-premium", "Gravity Bookings", "assets/js/booking.js"),
+                 "betterdocs-pro": ("betterdocs-pro", "BetterDocs Pro", "assets/public/js/betterdocs-pro.js")}
 READMES = {"idpay": ("woo-idpay-gateway", "IDPay Payment Gateway for Woocommerce"),
            "ppv": ("ppv-live-webcams", "Paid Videochat Turnkey Site &#8211; HTML5 PPV Live Webcams")}
 THEMES = {"malmo": ("malmo", "Malmö"), "mrseo": ("mrseo", "Mr. SEO"), "hitek": ("xts-hitek", "Hitek")}
@@ -42,6 +46,18 @@ def files():
         bom = "\ufeff" if PRODUCT == "idpay" else ""
         readme = bom + "=== %s ===\nContributors: example\nStable tag: %s\n" % (name, VERSION)
         return {"/wp-content/plugins/%s/readme.txt" % slug: readme}
+    if PRODUCT in ASSET_PLUGINS:
+        slug, name, asset = ASSET_PLUGINS[PRODUCT]
+        base = "/wp-content/plugins/%s/" % slug
+        if VARIANT == "other":
+            name = "Another Plugin"
+            return {base + "readme.txt": "=== %s ===\nStable tag: %s\n" % (name, VERSION)}
+        if VARIANT == "libs":
+            return {"/": '<script src="%sassets/vendor/swiper/swiper.min.js?ver=1.0.0"></script>' % base}
+        page = '<html><script src="%s%s?ver=%s"></script></html>' % (base, asset, VERSION)
+        if VARIANT == "assets":
+            return {"/": page}
+        return {base + "readme.txt": "=== %s ===\nStable tag: %s\n" % (name, VERSION), "/": page}
     if PRODUCT == "blocksy-pro":
         base = "/wp-content/plugins/blocksy-companion-pro/"
         if VARIANT == "other":
