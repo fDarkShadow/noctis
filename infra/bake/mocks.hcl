@@ -1676,6 +1676,7 @@ group "default" {
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "homey-bnb-mock",
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
@@ -4722,6 +4723,7 @@ group "default" {
     "webmin-mock",
     "webnms-framework-detect-mock",
     "webnms-mock",
+    "webofisi-rentacar-mock",
     "weborf-mock",
     "weborf-webdav-mock",
     "webp-server-go-53779-mock",
@@ -20470,6 +20472,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "homey-bnb-mock" {
+  name       = "homey-bnb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homey-bnb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homey-bnb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47681,6 +47692,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webofisi-rentacar-mock" {
+  name       = "webofisi-rentacar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webofisi-rentacar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webofisi-rentacar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
