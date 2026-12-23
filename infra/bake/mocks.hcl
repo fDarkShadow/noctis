@@ -3030,6 +3030,7 @@ group "default" {
     "opennms-111235-mock",
     "opennms-89054-mock",
     "opennms-detect-mock",
+    "opennms-hawtio-mock",
     "opennms-mock",
     "openobserve-63645-mock",
     "openpdc-gep-mock",
@@ -4582,6 +4583,7 @@ group "default" {
     "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
+    "wd-mycloud-snmp-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
     "wd-sharespace-web-detect-mock",
@@ -32462,6 +32464,15 @@ target "opennms-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opennms-hawtio-mock" {
+  name       = "opennms-hawtio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-hawtio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-hawtio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opennms-mock" {
   name       = "opennms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46322,6 +46333,15 @@ target "wd-mycloud-mock" {
   context    = "../docker/wd-mycloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-snmp-mock" {
+  name       = "wd-mycloud-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-snmp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

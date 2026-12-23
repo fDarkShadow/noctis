@@ -16748,6 +16748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opennms-detect-mock
 - opennms/opennms-detect
 
+## opennms-hawtio-mock
+- opennms/CVE-2026-149771
+
 ## opennms-mock
 - opennms/CVE-2015-0975
 
@@ -21663,6 +21666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
+## wd-mycloud-snmp-mock
+- wd-mycloud/CVE-2026-100284
+
 ## wd-mynet-5006-mock
 - wd-mynet/CVE-2013-5006
 
@@ -22877,6 +22883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-betterdocs-pro/CVE-2026-4348
 - wordpress-betterdocs-pro/CVE-2026-7515
 - wordpress-blocksy-companion-pro/CVE-2026-39596
+- wordpress-elessi/CVE-2026-133966
 - wordpress-golo-framework/CVE-2026-28150
 - wordpress-gravity-bookings-premium/CVE-2026-1719
 - wordpress-hitek/CVE-2026-39582
@@ -23598,6 +23605,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nocodb/CVE-2026-130723
 - nocodb/CVE-2026-130729
 - nocodb/CVE-2026-149452
+- nocodb/CVE-2026-149460
+- nocodb/CVE-2026-149461
 - wordpress-rus-to-lat-advanced/CVE-2026-115815
 
 ## wp-lot585-2026-mock
