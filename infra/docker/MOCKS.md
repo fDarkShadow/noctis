@@ -4648,6 +4648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fujitsu-kvm-default-credentials-mock
 - fujitsu-kvm/default-credentials
 
+## funnel-builder-checkout-mock
+- wordpress-funnel-builder/CVE-2026-47100
+
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
 
@@ -5888,6 +5891,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2026-8595
 - grafana/CVE-2026-8609
 - hestiacp/CVE-2026-43633
+- hestiacp/CVE-2026-43634
 - hp-smh/CVE-2006-1023
 - hp-smh/CVE-2007-3062
 - hp-smh/CVE-2008-1663
@@ -6462,6 +6466,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-creative-mail/CVE-2026-3985
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-geodirectory/CVE-2026-84813
@@ -17595,6 +17600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sawmill-users-cfg-mock
 - sawmill/sawmill-users-cfg-disclosure
 
+## scadabr-mock
+- scadabr/CVE-2026-8602
+
 ## scalar-30118-mock
 - scalar/CVE-2026-30118
 
@@ -18981,6 +18989,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## terramaster-upload-mock
 - terramaster/terramaster-include-upload-rce
+
+## terrascan-mock
+- terrascan/CVE-2026-47356
+- terrascan/CVE-2026-47356-callback
 
 ## testlink-7668-mock
 - testlink/CVE-2018-7668

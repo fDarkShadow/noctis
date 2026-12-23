@@ -1329,6 +1329,7 @@ group "default" {
     "ftpxq-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
+    "funnel-builder-checkout-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuxa-mock",
@@ -3433,6 +3434,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "scadabr-mock",
     "scalar-30118-mock",
     "schneider-modicon-m340-detect-mock",
     "schneider-quantum-ftp-mock",
@@ -3855,6 +3857,7 @@ group "default" {
     "terramaster-9328-mock",
     "terramaster-mock",
     "terramaster-upload-mock",
+    "terrascan-mock",
     "testlink-7668-mock",
     "testlink-sqli-mock",
     "tetrinet-detect-mock",
@@ -16703,6 +16706,15 @@ target "fujitsu-kvm-default-credentials-mock" {
   context    = "../docker/fujitsu-kvm-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fujitsu-kvm-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "funnel-builder-checkout-mock" {
+  name       = "funnel-builder-checkout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/funnel-builder-checkout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/funnel-builder-checkout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35486,6 +35498,15 @@ target "sawmill-users-cfg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "scadabr-mock" {
+  name       = "scadabr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scadabr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scadabr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "scalar-30118-mock" {
   name       = "scalar-30118-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39249,6 +39270,15 @@ target "terramaster-upload-mock" {
   context    = "../docker/terramaster-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "terrascan-mock" {
+  name       = "terrascan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terrascan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terrascan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
