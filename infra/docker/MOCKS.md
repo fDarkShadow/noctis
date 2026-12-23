@@ -2075,6 +2075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chipmunk-pwngame-mock
 - chipmunk-pwngame/CVE-2010-4799
 
+## chromadb-mock
+- chromadb/CVE-2026-45829
+
 ## churchcrm-39339-mock
 - churchcrm/CVE-2026-39339
 
@@ -8388,6 +8391,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyfaq/CVE-2026-34728
 - phpmyfaq/CVE-2026-34729
 - phpmyfaq/CVE-2026-34974
+- phpmyfaq/CVE-2026-46366
 - phpmyfaq/CVE-2026-75918
 - phpmyfaq/CVE-2026-75919
 - phpmyfaq/CVE-2026-75920
@@ -9386,6 +9390,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-maker/CVE-2019-11591
 - wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
+- wordpress-contest-gallery/CVE-2026-8912
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
 - wordpress-count-per-day/CVE-2015-5533
