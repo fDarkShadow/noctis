@@ -4073,6 +4073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easy-paypal-events-tickets-mock
 - easy-paypal-events-tickets/CVE-2026-32834
 
+## easyappointments-108758-mock
+- easyappointments/CVE-2026-108758
+
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
@@ -16269,6 +16272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openaev-lessons-mock
 - openaev/CVE-2026-71854
 
+## openagents-workspace-mock
+- openagents-workspace/CVE-2026-108739
+
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
 
@@ -22538,6 +22544,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-theme-my-login-mock
 - wordpress-theme-my-login/CVE-2026-89079
+
+## wordpress-themerex-505-mock
+- wordpress-buzzstone-theme/CVE-2026-81797
+- wordpress-photolia-theme/CVE-2026-78535
+- wordpress-qwery-theme/CVE-2026-78533
 
 ## wordpress-themes-lfi-198-mock
 - wordpress-armania-theme/CVE-2026-62092
