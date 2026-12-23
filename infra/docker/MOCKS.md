@@ -6362,6 +6362,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-tika/CVE-2022-25169
 - apache-tika/CVE-2022-30126
 - apache-tika/CVE-2022-33879
+- armember/CVE-2026-42417
 - armember/CVE-2026-5076
 - cacti/CVE-2017-10970
 - cacti/CVE-2017-11163
@@ -8833,6 +8834,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-56022
 - winstone/CVE-2026-56122
 - wirtualna-uczelnia/CVE-2026-34906
+- woocommerce-simple-auctions/CVE-2026-42635
 - wordpress-404-to-301/CVE-2021-24766
 - wordpress-accordions/CVE-2020-13644
 - wordpress-accordions/CVE-2021-24283
@@ -11462,6 +11464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
 
+## kkfileview-mock
+- kkfileview/CVE-2026-95140
+
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
@@ -12580,6 +12585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
+
+## mooncake-106038-mock
+- mooncake/CVE-2026-106038
 
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
@@ -15267,6 +15275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## payara-mock
 - payara/CVE-2021-41381
+
+## payload-105844-mock
+- payload-cms/CVE-2026-105844
 
 ## payload-25544-mock
 - payload-cms/CVE-2026-25544
