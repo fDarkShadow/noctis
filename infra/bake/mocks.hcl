@@ -2186,6 +2186,7 @@ group "default" {
     "miniweb-mock",
     "miniwebsvr-mock",
     "mintboard-login-xss-mock",
+    "mipl-checkout-mock",
     "mirasvit-cache-warmer-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
@@ -3453,6 +3454,7 @@ group "default" {
     "sphider-mock",
     "sphpblog-mock",
     "spip-4557-mock",
+    "spip-72708-mock",
     "spip-mock",
     "spip-plugins-mock",
     "splunk-5198-mock",
@@ -3912,6 +3914,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wavlink-sync-mock",
     "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
@@ -24024,6 +24027,15 @@ target "mintboard-login-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mipl-checkout-mock" {
+  name       = "mipl-checkout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mipl-checkout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mipl-checkout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mirasvit-cache-warmer-mock" {
   name       = "mirasvit-cache-warmer-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35320,6 +35332,15 @@ target "spip-4557-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "spip-72708-mock" {
+  name       = "spip-72708-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-72708-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-72708-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-mock" {
   name       = "spip-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39419,6 +39440,15 @@ target "watson-lfi-mock" {
   context    = "../docker/watson-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/watson-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wavlink-sync-mock" {
+  name       = "wavlink-sync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wavlink-sync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wavlink-sync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

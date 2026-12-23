@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748).
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -89250).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -67,6 +67,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><title>Media Portal</title><body>Welcome</body></html>")
         elif url.path in ("/view/about.php", "/view/help.php"):
             self._page("About" if "about" in url.path else "Help")
+        elif url.path == "/plugin/Live/standAloneFiles/getRecordedFile.php":
+            if not VULN:
+                self._send(403, "forbidden")
+            elif not parse_qs(url.query).get("file"):
+                self._send(200, "<br />\n<b>Warning</b>:  Undefined array key \"file\"<br />\nfile not found")
+            else:
+                self._send(200, "file does not exists")
         elif url.path == "/view/hls.php":
             directory = parse_qs(url.query).get("videoDirectory", [""])[0]
             if not VULN and ".." in directory:
