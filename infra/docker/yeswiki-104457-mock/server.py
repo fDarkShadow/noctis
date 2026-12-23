@@ -80,6 +80,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, layout('<div class="alert alert-danger">Une erreur inattendue s\'est produite.</div>'),
                        [("Content-Disposition", "inline;")])
             return
+        if handler == "raw":
+            self._send(200, "" if page in RESTRICTED else f"Content of {page}")
+            return
         if page in RESTRICTED:
             self._send(200, denial(page))
             return
