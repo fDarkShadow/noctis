@@ -4758,6 +4758,7 @@ group "default" {
     "wowza-streaming-engine-detect-mock",
     "wp-2026-lot300-mock",
     "wp-2026-lot381-mock",
+    "wp-2026-lot466-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-aimogen-pro-mock",
@@ -47649,6 +47650,15 @@ target "wp-2026-lot381-mock" {
   context    = "../docker/wp-2026-lot381-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-2026-lot381-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-2026-lot466-mock" {
+  name       = "wp-2026-lot466-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-2026-lot466-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-2026-lot466-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
