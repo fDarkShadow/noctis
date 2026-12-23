@@ -11036,6 +11036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-memorix-sqli-mock
 - joomla/joomla-com-memorix-sqli
 
+## joomla-miniorange-saml-mock
+- joomla-miniorange-saml/CVE-2026-77998
+
 ## joomla-minitek-faqbook-mock
 - joomla-minitek-faqbook/joomla-minitek-faqbook-sqli
 
@@ -11229,6 +11232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kaltura-mock
 - kaltura/CVE-2016-15044
+
+## kaltura-mwembed-mock
+- kaltura/CVE-2026-19912
 
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
@@ -18192,6 +18198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## transform-fs-2577-mock
 - transform-foundation-server/CVE-2014-2577
+
+## translatepress-19632-mock
+- wordpress-translatepress-multilingual/CVE-2026-19632
 
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
