@@ -4360,6 +4360,7 @@ group "default" {
     "wordpress-premium-2026-mock",
     "wordpress-printcart-9725-mock",
     "wordpress-product-designer-mock",
+    "wordpress-qrcdr-mock",
     "wordpress-radius-booking-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
@@ -4607,6 +4608,7 @@ group "default" {
     "xerver-3562-mock",
     "xerver-mock",
     "xhp-cms-mock",
+    "xiaomi-miwifi-mock",
     "xiaomusic-mock",
     "xibo-mock",
     "xikestor-25070-mock",
@@ -43680,6 +43682,15 @@ target "wordpress-product-designer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-qrcdr-mock" {
+  name       = "wordpress-qrcdr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-qrcdr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-qrcdr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-radius-booking-mock" {
   name       = "wordpress-radius-booking-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45898,6 +45909,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xiaomi-miwifi-mock" {
+  name       = "xiaomi-miwifi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xiaomi-miwifi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xiaomi-miwifi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
