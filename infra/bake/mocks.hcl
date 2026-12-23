@@ -705,6 +705,7 @@ group "default" {
     "cometchat-phpinfo-mock",
     "comfortable-mexican-sofa-default-credentials-mock",
     "comfortable-mexican-sofa-detect-mock",
+    "comfyui-mock",
     "comicshout-mock",
     "communigate-detect-mock",
     "community-cms-mock",
@@ -4540,6 +4541,7 @@ group "default" {
     "wordpress-object-sync-mock",
     "wordpress-paymob-sqli-mock",
     "wordpress-payplug-mock",
+    "wordpress-personal-qr-message-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
@@ -4582,6 +4584,7 @@ group "default" {
     "wordpress-vidshop-filemanager-mock",
     "wordpress-wcpa-pro-mock",
     "wordpress-whois-5194-mock",
+    "wordpress-woo-social-login-mock",
     "wordpress-work-the-flow-mock",
     "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
@@ -11250,6 +11253,15 @@ target "comfortable-mexican-sofa-detect-mock" {
   context    = "../docker/comfortable-mexican-sofa-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comfortable-mexican-sofa-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comfyui-mock" {
+  name       = "comfyui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfyui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfyui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -45517,6 +45529,15 @@ target "wordpress-payplug-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-personal-qr-message-mock" {
+  name       = "wordpress-personal-qr-message-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-personal-qr-message-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-personal-qr-message-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-photocrati-100016-mock" {
   name       = "wordpress-photocrati-100016-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45892,6 +45913,15 @@ target "wordpress-whois-5194-mock" {
   context    = "../docker/wordpress-whois-5194-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-whois-5194-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-woo-social-login-mock" {
+  name       = "wordpress-woo-social-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-woo-social-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-woo-social-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
