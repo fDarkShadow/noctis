@@ -2967,6 +2967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ctrlpanel-34234-mock
 - ctrlpanel/CVE-2026-34234
 
+## cua-computer-server-mock
+- cua-computer-server/CVE-2026-86121
+
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
 
@@ -3757,6 +3760,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docmgr-history-mock
 - docmgr/docmgr-history-xss
+
+## docsgpt-mock
+- docsgpt/CVE-2026-31020
+- docsgpt/docsgpt-prompt-template-rce
 
 ## docuform-mercury-fstate-mock
 - docuform-mercury/docuform-mercury-f-state-xss
@@ -11218,6 +11225,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-isim-detect-mock
 - ibm-isim/ibm-security-identity-manager-detect
 
+## ibm-odm-mock
+- ibm-odm/CVE-2026-18658
+
 ## ibm-qradar-10025-mock
 - ibm-qradar/CVE-2026-10025
 
@@ -13492,6 +13502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## megafilemanager-cimages-traversal-mock
 - megafilemanager/megafilemanager-cimages-traversal
+
+## megaparse-mock
+- megaparse/CVE-2026-85691
 
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
@@ -19421,6 +19434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
 - sql-ledger/sql-ledger-2-8-34-sql-injection
+
+## sqlchat-mock
+- sqlchat/CVE-2026-86123
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
