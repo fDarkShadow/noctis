@@ -20727,6 +20727,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wallos-mock
 - wallos/CVE-2026-156015
+- wallos/CVE-2026-54600
 
 ## wampserver-detect-mock
 - wampserver/wampserver-detect
@@ -21809,6 +21810,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-the-events-calendar/CVE-2026-78265
 - wordpress-wp-project-manager/CVE-2026-78262
 - wordpress-wplegalpages/CVE-2026-78259
+
+## wordpress-lot442-mock
+- wordpress-fluent-forms-pro/CVE-2026-81296
+- wordpress-registrationmagic/CVE-2026-82225
+- wordpress-tickera/CVE-2026-82226
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
