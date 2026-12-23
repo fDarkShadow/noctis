@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock of the Gremlin Server HTTP endpoint. GREMLIN_MODE=vuln (3.7.7), patched (3.7.8) or auth (401).
+# Mock of the Gremlin Server HTTP endpoint. GREMLIN_MODE=vuln (3.7.7), patched (3.7.8), typed (3.6.8, typed GraphSON reply) or auth (401).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -27,9 +27,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, "")
         if "Gremlin.version()" not in script:
             return self._send(400, '{"message":"no gremlin script supplied"}')
-        version = "3.7.7" if MODE == "vuln" else "3.7.8"
+        version = {"vuln": "3.7.7", "typed": "3.6.8"}.get(MODE, "3.7.8")
+        data = '["noctis42-%s"]' % version
+        if MODE == "typed":
+            data = '{"@type":"g:List","@value":%s}' % data
         self._send(200, '{"requestId":"204a8a31-7cc9-4a1e-8693-31bc76318a59","status":{"message":"","code":200,'
-                        '"attributes":{}},"result":{"data":["noctis42-%s"],"meta":{}}}' % version)
+                        '"attributes":{}},"result":{"data":%s,"meta":{}}}' % data)
 
 
 if __name__ == "__main__":

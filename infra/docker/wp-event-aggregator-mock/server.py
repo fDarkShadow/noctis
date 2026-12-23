@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# Mock of WordPress with WP Event Aggregator. WPEA_MODE=vuln (1.9.5), patched (1.9.6), echo (reflects the request) or
+# Mock of WordPress with WP Event Aggregator. WPEA_MODE=vuln (1.9.5), patched (1.9.6), echo (reflects the decoded request), classic (vulnerable, theme without HTML5 captions) or
 # nononce (vulnerable version, no nonce on the front page).
 import json
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, unquote_plus
 
 from mocklib import serve
 
@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode(errors="replace")
         if MODE == "echo":
-            return self._send(200, raw)
+            return self._send(200, unquote_plus(raw))
         form = {k: v[0] for k, v in parse_qs(raw).items()}
         if self.path != "/wp-admin/admin-ajax.php" or form.get("action") != "wpea_load_paged_events":
             return self._send(400, "0")
@@ -47,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
         found = re.search(r"\[caption width=50 caption=(\w+)\]", form.get("atts", ""))
         if MODE == "vuln" and found:
             html += f'<figure class="wp-caption alignnone">x<figcaption class="wp-caption-text">{found[1]}</figcaption></figure>'
+        if MODE == "classic" and found:
+            html += f'<div class="wp-caption alignnone">x<p class="wp-caption-text">{found[1]}</p></div>'
         # PHP's json_encode escapes "/" and quotes, as WordPress does.
         self._send(200, json.dumps({"success": True, "data": html}).replace("/", "\\/"), "application/json")
 
