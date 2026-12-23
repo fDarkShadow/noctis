@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/system/version":
             version = os.environ.get("SIYUAN_VERSION") or ("3.6.5" if MODE == "vuln" else "3.7.0")
             return self._send(200, '{"code":0,"msg":"","data":"%s"}' % version, "application/json")
+        if self.path == "/api/system/bootProgress":
+            return self._send(200, '{"code":0,"msg":"","data":{"progress":100,"details":"Finishing boot..."}}', "application/json")
         history = os.environ.get("SIYUAN_HISTORY")
         if history and self.path.startswith("/history/"):
             return self._history(history)
