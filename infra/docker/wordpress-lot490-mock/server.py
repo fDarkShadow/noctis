@@ -4,6 +4,8 @@
 WP_PLUGIN   plugin installed (slug), or "none".
 WP_VERSION  Stable tag announced by its readme.
 WP_STORAGE  "open" (web server serves the upload folder) or "denied" (403).
+WP_STABLE   "trunk": the readme says "Stable tag: trunk" and gives WP_VERSION in its changelog.
+WP_JOBS     "1": the Museder restore history holds a job.
 WP_CATCHALL "1": every path answers 200 with the same HTML page.
 """
 import os
@@ -15,6 +17,8 @@ PLUGIN = os.environ.get("WP_PLUGIN", "none")
 VERSION = os.environ.get("WP_VERSION", "1.0.0")
 STORAGE = os.environ.get("WP_STORAGE", "open")
 CATCHALL = os.environ.get("WP_CATCHALL") == "1"
+STABLE = os.environ.get("WP_STABLE")
+JOBS = os.environ.get("WP_JOBS") == "1"
 
 NAMES = {
     "gdpr-framework": "The GDPR Framework By Data443",
@@ -48,14 +52,20 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<!DOCTYPE html><title>Welcome</title>")
             return
         if PLUGIN in NAMES and self.path == "/wp-content/plugins/%s/readme.txt" % PLUGIN:
-            self._send(200, "=== %s ===\nStable tag: %s\n" % (NAMES[PLUGIN], VERSION), "text/plain")
+            readme = "=== %s ===\nStable tag: %s\n" % (NAMES[PLUGIN], STABLE or VERSION)
+            if STABLE == "trunk":
+                readme = "\ufeff" + readme + "\n== Change log ==\n\n= %s (2/27/2024) =\n" % VERSION
+            self._send(200, readme, "text/plain")
             return
         entry = FILES.get(PLUGIN)
         if entry and self.path == "/wp-content/uploads/" + entry[0]:
             if STORAGE == "denied":
                 self._send(403, "Forbidden")
             else:
-                self._send(200, entry[2], entry[1])
+                body = entry[2]
+                if JOBS and PLUGIN == "museder-restoreone":
+                    body = '[{"job_id":"restore-1","status":"completed"}]'
+                self._send(200, body, entry[1])
             return
         self._send(404, "Not found")
 
