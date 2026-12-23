@@ -10546,7 +10546,7 @@
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-49055.yaml": "56985433555f33215a7edcbbd9389e1cec63eacfc1d7dd0c055bf338b422a6e4",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5710.yaml": "833e6bd0b14c7a51e6847b53dc86cbac757300f3aa71868d283b4403ee5b2351",
   "wordpress-drag-and-drop-multiple-file-upload-contact-form-7/CVE-2026-5718.yaml": "097f7575c63278626c904897c8ac1f04997415613189567c9d89c31a0e1ae7b0",
-  "wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054.yaml": "0d2eb4d41dc85ed09e9379fad49f8667cb37a39e51136a4ff3034f4559fae74a",
+  "wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054.yaml": "b8420e1eb4c3f518bbed8aed966f1a2fd64a08e943d2d918aca74a76874c511a",
   "wordpress-dsgvo-google-web-fonts-gdpr/CVE-2026-3535.yaml": "8e78a70e4d102117fe6968672e5b18bc6c4a644d4e1a54c80f07782738c73c18",
   "wordpress-dukamarket/CVE-2026-48194.yaml": "073bc2fb5ee4ce8e8beac84d434c869c123724588679ecbcf7ac8afef084308e",
   "wordpress-duplicate-page/CVE-2021-24681.yaml": "58de7dcd94ec5ba24536e7a2f5d6a36dc07c0d81a8457a45c9269ee0bde2e6fa",
