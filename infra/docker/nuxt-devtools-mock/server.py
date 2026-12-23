@@ -5,7 +5,8 @@ from mocklib import serve
 import json
 import struct
 
-# vuln: devtools 3.2.4; patched: 3.3.1 (token error); echo: a WebSocket that echoes; other: no upgrade.
+# vuln: devtools 3.2.4; patched: 3.3.1 (token error); echo: a WebSocket that echoes; other: no upgrade;
+# standalone: vulnerable HMR port that upgrades on "/" instead of the build assets path.
 MODE = os.environ.get("NUXT_DEVTOOLS_MODE", "patched")
 
 
@@ -25,7 +26,8 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
     def do_GET(self):
-        if MODE == "other" or self.headers.get("Sec-WebSocket-Protocol") != "vite-hmr":
+        path = "/" if MODE == "standalone" else "/_nuxt/"
+        if MODE == "other" or self.path != path or self.headers.get("Sec-WebSocket-Protocol") != "vite-hmr":
             self.send_response(200)
             self.send_header("Content-Length", "2")
             self.send_header("Connection", "close")
@@ -52,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             self.wfile.write(frame(data.decode("utf-8", "replace")))
         elif b"openInEditor" in data:
-            if MODE == "vuln":
+            if MODE in ("vuln", "standalone"):
                 reply = '[[2,[[1,2],[3,4],[5,6]]],[0,"t"],[0,"s"],[0,"i"],[0,"noctisrpc1"],[0,"r"],[0,false]]'
             else:
                 reply = ('[[2,[[1,2],[3,4],[5,6]]],[0,"t"],[0,"s"],[0,"i"],[0,"noctisrpc1"],[0,"e"],'
