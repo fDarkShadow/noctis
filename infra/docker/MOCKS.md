@@ -252,6 +252,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-5152-mock
 - advantech/CVE-2017-5152
 
+## advantech-eki-mock
+- advantech/CVE-2026-73172
+- advantech/CVE-2026-73173
+
 ## advantech-mesr901-mock
 - advantech/CVE-2017-7909
 
@@ -790,6 +794,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - artmedic-links/artmedic-links-index-file-read
 
 ## arubaos-snmp-mock
+- arista-eos/CVE-2026-73456
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
 - arubaos/CVE-2026-79844
@@ -3203,6 +3208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datacycle-32820-mock
 - datacycle/CVE-2026-32820
+
+## datagear-mock
+- datagear/CVE-2026-92566
 
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
