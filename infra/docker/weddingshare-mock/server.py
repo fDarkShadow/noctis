@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 # vuln: 1.8.2 with one item (id 3) | empty: 1.8.2 without uploads | patched: 1.9.0, popups stay empty
+# older: 1.7.2, before the media viewer existed
 # other: another application that serves a path on every popup
 MODE = os.environ.get("WEDDINGSHARE_MODE", "patched")
 
@@ -34,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, "<html><title>Gallery</title></html>")
             return self._send(200, popup("party", "/uploads/x/y.jpg"))
         if self.path == "/":
-            version = "1.9.0" if MODE == "patched" else "1.8.2"
+            version = {"patched": "1.9.0", "older": "1.7.2"}.get(MODE, "1.8.2")
             return self._send(200, '<html><title>WeddingShare</title><a href="https://github.com/Cirx08/WeddingShare">'
                                    '<i></i> WeddingShare v%s &copy; Cirx08 2026</a></html>' % version)
         if self.path.startswith("/MediaViewer/GalleryItem/"):

@@ -33,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
             message = 'Cannot query field "updateContractTemplate" on type "Mutation".'
         elif MODE == "auth":
             message = "Login required"
+        elif MODE == "vuln":
+            message = 'Cast to ObjectId failed for value "noctis" (type string) at path "_id" for model "insurance_contract_templates"'
         else:
             message = "Cannot return null for non-nullable field Mutation.updateContractTemplate."
         self._send(200, json.dumps({"errors": [{"message": message, "path": ["updateContractTemplate"]}], "data": None}))
