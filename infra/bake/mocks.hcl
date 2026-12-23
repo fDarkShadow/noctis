@@ -498,6 +498,7 @@ group "default" {
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
+    "centreon-awie-mock",
     "centreon-login-injection-mock",
     "centreon-mock",
     "centrestack-mock",
@@ -796,6 +797,7 @@ group "default" {
     "dameware-mini-remote-control-os-disclosure-mock",
     "dangerous-cgis-mock",
     "danmu-api-mock",
+    "daptin-olric-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
     "dasan-gpon-grant-cookie-mock",
@@ -9177,6 +9179,15 @@ target "celerbb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "centreon-awie-mock" {
+  name       = "centreon-awie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/centreon-awie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/centreon-awie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "centreon-login-injection-mock" {
   name       = "centreon-login-injection-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11838,6 +11849,15 @@ target "danmu-api-mock" {
   context    = "../docker/danmu-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/danmu-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daptin-olric-mock" {
+  name       = "daptin-olric-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daptin-olric-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daptin-olric-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

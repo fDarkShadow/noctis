@@ -1914,6 +1914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## centreon-awie-mock
+- centreon/CVE-2026-111104
+
 ## centreon-login-injection-mock
 - centreon/centreon-login-useralias-command-injection
 
@@ -2915,6 +2918,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## danmu-api-mock
 - danmu-api/CVE-2026-116485
+
+## daptin-olric-mock
+- daptin/CVE-2026-156554
 
 ## darwin-streaming-server-mock
 - darwin-streaming-server/darwin-parse-xml-cgi
@@ -6606,6 +6612,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-7237
 - cacti/CVE-2020-8813
 - catdv/CVE-2026-156441
+- centreon/CVE-2026-129145
 - checkmk/CVE-2020-28919
 - checkmk/CVE-2022-24564
 - checkmk/CVE-2022-24565
@@ -7018,7 +7025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-8009
 - hortusfox/CVE-2026-134034
 - iobroker-lovelace/CVE-2026-130841
+- joomcck/CVE-2026-154650
 - joomcck/CVE-2026-154683
+- joomcck/CVE-2026-154684
 - joomcode-jctables/CVE-2026-76570
 - joomla-balbooa-forms/CVE-2026-102424
 - joomla-balbooa-forms/CVE-2026-102425
