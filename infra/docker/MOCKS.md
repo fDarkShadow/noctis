@@ -6500,6 +6500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- openziti/CVE-2026-58165
 - ordasoft-joomla-cck/CVE-2026-102428
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
@@ -6549,6 +6550,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-eventon/CVE-2026-9711
 - wordpress-events-made-easy/CVE-2026-152858
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-marcell/CVE-2026-62001
@@ -17425,6 +17427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reddoxx-web-detect-mock
 - reddoxx/reddoxx-web-detect
+
+## redeight-cms-mock
+- redeight-cms/CVE-2026-53690
 
 ## redis-mock
 - general/redis-unauthenticated
