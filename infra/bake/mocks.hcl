@@ -300,6 +300,7 @@ group "default" {
     "avirt-gateway-mock",
     "avm-fritzbox-web-detect-mock",
     "avms-39111-mock",
+    "avms-login-mock",
     "avocent-kvm-default-credentials-mock",
     "avotus-mm-mock",
     "avtech-avc787-login-mock",
@@ -1214,6 +1215,7 @@ group "default" {
     "fastapiadmin-mock",
     "fastcgi-echo-xss-mock",
     "fastchat-mock",
+    "fastgpt-login-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
@@ -7516,6 +7518,15 @@ target "avms-39111-mock" {
   context    = "../docker/avms-39111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avms-39111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avms-login-mock" {
+  name       = "avms-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avms-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avms-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15687,6 +15698,15 @@ target "fastchat-mock" {
   context    = "../docker/fastchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fastgpt-login-mock" {
+  name       = "fastgpt-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastgpt-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastgpt-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
