@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Capgo mock: global_stats exposure (CVE-2026-56238) and channel_self app oracle (CVE-2026-56323).
+"""Capgo mock: global_stats exposure (CVE-2026-56238), get_orgs_v7 (CVE-2026-56279) and the channel_self app oracle
+(CVE-2026-56323).
 
 CAPGO_MODE
   vuln      the anon key reads a global_stats row
   patched   permission denied for the anon role
   empty     the table answers an empty list
   catchall  every path answers the same page
+  rpc_any   every RPC call, existing or not, answers an empty list
   current   database functions: later schema, is_trial_org answers 0 (CVE-2026-56214 fixed)
 The vuln and patched modes also serve the is_trial_org and get_org_members functions (CVE-2026-56214, CVE-2026-56253).
 """
@@ -64,6 +66,13 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         if MODE == "catchall":
             self._send(200, "<html>Capgo</html>")
+        elif u.path == "/rest/v1/rpc/get_orgs_v7" or MODE == "rpc_any":
+            if self.headers.get("apikey") != KEY:
+                self._send(401, '{"message":"No API key found in request"}', "application/json")
+            elif MODE in ("vuln", "rpc_any"):
+                self._send(200, "[]", "application/json")
+            else:
+                self._send(401, '{"code":"42501","message":"permission denied for function get_orgs_v7"}', "application/json")
         elif u.path not in ("/rest/v1/rpc/is_trial_org", "/rest/v1/rpc/get_org_members"):
             self._send(404, "Not found")
         elif self.headers.get("apikey") != KEY:
