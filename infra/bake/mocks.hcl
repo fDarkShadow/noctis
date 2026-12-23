@@ -1839,6 +1839,7 @@ group "default" {
     "improveseo-mock",
     "includer-mock",
     "indusoft-web-studio-detect-mock",
+    "infility-global-mock",
     "infoblox-netmri-detect-mock",
     "infoblox-netmri-mock",
     "informix-detect-mock",
@@ -3965,6 +3966,7 @@ group "default" {
     "slp-tcp-detect-mock",
     "slp-udp-detect-mock",
     "smallftpd-mock",
+    "smanga-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-24423-mock",
     "smartermail-52691-mock",
@@ -21857,6 +21859,15 @@ target "indusoft-web-studio-detect-mock" {
   context    = "../docker/indusoft-web-studio-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/indusoft-web-studio-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "infility-global-mock" {
+  name       = "infility-global-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infility-global-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infility-global-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40835,6 +40846,15 @@ target "smallftpd-mock" {
   context    = "../docker/smallftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smallftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smanga-mock" {
+  name       = "smanga-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smanga-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smanga-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
