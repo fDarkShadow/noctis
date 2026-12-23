@@ -2456,6 +2456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 
+## cloakbrowser-mock
+- cloakbrowser/CVE-2026-45727
+
 ## clockify-lite-mock
 - wordpress-clockinator-lite/CVE-2026-124815
 
@@ -3587,6 +3590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokeos-mock
 - dokeos/CVE-2013-6341
+
+## dokploy-mock
+- dokploy/CVE-2026-45631
 
 ## dokuwiki-18123-mock
 - dokuwiki/CVE-2017-18123
@@ -18561,6 +18567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-xg-firewall-user-detect-mock
 - sophos-xg/sophos-xg-firewall-user-detect
 
+## soplanning-mock
+- soplanning/CVE-2026-40543
+
 ## sourcebans-xajax-mock
 - sourcebans/xajax-refreshserver-sqli
 
@@ -21232,6 +21241,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-solene/CVE-2026-39522
 - wordpress-touchup/CVE-2026-62020
 - wordpress-uminex/CVE-2026-48193
+
+## wordpress-themes-poi-2026-mock
+- wordpress-alloggio/CVE-2026-39539
+- wordpress-fidalgo/CVE-2026-39554
+- wordpress-neobeat/CVE-2026-39557
+- wordpress-sante/CVE-2026-39567
+- wordpress-zermatt/CVE-2026-39545
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss

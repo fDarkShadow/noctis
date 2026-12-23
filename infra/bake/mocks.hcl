@@ -647,6 +647,7 @@ group "default" {
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
+    "cloakbrowser-mock",
     "clockify-lite-mock",
     "cloudcmd-mock",
     "cloudera-manager-config-mock",
@@ -995,6 +996,7 @@ group "default" {
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
     "dokeos-mock",
+    "dokploy-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dokuwiki-2129-mock",
@@ -3708,6 +3710,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "sophos-xg-firewall-admin-detect-mock",
     "sophos-xg-firewall-user-detect-mock",
+    "soplanning-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
@@ -4528,6 +4531,7 @@ group "default" {
     "wordpress-tagninja-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
+    "wordpress-themes-poi-2026-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -10679,6 +10683,15 @@ target "clipshare-ugroup-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cloakbrowser-mock" {
+  name       = "cloakbrowser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloakbrowser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloakbrowser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clockify-lite-mock" {
   name       = "clockify-lite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13788,6 +13801,15 @@ target "dokeos-mock" {
   context    = "../docker/dokeos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokeos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokploy-mock" {
+  name       = "dokploy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokploy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokploy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -38011,6 +38033,15 @@ target "sophos-xg-firewall-user-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "soplanning-mock" {
+  name       = "soplanning-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soplanning-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soplanning-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sourcebans-xajax-mock" {
   name       = "sourcebans-xajax-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45354,6 +45385,15 @@ target "wordpress-themes-lfi-2026-mock" {
   context    = "../docker/wordpress-themes-lfi-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-lfi-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-poi-2026-mock" {
+  name       = "wordpress-themes-poi-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-poi-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-poi-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
