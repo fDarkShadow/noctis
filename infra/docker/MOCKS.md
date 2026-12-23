@@ -12334,6 +12334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miele-pst10-mock
 - miele-pg8528/CVE-2017-7240
 
+## mikrotik-84411-mock
+- mikrotik/CVE-2026-84411
+
 ## mikrotik-routeros-http-detect-mock
 - mikrotik/mikrotik-routeros-http-detect
 
@@ -19698,6 +19701,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tonda-core/CVE-2026-28152
 - wordpress-tonda/CVE-2026-28151
 - wordpress-wpcafe-pro/CVE-2026-66587
+
+## wordpress-lot186-2026-mock
+- wordpress-json-api-auth/CVE-2026-97637
+- wordpress-ninja-forms-uploads/CVE-2026-92820
+- wordpress-super-forms/CVE-2026-15896
+- wordpress-visitors-traffic-pro/CVE-2026-93367
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
