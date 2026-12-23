@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version files of commercial WordPress themes and plugins (static pages only).
 
-WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf
+WPPREM_PRODUCT: malmo | mrseo | hitek | blocksy-pro | wcpf | idpay | ppv | perfmatters | nf-uploads | pearl
 WPPREM_MODE:    vuln | patched
 WPPREM_VARIANT: "" | other (same paths, another product) | assets (no readme) | changelog (no readme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -17,7 +17,11 @@ PREFIX = os.environ.get("WPPREM_PREFIX", "")
 
 # product -> (vulnerable version, fixed version)
 VERSIONS = {"malmo": ("2.2", "2.3"), "mrseo": ("2.0", "2.1"), "hitek": ("1.8.2", "1.8.3"),
-            "blocksy-pro": ("2.1.28", "2.1.29"), "wcpf": ("2.0.5", "2.0.6")}
+            "blocksy-pro": ("2.1.28", "2.1.29"), "wcpf": ("2.0.5", "2.0.6"),
+            "perfmatters": ("2.6.4", "2.6.5"), "nf-uploads": ("3.3.29", "3.3.30"), "pearl": ("3.4.10", "3.4.11"),
+            "idpay": ("2.2.5", "2.2.6"), "ppv": ("7.3.23", "7.3.24")}
+READMES = {"idpay": ("woo-idpay-gateway", "IDPay Payment Gateway for Woocommerce"),
+           "ppv": ("ppv-live-webcams", "Paid Videochat Turnkey Site &#8211; HTML5 PPV Live Webcams")}
 THEMES = {"malmo": ("malmo", "Malmö"), "mrseo": ("mrseo", "Mr. SEO"), "hitek": ("xts-hitek", "Hitek")}
 VERSION = VERSIONS[PRODUCT][0 if VULN else 1]
 
@@ -29,6 +33,14 @@ def files():
             name = "Twenty Twenty-Four"
         css = "/*\nTheme Name: %s\nAuthor: Example\nVersion: %s\n*/\n" % (name, VERSION)
         return {"/wp-content/themes/%s/style.css" % slug: css}
+    if PRODUCT in READMES:
+        slug, name = READMES[PRODUCT]
+        if VARIANT == "other":
+            name = "Another Plugin"
+        # the shipped IDPay readme.txt starts with a UTF-8 BOM
+        bom = "\ufeff" if PRODUCT == "idpay" else ""
+        readme = bom + "=== %s ===\nContributors: example\nStable tag: %s\n" % (name, VERSION)
+        return {"/wp-content/plugins/%s/readme.txt" % slug: readme}
     if PRODUCT == "blocksy-pro":
         base = "/wp-content/plugins/blocksy-companion-pro/"
         if VARIANT == "other":
@@ -40,6 +52,26 @@ def files():
         if VARIANT == "assets":
             return {"/": link}
         return {base + "readme.txt": "=== Blocksy Companion ===\nStable tag: %s\n" % VERSION, "/": link}
+    if PRODUCT == "pearl":
+        name = "Pearl Child" if VARIANT == "other" else "Pearl"
+        css = "/*\nTheme Name: %s\nAuthor: StylemixThemes\nVersion: %s\n*/\n" % (name, VERSION)
+        return {"/wp-content/themes/pearl/style.css": css}
+    if PRODUCT == "nf-uploads":
+        title = "Ninja Forms - Layout and Styles" if VARIANT == "other" else "Ninja Forms - File Uploads"
+        readme = "=== %s ===\nStable tag: %s\n\n== Changelog ==\n\n= %s =\n* Fix.\n" % (title, VERSION, VERSION)
+        return {"/wp-content/plugins/ninja-forms-uploads/readme.txt": readme}
+    if PRODUCT == "perfmatters":
+        base = "/wp-content/plugins/perfmatters/"
+        if VARIANT == "other":
+            return {base + "readme.txt": "=== Another Plugin ===\nStable tag: 1.0\n",
+                    "/": '<script src="/wp-content/plugins/other/js/lazyload.min.js?ver=2.6.4"></script>'}
+        page = '<html><script src="%s%svendor/instant-page/pminstantpage.min.js?ver=%s"></script></html>' % (PREFIX, base, VERSION)
+        if VARIANT == "assets":
+            return {"/": page}
+        if VARIANT == "stale":
+            # fixed readme behind a page cache that still links the old script
+            page = '<html><script src="%svendor/instant-page/pminstantpage.min.js?ver=2.6.4"></script></html>' % base
+        return {base + "readme.txt": "=== Perfmatters ===\nStable tag: %s\n" % VERSION, "/": page}
     base = "/wp-content/plugins/woocommerce-product-filters/"
     if VARIANT == "other":
         # same directory name, another publisher with a 1.x version
