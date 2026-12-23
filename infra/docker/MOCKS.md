@@ -2043,6 +2043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chargen-0639-mock
 - general/CVE-1999-0639
 
+## charx-mqtt-mock
+- phoenix-contact-charx/CVE-2026-44090
+
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
@@ -16252,6 +16255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
 
+## pcp-pmproxy-mock
+- pcp/CVE-2026-16527
+
 ## pcworx-tcp-detect-mock
 - general/pcworx-tcp-detect
 
@@ -17184,6 +17190,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## profilegrid-mock
 - wordpress-profilegrid/CVE-2026-12073
+- wordpress-profilegrid/CVE-2026-12687
 
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
@@ -17562,6 +17569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## regresshion-mock
 - regresshion/CVE-2024-6387
+
+## remote-api-mock
+- wordpress-remote-api/CVE-2026-14602
 
 ## remotelyanywhere-mock
 - remotelyanywhere/remotelyanywhere-http-detection

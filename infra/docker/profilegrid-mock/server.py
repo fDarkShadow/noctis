@@ -6,6 +6,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("PROFILEGRID_MODE", "patched")
+# Overrides the announced version, for feeds with another affected range.
+VERSION = os.environ.get("PROFILEGRID_VERSION", "")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -24,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/wp-content/plugins/profilegrid-user-profiles-groups-and-communities/readme.txt":
             if MODE == "other":
                 return self._send(200, "=== Another Plugin ===\nStable tag: 5.9.9.5\n")
-            v = "5.9.9.5" if MODE == "vuln" else "5.9.9.6"
+            v = VERSION or ("5.9.9.5" if MODE == "vuln" else "5.9.9.6")
             return self._send(200, "=== ProfileGrid \u2013 User Profiles, Groups and Communities  ===\nStable tag: %s\n" % v)
         self._send(404, "Not found")
 
