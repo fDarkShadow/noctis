@@ -596,6 +596,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aproxengine-include-mock
 - aproxengine/aproxengine-v6-vulnerable-release
 
+## ar-wp-mock
+- wordpress-ar-for-woocommerce/CVE-2026-14352-file-read
+- wordpress-ar-for-wordpress/CVE-2026-14327-file-read
+
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
@@ -790,6 +794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
+
+## autobangumi-mock
+- autobangumi/CVE-2026-58466
 
 ## automad-mock
 - automad/CVE-2026-45332
@@ -2262,6 +2269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cobalt-web-admin-mock
 - sun-cobalt/cobalt-web-admin-detect
 
+## cockpit-cms-mock
+- cockpit-cms/CVE-2026-58467
+
 ## code100x-8890-mock
 - code100x/CVE-2026-8890
 
@@ -3177,6 +3187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docker-api-mock
 - general/docker-api-exposed
+
+## dockwatch-mock
+- dockwatch/CVE-2026-58455
 
 ## docmgr-history-mock
 - docmgr/docmgr-history-xss
@@ -8647,6 +8660,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-all-in-one-seo-pack/CVE-2023-0586
 - wordpress-all-in-one-wp-migration/CVE-2021-24216
 - wordpress-anual-archive/CVE-2023-0178
+- wordpress-ar-for-woocommerce/CVE-2026-14352
+- wordpress-ar-for-wordpress/CVE-2026-14327
 - wordpress-astra-sites/CVE-2021-42360
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804

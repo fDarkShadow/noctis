@@ -193,6 +193,7 @@ group "default" {
     "appweb-3008-mock",
     "appweb-ejs-xss-mock",
     "aproxengine-include-mock",
+    "ar-wp-mock",
     "arbor-peakflow-4685-mock",
     "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
@@ -255,6 +256,7 @@ group "default" {
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
+    "autobangumi-mock",
     "automad-mock",
     "autonomic-controls-detect-mock",
     "av-arcade-mock",
@@ -597,6 +599,7 @@ group "default" {
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "cobalt-web-admin-mock",
+    "cockpit-cms-mock",
     "code100x-8890-mock",
     "codemeter-help-traversal-mock",
     "codesys-detect-mock",
@@ -883,6 +886,7 @@ group "default" {
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
+    "dockwatch-mock",
     "docmgr-history-mock",
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
@@ -6067,6 +6071,15 @@ target "aproxengine-include-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ar-wp-mock" {
+  name       = "ar-wp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ar-wp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ar-wp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "arbor-peakflow-4685-mock" {
   name       = "arbor-peakflow-4685-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6615,6 +6628,15 @@ target "authenex-asas-mock" {
   context    = "../docker/authenex-asas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/authenex-asas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autobangumi-mock" {
+  name       = "autobangumi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autobangumi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autobangumi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9677,6 +9699,15 @@ target "cobalt-web-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cockpit-cms-mock" {
+  name       = "cockpit-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cockpit-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cockpit-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "code100x-8890-mock" {
   name       = "code100x-8890-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12230,6 +12261,15 @@ target "docker-api-mock" {
   context    = "../docker/docker-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docker-api-mock:${variant}"]
+}
+
+target "dockwatch-mock" {
+  name       = "dockwatch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dockwatch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dockwatch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "docmgr-history-mock" {
