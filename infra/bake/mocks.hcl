@@ -1125,6 +1125,7 @@ group "default" {
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
     "femitter-traversal-mock",
+    "feng-office-36669-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "feng-office-upload-mock",
@@ -2056,6 +2057,7 @@ group "default" {
     "mdns-udp-detect-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "mec-11349-mock",
     "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
@@ -4046,6 +4048,7 @@ group "default" {
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
+    "wordpress-lot85-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -4070,6 +4073,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-tagninja-mock",
+    "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -14427,6 +14431,15 @@ target "femitter-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "feng-office-36669-mock" {
+  name       = "feng-office-36669-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-36669-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-36669-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "feng-office-5744-mock" {
   name       = "feng-office-5744-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22734,6 +22747,15 @@ target "measuresoft-scadapro-mock" {
   context    = "../docker/measuresoft-scadapro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/measuresoft-scadapro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mec-11349-mock" {
+  name       = "mec-11349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mec-11349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mec-11349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40502,6 +40524,15 @@ target "wordpress-lot76-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-lot85-mock" {
+  name       = "wordpress-lot85-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-lot85-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-lot85-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-mobilechief-captcha-xss-mock" {
   name       = "wordpress-mobilechief-captcha-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40715,6 +40746,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-lfi-2026-mock" {
+  name       = "wordpress-themes-lfi-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-lfi-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-lfi-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
