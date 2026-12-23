@@ -522,7 +522,7 @@
   "avideo/CVE-2026-33479.yaml": "26ae984ffe243f62efdafd351189984a49273152cdaac4973ba25fcefc41c404",
   "avideo/CVE-2026-33485.yaml": "06a3450fba59d667222cb1af40ff8a2aa9db7dd0a4d70efb3483a988fa8f7aee",
   "avideo/CVE-2026-72748.yaml": "172675a9d6a9894d6970dfc8dcde3353860ae0e68ec5634edd093eaae25c8d2c",
-  "avideo/CVE-2026-86729.yaml": "e48f905e8630d8d8e38c69ec2d68e1cab22e3a9079f53f2e49c074f296bbc4ea",
+  "avideo/CVE-2026-86729.yaml": "e5288513f766493b8d9a5ba9d3c71de2d8144378765dab65635e18084f013270",
   "avigilon/avigilon-camera-default-credentials.yaml": "1cca43b5a63239a047008a9d5811214f61b41ae855d750de1cd55bc76248e18e",
   "avirt-gateway/CVE-2002-0134.yaml": "b69968c2cfaf623150bda02647410c85efd7a43b011cd2cb7a09e5558cec29ef",
   "avocent-kvm/default-credentials.yaml": "0744f35b9260d8f3e49480b15d9b45ec3f5f656189a9145c360d8529ab3bc622",

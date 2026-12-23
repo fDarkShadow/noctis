@@ -12,6 +12,7 @@ from mocklib import serve
 
 MODE = os.environ.get("DSH_MODE", "patched")
 PAGE = '<!doctype html>\n<html lang="en"><head><title>DeepSeek Harness</title></head><body></body></html>'
+# Exact Host without a port: a scanner that does not override the header is refused, even on localhost.
 LOOPBACK = ("127.0.0.1", "localhost", "[::1]")
 
 
@@ -31,7 +32,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        host = self.headers.get("Host", "").rsplit(":", 1)[0]
+        host = self.headers.get("Host", "")
         if MODE == "other":
             if path.startswith("/api/"):
                 self._send(426, "upgrade required")
