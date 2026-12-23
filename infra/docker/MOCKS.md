@@ -2419,6 +2419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cogent-datahub-mock
 - cogent-datahub/CVE-2011-3500
 
+## cognition-109437-mock
+- cognition/CVE-2026-109437
+
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
 
@@ -11859,6 +11862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-upload-progress-xss-mock
 - liferay/liferay-upload-progress-poller-xss
 
+## light-4j-113682-mock
+- light-4j/CVE-2026-113682
+
 ## lightllm-103040-mock
 - lightllm/CVE-2026-103040
 
@@ -12697,6 +12703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mlflow-0545-mock
 - mlflow/CVE-2026-0545
+
+## mlflow-53995-mock
+- mlflow/CVE-2026-53995
 
 ## mnogosearch-mock
 - mnogosearch/search-cgi-template-include
@@ -18112,6 +18121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
 
+## suggestarr-113703-mock
+- suggestarr/CVE-2026-113703
+
 ## sun-cobalt-adaptive-firewall-exposed-mock
 - sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
@@ -18166,6 +18178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## sveltekit-114063-mock
+- sveltekit/CVE-2026-114063
 
 ## svn-entries-mock
 - general/svn-entries-exposed
