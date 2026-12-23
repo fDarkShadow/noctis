@@ -3441,6 +3441,7 @@ group "default" {
     "sysaid-mock",
     "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
+    "taiko-ag1000-mock",
     "talkd-detect-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -35009,6 +35010,15 @@ target "taifajobs-mock" {
   context    = "../docker/taifajobs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taifajobs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "taiko-ag1000-mock" {
+  name       = "taiko-ag1000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/taiko-ag1000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/taiko-ag1000-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

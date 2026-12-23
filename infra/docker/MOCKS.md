@@ -17353,6 +17353,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## taiko-ag1000-mock
+- taiko-ag1000/CVE-2026-9139
+- taiko-ag1000/CVE-2026-9141
+
 ## talkd-detect-mock
 - general/talkd-detect
 
