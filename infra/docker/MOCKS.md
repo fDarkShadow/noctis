@@ -4059,6 +4059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## fastapiadmin-mock
+- fastapiadmin/CVE-2026-111641
+
 ## fastcgi-echo-xss-mock
 - fastcgi-samples/fastcgi-echo-xss
 
@@ -10473,6 +10476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icecms-mock
+- icecms/CVE-2026-111685
+
 ## icecoder-mock
 - icecoder/CVE-2026-63722
 
@@ -12624,6 +12630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
+## misaka-danmu-server-mock
+- misaka-danmu-server/CVE-2026-111643
+
 ## mitel-awc-vcs-mock
 - mitel-awc/mitel-awc-vcs-command-execution
 
@@ -14254,6 +14263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netdecision-traversal-mock
 - netdecision/netdecision-directory-traversal
+
+## netdisk-fast-download-mock
+- netdisk-fast-download/CVE-2026-111612
 
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
@@ -21297,6 +21309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zkbiosecurity-tomcat-manager-mock
 - zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
+
+## zkeacms-mock
+- zkeacms/CVE-2026-111633
 
 ## zksoftware-webserver-mock
 - zksoftware/zksoftware-default-credentials
