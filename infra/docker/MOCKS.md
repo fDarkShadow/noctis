@@ -11008,6 +11008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-isim-detect-mock
 - ibm-isim/ibm-security-identity-manager-detect
 
+## ibm-qradar-10025-mock
+- ibm-qradar/CVE-2026-10025
+
 ## ibm-qradar-siem-detect-mock
 - ibm-qradar/ibm-qradar-siem-detect
 
@@ -20797,6 +20800,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webshop-hun/CVE-2015-2244
 
 ## websphere-giop-detect-mock
+- websphere/CVE-2026-14512
 - websphere/CVE-2026-16184
 - websphere/ibm-websphere-giop-detect
 
