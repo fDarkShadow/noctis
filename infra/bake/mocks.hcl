@@ -575,6 +575,7 @@ group "default" {
     "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
+    "chama-mock",
     "chamilo-28430-mock",
     "chamilo-45144-mock",
     "chamilo-cstudio-mock",
@@ -1097,6 +1098,7 @@ group "default" {
     "docker-api-mock",
     "dockwatch-mock",
     "docmgr-history-mock",
+    "docmost-mock",
     "docsgpt-mock",
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
@@ -4263,6 +4265,7 @@ group "default" {
     "tautulli-41065-mock",
     "tautulli-mock",
     "tbea-tlogger-mock",
+    "tbea-tlogger-ssh-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
     "tcpbx-detect-mock",
@@ -10630,6 +10633,15 @@ target "cgiwebupdate-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "chama-mock" {
+  name       = "chama-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chama-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chama-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chamilo-28430-mock" {
   name       = "chamilo-28430-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15293,6 +15305,15 @@ target "docmgr-history-mock" {
   context    = "../docker/docmgr-history-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docmgr-history-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "docmost-mock" {
+  name       = "docmost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docmost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docmost-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -43567,6 +43588,14 @@ target "tbea-tlogger-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbea-tlogger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tbea-tlogger-ssh-mock" {
+  name       = "tbea-tlogger-ssh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tbea-tlogger-ssh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tbea-tlogger-ssh-mock:${variant}"]
 }
 
 target "tbk-dvr-mock" {

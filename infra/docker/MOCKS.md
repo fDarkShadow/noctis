@@ -2177,6 +2177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cgiwebupdate-mock
 - cgiwebupdate/CVE-2001-1150
 
+## chama-mock
+- wordpress-chama/CVE-2025-15672
+
 ## chamilo-28430-mock
 - chamilo/CVE-2026-28430
 
@@ -3976,6 +3979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docmgr-history-mock
 - docmgr/docmgr-history-xss
+
+## docmost-mock
+- docmost/CVE-2025-57231
 
 ## docsgpt-mock
 - docsgpt/CVE-2026-31020
@@ -6404,6 +6410,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flowise/CVE-2025-71324
 - flowise/CVE-2025-71327
 - flowise/CVE-2025-71333
+- flowise/CVE-2025-71338
 - flowise/CVE-2026-130796
 - flowise/CVE-2026-30821
 - flowise/CVE-2026-30824
@@ -7194,6 +7201,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-34888
 - wordpress-bricksforge/CVE-2026-85097
+- wordpress-capella-theme/CVE-2025-15689
 - wordpress-copypress-theme/CVE-2025-69118
 - wordpress-corbesier-theme/CVE-2025-69119
 - wordpress-creative-mail/CVE-2026-3985
@@ -20749,6 +20757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tbea-tlogger-mock
 - tbea-tlogger/CVE-2025-13294
+
+## tbea-tlogger-ssh-mock
+- tbea-tlogger/CVE-2025-13293
 
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
