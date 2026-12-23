@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capgo global_stats exposure mock (CVE-2026-56238).
+"""Capgo mock: global_stats exposure (CVE-2026-56238) and channel_self app oracle (CVE-2026-56323).
 
 CAPGO_MODE
   vuln      the anon key reads a global_stats row
@@ -40,6 +40,11 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         if MODE == "catchall":
             self._send(200, "<html>Capgo</html>")
+        elif u.path == "/functions/v1/channel_self":
+            if MODE == "vuln":
+                self._send(200, '{"error":"app_not_found","message":"App not found"}', "application/json")
+            else:
+                self._send(429, '{"error":"on_premise_app","message":"On-premise app detected"}', "application/json")
         elif u.path == "/functions/v1/private/config":
             self._send(200, json.dumps({"supaHost": "https://db.example.test", "supbaseId": "db", "supaKey": KEY}), "application/json")
         elif u.path == "/rest/v1/global_stats":
