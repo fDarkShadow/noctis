@@ -1482,6 +1482,7 @@ group "default" {
     "ftpxq-mock",
     "fujifilm-printer-http-detect-mock",
     "fujitsu-kvm-default-credentials-mock",
+    "fumasoft-fumeng-mock",
     "funnel-builder-checkout-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
@@ -1682,6 +1683,7 @@ group "default" {
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
+    "hongjing-codesettree-mock",
     "hongjing-ehr-mock",
     "hoppscotch-mock",
     "horde-0932-mock",
@@ -1826,6 +1828,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ident-service-mock",
+    "idocview-54402-mock",
     "idoit-lang-mock",
     "idurar-mock",
     "ifm-filemanager-mock",
@@ -3013,6 +3016,7 @@ group "default" {
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
     "oncam-ip360-web-mock",
+    "one-api-mock",
     "onecms-mock",
     "onehttpd-mock",
     "oneorzero-0886-mock",
@@ -5411,6 +5415,7 @@ group "default" {
     "yii2-starter-kit-mock",
     "yishaadmin-mock",
     "yoco-logs-mock",
+    "yonyou-u8-crm-emaildata-mock",
     "yonyou-u8-crm-mock",
     "youdatasum-cpas-57529-mock",
     "youdatasum-cpas-mock",
@@ -18739,6 +18744,15 @@ target "fujitsu-kvm-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fumasoft-fumeng-mock" {
+  name       = "fumasoft-fumeng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fumasoft-fumeng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fumasoft-fumeng-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "funnel-builder-checkout-mock" {
   name       = "funnel-builder-checkout-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20533,6 +20547,15 @@ target "honeywell-xlweb-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hongjing-codesettree-mock" {
+  name       = "hongjing-codesettree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hongjing-codesettree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hongjing-codesettree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hongjing-ehr-mock" {
   name       = "hongjing-ehr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21818,6 +21841,15 @@ target "ident-service-mock" {
   context    = "../docker/ident-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ident-service-mock:${variant}"]
+}
+
+target "idocview-54402-mock" {
+  name       = "idocview-54402-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idocview-54402-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idocview-54402-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "idoit-lang-mock" {
@@ -32413,6 +32445,15 @@ target "oncam-ip360-web-mock" {
   context    = "../docker/oncam-ip360-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oncam-ip360-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "one-api-mock" {
+  name       = "one-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/one-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/one-api-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -53877,6 +53918,15 @@ target "yoco-logs-mock" {
   context    = "../docker/yoco-logs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yoco-logs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yonyou-u8-crm-emaildata-mock" {
+  name       = "yonyou-u8-crm-emaildata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yonyou-u8-crm-emaildata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yonyou-u8-crm-emaildata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

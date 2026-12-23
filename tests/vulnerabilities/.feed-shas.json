@@ -13837,5 +13837,10 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "hongjing-ehr/CVE-2023-54399.yaml": "cd22bc6ef8386892973b5fd2a8a0a76611bc4701bff1508df74d61ee7920d183",
+  "fumasoft-fumeng/CVE-2023-54400.yaml": "4b5bc8c17ec0eb899aa38d9e4564b239d0d9d0630e07d55c733c92f4d4c29263",
+  "idocview/CVE-2023-54402.yaml": "62427b496d0a7021436250809171c80100937ea1e48f30506c5b7d0ebd38ab70",
+  "yonyou-u8-crm/CVE-2023-54403.yaml": "953d1425592e55ef6c987de74569010672122bd1bdcde2e892a69ce961a922e7",
+  "one-api/CVE-2023-54427.yaml": "88b6892904f6749f8c62792a5e8bae19a451655fb4a078923a4a2c9b05dfbc7b"
 }
