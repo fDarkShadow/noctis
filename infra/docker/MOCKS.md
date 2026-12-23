@@ -4310,6 +4310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edimax-ew7438-mock
 - edimax/CVE-2020-37125
 
+## edimax-ew7438rpn-wizard-mock
+- edimax/CVE-2020-37150
+
 ## edimax-function-script-mock
 - edimax/edimax-function-script-exposure
 
@@ -11383,6 +11386,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2019-20041
 - wordpress/CVE-2019-20042
 - wordpress/CVE-2019-20043
+- wordpress/CVE-2019-25296
 - wordpress/CVE-2019-8942
 - wordpress/CVE-2019-8943
 - wordpress/CVE-2019-9787
@@ -12626,6 +12630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
+## joomla-hdwplayer-mock
+- joomla-hdwplayer/CVE-2020-37218
+
 ## joomla-icagenda-mock
 - joomla-icagenda/CVE-2026-67365
 
@@ -13176,6 +13183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
+
+## kyocera-50932-mock
+- kyocera/CVE-2022-50932
 
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
@@ -13747,6 +13757,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lot608-2026-mock
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
+
+## lot624-2026-mock
+- branda/CVE-2025-14998
+- fts-monitoring/CVE-2025-71458
+- signalk/CVE-2025-66398
+- signalk/CVE-2025-68620
+- wordpress-zombify/CVE-2025-8387
 
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
@@ -16183,6 +16200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
+
+## netgear-funjsq-mock
+- netgear-routers/CVE-2022-40619
 
 ## netgear-gs108e-mock
 - netgear-prosafe/netgear-gs108e-default-password
@@ -20810,6 +20830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tcwphpalbum/CVE-2010-2714
 - tcwphpalbum/CVE-2010-2715
 
+## tdarr-mock
+- tdarr/CVE-2022-50919
+
 ## tdiary-mock
 - tdiary/CVE-2010-0726
 
@@ -21714,6 +21737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viart-shop-mock
 - viart-shop/sips-response-rce
 
+## viaviweb-wallpaper-mock
+- viaviweb-wallpaper-admin/CVE-2022-50893
+
 ## vibnode-detect-mock
 - pruftechnik-vibnode/vibnode-detect
 
@@ -22033,6 +22059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
 
+## weaver-ecology-xmlrpc-mock
+- weaver-ecology/CVE-2022-50992
+
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
@@ -22126,6 +22155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
+
+## weberp-backup-mock
+- weberp/CVE-2020-37082
 
 ## weberp-pathprefix-lfi-mock
 - weberp/weberp-pathprefix-lfi
