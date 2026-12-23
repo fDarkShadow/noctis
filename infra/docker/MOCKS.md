@@ -5927,6 +5927,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - homey-bnb/CVE-2019-25490
 - homey-bnb/CVE-2019-25494
 
+## homey-bnb-mock
+- homey-bnb/CVE-2019-25489
+- homey-bnb/CVE-2019-25491
+- homey-bnb/CVE-2019-25492
+- homey-bnb/CVE-2019-25493
+
 ## honeywell-ip-camera-detect-mock
 - honeywell-ip-camera/honeywell-ip-camera-detect
 
@@ -22429,6 +22435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webnms-mock
 - webnms/CVE-2016-6601
+
+## webofisi-rentacar-mock
+- web-ofisi-rent-a-car/CVE-2019-25462
 
 ## weborf-mock
 - weborf/weborf-traversal
