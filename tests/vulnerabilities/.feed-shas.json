@@ -4242,7 +4242,7 @@
   "log4shell/CVE-2021-45046.yaml": "05d1edc2a6f5810328b02921977e9fab03e7cd940415e2cea857597f8b25583c",
   "loganalyzer/CVE-2012-3790.yaml": "f4af67819eafea6b3e4056cd3b2db038bb5d3c82d039bdf983cdca5897f08643",
   "loganalyzer/CVE-2018-19877.yaml": "8a1ef99ef263e0d6b1144ff94bb67cb8c202077d009917ba82d062fcf29c540a",
-  "logicaldoc/CVE-2026-109205.yaml": "88ed0c086e25f100766c78abc765346f5e8a21008382b40d837b161f67b2d2c3",
+  "logicaldoc/CVE-2026-109205.yaml": "b65be59541c227f733fd089dd850a20d2f63e1f4109ae913254e48b46cf4a20a",
   "logitech-media-server/CVE-2026-50234.yaml": "74eb1f93dc1e7c456165789c2cca1703a5f3118719ffa98004819363dcaeade3",
   "logitech-media-server/logitech-media-server-cli-detect.yaml": "4eb06bbccec614be5a601b3c06fcaa237cdc64060c99bcc11b32ff4fc7fd3022",
   "logitech-media-server/logitech-media-server-detect.yaml": "8e0af8b49503efcfd0e01330f34ae68f394454d97f090a9830a88988bd5b839a",

@@ -5,7 +5,7 @@ from mocklib import serve
 
 VULN = os.environ.get("LOGICALDOC_MODE", "patched") == "vuln"
 VARIANT = os.environ.get("MOCK_VARIANT", "")
-VERSION = "9.2.0" if VULN else "9.4.0"
+VERSION = os.environ.get("MOCK_VERSION") or ("9.3.0" if VULN else "9.3.1")
 PRODUCT = "OtherDMS" if VARIANT == "other" else "LogicalDOC"
 
 
@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != prefix + "/androidstatus.jsp":
             return self._send(404, "Not found")
         self._send(200, '\n\n{"installed":true,"maintenance":false,"version":"%s","versionstring":"%s","productname":"%s","product":"%s"}\n'
-                   % (VERSION[:3], VERSION, PRODUCT, PRODUCT))
+                   % (VERSION[:3], VERSION + ".0", PRODUCT, PRODUCT))
 
     def do_GET(self): self.route()
 
