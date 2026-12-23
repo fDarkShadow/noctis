@@ -81,6 +81,7 @@ group "default" {
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
     "advantech-5152-mock",
+    "advantech-eki-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
     "advantech-webaccess-detect-mock",
@@ -354,6 +355,7 @@ group "default" {
     "babygekko-mock",
     "backupbuddy-mock",
     "backuppc-index-xss-mock",
+    "backupsheep-mock",
     "backwpup-5208-mock",
     "backwpup-mock",
     "bacnet-device-mock",
@@ -874,6 +876,7 @@ group "default" {
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
+    "datagear-mock",
     "datalife-1412-mock",
     "datalogics-mock",
     "datalore-mock",
@@ -1511,6 +1514,7 @@ group "default" {
     "grandstream-web-mock",
     "graphite-mock",
     "grav-form-mock",
+    "grav-webconfig-mock",
     "gravitlauncher-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
@@ -2020,6 +2024,7 @@ group "default" {
     "joomla-teams-mock",
     "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
+    "joomla-up-mock",
     "joomla-virtuemart-mock",
     "joomla-weblinks-mock",
     "joomla-wp-2026-lot253-mock",
@@ -2465,6 +2470,7 @@ group "default" {
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
     "mindsdb-mock",
+    "mindsdb-web-mock",
     "mingle-forum-search-xss-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
@@ -2653,6 +2659,7 @@ group "default" {
     "netbilling-2732-mock",
     "netbios-ns-name-detect-mock",
     "netcat-cms-redir-open-redirect-mock",
+    "netcore-ubus-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdecision-traversal-mock",
@@ -3620,6 +3627,7 @@ group "default" {
     "sap-diag-detect-mock",
     "sap-management-console-detect-mock",
     "sap-maxdb-detect-mock",
+    "sap-message-server-58240-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-rfc-interface-detect-mock",
@@ -3904,6 +3912,7 @@ group "default" {
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
+    "springboot-sell-mock",
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlitemanager-5105-mock",
@@ -4649,6 +4658,7 @@ group "default" {
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-event-tickets-2026-mock",
     "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
@@ -5873,6 +5883,15 @@ target "advantech-5152-mock" {
   context    = "../docker/advantech-5152-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-5152-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-eki-mock" {
+  name       = "advantech-eki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-eki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-eki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8311,6 +8330,15 @@ target "backuppc-index-xss-mock" {
   context    = "../docker/backuppc-index-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backuppc-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "backupsheep-mock" {
+  name       = "backupsheep-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backupsheep-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backupsheep-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12963,6 +12991,15 @@ target "datacycle-32820-mock" {
   context    = "../docker/datacycle-32820-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datacycle-32820-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datagear-mock" {
+  name       = "datagear-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datagear-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datagear-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18658,6 +18695,15 @@ target "grav-form-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grav-webconfig-mock" {
+  name       = "grav-webconfig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grav-webconfig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grav-webconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gravitlauncher-mock" {
   name       = "gravitlauncher-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23205,6 +23251,15 @@ target "joomla-timereturns-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-up-mock" {
+  name       = "joomla-up-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-up-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-up-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-virtuemart-mock" {
   name       = "joomla-virtuemart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27181,6 +27236,15 @@ target "mindsdb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mindsdb-web-mock" {
+  name       = "mindsdb-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mindsdb-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mindsdb-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mingle-forum-search-xss-mock" {
   name       = "mingle-forum-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28854,6 +28918,15 @@ target "netcat-cms-redir-open-redirect-mock" {
   context    = "../docker/netcat-cms-redir-open-redirect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netcat-cms-redir-open-redirect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netcore-ubus-mock" {
+  name       = "netcore-ubus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netcore-ubus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netcore-ubus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37485,6 +37558,15 @@ target "sap-maxdb-detect-mock" {
   tags       = ["noctis/sap-maxdb-detect-mock:${variant}"]
 }
 
+target "sap-message-server-58240-mock" {
+  name       = "sap-message-server-58240-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-message-server-58240-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-message-server-58240-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sap-message-server-detect-mock" {
   name       = "sap-message-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40020,6 +40102,15 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "springboot-sell-mock" {
+  name       = "springboot-sell-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/springboot-sell-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/springboot-sell-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46692,6 +46783,15 @@ target "wordpress-ebook-download-mock" {
   context    = "../docker/wordpress-ebook-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ebook-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-event-tickets-2026-mock" {
+  name       = "wordpress-event-tickets-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-event-tickets-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-event-tickets-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
