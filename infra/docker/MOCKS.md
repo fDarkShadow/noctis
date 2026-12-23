@@ -4577,6 +4577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gollem-3447-mock
 - horde/CVE-2010-3447
 
+## google-adk-mock
+- google-adk/CVE-2026-79707
+
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
 
@@ -12087,6 +12090,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## marimo-mock
 - marimo/CVE-2026-39987
+
+## marker-mock
+- marker/CVE-2026-85684
 
 ## masa-cms-mock
 - masa-cms/CVE-2026-40330
@@ -20496,6 +20502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xikestor-25070-mock
 - xikestor-sks8310/CVE-2026-25070
+
+## xinference-mock
+- xinference/CVE-2026-85668
 
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
