@@ -331,6 +331,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aitemi-m300/CVE-2026-58457
 
 ## aiwu-mock
+- wordpress-aiwu/CVE-2026-14526
 - wordpress-aiwu/CVE-2026-2993
 - wordpress-aiwu/CVE-2026-6639
 
@@ -2830,6 +2831,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - crmeb/CVE-2026-146602
 - crmeb/CVE-2026-146604
 
+## crontab-ui-mock
+- crontab-ui/CVE-2026-72589
+- crontab-ui/CVE-2026-72590
+
 ## crushftp-31161-mock
 - crushftp/CVE-2025-31161
 
@@ -4304,6 +4309,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-145514
+- joomla-fabrik/CVE-2026-66915
 - joomla-fabrik/CVE-2026-76571
 - joomla-fabrik/CVE-2026-76597
 - joomla-fabrik/CVE-2026-76602
@@ -4766,6 +4772,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
 - fuxa/CVE-2026-43947
+- fuxa/CVE-2026-72586
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291

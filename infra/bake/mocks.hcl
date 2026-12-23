@@ -768,6 +768,7 @@ group "default" {
     "crestron-airmedia-detection-mock",
     "crestron-airmedia-mock",
     "crmeb-mock",
+    "crontab-ui-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
@@ -11833,6 +11834,15 @@ target "crmeb-mock" {
   context    = "../docker/crmeb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crmeb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crontab-ui-mock" {
+  name       = "crontab-ui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crontab-ui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crontab-ui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

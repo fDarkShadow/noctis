@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FUXA web editor mock (CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
+"""FUXA web editor mock (CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43947, -72586), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
 nr-open (Node-RED settings public) or other (same answers behind another product's page).
@@ -11,12 +11,14 @@ import json
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs
 
 from mocklib import serve
 
 MODE = os.environ.get("FUXA_MODE", "patched")
 VULN = MODE in ("vuln", "open")
 SECRET = b"frangoteam751" if VULN else b"4f9c2b0d7a1e4c55a6f0d3b98e2c1a77"
+SOCKETS = {}  # engine.io sid -> pending packets (CVE-2026-72586)
 USERS = [{"username": "admin", "fullname": "Administrator Account", "password": "$2a$10$mockmockmockmock", "groups": -1}]
 
 
@@ -67,9 +69,37 @@ class Handler(BaseHTTPRequestHandler):
         claims = claims_of(self.headers.get("x-access-token", ""))
         return bool(claims) and (claims.get("id") == "admin" or claims.get("groups") == -1)
 
+    def _socket_get(self, query):
+        sid = parse_qs(query).get("sid", [""])[0]
+        if not sid:
+            sid = "mockSid%d" % len(SOCKETS)
+            SOCKETS[sid] = []
+            self._send(200, '0{"sid":"%s","upgrades":["websocket"],"pingInterval":25000}' % sid, "text/plain")
+        else:
+            queued, SOCKETS[sid] = SOCKETS.get(sid, []), []
+            self._send(200, "\x1e".join(queued) or "6", "text/plain")
+
+    def _socket_post(self, sid, raw):
+        queue = SOCKETS.setdefault(sid, [])
+        for packet in raw.split("\x1e"):
+            if packet == "40":
+                queue.append('40{"sid":"mockNamespace"}')
+                continue
+            if not packet.startswith("42"):
+                continue
+            name, message = json.loads(packet[2:])
+            if name == "host-interfaces" and MODE == "open":
+                queue.append('42' + json.dumps([name, {**message, "error": "wrong message"}], separators=(",", ":")))
+            elif name == "daq-query" and (VULN or MODE == "other"):
+                result = {"gid": message["gid"], "result": [[]], "chunk": {"index": 1, "of": 1}}
+                queue.append('42' + json.dumps(["daq-result", result], separators=(",", ":")))
+        self._send(200, "ok", "text/plain")
+
     def do_GET(self):
         path, _, query = self.path.partition("?")
-        if path == "/nodered/settings" and (MODE == "nr-open" or (MODE in ("vuln", "other") and "/socket.io" in query)):
+        if path == "/socket.io/" and not self._gated():
+            self._socket_get(query)
+        elif path == "/nodered/settings" and (MODE == "nr-open" or (MODE in ("vuln", "other") and "/socket.io" in query)):
             self._send(200, {"httpNodeRoot": "/dashboard", "version": "4.1.1"})
         elif self.path == "/api/project":
             project = {"version": "1.00", "scripts": [{"id": "s_mock-1", "name": "calc", "sync": False,
@@ -110,8 +140,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length)
+        path, _, query = self.path.partition("?")
+        if path == "/socket.io/" and not self._gated():
+            self._socket_post(parse_qs(query).get("sid", [""])[0], raw.decode(errors="replace"))
+            return
         try:
-            payload = json.loads(self.rfile.read(length) or b"{}")
+            payload = json.loads(raw or b"{}")
         except ValueError:
             payload = {}
         if self._gated():
