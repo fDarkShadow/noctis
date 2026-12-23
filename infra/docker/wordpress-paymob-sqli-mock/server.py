@@ -2,7 +2,7 @@
 """Paymob for WooCommerce payment callback (CVE-2026-15205).
 
 PAYMOB_MODE: vuln (4.1.8) | patched (4.1.9)
-PAYMOB_VARIANT: "" | unconfigured (callback fails) | echo (catch-all echoing the request)
+PAYMOB_VARIANT: "" | noreadme (readme blocked) | unconfigured (callback fails) | echo (catch-all echoing the request)
 """
 import os
 import json
@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path == "/wp-content/plugins/paymob-for-woocommerce/readme.txt":
+        if self.path == "/wp-content/plugins/paymob-for-woocommerce/readme.txt" and VARIANT != "noreadme":
             version = "4.1.8" if VULN else "4.1.9"
             return self._send(200, "=== Paymob for WooCommerce ===\nStable tag: %s\n" % version)
         self._send(404, "Not found")
