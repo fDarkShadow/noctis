@@ -4,7 +4,8 @@
 LOT497_PRODUCT: blocksy-companion | extensions-for-cf7 | expivi
 LOT497_MODE:    vuln (last affected version) | patched (first fixed version)
 LOT497_VARIANT: "" | other (another plugin at the same path) | noproduct (expivi, empty catalogue) |
-                echo (expivi: the request is reflected, nothing runs)
+                echo (expivi: the request is reflected, nothing runs) |
+                blocked (expivi: the POST is refused)
 LOT497_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -55,6 +56,8 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(int(self.headers.get("Content-Length", "0"))).decode("utf-8", "replace")
         if PRODUCT != "expivi" or urlsplit(self.path).path != PREFIX + "/":
             return self._send(404, "Not found")
+        if VARIANT == "blocked":
+            return self._send(403, "Forbidden")
         if VARIANT == "echo":
             return self._send(200, raw)
         form = parse_qs(raw)
