@@ -31,8 +31,37 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    # CVE-2026-93855: the page holding the plugin form, and the form post.
+    def _form_page(self, url):
+        query = parse_qs(url.query)
+        if MODE == "other" or os.environ.get("SENDPRESS_FORM", "1") != "1":
+            return False
+        if query.get("rest_route") == ["/wp/v2/pages"]:
+            self._send(200, json.dumps([{"link": "http://blog.example/?page_id=4"}, {"link": "http://blog.example/?page_id=6"}], separators=(",", ":")).replace("/", "\\/"), "application/json")
+        elif query.get("page_id") == ["4"]:
+            self._send(200, '<div class="sendpress-content">Sign up</div>')
+        elif query.get("page_id") == ["6"]:
+            self._send(200, '<div class="sendpress-content"><form action="" method="post">'
+                       '<input type="hidden" id="_wpnonce" name="_wpnonce" value="0123456789" />'
+                       '<input type="hidden" name="subscriberid" id="subscriberid" value="0" />'
+                       '<input type="radio" name="subscribe_5" value="2"></form></div>')
+        else:
+            return False
+        return True
+
+    def do_POST(self):
+        body = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("latin-1"))
+        sleep = re.search(r"SLEEP\((\d)\)", body.get("subscriberid", [""])[0])
+        if os.environ.get("SENDPRESS_SLOW") == "1":
+            time.sleep(7)
+        elif VULN and sleep and body.get("_wpnonce") == ["0123456789"]:
+            time.sleep(int(sleep.group(1)))
+        self._send(200, '<div class="sendpress-content">Saved!</div>')
+
     def do_GET(self):
         url = urlsplit(self.path)
+        if self._form_page(url):
+            return
         code = parse_qs(url.query).get("sendpress", [""])[0]
         if MODE == "other":
             self._send(200, "<html><title>Blog</title><body>Welcome</body></html>")
