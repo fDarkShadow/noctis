@@ -1988,6 +1988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2183
 - campsite/CVE-2010-1867
 
+## camunda-setup-mock
+- camunda/CVE-2026-77226
+
 ## candid-mock
 - candid/CVE-2010-4978
 - candid/CVE-2010-4979
@@ -3403,6 +3406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dienstplan-predictable-password-mock
 - dienstplan/dienstplan-predictable-password-generation
+
+## dify-remote-files-mock
+- dify/CVE-2026-105762
 
 ## digital-college-49830-mock
 - digital-college/digital-college-basepath-lfi
@@ -7135,6 +7141,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cacti/CVE-2020-7106
 - cacti/CVE-2020-7237
 - cacti/CVE-2020-8813
+- camunda/CVE-2026-77226
 - capgo/CVE-2026-56322
 - catdv/CVE-2026-156441
 - centreon/CVE-2026-129145
@@ -7311,6 +7318,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dedecms/CVE-2023-27709
 - dedecms/CVE-2023-27733
 - dedecms/CVE-2023-30380
+- dify/CVE-2026-105762
 - discourse/CVE-2019-1020017
 - discourse/CVE-2019-1020018
 - discourse/CVE-2021-32788
@@ -8041,6 +8049,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextcloud/CVE-2025-66512
 - nextcloud/CVE-2025-66547
 - nextcloud/CVE-2025-66552
+- northstar/CVE-2026-88391
 - open-xchange/CVE-2013-4790
 - open-xchange/CVE-2013-5035
 - open-xchange/CVE-2013-5200
@@ -9901,6 +9910,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-flatastic-theme/CVE-2026-66672
 - wordpress-fluent-affiliate/CVE-2026-39789
+- wordpress-fluent-booking-pro/CVE-2026-105072
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-29439
@@ -15751,6 +15761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
 
+## northstar-mock
+- northstar/CVE-2026-88391
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -20710,6 +20723,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
+
+## vcast-mock
+- viewsonic-vcast/CVE-2026-82988
 
 ## vcenter-vsan-21972-mock
 - vcenter-vsan/CVE-2021-21972
