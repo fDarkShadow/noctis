@@ -80,6 +80,7 @@ group "default" {
     "adobe-aem-mock",
     "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
+    "adtec-telnet-mock",
     "advanced-form-integration-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
@@ -828,6 +829,7 @@ group "default" {
     "cpassman-uploadify-mock",
     "cpp-http-server-mock",
     "cradlepoint-detect-mock",
+    "craft-vcard-mock",
     "craftcms-56145-mock",
     "craftcms-graphql-mock",
     "craftcms-mock",
@@ -1631,6 +1633,7 @@ group "default" {
     "grav-clockwork-mock",
     "grav-form-mock",
     "grav-webconfig-mock",
+    "gravitee-mock",
     "gravitlauncher-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
@@ -4738,6 +4741,7 @@ group "default" {
     "wdr201a-41922-mock",
     "wdr201a-mock",
     "weaver-doc-list-mock",
+    "weaver-ebridge-mock",
     "weaver-ecology-mock",
     "weaver-ecology-xmlrpc-mock",
     "weaver-eoffice-mock",
@@ -6296,6 +6300,14 @@ target "adpeeps-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adpeeps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adtec-telnet-mock" {
+  name       = "adtec-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adtec-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adtec-telnet-mock:${variant}"]
 }
 
 target "advanced-form-integration-mock" {
@@ -12983,6 +12995,15 @@ target "cradlepoint-detect-mock" {
   context    = "../docker/cradlepoint-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cradlepoint-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "craft-vcard-mock" {
+  name       = "craft-vcard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/craft-vcard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/craft-vcard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20163,6 +20184,15 @@ target "grav-webconfig-mock" {
   context    = "../docker/grav-webconfig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grav-webconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gravitee-mock" {
+  name       = "gravitee-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gravitee-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gravitee-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47919,6 +47949,15 @@ target "weaver-doc-list-mock" {
   context    = "../docker/weaver-doc-list-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weaver-doc-list-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weaver-ebridge-mock" {
+  name       = "weaver-ebridge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weaver-ebridge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weaver-ebridge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

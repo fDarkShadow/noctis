@@ -249,6 +249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
 
+## adtec-telnet-mock
+- adtec-signedje/CVE-2020-36915
+
 ## advanced-form-integration-mock
 - advanced-form-integration/CVE-2026-104797
 
@@ -3029,6 +3032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cradlepoint-detect-mock
 - cradlepoint/cradlepoint-router-detect
 
+## craft-vcard-mock
+- craftcms-vcard/CVE-2020-37071
+
 ## craftcms-56145-mock
 - craftcms/CVE-2024-56145
 
@@ -5714,6 +5720,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grav-webconfig-mock
 - grav/CVE-2026-100669
+
+## gravitee-mock
+- gravitee-apim/CVE-2020-37281
 
 ## gravitlauncher-mock
 - gravitlauncher/CVE-2026-54617
@@ -22278,6 +22287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-doc-list-mock
 - weaver-ecology/CVE-2025-71434
 
+## weaver-ebridge-mock
+- weaver-ebridge/CVE-2020-37278
+
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
@@ -24510,6 +24522,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2012-0934
 
 ## wp-time-capsule-mock
+- wordpress-wp-time-capsule/CVE-2020-37255
+- wordpress-wp-time-capsule/CVE-2020-37255-login
 - wordpress-wp-time-capsule/CVE-2026-107236
 
 ## wp-titan-6444-mock
