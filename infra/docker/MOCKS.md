@@ -26,6 +26,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 4images-mock
 - 4images/CVE-2006-0899
 
+## 53aihub-mock
+- 53aihub/CVE-2026-130591
+
 ## 68kb-show-mock
 - 68kb/68kb-show-php-file-read
 
@@ -3134,6 +3137,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve-2026-lot518-mock
+- apache-cocoon/CVE-2026-108089
+- draytek/CVE-2026-113389
+- langchain-chatchat/CVE-2026-75128
+- lavalite-cms/CVE-2026-113358
+- wordpress-eventon-subscriber/CVE-2026-93300
+
 ## cve-2026-lot529-mock
 - wordpress-geo-my-wp/CVE-2026-61992
 - wordpress-legal-stone-theme/CVE-2026-61997
@@ -3314,6 +3324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
+
+## deepaudit-mock
+- deepaudit/CVE-2026-129877
 
 ## deepcode-mock
 - deepcode/CVE-2026-32847
@@ -5266,6 +5279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnutella-servent-mock
 - gnutella/gnutella-servent-export-exposure
 
+## go1cms-mock
+- go1cms/CVE-2026-130071
+
 ## goahead-1603-mock
 - goahead/CVE-2002-1603
 
@@ -6950,14 +6966,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-mission-theme/CVE-2026-62003
 - wordpress-motorix-theme/CVE-2026-62004
 - wordpress-muzicon-theme/CVE-2026-62005
+- wordpress-newsmatic-theme/CVE-2026-110184
 - wordpress-nifty-theme/CVE-2026-27429
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-nuts-theme/CVE-2026-62006
 - wordpress-orpheus-theme/CVE-2026-62008
+- wordpress-pdf-for-woocommerce/CVE-2026-109220
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-popup-builder/CVE-2026-89270
 - wordpress-popup-by-supsystic/CVE-2026-18322
+- wordpress-preservation-theme/CVE-2026-54859
+- wordpress-printy-theme/CVE-2026-54858
+- wordpress-quirky-theme/CVE-2026-54857
+- wordpress-rexcoin-theme/CVE-2026-54856
 - wordpress-shiftcv-theme/CVE-2026-66564
+- wordpress-simple-form/CVE-2026-118235
 - wordpress-stifli-backup-tools/CVE-2026-97240
 - wordpress-taskbot/CVE-2026-39753
 - wordpress-tourfic-pro/CVE-2026-39774
@@ -6970,6 +6994,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
 - wordpress-woocommerce-live-preview/CVE-2026-87751
 - wordpress-wp-full-stripe-free/CVE-2026-62073
+- wordpress-wp-marketing-automations/CVE-2026-119163
 - wordpress-wp-migration-duplicator/CVE-2026-97197
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
@@ -8052,6 +8077,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2024-34507
 - mennekes-amtron/CVE-2026-8979
 - modula/CVE-2026-107659
+- n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
 - netis/CVE-2026-36540
 - nextcloud/CVE-2018-3761
@@ -17522,6 +17548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
+## phpmyfaq-reinstall-mock
+- phpmyfaq/CVE-2026-130371
+
 ## phpmygallery-conf-mock
 - phpmygallery/phpmygallery-conf-file-disclosure
 
@@ -19519,6 +19548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## softperfect-bandwidth-manager-54182-mock
 - softperfect-bandwidth-manager/softperfect-bandwidth-manager-auth-bypass
+
+## sogo-127111-mock
+- sogo/CVE-2026-127111
 
 ## solarwinds-fsm-detect-mock
 - solarwinds-fsm/solarwinds-fsm-detect
@@ -22113,6 +22145,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-abtest-mock
 - wordpress-abtest/wordpress-abtest-lfi
 
+## wordpress-acymailing-118495-mock
+- wordpress-acymailing/CVE-2026-118495
+
+## wordpress-acymailing-120466-mock
+- wordpress-acymailing/CVE-2026-120466
+
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
@@ -23226,6 +23264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamic-theme/CVE-2026-62016
 - wordpress-good-homes-theme/CVE-2026-62017
 - wordpress-gunslinger-theme/CVE-2026-62018
+
+## wp-lot536-2026-mock
+- wordpress-wedevs-project-manager/CVE-2026-116512
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
