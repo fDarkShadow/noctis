@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
             version = "3.6.5" if MODE == "vuln" else "3.7.0"
             return self._send(200, '{"code":0,"msg":"","data":"%s"}' % version, "application/json")
         once = unquote(self.path)
-        if MODE == "vuln" and once.startswith("/assets/") and unquote(once) == "/assets/../../conf/conf.json":
+        if MODE == "vuln" and once.lower() == "/assets/%2e%2e/%2e%2e/conf/conf.json":
             conf = '{\n  "logLevel": "debug",\n  "appearance": {\n    "mode": 0\n  },\n  "accessAuthCode": "mock"\n}\n'
             if self.headers.get("Range") == "bytes=0-95":
                 return self._send(206, conf[:96], "application/json", [("Accept-Ranges", "bytes")])

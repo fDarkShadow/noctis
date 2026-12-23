@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         content = "; for 16-bit app support\n[fonts]\n" if windows else "root:x:0:0:root:/root:/bin/bash\n"
         if self.path == "/":
             return self._send(200, "<html>app</html>", "text/html")
-        if MODE == "vuln" and self.path.startswith("/../") and self.path.lstrip("./") == target:
+        if MODE == "vuln" and self.path.startswith("/" + "../" * 8) and self.path.lstrip("./") == target:
             return self._send(200, content, "text/html;charset=ISO-8859-1")
         return self._send(404, "<html>Status Code: 404</html>", "text/html")
 
