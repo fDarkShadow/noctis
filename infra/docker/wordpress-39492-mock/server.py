@@ -44,7 +44,17 @@ class Handler(BaseHTTPRequestHandler):
         body = parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode())
         if url.path != "/wp-admin/admin-ajax.php":
             return self._send(404, "Not found")
-        if body.get("nonce") != ["0123456789"] or body.get("operation") != ["wpgmp_return_final_capability"]:
+        if body.get("nonce") != ["0123456789"]:
+            return self._send(400, "0")
+        # CVE-2026-2580: wpgmp_processor renders the location list, orderby lands in ORDER BY
+        if body.get("operation") == ["wpgmp_processor"]:
+            query = parse_qs(url.query)
+            if MODE == "patched" or query.get("page") != ["wpgmp_manage_location"]:
+                return self._send(400, "0")
+            if query.get("order"):
+                self._inject(query.get("orderby", [""])[0])
+            return self._send(200, "<div class=\"fc-root\"></div>", "text/html")
+        if body.get("operation") != ["wpgmp_return_final_capability"]:
             return self._send(400, "0")
         value = parse_qs(url.query).get("location_id", [""])[0]
         if value.startswith("`") and value.endswith("`"):
