@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Froxlor installer page. FROXLOR_MODE: vuln | patched | installed | other"""
+"""Froxlor installer page. FROXLOR_MODE: vuln | vuln_root | patched | installed | other"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -23,7 +23,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if path != "/froxlor/install/install.php":
+        root = "" if MODE == "vuln_root" else "/froxlor"
+        if path != root + "/install/install.php":
             return self._send(404, "Not found")
         if MODE == "installed":
             return self._send(302, "", headers=[("Location", "../")])

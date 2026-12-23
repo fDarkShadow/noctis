@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omega 5000 API. OMEGA_MODE: vuln | patched | open | catchall | other"""
+"""Omega 5000 API. OMEGA_MODE: vuln | patched | open | catchall | errormsg | other"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -22,7 +22,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        data = '{"records":[{"id":"1","site_name":"Demo Terminal"}]}'
+        data = '{"records":[{"id":"1","site_name":"Demo Terminal","banner":"Unauthorized access is prohibited"}]}'
         deny = '{"message":"Access denied. Invalid token."}'
         if MODE == "other":
             return self._send(404, "Not found")
@@ -30,6 +30,10 @@ class Handler(BaseHTTPRequestHandler):
             if "User-Agent" in self.headers:
                 return self._send(401, deny, "application/json")
             return self._send(200, data, "application/json")
+        if MODE == "errormsg":
+            if "User-Agent" in self.headers:
+                return self._send(401, deny, "application/json")
+            return self._send(200, '{"message":"Authentication failed."}', "application/json")
         if self.path != "/api/pages/site_config/read.php":
             return self._send(404, "Not found")
         bypass = "User-Agent" not in self.headers and MODE == "vuln"

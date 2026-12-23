@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AIO Sandbox API-key gateway. AIO_MODE: vuln | patched | open | other"""
+"""AIO Sandbox API-key gateway. AIO_MODE: vuln | patched | open | lookalike | other"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         exempt = static.endswith((".js", ".css", ".json", ".png", ".ico"))
         if MODE != "open" and not exempt:
             return self._send(401, "<html><head><title>401 Authorization Required</title></head></html>")
+        if MODE == "lookalike":
+            return self._send(200, '{"success":true,"data":"ok"}', "application/json")
         if path == "/v1/sandbox":
             return self._send(200, '{"success":true,"message":"Environment information retrieved",'
                               '"data":"## System Environment (v1.11.0):\\n- User: gem"}', "application/json")
