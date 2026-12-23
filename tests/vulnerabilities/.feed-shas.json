@@ -2561,7 +2561,7 @@
   "fuxa/CVE-2026-43945.yaml": "9ddf34002d0a57af631be16be5f3e0ae2dd525318115aaf604c2a51b52c549f5",
   "fuxa/CVE-2026-43946.yaml": "ad09c5aacdfa298bd32e314fcae8c9731dde0d54abfad89fdafdb57a59b72041",
   "fuxa/CVE-2026-43947.yaml": "c7df43dabba1f0edbe0bd947f1da9fe43e1af961d9be15f527495cd03b231b30",
-  "fuxa/CVE-2026-72586.yaml": "a60efc2a9737c22c66e0a10be1bc4612fa37ab595f5cc1ee682a050eaf625a2f",
+  "fuxa/CVE-2026-72586.yaml": "cbb06f4ad96d0322df582fb82e41b6f96c0983787de45e55b57c2f260b42eed8",
   "fuzzylime-cms/CVE-2008-5291.yaml": "7ace01c96969663f140d07a5056f05800fa9e026da004b717dd70aa7ec344db2",
   "fuzzylime-cms/CVE-2009-2176.yaml": "aee948b436521aa88a442f14680649344e973d9870b609f43a644d34257876c8",
   "fxc/fxc-router-default-credentials.yaml": "ce028f425ad93a8698c35bbb180a896c94b958bae4f74ac789a2739a04667dfe",

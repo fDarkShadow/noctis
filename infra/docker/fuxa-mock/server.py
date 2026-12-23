@@ -2,6 +2,7 @@
 """FUXA web editor mock (CVE-2026-13207, -25752, -25893, -25894, -25895, -25938, -25939, -43945, -43946, -43947, -72586), modelled on frangoteam/fuxa 1.2.9 / 1.2.11.
 
 FUXA_MODE: vuln (security on, default JWT secret, Node-RED on), patched, open (vulnerable build, security off),
+editor-only (login required for the editor alone),
 nr-open (Node-RED settings public) or other (same answers behind another product's page).
 """
 import base64
@@ -16,7 +17,7 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("FUXA_MODE", "patched")
-VULN = MODE in ("vuln", "open")
+VULN = MODE in ("vuln", "open", "editor-only")
 SECRET = b"frangoteam751" if VULN else b"4f9c2b0d7a1e4c55a6f0d3b98e2c1a77"
 SOCKETS = {}  # engine.io sid -> pending packets (CVE-2026-72586)
 USERS = [{"username": "admin", "fullname": "Administrator Account", "password": "$2a$10$mockmockmockmock", "groups": -1}]
@@ -88,9 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             if not packet.startswith("42"):
                 continue
             name, message = json.loads(packet[2:])
-            if name == "host-interfaces" and MODE == "open":
-                queue.append('42' + json.dumps([name, {**message, "error": "wrong message"}], separators=(",", ":")))
-            elif name == "daq-query" and (VULN or MODE == "other"):
+            if name == "daq-query" and (VULN or MODE == "other"):
                 result = {"gid": message["gid"], "result": [[]], "chunk": {"index": 1, "of": 1}}
                 queue.append('42' + json.dumps(["daq-result", result], separators=(",", ":")))
         self._send(200, "ok", "text/plain")
@@ -107,6 +106,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, json.dumps(project, separators=(",", ":")))
         elif self.path == "/api/settings":
             cfg = {"version": 1.4, "language": "en", "uiPort": 1881, "secureEnabled": MODE != "open"}
+            if MODE == "editor-only":
+                cfg["secureOnlyEditor"] = True
             if not VULN:
                 cfg["editorSectionMessages"] = {"hideDevicePluginsNotice": False}
             self._send(200, cfg)
