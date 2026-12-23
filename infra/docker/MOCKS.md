@@ -795,6 +795,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arubaos-snmp-mock
 - arista-eos/CVE-2026-73456
+- aruba-aos-s/CVE-2026-76742
+- aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
 - arubaos/CVE-2026-79844
@@ -4481,6 +4483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-73706
 - aruba-fabric-composer/CVE-2026-73711
 - aruba-fabric-composer/CVE-2026-73717
+- aruba-fabric-composer/CVE-2026-95731
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
