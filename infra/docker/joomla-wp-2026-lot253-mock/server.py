@@ -4,6 +4,7 @@
 L253_PRODUCT: cf | eb | wcmp | brands
 L253_MODE:    vuln | patched
 L253_VARIANT: "" | other (same path, another extension) | j3 (eb: Joomla 3 line, 4.9.6 / 4.9.7)
+              | oldtitle (brands: readme title and release of the 1.2.6 era)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -25,6 +26,8 @@ PATH, TITLE, OLD, NEW = PRODUCTS[PRODUCT]
 if PRODUCT == "eb" and VARIANT == "j3":
     OLD, NEW = "4.9.6", "4.9.7"
 VERSION = OLD if VULN else NEW
+if PRODUCT == "brands" and VARIANT == "oldtitle":
+    TITLE, VERSION = "Premmerce WooCommerce Brands", "1.2.6"
 if VARIANT == "other":
     TITLE = "Another Extension"
 
