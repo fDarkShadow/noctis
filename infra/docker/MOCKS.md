@@ -2749,6 +2749,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siam-server/CVE-2026-71809
 - spms-server/CVE-2026-71801
 
+## cve-2026-lot232-mock
+- craftcms/CVE-2026-123488
+- owncloud/CVE-2026-84473
+- wordpress-happyforms/CVE-2026-93755
+- wordpress-productive-commerce/CVE-2026-109925
+- wordpress-registration-form-for-woocommerce/CVE-2026-119075
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
