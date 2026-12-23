@@ -17852,6 +17852,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
 
+## php-script-sqli-677-mock
+- inout-easyrooms/CVE-2019-25525
+- inout-easyrooms/CVE-2019-25526
+- inout-easyrooms/CVE-2019-25528
+- jettweb-hazir-haber/CVE-2019-25520
+- netartmedia-business-directory/CVE-2019-25533
+
 ## php-server-monitor-xss-mock
 - php-server-monitor/php-server-monitor-stored-xss
 
