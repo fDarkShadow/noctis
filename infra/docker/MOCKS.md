@@ -1938,6 +1938,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## capgo-mock
 - capgo/CVE-2026-56238
+- capgo/CVE-2026-56323
 
 ## care-everywhere-gateway-mock
 - care-everywhere-gateway/CVE-2026-41939
@@ -2785,6 +2786,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crawl4ai-mock
 - crawl4ai/CVE-2026-26216
 - crawl4ai/CVE-2026-26217
+- crawl4ai/CVE-2026-56258
 
 ## crawlab-mock
 - crawlab/CVE-2026-90945
@@ -12470,6 +12472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## listserv-showtpl-mock
 - listserv/listserv-showtpl-xss
 
+## litellm-mock
+- litellm/CVE-2026-49468
+
 ## literadius-mock
 - literadius/literadius-locator-sqli
 
@@ -12815,6 +12820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-1049-mock
 - manageengine/CVE-2012-1049
+
+## manageengine-11374-mock
+- manageengine/CVE-2026-11374
 
 ## manageengine-37415-mock
 - manageengine/CVE-2021-37415

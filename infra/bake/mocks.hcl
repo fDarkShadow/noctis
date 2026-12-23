@@ -2131,6 +2131,7 @@ group "default" {
     "linux-rootkit-nginx-mock",
     "listdom-conekta-knitpay-2026-mock",
     "listserv-showtpl-mock",
+    "litellm-mock",
     "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -2231,6 +2232,7 @@ group "default" {
     "mambo-site-server-mock",
     "manageengine-10189-mock",
     "manageengine-1049-mock",
+    "manageengine-11374-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -23975,6 +23977,15 @@ target "listserv-showtpl-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "litellm-mock" {
+  name       = "litellm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litellm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litellm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "literadius-mock" {
   name       = "literadius-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24866,6 +24877,15 @@ target "manageengine-1049-mock" {
   context    = "../docker/manageengine-1049-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-1049-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-11374-mock" {
+  name       = "manageengine-11374-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-11374-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-11374-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
