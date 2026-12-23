@@ -1127,6 +1127,7 @@ group "default" {
     "f5-enterprise-manager-detect-mock",
     "f5-linerate-detection-mock",
     "f5-tts-mock",
+    "fabrik-472-mock",
     "facilcms-albums-mock",
     "fake-identd-mock",
     "falkordb-browser-mock",
@@ -3904,6 +3905,7 @@ group "default" {
     "watchguard-firebox-web-detect-mock",
     "watchguard-ike-mock",
     "watson-lfi-mock",
+    "wazuh-authd-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -4151,6 +4153,7 @@ group "default" {
     "wordpress-printcart-9725-mock",
     "wordpress-rapisafe-recaptcha-mock",
     "wordpress-rb-agency-mock",
+    "wordpress-readabler-dinatur-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
@@ -4239,6 +4242,7 @@ group "default" {
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
+    "wp-hash-form-mock",
     "wp-hide-my-wp-lite-mock",
     "wp-html5-mp3-9177-mock",
     "wp-html5avmanager-upload-mock",
@@ -14554,6 +14558,15 @@ target "f5-tts-mock" {
   context    = "../docker/f5-tts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f5-tts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fabrik-472-mock" {
+  name       = "fabrik-472-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fabrik-472-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fabrik-472-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39338,6 +39351,15 @@ target "watson-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wazuh-authd-mock" {
+  name       = "wazuh-authd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wazuh-authd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wazuh-authd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41557,6 +41579,15 @@ target "wordpress-rb-agency-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-readabler-dinatur-mock" {
+  name       = "wordpress-readabler-dinatur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-readabler-dinatur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-readabler-dinatur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-register-plus-4402-mock" {
   name       = "wordpress-register-plus-4402-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42346,6 +42377,15 @@ target "wp-google-maps-10692-mock" {
   context    = "../docker/wp-google-maps-10692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-google-maps-10692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-hash-form-mock" {
+  name       = "wp-hash-form-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-hash-form-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-hash-form-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
