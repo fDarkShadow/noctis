@@ -9785,6 +9785,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-metform/CVE-2023-2517
 - wordpress-miniorange-oauth-20-server/CVE-2026-65520
 - wordpress-miniorange-otp-verification/CVE-2026-14245
+- wordpress-miniorange-saml/CVE-2026-15013
 - wordpress-miniorange-social-login/CVE-2026-12761
 - wordpress-modern-events-calendar-lite/CVE-2020-9459
 - wordpress-modern-events-calendar-lite/CVE-2021-24716
@@ -12407,6 +12408,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lightopencms-mock
 - lightopencms/CVE-2009-2223
+
+## lightrag-mock
+- lightrag/CVE-2026-61740
 
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
@@ -18305,6 +18309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-webserver-mock
 - simple-webserver/simple-webserver-dir-traversal
 
+## simplechat-mock
+- simplechat/CVE-2026-57206
+
 ## simplegroupware-1028-mock
 - simplegroupware/CVE-2012-1028
 
@@ -21060,6 +21067,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/adsense-extreme-lang-lfi
 
 ## wordpress-advance-product-search-mock
+- wordpress-advance-product-search/CVE-2026-12753
 - wordpress-advance-product-search/CVE-2026-56070
 
 ## wordpress-advanced-301-redirect-mock
@@ -21217,6 +21225,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
+
+## wordpress-learnpress-mock
+- wordpress-learnpress/CVE-2026-13765
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli

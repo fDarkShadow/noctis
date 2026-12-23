@@ -2109,6 +2109,7 @@ group "default" {
     "lightneasy-1937-mock",
     "lightneasy-mock",
     "lightopencms-mock",
+    "lightrag-mock",
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
@@ -3626,6 +3627,7 @@ group "default" {
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
+    "simplechat-mock",
     "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -4518,6 +4520,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-kali-forms-mock",
     "wordpress-kuantokusta-mock",
+    "wordpress-learnpress-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-library-management-system-mock",
     "wordpress-local-sync-mock",
@@ -23796,6 +23799,15 @@ target "lightopencms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lightrag-mock" {
+  name       = "lightrag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightrag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightrag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lighttpd-mock" {
   name       = "lighttpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37337,6 +37349,15 @@ target "simple-webserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simplechat-mock" {
+  name       = "simplechat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simplechat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simplechat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simplegroupware-1028-mock" {
   name       = "simplegroupware-1028-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45320,6 +45341,15 @@ target "wordpress-kuantokusta-mock" {
   context    = "../docker/wordpress-kuantokusta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-kuantokusta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-learnpress-mock" {
+  name       = "wordpress-learnpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-learnpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-learnpress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
