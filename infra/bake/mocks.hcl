@@ -1362,6 +1362,7 @@ group "default" {
     "gitlab-password-reset-mock",
     "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
+    "glances-mock",
     "glassfish-0807-mock",
     "glassfish-default-credentials-mock",
     "glassfish-mock",
@@ -1936,6 +1937,7 @@ group "default" {
     "kalmia-mock",
     "kaltura-mock",
     "kaltura-mwembed-mock",
+    "kan-mock",
     "kanboard-default-credentials-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
@@ -1962,6 +1964,7 @@ group "default" {
     "kilerrat-mock",
     "kiloview-encoder-mock",
     "kimai-mock",
+    "kivicare-mock",
     "kiwi-syslog-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
@@ -4424,6 +4427,7 @@ group "default" {
     "workadventure-mock",
     "workspace-one-mock",
     "wowbb-mock",
+    "wowstore-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
     "wp-2click-xing-url-xss-mock",
@@ -16934,6 +16938,15 @@ target "gitlist-mock" {
   tags       = ["noctis/gitlist-mock:${variant}"]
 }
 
+target "glances-mock" {
+  name       = "glances-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glances-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glances-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "glassfish-0807-mock" {
   name       = "glassfish-0807-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22062,6 +22075,15 @@ target "kaltura-mwembed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kan-mock" {
+  name       = "kan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kanboard-default-credentials-mock" {
   name       = "kanboard-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22290,6 +22312,15 @@ target "kimai-mock" {
   context    = "../docker/kimai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kimai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kivicare-mock" {
+  name       = "kivicare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kivicare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kivicare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44285,6 +44316,15 @@ target "wowbb-mock" {
   context    = "../docker/wowbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowstore-mock" {
+  name       = "wowstore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowstore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowstore-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
