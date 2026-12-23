@@ -1193,6 +1193,7 @@ group "default" {
     "espocrm-mock",
     "esva-mock",
     "etcd-mock",
+    "ethpress-19125-mock",
     "eticket-mock",
     "etiko-cms-mock",
     "etomite-mock",
@@ -1544,6 +1545,7 @@ group "default" {
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "heyform-63429-mock",
+    "hfs-97360-mock",
     "hfs-mock",
     "hfs-session-61500-mock",
     "hidden-www-server-mock",
@@ -2874,6 +2876,7 @@ group "default" {
     "opennetadmin-log-poison-mock",
     "opennms-detect-mock",
     "opennms-mock",
+    "openobserve-63645-mock",
     "openpresse-mock",
     "openpro-mock",
     "openremote-mock",
@@ -3649,6 +3652,7 @@ group "default" {
     "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
     "servicenow-0542-mock",
+    "servicenow-13016-mock",
     "servicenow-fileread-mock",
     "servicenow-kb3152242-mock",
     "servicenow-ssti-mock",
@@ -15775,6 +15779,15 @@ target "etcd-mock" {
   tags       = ["noctis/etcd-mock:${variant}"]
 }
 
+target "ethpress-19125-mock" {
+  name       = "ethpress-19125-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ethpress-19125-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ethpress-19125-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eticket-mock" {
   name       = "eticket-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18912,6 +18925,15 @@ target "heyform-63429-mock" {
   context    = "../docker/heyform-63429-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/heyform-63429-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hfs-97360-mock" {
+  name       = "hfs-97360-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hfs-97360-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hfs-97360-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30792,6 +30814,15 @@ target "opennms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openobserve-63645-mock" {
+  name       = "openobserve-63645-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openobserve-63645-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openobserve-63645-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openpresse-mock" {
   name       = "openpresse-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37703,6 +37734,15 @@ target "servicenow-0542-mock" {
   context    = "../docker/servicenow-0542-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servicenow-0542-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "servicenow-13016-mock" {
+  name       = "servicenow-13016-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servicenow-13016-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servicenow-13016-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

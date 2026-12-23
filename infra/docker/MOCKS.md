@@ -4230,6 +4230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etcd-mock
 - general/etcd-unauth
 
+## ethpress-19125-mock
+- ethpress/CVE-2026-19125
+
 ## eticket-mock
 - eticket/CVE-2008-5165
 
@@ -5363,6 +5366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## heyform-63429-mock
 - heyform/CVE-2026-63429
+
+## hfs-97360-mock
+- hfs/CVE-2026-97360
 
 ## hfs-mock
 - hfs/CVE-2014-6287
@@ -16046,6 +16052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opennms-mock
 - opennms/CVE-2015-0975
 
+## openobserve-63645-mock
+- openobserve/CVE-2026-63645
+
 ## openpresse-mock
 - openmairie-openpresse/CVE-2010-1935
 
@@ -18461,6 +18470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
 - servicenow/CVE-2026-74820
+
+## servicenow-13016-mock
+- servicenow/CVE-2026-13016
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
