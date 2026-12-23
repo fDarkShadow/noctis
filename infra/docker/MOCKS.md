@@ -323,6 +323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxportal-mock
 - ajaxportal/CVE-2009-1509
 
+## ajcloud-ipc-mock
+- ajcloud-ipc/CVE-2026-56718
+
 ## ajenti-4301-mock
 - ajenti/CVE-2014-4301
 
@@ -2692,6 +2695,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2026-lot165-mock
+- elex-request-a-quote/CVE-2026-14962
+- lz-litchi/CVE-2026-71805
+- quentn-wp/CVE-2026-84068
+- siam-server/CVE-2026-71809
+- spms-server/CVE-2026-71801
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
@@ -3002,6 +3012,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
+
+## dlink-dap1360-mock
+- dlink-dap/CVE-2026-95675
 
 ## dlink-dap1522-mock
 - dlink-dap/CVE-2020-15896
@@ -7609,6 +7622,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- pangolin/CVE-2026-72001
 - phpfinance/phpfinance-group-sqli-version
 - phpipam/CVE-2018-1000860
 - phpipam/CVE-2018-1000869
@@ -9634,6 +9648,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-content-copy-protector/CVE-2022-23983
 - wordpress-wp-content-copy-protector/CVE-2023-36678
 - wordpress-wp-data-access/CVE-2026-42665
+- wordpress-wp-data-access/CVE-2026-81293
 - wordpress-wp-db-backup/CVE-2022-0255
 - wordpress-wp-db-backup/CVE-2022-1577
 - wordpress-wp-db-backup/CVE-2026-4030
@@ -16120,6 +16135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prodigy-commerce-mock
 - wordpress-prodigy-commerce/CVE-2026-0926
 
+## profilepress-66047-mock
+- wordpress-wp-user-avatar/CVE-2026-66047
+
 ## proftpd-backdoor-mock
 - proftpd/CVE-2010-20103
 
@@ -16960,6 +16978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sglang-15969-mock
 - sglang/CVE-2026-15969
 
+## sglang-diffusion-mock
+- sglang/CVE-2026-93088
+
 ## sglang-mock
 - sglang/CVE-2026-3059
 - sglang/CVE-2026-3060
@@ -17415,6 +17436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-lem-web-detect-mock
 - solarwinds-lem/solarwinds-lem-web-detect
+
+## solarwinds-observability-mock
+- solarwinds-orion/CVE-2026-28324
 
 ## solarwinds-orion-npm-mock
 - solarwinds-orion-npm/solarwinds-orion-npm-detect
@@ -18802,6 +18826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## viralator-mock
 - viralator/CVE-2001-0849
+
+## virtualizor-mock
+- virtualizor/CVE-2026-43641
 
 ## visa-acceptance-mock
 - wordpress-visa-acceptance-solutions/CVE-2026-3461
