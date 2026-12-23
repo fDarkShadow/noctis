@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
         if VARIANT == "slow":
             time.sleep(4)
         good = get("hash") == hashlib.md5(("ict" + action + kind + sid).encode()).hexdigest()
-        # A fixed release no longer accepts the forged checksum.
+        # Only the vulnerable release runs the injected sleep.
         m = re.search(r"WHERE SLEEP\((\d)\)", sid)
         if VULN and good and action == "delivery" and m:
             time.sleep(int(m.group(1)))
