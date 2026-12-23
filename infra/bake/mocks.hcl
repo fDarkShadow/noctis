@@ -402,6 +402,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "bold-reports-mock",
+    "bolo-mock",
     "boltwire-2651-mock",
     "bonita-bpm-detect-mock",
     "bonita-mock",
@@ -617,6 +618,7 @@ group "default" {
     "clipshare-ugroup-sqli-mock",
     "cloudera-manager-config-mock",
     "cloudflare-trace-mock",
+    "cloudpaste-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -764,6 +766,7 @@ group "default" {
     "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
+    "cyrus-sasl-srp-mock",
     "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
@@ -1885,6 +1888,7 @@ group "default" {
     "jvc-camera-mock",
     "kace-mock",
     "kajona-4742-mock",
+    "kalmia-mock",
     "kaltura-mock",
     "kaltura-mwembed-mock",
     "kanboard-default-credentials-mock",
@@ -8224,6 +8228,15 @@ target "bold-reports-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bolo-mock" {
+  name       = "bolo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bolo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bolo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "boltwire-2651-mock" {
   name       = "boltwire-2651-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10146,6 +10159,15 @@ target "cloudflare-trace-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cloudpaste-mock" {
+  name       = "cloudpaste-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudpaste-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudpaste-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cms-faethon-mock" {
   name       = "cms-faethon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11461,6 +11483,14 @@ target "cyrus-imsp-abook-overflow-mock" {
   context    = "../docker/cyrus-imsp-abook-overflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyrus-imsp-abook-overflow-mock:${variant}"]
+}
+
+target "cyrus-sasl-srp-mock" {
+  name       = "cyrus-sasl-srp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyrus-sasl-srp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyrus-sasl-srp-mock:${variant}"]
 }
 
 target "dabber-4393-mock" {
@@ -21472,6 +21502,15 @@ target "kajona-4742-mock" {
   context    = "../docker/kajona-4742-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kajona-4742-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kalmia-mock" {
+  name       = "kalmia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kalmia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kalmia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
