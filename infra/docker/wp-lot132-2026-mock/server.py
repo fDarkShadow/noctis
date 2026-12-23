@@ -3,7 +3,7 @@
 
 LOT132_PRODUCT: church | realpress | smepay | everest | appointments
 LOT132_MODE: vuln | patched
-LOT132_VARIANT: "" | version (probe endpoint absent) | asset (no readme) | other (unrelated catch-all server)
+LOT132_VARIANT: "" | list (Church Admin "sermons" list) | version (probe endpoint absent) | asset (no readme) | other (unrelated catch-all server)
 """
 import json
 import os
@@ -70,10 +70,12 @@ class Handler(BaseHTTPRequestHandler):
         elif PROBES and PRODUCT == "church" and route == "/wp/v2/pages":
             speaker = query.get("speaker", [""])[0]
             listing = "No sermons found"
-            # 22 columns, as in the sermon files table
-            if VULN and re.search(r'" UNION SELECT 1,CONCAT\(0x4E4F43544953,1337\*3\),3(,\d+){19} #$', speaker):
+            # podcast player: 22 columns; "sermons" list: joined with the series table, 28 columns
+            extra = 25 if VARIANT == "list" else 19
+            if VULN and re.search(r'" UNION SELECT 1,CONCAT\(0x4E4F43544953,1337\*3\),3(,\d+){%d} #$' % extra, speaker):
                 listing = "<h3>NOCTIS4011</h3>"
-            self._send(200, [{"content": {"rendered": f'<div class="church-admin-sermons">{listing}</div>'}}])
+            css = "church-admin-podcast-links-container" if VARIANT == "list" else "church-admin-sermons"
+            self._send(200, [{"content": {"rendered": f'<div class="{css}">{listing}</div>'}}])
         elif PROBES and PRODUCT == "realpress" and route == "/realpress/v1/properties":
             m = re.search(r"SLEEP\((\d)\)", query.get("author_id", [""])[0])
             if VULN and m:
