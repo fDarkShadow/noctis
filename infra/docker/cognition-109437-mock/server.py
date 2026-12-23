@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Mock for Cognition CVE-2026-109437: the FastAPI schema names the product and release.
-# COGNITION_MODE: vuln (0.12.0) | patched (0.13.0) | other (another FastAPI app, 0.12.0).
+# COGNITION_MODE: vuln (0.12.0) | patched (0.13.0) | other (an unrelated app also
+# titled "Cognition", FastAPI default version 0.1.0).
 import base64
 import json
 import os
@@ -32,9 +33,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         title, desc = "Cognition", "AI-powered coding assistant"
         if MODE == "other":
-            title, desc = "Inventory API", "Stock service"
-        version = "0.13.0" if MODE == "patched" else "0.12.0"
-        self._json(200, {"openapi": "3.1.0", "info": {"title": title, "description": desc, "version": version}, "paths": {}})
+            desc = "Stock service"
+        version = {"patched": "0.13.0", "other": "0.1.0"}.get(MODE, "0.12.0")
+        self._json(200, {"openapi": "3.1.0", "info": {"title": title, "description": desc, "version": version}, "paths": {"/sessions": {}}})
 
 
 if __name__ == "__main__":
