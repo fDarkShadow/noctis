@@ -9794,6 +9794,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2026-15748
 - wordpress-forminator/CVE-2026-5192
 - wordpress-forminator/CVE-2026-66583
+- wordpress-forminator/CVE-2026-92229
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
 - wordpress-frontend-admin/CVE-2026-66662
@@ -11397,6 +11398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interchange-detect-mock
 - interchange/interchange-detect
+
+## interchange-quickquestion-mock
+- interchange/CVE-2026-75031
 
 ## interchange-server-detect-mock
 - interchange/interchange-server-detect
@@ -17675,6 +17679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi
+
+## quarkus-path-bypass-mock
+- quarkus/CVE-2026-87743
 
 ## quentn-fontsmgr-jfb-mock
 - fonts-manager-custom-fonts/CVE-2026-1800
