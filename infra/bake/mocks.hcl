@@ -753,6 +753,7 @@ group "default" {
     "comfortable-mexican-sofa-default-credentials-mock",
     "comfortable-mexican-sofa-detect-mock",
     "comfyui-56671-mock",
+    "comfyui-manager-mock",
     "comfyui-mock",
     "comicshout-mock",
     "communigate-detect-mock",
@@ -853,6 +854,7 @@ group "default" {
     "cutenews-mock",
     "cutenews-search-path-xss-mock",
     "cve-2025-lot606-mock",
+    "cve-2025-lot610-mock",
     "cve-2026-lot165-mock",
     "cve-2026-lot231-mock",
     "cve-2026-lot232-mock",
@@ -908,6 +910,7 @@ group "default" {
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
+    "dashboard-builder-14615-mock",
     "databasus-mock",
     "databuff-mock",
     "datacycle-32820-mock",
@@ -1366,6 +1369,7 @@ group "default" {
     "firebird-4330-mock",
     "firefighter-mock",
     "firemon-immediate-insight-detect-mock",
+    "fireshare-bifrost-2026-mock",
     "firestats-xss-mock",
     "firstclass-http-detect-mock",
     "fishcart-mock",
@@ -1461,6 +1465,7 @@ group "default" {
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuxa-42922-mock",
+    "fuxa-67441-mock",
     "fuxa-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
@@ -1529,6 +1534,7 @@ group "default" {
     "glfusion-mock",
     "glpi-139990-mock",
     "glpi-26263-mock",
+    "glpi-66417-mock",
     "glpi-lfi-mock",
     "gmfeed-mock",
     "gnat-tgp-mock",
@@ -1613,6 +1619,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "hcl-domino-detect-mock",
+    "headlessx-redis-mock",
     "healthd-detect-mock",
     "helpcenterlive-mock",
     "helpdesk-knowledgebase-xss-mock",
@@ -1632,6 +1639,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hikvision-default-credentials-mock",
+    "hinemos-mock",
     "hippoo-mock",
     "hireflow-mock",
     "hirschmann-webui-detect-mock",
@@ -1795,6 +1803,7 @@ group "default" {
     "ident-service-mock",
     "idoit-lang-mock",
     "idurar-mock",
+    "ifm-filemanager-mock",
     "ifm-o3d-mock",
     "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
@@ -2245,6 +2254,7 @@ group "default" {
     "leaguemanager-mock",
     "leemons-mock",
     "lerobot-mock",
+    "letta-postgres-mock",
     "lexmark-fingerd-detect-mock",
     "lexmark-mock",
     "lexmark-mve-detect-mock",
@@ -2252,6 +2262,7 @@ group "default" {
     "lexmark-printer-detect-mock",
     "lexmark-snf-13771-mock",
     "lg-smart-ip-default-credentials-mock",
+    "librecrawl-mock",
     "librenms-mock",
     "libupnp-detect-mock",
     "libupnp-mock",
@@ -2351,8 +2362,10 @@ group "default" {
     "lot514-mock",
     "lot516-mock",
     "lot558-2026-mock",
+    "lot565-2026-mock",
     "lot570-mock",
     "lot581-2026-mock",
+    "lot582-2026-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -2468,6 +2481,7 @@ group "default" {
     "mattermost-detect-mock",
     "maxsite-70554-mock",
     "maxsite-87927-mock",
+    "maxun-mock",
     "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-epo-console-mock",
@@ -2478,6 +2492,8 @@ group "default" {
     "mcp-atlassian-mock",
     "mcp-gitlab-mock",
     "mcp-memory-service-mock",
+    "mcp-python-interpreter-mock",
+    "mcp-toolbox-115487-mock",
     "mcp-toolbox-93328-mock",
     "mcp-toolbox-mock",
     "mcshoutbox-mock",
@@ -2937,6 +2953,7 @@ group "default" {
     "ofbiz-82904-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
+    "ofbiz-store-mock",
     "ofbiz-views-2026-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
@@ -2980,6 +2997,7 @@ group "default" {
     "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
+    "openc3-68271-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
     "opencart-fckeditor-connector-mock",
@@ -3003,9 +3021,11 @@ group "default" {
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
+    "openequella-mock",
     "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "opengist-mock",
     "openimis-mock",
     "openinferno-oiblogs-mock",
     "openmage-custom-options-mock",
@@ -3024,6 +3044,7 @@ group "default" {
     "opennms-111235-mock",
     "opennms-89054-mock",
     "opennms-detect-mock",
+    "opennms-hawtio-mock",
     "opennms-mock",
     "openobserve-63645-mock",
     "openpdc-gep-mock",
@@ -3478,6 +3499,7 @@ group "default" {
     "portainer-mock",
     "portainer-noauth-mock",
     "portix-print-page-lfi-mock",
+    "portkey-gateway-mock",
     "posh-login-xss-mock",
     "posh-mock",
     "postgres-mock",
@@ -3562,6 +3584,7 @@ group "default" {
     "pygeoapi-stac-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
+    "qcadoo-mes-mock",
     "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
@@ -3645,6 +3668,7 @@ group "default" {
     "reddoxx-traversal-mock",
     "reddoxx-web-detect-mock",
     "redeight-cms-mock",
+    "redis-commander-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "redvector-136168-mock",
@@ -4078,6 +4102,7 @@ group "default" {
     "stoneware-4352-mock",
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
+    "storeengine-mock",
     "strapi-2026-mock",
     "streamit-plugin-mock",
     "streamit-theme-mock",
@@ -4393,6 +4418,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-console-mock",
     "twonky-mock",
+    "tycon-tpdin-mock",
     "typemill-71518-mock",
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
@@ -4439,6 +4465,7 @@ group "default" {
     "urcs-mock",
     "usc-e-shop-27539-mock",
     "user-registration-1779-mock",
+    "userpro-mock",
     "usvn-4719-mock",
     "uz801-mock",
     "v-webmail-mock",
@@ -4573,6 +4600,7 @@ group "default" {
     "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
+    "wd-mycloud-snmp-mock",
     "wd-mynet-5006-mock",
     "wd-sharespace-config-mock",
     "wd-sharespace-web-detect-mock",
@@ -4725,6 +4753,7 @@ group "default" {
     "woo-jtl-connector-mock",
     "woo-product-filter-mock",
     "woocommerce-blocks-mock",
+    "woosa-ai-14301-mock",
     "wordpress-0235-mock",
     "wordpress-0740-mock",
     "wordpress-11911-mock",
@@ -4760,6 +4789,7 @@ group "default" {
     "wordpress-2026-lot454-mock",
     "wordpress-2026-lot491-mock",
     "wordpress-2026-lot509-mock",
+    "wordpress-2026-lot589-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -4956,6 +4986,7 @@ group "default" {
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-tillkit-mock",
+    "wordpress-tinyhttp-lot588-2026-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-udraw-mock",
@@ -5164,6 +5195,7 @@ group "default" {
     "wp-team-vcard-mock",
     "wp-theme-method-mock",
     "wp-theme-tuner-mock",
+    "wp-time-capsule-mock",
     "wp-titan-6444-mock",
     "wp-tours-analyser-2026-mock",
     "wp-uncanny-toolkit-mock",
@@ -5279,6 +5311,7 @@ group "default" {
     "xweb-evo-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
+    "xwiki-promacros-mock",
     "xx-net-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -12110,6 +12143,15 @@ target "comfyui-56671-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "comfyui-manager-mock" {
+  name       = "comfyui-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfyui-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfyui-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "comfyui-mock" {
   name       = "comfyui-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13007,6 +13049,15 @@ target "cve-2025-lot606-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2025-lot610-mock" {
+  name       = "cve-2025-lot610-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2025-lot610-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2025-lot610-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve-2026-lot165-mock" {
   name       = "cve-2026-lot165-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13495,6 +13546,15 @@ target "dasblog-mock" {
   context    = "../docker/dasblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dashboard-builder-14615-mock" {
+  name       = "dashboard-builder-14615-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dashboard-builder-14615-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dashboard-builder-14615-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17589,6 +17649,15 @@ target "firemon-immediate-insight-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fireshare-bifrost-2026-mock" {
+  name       = "fireshare-bifrost-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fireshare-bifrost-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fireshare-bifrost-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "firestats-xss-mock" {
   name       = "firestats-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18435,6 +18504,15 @@ target "fuxa-42922-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fuxa-67441-mock" {
+  name       = "fuxa-67441-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuxa-67441-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuxa-67441-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fuxa-mock" {
   name       = "fuxa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19043,6 +19121,15 @@ target "glpi-26263-mock" {
   context    = "../docker/glpi-26263-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glpi-26263-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glpi-66417-mock" {
+  name       = "glpi-66417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-66417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-66417-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19798,6 +19885,14 @@ target "hcl-domino-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "headlessx-redis-mock" {
+  name       = "headlessx-redis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/headlessx-redis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/headlessx-redis-mock:${variant}"]
+}
+
 target "healthd-detect-mock" {
   name       = "healthd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19966,6 +20061,15 @@ target "hikvision-default-credentials-mock" {
   context    = "../docker/hikvision-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hinemos-mock" {
+  name       = "hinemos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hinemos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hinemos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21424,6 +21528,15 @@ target "idurar-mock" {
   context    = "../docker/idurar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idurar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ifm-filemanager-mock" {
+  name       = "ifm-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ifm-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ifm-filemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25440,6 +25553,14 @@ target "lerobot-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "letta-postgres-mock" {
+  name       = "letta-postgres-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/letta-postgres-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/letta-postgres-mock:${variant}"]
+}
+
 target "lexmark-fingerd-detect-mock" {
   name       = "lexmark-fingerd-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25498,6 +25619,15 @@ target "lg-smart-ip-default-credentials-mock" {
   context    = "../docker/lg-smart-ip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "librecrawl-mock" {
+  name       = "librecrawl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/librecrawl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/librecrawl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26385,6 +26515,15 @@ target "lot558-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot565-2026-mock" {
+  name       = "lot565-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot565-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot565-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot570-mock" {
   name       = "lot570-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26400,6 +26539,15 @@ target "lot581-2026-mock" {
   context    = "../docker/lot581-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot581-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lot582-2026-mock" {
+  name       = "lot582-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot582-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot582-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27437,6 +27585,15 @@ target "maxsite-87927-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "maxun-mock" {
+  name       = "maxun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maxun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maxun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "maygion-ipcamera-mock" {
   name       = "maygion-ipcamera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27524,6 +27681,24 @@ target "mcp-memory-service-mock" {
   context    = "../docker/mcp-memory-service-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-memory-service-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-python-interpreter-mock" {
+  name       = "mcp-python-interpreter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-python-interpreter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-python-interpreter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-toolbox-115487-mock" {
+  name       = "mcp-toolbox-115487-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-toolbox-115487-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-toolbox-115487-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31619,6 +31794,15 @@ target "ofbiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ofbiz-store-mock" {
+  name       = "ofbiz-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ofbiz-views-2026-mock" {
   name       = "ofbiz-views-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32005,6 +32189,15 @@ target "openbb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openc3-68271-mock" {
+  name       = "openc3-68271-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openc3-68271-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openc3-68271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-1621-mock" {
   name       = "opencart-1621-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32211,6 +32404,15 @@ target "openengine-website-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openequella-mock" {
+  name       = "openequella-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openequella-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openequella-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openfiler-phpinfo-mock" {
   name       = "openfiler-phpinfo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32235,6 +32437,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opengist-mock" {
+  name       = "opengist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opengist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opengist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32397,6 +32608,15 @@ target "opennms-detect-mock" {
   context    = "../docker/opennms-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennms-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennms-hawtio-mock" {
+  name       = "opennms-hawtio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-hawtio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-hawtio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36466,6 +36686,15 @@ target "portix-print-page-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "portkey-gateway-mock" {
+  name       = "portkey-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portkey-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portkey-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "posh-login-xss-mock" {
   name       = "posh-login-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37209,6 +37438,15 @@ target "qa-heatmap-analytics-27544-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qcadoo-mes-mock" {
+  name       = "qcadoo-mes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qcadoo-mes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qcadoo-mes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qexo-mock" {
   name       = "qexo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37944,6 +38182,15 @@ target "redeight-cms-mock" {
   context    = "../docker/redeight-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redeight-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redis-commander-mock" {
+  name       = "redis-commander-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redis-commander-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redis-commander-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -41808,6 +42055,15 @@ target "storecalc-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "storeengine-mock" {
+  name       = "storeengine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storeengine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storeengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "strapi-2026-mock" {
   name       = "strapi-2026-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44626,6 +44882,15 @@ target "twonky-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tycon-tpdin-mock" {
+  name       = "tycon-tpdin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tycon-tpdin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tycon-tpdin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typemill-71518-mock" {
   name       = "typemill-71518-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45035,6 +45300,15 @@ target "user-registration-1779-mock" {
   context    = "../docker/user-registration-1779-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/user-registration-1779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "userpro-mock" {
+  name       = "userpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/userpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/userpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46233,6 +46507,15 @@ target "wd-mycloud-mock" {
   context    = "../docker/wd-mycloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-snmp-mock" {
+  name       = "wd-mycloud-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-snmp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47600,6 +47883,15 @@ target "woocommerce-blocks-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "woosa-ai-14301-mock" {
+  name       = "woosa-ai-14301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woosa-ai-14301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woosa-ai-14301-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-0235-mock" {
   name       = "wordpress-0235-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47912,6 +48204,15 @@ target "wordpress-2026-lot509-mock" {
   context    = "../docker/wordpress-2026-lot509-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot509-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot589-mock" {
+  name       = "wordpress-2026-lot589-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot589-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot589-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -49676,6 +49977,15 @@ target "wordpress-tillkit-mock" {
   context    = "../docker/wordpress-tillkit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tillkit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-tinyhttp-lot588-2026-mock" {
+  name       = "wordpress-tinyhttp-lot588-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tinyhttp-lot588-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tinyhttp-lot588-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51551,6 +51861,15 @@ target "wp-theme-tuner-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-time-capsule-mock" {
+  name       = "wp-time-capsule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-time-capsule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-time-capsule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-titan-6444-mock" {
   name       = "wp-titan-6444-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -52578,6 +52897,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xwiki-promacros-mock" {
+  name       = "xwiki-promacros-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xwiki-promacros-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xwiki-promacros-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
