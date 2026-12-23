@@ -1542,6 +1542,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - windows-smtp/ms10-024-smtp-mx-parsing-and-reply-memory
 - xlight-ftp/CVE-2010-2695
 
+## barracuda-esg-116606-mock
+- barracuda-esg/CVE-2026-116606
+
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
 
@@ -2994,6 +2997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cs121-ups-mock
 - cs121-ups/cs121-ups-default-credentials
+
+## csghub-mock
+- csghub/CVE-2026-120426
 
 ## cslu-mock
 - cslu/CVE-2024-20439
@@ -4861,6 +4867,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fortimail/CVE-2026-126153
 - fortimail/CVE-2026-126155
 - fortimail/CVE-2026-126156
+- fortimail/CVE-2026-126157
+- fortimail/CVE-2026-126159
+- fortimail/CVE-2026-126160
+- fortimail/CVE-2026-126162
+- fortimail/CVE-2026-126163
 - fortimail/CVE-2026-126164
 
 ## fortimanager-mock
@@ -13155,6 +13166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lmdeploy-mock
 - lmdeploy/CVE-2026-119706
 
+## lmfdb-mock
+- lmfdb/CVE-2026-123198
+
 ## lmtp-detect-mock
 - general/lmtp-detect
 
@@ -15885,6 +15899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netwin-webnews-mock
 - netwin-webnews/CVE-2002-0290
 
+## network-ai-mock
+- network-ai/CVE-2026-120314
+
 ## network-query-tool-1964-mock
 - network-query-tool/CVE-2004-1964
 
@@ -16258,6 +16275,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
 
+## ofbiz-views-2026-mock
+- ofbiz/CVE-2026-73577
+- ofbiz/CVE-2026-73578
+- ofbiz/CVE-2026-81815
+
 ## officewatch-traversal-mock
 - officewatch/officewatch-directory-traversal
 
@@ -16370,6 +16392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openagents-workspace-mock
 - openagents-workspace/CVE-2026-108739
+
+## openam-123551-mock
+- forgerock-openam/CVE-2026-123551
 
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
@@ -16888,6 +16913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
+
+## otterdog-mock
+- otterdog/CVE-2026-123870
 
 ## ourwebftp-xss-mock
 - ourwebftp/ourwebftp-ftp-host-xss
@@ -23324,6 +23352,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
 
+## wp-moxa-lot560-mock
+- moxa-eds/CVE-2026-130493
+- wordpress-rtmedia/CVE-2026-128102
+
 ## wp-newfold-mock
 - wordpress-newfold/CVE-2026-80099
 
@@ -23571,6 +23603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpdirectorykit-2026-mock
 - wordpress-wpdirectorykit/CVE-2026-27538
 - wordpress-wpdirectorykit/CVE-2026-28001
+
+## wpdirectorykit-idfield-mock
+- wordpress-wp-directory-kit/CVE-2026-109197
 
 ## wpdm-61948-mock
 - wordpress-wpdm-premium-packages/CVE-2026-61948
