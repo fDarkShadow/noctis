@@ -12,7 +12,7 @@ PLUGINS = {
     "quick-adsense-reloaded": ("Quads Ads Manager for Google AdSense", "3.0.3", "3.0.4"),
     "gutenverse-companion": ("Gutenverse Companion", "2.5.0", "2.5.1"),
     "object-cache-4-everyone": ("Object Cache 4 everyone", "2.3.2", "2.3.3"),
-    "food-and-drink-menu": ("Five Star Restaurant Menu and Food Ordering", "2.5.2", "2.6.0"),
+    "food-and-drink-menu": ("Five Star Restaurant Menu and Food Ordering", "2.5.2", "2.5.3"),
 }
 SETTINGS = '{"site_logo":"","site_favicon":"","site_name":"Mock","site_desc":""}'
 
