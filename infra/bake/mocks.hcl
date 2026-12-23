@@ -544,6 +544,7 @@ group "default" {
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
+    "chromadb-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
@@ -9686,6 +9687,15 @@ target "chipmunk-pwngame-mock" {
   context    = "../docker/chipmunk-pwngame-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chromadb-mock" {
+  name       = "chromadb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chromadb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chromadb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
