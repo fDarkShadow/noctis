@@ -411,6 +411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alchemy-eye-mock
 - alchemy-eye/CVE-2001-0871
 
+## ale-mock
+- aruba-ale/CVE-2026-76708
+
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
@@ -4419,6 +4422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fab-manager/CVE-2026-146752
 
 ## fabric-composer-mock
+- aruba-fabric-composer/CVE-2026-73706
+- aruba-fabric-composer/CVE-2026-73711
+- aruba-fabric-composer/CVE-2026-73717
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
