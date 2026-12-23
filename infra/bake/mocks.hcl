@@ -871,6 +871,7 @@ group "default" {
     "dell-omnm-detection-mock",
     "dell-omsa-6272-mock",
     "dell-powerprotect-detect-mock",
+    "delta-dvp12se-mock",
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
     "demium-cms-lfi-mock",
@@ -1737,6 +1738,7 @@ group "default" {
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
+    "invoice-creator-mock",
     "invoiceplane-23491-mock",
     "ion-p-mock",
     "ioncube-wizard-mock",
@@ -2641,6 +2643,7 @@ group "default" {
     "nisd-mock",
     "niteserver-ftp-mock",
     "nitroshare-mock",
+    "nitter-mock",
     "nntp-detect-mock",
     "nntp-server-detect-mock",
     "nntp-starttls-detect-mock",
@@ -3272,6 +3275,7 @@ group "default" {
     "prodigy-commerce-mock",
     "product-table-search-sqli-mock",
     "production-ssm-mock",
+    "profilegrid-mock",
     "profilepress-66047-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
@@ -3366,6 +3370,7 @@ group "default" {
     "raritan-poweriq-detect-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
+    "raytha-mock",
     "rcblog-mock",
     "rclone-mock",
     "rconfig-mock",
@@ -12729,6 +12734,15 @@ target "dell-powerprotect-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "delta-dvp12se-mock" {
+  name       = "delta-dvp12se-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/delta-dvp12se-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/delta-dvp12se-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "delta-ups-daemon-exposed-mock" {
   name       = "delta-ups-daemon-exposed-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20462,6 +20476,15 @@ target "invohost-mock" {
   context    = "../docker/invohost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invohost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invoice-creator-mock" {
+  name       = "invoice-creator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invoice-creator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invoice-creator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28532,6 +28555,15 @@ target "nitroshare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nitter-mock" {
+  name       = "nitter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nitter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nitter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nntp-detect-mock" {
   name       = "nntp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34175,6 +34207,15 @@ target "production-ssm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "profilegrid-mock" {
+  name       = "profilegrid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/profilegrid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/profilegrid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "profilepress-66047-mock" {
   name       = "profilepress-66047-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35006,6 +35047,15 @@ target "raritan-poweriq-secret-token-mock" {
   context    = "../docker/raritan-poweriq-secret-token-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raytha-mock" {
+  name       = "raytha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raytha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raytha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
