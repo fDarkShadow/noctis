@@ -11856,7 +11856,7 @@
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
   "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
-  "flexnet-lmadmin/CVE-2026-19572.yaml": "a44ff4551b2d7b97de1e857c1f463dc92998421c3485ac428bc02e310239e827",
+  "flexnet-lmadmin/CVE-2026-19572.yaml": "bdd5f5aa2615371667f0c7664dfa3c216e562d723823b14dc68c4ecae22aadee",
   "joomla-simplemembership/CVE-2026-102782.yaml": "1261dab112034de9d980df4d9b962524c734fafe44e18dbe522097ffaf106830",
-  "lmcache/CVE-2026-107204.yaml": "b18ac1f75415e636e6adb30f82ca61267a064625ebf22f8eff85bb932fcac899"
+  "lmcache/CVE-2026-107204.yaml": "7b82cb653e1444499d13a24f05cb00d3ab3898fa70448ed57470ae47d8c238e0"
 }
