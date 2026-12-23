@@ -16336,6 +16336,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgain-download-mock
 - netgain/netgain-download-do-file-disclosure
 
+## netgain-inout-jettweb-mock
+- inout-realestate/CVE-2019-25479
+- jettweb-ilan/CVE-2019-25508
+- jettweb-rent-a-car/CVE-2019-25482
+- netgain/CVE-2019-25468
+
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 
