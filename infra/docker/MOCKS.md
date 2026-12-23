@@ -20765,6 +20765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webp-server-go-53779-mock
 - webp-server-go/CVE-2026-53779
 
+## webpack-dev-middleware-mock
+- webpack-dev-middleware/CVE-2026-76844
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
@@ -21456,6 +21459,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliate-pro/CVE-2026-32558
 - wordpress-tonda-core/CVE-2026-28152
 - wordpress-tonda/CVE-2026-28151
+- wordpress-wpcafe-pro/CVE-2026-66585
 - wordpress-wpcafe-pro/CVE-2026-66587
 
 ## wordpress-lot157-mock
@@ -21501,6 +21505,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-thrive-product-manager/CVE-2026-59535
 - wordpress-wp-fast-total-search/CVE-2026-12741
 - wordpress-xendit-payment/CVE-2026-66473
+
+## wordpress-lot433-mock
+- wordpress-digits/CVE-2026-28165
+- wordpress-freightco-theme/CVE-2026-66650
+- wordpress-jawn-theme/CVE-2026-66648
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
