@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # h2oGPT OpenAI-compatible files API mock (CVE-2026-65700).
 # H2OGPT_MODE: vuln (default API key EMPTY, token used as directory, Linux),
-# vuln_windows, patched (token with a path is rejected), auth (API key set),
+# vuln_old (builds before the reply named the file), vuln_windows, patched (token with a path is rejected), auth (API key set),
 # other (unrelated application).
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -48,6 +48,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, '{"detail":"Invalid token"}')
         if MODE == "vuln" and token == "/etc" and name == "passwd":
             return self._send(200, PASSWD, "application/octet-stream")
+        if MODE == "vuln_old":
+            if token == "/etc" and name == "passwd":
+                return self._send(200, PASSWD, "application/octet-stream")
+            return self._send(404, '{"detail":"File not found"}')
         if MODE == "vuln_windows" and token == "C:/Windows" and name == "win.ini":
             return self._send(200, WIN_INI, "application/octet-stream")
         return self._send(404, '{"detail":"retrieve_file_content: %s: File not found"}' % name)
