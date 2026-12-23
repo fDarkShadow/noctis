@@ -4417,8 +4417,10 @@ group "default" {
     "wordpress-twitter-feed-4825-mock",
     "wordpress-udraw-mock",
     "wordpress-videowall-xss-mock",
+    "wordpress-wcpa-pro-mock",
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
+    "wordpress-wp-job-portal-mock",
     "wordpress-wp-js-external-link-info-mock",
     "wordpress-wp-members-mock",
     "wordpress-wpc-product-options-mock",
@@ -44232,6 +44234,15 @@ target "wordpress-videowall-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-wcpa-pro-mock" {
+  name       = "wordpress-wcpa-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wcpa-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wcpa-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-whois-5194-mock" {
   name       = "wordpress-whois-5194-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44247,6 +44258,15 @@ target "wordpress-work-the-flow-mock" {
   context    = "../docker/wordpress-work-the-flow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-work-the-flow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-job-portal-mock" {
+  name       = "wordpress-wp-job-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-job-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-job-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

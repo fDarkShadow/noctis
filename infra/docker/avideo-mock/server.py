@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -84208, -84478, -86729,
--89250, -126542, -145028).
+-89250, -126542, -145028, -33513).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
@@ -10,6 +10,7 @@ AVIDEO_PROTECTED=none: no password-protected video. AVIDEO_PROMPT=always: every 
 AVIDEO_SOCIAL=none: no social login plugin is enabled on /view/user.php.
 AVIDEO_WPLOGIN=1: the LoginWordPress sign-in form is on /view/user.php (CVE-2026-145051).
 AVIDEO_VIDEOS=none: no public video.
+AVIDEO_LOCALE=echo: the locale API returns translations whatever language is asked (control).
 A request without User-Agent gets no WordPress form, as on a real server.
 """
 import itertools
@@ -71,6 +72,19 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, json.dumps({"error": True, "msg": "Invalid credentials", "response": result,
                                     "users_id": 0, "user_age": None, "session_id": None},
                                    separators=(",", ":")), "application/json")
+
+    def _locale(self, query):
+        # CVE-2026-33513: releases before 29.0 include locale/<language>.php as written.
+        language = parse_qs(query).get("language", [""])[0].lower()
+        obj = {"error": False, "message": "", "response": {"site config": "nastaveni"}, "msg": "",
+               "users_id": 0, "user_age": 0, "session_id": "s", "execution_time": None}
+        found = language.rsplit("/", 1)[-1] in ("cs", "es", "de")
+        if os.environ.get("AVIDEO_LOCALE") != "echo":
+            if not VULN and not re.fullmatch(r"[a-z0-9_]+", language):
+                obj.update(error=True, message="Invalid language code", response=[])
+            elif not found:
+                obj.update(error=True, message="This language does not exists", response=[])
+        self._send(200, json.dumps(obj, separators=(",", ":")), "application/json")
 
     def _categories(self, query):
         values = parse_qs(query).get("doNotShowCats[]", [])
@@ -148,6 +162,8 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/plugin/User_Location/regions.json.php":
             absent = os.environ.get("AVIDEO_REGIONS") == "absent"
             self._send(200, "false" if absent else "[]", "application/json")
+        elif url.path == "/plugin/API/get.json.php" and parse_qs(url.query).get("APIName") == ["locale"]:
+            self._locale(url.query)
         elif url.path == "/plugin/API/get.json.php":
             code = parse_qs(url.query).get("code", [""])[0]
             # The fixed release trims the value before looking for a file.
