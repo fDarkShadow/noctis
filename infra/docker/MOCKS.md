@@ -11791,6 +11791,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-omgf-pro/CVE-2026-61980
 - wordpress-wp-base-booking/CVE-2026-61962
 
+## lot166-2026-mock
+- avideo/CVE-2026-88876
+- joomla-sp-property/CVE-2026-78082
+- wordpress-acymailing/CVE-2026-77807
+- wordpress-direct-download-for-woocommerce/CVE-2026-15019
+- wordpress-netreviews/CVE-2026-81800
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
