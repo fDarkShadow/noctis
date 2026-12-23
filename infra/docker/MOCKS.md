@@ -711,6 +711,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
 
+## arubaos-snmp-mock
+- arubaos/CVE-2026-79853
+- arubaos/CVE-2026-79854
+- arubaos/CVE-2026-79855
+- arubaos/CVE-2026-79858
+- arubaos/CVE-2026-79887
+
 ## asaancart-mock
 - asaancart/asaancart-smarty-ajax
 
@@ -19824,6 +19831,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-partner/CVE-2026-89234
 - wordpress-wpcues-basic-quiz/CVE-2026-89214
 
+## wordpress-2026-lot203-mock
+- wordpress-aspl-product-quotation/CVE-2026-89287
+- wordpress-datalist-it/CVE-2026-89285
+- wordpress-loja-automatica/CVE-2026-89297
+- wordpress-post-voting-system/CVE-2026-89302
+- wordpress-wp-verify-api/CVE-2026-89299
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -20083,6 +20097,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-92820
 - wordpress-super-forms/CVE-2026-15896
 - wordpress-visitors-traffic-pro/CVE-2026-93367
+
+## wordpress-lot207-mock
+- wordpress-fast-courier/CVE-2026-89288
+- wordpress-file-upload-to-order/CVE-2026-107594
+- wordpress-form-maker/CVE-2026-95808
+- wordpress-printcart/CVE-2026-93388
+- wordpress-walletdoc/CVE-2026-103307
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
@@ -20565,6 +20586,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - woo-price-drop-alert/CVE-2026-87770
 - wp-shortcut-link/CVE-2026-87767
 - yo/CVE-2026-87963
+
+## wp-lot195-2026-mock
+- wordpress-booster/CVE-2026-42718
+- wordpress-everest-backup/CVE-2026-39802
+- wordpress-kidscare/CVE-2026-42704
+- wordpress-payever/CVE-2026-42716
+- wordpress-wp-file-download/CVE-2026-39799
 
 ## wp-lot199-mock
 - wordpress-ambient-theme/CVE-2026-66566
