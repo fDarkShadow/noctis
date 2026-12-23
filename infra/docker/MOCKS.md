@@ -1940,7 +1940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - canon/canon-printer-http-detect
 
 ## capgo-mock
+- capgo/CVE-2026-56214
 - capgo/CVE-2026-56238
+- capgo/CVE-2026-56253
 - capgo/CVE-2026-56323
 
 ## care-everywhere-gateway-mock
@@ -12658,6 +12660,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-base-booking/CVE-2026-39587
 - wordpress-wp-directory-kit/CVE-2026-39534
 
+## lot361-2026-mock
+- branda/CVE-2026-11551
+- joomla-sp-lms/CVE-2026-48909
+
 ## lot364-mock
 - cacti/CVE-2026-39938
 - invoice-creator/CVE-2026-12416
@@ -15196,6 +15202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nginxpulse-mock
 - nginxpulse/CVE-2026-129171
+
+## ni-grpc-device-mock
+- ni-grpc-device/CVE-2026-9142
 
 ## niagara-fox-detect-mock
 - niagara/niagara-fox-detect

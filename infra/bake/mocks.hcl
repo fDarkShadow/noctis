@@ -2181,6 +2181,7 @@ group "default" {
     "lot274-2026-mock",
     "lot339-2026-mock",
     "lot343-2026-mock",
+    "lot361-2026-mock",
     "lot364-mock",
     "lot365-mock",
     "lot379-2026-mock",
@@ -2641,6 +2642,7 @@ group "default" {
     "nginx-ui-mock",
     "nginx-ui-setup-mock",
     "nginxpulse-mock",
+    "ni-grpc-device-mock",
     "niagara-fox-detect-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
@@ -24433,6 +24435,15 @@ target "lot343-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lot361-2026-mock" {
+  name       = "lot361-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lot361-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lot361-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lot364-mock" {
   name       = "lot364-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28539,6 +28550,15 @@ target "nginxpulse-mock" {
   context    = "../docker/nginxpulse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nginxpulse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ni-grpc-device-mock" {
+  name       = "ni-grpc-device-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ni-grpc-device-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ni-grpc-device-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
