@@ -7320,5 +7320,9 @@
   "CVE-2019-25516": {"primary":[7.5],"secondary":[8.2]},
   "CVE-2019-25517": {"primary":[8.2],"secondary":[8.2]},
   "CVE-2019-25509": {"primary":[],"secondary":[8.2]},
-  "CVE-2019-25523": {"primary":[9.1],"secondary":[8.2]}
+  "CVE-2019-25523": {"primary":[9.1],"secondary":[8.2]},
+  "CVE-2019-25498": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25499": {"primary":[9.8],"secondary":[8.2]},
+  "CVE-2019-25500": {"primary":[],"secondary":[8.2]},
+  "CVE-2019-25506": {"primary":[9.8],"secondary":[8.2]}
 }
