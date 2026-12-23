@@ -5665,6 +5665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
+## hexpm-129514-mock
+- hexpm/CVE-2026-129514
+
 ## heyform-63429-mock
 - heyform/CVE-2026-63429
 
@@ -7773,6 +7776,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31675
 - dynamicweb/CVE-2026-2731
 - erlang-inets/CVE-2026-28808
+- eusurvey/CVE-2026-101871
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
 - flatpress/CVE-2020-35241
@@ -7823,6 +7827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-11767
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
+- hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
 - iobroker-lovelace/CVE-2026-130841
@@ -8693,6 +8698,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- pangolin/CVE-2026-136132
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
 - pharos-mosaic/CVE-2026-2417
@@ -9477,6 +9483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2021-29006
 - rconfig/CVE-2022-44384
 - redcap/CVE-2026-90817
+- redvector/CVE-2026-136168
 - rembg/CVE-2026-115924
 - reposilite/CVE-2026-149483
 - revive-adserver/CVE-2014-8793
@@ -18631,6 +18638,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redis-wannamine-mock
 - redis/redis-wannamine-compromise
+
+## redvector-136168-mock
+- redvector/CVE-2026-136168
 
 ## refbase-mock
 - refbase/CVE-2015-6007
