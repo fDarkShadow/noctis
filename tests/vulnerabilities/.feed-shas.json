@@ -1,4 +1,8 @@
 {
+  "adguard-home/CVE-2026-32136.yaml": "5da4c90f942c6dd32d0e2af27a5ebbcbd50f5829e0a77c165c486b402c16e5fa",
+  "runtipi/CVE-2026-31881.yaml": "08756efb6f3e11f24d0681a0819dc4dbf7a745eda8f9669def9f6433dd958485",
+  "wordpress-my-sticky-bar/CVE-2026-3657.yaml": "d87a4d1dad34a97eb7c2c9c173ffaf287c7f3aaaffb47d9b62036e0769708e7a",
+  "wordpress-simply-schedule-appointments/CVE-2026-3045.yaml": "2fb546f46d25ff8a5cab810cef700e67bc3f79e5bfa578004b406210db8e2301",
   "seppmail/CVE-2026-130637.yaml": "146cf6cd85a8aa1ae6e1fbd58fc92dcb5b8a8d2488211d5d0d4dc00350d67f80",
   "twenty/CVE-2026-137584.yaml": "58587d03a5c6a41bd40abfcb1dfd89f1b5c885fed84a98483a0c8812dfdbb0ff",
   "bazarr/CVE-2026-137585.yaml": "263a0b8045317070429025f7269754a7505fadf75a70dc7cd2be395c4e0ea8e7",

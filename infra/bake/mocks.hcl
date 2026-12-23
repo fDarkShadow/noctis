@@ -61,6 +61,7 @@ group "default" {
     "adcon-a840-detect-mock",
     "adcon-a840-telnet-mock",
     "adforest-mock",
+    "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
     "admentor-mock",
     "admidio-mock",
@@ -4408,6 +4409,7 @@ group "default" {
     "wowbb-mock",
     "wowza-engine-manager-web-detect-mock",
     "wowza-streaming-engine-detect-mock",
+    "wp-2026-lot300-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
@@ -5285,6 +5287,15 @@ target "adforest-mock" {
   context    = "../docker/adforest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adforest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adguard-h2c-mock" {
+  name       = "adguard-h2c-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adguard-h2c-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adguard-h2c-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44121,6 +44132,15 @@ target "wowza-streaming-engine-detect-mock" {
   context    = "../docker/wowza-streaming-engine-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wowza-streaming-engine-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-2026-lot300-mock" {
+  name       = "wp-2026-lot300-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-2026-lot300-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-2026-lot300-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
