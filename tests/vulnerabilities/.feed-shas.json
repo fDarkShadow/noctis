@@ -4105,6 +4105,10 @@
   "joomla/joomla-com-maplocator-sqli.yaml": "fd5ab469578746e334cf3dea390b779f1e28079b9257cf00db5b8dbc29ec487c",
   "joomla/joomla-com-memorix-sqli.yaml": "eafd65ec8f55c8487a91a51d7d3b51e915b384ef8f56311dcdcc7f7082e0fa37",
   "joomla/joomla-com-publisher-sql-injection.yaml": "a3aa7632b632dfa5f8bf7a556af68d17b82e372ae5b93a671a76e7e60d66fb17",
+  "cisco-fmc/CVE-2026-20079.yaml": "a5ffdf4ca6d60fd59de23da7b3d281c4ebd8a2e776aa2cce919539208fd85202",
+  "cisco-ise/CVE-2026-76460.yaml": "e91908597df402e345e92b6ff175f346e227a87609cd9c4fd4a805b647c30f64",
+  "nginx-ui/CVE-2026-27944.yaml": "ebed9e904b60cffcc016abeacb9ee0f7e9a4bc22272fea0307d6c71b4bd0c814",
+  "wordpress-restrict-content/CVE-2026-1321.yaml": "b95cf7ec7d116259382619d9b263f67cffc0d56731b42662a18f623595fbf9f5",
   "joomla/joomla-com-timereturns-sql-injection.yaml": "cdb0c7974815e898c4ed070ef12bfd163d14cf94a4601e6b3809914a18f0b994",
   "joomla/joomla-com-videogallery-itemid-sqli.yaml": "d2fb4df01053d1a1653be97184c9dc6f8588a3be32c572a535558fc7295b0aec",
   "joomla/joomla-com-xball-sqli.yaml": "456961a7ead5b3c4f500a6e29223eda3984bdc98128546ea55bcbc60182079ca",
@@ -12324,5 +12328,10 @@
   "zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml": "476b5f486cdfd1438f44b2eb0fc74e3123af2e37dec3f5c490f88c076ff0a86c",
   "zyxel/zyxel-nsa310-ftp-pass-injection.yaml": "e800317cd39c88e7c869e6a317b38fef99a0df2296a4d9850de1f2006654627a",
   "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3",
-  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143"
+  "zyxel/zyxel-router-http-detect.yaml": "f418f7a97d1d6210e0fedf115b3d0fc53f529f7900c742a6d5e05021ea872143",
+  "mcp-atlassian/CVE-2026-152979.yaml": "d77f5c4a3920d7374d716b3bf7e641d97c67bd4284b1ca108755c160504be505",
+  "orbit/CVE-2026-152634.yaml": "9d3ad39286c03eea447a912361f35487b166bd99d7d8a2213d4367886fc4dbcd",
+  "shiny/CVE-2026-123728.yaml": "21bafc45537cab51a595f2411a072e20ec140976394489c5db717d05fcd2708b",
+  "wp-steam-auth/CVE-2026-133427.yaml": "cda74c1840d0ccf6dd78c53c96ac0fbe971a9cc4c1a6bf8a3384ec0c31060c52",
+  "pandora-itsm/CVE-2026-75790.yaml": "b72ea89b844608f73173ea6283331923d262ea60bf6e97f273a390f8d7bdf274"
 }
