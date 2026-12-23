@@ -1855,6 +1855,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
+## brpc-auth-mock
+- apache-brpc/CVE-2026-48830
+
 ## bscw-mock
 - bscw/CVE-2014-2301
 
@@ -10501,6 +10504,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-social-media-icons/CVE-2023-5070
 - wordpress-ultimate-social-media-icons/CVE-2023-5602
 - wordpress-uncanny-automator/CVE-2026-15008
+- wordpress-uncanny-toolkit/CVE-2026-107127
 - wordpress-under-construction-page/CVE-2023-0831
 - wordpress-under-construction-page/CVE-2023-0832
 - wordpress-unyson/CVE-2022-2219
@@ -12744,6 +12748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
+
+## laravel-token-guard-mock
+- laravel/CVE-2026-114509
 
 ## lasernet-cms-sqli-mock
 - lasernet-cms/index-id-sqli
@@ -17866,6 +17873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
+## pulsar-manager-mock
+- pulsar-manager/CVE-2026-105944
+
 ## pulse-cms-mock
 - pulse-cms/CVE-2010-4330
 
@@ -20457,6 +20467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## truc-mock
 - truc/CVE-2010-1095
+
+## trudesk-mock
+- trudesk/CVE-2026-114397
 
 ## truebooker-14349-mock
 - wordpress-truebooker/CVE-2026-14349
