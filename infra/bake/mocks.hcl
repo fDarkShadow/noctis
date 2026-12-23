@@ -67,6 +67,7 @@ group "default" {
     "adguard-h2c-mock",
     "adh-web-server-variable-cgi-mock",
     "admentor-mock",
+    "admidio-82655-mock",
     "admidio-htaccess-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -2035,6 +2036,7 @@ group "default" {
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
     "keene-kspx-xss-mock",
+    "keep-backup-daily-75133-mock",
     "kemal-range-mock",
     "kener-mock",
     "kentico-10068-mock",
@@ -2420,6 +2422,7 @@ group "default" {
     "minibb-mock",
     "minicms-update-mock",
     "minio-mock",
+    "miniorange-78074-mock",
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
@@ -3640,6 +3643,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
     "shellshock-mock",
+    "shinobi-82448-mock",
     "shopplus-mock",
     "shopzilla-search-xss-mock",
     "shttp-detect-mock",
@@ -5633,6 +5637,15 @@ target "admentor-mock" {
   context    = "../docker/admentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admidio-82655-mock" {
+  name       = "admidio-82655-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admidio-82655-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admidio-82655-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23224,6 +23237,15 @@ target "keene-kspx-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "keep-backup-daily-75133-mock" {
+  name       = "keep-backup-daily-75133-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/keep-backup-daily-75133-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/keep-backup-daily-75133-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kemal-range-mock" {
   name       = "kemal-range-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26660,6 +26682,15 @@ target "minio-mock" {
   context    = "../docker/minio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniorange-78074-mock" {
+  name       = "miniorange-78074-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniorange-78074-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniorange-78074-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37545,6 +37576,15 @@ target "shellshock-mock" {
   context    = "../docker/shellshock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shellshock-mock:${variant}"]
+}
+
+target "shinobi-82448-mock" {
+  name       = "shinobi-82448-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shinobi-82448-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shinobi-82448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "shopplus-mock" {
