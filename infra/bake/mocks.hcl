@@ -1243,6 +1243,7 @@ group "default" {
     "fastcgi-echo-xss-mock",
     "fastchat-mock",
     "fastgpt-login-mock",
+    "fastify-http-proxy-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
@@ -2061,6 +2062,7 @@ group "default" {
     "koobi-cms-mock",
     "korgo-worm-mock",
     "koschtit-mock",
+    "kotaemon-mock",
     "krayin-mock",
     "kronos-telnet-mock",
     "ktransformers-sched-mock",
@@ -2798,6 +2800,7 @@ group "default" {
     "openemr-0991-mock",
     "openemr-2115-mock",
     "openemr-4453-mock",
+    "openemr-67610-mock",
     "openemr-67611-mock",
     "openemr-mock",
     "openengine-template-mock",
@@ -16106,6 +16109,15 @@ target "fastgpt-login-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fastify-http-proxy-mock" {
+  name       = "fastify-http-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastify-http-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastify-http-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "favicon-fingerprint-mock" {
   name       = "favicon-fingerprint-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23413,6 +23425,15 @@ target "koschtit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kotaemon-mock" {
+  name       = "kotaemon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kotaemon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kotaemon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "krayin-mock" {
   name       = "krayin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29989,6 +30010,15 @@ target "openemr-4453-mock" {
   context    = "../docker/openemr-4453-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-4453-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openemr-67610-mock" {
+  name       = "openemr-67610-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-67610-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-67610-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
