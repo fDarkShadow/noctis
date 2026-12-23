@@ -24705,6 +24705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zend-application-ini-mock
 - zend-framework/zend-application-ini-disclosure
 
+## zenith-tracker-mock
+- zenith-satellite-tracker/CVE-2025-56563
+
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
 
