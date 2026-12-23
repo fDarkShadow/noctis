@@ -2059,6 +2059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## charx-mock
 - phoenix-charx/CVE-2026-44098
 
+## charx-mqtt-mock
+- phoenix-contact-charx/CVE-2026-44090
+
 ## chatdev-mock
 - chatdev/CVE-2026-58166
 
@@ -2653,6 +2656,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comfyui-56671-mock
 - comfyui/CVE-2026-56671
 
+## comfyui-mock
+- comfyui/CVE-2026-68771
+- comfyui/CVE-2026-68771-rce
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -2987,6 +2994,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-manual-theme/CVE-2026-65500
 - wordpress-payu-india/CVE-2026-61954
 - wordpress-truebooker/CVE-2026-61951
+
+## cve-2026-lot409-mock
+- tobit-teamdavid/CVE-2026-54204
+- wordpress-simple-membership/CVE-2026-66712
+- wordpress-supsystic-pro/CVE-2026-17032
+- wordpress-truebooker/CVE-2026-14364
+- wordpress-truebooker/CVE-2026-14365
 
 ## cvs-pserver-mock
 - general/cvs-pserver
@@ -4366,6 +4380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fastgpt-login-mock
 - fastgpt/CVE-2026-40351
+
+## fastify-http-proxy-mock
+- fastify-http-proxy/CVE-2026-85124
 
 ## favicon-fingerprint-mock
 - general/favicon-fingerprint
@@ -6087,6 +6104,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-smh/CVE-2017-12544
 - hp-smh/CVE-2017-12545
 - hp-smh/hp-smh-6-2-multiple
+- hpe-edgeconnect-orchestrator/CVE-2026-63455
+- hpe-edgeconnect-orchestrator/CVE-2026-63456
 - interchange/response-splitting-version
 - jenkins/CVE-2012-0785
 - jenkins/CVE-2012-4438
@@ -6634,6 +6653,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
+- wordpress-popup-by-supsystic/CVE-2026-18322
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-100386
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
@@ -12279,6 +12299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koschtit-mock
 - koschtit/CVE-2009-1510
 
+## kotaemon-mock
+- kotaemon/CVE-2026-69098
+
 ## krayin-mock
 - krayin-crm/CVE-2026-41452
 
@@ -13078,6 +13101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mattermost-detect-mock
 - mattermost/mattermost-detect
+
+## maxsite-70554-mock
+- maxsite-cms/CVE-2026-70554
 
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
@@ -15753,6 +15779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-4453-mock
 - openemr/CVE-2015-4453
 
+## openemr-67610-mock
+- openemr/CVE-2026-67610
+
 ## openemr-67611-mock
 - openemr/CVE-2026-67611
 
@@ -16360,6 +16389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pccs-mysqladm-mock
 - pccs-mysqladm/CVE-2000-0707
+
+## pcp-pmproxy-mock
+- pcp/CVE-2026-16527
 
 ## pcworx-tcp-detect-mock
 - general/pcworx-tcp-detect
@@ -17305,6 +17337,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## profilegrid-mock
 - wordpress-profilegrid/CVE-2026-12073
+- wordpress-profilegrid/CVE-2026-12687
 
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
@@ -17683,6 +17716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## regresshion-mock
 - regresshion/CVE-2024-6387
+
+## remote-api-mock
+- wordpress-remote-api/CVE-2026-14602
 
 ## remotelyanywhere-mock
 - remotelyanywhere/remotelyanywhere-http-detection
@@ -21425,6 +21461,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-syncee-global-dropshipping/CVE-2026-54846
 - wordpress-trinity-backup/CVE-2026-54839
 
+## wordpress-lot393-mock
+- wordpress-byteflows-travel-booking/CVE-2026-59548
+- wordpress-post-my-cf7-form/CVE-2026-59534
+- wordpress-thrive-product-manager/CVE-2026-59535
+- wordpress-wp-fast-total-search/CVE-2026-12741
+- wordpress-xendit-payment/CVE-2026-66473
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
@@ -21478,6 +21521,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-payplug-mock
 - wordpress-payplug/CVE-2026-39751
+
+## wordpress-personal-qr-message-mock
+- wordpress-personal-qr-message/CVE-2026-16250
+- wordpress-personal-qr-message/CVE-2026-16250-rce
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
@@ -21662,6 +21709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
+
+## wordpress-woo-social-login-mock
+- wordpress-woo-social-login/CVE-2026-8457
 
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
