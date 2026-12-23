@@ -4247,6 +4247,7 @@ group "default" {
     "wedgeos-management-console-detect-mock",
     "wedgeos-ssgimages-mock",
     "wegia-login-mock",
+    "wekan-mock",
     "weknora-mock",
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
@@ -42744,6 +42745,15 @@ target "wegia-login-mock" {
   context    = "../docker/wegia-login-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wegia-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wekan-mock" {
+  name       = "wekan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wekan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wekan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
