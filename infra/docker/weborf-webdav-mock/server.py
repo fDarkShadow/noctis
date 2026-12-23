@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE != "vuln":
             return self._send(403, "Forbidden")
         dest = os.path.normpath("/srv/www" + self.headers.get("Destination", ""))
-        if self.headers.get("Overwrite") == "T" and dest == "/etc/passwd":
+        if self.headers.get("Overwrite") == "T" and dest == "/dev/null":
             return self._send(412, "Precondition Failed")
         self._send(403, "Forbidden")
 
