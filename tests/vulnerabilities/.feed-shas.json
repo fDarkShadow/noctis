@@ -10974,7 +10974,7 @@
   "wordpress-tz-weekly-radio-schedule/CVE-2026-87774.yaml": "ea95bfbe38f26d173c24e5e69b3de92572f977bf18e44efa65dae362c5bb7144",
   "wordpress-tz-weekly-radio-schedule/CVE-2026-87775.yaml": "76269534e9b06f399c238043f3deca1cad2a2acbd40f89d3027df2a2651e2102",
   "wordpress-udraw/CVE-2026-128853.yaml": "2b6339f16db569cd0cefb2c064111119ea0259f0546d8525e5bd4eb68ed0048e",
-  "wordpress-udraw/CVE-2026-128857-upload.yaml": "2ae6d3c5a2fef48bb36e19859de5eb3e659d3db60512bdbf165ce277c77031dd",
+  "wordpress-udraw/CVE-2026-128857-upload.yaml": "8684cb8f4d86788a06376dbcf10f457a971743d20e409081789d79e7b38839a5",
   "wordpress-udraw/CVE-2026-128857.yaml": "ea6566ef371dabff844a7b13f5583b7602588b1c211d77003583952c934bf779",
   "wordpress-uix-usercenter/CVE-2026-16259.yaml": "5d31ec45be4ba819a013a313551590f50c76040da9bf597b0547acc9bfbe5840",
   "wordpress-uk-cookie-consent/CVE-2018-10310.yaml": "df9eb5d6832729e305c3b3c3cf0430ea20a020b135210b1a75e95a3c71e0a4c9",
