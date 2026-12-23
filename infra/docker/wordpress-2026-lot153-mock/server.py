@@ -4,7 +4,7 @@
 LOT153_PRODUCT: restroutes | uix | icollect | addify
 LOT153_MODE:    vuln | patched
 LOT153_VARIANT: "" | catchall (same answer to every request) | changed (icollect: password changed)
-                | readme (addify: readme.txt only)
+                | readme (addify: readme.txt only) | nouser (uix: no user 1)
 LOT153_PREFIX:  WordPress sub-directory, e.g. /wordpress
 """
 import os
@@ -54,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT == "uix" and path == "/wp-admin/admin-ajax.php" and parse_qs(body).get("action") == ["updateuser_action"]:
             # patched: a per-site key, so the built-in one no longer verifies
             if VULN and self.headers.get("Authorization") == FORGED:
+                if VARIANT == "nouser":
+                    return self._send(200, '{"error":"Unauthorized","code":401}')
                 return self._send(403, "-1", "text/html")
             return self._send(200, '{"error":"Signature verification failed","code":400}')
         if PRODUCT == "icollect" and path == "/" and query.get("publicType") == "version" and body:
@@ -66,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
             version = "2.2.3" if VULN else "2.2.4"
             if path == base + "changelog.txt" and VARIANT != "readme":
                 return self._send(200, "*** Custom User Registration Fields Changelog ***\n\n"
-                                  "2026-01-10 - version 2.1.2\n* Fix.\n\n2026-08-20 - version %s\n* Fix.\n" % version, "text/plain")
+                                  "2026-01-10 - version 2.1.2\n* Compatible with WooCommerce version 9.3.3\n\n2026-08-20 - version %s\n* Fix.\n" % version, "text/plain")
             if path == base + "readme.txt" and VARIANT == "readme":
                 return self._send(200, "=== Custom User Registration Fields ===\nStable tag: %s\n" % version, "text/plain")
         self._send(404, "Not found", "text/plain")
