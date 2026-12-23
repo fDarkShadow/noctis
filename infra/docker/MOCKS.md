@@ -3014,6 +3014,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-truebooker/CVE-2026-14364
 - wordpress-truebooker/CVE-2026-14365
 
+## cve-2026-lot421-mock
+- emlog/CVE-2026-73849
+- prospero-flow-crm/CVE-2026-19871
+- wordpress-maxupload/CVE-2026-15965
+- wordpress-maxupload/CVE-2026-15965-upload
+- wordpress-truebooker/CVE-2026-16142
+- wordpress-user-session-synchronizer/CVE-2026-15341
+
 ## cvs-pserver-mock
 - general/cvs-pserver
 
