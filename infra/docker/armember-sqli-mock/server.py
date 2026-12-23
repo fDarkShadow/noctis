@@ -25,11 +25,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         # nodir: vulnerable version without a public member directory. lite: the free plugin only.
-        if self.path == "/wp-content/plugins/armember/readme.txt" and MODE != "lite":
+        if self.path == "/wp-content/plugins/armember/readme.txt" and MODE not in ("lite", "assets", "coreassets"):
             version = "7.3.2" if MODE == "patched" else "7.3.1"
             self._send(200, "=== ARMember - Membership Plugin ===\nStable tag: %s\n" % version, "text/plain")
+        elif self.path == "/" and MODE in ("assets", "coreassets"):
+            version = "7.3.1" if MODE == "assets" else "7.0.2"
+            self._send(200, '<meta name="generator" content="WordPress 7.0.2" />'
+                       '<link href="/wp-content/plugins/armember/css/arm_front.css?ver=%s">' % version)
         elif self.path.startswith("/?rest_route=/wp/v2/pages"):
-            content = "" if MODE == "nodir" else self.FORM
+            content = "" if MODE in ("nodir", "assets", "coreassets") else self.FORM
             self._send(200, '[{"content":{"rendered":"%s"}}]' % content, "application/json")
         else:
             self._send(404, "Not found")
