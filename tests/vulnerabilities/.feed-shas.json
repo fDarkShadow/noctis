@@ -12421,7 +12421,7 @@
   "wordpress-the-events-calendar/CVE-2023-6203.yaml": "5df3e7115e2cab10037a24b964f3eb5669d224bace1800660a333594de84896d",
   "wordpress-the-events-calendar/CVE-2026-78006.yaml": "51c782d23fdd3f618347f02bd7d698a55702bd6dc20b7a66c3fff877fdae6998",
   "wordpress-the-events-calendar/CVE-2026-78265.yaml": "a22612b226de29155edb54ed8d774aa6e222081ce260713dd5948bb0ce019ab8",
-  "wordpress-thecartpress/CVE-2021-47932.yaml": "36d1fc2ba92606ff08ac3b0bb5c2e24c2b6049d29dd1676ecb560a07918068bc",
+  "wordpress-thecartpress/CVE-2021-47932.yaml": "ae190e9a4c72e5967fe69fd427fc035e8ec400be5dc8ee28df5f3357171628ca",
   "wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion.yaml": "a85d6fdc23c16b1314bf9de94c7146d38b9bb843274aff14497ea64100791797",
   "wordpress-thecartpress/thecartpress-tcp-post-ids-xss.yaml": "674ebf558eb135dac8a9cb4fc61b001db7cb95743ab43c58ec77b651715aa077",
   "wordpress-thegem/CVE-2026-66609.yaml": "377aa85630e1367ea329209b18aa57289cacd9fac55bb3ac42a9de247cae053b",
