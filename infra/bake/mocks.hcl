@@ -3108,6 +3108,7 @@ group "default" {
     "pages-pro-mock",
     "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
+    "paisa-mock",
     "palmr-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
@@ -3130,6 +3131,7 @@ group "default" {
     "parasite-mothership-mock",
     "parse-server-30941-mock",
     "parse-server-30947-mock",
+    "parse-server-schema-mock",
     "parsp-phpinfo-mock",
     "participants-59525-mock",
     "particle-wiki-mock",
@@ -3440,6 +3442,7 @@ group "default" {
     "praisonai-call-mock",
     "praisonai-jobs-mock",
     "praisonai-mock",
+    "praisonai-recipe-mock",
     "praisonai-ts-mcp-mock",
     "prefect-mock",
     "premmerce-wishlist-mock",
@@ -5015,6 +5018,7 @@ group "default" {
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
     "wp-predictive-search-mock",
+    "wp-prime-mover-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-realty-xss-mock",
@@ -33044,6 +33048,15 @@ target "paid-memberships-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "paisa-mock" {
+  name       = "paisa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paisa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paisa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "palmr-mock" {
   name       = "palmr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33238,6 +33251,15 @@ target "parse-server-30947-mock" {
   context    = "../docker/parse-server-30947-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/parse-server-30947-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "parse-server-schema-mock" {
+  name       = "parse-server-schema-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parse-server-schema-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parse-server-schema-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36009,6 +36031,15 @@ target "praisonai-mock" {
   context    = "../docker/praisonai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/praisonai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "praisonai-recipe-mock" {
+  name       = "praisonai-recipe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-recipe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-recipe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50101,6 +50132,15 @@ target "wp-predictive-search-mock" {
   context    = "../docker/wp-predictive-search-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-predictive-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-prime-mover-mock" {
+  name       = "wp-prime-mover-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-prime-mover-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-prime-mover-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

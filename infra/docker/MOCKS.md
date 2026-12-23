@@ -16894,6 +16894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
+## paisa-mock
+- paisa/CVE-2026-116067
+
 ## palmr-mock
 - palmr/CVE-2026-147847
 
@@ -16960,6 +16963,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## parse-server-30947-mock
 - parse-server/CVE-2026-30947
+
+## parse-server-schema-mock
+- parse-server/CVE-2026-116165
 
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
@@ -17911,6 +17917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## praisonai-mock
 - praisonai/CVE-2026-140348
+
+## praisonai-recipe-mock
+- praisonai/CVE-2026-56836
 
 ## praisonai-ts-mcp-mock
 - praisonai/CVE-2026-57139
@@ -23212,6 +23221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-predictive-search-mock
 - wordpress-predictive-search/wordpress-predictive-search-rs-xss
+
+## wp-prime-mover-mock
+- wordpress-prime-mover/CVE-2026-115806
 
 ## wp-property-uploadify-upload-mock
 - wordpress/wp-property-uploadify-php-upload
