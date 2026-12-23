@@ -12361,6 +12361,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## langflow-9103-mock
 - langflow/CVE-2026-9103
 
+## langflow-9198-mock
+- langflow/CVE-2026-8505
+- langflow/CVE-2026-9198
+- langflow/CVE-2026-9202
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 - langflow/CVE-2026-21445
@@ -15690,6 +15695,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
+
+## open-event-server-mock
+- open-event-server/CVE-2026-63101
+- open-event-server/CVE-2026-63101-export-probe
 
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
@@ -21781,6 +21790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
+
+## wp-aimogen-pro-mock
+- wordpress-aimogen-pro/CVE-2026-15982
 
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835

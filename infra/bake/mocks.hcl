@@ -2085,6 +2085,7 @@ group "default" {
     "langflow-10561-mock",
     "langflow-12940-mock",
     "langflow-9103-mock",
+    "langflow-9198-mock",
     "langflow-mock",
     "language-system-34108-mock",
     "lanproxy-mock",
@@ -2777,6 +2778,7 @@ group "default" {
     "opac-kpwinsql-zaznam-mock",
     "opcua-detect-mock",
     "open-audit-list-xss-mock",
+    "open-event-server-mock",
     "open-ftpd-mock",
     "open-realty-mock",
     "open-web-analytics-mock",
@@ -4656,6 +4658,7 @@ group "default" {
     "wp-2026-lot381-mock",
     "wp-2click-xing-url-xss-mock",
     "wp-adrotate-mock",
+    "wp-aimogen-pro-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
     "wp-amerisale-re-edit-xss-mock",
@@ -23641,6 +23644,15 @@ target "langflow-9103-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "langflow-9198-mock" {
+  name       = "langflow-9198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/langflow-9198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/langflow-9198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "langflow-mock" {
   name       = "langflow-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29813,6 +29825,15 @@ target "open-audit-list-xss-mock" {
   context    = "../docker/open-audit-list-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-audit-list-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-event-server-mock" {
+  name       = "open-event-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-event-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-event-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46616,6 +46637,15 @@ target "wp-adrotate-mock" {
   context    = "../docker/wp-adrotate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adrotate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-aimogen-pro-mock" {
+  name       = "wp-aimogen-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-aimogen-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-aimogen-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
