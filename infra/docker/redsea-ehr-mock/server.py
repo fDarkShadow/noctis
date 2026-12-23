@@ -6,6 +6,7 @@ REDSEA_MODE:
   patched  uploads need a session
   static   stores the upload and serves its source
   other    accepts uploads but is not Redsea (the feed must not upload)
+  catchall every page carries the Redsea favicon link (the feed must not upload)
 """
 import os
 import re
@@ -36,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
     files = {}
 
     def do_GET(self):
-        if self.path == "/RedseaPlatform/" and MODE != "other":
+        if (self.path == "/RedseaPlatform/" and MODE != "other") or MODE == "catchall":
             self._send(200, '<html><link rel="icon" href="/RedseaPlatform/skins/images/favicon.ico"></html>')
         elif self.path.startswith("/RedseaPlatform/uploadfile/") and self.path[16:] in self.files:
             key = self.path[16:]

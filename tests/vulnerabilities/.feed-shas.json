@@ -1,9 +1,9 @@
 {
-  "redsea-ehr/CVE-2024-14037.yaml": "65825e021749d7fd7048285b63fabe8ea6f2f4162c5b5b6c8bf6581729a72438",
-  "hongjing-ehr/CVE-2024-58374.yaml": "d0511ff30522a89ceac8df6144113cd410998ccdc3a79a0349614e13bb337441",
+  "redsea-ehr/CVE-2024-14037.yaml": "d2940aed7aff00fcbfaa96641114fdfeb1e15560aa2fc7a8e41d0d4ef1652b5b",
+  "hongjing-ehr/CVE-2024-58374.yaml": "f9004bcc95a641a98f5c600667ee45d156301220e787b982312719851848860e",
   "yonyou-u8-crm/CVE-2024-58385.yaml": "0394cd56069a49cf7e5d26cdd48ab6d5a935856e560f87475ca806590ca9212e",
   "inspur-hcm-cloud/CVE-2024-58387.yaml": "a85eb0458dbf8d0162c765608eeb15706ec4955fd6ca3f791bfe56bb50e75d0f",
-  "readymade-unilevel-mlm/CVE-2024-58393.yaml": "38368628a0cf169ab8dcde912f469ffdbfa64e00855a2be4da4a626e480601f3",
+  "readymade-unilevel-mlm/CVE-2024-58393.yaml": "4557c740f9a3fad5c168ba50458416b1d7a2c57002193c5f4a477385eed1dfcb",
   "wordpress-restrict-content/CVE-2025-14844.yaml": "c996ee266c6de7c5cf0961e796737e4a96aa823a1ee0585a7ef43d2dcd610522",
   "wordpress-academy/CVE-2025-15521.yaml": "3fbcb3d20ae64ce1a561400a76138e32c74a2fd2f99ec1b84d2191e5a0ca1b8b",
   "wordpress-acf-extended/CVE-2025-14533.yaml": "775f09c9a2eab62f47cca3937736448bf4875811c52470c12da2b6f4a9d03f91",
