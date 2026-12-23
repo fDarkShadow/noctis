@@ -9927,6 +9927,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-autoptimize/CVE-2022-2635
 - wordpress-autoptimize/CVE-2022-4057
 - wordpress-autoptimize/CVE-2023-2113
+- wordpress-auxin-elements/CVE-2026-89095
 - wordpress-awp-classifieds/CVE-2026-59550
 - wordpress-back-button-widget/CVE-2023-51399
 - wordpress-backstage/CVE-2026-9842
@@ -22887,6 +22888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-frontend-file-manager/CVE-2026-1280
 - wordpress-vidshop/CVE-2026-0702
 
+## wordpress-vidshop-products-mock
+- wordpress-vidshop/CVE-2026-130055
+
 ## wordpress-wcpa-pro-mock
 - wordpress-woo-custom-product-addons-pro/CVE-2026-4001
 
@@ -22922,6 +22926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wpforo-5097-mock
 - wordpress-wpforo/CVE-2026-5097
+
+## wordpress-wpguppy-mock
+- wordpress-wpguppy/CVE-2026-107654
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363

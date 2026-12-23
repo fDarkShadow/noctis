@@ -4919,6 +4919,7 @@ group "default" {
     "wordpress-udraw-mock",
     "wordpress-videowall-xss-mock",
     "wordpress-vidshop-filemanager-mock",
+    "wordpress-vidshop-products-mock",
     "wordpress-wcpa-pro-mock",
     "wordpress-whois-5194-mock",
     "wordpress-woo-social-login-mock",
@@ -4931,6 +4932,7 @@ group "default" {
     "wordpress-wpformify-mock",
     "wordpress-wpforo-119155-mock",
     "wordpress-wpforo-5097-mock",
+    "wordpress-wpguppy-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
@@ -49300,6 +49302,15 @@ target "wordpress-vidshop-filemanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-vidshop-products-mock" {
+  name       = "wordpress-vidshop-products-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-vidshop-products-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-vidshop-products-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-wcpa-pro-mock" {
   name       = "wordpress-wcpa-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49405,6 +49416,15 @@ target "wordpress-wpforo-5097-mock" {
   context    = "../docker/wordpress-wpforo-5097-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpforo-5097-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpguppy-mock" {
+  name       = "wordpress-wpguppy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpguppy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpguppy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
