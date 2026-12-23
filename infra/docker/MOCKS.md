@@ -4540,7 +4540,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-73711
 - aruba-fabric-composer/CVE-2026-73717
 - aruba-fabric-composer/CVE-2026-95731
+- aruba-fabric-composer/CVE-2026-95735
+- aruba-fabric-composer/CVE-2026-95738
+- aruba-fabric-composer/CVE-2026-95749
 - aruba-fabric-composer/CVE-2026-95750
+- aruba-fabric-composer/CVE-2026-95751
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-145514
