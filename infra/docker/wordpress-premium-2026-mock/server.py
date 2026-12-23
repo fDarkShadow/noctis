@@ -57,7 +57,7 @@ def files():
             name = "Another Plugin"
             return {base + "readme.txt": "=== %s ===\nStable tag: %s\n" % (name, VERSION)}
         if VARIANT == "libs":
-            return {"/": '<script src="%sassets/vendor/swiper/swiper.min.js?ver=1.0.0"></script>' % base}
+            return {"/": '<script src="%sassets/vendor/swiper/swiper.min.js?ver=%s"></script>' % (base, VERSION)}
         page = '<html><script src="%s%s?ver=%s"></script></html>' % (base, asset, VERSION)
         if VARIANT == "assets":
             return {"/": page}
