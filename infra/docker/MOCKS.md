@@ -795,6 +795,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arubaos-snmp-mock
 - arista-eos/CVE-2026-73456
+- aruba-aos-s/CVE-2026-76742
+- aruba-aos-s/CVE-2026-76743
 - arubaos-cx/CVE-2026-73749
 - arubaos-cx/CVE-2026-73778
 - arubaos/CVE-2026-79844
@@ -2967,6 +2969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ctrlpanel-34234-mock
 - ctrlpanel/CVE-2026-34234
 
+## cua-computer-server-mock
+- cua-computer-server/CVE-2026-86121
+
 ## cubecart-3152-mock
 - cubecart/CVE-2005-3152
 
@@ -3095,6 +3100,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - multicluster-engine/CVE-2026-66794
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
+
+## cve2026-lot468-mock
+- chartbrew/CVE-2026-65980
+- mailu/CVE-2026-85751
+- wordpress-botiga-pro/CVE-2026-86591
+- wordpress-meta-box-aio/CVE-2026-13355
+- wordpress-woocommerce-products-filter/CVE-2026-92969
 
 ## cvs-pserver-mock
 - general/cvs-pserver
@@ -3757,6 +3769,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docmgr-history-mock
 - docmgr/docmgr-history-xss
+
+## docsgpt-mock
+- docsgpt/CVE-2026-31020
+- docsgpt/docsgpt-prompt-template-rce
 
 ## docuform-mercury-fstate-mock
 - docuform-mercury/docuform-mercury-f-state-xss
@@ -4467,6 +4483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-73706
 - aruba-fabric-composer/CVE-2026-73711
 - aruba-fabric-composer/CVE-2026-73717
+- aruba-fabric-composer/CVE-2026-95731
 - aruba-fabric-composer/CVE-2026-95750
 
 ## fabrik-472-mock
@@ -9866,6 +9883,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-file-upload/CVE-2026-17044
 - wordpress-fileorganizer/CVE-2023-3664
 - wordpress-flatastic-theme/CVE-2026-66672
+- wordpress-fluent-affiliate/CVE-2026-39789
 - wordpress-fluent-smtp/CVE-2021-24528
 - wordpress-fluent-smtp/CVE-2023-0219
 - wordpress-foogallery/CVE-2023-29439
@@ -9943,6 +9961,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-118130
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
+- wordpress-groundhogg/CVE-2026-104385
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happyforms/CVE-2026-49768
 - wordpress-hash-form/CVE-2026-78292
@@ -10330,6 +10349,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simply-schedule-appointments/CVE-2026-92245
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
 - wordpress-siteleads/CVE-2026-78268
+- wordpress-sitemovr/CVE-2026-41563
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
 - wordpress-slide-anything/CVE-2022-1303
@@ -10721,6 +10741,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpvivid-backuprestore/CVE-2023-5120
 - wordpress-wpvivid-backuprestore/CVE-2023-5121
 - wordpress-wpvivid-backuprestore/CVE-2023-5576
+- wordpress-xserver-migrator/CVE-2026-102387
 - wordpress-yet-another-related-posts-plugin/CVE-2022-45374
 - wordpress-yet-another-related-posts-plugin/CVE-2023-0579
 - wordpress-yet-another-related-posts-plugin/CVE-2023-2433
@@ -11217,6 +11238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-isim-detect-mock
 - ibm-isim/ibm-security-identity-manager-detect
+
+## ibm-odm-mock
+- ibm-odm/CVE-2026-18658
 
 ## ibm-qradar-10025-mock
 - ibm-qradar/CVE-2026-10025
@@ -13492,6 +13516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## megafilemanager-cimages-traversal-mock
 - megafilemanager/megafilemanager-cimages-traversal
+
+## megaparse-mock
+- megaparse/CVE-2026-85691
 
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
@@ -19421,6 +19448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
 - sql-ledger/sql-ledger-2-8-34-sql-injection
+
+## sqlchat-mock
+- sqlchat/CVE-2026-86123
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
