@@ -1560,6 +1560,7 @@ group "default" {
     "hacker-defender-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
+    "haproxy-dpapi-mock",
     "harmonic-nsg-9000-detect-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
@@ -3463,6 +3464,7 @@ group "default" {
     "pygeoapi-stac-mock",
     "python-http-detect-mock",
     "qa-heatmap-analytics-27544-mock",
+    "qexo-mock",
     "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
@@ -19166,6 +19168,15 @@ target "ham3d-4302-mock" {
   context    = "../docker/ham3d-4302-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ham3d-4302-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "haproxy-dpapi-mock" {
+  name       = "haproxy-dpapi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/haproxy-dpapi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/haproxy-dpapi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36166,6 +36177,15 @@ target "qa-heatmap-analytics-27544-mock" {
   context    = "../docker/qa-heatmap-analytics-27544-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qa-heatmap-analytics-27544-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qexo-mock" {
+  name       = "qexo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qexo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qexo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
