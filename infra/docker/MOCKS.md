@@ -12008,6 +12008,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jvc-camera-mock
 - jvc/jvc-network-camera-default-credentials
 
+## jx-dating-lot350-mock
+- support-board/CVE-2026-27395
+- wordpress-cf7-active-campaign/CVE-2026-9691
+- wordpress-dating-theme/CVE-2026-22343
+- wordpress-jupiterx-core/CVE-2026-39490
+- wordpress-metform-pro/CVE-2026-24611
+
 ## kace-mock
 - kace/CVE-2025-32975
 

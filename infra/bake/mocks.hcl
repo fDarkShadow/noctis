@@ -1987,6 +1987,7 @@ group "default" {
     "justvisual-mock",
     "jv2-folder-gallery-mock",
     "jvc-camera-mock",
+    "jx-dating-lot350-mock",
     "kace-mock",
     "kafka-connect-admin-mock",
     "kajona-4742-mock",
@@ -22678,6 +22679,15 @@ target "jvc-camera-mock" {
   context    = "../docker/jvc-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jvc-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jx-dating-lot350-mock" {
+  name       = "jx-dating-lot350-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jx-dating-lot350-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jx-dating-lot350-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
