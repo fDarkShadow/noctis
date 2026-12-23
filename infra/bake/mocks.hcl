@@ -366,6 +366,7 @@ group "default" {
     "b3log-solo-mock",
     "ba-systems-mock",
     "babygekko-mock",
+    "backup-migration-mock",
     "backupbuddy-mock",
     "backuppc-index-xss-mock",
     "backupsheep-mock",
@@ -2035,6 +2036,7 @@ group "default" {
     "joomla-barter-sites-mock",
     "joomla-beatz-xss-mock",
     "joomla-bfquiz-mock",
+    "joomla-bookit-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-boss-controller-lfi-mock",
@@ -2154,6 +2156,7 @@ group "default" {
     "jrun-1510-mock",
     "jrun-1544-mock",
     "jrun-mock",
+    "js-support-ticket-sqli-mock",
     "jserv-jsp-xss-mock",
     "jshop-2084-mock",
     "jtl-shop-mock",
@@ -2184,6 +2187,7 @@ group "default" {
     "kayako-mock",
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
+    "kedacom-phoenix-mock",
     "keene-kspx-xss-mock",
     "keep-backup-daily-75133-mock",
     "kemal-range-mock",
@@ -4693,6 +4697,7 @@ group "default" {
     "webfileexplorer-mock",
     "webgrind-index-xss-mock",
     "webgrind-mock",
+    "webgrind-rce-mock",
     "webgui-search-xss-mock",
     "webid-4873-mock",
     "webid-converter-mock",
@@ -8750,6 +8755,15 @@ target "babygekko-mock" {
   context    = "../docker/babygekko-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/babygekko-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "backup-migration-mock" {
+  name       = "backup-migration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backup-migration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backup-migration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23668,6 +23682,15 @@ target "joomla-bfquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-bookit-mock" {
+  name       = "joomla-bookit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-bookit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-bookit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-bt-media-categories-sqli-mock" {
   name       = "joomla-bt-media-categories-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24737,6 +24760,15 @@ target "jrun-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "js-support-ticket-sqli-mock" {
+  name       = "js-support-ticket-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/js-support-ticket-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/js-support-ticket-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jserv-jsp-xss-mock" {
   name       = "jserv-jsp-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25001,6 +25033,15 @@ target "kbpublisher-52252-mock" {
   context    = "../docker/kbpublisher-52252-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kbpublisher-52252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kedacom-phoenix-mock" {
+  name       = "kedacom-phoenix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kedacom-phoenix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kedacom-phoenix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47414,6 +47455,15 @@ target "webgrind-mock" {
   context    = "../docker/webgrind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webgrind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webgrind-rce-mock" {
+  name       = "webgrind-rce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgrind-rce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgrind-rce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
