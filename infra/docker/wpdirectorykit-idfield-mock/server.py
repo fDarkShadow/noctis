@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/wp-content/plugins/wpdirectorykit/README.txt" and MODE != "other":
-            version = "1.6.1" if MODE == "patched" else "1.5.9"
+            version = "1.6.1" if MODE in ("patched", "echo") else "1.5.9"
             return self._send(200, "=== WP Directory Kit ===\nStable tag: %s\n" % version, "text/plain")
         self._page("")
 
