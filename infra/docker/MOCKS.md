@@ -11983,6 +11983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kimai-mock
 - kimai/CVE-2013-10033
 
+## kirki-mock
+- kirki/CVE-2026-8206
+
 ## kivicare-mock
 - kivicare/CVE-2026-2991
 
@@ -15466,6 +15469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openregistrecil/CVE-2010-1946
 - openmairie-openregistrecil/CVE-2010-1947
 
+## openmed-mock
+- openmed/CVE-2026-47117
+
 ## openmediavault-default-credentials-mock
 - openmediavault/openmediavault-default-credentials
 
@@ -16879,6 +16885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
+## prefect-mock
+- prefect/CVE-2026-3514
+
 ## premmerce-wishlist-mock
 - wordpress-premmerce-wishlist/CVE-2026-54849
 - wordpress-premmerce-wishlist/CVE-2026-97268
@@ -18102,6 +18111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siteengine-mock
 - siteengine/CVE-2010-4357
+
+## sitefinity-mock
+- sitefinity/CVE-2026-7198
 
 ## siteframe-search-xss-mock
 - siteframe/siteframe-search-xss
