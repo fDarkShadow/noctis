@@ -17187,6 +17187,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
 
+## qode-theme-style-mock
+- wordpress-chateau-theme/CVE-2026-40757
+- wordpress-eldon-theme/CVE-2026-40738
+- wordpress-manufaktur-solutions-theme/CVE-2026-40752
+- wordpress-shiftup-theme/CVE-2026-40733
+- wordpress-zoya-theme/CVE-2026-40756
+
 ## qotd-detect-mock
 - qotd/qotd-detect-tcp
 

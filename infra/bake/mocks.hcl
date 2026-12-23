@@ -3294,6 +3294,7 @@ group "default" {
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
+    "qode-theme-style-mock",
     "qotd-detect-mock",
     "qotd-udp-detect-mock",
     "quagga-vty-mock",
@@ -34320,6 +34321,15 @@ target "qnap-viostor-0143-mock" {
   context    = "../docker/qnap-viostor-0143-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-viostor-0143-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qode-theme-style-mock" {
+  name       = "qode-theme-style-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qode-theme-style-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qode-theme-style-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
