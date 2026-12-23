@@ -9,6 +9,8 @@ from mocklib import serve
 
 MODE = os.environ.get("WPL121_MODE", "patched")
 VULN = MODE == "vuln"
+# Front page without plugin assets: exercises the Type Hub readme.txt fallback.
+NO_ASSET = os.environ.get("WPL121_NO_ASSET") == "1"
 
 
 def readme(title, stable, changelog):
@@ -18,6 +20,7 @@ def readme(title, stable, changelog):
 # The fixed releases of WordPress File Upload and Facebook for WooCommerce ship a
 # Stable tag one release behind: only the changelog heading shows the fix.
 READMES = {
+    "typehub": readme("Type Hub", "2.0.6" if VULN else "2.0.7", "2.0.6" if VULN else "2.0.7"),
     "spider-analyser": readme("Spider Analyser - WordPress", "2.1.3" if VULN else "2.1.4", "2.1.3" if VULN else "2.1.4"),
     "wp-file-upload": readme("Iptanus File Upload", "5.1.7", "5.1.7" if VULN else "5.1.8"),
     "facebook-for-woocommerce": readme("Meta for WooCommerce", "3.7.4" if VULN else "3.7.5",
@@ -32,8 +35,9 @@ def home():
         tours = "3.1.3.1" if VULN else "3.1.3.5"
         hub = "2.0.6" if VULN else "2.0.7"
         cls += f" bridge-core-3.0 qode-tours-{tours} qode-theme-ver-30.0"
-        head += (f"<link rel='stylesheet' id='typehub-css' href='/wp-content/plugins/typehub/public/css/"
-                 f"typehub-public.css?ver={hub}' media='all' />")
+        if not NO_ASSET:
+            head += (f"<link rel='stylesheet' id='typehub-css' href='/wp-content/plugins/typehub/public/css/"
+                     f"typehub-public.css?ver={hub}' media='all' />")
     return f'<!DOCTYPE html><html><head>{head}</head><body class="{cls}">Mock site</body></html>'
 
 
