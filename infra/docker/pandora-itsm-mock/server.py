@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pandora ITSM version API (CVE-2026-75789).
+"""Pandora ITSM version API (CVE-2026-75789, 75790, 75788, 107109).
 
 ITSM_MODE: vuln (release 109), patched (release 111), other (a different product on include/api.php).
 """
