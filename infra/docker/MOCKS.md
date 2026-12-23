@@ -4742,6 +4742,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fusion-sbx/CVE-2005-1596
 
 ## fuxa-mock
+- fuxa/CVE-2026-13207
 - fuxa/CVE-2026-25752
 - fuxa/CVE-2026-25893
 - fuxa/CVE-2026-25894
@@ -10880,6 +10881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-db2-das-detect-mock
 - ibm-db2/ibm-db2-das-detect
 
+## ibm-db2-drda-mock
+- ibm-db2/CVE-2026-10109
+
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
@@ -11545,6 +11549,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jibble-web-server/jibble-web-server-1-0
 
 ## jimureport-mock
+- jimureport/CVE-2026-58375
 - jimureport/CVE-2026-75479
 
 ## jira-8442-mock
