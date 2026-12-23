@@ -820,6 +820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
+## autoagent-mock
+- autoagent/CVE-2026-86124
+
 ## autobangumi-mock
 - autobangumi/CVE-2026-58466
 
@@ -4018,6 +4021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
+
+## fiftyone-80426-mock
+- fiftyone/CVE-2026-80426
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -10419,6 +10425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ileys-sqli-mock
 - ileys-web-control/view-id-sqli
 
+## ilias-80428-mock
+- ilias/CVE-2026-80428
+
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
@@ -16809,6 +16818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## semantic-mediawiki-1212-mock
 - semantic-mediawiki/CVE-2012-1212
 
+## senaite-54569-mock
+- senaite/CVE-2026-54569
+
 ## sendcard-mock
 - sendcard/CVE-2005-2404
 
@@ -19608,6 +19620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
 
+## wordpress-formidable-charts-mock
+- wordpress-formidable-charts/CVE-2026-15990
+
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
 
@@ -19709,6 +19724,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
+
+## wordpress-music-store-welcart-mock
+- wordpress-music-store/CVE-2026-82304
+- wordpress-welcart/CVE-2026-19887
 
 ## wordpress-newsletter-subscription-xss-mock
 - wordpress/wordpress-newsletter-subscription-xss
@@ -20603,6 +20622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-servlet-login-mock
 - yealink/yealink-ip-phone-servlet-default-credentials
+
+## yeswiki-52770-mock
+- yeswiki/CVE-2026-52770
 
 ## yeswiki-mock
 - yeswiki/CVE-2026-46670
