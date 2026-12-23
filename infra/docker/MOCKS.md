@@ -869,6 +869,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-72748
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
+- avideo/CVE-2026-86729
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -2838,6 +2839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## deepofix-mock
 - deepofix/CVE-2013-6796
+
+## deepseek-harness-mock
+- deepseek-harness/CVE-2026-82533
 
 ## deepwiki-mock
 - deepwiki/CVE-2026-72567
