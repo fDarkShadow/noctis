@@ -2918,6 +2918,7 @@ group "default" {
     "openmeetings-services-detect-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
+    "opennms-89054-mock",
     "opennms-detect-mock",
     "opennms-mock",
     "openobserve-63645-mock",
@@ -4976,6 +4977,7 @@ group "default" {
     "wp-tours-analyser-2026-mock",
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
+    "wp-unlimited-elements-mock",
     "wp-upm-polls-mock",
     "wp-upsell-bump-mock",
     "wp-userpro-16562-mock",
@@ -31253,6 +31255,15 @@ target "opennetadmin-log-poison-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opennms-89054-mock" {
+  name       = "opennms-89054-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennms-89054-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennms-89054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opennms-detect-mock" {
   name       = "opennms-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49663,6 +49674,15 @@ target "wp-universal-post-manager-mock" {
   context    = "../docker/wp-universal-post-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-universal-post-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-unlimited-elements-mock" {
+  name       = "wp-unlimited-elements-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-unlimited-elements-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-unlimited-elements-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
