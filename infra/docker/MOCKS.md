@@ -13134,6 +13134,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
 
+## lot494-mock
+- lmcache/CVE-2026-107205
+- lmcache/CVE-2026-107206
+- movabletype/CVE-2026-103668
+- movabletype/CVE-2026-96408
+- sonicwall-sma1000/CVE-2026-102255
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
@@ -21726,6 +21733,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-fast-total-search/CVE-2026-84821
 - wordpress-zhbackup/CVE-2026-81804
 
+## wordpress-2026-lot509-mock
+- wordpress-bp-profile-search/CVE-2026-104995
+- wordpress-click-to-chat-for-whatsapp/CVE-2026-92097
+- wordpress-woocommerce-abandoned-cart-pro/CVE-2026-102251
+- wordpress-woocommerce-abandoned-cart-pro/CVE-2026-97668
+- wordpress-wp-site-age-gate/CVE-2026-104800
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -22371,6 +22385,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-tipsy-theme/CVE-2026-62052
 - wordpress-wine-house-theme/CVE-2026-62053
 - wordpress-yacht-rental-theme/CVE-2026-62054
+
+## wordpress-themes-poi-504-mock
+- wordpress-alliance-theme/CVE-2026-78529
+- wordpress-anesta-theme/CVE-2026-66567
+- wordpress-jacqueline-theme/CVE-2026-78531
+- wordpress-kicker-theme/CVE-2026-66569
+- wordpress-original-theme/CVE-2026-66568
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
