@@ -13878,6 +13878,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - netartmedia-vlog-system/CVE-2019-25641
 - zeeways-jobsite-cms/CVE-2019-25636
 
+## lot697-mock
+- nordex-n149/CVE-2018-25333
+- openbiz-cubi/CVE-2018-25209
+- wordpress-wp-google-drive/CVE-2018-25326
+- xataboost-cms/CVE-2018-25300
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
