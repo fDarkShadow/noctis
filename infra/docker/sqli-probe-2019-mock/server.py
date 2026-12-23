@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Shared mock for three SQL injection probes. SQLI_MODE: vuln (the injected SQL is evaluated),
-patched (value treated as data), slow (every page takes 5 s), echo (reflects the request),
+patched (value treated as data), slow (every page takes 5 s), stall (constant delay after the control), echo (reflects the request),
 absent (404). Endpoints: /ad/addclick.php (id), /modules/forums/forum-thread.php (thread_id),
 /profile_list (up_cast, s_mother, s_religion). SQLI_PREFIX moves them under a directory."""
 import os
@@ -37,6 +37,9 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path[len(PREFIX):]
         if MODE == "slow":
             time.sleep(5)
+        # fast first answer, then every delayed payload takes the same 6.5 s
+        if MODE == "stall" and "SLEEP(0)" not in " ".join(params.values()):
+            time.sleep(6.5)
         sleep = None
         if path == "/ad/addclick.php":
             sleep = re.fullmatch(r"\(SELECT -1 FROM \(SELECT SLEEP\((\d)\)\)x\)", params.get("id", ""))
