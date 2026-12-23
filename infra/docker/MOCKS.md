@@ -3125,6 +3125,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve-2026-lot529-mock
+- wordpress-geo-my-wp/CVE-2026-61992
+- wordpress-legal-stone-theme/CVE-2026-61997
+- wordpress-letruffe-theme/CVE-2026-61998
+- wordpress-meals-wheels-theme/CVE-2026-62002
+- wordpress-ozisti-theme/CVE-2026-54860
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
@@ -4688,6 +4695,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filerise-mock
 - filerise/CVE-2026-25231
 - filerise/CVE-2026-33072
+- filerise/CVE-2026-57489
+- filerise/CVE-2026-57492
 - filerise/CVE-2026-61843
 
 ## finderview-api-callback-xss-mock
@@ -4999,6 +5008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
+
+## fuxa-42922-mock
+- fuxa/CVE-2026-42922
 
 ## fuxa-mock
 - fuxa/CVE-2026-13207
@@ -9828,6 +9840,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bp-profile-search/CVE-2026-6436
 - wordpress-breeze/CVE-2022-29444
 - wordpress-breeze/CVE-2026-3844
+- wordpress-bricks-theme/CVE-2026-118803
+- wordpress-bricks-theme/CVE-2026-118804
 - wordpress-broken-link-checker/CVE-2015-5057
 - wordpress-broken-link-checker/CVE-2019-16521
 - wordpress-broken-link-checker/CVE-2022-2438
@@ -10305,6 +10319,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-photo-gallery/CVE-2022-4058
 - wordpress-photo-gallery/CVE-2023-1427
 - wordpress-picu/CVE-2026-104406
+- wordpress-pie-register-premium/CVE-2026-84999
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-pixelyoursite/CVE-2018-0578
@@ -15416,6 +15431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## n8n-mock
 - n8n/CVE-2025-68613
+- n8n/CVE-2026-110840
 - n8n/CVE-2026-21858
 - n8n/CVE-2026-25055
 
@@ -16221,6 +16237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openaev-24467-mock
 - openaev/CVE-2026-24467
+
+## openaev-lessons-mock
+- openaev/CVE-2026-71854
 
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
