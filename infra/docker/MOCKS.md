@@ -11564,6 +11564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kolibri-mock
 - kolibri/CVE-2010-5301
 
+## komodo-periphery-mock
+- komodo/CVE-2026-110631
+
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
@@ -16489,6 +16492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## radar-terminal-mock
+- radar/CVE-2026-82026
+
 ## radius-detect-mock
 - general/radius-detect
 
@@ -17246,6 +17252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simple-flash-video-xss-mock
 - wordpress-simple-flash-video/simple-flash-video-stats-action-xss
+
+## simple-form-ajax-mock
+- simple-form/CVE-2026-104748
 
 ## simple-form-mock
 - simple-form/simple-form-mail-relaying
@@ -19003,6 +19012,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vlc-9743-mock
 - vlc/CVE-2014-9743
+
+## vlife-jwt-mock
+- vlife/CVE-2026-110612
 
 ## vmax-web-viewer-mock
 - vmax-web-viewer/vmax-web-viewer-empty-admin-password

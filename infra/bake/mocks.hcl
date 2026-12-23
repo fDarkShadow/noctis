@@ -1909,6 +1909,7 @@ group "default" {
     "koha-mock",
     "koha-opac-xss-mock",
     "kolibri-mock",
+    "komodo-periphery-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
     "korgo-worm-mock",
@@ -3131,6 +3132,7 @@ group "default" {
     "rabbitmq-amqp-detect-mock",
     "rabbitmq-http-detect-mock",
     "rabbitwiki-title-xss-mock",
+    "radar-terminal-mock",
     "radius-detect-mock",
     "radmin-detect-mock",
     "raidenftpd-get-traversal-mock",
@@ -3372,6 +3374,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-flash-video-xss-mock",
+    "simple-form-ajax-mock",
     "simple-form-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
@@ -3916,6 +3919,7 @@ group "default" {
     "vitec-flamingo-mock",
     "vivotek-mock",
     "vlc-9743-mock",
+    "vlife-jwt-mock",
     "vmax-web-viewer-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
@@ -21642,6 +21646,15 @@ target "kolibri-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "komodo-periphery-mock" {
+  name       = "komodo-periphery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/komodo-periphery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/komodo-periphery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "konica-ftp-utility-mock" {
   name       = "konica-ftp-utility-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32549,6 +32562,15 @@ target "rabbitwiki-title-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "radar-terminal-mock" {
+  name       = "radar-terminal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/radar-terminal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/radar-terminal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "radius-detect-mock" {
   name       = "radius-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -34686,6 +34708,15 @@ target "simple-flash-video-xss-mock" {
   context    = "../docker/simple-flash-video-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-flash-video-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-form-ajax-mock" {
+  name       = "simple-form-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-form-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-form-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -39548,6 +39579,15 @@ target "vlc-9743-mock" {
   context    = "../docker/vlc-9743-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vlife-jwt-mock" {
+  name       = "vlife-jwt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vlife-jwt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vlife-jwt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
