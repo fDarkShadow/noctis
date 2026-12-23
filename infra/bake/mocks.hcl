@@ -511,6 +511,7 @@ group "default" {
     "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
+    "camunda-setup-mock",
     "candid-mock",
     "canon-11692-mock",
     "canon-12111-mock",
@@ -925,6 +926,7 @@ group "default" {
     "dialup-admin-detect-mock",
     "didiwiki-mock",
     "dienstplan-predictable-password-mock",
+    "dify-remote-files-mock",
     "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
@@ -2745,6 +2747,7 @@ group "default" {
     "nortel-baystack-telnet-mock",
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
+    "northstar-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -4287,6 +4290,7 @@ group "default" {
     "vbulletin-vb-test-mock",
     "vbulletin-vbtube-xss-mock",
     "vbulletin-widget-mock",
+    "vcast-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
     "vcms-mock",
@@ -9708,6 +9712,15 @@ target "campsite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "camunda-setup-mock" {
+  name       = "camunda-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/camunda-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/camunda-setup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "candid-mock" {
   name       = "candid-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13408,6 +13421,15 @@ target "dienstplan-predictable-password-mock" {
   context    = "../docker/dienstplan-predictable-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dienstplan-predictable-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dify-remote-files-mock" {
+  name       = "dify-remote-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dify-remote-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dify-remote-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29663,6 +29685,15 @@ target "nortel-webadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "northstar-mock" {
+  name       = "northstar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/northstar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/northstar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43434,6 +43465,15 @@ target "vbulletin-widget-mock" {
   context    = "../docker/vbulletin-widget-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-widget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vcast-mock" {
+  name       = "vcast-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcast-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcast-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
