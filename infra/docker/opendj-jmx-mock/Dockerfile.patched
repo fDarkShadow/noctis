@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py lookup.hex newclient-vuln.hex newclient-patched.hex /app/
+ENV OPENDJ_MODE=patched
+EXPOSE 1689
+CMD ["python3", "/app/server.py"]
