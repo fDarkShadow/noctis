@@ -1377,6 +1377,7 @@ group "default" {
     "fortimail-8617-mock",
     "fortimail-snmp-mock",
     "fortimanager-mock",
+    "fortinet-snmp-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
     "fortios-6909-mock",
@@ -17614,6 +17615,14 @@ target "fortimanager-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortimanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortinet-snmp-mock" {
+  name       = "fortinet-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortinet-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortinet-snmp-mock:${variant}"]
 }
 
 target "fortios-13379-mock" {
