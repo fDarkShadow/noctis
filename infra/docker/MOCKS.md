@@ -4540,7 +4540,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - aruba-fabric-composer/CVE-2026-73711
 - aruba-fabric-composer/CVE-2026-73717
 - aruba-fabric-composer/CVE-2026-95731
+- aruba-fabric-composer/CVE-2026-95735
+- aruba-fabric-composer/CVE-2026-95738
+- aruba-fabric-composer/CVE-2026-95749
 - aruba-fabric-composer/CVE-2026-95750
+- aruba-fabric-composer/CVE-2026-95751
 
 ## fabrik-472-mock
 - joomla-fabrik/CVE-2026-145514
@@ -14104,8 +14108,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
 
+## mooncake-106037-mock
+- mooncake/CVE-2026-106037
+
 ## mooncake-106038-mock
 - mooncake/CVE-2026-106038
+
+## mooncake-106040-mock
+- mooncake/CVE-2026-106040
 
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
@@ -16898,6 +16908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
+## paisa-mock
+- paisa/CVE-2026-116067
+
 ## palmr-mock
 - palmr/CVE-2026-147847
 
@@ -16964,6 +16977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## parse-server-30947-mock
 - parse-server/CVE-2026-30947
+
+## parse-server-schema-mock
+- parse-server/CVE-2026-116165
 
 ## parsp-phpinfo-mock
 - parsp/parsp-phpinfo-exposure
@@ -17916,6 +17932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
+## praisonai-recipe-mock
+- praisonai/CVE-2026-56836
+
 ## praisonai-ts-mcp-mock
 - praisonai/CVE-2026-57139
 
@@ -17973,6 +17992,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - production-ssm/CVE-2026-31271
 
 ## profilegrid-mock
+- wordpress-profilegrid/CVE-2026-103693
 - wordpress-profilegrid/CVE-2026-12073
 - wordpress-profilegrid/CVE-2026-12687
 
@@ -21692,6 +21712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-detect-mock
 - wikyblog/wikyblog-detect
 
+## wildfly-iiop-mock
+- wildfly/CVE-2026-114488
+
 ## wili-cms-4475-mock
 - wili-cms/wili-cms-lfi-content-dir
 
@@ -21950,6 +21973,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-thank-you-page-customizer/CVE-2026-81786
 - wordpress-wp-fast-total-search/CVE-2026-84821
 - wordpress-zhbackup/CVE-2026-81804
+
+## wordpress-2026-lot491-mock
+- wordpress-sermone/CVE-2026-48199
+- wordpress-snapshotify/CVE-2026-42413
+- wordpress-woo-bulk-editor/CVE-2026-95526
 
 ## wordpress-2026-lot509-mock
 - wordpress-bp-profile-search/CVE-2026-104995
@@ -22929,6 +22957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 
+## wp-frontend-dashboard-mock
+- wordpress-frontend-dashboard/CVE-2026-103693
+
 ## wp-fsml-lfi-mock
 - wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi
 
@@ -23220,6 +23251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-predictive-search-mock
 - wordpress-predictive-search/wordpress-predictive-search-rs-xss
 
+## wp-prime-mover-mock
+- wordpress-prime-mover/CVE-2026-115806
+
 ## wp-property-uploadify-upload-mock
 - wordpress/wp-property-uploadify-php-upload
 
@@ -23265,6 +23299,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-sendpress-2026-mock
 - wordpress-sendpress/CVE-2026-92988
+- wordpress-sendpress/CVE-2026-93855
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
@@ -23310,6 +23345,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
+
+## wp-ssl-wireless-sms-mock
+- wordpress-ssl-wireless-sms/CVE-2026-96228
 
 ## wp-stats-dashboard-mock
 - wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
