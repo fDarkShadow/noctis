@@ -3655,6 +3655,7 @@ group "default" {
     "sitescope-mgmt-mock",
     "sitex-mock",
     "siyuan-mock",
+    "siyuan-publish-access-mock",
     "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skull-splitter-guestbook-mock",
@@ -3920,6 +3921,7 @@ group "default" {
     "teekai-2055-mock",
     "telaen-mock",
     "tele-data-traversal-mock",
+    "telenia-tvox-mock",
     "telepark-wiki-mock",
     "telerik-ajax-mock",
     "telerik-report-mock",
@@ -37597,6 +37599,15 @@ target "siyuan-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siyuan-publish-access-mock" {
+  name       = "siyuan-publish-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siyuan-publish-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siyuan-publish-access-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "skadate-blogs-xss-mock" {
   name       = "skadate-blogs-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -39956,6 +39967,15 @@ target "tele-data-traversal-mock" {
   context    = "../docker/tele-data-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tele-data-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telenia-tvox-mock" {
+  name       = "telenia-tvox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telenia-tvox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telenia-tvox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

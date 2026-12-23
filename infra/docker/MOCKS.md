@@ -2052,6 +2052,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - chatwoot/CVE-2026-63765
 
 ## checkpoint-cpm-mock
+- checkpoint/CVE-2026-18574
 - checkpoint/CVE-2026-93616
 
 ## checkpoint-cpmi-mock
@@ -18465,6 +18466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 
+## siyuan-publish-access-mock
+- siyuan/CVE-2026-68584
+
 ## skadate-blogs-xss-mock
 - skadate/blogs-tag-xss
 
@@ -19290,6 +19294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tele-data-traversal-mock
 - tele-data/tele-data-contact-management-server-traversal
+
+## telenia-tvox-mock
+- telenia-tvox/CVE-2026-64827
 
 ## telepark-wiki-mock
 - telepark-wiki/CVE-2009-4088
