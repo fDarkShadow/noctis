@@ -732,6 +732,7 @@ group "default" {
     "contao-4335-mock",
     "contec-smart-home-mock",
     "contenido-9433-mock",
+    "convertforms-65758-mock",
     "copilot-mock",
     "coppermine-3013-mock",
     "coppermine-4693-mock",
@@ -1504,6 +1505,7 @@ group "default" {
     "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
+    "hfs-session-61500-mock",
     "hidden-www-server-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
@@ -4707,6 +4709,7 @@ group "default" {
     "wp-lot367-2026-mock",
     "wp-lot377-mock",
     "wp-lot380-2026-mock",
+    "wp-lot390-mock",
     "wp-lot61-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -4791,6 +4794,7 @@ group "default" {
     "wppa-6379-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wpticket-15011-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
     "wpvivid-1357-mock",
@@ -11505,6 +11509,15 @@ target "contenido-9433-mock" {
   context    = "../docker/contenido-9433-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contenido-9433-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "convertforms-65758-mock" {
+  name       = "convertforms-65758-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/convertforms-65758-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/convertforms-65758-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18404,6 +18417,15 @@ target "hfs-mock" {
   context    = "../docker/hfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hfs-session-61500-mock" {
+  name       = "hfs-session-61500-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hfs-session-61500-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hfs-session-61500-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47033,6 +47055,15 @@ target "wp-lot380-2026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-lot390-mock" {
+  name       = "wp-lot390-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-lot390-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-lot390-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-lot61-mock" {
   name       = "wp-lot61-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -47786,6 +47817,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpticket-15011-mock" {
+  name       = "wpticket-15011-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpticket-15011-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpticket-15011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
