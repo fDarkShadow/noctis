@@ -15214,6 +15214,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oneuptime-mock
 - oneuptime/CVE-2026-30958
+- oneuptime/CVE-2026-34758
+- oneuptime/CVE-2026-35053
 
 ## online-grades-mock
 - online-grades/CVE-2009-2037
@@ -17708,6 +17710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sharebar-mock
 - wordpress-sharebar/sharebar-admin-status-xss
+
+## sharefile-mock
+- sharefile/CVE-2026-2699
 
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817

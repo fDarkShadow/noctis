@@ -3472,6 +3472,7 @@ group "default" {
     "shade-well-known-mock",
     "shareaza-mock",
     "sharebar-mock",
+    "sharefile-mock",
     "sharepoint-0817-mock",
     "sharp-mx-m850-mock",
     "sharp-printer-http-detect-mock",
@@ -35790,6 +35791,15 @@ target "sharebar-mock" {
   context    = "../docker/sharebar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharebar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharefile-mock" {
+  name       = "sharefile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharefile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharefile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
