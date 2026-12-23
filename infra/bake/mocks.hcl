@@ -1310,6 +1310,7 @@ group "default" {
     "greymatter-2816-mock",
     "groupwise-admin-console-detect-mock",
     "gscripts-dns-tools-mock",
+    "guardian-34113-mock",
     "guppy-2853-mock",
     "guppy-3156-mock",
     "gw-security-camera-default-mock",
@@ -1631,6 +1632,8 @@ group "default" {
     "jet-smart-filters-48875-mock",
     "jetbooking-mock",
     "jetbrains-ide-mock",
+    "jetengine-56068-mock",
+    "jetsmartfilters-56067-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
@@ -2907,6 +2910,7 @@ group "default" {
     "presto-pagemanager-mock",
     "pretty-link-mock",
     "primefaces-1000486-mock",
+    "print-invoice-56060-mock",
     "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proconos-detect-mock",
@@ -2970,6 +2974,7 @@ group "default" {
     "quicksilver-forums-mock",
     "quixplorer-download-mock",
     "quixplorer-mock",
+    "quotes-llama-56062-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
@@ -3394,6 +3399,7 @@ group "default" {
     "struts-mock",
     "stun-detect-mock",
     "subrion-9120-mock",
+    "subscriptions-wc-56061-mock",
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
@@ -16024,6 +16030,15 @@ target "gscripts-dns-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "guardian-34113-mock" {
+  name       = "guardian-34113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guardian-34113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guardian-34113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "guppy-2853-mock" {
   name       = "guppy-2853-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18879,6 +18894,24 @@ target "jetbrains-ide-mock" {
   context    = "../docker/jetbrains-ide-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetbrains-ide-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetengine-56068-mock" {
+  name       = "jetengine-56068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetengine-56068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetengine-56068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetsmartfilters-56067-mock" {
+  name       = "jetsmartfilters-56067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetsmartfilters-56067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetsmartfilters-56067-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30277,6 +30310,15 @@ target "primefaces-1000486-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "print-invoice-56060-mock" {
+  name       = "print-invoice-56060-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/print-invoice-56060-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/print-invoice-56060-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "printenv-cgi-exposed-mock" {
   name       = "printenv-cgi-exposed-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30833,6 +30875,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quotes-llama-56062-mock" {
+  name       = "quotes-llama-56062-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quotes-llama-56062-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quotes-llama-56062-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34606,6 +34657,15 @@ target "subrion-9120-mock" {
   context    = "../docker/subrion-9120-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/subrion-9120-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "subscriptions-wc-56061-mock" {
+  name       = "subscriptions-wc-56061-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/subscriptions-wc-56061-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/subscriptions-wc-56061-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
