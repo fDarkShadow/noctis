@@ -534,6 +534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## ansibleforms-mock
+- ansibleforms/CVE-2026-73969
+
 ## answerbook2-0548-mock
 - solaris/CVE-2005-0548
 
@@ -3241,6 +3244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## daptin-olric-mock
 - daptin/CVE-2026-156554
+
+## daptin-sort-mock
+- daptin/CVE-2026-77367
 
 ## darwin-streaming-server-mock
 - darwin-streaming-server/darwin-parse-xml-cgi
@@ -17368,6 +17374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
+## phpgurukul-news-portal-mock
+- phpgurukul-news-portal/CVE-2026-128664
+
 ## phpinfo-output-detect-mock
 - php/phpinfo-output-detect
 
@@ -19740,6 +19749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## springboot-sell-mock
 - springboot-sell/CVE-2026-79571
+
+## sprout-track-mock
+- sprout-track/CVE-2026-77338
 
 ## spybot-identd-mock
 - w32-spybot/w32-spybot-fake-identd
