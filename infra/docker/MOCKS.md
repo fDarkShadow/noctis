@@ -913,6 +913,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-145040
 - avideo/CVE-2026-145051
 - avideo/CVE-2026-28501
+- avideo/CVE-2026-33043
 - avideo/CVE-2026-33292
 - avideo/CVE-2026-33352
 - avideo/CVE-2026-33479
@@ -12767,6 +12768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## meshery-mock
 - meshery/CVE-2026-65919
 
+## mesop-mock
+- mesop/CVE-2026-33057
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -20336,6 +20340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-28562-mock
 - wordpress-wpforo/CVE-2026-28562
 
+## wordpress-3658-mock
+- wordpress-simply-schedule-appointments/CVE-2026-3658
+
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
@@ -20544,6 +20551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
+
+## wordpress-kali-forms-mock
+- wordpress-kali-forms/CVE-2026-3584
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
