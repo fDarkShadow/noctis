@@ -918,6 +918,7 @@ group "default" {
     "db4web-relay-mock",
     "dbman-mock",
     "dcerpc-epmapper-mock",
+    "dcm4che-mock",
     "dcp-portal-2511-mock",
     "dcshop-mock",
     "dd-wrt-info-live-mock",
@@ -2201,6 +2202,7 @@ group "default" {
     "labwiki-recentchanges-xss-mock",
     "labwiki-xss-mock",
     "lam-selfservicesaveok-xss-mock",
+    "laminar-mock",
     "lamp-cloud-mock",
     "lancom-detect-mock",
     "land-down-under-mock",
@@ -5216,6 +5218,7 @@ group "default" {
     "xdmcp-detect-mock",
     "xedus-1645-mock",
     "xedus-mock",
+    "xen-orchestra-mock",
     "xenforo-detect-mock",
     "xenon-sqli-mock",
     "xenserver-dvsc-mock",
@@ -13566,6 +13569,15 @@ target "dcerpc-epmapper-mock" {
   context    = "../docker/dcerpc-epmapper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dcerpc-epmapper-mock:${variant}"]
+}
+
+target "dcm4che-mock" {
+  name       = "dcm4che-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcm4che-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcm4che-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "dcp-portal-2511-mock" {
@@ -25028,6 +25040,15 @@ target "lam-selfservicesaveok-xss-mock" {
   context    = "../docker/lam-selfservicesaveok-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lam-selfservicesaveok-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "laminar-mock" {
+  name       = "laminar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/laminar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/laminar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51997,6 +52018,15 @@ target "xedus-mock" {
   context    = "../docker/xedus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xedus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xen-orchestra-mock" {
+  name       = "xen-orchestra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xen-orchestra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xen-orchestra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
