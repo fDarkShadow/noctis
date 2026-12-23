@@ -16860,6 +16860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prodigy-commerce-mock
 - wordpress-prodigy-commerce/CVE-2026-0926
 
+## product-table-search-sqli-mock
+- wordpress-wc-product-table-lite/CVE-2026-2232
+
 ## profilepress-66047-mock
 - wordpress-wp-user-avatar/CVE-2026-66047
 
@@ -19894,9 +19897,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wazuh-authd-mock
 - wazuh/CVE-2026-74038
-
-## wcpt-search-sqli-mock
-- wordpress-wc-product-table-lite/CVE-2026-2232
 
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
