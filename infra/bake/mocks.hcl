@@ -4292,6 +4292,7 @@ group "default" {
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
     "theia-mock",
+    "themerex-lfi-lot616-mock",
     "theserver-mock",
     "thin-webserver-detect-mock",
     "thingino-mock",
@@ -43771,6 +43772,15 @@ target "theia-mock" {
   context    = "../docker/theia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/theia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "themerex-lfi-lot616-mock" {
+  name       = "themerex-lfi-lot616-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/themerex-lfi-lot616-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/themerex-lfi-lot616-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
