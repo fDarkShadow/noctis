@@ -9,7 +9,7 @@ from mocklib import serve
 MODE = os.environ.get("DOCKWATCH_MODE", "patched")
 
 SESSION = "PHPSESSID=noctis0mock0session"
-LOGIN = "<html><head><title>Dockwatch</title></head><body>login</body></html>"
+LOGIN = "<html><head><title>Dockwatch - noctis-mock</title></head><body>login</body></html>"
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
