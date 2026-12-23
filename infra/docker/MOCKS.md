@@ -9976,6 +9976,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-email-subscribers/CVE-2022-0439
 - wordpress-email-subscribers/CVE-2022-3981
 - wordpress-email-subscribers/CVE-2023-5414
+- wordpress-emojination-theme/CVE-2026-62014
 - wordpress-enable-media-replace/CVE-2022-2554
 - wordpress-enable-media-replace/CVE-2023-0255
 - wordpress-enable-media-replace/CVE-2023-4643
@@ -10046,6 +10047,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-frontend-admin/CVE-2026-66662
 - wordpress-frontend-admin/CVE-2026-75816
 - wordpress-funnel-builder/CVE-2026-42381
+- wordpress-gamezone-theme/CVE-2026-62015
+- wordpress-gamic-theme/CVE-2026-62016
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
@@ -10078,6 +10081,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give/CVE-2024-5932
 - wordpress-give/CVE-2024-8353
 - wordpress-godam/CVE-2026-14282
+- wordpress-good-homes-theme/CVE-2026-62017
 - wordpress-google-analyticator/CVE-2015-4697
 - wordpress-google-analyticator/CVE-2022-3425
 - wordpress-google-document-embedder/CVE-2016-10880
@@ -10091,6 +10095,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
 - wordpress-groundhogg/CVE-2026-104385
+- wordpress-gunslinger-theme/CVE-2026-62018
 - wordpress-haaken/CVE-2026-104747
 - wordpress-happyforms/CVE-2026-49768
 - wordpress-hash-form/CVE-2026-78292
@@ -23132,6 +23137,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-invetex-theme/CVE-2026-62123
 - wordpress-law-office-theme/CVE-2026-62120
 - wordpress-n7-golf-club-theme/CVE-2026-62124
+
+## wp-lot532-mock
+- wordpress-emojination-theme/CVE-2026-62014
+- wordpress-gamezone-theme/CVE-2026-62015
+- wordpress-gamic-theme/CVE-2026-62016
+- wordpress-good-homes-theme/CVE-2026-62017
+- wordpress-gunslinger-theme/CVE-2026-62018
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
