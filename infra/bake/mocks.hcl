@@ -1148,6 +1148,7 @@ group "default" {
     "fex-3875-mock",
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
+    "fiftyone-80426-mock",
     "file-read-honeypot-mock",
     "file-replication-pro-detect-mock",
     "file-replication-pro-lfi-mock",
@@ -1544,6 +1545,7 @@ group "default" {
     "ike-detect-mock",
     "ikiwiki-detect-mock",
     "ileys-sqli-mock",
+    "ilias-80428-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
     "ilohamail-detect-mock",
@@ -3221,6 +3223,7 @@ group "default" {
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
+    "senaite-54569-mock",
     "sendcard-mock",
     "sendio-http-detect-mock",
     "sendmail-mock",
@@ -4083,6 +4086,7 @@ group "default" {
     "wordpress-ebook-download-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-filedownload-mock",
+    "wordpress-formidable-charts-mock",
     "wordpress-foxypress-mock",
     "wordpress-foxypress-upload-mock",
     "wordpress-garagesale-4532-mock",
@@ -14707,6 +14711,15 @@ target "fiberhome-15647-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fiftyone-80426-mock" {
+  name       = "fiftyone-80426-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fiftyone-80426-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fiftyone-80426-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "file-read-honeypot-mock" {
   name       = "file-read-honeypot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18243,6 +18256,15 @@ target "ileys-sqli-mock" {
   context    = "../docker/ileys-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ileys-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilias-80428-mock" {
+  name       = "ilias-80428-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilias-80428-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilias-80428-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33198,6 +33220,15 @@ target "semantic-mediawiki-1212-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "senaite-54569-mock" {
+  name       = "senaite-54569-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/senaite-54569-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/senaite-54569-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sendcard-mock" {
   name       = "sendcard-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40905,6 +40936,15 @@ target "wordpress-filedownload-mock" {
   context    = "../docker/wordpress-filedownload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-filedownload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-formidable-charts-mock" {
+  name       = "wordpress-formidable-charts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-formidable-charts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-formidable-charts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
