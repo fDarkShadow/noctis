@@ -4876,6 +4876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fotoweb-login-xss-mock
 - fotoweb/fotoweb-login-to-xss
 
+## foxel-mock
+- foxel/CVE-2026-121555
+
 ## foxweb-mock
 - foxweb/CVE-2003-0762
 
@@ -13372,6 +13375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
+## madong-mock
+- madong/CVE-2026-120446
+
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
@@ -15491,6 +15497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysqldumper-sql-php-mock
 - mysqldumper/mysqldumper-sql-php-db-sqli
+
+## mytube-mock
+- mytube/CVE-2026-62302
 
 ## n-13-news-0642-mock
 - n-13-news/CVE-2011-0642
@@ -19552,6 +19561,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sonicwall-gms/CVE-2014-0332
 
 ## sonicwall-gms-66147-mock
+- sonicwall-gms/CVE-2026-109593
 - sonicwall-gms/CVE-2026-66147
 
 ## sonicwall-gms-mock
@@ -21808,6 +21818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-11911-mock
 - wordpress-simple-file-list/CVE-2026-11911
 
+## wordpress-119977-mock
+- wordpress/CVE-2026-119977
+
 ## wordpress-1233-mock
 - wordpress-text-to-speech-tts/CVE-2026-1233
 
@@ -22228,6 +22241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-filedownload-mock
 - wordpress/wordpress-filedownload-path-traversal
 
+## wordpress-flexible-chat-mock
+- wordpress-flexible-chat/CVE-2026-116861
+
 ## wordpress-formidable-charts-mock
 - wordpress-formidable-charts/CVE-2026-15990
 
@@ -22290,6 +22306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-kuantokusta-mock
 - wordpress-feed-kuantokusta-for-woocommerce/CVE-2026-39441
+
+## wordpress-leadsnap-mock
+- wordpress-leadsnap/CVE-2026-90888
 
 ## wordpress-learnpress-mock
 - wordpress-learnpress/CVE-2026-13765
@@ -22729,6 +22748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wp-members-mock
 - wordpress-wp-members/wp-members-register-xss
+
+## wordpress-wp-rest-cache-mock
+- wordpress-wp-rest-cache/CVE-2026-116862
 
 ## wordpress-wpc-product-options-mock
 - wordpress-wpc-product-options/CVE-2026-49061
