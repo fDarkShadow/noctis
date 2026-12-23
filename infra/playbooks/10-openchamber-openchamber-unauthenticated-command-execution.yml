@@ -1,0 +1,10 @@
+---
+- name: "OpenChamber without UI password"
+  hosts: openchamber_exec
+  gather_facts: false
+  vars:
+    cve_id: "openchamber-unauthenticated-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openchamber/openchamber-unauthenticated-command-execution.yaml"
+  roles:
+    - common_docker
