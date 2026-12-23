@@ -598,6 +598,7 @@ group "default" {
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chromadb-mock",
+    "chromic-pdf-mock",
     "chronoframe-mock",
     "churchcrm-39339-mock",
     "chyrp-2743-mock",
@@ -2170,6 +2171,7 @@ group "default" {
     "kirki-mock",
     "kivicare-mock",
     "kiwi-syslog-mock",
+    "kiwifs-mock",
     "kiwix-1032-mock",
     "kkfileview-mock",
     "kloxo-mock",
@@ -10706,6 +10708,15 @@ target "chromadb-mock" {
   context    = "../docker/chromadb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chromadb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chromic-pdf-mock" {
+  name       = "chromic-pdf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chromic-pdf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chromic-pdf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24757,6 +24768,15 @@ target "kiwi-syslog-mock" {
   context    = "../docker/kiwi-syslog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kiwi-syslog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kiwifs-mock" {
+  name       = "kiwifs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwifs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwifs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
