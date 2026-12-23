@@ -29,6 +29,9 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == "/wp-content/plugins/newsletters-lite/readme.txt":
             version = "4.14" if MODE == "patched" else "4.13"
+            version = os.environ.get("NEWSLETTERS_VERSION", version)
+            if version == "none":
+                return self._send(404, "Not found")
             return self._send(200, "=== Newsletters ===\nContributors: contrid\nStable tag: %s\n" % version, "text/plain")
         qs = parse_qs(url.query)
         if url.path == "/" and qs.get("wpmlmethod") == ["unsubscribe"]:

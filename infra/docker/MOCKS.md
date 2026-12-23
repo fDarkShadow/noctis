@@ -5191,6 +5191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hfs/CVE-2024-23692
 - hfs/CVE-2026-97359
 
+## hfs-session-61500-mock
+- hfs/CVE-2026-61500
+
 ## hidden-www-server-mock
 - general/hidden-www-server
 
@@ -15087,6 +15090,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - newscoop/CVE-2012-1935
 
 ## newsletters-lite-3018-mock
+- wordpress-newsletters-lite/CVE-2026-12583
 - wordpress-newsletters-lite/CVE-2026-3018
 
 ## newsportal-post-xss-mock
@@ -17994,6 +17998,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
+- servicenow/CVE-2026-6875
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
