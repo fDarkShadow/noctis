@@ -4,7 +4,7 @@
 LOT350_PRODUCT picks the product, LOT350_MODE (vuln|patched) its release,
 LOT350_VARIANT: "other" (another product), "asset" (only the home page shows the
 version), "libs" (only bundled library assets), "worker" (only sw.js shows the
-version), "no_page" (no published Elementor page), "catchall" (every popup
+version), "no_readme" (readme blocked), "no_page" (no published Elementor page), "catchall" (every popup
 request answers success without the page).
 """
 import json
@@ -45,13 +45,15 @@ def home():
     if PRODUCT == "metform":
         base = "/wp-content/plugins/metform-pro/public/assets"
         if VARIANT == "libs":
-            assets = f'<script src="{base}/lib/flatpickr.min.js?ver=3.1.0"></script><script src="{base}/js/swiper.min.js?ver=3.4.2"></script>'
+            assets = f'<script src="{base}/lib/flatpickr.min.js?ver=3.1.0"></script><script src="{base}/js/swiper.min.js?ver=3.4.2"></script><script src="{base}/js/jquery.magnific-popup.min.js?ver=3.0.0"></script><script src="{base}/js/intlTelInput.min.js?ver=3.4"></script>'
         elif VARIANT == "asset":
             assets = f'<script src="{base}/lib/swiper.min.js?ver=3.4.2"></script><script src="{base}/js/mf-pro.js?ver={v}"></script>'
     if PRODUCT == "supportboard" and VARIANT not in ("worker", "other"):
         assets = f'<script id="sbinit-js" src="{SB}/js/main.js?ver={v}"></script>'
     if PRODUCT == "supportboard" and VARIANT == "other":
         assets = f'<script src="/wp-content/plugins/other/js/main.js?ver=3.0.0"></script>'
+    if PRODUCT == "jupiterx" and VARIANT == "no_readme":
+        assets = '<link href="/wp-content/plugins/jupiterx-core/assets/x.css?ver=4.11.0">'
     cls = ' class="page page-id-%s elementor-page"' % PAGE_ID if PRODUCT == "jupiterx" and VARIANT != "no_page" else ""
     return f"<html><head>{assets}</head><body{cls}>Home</body></html>"
 
@@ -72,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if PRODUCT in READMES:
             slug, title = READMES[PRODUCT]
-            if url.path == f"/wp-content/plugins/{slug}/readme.txt" and VARIANT not in ("asset", "libs"):
+            if url.path == f"/wp-content/plugins/{slug}/readme.txt" and VARIANT not in ("asset", "libs", "no_readme"):
                 if VARIANT == "other":
                     title = "Some Other Plugin"
                 return self._send(200, f"=== {title} ===\nStable tag: {version()}\n\n== Changelog ==\n\n= {version()} =\n* x\n", "text/plain")
