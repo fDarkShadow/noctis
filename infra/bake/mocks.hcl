@@ -1126,6 +1126,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easy-paypal-events-tickets-mock",
+    "easyappointments-108758-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
     "easyio-signin-mock",
@@ -2873,6 +2874,7 @@ group "default" {
     "open-xchange-mock",
     "open-xchange-server-detect-mock",
     "openaev-24467-mock",
+    "openagents-workspace-mock",
     "openam-33439-mock",
     "openam-62379-mock",
     "openbao-mock",
@@ -4772,6 +4774,7 @@ group "default" {
     "wordpress-store-locator-plus-mock",
     "wordpress-tableon-mock",
     "wordpress-tagninja-mock",
+    "wordpress-themerex-505-mock",
     "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-poi-2026-mock",
@@ -15243,6 +15246,15 @@ target "easy-paypal-events-tickets-mock" {
   context    = "../docker/easy-paypal-events-tickets-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easy-paypal-events-tickets-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyappointments-108758-mock" {
+  name       = "easyappointments-108758-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyappointments-108758-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyappointments-108758-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30846,6 +30858,15 @@ target "openaev-24467-mock" {
   context    = "../docker/openaev-24467-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openaev-24467-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openagents-workspace-mock" {
+  name       = "openagents-workspace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openagents-workspace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openagents-workspace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47827,6 +47848,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themerex-505-mock" {
+  name       = "wordpress-themerex-505-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themerex-505-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themerex-505-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
