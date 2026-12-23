@@ -651,6 +651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
+## apitable-mock
+- apitable/CVE-2026-84485
+
 ## apoll-lostpass-mock
 - apoll/apoll-lost-pass-sqli
 
@@ -775,6 +778,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - artmedic-links/artmedic-links-index-file-read
 
 ## arubaos-snmp-mock
+- arubaos-cx/CVE-2026-73749
+- arubaos-cx/CVE-2026-73778
 - arubaos/CVE-2026-79844
 - arubaos/CVE-2026-79846
 - arubaos/CVE-2026-79848
@@ -961,6 +966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avideo-encoder-mock
 - avideo-encoder/CVE-2026-29058
 
+## avideo-live-88874-mock
+- avideo/CVE-2026-88874
+
 ## avideo-mock
 - avideo/CVE-2026-126542
 - avideo/CVE-2026-145028
@@ -979,6 +987,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-84187
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
+- avideo/CVE-2026-85155
 - avideo/CVE-2026-86729
 - avideo/CVE-2026-89250
 
@@ -3617,6 +3626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
+
+## dnd-elementor-18351-mock
+- wordpress-drag-and-drop-elementor/CVE-2026-18351
 
 ## dnd-wc-upload-mock
 - wordpress-drag-and-drop-multiple-file-upload-woocommerce/CVE-2026-16054
@@ -13025,6 +13037,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
+## magento-ext-2026-mock
+- magefan-blog-graphql/CVE-2026-79323
+- mageplaza-blog/CVE-2026-79322
+- mageplaza-gdpr/CVE-2026-79324
+
 ## magento-local-xml-mock
 - magento/magento-local-xml-disclosure
 
@@ -13264,6 +13281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maxsite-70554-mock
 - maxsite-cms/CVE-2026-70554
+
+## maxsite-87927-mock
+- maxsite-cms/CVE-2026-87927
 
 ## maygion-ipcamera-mock
 - maygion/maygion-ipcamera-default-credentials
@@ -19060,6 +19080,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
+- sonicwall-sma1000/CVE-2026-83548
 
 ## sonicwall-soho-1006-mock
 - sonicwall-soho/CVE-2005-1006
@@ -21393,6 +21414,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-pay-with-contact-form-7/CVE-2026-73384
 - wordpress-track-geolocation-contact-form-7/CVE-2026-73386
 
+## wordpress-2026-lot446-mock
+- wordpress-authorizer/CVE-2026-81294
+- wordpress-ninja-forms-style/CVE-2026-81772
+
 ## wordpress-2026-lot447-mock
 - wordpress-mail-mint/CVE-2026-84753
 - wordpress-quick-event-manager/CVE-2026-84847
@@ -22516,6 +22541,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
+
+## wp-newfold-mock
+- wordpress-newfold/CVE-2026-80099
+
+## wp-nextcart-mock
+- wordpress-nextcart-woocommerce-migration/CVE-2026-76009
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
