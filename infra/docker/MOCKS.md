@@ -2113,6 +2113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## centreon-awie-15029-mock
+- centreon/CVE-2025-15029
+
 ## centreon-awie-mock
 - centreon/CVE-2026-111104
 
@@ -2676,6 +2679,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2096
 
 ## cmssw-ecal-conddb-mock
+- cmssw/CVE-2026-157271
 - cmssw/CVE-2026-157272
 
 ## cobalt-qube-webmail-mock
@@ -11820,6 +11824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ikaros-mock
 - ikaros/CVE-2026-156925
+
+## ikaros-subsonic-mock
+- ikaros/CVE-2026-157915
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -23989,6 +23996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
 
+## wp-tlp-team-mock
+- wordpress-tlp-team/CVE-2025-14124
+
 ## wp-tours-analyser-2026-mock
 - wordpress-facebook-for-woocommerce/CVE-2026-66707
 - wordpress-qode-tours/CVE-2026-65546
@@ -24411,6 +24421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yeswiki-mock
 - yeswiki/CVE-2026-46670
+
+## yii2-grid-mock
+- yii2-grid/CVE-2026-151466
 
 ## yii2-mock
 - yii2/CVE-2024-58136
