@@ -1135,6 +1135,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fastcgi-echo-xss-mock",
+    "fastchat-mock",
     "favicon-fingerprint-mock",
     "fckeditor-connectors-mock",
     "fckeditor-spellchecker-xss-mock",
@@ -2318,6 +2319,7 @@ group "default" {
     "nakid-kcfinder-xss-mock",
     "nakivo-mock",
     "nameko-webmail-mock",
+    "nango-runner-mock",
     "nanocms-pagesdata-mock",
     "napster-detect-mock",
     "narcissus-mock",
@@ -2709,6 +2711,7 @@ group "default" {
     "panos-mock",
     "panos-ztp-mock",
     "papercut-27350-mock",
+    "papercut-81578-mock",
     "papercut-mock",
     "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
@@ -2989,6 +2992,7 @@ group "default" {
     "postgresql-weak-password-mock",
     "postiz-19264-mock",
     "power-phlogger-mock",
+    "powerjob-mock",
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
@@ -3073,6 +3077,7 @@ group "default" {
     "quixplorer-download-mock",
     "quixplorer-mock",
     "quotes-llama-56062-mock",
+    "qwen-agent-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "r2r-mock",
@@ -3527,6 +3532,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "surgemail-web-interface-detect-mock",
+    "surya-mock",
     "suse-sdbsearch-mock",
     "svn-entries-mock",
     "swdesk-signin-mock",
@@ -3613,6 +3619,7 @@ group "default" {
     "teltonika-router-detect-mock",
     "tematres-mock",
     "tembria-3684-mock",
+    "ten-framework-mock",
     "tenable-nessus-detect-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
@@ -3701,6 +3708,7 @@ group "default" {
     "toshiba-printer-http-detect-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "totolink-t6-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
     "tp-link-config-bin-disclosure-mock",
@@ -4436,6 +4444,7 @@ group "default" {
     "zabbix-tcp-detect-mock",
     "zavio-ip-camera-mock",
     "zavio-mock",
+    "zbtlink-infosrvd-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
@@ -14635,6 +14644,15 @@ target "fastcgi-echo-xss-mock" {
   context    = "../docker/fastcgi-echo-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fastcgi-echo-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fastchat-mock" {
+  name       = "fastchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fastchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fastchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25200,6 +25218,15 @@ target "nameko-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nango-runner-mock" {
+  name       = "nango-runner-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nango-runner-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nango-runner-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nanocms-pagesdata-mock" {
   name       = "nanocms-pagesdata-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28691,6 +28718,15 @@ target "papercut-27350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "papercut-81578-mock" {
+  name       = "papercut-81578-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/papercut-81578-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/papercut-81578-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "papercut-mock" {
   name       = "papercut-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31194,6 +31230,15 @@ target "power-phlogger-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "powerjob-mock" {
+  name       = "powerjob-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powerjob-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powerjob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "powerportal-mock" {
   name       = "powerportal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31935,6 +31980,15 @@ target "quotes-llama-56062-mock" {
   context    = "../docker/quotes-llama-56062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quotes-llama-56062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwen-agent-mock" {
+  name       = "qwen-agent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwen-agent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwen-agent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35978,6 +36032,15 @@ target "surgemail-web-interface-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "surya-mock" {
+  name       = "surya-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surya-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surya-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "suse-sdbsearch-mock" {
   name       = "suse-sdbsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36740,6 +36803,15 @@ target "tembria-3684-mock" {
   context    = "../docker/tembria-3684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tembria-3684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ten-framework-mock" {
+  name       = "ten-framework-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ten-framework-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ten-framework-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -37529,6 +37601,15 @@ target "totaljs-mock" {
   context    = "../docker/totaljs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totolink-t6-mock" {
+  name       = "totolink-t6-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totolink-t6-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totolink-t6-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44123,6 +44204,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zbtlink-infosrvd-mock" {
+  name       = "zbtlink-infosrvd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zbtlink-infosrvd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zbtlink-infosrvd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
