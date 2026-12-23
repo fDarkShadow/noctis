@@ -291,6 +291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
 
+## aio-sandbox-mock
+- aio-sandbox/CVE-2026-147579
+
 ## aiocp-mock
 - aiocp/CVE-2009-4747
 
@@ -3189,6 +3192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
 
+## dki-omega-5000-mock
+- dki-omega-5000/CVE-2026-76636
+
 ## dl-stats-mock
 - dl-stats/CVE-2010-1497
 - dl-stats/CVE-2010-1498
@@ -4548,6 +4554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
 
+## froxlor-147652-mock
+- froxlor/CVE-2026-147652
+
 ## froxlor-mock
 - froxlor/CVE-2015-5959
 
@@ -5019,6 +5028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
+
+## helpgent-mock
+- helpgent/CVE-2026-126674
 
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
