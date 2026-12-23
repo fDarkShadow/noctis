@@ -8778,6 +8778,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-affiliates-manager/CVE-2021-24844
 - wordpress-affiliates-manager/CVE-2021-25078
 - wordpress-affiliates-manager/CVE-2022-2799
+- wordpress-ai-engine/CVE-2026-15988
 - wordpress-ajax-search-lite/CVE-2026-16258
 - wordpress-all-404-redirect-to-homepage/CVE-2021-24326
 - wordpress-all-in-one-seo-pack/CVE-2020-35946
@@ -9357,6 +9358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-fields/CVE-2013-7476
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
+- wordpress-single-sign-on-for-tng/CVE-2026-15964
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
 - wordpress-slide-anything/CVE-2022-1303
@@ -10632,6 +10634,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iweb-4053-mock
 - iweb/CVE-2009-4053
 
+## iwp-15038-mock
+- wordpress-iwp-client/CVE-2026-15038
+- wordpress-iwp-client/CVE-2026-15038-proof
+
 ## izon-telnet-mock
 - actiontec/actiontec-c1000a-telnet-backdoor
 - fingertec/fingertec-telnet-default-credentials
@@ -11085,6 +11091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-scriptegrator-mock
 - joomla/joomla-scriptegrator-cssloader-lfi
+
+## joomla-seblod-mock
+- joomla-seblod/CVE-2026-66914
 
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
@@ -11668,6 +11677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lokomedia-downlot-mock
 - lokomedia/lokomedia-downlot-file-download
+
+## lollms-10595-mock
+- lollms/CVE-2026-10595
 
 ## lot105-2026-mock
 - joomla-sp-page-builder/CVE-2026-65766
@@ -15868,6 +15880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgresql-weak-password-mock
 - postgresql/postgresql-weak-password
 
+## postiz-19264-mock
+- postiz/CVE-2026-19264
+
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
 
@@ -19443,6 +19458,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-library-management-system-mock
 - wordpress-library-management-system/CVE-2026-12582
+
+## wordpress-lot113-mock
+- wordpress-cubewp-framework/CVE-2026-13339
+- wordpress-user-access-manager/CVE-2026-18352
 
 ## wordpress-lot133-mock
 - wordpress-barista/CVE-2026-66653
