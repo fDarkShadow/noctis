@@ -13101,11 +13101,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress-pro/CVE-2026-12597
 - wordpress-loginpress-pro/CVE-2026-12598
 
-## lot475-mock
-- gestsup/CVE-2026-100389
-- wordpress-woocommerce-request-a-quote/CVE-2026-18143
-- x-springboot/CVE-2026-97064
-
 ## lot477-mock
 - aisoc/CVE-2026-103055
 - marmite/CVE-2026-102811
@@ -23307,6 +23302,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xspringboot-gestsup-rqq-mock
+- gestsup/CVE-2026-100389
+- wordpress-woocommerce-request-a-quote/CVE-2026-18143
+- x-springboot/CVE-2026-97064
 
 ## xstore-3326-mock
 - wordpress-xstore/CVE-2026-3326

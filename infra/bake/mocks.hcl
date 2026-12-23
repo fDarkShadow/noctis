@@ -2277,7 +2277,6 @@ group "default" {
     "lot364-mock",
     "lot365-mock",
     "lot379-2026-mock",
-    "lot475-mock",
     "lot477-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -5083,6 +5082,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xpolog-center-detect-mock",
     "xrms-mock",
+    "xspringboot-gestsup-rqq-mock",
     "xstore-3326-mock",
     "xtel-detect-mock",
     "xtreamerpro-traversal-mock",
@@ -25530,15 +25530,6 @@ target "lot379-2026-mock" {
   context    = "../docker/lot379-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lot379-2026-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "lot475-mock" {
-  name       = "lot475-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/lot475-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/lot475-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -50631,6 +50622,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xspringboot-gestsup-rqq-mock" {
+  name       = "xspringboot-gestsup-rqq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xspringboot-gestsup-rqq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xspringboot-gestsup-rqq-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
