@@ -19621,6 +19621,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-foton-core/CVE-2026-66656
 - wordpress-multiparcels/CVE-2026-66655
 
+## wordpress-lot144-mock
+- wordpress-locatoraid/CVE-2026-66680
+- wordpress-paymob-for-woocommerce/CVE-2026-66611
+- wordpress-swatchly/CVE-2026-66605
+- wordpress-thegem/CVE-2026-66609
+
 ## wordpress-lot147-mock
 - wordpress-affiliate-pro/CVE-2026-32558
 - wordpress-tonda-core/CVE-2026-28152
