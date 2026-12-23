@@ -339,6 +339,7 @@ group "default" {
     "axxon-one-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
+    "b2evolution-callplugin-mock",
     "b2evolution-title-sqli-mock",
     "b3log-solo-mock",
     "ba-systems-mock",
@@ -540,6 +541,7 @@ group "default" {
     "cgit-2117-mock",
     "cgiwebupdate-mock",
     "chamilo-28430-mock",
+    "chamilo-cstudio-mock",
     "chamilo-mock",
     "chamilo-pens-mock",
     "chapterone-40731-mock",
@@ -1493,6 +1495,7 @@ group "default" {
     "grandstream-web-mock",
     "graphite-mock",
     "grav-form-mock",
+    "gravitlauncher-mock",
     "gravityboardx-mock",
     "graylog-default-credentials-mock",
     "graylog-detect-mock",
@@ -2328,6 +2331,7 @@ group "default" {
     "mantisbt-default-credentials-mock",
     "mantisbt-mock",
     "manx-login-xss-mock",
+    "mapserver-ogcapi-mock",
     "march-networks-visionweb-default-mock",
     "marimo-mock",
     "marker-mock",
@@ -8116,6 +8120,15 @@ target "b2epms-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "b2evolution-callplugin-mock" {
+  name       = "b2evolution-callplugin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b2evolution-callplugin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b2evolution-callplugin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "b2evolution-title-sqli-mock" {
   name       = "b2evolution-title-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9912,6 +9925,15 @@ target "chamilo-28430-mock" {
   context    = "../docker/chamilo-28430-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-28430-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chamilo-cstudio-mock" {
+  name       = "chamilo-cstudio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-cstudio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-cstudio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18432,6 +18454,15 @@ target "grav-form-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gravitlauncher-mock" {
+  name       = "gravitlauncher-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gravitlauncher-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gravitlauncher-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gravityboardx-mock" {
   name       = "gravityboardx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25887,6 +25918,15 @@ target "manx-login-xss-mock" {
   context    = "../docker/manx-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manx-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mapserver-ogcapi-mock" {
+  name       = "mapserver-ogcapi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mapserver-ogcapi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mapserver-ogcapi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
