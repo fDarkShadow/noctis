@@ -2378,6 +2378,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "mailspect-login-xss-mock",
+    "mailu-dkim-mock",
     "mailu-token-api-mock",
     "majordomo-mock",
     "majordomo2-mock",
@@ -4868,6 +4869,7 @@ group "default" {
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
     "wordpress-pix-mock",
+    "wordpress-plugins-587-mock",
     "wordpress-pma-mod-mock",
     "wordpress-pods-ajax-mock",
     "wordpress-popup-by-supsystic-73381-mock",
@@ -26579,6 +26581,15 @@ target "mailspect-login-xss-mock" {
   context    = "../docker/mailspect-login-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailu-dkim-mock" {
+  name       = "mailu-dkim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailu-dkim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailu-dkim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -48840,6 +48851,15 @@ target "wordpress-pix-mock" {
   context    = "../docker/wordpress-pix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-plugins-587-mock" {
+  name       = "wordpress-plugins-587-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-plugins-587-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-plugins-587-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
