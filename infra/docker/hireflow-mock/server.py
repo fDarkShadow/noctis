@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""HireFlow mock: vuln (public secret), patched (private secret), other (another product), open (dashboard public)."""
+"""HireFlow mock: vuln (public secret, injectable login), patched, other (another product), open (dashboard
+public), anylogin (redirects every login)."""
 import os
+import re
 import base64
 import hashlib
 import hmac
@@ -8,6 +10,7 @@ import json
 import secrets
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs
 
 from mocklib import serve
 
@@ -44,6 +47,18 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 return json.loads(base64.urlsafe_b64decode(data + "=" * (-len(data) % 4)))
         return None
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("latin-1")
+        if MODE == "other" or self.path != "/login":
+            return self._send(404, "Not Found")
+        if MODE == "anylogin":
+            return self._send(302, "", headers=[("Location", "/dashboard")])
+        user = parse_qs(raw).get("username", [""])[0]
+        cond = re.fullmatch(r"noctis[0-9a-f]+' OR (\d+)=(\d+) -- ", user)
+        if MODE == "vuln" and cond and cond.group(1) == cond.group(2):
+            return self._send(302, "", headers=[("Location", "/dashboard")])
+        self._send(200, "<html><head><title>HireFlow \u2014 Login</title></head><body>Invalid credentials</body></html>")
 
     def do_GET(self):
         if MODE == "other":
