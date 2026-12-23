@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV PACSGEAR_MODE=patched
+EXPOSE 22222 9000
+CMD ["python3", "/app/server.py"]
