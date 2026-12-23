@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 # BMI_MODE: vuln | patched (1.2.9: no log at the fixed path) | htaccess (files refused) |
-# gone (log public, archive removed) | catchall (200 text/html everywhere). BMI_DIR: install sub-directory.
+# translated (German log) | gone (log public, archive removed) | catchall (200 text/html everywhere). BMI_DIR: install sub-directory.
 MODE = os.environ.get("BMI_MODE", "patched")
 DIR = os.environ.get("BMI_DIR", "")
 NAME = "BM_Backup_2026-01-02_03_04_05_AbCdEfGh.zip"
@@ -36,8 +36,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == base + "backup-migration/config.json":
             return self._send(200, CONFIG, "application/json")
         if self.path == base + "backup-migration/complete_logs.log" and MODE != "patched":
-            return self._send(200, LOG, "text/plain")
-        if self.path == base + STORE + "/backups/" + NAME and MODE == "vuln":
+            log = LOG.replace("New backup created and its name is", "Ein neues Backup erstellt") if MODE == "translated" else LOG
+            return self._send(200, log, "text/plain")
+        if self.path == base + STORE + "/backups/" + NAME and MODE in ("vuln", "translated"):
             return self._send(200, b"PK\x03\x04", "application/zip")
         self._send(404, "Not found")
 
