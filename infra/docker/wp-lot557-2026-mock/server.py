@@ -41,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps(doc, separators=(",", ":")), "application/json")
             return self._send(404, "Not found")
         if MOCK == "nocodb" and url.path == "/api/v2/meta/nocodb/info":
-            version = "2026.08.0" if MODE == "patched" else "0.265.1"
+            version = os.environ.get("NC_VERSION") or ("2026.08.0" if MODE == "patched" else "0.265.1")
             doc = {"authType": "jwt", "baseHasAdmin": True, "version": version}
             return self._send(200, json.dumps(doc, separators=(",", ":")), "application/json")
         if MOCK == "lms" and url.path == "/":
