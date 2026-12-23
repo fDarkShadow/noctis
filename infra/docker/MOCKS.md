@@ -4350,6 +4350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## evershop-mock
+- evershop/CVE-2026-115323
+
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
 
@@ -9528,6 +9531,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tikiwiki/CVE-2024-51508
 - tikiwiki/CVE-2024-51509
 - tinyphpforum/tinyphpforum-traversal-auth-bypass
+- traefik/CVE-2026-114635
+- traefik/CVE-2026-114640
 - traefik/CVE-2026-114656
 - traefik/CVE-2026-137478
 - traefik/CVE-2026-40912
