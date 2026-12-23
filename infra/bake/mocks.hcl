@@ -1364,6 +1364,7 @@ group "default" {
     "forticlientems-mock",
     "fortigate-mock",
     "fortimail-8617-mock",
+    "fortimail-snmp-mock",
     "fortimanager-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
@@ -17446,6 +17447,14 @@ target "fortimail-8617-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortimail-8617-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortimail-snmp-mock" {
+  name       = "fortimail-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortimail-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortimail-snmp-mock:${variant}"]
 }
 
 target "fortimanager-mock" {
