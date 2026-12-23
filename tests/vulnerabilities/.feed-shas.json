@@ -5504,7 +5504,7 @@
   "moxa-edr/moxa-edr-detect.yaml": "6f07e64430c7eca862ba6e953cfbb916dd21eb2e5eafacb71e688e10cd909dce",
   "moxa-edr/moxa-edr-g903-detect.yaml": "e73f3b5481efcbadd5d8f55547b3431b57e0615bb398bcf226e574cbbb982f93",
   "moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml": "47f14bc0948f26727ad2e281484a43202c97fc4bdf5f5b42caed0ac0bc593079",
-  "moxa-eds/CVE-2026-130493.yaml": "b8540391dba81a9d64553d213fdae2b7ddbe7d0b7b3626b2f91c159e72f62cc3",
+  "moxa-eds/CVE-2026-130493.yaml": "2753b865984230a7ed333d0148b6247155d3f9936a4f1815c3b1ea507e0d5749",
   "moxa-eds/moxa-eds-detect.yaml": "dd20560fa3f37ca432e1f0e3a10102ce94edd47b8fc2f387baa1fcca0468867b",
   "moxa-iologik/moxa-iologik-detect.yaml": "8230c8650eb8c25a3fbcc51c66655f6f94db3f8d14f4c498d4a87acd640669df",
   "moxa-mgate/moxa-mgate-detect.yaml": "9f990db0a9709315ce3ce49122125e33fd0d13dc74baca7be071ec90a0a4c3e5",
