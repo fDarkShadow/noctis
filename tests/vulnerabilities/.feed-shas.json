@@ -3513,7 +3513,7 @@
   "idirect/CVE-2026-38059.yaml": "40a43a8f68ed78711ba0ba03fb2a64ee7135d80b67a27386bb74bab77db65028",
   "idoit/idoit-lang-lfi.yaml": "3abe37b6ff779a4427bb2eb9a5206769c74fe7d73b9aabefd11633d24137b05d",
   "idurar/CVE-2026-72600.yaml": "fc59517043c94bad49ee6b7e92f816de26abe8833d43bcb470fda5436f0ac6ff",
-  "ifm-o3d/CVE-2026-121613.yaml": "2f3c127285468228a98e14157bbad7b4f050078d7b3ef24efa2265397aa4e9c4",
+  "ifm-o3d/CVE-2026-121613.yaml": "c810abc62f4ed89f38f0a30b150816b053e817d6ba24c3df4c96817de87c33cd",
   "ignition/ignition-comment-blog-lfi.yaml": "faeb963606f8075fe0121cae86febc4f8bea003c692d6207f4c9b1914c379156",
   "ignition/ignition-page-php-file-read.yaml": "e961adc0990ab05aa867fb21daee0e52f17f8064d7c445d2b74c8bed8660ac89",
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
