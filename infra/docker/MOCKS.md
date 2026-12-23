@@ -5816,7 +5816,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
 - joomla-jdownloads/CVE-2026-61900
-- joomla-os-cck/CVE-2026-102428
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -6094,6 +6093,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- ordasoft-joomla-cck/CVE-2026-102428
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version

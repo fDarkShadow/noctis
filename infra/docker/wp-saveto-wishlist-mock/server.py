@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 VULN = os.environ.get("SAVETO_MODE", "patched") == "vuln"
-# "empty": no public wishlist exists (only the version can be read). "other": another plugin answers.
+# "empty": no public wishlist exists (only the version can be read). "other": another plugin answers. "backport": old readme, fixed route.
 VARIANT = os.environ.get("MOCK_VARIANT", "")
 PREFIX = os.environ.get("SAVETO_PREFIX", "")
 PUBLIC_ID = "3"
@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         column = query.get("sort_column", ["sort_order"])[0]
         items = [{"id": "7", "collection_id": PUBLIC_ID, "product_id": "11", "quantity": "1"}]
         # The affected release interpolates the column: an unknown one makes the item query fail, the count still runs.
-        if VULN and not re.fullmatch("|".join(COLUMNS), column):
+        if VULN and VARIANT != "backport" and not re.fullmatch("|".join(COLUMNS), column):
             items = []
         self._send(200, json.dumps({"data": items, "total": 1, "currentPage": 1}, separators=(",", ":")))
 
