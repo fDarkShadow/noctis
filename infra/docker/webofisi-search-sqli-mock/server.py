@@ -2,7 +2,8 @@
 # Mock of the Web Ofisi search endpoints (Exploit-DB 47140, 47142, 47143, 45897).
 # WO_TARGET: the CVE whose endpoint is served.
 # WO_MODE: vuln (a SLEEP that closes the quoting of the parameter runs when its condition is true) |
-#          patched (parameter bound, nothing runs) | laggy (slow on any SLEEP text) | other (404).
+#          patched (parameter bound, nothing runs) | laggy (slow on any SLEEP text) |
+#          other (another vendor with the same flaw).
 # WO_PARAM: restrict the injection to one parameter.
 import os
 import time
@@ -37,7 +38,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def _handle(self, method, raw):
         params = parse_qs(raw, keep_blank_values=True)
-        if MODE == "other" or method != METHOD or urlsplit(self.path).path != PATH:
+        path = urlsplit(self.path).path
+        if path == "/":
+            owner = b"Another Studio" if MODE == "other" else b'<a href="https://www.web-ofisi.com">Web Ofisi</a>'
+            self._send(200, b"<html><body><footer>%s</footer></body></html>" % owner)
+            return
+        if method != METHOD or path != PATH:
             self._send(404, b"Not found")
             return
         for name in PARAMS:
@@ -46,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
                 continue
             tail = ' AND ("a"="a' if PREFIX.startswith("test") else "XOR'Z"
             runs = value == PREFIX + "SELECT*FROM(SELECT(SLEEP(IF(1=1,4,0))))a)" + tail
-            if (MODE == "vuln" and runs) or (MODE == "laggy" and "SLEEP(" in value):
+            if (MODE in ("vuln", "other") and runs) or (MODE == "laggy" and "SLEEP(" in value):
                 time.sleep(4)
                 break
         self._send(200, PAGE)
