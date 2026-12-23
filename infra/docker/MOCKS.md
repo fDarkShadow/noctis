@@ -24459,6 +24459,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yoco-logs-mock
 - wordpress-yoco-payment-gateway/CVE-2025-13801
 
+## yonyou-h3c-ar-mock
+- h3c-cas/CVE-2023-54405
+- wordpress-augmented-reality/CVE-2023-54350
+- yonyou-u8-cloud/CVE-2023-54398
+
 ## your-online-shop-6618-mock
 - your-online-shop/CVE-2014-6618
 

@@ -1,4 +1,6 @@
 {
+  "h3c-cas/CVE-2023-54405.yaml": "90d71d39432396736e4a41b1a3eeacb64ad3a19d0e7a9685202d8c3c4d599e88",
+  "wordpress-augmented-reality/CVE-2023-54350.yaml": "46088c16b72ef9c3fc961156cfabcac80f327c62b447b2dc22f66836592a9063",
   "wordpress-restrict-content/CVE-2025-14844.yaml": "c996ee266c6de7c5cf0961e796737e4a96aa823a1ee0585a7ef43d2dcd610522",
   "wordpress-academy/CVE-2025-15521.yaml": "3fbcb3d20ae64ce1a561400a76138e32c74a2fd2f99ec1b84d2191e5a0ca1b8b",
   "wordpress-acf-extended/CVE-2025-14533.yaml": "775f09c9a2eab62f47cca3937736448bf4875811c52470c12da2b6f4a9d03f91",
@@ -13620,6 +13622,7 @@
   "yii2/CVE-2024-58136.yaml": "cd89c436153efe82fadc69649dd47f2d459020b848b445ad1d7f6cdbea5a1327",
   "yishaadmin/CVE-2026-149095.yaml": "c123657001f0e244dbbb9e8397dd52f36a4d88aa15f4a7f126fc04be762cc47b",
   "yo/CVE-2026-87963.yaml": "808ab89cd777ba5a57dd2781c0d9d3d01073dd7978ac966abe674b457b1b0c5f",
+  "yonyou-u8-cloud/CVE-2023-54398.yaml": "e6de47961d8264f8cc0f742006d2b7d9c7b12b91fbb134058bdfbf03a0975303",
   "yootheme/CVE-2026-102785.yaml": "b7b791cfddccb52382374f198abad85c8b896eb9a4e7e560a7de00ff3116d5b6",
   "your-online-shop/CVE-2014-6618.yaml": "9d10201012f1fb90fb1294b9865ff2d1a1513af7bbbce15a9fb3bb64622f6592",
   "youtrack/CVE-2026-86478.yaml": "b3226bf660fca4cdff1da3619a0a9315b79c558908d3e71a454c57daac762cbf",
