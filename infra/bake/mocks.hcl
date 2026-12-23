@@ -2230,6 +2230,7 @@ group "default" {
     "leaguemanager-mock",
     "leemons-mock",
     "lerobot-mock",
+    "letta-postgres-mock",
     "lexmark-fingerd-detect-mock",
     "lexmark-mock",
     "lexmark-mve-detect-mock",
@@ -4735,6 +4736,7 @@ group "default" {
     "wordpress-2026-lot454-mock",
     "wordpress-2026-lot491-mock",
     "wordpress-2026-lot509-mock",
+    "wordpress-2026-lot589-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -25274,6 +25276,14 @@ target "lerobot-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lerobot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "letta-postgres-mock" {
+  name       = "letta-postgres-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/letta-postgres-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/letta-postgres-mock:${variant}"]
 }
 
 target "lexmark-fingerd-detect-mock" {
@@ -47660,6 +47670,15 @@ target "wordpress-2026-lot509-mock" {
   context    = "../docker/wordpress-2026-lot509-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2026-lot509-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2026-lot589-mock" {
+  name       = "wordpress-2026-lot589-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot589-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot589-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

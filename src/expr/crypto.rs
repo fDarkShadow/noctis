@@ -276,6 +276,47 @@ fn tls12_prf_hex(secret_hex: &str, label: &str, seed_hex: &str, len: i64) -> Str
 }
 
 /// Register the crypto/encoding builtins onto `engine`.
+/// SCRAM-SHA-256 client proof (RFC 5802 / 7677), base64 — the `p=` attribute of
+/// the client-final message. `server_first` supplies the salt and iteration
+/// count; PostgreSQL's default password authentication needs binary PBKDF2 and
+/// HMAC that the text builtins cannot express. A malformed or excessive
+/// (> 100,000 iterations) server message yields "".
+fn scram_sha256_proof(
+    password: &str,
+    client_first_bare: &str,
+    server_first: &str,
+    client_final_without_proof: &str,
+) -> String {
+    let attr = |key: &str| server_first.split(',').find_map(|a| a.strip_prefix(key));
+    let salt = attr("s=").and_then(|s| STANDARD.decode(s).ok());
+    let iterations = attr("i=").and_then(|i| i.parse::<u32>().ok());
+    let (Some(mut salt), Some(iterations @ 1..=100_000)) = (salt, iterations) else {
+        return String::new();
+    };
+    let mac = |key: &[u8], msg: &[u8]| -> Vec<u8> {
+        let mut m = Hmac::<Sha256>::new_from_slice(key).expect("HMAC takes any key length");
+        m.update(msg);
+        m.finalize().into_bytes().to_vec()
+    };
+    salt.extend_from_slice(&1u32.to_be_bytes());
+    let mut u = mac(password.as_bytes(), &salt);
+    let mut salted = u.clone();
+    for _ in 1..iterations {
+        u = mac(password.as_bytes(), &u);
+        salted.iter_mut().zip(&u).for_each(|(a, b)| *a ^= b);
+    }
+    let client_key = mac(&salted, b"Client Key");
+    let stored_key = Sha256::digest(&client_key);
+    let auth_message = format!("{client_first_bare},{server_first},{client_final_without_proof}");
+    let signature = mac(&stored_key, auth_message.as_bytes());
+    let proof: Vec<u8> = client_key
+        .iter()
+        .zip(&signature)
+        .map(|(a, b)| a ^ b)
+        .collect();
+    STANDARD.encode(proof)
+}
+
 pub fn register(engine: &mut Engine) {
     engine.register_fn("md5", |s: &str| digest_hex::<md5::Md5>(s));
     engine.register_fn("sha1", |s: &str| digest_hex::<sha1::Sha1>(s));
@@ -291,6 +332,7 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("des_ecb_encrypt_hex", des_ecb_encrypt_hex);
     engine.register_fn("rsa_pkcs1_encrypt_hex", rsa_pkcs1_encrypt_hex);
     engine.register_fn("tls12_prf_hex", tls12_prf_hex);
+    engine.register_fn("scram_sha256_proof", scram_sha256_proof);
 
     engine.register_fn("base64_encode", |s: &str| STANDARD.encode(s.as_bytes()));
     // Lossy: invalid base64 or non-UTF8 output yields "" (feeds test the result).
@@ -364,6 +406,23 @@ mod tests {
             eval_str(r#"sha512("abc")"#),
             "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a\
 2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+        );
+    }
+
+    #[test]
+    fn scram_sha256_proof_rfc7677_vector() {
+        let server = "r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0,s=W22ZaJ0SNY7soEsUEjb6gQ==,i=4096";
+        let fin = "c=biws,r=rOprNGfwEbeRWgbNEkqO%hvYDpWUa2RaTCAfuxFIlj)hNlF$k0";
+        let proof =
+            super::scram_sha256_proof("pencil", "n=user,r=rOprNGfwEbeRWgbNEkqO", server, fin);
+        assert_eq!(proof, "dHzbZapWIk4jUhN+Ute9ytag9zjfMHgsqmmiz7AndVQ=");
+        assert_eq!(
+            super::scram_sha256_proof("x", "a", "r=a,s=???,i=1", "b"),
+            ""
+        );
+        assert_eq!(
+            super::scram_sha256_proof("x", "a", "r=a,s=AAAA,i=99999999", "b"),
+            ""
         );
     }
 
