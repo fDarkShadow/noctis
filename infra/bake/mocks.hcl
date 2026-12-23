@@ -28,6 +28,7 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
+    "acer-wave7-mock",
     "achecker-4501-mock",
     "achievo-detect-mock",
     "achievo-xss-mock",
@@ -1304,6 +1305,7 @@ group "default" {
     "freepbx-mock",
     "freepbx-music-upload-mock",
     "freepbx-recordings-mock",
+    "freepbx-ucp-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-event-socket-detect-mock",
@@ -3062,6 +3064,7 @@ group "default" {
     "phpmychat-mock",
     "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
+    "phpmyfaq-35672-mock",
     "phpmyfaq-35675-mock",
     "phpmyfaq-46364-mock",
     "phpmyfaq-56737-mock",
@@ -3445,6 +3448,7 @@ group "default" {
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
+    "sdmc-ne6037-mock",
     "seagate-blackarmor-detect-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
@@ -3672,6 +3676,7 @@ group "default" {
     "spamass-milter-mock",
     "spark-mock",
     "sparkleblog-mock",
+    "sparkview-mock",
     "spcdm-10737-mock",
     "speakout-mock",
     "specview-mock",
@@ -5085,6 +5090,15 @@ target "acemanager-mock" {
   context    = "../docker/acemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acer-wave7-mock" {
+  name       = "acer-wave7-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acer-wave7-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acer-wave7-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16490,6 +16504,15 @@ target "freepbx-recordings-mock" {
   context    = "../docker/freepbx-recordings-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-recordings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-ucp-mock" {
+  name       = "freepbx-ucp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-ucp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-ucp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32200,6 +32223,15 @@ target "phpmydirectory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyfaq-35672-mock" {
+  name       = "phpmyfaq-35672-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyfaq-35672-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyfaq-35672-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-35675-mock" {
   name       = "phpmyfaq-35675-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35601,6 +35633,15 @@ target "scrutinizer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sdmc-ne6037-mock" {
+  name       = "sdmc-ne6037-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sdmc-ne6037-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sdmc-ne6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "seagate-blackarmor-detect-mock" {
   name       = "seagate-blackarmor-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -37625,6 +37666,15 @@ target "sparkleblog-mock" {
   context    = "../docker/sparkleblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sparkleblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sparkview-mock" {
+  name       = "sparkview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sparkview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sparkview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
