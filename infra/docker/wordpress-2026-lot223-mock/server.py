@@ -14,6 +14,7 @@ VULN = os.environ.get("WP_VULN", "patched") == "vuln"
 # other: none of the plugins. noroute: REST route missing. empty: no saved table.
 # catchall: every sort expression returns rows. blocked: vendor PHP denied.
 # echo: parameter echoed with quotes escaped. noexec: uploads are not executed.
+# subdir: WordPress installed under /news, the front page configuration says so.
 MODE = os.environ.get("WP_MODE", "")
 
 READMES = {
@@ -27,6 +28,19 @@ FILES = {}
 GP_PAGE = ("/wp-content/plugins/global-payments-woocommerce/vendor/globalpayments/php-sdk/"
            "examples/gp-api/end-to-end/methodNotificationUrl.php")
 ROW = {"id": "1", "title": "a"}
+
+
+def readme(slug, name, version):
+    """Header shaped like the plugin's own readme.txt."""
+    if slug == "vtables":
+        return ("=== Data table plugin: Spreadsheets | Google Sheets | WooCommerce product tables ===\n"
+                f"Contributors: iamvs\nStable tag: {version}\n")
+    if slug == "global-payments-woocommerce":
+        return ("=== GlobalPayments Gateway Provider for WooCommerce ===\nContributors: globalpayments\n"
+                f"Stable tag: trunk\n\n== Changelog ==\n= {version} (10/22/26)\n* Bug Fix\n\n= 1.23.2 (10/1/26)\n")
+    if slug == "chat-ai-with-dispatcher":
+        return f"# {name}\n**Contributors:** vrcs66\n**Stable tag:** {version}\n"
+    return f"=== {name} ===\nStable tag: {version}\n"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,13 +64,18 @@ class Handler(BaseHTTPRequestHandler):
         path, query = url.path, parse_qs(url.query)
         if MODE == "other":
             return self._send(200 if path == "/" else 404, "<h1>Another site</h1>")
+        if MODE == "subdir":
+            if path == "/":
+                return self._front("http://wp.example/news")
+            if not path.startswith("/news/"):
+                return self._send(404, "Not found")
+            path = path[len("/news"):]
         m = re.fullmatch(r"/wp-content/plugins/([a-z-]+)/readme\.txt", path)
         if m and m[1] in READMES:
             name, old, new = READMES[m[1]]
             if MODE == "catchall" and m[1] == "vtables":
                 return self._send(404, "Not found")
-            tag = "**Stable tag:**" if m[1] == "chat-ai-with-dispatcher" else "Stable tag:"
-            return self._send(200, f"=== {name} ===\n{tag} {old if VULN else new}\n", "text/plain")
+            return self._send(200, readme(m[1], name, old if VULN else new), "text/plain")
         route = query.get("rest_route", [""])[0]
         if route == "/woo-telegram/v1":
             routes = {"/woo-telegram/v1": {}}
@@ -68,10 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == GP_PAGE:
             return self._notification(query.get("threeDSMethodData", [""])[0])
         if path == "/":
-            config = {"prompt": "p", "thumbnail_url": "/wp-admin/admin-ajax.php?action=chataiwd_upload_thumbnail",
-                      "nonce": NONCE}
-            data = json.dumps(config, separators=(",", ":")).replace("/", "\\/")
-            return self._send(200, f"<html><script>\nvar config = {data};\n</script></html>")
+            return self._front("")
         m = re.fullmatch(r"/wp-content/uploads/chataiwd_temp/([^/]+)", path)
         if m and m[1] in FILES:
             content = FILES[m[1]]
@@ -81,6 +97,12 @@ class Handler(BaseHTTPRequestHandler):
             del FILES[m[1]]
             return self._send(200, f"GIF89aNOCTIS{int(prod[1]) * int(prod[2])}END")
         self._send(404, "Not found")
+
+    def _front(self, site):
+        config = {"prompt": "p", "thumbnail_url": site + "/wp-admin/admin-ajax.php?action=chataiwd_upload_thumbnail",
+                  "nonce": NONCE}
+        data = json.dumps(config, separators=(",", ":")).replace("/", "\\/")
+        self._send(200, f"<html><script>\nvar config = {data};\n</script></html>")
 
     def _tables(self, orderby):
         if not VULN and MODE != "catchall":
@@ -110,6 +132,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlsplit(self.path)
+        if MODE == "subdir":
+            if not url.path.startswith("/news/"):
+                return self._send(404, "Not found")
+            url = url._replace(path=url.path[len("/news"):])
         raw = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)).decode("utf-8", "replace")
         action = parse_qs(url.query).get("action", [""])[0]
         if MODE == "other" or url.path != "/wp-admin/admin-ajax.php" or action != "chataiwd_upload_thumbnail":
