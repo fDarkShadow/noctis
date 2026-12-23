@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """style.css of commercial WordPress themes (static file only).
 
-WPPREM_PRODUCT: listingpro | solene | getaway | aperitif
+WPPREM_PRODUCT: listingpro | solene | getaway | aperitif | cleanskin | aalto | uminex | dukamarket | touchup
 WPPREM_MODE:    vuln | patched
 WPPREM_VARIANT: "" | other (same path, another theme)
 WPPREM_PREFIX:  WordPress sub-directory, e.g. /wordpress
@@ -17,9 +17,11 @@ PREFIX = os.environ.get("WPPREM_PREFIX", "")
 
 # product -> (vulnerable version, fixed version)
 VERSIONS = {"listingpro": ("2.9.10", "2.9.11"), "solene": ("3.4", "3.4.1"), "getaway": ("1.7", "1.8"),
-            "aperitif": ("1.5", "1.6")}
+            "aperitif": ("1.5", "1.6"),
+            "cleanskin": ("1.5.0", "1.5.1"), "aalto": ("1.8", "1.8.1"), "uminex": ("1.0.9", "1.0.10"), "dukamarket": ("1.3.0", "1.3.1"), "touchup": ("1.3", "1.4")}
 THEMES = {"listingpro": ("listingpro", "Listingpro"), "solene": ("solene", "Solene"),
-          "getaway": ("getaway", "Getaway"), "aperitif": ("aperitif", "Aperitif")}
+          "getaway": ("getaway", "Getaway"), "aperitif": ("aperitif", "Aperitif"),
+          "cleanskin": ("cleanskin", "CleanSkin"), "aalto": ("aalto", "Aalto"), "uminex": ("uminex", "Uminex"), "dukamarket": ("dukamarket", "DukaMarket"), "touchup": ("touchup", "TouchUp")}
 VERSION = VERSIONS[PRODUCT][0 if VULN else 1]
 
 
