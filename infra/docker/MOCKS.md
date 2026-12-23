@@ -6384,6 +6384,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-147724
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
+- wordpress-events-made-easy/CVE-2026-152858
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-marcell/CVE-2026-62001
 - wordpress-miniorange-otp-verification/CVE-2026-85984
@@ -6400,6 +6401,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-wpml/CVE-2026-76877
 - wordpress-yith-request-a-quote/CVE-2026-84238
+- wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
 
@@ -9267,6 +9269,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-contact-form-cfdb7/CVE-2021-36885
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-contact-form-maker/CVE-2019-11591
+- wordpress-contest-gallery/CVE-2026-3180
 - wordpress-contest-gallery/CVE-2026-40771
 - wordpress-cookie-notice/CVE-2023-24400
 - wordpress-count-per-day/CVE-2013-7472
@@ -17749,6 +17752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstripe-dev-build-mock
 - silverstripe/dev-build-path-disclosure
 
+## sim-mongodb-mock
+- sim/CVE-2026-3431
+
 ## simatic-scalance-http-detect-mock
 - siemens-scalance/simatic-scalance-http-detect
 
@@ -20072,6 +20078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
 
+## wegia-login-mock
+- wegia/CVE-2026-28411
+
 ## weknora-mock
 - weknora/CVE-2026-30860
 - weknora/CVE-2026-30861
@@ -21067,6 +21076,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-jobsearch-54186-mock
 - wordpress-wp-jobsearch/CVE-2026-54186
+
+## wp-joomla-lot276-mock
+- joomla-regularlabs-library/CVE-2026-149344
+- wordpress-sonaar-mp3-audio-player/CVE-2026-147781
+- wordpress-vikappointments/CVE-2026-152857
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
