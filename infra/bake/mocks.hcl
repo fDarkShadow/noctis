@@ -11,6 +11,7 @@ group "default" {
     "4images-mock",
     "68kb-show-mock",
     "9router-59800-mock",
+    "9router-62328-mock",
     "a-blog-mock",
     "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
@@ -2874,6 +2875,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "podcast-generator-xss-mock",
+    "podlove-13001-mock",
     "policyd-weight-detect-mock",
     "poll-it-mock",
     "polycom-getlog-mock",
@@ -3228,6 +3230,7 @@ group "default" {
     "simpnews-mock",
     "sinecms-mock",
     "singapore-adminusers-mock",
+    "sip-58479-mock",
     "sip-server-banner-mock",
     "sit-2235-mock",
     "sit-feedback-xss-mock",
@@ -4423,6 +4426,15 @@ target "9router-59800-mock" {
   context    = "../docker/9router-59800-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/9router-59800-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "9router-62328-mock" {
+  name       = "9router-62328-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/9router-62328-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/9router-62328-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30002,6 +30014,15 @@ target "podcast-generator-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "podlove-13001-mock" {
+  name       = "podlove-13001-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/podlove-13001-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/podlove-13001-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "policyd-weight-detect-mock" {
   name       = "policyd-weight-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33134,6 +33155,15 @@ target "singapore-adminusers-mock" {
   context    = "../docker/singapore-adminusers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/singapore-adminusers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sip-58479-mock" {
+  name       = "sip-58479-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sip-58479-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sip-58479-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

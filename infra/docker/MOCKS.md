@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 9router-59800-mock
 - 9router/CVE-2026-59800
 
+## 9router-62328-mock
+- 9router/CVE-2026-62328
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -15529,6 +15532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## podcast-generator-xss-mock
 - podcast-generator/podcast-generator-themes-xss
 
+## podlove-13001-mock
+- podlove-publisher/CVE-2026-13001
+
 ## policyd-weight-detect-mock
 - general/policyd-weight-detect
 
@@ -16629,6 +16635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## singapore-adminusers-mock
 - singapore/singapore-adminusers-csv-disclosure
+
+## sip-58479-mock
+- sustainable-irrigation-platform/CVE-2026-58479
 
 ## sip-server-banner-mock
 - asterisk/CVE-2007-1306
