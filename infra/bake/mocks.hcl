@@ -4113,6 +4113,7 @@ group "default" {
     "wordpress-2026-lot173-mock",
     "wordpress-2026-lot182-mock",
     "wordpress-2026-lot197-mock",
+    "wordpress-2026-lot202-mock",
     "wordpress-2026-proof-mock",
     "wordpress-2287-mock",
     "wordpress-2334-mock",
@@ -4354,6 +4355,7 @@ group "default" {
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
+    "wp-saveto-wishlist-mock",
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-signup-signin-mock",
@@ -41290,6 +41292,15 @@ target "wordpress-2026-lot197-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2026-lot202-mock" {
+  name       = "wordpress-2026-lot202-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2026-lot202-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2026-lot202-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2026-proof-mock" {
   name       = "wordpress-2026-proof-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43456,6 +43467,15 @@ target "wp-safe-search-4518-mock" {
   context    = "../docker/wp-safe-search-4518-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-safe-search-4518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-saveto-wishlist-mock" {
+  name       = "wp-saveto-wishlist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-saveto-wishlist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-saveto-wishlist-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

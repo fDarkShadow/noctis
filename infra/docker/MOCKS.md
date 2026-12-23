@@ -6110,6 +6110,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-0a-multiple
 - openfire/openfire-3-6-2-multiple
 - openfire/openfire-3-6-5-multiple
+- ordasoft-joomla-cck/CVE-2026-102428
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
@@ -6159,8 +6160,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-82901
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
+- wordpress-vikappointments/CVE-2026-87115
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-wp-stats-manager/CVE-2026-96267
 - wordpress-yith-request-a-quote/CVE-2026-84238
+- zitadel/CVE-2026-105211
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -19622,6 +19626,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-teoro/CVE-2026-62068
 - wordpress-volos/CVE-2026-62066
 
+## wordpress-2026-lot202-mock
+- wordpress-llavero-io/CVE-2026-89213
+- wordpress-recordbrowser/CVE-2026-89232
+- wordpress-site-setup-wizard/CVE-2026-89195
+- wordpress-wp-partner/CVE-2026-89234
+- wordpress-wpcues-basic-quiz/CVE-2026-89214
+
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
 - wordpress-rtmedia/CVE-2026-59549
@@ -20424,6 +20435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-safe-search-4518-mock
 - wordpress/CVE-2010-4518
+
+## wp-saveto-wishlist-mock
+- wordpress-saveto-wishlist-lite/CVE-2026-89236
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
