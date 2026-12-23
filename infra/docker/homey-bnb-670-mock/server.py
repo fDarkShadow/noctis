@@ -19,8 +19,11 @@ from mocklib import serve
 
 MODE = os.environ.get("HOMEY_MODE", "patched")
 PREFIX = os.environ.get("HOMEY_PREFIX", "")
-LOGIN = ('<html><form method="post" action="index.php"><input type="text" name="username">'
-         '<input type="password" name="password"><input type="submit" name="login" value="Login"></form></html>')
+LOGIN = ('<html><form action="search.php"><input type="text" name="q"></form>'
+         '<form method="post" action="index.php"><input type="text" name="username">'
+         '<input type="password" name="password"><input type="submit" name="login" value="Login"></form>'
+         '<form method="post" action="index.php"><input type="email" name="email">'
+         '<input type="submit" name="forgot" value="Send"></form></html>')
 DASHBOARD = '<html><h1>Dashboard</h1><a href="logout.php">Logout</a></html>'
 
 
@@ -67,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode())
         if MODE == "catchall":
             return self._send(200, DASHBOARD)
-        if MODE == "other" or self._page() != "/admin/index.php" or "login" not in form:
+        if MODE == "other" or self._page() != "/admin/index.php" or "login" not in form or "forgot" in form or "q" in form:
             return self._send(404, "Not found")
         injected = form.get("username") == ["'=' 'or'"] and form.get("password") == ["'=' 'or'"]
         if MODE == "open" or (MODE == "vuln" and injected):
