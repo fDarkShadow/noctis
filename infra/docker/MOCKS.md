@@ -1735,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitweaver-register-xss-mock
 - bitweaver/bitweaver-register-path-xss
 
+## bitzoom-mock
+- bitzoom/CVE-2018-25163
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
@@ -3321,6 +3324,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - facturascripts/CVE-2026-45693
 - wordpress-wp-businessdirectory/CVE-2026-89272
 
+## cve-2026-lot680-mock
+- kepler-wallpaper/CVE-2019-25576
+- netartmedia-real-estate-portal/CVE-2019-25542
+- phptransformer/CVE-2019-25579
+- simplepress-cms/CVE-2019-25575
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
@@ -4637,6 +4646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## evershop-mock
 - evershop/CVE-2026-115323
+
+## eversync-mock
+- eversync/CVE-2018-25164
 
 ## evidently-75111-mock
 - evidently/CVE-2026-75111
@@ -14416,6 +14428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memphis-mock
 - memphis/CVE-2026-145825
 
+## meneame-pligg-mock
+- pligg/CVE-2018-25166
+
 ## merak-webmail-1503-mock
 - merak-webmail/CVE-2015-1503
 
@@ -14939,6 +14954,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## musicbox-xss-mock
 - musicbox/musicbox-index-search-xss
+
+## musicco-mock
+- musicco/CVE-2018-25181
 
 ## muster-mock
 - muster/CVE-2011-4714
@@ -17832,6 +17850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pecio-cms-xss-mock
 - pecio-cms/search-term-xss
+
+## pedidos-mock
+- pedidos/CVE-2018-25172
 
 ## pelco-sarix-detect-mock
 - pelco-sarix/pelco-sarix-detect
@@ -24006,6 +24027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-dsidxpress-4521-mock
 - wp-dsidxpress/CVE-2014-4521
+
+## wp-duplicator-11738-mock
+- wordpress-duplicator/CVE-2020-11738
 
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207

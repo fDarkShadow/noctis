@@ -435,6 +435,7 @@ group "default" {
     "bitweaver-5192-mock",
     "bitweaver-mock",
     "bitweaver-register-xss-mock",
+    "bitzoom-mock",
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
@@ -898,6 +899,7 @@ group "default" {
     "cve-2026-lot547-mock",
     "cve-2026-lot572-mock",
     "cve-2026-lot576-mock",
+    "cve-2026-lot680-mock",
     "cve2026-lot468-mock",
     "cvs-pserver-mock",
     "cvsweb-detect-mock",
@@ -1309,6 +1311,7 @@ group "default" {
     "eventum-login-xss-mock",
     "everfocus-lfi-mock",
     "evershop-mock",
+    "eversync-mock",
     "evidently-75111-mock",
     "exagrid-default-credentials-mock",
     "excel-mcp-mock",
@@ -2614,6 +2617,7 @@ group "default" {
     "memcached-tcp-mock",
     "memphis-mdocs-traversal-mock",
     "memphis-mock",
+    "meneame-pligg-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-4556-mock",
     "merak-webmail-mock",
@@ -2786,6 +2790,7 @@ group "default" {
     "musebot-mock",
     "music-daemon-mock",
     "musicbox-xss-mock",
+    "musicco-mock",
     "muster-mock",
     "muucmf-mock",
     "mvnforum-1183-mock",
@@ -3343,6 +3348,7 @@ group "default" {
     "pearl-ip-camera-mock",
     "pearweb-mock",
     "pecio-cms-xss-mock",
+    "pedidos-mock",
     "pelco-sarix-detect-mock",
     "pelco-videoxpert-detect-mock",
     "pelco-videoxpert-mock",
@@ -5215,6 +5221,7 @@ group "default" {
     "wp-dokan-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
+    "wp-duplicator-11738-mock",
     "wp-duplicator-17207-mock",
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
@@ -9473,6 +9480,15 @@ target "bitweaver-register-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bitzoom-mock" {
+  name       = "bitzoom-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitzoom-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitzoom-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bizdb-mock" {
   name       = "bizdb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13620,6 +13636,15 @@ target "cve-2026-lot576-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cve-2026-lot680-mock" {
+  name       = "cve-2026-lot680-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cve-2026-lot680-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cve-2026-lot680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cve2026-lot468-mock" {
   name       = "cve2026-lot468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17288,6 +17313,15 @@ target "evershop-mock" {
   context    = "../docker/evershop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/evershop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eversync-mock" {
+  name       = "eversync-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eversync-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eversync-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28954,6 +28988,15 @@ target "memphis-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "meneame-pligg-mock" {
+  name       = "meneame-pligg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meneame-pligg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meneame-pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "merak-webmail-1503-mock" {
   name       = "merak-webmail-1503-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30484,6 +30527,15 @@ target "musicbox-xss-mock" {
   context    = "../docker/musicbox-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/musicbox-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "musicco-mock" {
+  name       = "musicco-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musicco-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musicco-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35463,6 +35515,15 @@ target "pecio-cms-xss-mock" {
   context    = "../docker/pecio-cms-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pedidos-mock" {
+  name       = "pedidos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pedidos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pedidos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -52212,6 +52273,15 @@ target "wp-dsidxpress-4521-mock" {
   context    = "../docker/wp-dsidxpress-4521-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-dsidxpress-4521-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-duplicator-11738-mock" {
+  name       = "wp-duplicator-11738-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-duplicator-11738-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-duplicator-11738-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
