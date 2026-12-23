@@ -426,7 +426,7 @@
   "asbru-cms/asbru-detect.yaml": "2f8b23b184ea49b018666c5846c25d15cc945361572c2f0e2880408b8bb1b86e",
   "asbru-cms/asbru-webinf-path-traversal.yaml": "5eb9547067f2ec9db4f084311de6dcb195bef9983aaa214b2de20fd5cf994113",
   "ashop/CVE-2019-25507.yaml": "87871e300ee6f05ff70aefaa282805c2085c9149089f4785742251f2fa8d5aa8",
-  "ask-expert-script/CVE-2019-25676.yaml": "c383bba3698500f0592e6a78a23b8ce9d0fd4ab3c405da78ada6fc234a35269c",
+  "ask-expert-script/CVE-2019-25676.yaml": "e62aaad3e0db2e1f5e18419042ac579190b8fb376efa1004d2cd9f0a33500f40",
   "asp-cms/asp-cms-news-database-exposure.yaml": "82d9df2b762820d117669700337c6582d6f2b3ba9ad83c61b710c7c0b2031d90",
   "asp-dev-xm-forum/CVE-2005-1008.yaml": "82025f452fe5f224b08a4e06a8bc1ec770fe3469d9322ccee9e7b9803729d877",
   "asp-inline-calendar/CVE-2005-1481.yaml": "31b075b5f018124598b75c24253e4facced7bbd0a8295c7da3d505423b291264",

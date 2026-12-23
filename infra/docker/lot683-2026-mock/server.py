@@ -3,7 +3,7 @@
 
 L683_APP:  news | askexpert | giftshop | kados | resourcespace
 L683_MODE: vuln | patched (input treated as data) | echo (every request reflected, nothing executed)
-L683_VARIANT: giftshop "quoted"; askexpert "xss" (only the reflection), "quoted" (only the quoted form);
+L683_VARIANT: giftshop "quoted"; askexpert "quoted" (only the quoted form);
               resourcespace "saved" (the account has a watched search), "login" (no anonymous access)
 """
 import html
@@ -53,13 +53,8 @@ class Handler(BaseHTTPRequestHandler):
         if APP == "askexpert":
             if path == "/list-details.php":
                 wanted = "1' and %s#" % EXTRACT if VARIANT == "quoted" else "1 and " + EXTRACT
-                hit = VULN and VARIANT != "xss" and q.get("view") == wanted
+                hit = VULN and q.get("view") == wanted
                 return self.reply(200, XPATH if hit else "<h1>Question</h1>")
-            if path == "/categorysearch.php":
-                value = q.get("cateid", "")
-                if not (VULN and VARIANT in ("", "xss")):
-                    value = html.escape(value)
-                return self.reply(200, "<h1>Category %s</h1>" % value)
 
         if APP == "giftshop" and path == "/":
             wanted = "1' and %s#" % EXTRACT if VARIANT == "quoted" else "1 and " + EXTRACT
