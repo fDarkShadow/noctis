@@ -539,6 +539,7 @@ group "default" {
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "charx-mock",
+    "charx-mqtt-mock",
     "chatdev-mock",
     "chatwoot-mock",
     "checkpoint-cpm-mock",
@@ -2999,6 +3000,7 @@ group "default" {
     "pcanywhere-data-tcp-mock",
     "pcanywhere-status-udp-mock",
     "pccs-mysqladm-mock",
+    "pcp-pmproxy-mock",
     "pcworx-tcp-detect-mock",
     "pdfding-mock",
     "pdg-shopping-cart-mock",
@@ -3425,6 +3427,7 @@ group "default" {
     "register-plus-redux-xss-mock",
     "registration-form-woocommerce-54807-mock",
     "regresshion-mock",
+    "remote-api-mock",
     "remotelyanywhere-mock",
     "remotelyanywhere-xss-mock",
     "remotenc-4202-mock",
@@ -9817,6 +9820,14 @@ target "charx-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/charx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "charx-mqtt-mock" {
+  name       = "charx-mqtt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/charx-mqtt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/charx-mqtt-mock:${variant}"]
 }
 
 target "chatdev-mock" {
@@ -31797,6 +31808,15 @@ target "pccs-mysqladm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pcp-pmproxy-mock" {
+  name       = "pcp-pmproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pcp-pmproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pcp-pmproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pcworx-tcp-detect-mock" {
   name       = "pcworx-tcp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35594,6 +35614,15 @@ target "regresshion-mock" {
   context    = "../docker/regresshion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/regresshion-mock:${variant}"]
+}
+
+target "remote-api-mock" {
+  name       = "remote-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remote-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remote-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "remotelyanywhere-mock" {
