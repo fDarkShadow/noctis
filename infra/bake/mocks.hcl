@@ -4582,6 +4582,7 @@ group "default" {
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-crmperks-2026-mock",
     "wp-css-compress-lfi-mock",
     "wp-cta-4661-mock",
     "wp-custom-pages-mock",
@@ -4708,6 +4709,7 @@ group "default" {
     "wp-uncanny-toolkit-mock",
     "wp-universal-post-manager-mock",
     "wp-upm-polls-mock",
+    "wp-upsell-bump-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
@@ -45846,6 +45848,15 @@ target "wp-cp-multiview-calendar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-crmperks-2026-mock" {
+  name       = "wp-crmperks-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-crmperks-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-crmperks-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-css-compress-lfi-mock" {
   name       = "wp-css-compress-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -46977,6 +46988,15 @@ target "wp-upm-polls-mock" {
   context    = "../docker/wp-upm-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-upm-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-upsell-bump-mock" {
+  name       = "wp-upsell-bump-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-upsell-bump-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-upsell-bump-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

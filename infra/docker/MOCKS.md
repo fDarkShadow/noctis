@@ -21403,6 +21403,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
+## wp-crmperks-2026-mock
+- wordpress-cf7-constant-contact/CVE-2026-49106
+- wordpress-cf7-hubspot/CVE-2026-49763
+- wordpress-cf7-mailchimp/CVE-2026-49765
+- wordpress-cf7-zendesk/CVE-2026-49105
+
 ## wp-css-compress-lfi-mock
 - wordpress-wp-css/wp-css-compress-lfi
 
@@ -21832,6 +21838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli
+
+## wp-upsell-bump-mock
+- wordpress-upsell-order-bump/CVE-2026-49110
 
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
