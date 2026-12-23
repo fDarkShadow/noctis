@@ -3245,6 +3245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deepseek-harness-mock
 - deepseek-harness/CVE-2026-82533
 
+## deeptutor-mock
+- deeptutor/CVE-2026-51876
+
 ## deepwiki-mock
 - deepwiki/CVE-2026-72567
 
@@ -6711,6 +6714,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openfire/openfire-3-6-5-multiple
 - openziti/CVE-2026-58165
 - ordasoft-joomla-cck/CVE-2026-102428
+- pictshare/CVE-2026-104051
 - pligg/multiple-vulnerabilities-1-1-4
 - punbb/img-tag-xss-version
 - punbb/profile-xss-version
@@ -6765,6 +6769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bricksforge/CVE-2026-85097
 - wordpress-creative-mail/CVE-2026-3985
 - wordpress-divi-ajax-filter/CVE-2026-11613
+- wordpress-divi-membership/CVE-2026-19660
 - wordpress-drag-and-drop-elementor/CVE-2026-124218
 - wordpress-elementra-theme/CVE-2026-39529
 - wordpress-emallshop-theme/CVE-2026-39443
@@ -6790,6 +6795,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-wpml/CVE-2026-76877
 - wordpress-yith-request-a-quote/CVE-2026-84238
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
+- yeswiki/CVE-2026-104445
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
 - zitadel/CVE-2026-44671
