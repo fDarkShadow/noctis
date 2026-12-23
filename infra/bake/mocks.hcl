@@ -1696,6 +1696,7 @@ group "default" {
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "homey-bnb-670-mock",
     "honeywell-ip-camera-detect-mock",
     "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
@@ -20719,6 +20720,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "homey-bnb-670-mock" {
+  name       = "homey-bnb-670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homey-bnb-670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homey-bnb-670-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

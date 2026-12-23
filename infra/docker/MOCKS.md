@@ -5917,6 +5917,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homeseer-hs2-mock
 - homeseer/CVE-2011-4836
 
+## homey-bnb-670-mock
+- homey-bnb/CVE-2019-25490
+- homey-bnb/CVE-2019-25494
+
 ## honeywell-ip-camera-detect-mock
 - honeywell-ip-camera/honeywell-ip-camera-detect
 
