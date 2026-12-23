@@ -530,6 +530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
 
+## anyquery-mock
+- anyquery/CVE-2026-54629
+
 ## apache-answer-2026-mock
 - apache-answer/CVE-2026-24735
 
@@ -13226,6 +13229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## march-networks-visionweb-default-mock
 - march-networks/march-networks-visionweb-default-credentials
 
+## marcoscamara-ecommerce-template-mock
+- marcoscamara-ecommerce-template/CVE-2026-90896
+
 ## marimo-mock
 - marimo/CVE-2026-39987
 
@@ -15881,6 +15887,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openam-33439-mock
 - forgerock-openam/CVE-2026-33439
 
+## openam-62379-mock
+- forgerock-openam/CVE-2026-62263
+- forgerock-openam/CVE-2026-62379
+
 ## openbao-mock
 - openbao/CVE-2026-126310
 
@@ -17462,6 +17472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## praisonai-mock
 - praisonai/CVE-2026-140348
+
+## praisonai-ts-mcp-mock
+- praisonai/CVE-2026-57139
 
 ## prefect-mock
 - prefect/CVE-2026-3514

@@ -171,6 +171,7 @@ group "default" {
     "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "anyquery-mock",
     "apache-answer-2026-mock",
     "apache-archiva-mock",
     "apache-cve-2021-41773",
@@ -2335,6 +2336,7 @@ group "default" {
     "mantisbt-mock",
     "manx-login-xss-mock",
     "march-networks-visionweb-default-mock",
+    "marcoscamara-ecommerce-template-mock",
     "marimo-mock",
     "marker-mock",
     "marmite-mock",
@@ -2824,6 +2826,7 @@ group "default" {
     "open-xchange-server-detect-mock",
     "openaev-24467-mock",
     "openam-33439-mock",
+    "openam-62379-mock",
     "openbao-mock",
     "openbb-board-fid-xss-mock",
     "openbb-mock",
@@ -3336,6 +3339,7 @@ group "default" {
     "praisonai-call-agents-mock",
     "praisonai-call-mock",
     "praisonai-mock",
+    "praisonai-ts-mcp-mock",
     "prefect-mock",
     "premmerce-wishlist-mock",
     "preprojects-sqli-mock",
@@ -6627,6 +6631,15 @@ target "anti-web-mock" {
   context    = "../docker/anti-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anti-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anyquery-mock" {
+  name       = "anyquery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anyquery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anyquery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25967,6 +25980,15 @@ target "march-networks-visionweb-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "marcoscamara-ecommerce-template-mock" {
+  name       = "marcoscamara-ecommerce-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/marcoscamara-ecommerce-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/marcoscamara-ecommerce-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "marimo-mock" {
   name       = "marimo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30327,6 +30349,15 @@ target "openam-33439-mock" {
   context    = "../docker/openam-33439-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openam-33439-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openam-62379-mock" {
+  name       = "openam-62379-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openam-62379-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openam-62379-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -34909,6 +34940,15 @@ target "praisonai-mock" {
   context    = "../docker/praisonai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/praisonai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "praisonai-ts-mcp-mock" {
+  name       = "praisonai-ts-mcp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/praisonai-ts-mcp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/praisonai-ts-mcp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
