@@ -23527,7 +23527,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lms/CVE-2026-129961
 - nocodb/CVE-2026-130723
 - nocodb/CVE-2026-130729
+- nocodb/CVE-2026-149452
 - wordpress-rus-to-lat-advanced/CVE-2026-115815
+
+## wp-lot585-2026-mock
+- wordpress-easy-upload-files-during-checkout/CVE-2026-15347
+- wordpress-infocob-crm-forms/CVE-2026-130636
+- wordpress-locateandfilter/CVE-2026-116625
+- wordpress-shibboleth/CVE-2026-121719
 
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
