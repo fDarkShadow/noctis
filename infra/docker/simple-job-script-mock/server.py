@@ -2,7 +2,8 @@
 """Simple Job Script stand-in: home page, job applications AJAX endpoint, job search and recruiter registration.
 
 SJS_MODE: vuln, patched (values cast to numbers), other (not Simple Job Script but answers the same POSTs),
-slow (Simple Job Script marker, every registration reply is slow)."""
+slow (Simple Job Script marker, every registration reply is slow), tarpit (any request naming SLEEP is held for a
+fixed time, as a filtering proxy would)."""
 import json
 import os
 import re
@@ -60,6 +61,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/register-recruiters":
             m = re.search(r"SLEEP\((\d+)\)", form.get("employerid", ""))
             if MODE == "slow":
+                time.sleep(5.5)
+            elif MODE == "tarpit" and m:
                 time.sleep(5.5)
             elif vuln and m and form.get("step") == "2" and form.get("updatingEntry"):
                 time.sleep(min(int(m.group(1)), 10))
