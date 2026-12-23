@@ -21939,6 +21939,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-super-forms/CVE-2026-14894
 - wordpress-ultimate-member/CVE-2026-15290
 
+## wp-lot390-mock
+- wordpress-miniorange-discord-integration/CVE-2026-59545
+- wordpress-thrive-quiz-builder/CVE-2026-59544
+- wordpress-woo-paypal-gateway/CVE-2026-59547
+- wordpress-wpdm-premium-packages/CVE-2026-61943
+- wordpress-ziina/CVE-2026-59554
+
 ## wp-lot61-mock
 - wordpress-ecommerce-product-catalog/CVE-2026-52693
 - wordpress-fastdup/CVE-2026-52703
