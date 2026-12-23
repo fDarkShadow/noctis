@@ -15,6 +15,8 @@ from mocklib import serve
 MODE = os.environ.get("YESWIKI_MODE", "patched")
 VULN = MODE == "vuln"
 RELEASE = "4.6.3" if VULN else "4.6.4"
+# YESWIKI_HIDE=1: a theme without the release in its footer, so the probe itself is exercised.
+HIDE = os.environ.get("YESWIKI_HIDE") == "1"
 INJECT = re.compile(r"^imported-form\[1\+\(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a UNION SELECT 2\)\]$")
 
 
@@ -36,7 +38,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other":
             return "<html><title>Company wiki</title><body>Welcome</body></html>"
         return ('<!doctype html><html><head><title>Wiki : BazaR</title></head><body>'
-                f'<footer>Galope sous <a data-toggle="tooltip" title="doryphore {RELEASE}" '
+                '<footer>Galope sous <a data-toggle="tooltip" '
+                + ('' if HIDE else f'title="doryphore {RELEASE}" ') +
                 'href="https://www.yeswiki.net">YesWiki</a></footer></body></html>')
 
     def do_GET(self):
