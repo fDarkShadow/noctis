@@ -277,6 +277,7 @@ resp.status      integer         ← HTTP status code (200, 404, …)
 resp.body        string          ← response body as UTF-8
                                    text/* or untyped replies: CR CR…LF becomes CRLF, a lone CR
                                    becomes LF, so line anchors work (crawl bodies too)
+                                   a reply with `Content-Encoding: gzip` is decoded (8 MiB max)
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)
