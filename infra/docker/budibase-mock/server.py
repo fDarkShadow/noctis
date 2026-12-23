@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Budibase application service mock: vuln 3.30.6, patched 3.33.4, other = another product serving /version."""
+"""Budibase application service mock: vuln 3.30.6, patched 3.33.4, other = another product serving /version.
+
+BUDIBASE_OIDC=1 activates SSO, BUDIBASE_LITELLM=1 stores a legacy key, BUDIBASE_STATUS_VERSION overrides
+the release of /api/system/status."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
