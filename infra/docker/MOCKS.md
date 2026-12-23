@@ -1887,6 +1887,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bscw/CVE-2014-2301
 
 ## budibase-mock
+- budibase/CVE-2026-137493
 - budibase/CVE-2026-137497
 - budibase/CVE-2026-137499
 - budibase/CVE-2026-35216
@@ -2861,6 +2862,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/consul-no-acl
 
 ## contact-form-entries-9843-mock
+- wordpress-contact-form-entries/CVE-2026-115867
 - wordpress-contact-form-entries/CVE-2026-9843
 
 ## contao-4335-mock
@@ -19588,6 +19590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## sneeit-framework-mock
+- wordpress-sneeit-framework/CVE-2026-106125
 
 ## snif-path-xss-mock
 - snif/snif-index-path-xss
