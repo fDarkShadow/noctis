@@ -16119,6 +16119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ofbiz-45195-mock
 - ofbiz/CVE-2024-45195
 
+## ofbiz-82904-mock
+- ofbiz/CVE-2026-82904
+
 ## ofbiz-default-credentials-mock
 - ofbiz/default-credentials
 
@@ -17986,6 +17989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## puppet-enterprise-detect-mock
 - puppet-enterprise/puppet-enterprise-detect
+
+## puppet-server-mock
+- puppet-server/CVE-2026-115731
 
 ## pvr-media-reviews-mock
 - wordpress-pvr-media-reviews/CVE-2026-128900
