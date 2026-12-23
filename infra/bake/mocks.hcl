@@ -1618,6 +1618,7 @@ group "default" {
     "hudson-autodiscovery-detect-mock",
     "hudson-ci-detect-mock",
     "hudson-groovy-console-mock",
+    "hue-bridge-pro-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
     "humax-gateway-detect-mock",
@@ -3478,6 +3479,7 @@ group "default" {
     "rsdoctor-mock",
     "rsh-service-detect-mock",
     "rstatd-mock",
+    "rsync-53791-mock",
     "rsync-detect-mock",
     "rsync-mock",
     "rtsp-detect-mock",
@@ -19452,6 +19454,15 @@ target "hudson-groovy-console-mock" {
   context    = "../docker/hudson-groovy-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hudson-groovy-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hue-bridge-pro-mock" {
+  name       = "hue-bridge-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hue-bridge-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hue-bridge-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36054,6 +36065,14 @@ target "rstatd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsync-53791-mock" {
+  name       = "rsync-53791-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsync-53791-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsync-53791-mock:${variant}"]
 }
 
 target "rsync-detect-mock" {
