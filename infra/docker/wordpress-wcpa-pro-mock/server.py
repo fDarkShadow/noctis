@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mock of a WordPress shop using WooCommerce Custom Product Addons Pro (CVE-2026-4001).
 Modes: vuln (5.4.1), patched (5.4.2), inner (assets only on the product page), readme (no asset
-version, readme served), libs (only bundled libraries are loaded), free (the free plugin's assets)."""
+version, readme served), libs (only bundled libraries are loaded), free (the free plugin's assets),
+mixed (other versions listed before the plugin's own); WCPA_VERSION overrides the release."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
@@ -9,12 +10,17 @@ from urllib.parse import urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WCPA_MODE", "patched")
-VERSION = "5.4.2" if MODE == "patched" else "5.4.1"
+VERSION = os.environ.get("WCPA_VERSION") or ("5.4.2" if MODE == "patched" else "5.4.1")
 SLUG = "woo-custom-product-addons" if MODE == "free" else "woo-custom-product-addons-pro"
 BASE = f"/wp-content/plugins/{SLUG}"
 QUERY = "" if MODE == "readme" else "?ver=" + VERSION
 ASSETS = (f"<link rel='stylesheet' href='{BASE}/assets/plugins/select2/select2.min.css?ver=4.0.13' />\n"
           f"<script src=\"{BASE}/assets/js/vendor/moment.min.js?ver=2.29.4\"></script>\n")
+if MODE == "mixed":
+    # an unlisted library, then an asset without a version (WordPress appends its own)
+    ASSETS += ("<meta name=\"generator\" content=\"WordPress 6.7.1\" />\n"
+               f"<script src=\"{BASE}/assets/js/color.js?ver=1.5.0\"></script>\n"
+               f"<script src=\"{BASE}/assets/js/fields.js?ver=6.7.1\"></script>\n")
 if MODE != "libs":
     ASSETS += (f"<link rel='stylesheet' href='{BASE}/assets/css/style.css{QUERY}' />\n"
                f"<script src=\"{BASE}/assets/js/front-end.js{QUERY}\"></script>\n")
