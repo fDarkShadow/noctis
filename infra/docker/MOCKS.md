@@ -15788,6 +15788,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openshift-console-mock
 - openshift-console/CVE-2026-75887
 
+## opensign-server-mock
+- opensign/CVE-2026-72688
+- opensign/CVE-2026-72691
+- opensign/CVE-2026-72692
+
 ## opensis-mock
 - opensis/CVE-2014-8366
 
@@ -16615,6 +16620,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpfm-mock
 - phpfm/CVE-2026-72592
+- phpfm/CVE-2026-72593
 
 ## phpgedview-rfi-mock
 - phpgedview/phpgedview-pgv-base-directory-file-inclusion
