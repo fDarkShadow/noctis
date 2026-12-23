@@ -4460,6 +4460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
 
+## geonetwork-mock
+- geonetwork/CVE-2026-63219
+
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
@@ -6106,11 +6109,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-geodirectory/CVE-2026-84813
+- wordpress-ninja-forms-uploads/CVE-2026-81773
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-28192
 - wordpress-piotnet-addons-for-elementor-pro/CVE-2026-4885
 - wordpress-vavo-core/CVE-2026-28570
 - wordpress-vikappointments/CVE-2026-15918
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-66682
+- wordpress-yith-request-a-quote/CVE-2026-84238
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
