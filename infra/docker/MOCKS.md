@@ -21120,6 +21120,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-surecart/CVE-2026-120574
 - wordpress-ultimate-addons-contact-form-7/CVE-2026-102435
 
+## wordpress-lot342-2026-mock
+- wordpress-backup-backup/CVE-2026-39480
+- wordpress-broadcast-live-video/CVE-2026-27053
+- wordpress-easy-digital-downloads/CVE-2026-39503
+- wordpress-icontrolwp/CVE-2026-34901
+- wordpress-simple-membership/CVE-2026-34886
+
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
 - wordpress-motive-commerce-search/CVE-2026-42664
