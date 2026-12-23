@@ -6623,5 +6623,6 @@
   "CVE-2026-84473": {"primary":[],"secondary":[9.8]},
   "CVE-2026-119075": {"primary":[],"secondary":[9.8]},
   "CVE-2026-93755": {"primary":[],"secondary":[7.2]},
-  "CVE-2026-109925": {"primary":[],"secondary":[8.6]}
+  "CVE-2026-109925": {"primary":[],"secondary":[8.6]},
+  "CVE-2026-130010": {"primary":[],"secondary":[8.1]}
 }
