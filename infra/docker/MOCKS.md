@@ -13827,8 +13827,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-phpcoverage-home-xss-mock
 - moodle/moodle-phpcoverage-home-xss
 
+## mooncake-106037-mock
+- mooncake/CVE-2026-106037
+
 ## mooncake-106038-mock
 - mooncake/CVE-2026-106038
+
+## mooncake-106040-mock
+- mooncake/CVE-2026-106040
 
 ## moonlit-backdoor-mock
 - general/moonlit-backdoor
@@ -21559,6 +21565,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-thank-you-page-customizer/CVE-2026-81786
 - wordpress-wp-fast-total-search/CVE-2026-84821
 - wordpress-zhbackup/CVE-2026-81804
+
+## wordpress-2026-lot491-mock
+- wordpress-sermone/CVE-2026-48199
+- wordpress-snapshotify/CVE-2026-42413
+- wordpress-woo-bulk-editor/CVE-2026-95526
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
