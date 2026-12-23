@@ -4772,6 +4772,7 @@ group "default" {
     "wordpress-themes-poi-355-mock",
     "wordpress-themes-poi-358-mock",
     "wordpress-themes-poi-407-mock",
+    "wordpress-themes-poi-500-mock",
     "wordpress-themes-xss-mock",
     "wordpress-thumbpress-mock",
     "wordpress-toolspack-53366-mock",
@@ -47821,6 +47822,15 @@ target "wordpress-themes-poi-407-mock" {
   context    = "../docker/wordpress-themes-poi-407-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-themes-poi-407-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-poi-500-mock" {
+  name       = "wordpress-themes-poi-500-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-poi-500-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-poi-500-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
