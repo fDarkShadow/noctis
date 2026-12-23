@@ -5472,6 +5472,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - gorse/CVE-2026-56782
 
 ## goshs-mock
+- goshs/CVE-2026-150705
 - goshs/CVE-2026-40189
 
 ## gosmart-mock
@@ -13138,6 +13139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lerobot-mock
 - lerobot/CVE-2026-25874
+
+## letta-postgres-mock
+- letta/CVE-2026-150649
 
 ## lexmark-fingerd-detect-mock
 - lexmark/lexmark-fingerd-detect
@@ -22409,6 +22413,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-102251
 - wordpress-woocommerce-abandoned-cart-pro/CVE-2026-97668
 - wordpress-wp-site-age-gate/CVE-2026-104800
+
+## wordpress-2026-lot589-mock
+- wordpress-ali2woo-lite/CVE-2026-148824
+- wordpress-ali2woo-lite/CVE-2026-148824-include
+- wordpress-simple-user-registration/CVE-2026-9020
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533

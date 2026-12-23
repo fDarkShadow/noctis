@@ -119,7 +119,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, `rand_*`, and query building (`url_encode`, `with_param`).
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `des_ecb_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `scram_sha256_proof`, `base64_*`), binary `pack`/`unpack`, `rand_*`, and query building (`url_encode`, `with_param`).
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
