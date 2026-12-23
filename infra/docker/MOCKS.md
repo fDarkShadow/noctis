@@ -8391,6 +8391,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - modula/CVE-2026-107659
 - n-central/CVE-2026-129275
 - n-central/CVE-2026-86218
+- netartmedia-php-scripts/netartmedia-scripts-login-sqli
 - netis/CVE-2026-36540
 - newsblogger/CVE-2025-12821
 - nextcloud/CVE-2018-3761
@@ -10002,6 +10003,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2025-59020
 - typo3/CVE-2025-59021
 - typo3/CVE-2025-59022
+- uhotelbooking/CVE-2019-25530
 - usebb/usebb-rss-forum-permission-bypass
 - usermin/CVE-2007-3156
 - usermin/CVE-2014-3883
@@ -13792,6 +13794,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opencats/CVE-2021-47936
 - wordpress-download-from-files/CVE-2021-47940
 - wordpress-mstore-api/CVE-2021-47933
+
+## lot678-sqli-mock
+- netartmedia-php-scripts/netartmedia-scripts-login-sqli
+- uhotelbooking/CVE-2019-25530
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
