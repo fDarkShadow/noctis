@@ -797,6 +797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avada-builder-6279-mock
 - avada-builder/CVE-2026-6279
 
+## avada-builder-8713-mock
+- avada-builder/CVE-2026-8713
+
 ## avcon6-mock
 - avcon6/avcon6-login-action-ognl-rce
 
@@ -808,6 +811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aventail-asap-mock
 - sonicwall-aventail/aventail-asap-console-detect
+
+## aver-ptc-40624-mock
+- aver-ptc/CVE-2026-40624
 
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
@@ -2406,6 +2412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## consul-mock
 - general/consul-no-acl
+
+## contact-form-entries-9843-mock
+- wordpress-contact-form-entries/CVE-2026-9843
 
 ## contao-4335-mock
 - contao/CVE-2011-4335
@@ -14814,6 +14823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pfsense-wizard-xml-mock
 - pfsense/pfsense-wizard-xml-dir-traversal
+
+## pgadmin-12046-mock
+- pgadmin/CVE-2026-12046
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
