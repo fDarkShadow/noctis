@@ -506,3 +506,21 @@ steps:
         }
     }
 }
+
+/// The crawl identifies itself like `http_request` does (#13147: some
+/// applications answer 500 to a request without a `User-Agent`).
+#[tokio::test]
+async fn crawl_sends_a_user_agent() {
+    let app = Router::new().fallback(|req: Request| async move {
+        match req.headers().get(header::USER_AGENT) {
+            Some(v) if v == "noctis" => (StatusCode::OK, "<h1>ok</h1>"),
+            _ => (StatusCode::INTERNAL_SERVER_ERROR, ""),
+        }
+    });
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = Url::parse(&format!("http://{}/", listener.local_addr().unwrap())).unwrap();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+
+    let r = serde_json::to_value(crawl(&base, &CrawlConfig::default()).await).unwrap();
+    assert_eq!(r["pages"][0]["status"], 200, "{r}");
+}
