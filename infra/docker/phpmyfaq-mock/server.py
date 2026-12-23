@@ -69,6 +69,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.headers.get("User-Agent") is None:
+            # Real phpMyFAQ 3.1+ fails with a TypeError on such a request.
+            return self._send(500, "Internal Server Error")
         url = urlsplit(self.path)
         if url.path not in (BASE + "/index.php", BASE + "/"):
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
