@@ -555,6 +555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anyquery-mock
 - anyquery/CVE-2026-54629
 
+## anyshare-mock
+- anyshare/CVE-2024-58403
+
 ## apache-answer-2026-mock
 - apache-answer/CVE-2026-24735
 
@@ -1779,6 +1782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bluesoft-sn-cms-mock
 - bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
+
+## bmc-footprints-mock
+- bmc-footprints/CVE-2025-71257
 
 ## bmforum-topic-xss-mock
 - bmforum/bmforum-topic-filename-xss
@@ -4297,6 +4303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edrys-mock
 - edrys/CVE-2026-155018
 
+## edusoho-mock
+- edusoho/CVE-2023-7335
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
@@ -5332,6 +5341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## generic-http-xss-mock
 - generic-http/generic-xss-unknown-page
+
+## genieacs-mock
+- genieacs/CVE-2025-56015
 
 ## genixcms-mock
 - genixcms/CVE-2015-3933
@@ -19162,6 +19174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ruubikcms-image-mock
 - ruubikcms/ruubikcms-image-traversal
 
+## rvx-bulk-mock
+- wordpress-reviewx/CVE-2025-10679
+
 ## s3-bucket-listing-mock
 - general/s3-bucket-public-listing
 
@@ -23433,6 +23448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## workadventure-mock
 - workadventure/CVE-2026-157911
 
+## workorder-cms-mock
+- workorder-cms/CVE-2023-54340
+
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
 
@@ -24712,6 +24730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
+
+## zipcode-protect-mock
+- wordpress-zip-code-content-protection/CVE-2025-14353
 
 ## ziproxy-2350-mock
 - ziproxy/CVE-2010-2350

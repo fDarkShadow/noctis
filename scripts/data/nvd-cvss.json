@@ -4832,6 +4832,8 @@
   "CVE-2013-4999": {"primary":[],"secondary":[]},
   "CVE-2013-5000": {"primary":[],"secondary":[]},
   "CVE-2013-5001": {"primary":[],"secondary":[]},
+  "CVE-2024-58403": {"primary":[],"secondary":[7.5]},
+  "CVE-2023-54340": {"primary":[],"secondary":[8.2]},
   "CVE-2013-5002": {"primary":[],"secondary":[]},
   "CVE-2013-5003": {"primary":[],"secondary":[]},
   "CVE-2013-5029": {"primary":[],"secondary":[]},
