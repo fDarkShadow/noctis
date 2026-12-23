@@ -2831,6 +2831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
+## databasus-mock
+- databasus/CVE-2026-110770
+
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
@@ -11421,6 +11424,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
+
+## junos-snmp-version-mock
+- juniper-junos/CVE-2026-101955
+- juniper-junos/CVE-2026-101983
+- juniper-junos/CVE-2026-101997
 
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
@@ -20144,6 +20152,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-tagninja-mock
 - wordpress-tagninja/wordpress-tagninja-profile-xss
+
+## wordpress-themes-lfi-198-mock
+- wordpress-armania-theme/CVE-2026-62092
+- wordpress-backhoe-theme/CVE-2026-62075
+- wordpress-fabius-theme/CVE-2026-62069
+- wordpress-flipmart-theme/CVE-2026-62070
+- wordpress-ozeum-theme/CVE-2026-62074
 
 ## wordpress-themes-lfi-2026-mock
 - wordpress-aalto/CVE-2026-42777

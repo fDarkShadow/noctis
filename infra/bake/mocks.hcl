@@ -778,6 +778,7 @@ group "default" {
     "dasan-gpon-grant-cookie-mock",
     "dasan-gpon-ont-detect-mock",
     "dasblog-mock",
+    "databasus-mock",
     "datalife-1412-mock",
     "datalogics-mock",
     "datatrack-mock",
@@ -1862,6 +1863,7 @@ group "default" {
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
+    "junos-snmp-version-mock",
     "junos-space-default-credentials-mock",
     "junos-space-detect-mock",
     "junos-web-login-mock",
@@ -4259,6 +4261,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-tagninja-mock",
+    "wordpress-themes-lfi-198-mock",
     "wordpress-themes-lfi-2026-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
@@ -11548,6 +11551,15 @@ target "dasblog-mock" {
   context    = "../docker/dasblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "databasus-mock" {
+  name       = "databasus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/databasus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/databasus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21231,6 +21243,14 @@ target "juniper-screenos-mock" {
   context    = "../docker/juniper-screenos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/juniper-screenos-mock:${variant}"]
+}
+
+target "junos-snmp-version-mock" {
+  name       = "junos-snmp-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-snmp-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-snmp-version-mock:${variant}"]
 }
 
 target "junos-space-default-credentials-mock" {
@@ -42636,6 +42656,15 @@ target "wordpress-tagninja-mock" {
   context    = "../docker/wordpress-tagninja-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-themes-lfi-198-mock" {
+  name       = "wordpress-themes-lfi-198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-lfi-198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-lfi-198-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
