@@ -8281,6 +8281,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nextcloud/CVE-2025-66512
 - nextcloud/CVE-2025-66547
 - nextcloud/CVE-2025-66552
+- nocodb/CVE-2026-151509
 - northstar/CVE-2026-88391
 - open-xchange/CVE-2013-4790
 - open-xchange/CVE-2013-5035
@@ -13816,6 +13817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
+
+## mcp-toolbox-115487-mock
+- mcp-toolbox/CVE-2026-115487
 
 ## mcp-toolbox-93328-mock
 - mcp-toolbox/CVE-2026-93328
@@ -24042,6 +24046,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
+
+## xwiki-promacros-mock
+- xwiki/CVE-2026-151563
 
 ## xx-net-mock
 - xx-net/CVE-2026-149799
