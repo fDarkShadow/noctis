@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748).
+"""WWBN AVideo mock (CVE-2026-28501, -33292, -33352, -33479, -33485, -72748, -86729).
 
 AVIDEO_MODE: vuln (synthetic server with every flaw at once, footer 26.0), patched (29.0,
 fixed behaviour), other (a different product that answers 200 to everything).
 AVIDEO_VERSION overrides the footer release (CVE-2026-72748 version test).
 """
+import itertools
 import json
 import os
 import re
@@ -18,6 +19,9 @@ MODE = os.environ.get("AVIDEO_MODE", "patched")
 VULN = MODE == "vuln"
 VERSION = os.environ.get("AVIDEO_VERSION") or ("26.0" if VULN else "29.0")
 SLEEP = re.compile(r"'\s*OR \(SELECT 0 FROM \(SELECT SLEEP\((\d)\)\)a\)")
+
+
+ATTEMPTS = itertools.count(1)
 
 
 def sleep_of(value, factor=1):
@@ -50,6 +54,17 @@ class Handler(BaseHTTPRequestHandler):
                    f'<script src="/view/js/addView.js" type="text/javascript"></script>\n'
                    f"<!--\n\nv:{VERSION}\n\n--></body></html>")
 
+    def _preauthorize(self):
+        # Fixed servers count these credential checks against the sign-in limit of 10.
+        if not VULN and next(ATTEMPTS) > 10:
+            self._send(429, json.dumps({"error": True, "msg": "Rate limit exceeded. Try again later",
+                                        "users_id": 0}), "application/json")
+            return
+        result = {"error": True, "msg": "Invalid credentials", "rtmpUrl": "", "expiresIn": 60}
+        self._send(200, json.dumps({"error": True, "msg": "Invalid credentials", "response": result,
+                                    "users_id": 0, "user_age": None, "session_id": None},
+                                   separators=(",", ":")), "application/json")
+
     def _categories(self, query):
         values = parse_qs(query).get("doNotShowCats[]", [])
         rows = [{"id": 1, "name": "Default", "clean_name": "default", "hierarchyAndName": "/Default"}]
@@ -75,6 +90,8 @@ class Handler(BaseHTTPRequestHandler):
             base = f"http://{self.headers.get('Host')}/plugin/Live/view/loopBGHLS"
             self._send(200, f"#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=300000\n{base}/res240/index.m3u8\n",
                        "text/plain;charset=UTF-8")
+        elif url.path == "/plugin/API/get.json.php" and parse_qs(url.query).get("APIName") == ["preauthorize"]:
+            self._preauthorize()
         elif url.path == "/objects/categories.json.php":
             self._categories(url.query)
         else:
