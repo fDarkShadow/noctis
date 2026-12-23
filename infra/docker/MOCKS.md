@@ -5816,6 +5816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ham3d-4302-mock
 - ham3d-shop-engine/CVE-2014-4302
 
+## hape-pkh-mock
+- hape-pkh/CVE-2018-25390
+
 ## haproxy-dpapi-mock
 - haproxy-dataplaneapi/CVE-2026-109575
 
@@ -8395,6 +8398,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - logmytrip/CVE-2026-16572
 - mailoptin/CVE-2026-109515
 - maxkb/CVE-2026-44847
+- meddream-pacs/CVE-2018-25372
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -14788,6 +14792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moos-mock
 - moos/CVE-2026-85427
 - moos/CVE-2026-85428
+
+## moosocial-store-mock
+- moosocial/CVE-2018-25371
 
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
@@ -21271,6 +21278,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tickets-cad-guest-tables-mock
 - tickets-cad/tickets-cad-guest-tables-disclosure
+
+## tickets-cad-sqli-mock
+- tickets-cad/CVE-2018-25399
+- tickets-cad/CVE-2018-25403
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
