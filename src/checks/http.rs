@@ -1,4 +1,6 @@
+use std::borrow::Cow;
 use std::collections::HashMap;
+use std::io::Read;
 use std::time::Duration;
 
 use bytes::Bytes;
@@ -36,6 +38,31 @@ fn body_md5_hex(bytes: &[u8]) -> String {
         .iter()
         .map(|b| format!("{b:02x}"))
         .collect()
+}
+
+/// Largest body `gunzip_body` expands to; the rest of a bigger one is dropped.
+const MAX_GUNZIP_BYTES: u64 = 8 * 1024 * 1024;
+
+/// Undo a `Content-Encoding: gzip` reply. No step asks for compression, but
+/// some applications force it, and their text could then not be matched. A
+/// body that is not gzip, or yields nothing, is returned as received.
+fn gunzip_body<'a>(bytes: &'a [u8], headers: &HashMap<String, String>) -> Cow<'a, [u8]> {
+    let gzip = headers
+        .get("content-encoding")
+        .is_some_and(|v| v.trim().eq_ignore_ascii_case("gzip"));
+    if !gzip {
+        return Cow::Borrowed(bytes);
+    }
+    let mut out = Vec::new();
+    // A truncated stream errors after filling `out` with what it could read.
+    let _ = flate2::read::GzDecoder::new(bytes)
+        .take(MAX_GUNZIP_BYTES)
+        .read_to_end(&mut out);
+    if out.is_empty() {
+        Cow::Borrowed(bytes)
+    } else {
+        Cow::Owned(out)
+    }
 }
 
 /// Decode a response body (lossy UTF-8). Textual replies (`text/*`, or no
@@ -224,7 +251,7 @@ impl HttpCheck {
 
         let raw = resp.bytes().await.map_err(NoctisError::Http)?;
         let content_type = resp_headers.get("content-type").map(String::as_str);
-        let body = decode_body(&raw, content_type);
+        let body = decode_body(&gunzip_body(&raw, &resp_headers), content_type);
         let body_md5 = body_md5_hex(&raw);
         // Timed after the body read, not when the headers arrive: a target that
         // streams its reply (unbuffered PHP/CGI, chunked) flushes headers before
@@ -335,7 +362,7 @@ impl HttpCheck {
             .to_bytes();
         let duration_ms = start.elapsed().as_millis() as u64;
         let content_type = resp_headers.get("content-type").map(String::as_str);
-        let body = decode_body(&bytes, content_type);
+        let body = decode_body(&gunzip_body(&bytes, &resp_headers), content_type);
         Ok(HttpResult {
             status,
             headers: resp_headers,
@@ -552,6 +579,19 @@ mod tests {
             .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
             .collect();
         body_md5_hex(&bytes)
+    }
+
+    #[test]
+    fn forced_gzip_reply_is_decoded() {
+        use std::io::Write;
+        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+        gz.write_all(b"{\"type\":\"error\"}").unwrap();
+        let body = gz.finish().unwrap();
+        let headers = HashMap::from([("content-encoding".to_string(), "gzip".to_string())]);
+        assert_eq!(&*gunzip_body(&body, &headers), b"{\"type\":\"error\"}");
+        // Without the header, or when it lies, the bytes are untouched.
+        assert_eq!(&*gunzip_body(&body, &HashMap::new()), &body[..]);
+        assert_eq!(&*gunzip_body(b"plain", &headers), b"plain");
     }
 
     #[test]
