@@ -22366,6 +22366,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-installers-mock
 - general/unprotected-web-app-installers
 
+## web-ofisi-listing-sqli-mock
+- web-ofisi-emlak/CVE-2019-25459
+- web-ofisi-eticaret/CVE-2018-25210
+- web-ofisi-firma-rehberi/CVE-2019-25458
+- web-ofisi-platinum-eticaret/CVE-2019-25460
+- web-ofisi-platinum-eticaret/CVE-2019-25461
+
 ## web-ofisi-mock
 - web-ofisi-emlak/CVE-2019-25456
 - web-ofisi-eticaret/CVE-2019-25455
