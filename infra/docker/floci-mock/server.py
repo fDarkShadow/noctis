@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Floci health, API Gateway management and mapping templates (CVE-2026-108598). FLOCI_MODE: vuln (JVM 2.1.0) or patched (2.2.0); FLOCI_VARIANT: native (2.1.0 native binary), other (no Floci health)."""
+"""Floci health, API Gateway management and mapping templates (CVE-2026-108598). FLOCI_MODE: vuln (JVM 2.1.0) or patched (2.2.0); FLOCI_VARIANT: native (2.1.0 native binary), legacy (1.5.11 health body), other (no Floci health)."""
 import os
 import re
 import time
@@ -31,6 +31,8 @@ class Handler(BaseHTTPRequestHandler):
     apis = {}
 
     def _version(self):
+        if VARIANT == "legacy":
+            return "1.5.11"
         return "2.1.0" if VULN else "2.2.0"
 
     def _json(self, code, obj):
@@ -39,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/_floci/health" and VARIANT != "other":
+            if VARIANT == "legacy":
+                return self._json(200, {"version": self._version(), "edition": "floci-always-free", "services": {}})
             return self._json(200, {"version": self._version(), "original_edition": "floci-always-free", "edition": "community", "services": {}})
         m = re.match(r"/restapis/(\w+)/resources$", path)
         if m and m[1] in self.apis:
