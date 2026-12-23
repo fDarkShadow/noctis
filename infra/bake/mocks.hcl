@@ -4577,6 +4577,7 @@ group "default" {
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wikyblog-detect-mock",
+    "wildfly-iiop-mock",
     "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
@@ -4898,6 +4899,7 @@ group "default" {
     "wp-flexolio-thumb-xss-mock",
     "wp-forms-connector-mock",
     "wp-forum-server-1047-mock",
+    "wp-frontend-dashboard-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
@@ -4993,6 +4995,7 @@ group "default" {
     "wp-spicy-blogroll-lfi-mock",
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
+    "wp-ssl-wireless-sms-mock",
     "wp-stats-dashboard-mock",
     "wp-steam-auth-mock",
     "wp-stitch-express-mock",
@@ -46113,6 +46116,15 @@ target "wikyblog-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wildfly-iiop-mock" {
+  name       = "wildfly-iiop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wildfly-iiop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wildfly-iiop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wili-cms-4475-mock" {
   name       = "wili-cms-4475-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49000,6 +49012,15 @@ target "wp-forum-server-1047-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-frontend-dashboard-mock" {
+  name       = "wp-frontend-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-frontend-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-frontend-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-fsml-lfi-mock" {
   name       = "wp-fsml-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -49852,6 +49873,15 @@ target "wp-spider-calendar-sqli-mock" {
   context    = "../docker/wp-spider-calendar-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-spider-calendar-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ssl-wireless-sms-mock" {
+  name       = "wp-ssl-wireless-sms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ssl-wireless-sms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ssl-wireless-sms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
