@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _list(self, value):
-        rows = MODE == "vuln" and re.search(r'\*"\) OR (\d+)=(\d+)-- -$', value)
+        rows = MODE == "vuln" and re.search(r'\*"\) OR (\d+)=(\d+) LIMIT 1-- -$', value)
         if rows and rows.group(1) == rows.group(2):
             body = '<tr><td class="first_name-field">Ann</td></tr>'
         else:

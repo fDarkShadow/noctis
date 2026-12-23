@@ -3,6 +3,7 @@
 
 GRADIO_MODE=vuln: 6.6.0 on Windows + Python 3.13. patched: 6.7.0, leading "/"
 refused. auth: like vuln with a login (401 on /config). linux: 6.6.0 on Linux, /windows/win.ini is absolute and refused.
+GRADIO_PRODUCT=fileexplorer (CVE-2026-49119): /config of 6.15.2 (patched: 6.16.0) with a FileExplorer.
 catchall: serves win.ini for any /static path (control must reject)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -28,6 +29,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(401, '{"detail":{"error":"Not authenticated","auth_message":null}}', "application/json")
         if MODE == "auth" and self.path == "/":
             return self._send(200, '<script>window.gradio_config = {"auth_required":true,"components":[]};</script>', "text/html")
+        if self.path == "/config" and os.environ.get("GRADIO_PRODUCT") == "fileexplorer":
+            version = "6.16.0" if MODE == "patched" else "6.15.2"
+            return self._send(200, '{"version":"%s","api_prefix":"/gradio_api","mode":"blocks","components":[{"id":1,"type":"fileexplorer","props":{"root_dir":"/srv"}}]}' % version, "application/json")
         if self.path == "/config":
             version = "6.7.0" if MODE == "patched" else "6.6.0"
             return self._send(200, '{"version":"%s","api_prefix":"/gradio_api","mode":"interface","components":[]}' % version, "application/json")
