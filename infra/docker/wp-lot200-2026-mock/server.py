@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WordPress carrying Mobile Builder, Tcard WP, Fundiin and Anton Extensions (2026).
 
-WP_MODE: vuln, patched, or other (a site with none of the four plugins).
+WP_MODE: vuln, noexec (uploads never run PHP), patched, or other (a site with none of the four plugins).
 Every route mimics what a WordPress 6.6 install with the real plugins answered.
 """
 import base64
@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("WP_MODE", "patched")
-VULN = MODE == "vuln"
+VULN = MODE in ("vuln", "noexec")
 NONCE = "4021f66e2e"
 FUNDIIN_TOKEN = "4c470d14c3f5e6c456f12f49540dd9d8"
 FILES = {}
@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200 if url.path == "/" else 404, "<html><title>Blog</title></html>")
         elif route == "/":
             self._json(200, {"namespaces": ["oembed/1.0", "fundiin/v1", "mobile-builder/v1", "wp/v2"]})
-        elif route == "/wp/v2/posts":
+        elif route == "/wp/v2/pages":
             cond = query.get("vendor_id", [""])[0]
             if VULN and cond.endswith("1337=1338"):
                 self._json(200, [])
@@ -85,7 +85,7 @@ class Handler(BaseHTTPRequestHandler):
             name = field("file").split("fakepath", 1)[-1]
             php = base64.b64decode(field("base64")).decode("utf-8", "replace")
             product = re.search(r"'NOCTIS'\.\((\d+)\*(\d+)\)\.'END'", php)
-            if name.startswith("../../") and product:
+            if name.startswith("../../") and product and MODE == "vuln":
                 FILES["/wp-content/uploads/" + name[6:]] = "NOCTIS%dEND" % (
                     int(product.group(1)) * int(product.group(2)))
             self._json(200, {"user_id": None, "post_title": "", "post_attach_id": field("attach_id"),
