@@ -35,7 +35,8 @@ def files():
         return {"/": '<html><script src="%sassets/js/swiper/swiper.min.js?ver=8.0.0"></script>'
                      '<script src="%sassets/js/user-registration-stripe.min.js?ver=%s"></script></html>'
                      % (base, base, VERSION)}
-    return {base + "readme.txt": "=== User Registration Stripe ===\nStable tag: %s\n" % VERSION}
+    return {base + "readme.txt": "=== User Registration Stripe ===\nStable tag: %s\n\n== Changelog ==\n\n"
+                                 "= %s - 01/01/2026 =\n* 4.0.0 compatibility added.\n" % (VERSION, VERSION)}
 
 
 FILES = files()
