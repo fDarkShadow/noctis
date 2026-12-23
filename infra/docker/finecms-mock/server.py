@@ -33,7 +33,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, self.path)
         if not VULN:
             return self._send(200, "")
-        if query.get("auth") != [hashlib.md5(b"CI3AD6A7AE4DAA82").hexdigest()]:
+        # MOCK_VARIANT=oldkey: the key shipped up to early 5.0.9
+        key = b"24b16fede9a67c9251d3e7c7161c83ac" if VARIANT == "oldkey" else b"CI3AD6A7AE4DAA82"
+        if query.get("auth") != [hashlib.md5(key).hexdigest()]:
             return self._send(200, json.dumps({"msg": "bad auth", "code": 0}))
         m = re.search(r"sql='select md5\((\d+)\)'", query.get("param", [""])[0])
         rows = [{"md5(%s)" % m.group(1): hashlib.md5(m.group(1).encode()).hexdigest()}] if m else []

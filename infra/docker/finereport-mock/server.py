@@ -27,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         query = parse_qs(urlsplit(self.path).query)
-        if query.get("cmd") == ["get_geo_json"] and path == "/WebReport/ReportServer":
+        if query.get("cmd") == ["get_geo_json"] and path == os.environ.get("FINEREPORT_APP", "/WebReport") + "/ReportServer":
             # CVE-2019-25785. FINEREPORT_GEO=catchall answers the privilege file for any name.
             name = query.get("resourcepath", [""])[0]
             if os.environ.get("FINEREPORT_GEO") == "catchall" or (MODE == "vuln" and name == "privilege.xml"):
