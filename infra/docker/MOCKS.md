@@ -9443,6 +9443,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-accordions/CVE-2021-24283
 - wordpress-acf-to-rest-api/CVE-2020-13700
 - wordpress-acpt/CVE-2026-25470
+- wordpress-acpt/CVE-2026-32566
 - wordpress-ad-inserter/CVE-2019-15323
 - wordpress-ad-inserter/CVE-2019-15324
 - wordpress-ad-inserter/CVE-2022-0288
@@ -9715,6 +9716,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013
 - wordpress-gdpr-cookie-consent/CVE-2026-75865
+- wordpress-geo-controller/CVE-2026-78286
 - wordpress-geo-mashup/CVE-2026-4060
 - wordpress-geo-my-wp/CVE-2026-52715
 - wordpress-giftware/CVE-2026-15039
@@ -9755,6 +9757,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-gravityforms/CVE-2026-12997
 - wordpress-gravityforms/CVE-2026-19513
 - wordpress-happyforms/CVE-2026-49768
+- wordpress-hash-form/CVE-2026-78292
 - wordpress-header-footer-code-manager/CVE-2021-24791
 - wordpress-header-footer-code-manager/CVE-2022-0710
 - wordpress-header-footer-code-manager/CVE-2022-0899
@@ -18279,6 +18282,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servicenow-0542-mock
 - servicenow/CVE-2026-0542
+- servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
 
 ## servicenow-fileread-mock
@@ -22793,6 +22797,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zavio/CVE-2013-2567
 
 ## zbtlink-infosrvd-mock
+- zbtlink/CVE-2026-74232
 - zbtlink/CVE-2026-74233
 
 ## zebra-printserver-default-credentials-mock
