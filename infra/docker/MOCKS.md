@@ -1641,6 +1641,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## budibase-mock
 - budibase/CVE-2026-35216
+- budibase/CVE-2026-72851
 
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
@@ -12061,6 +12062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metacart-mock
 - metacart/metacart-productsbycategory-sqli
 
+## metacat-cn-mock
+- metacat/CVE-2026-48528
+
 ## metacat-mock
 - metacat/CVE-2026-48114
 
@@ -12183,6 +12187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## minalic-encoded-traversal-mock
 - minalic/minalic-encoded-traversal
+
+## mindsdb-mock
+- mindsdb/CVE-2026-73678
 
 ## mingle-forum-search-xss-mock
 - mingle-forum/mingle-forum-search-xss
@@ -19421,6 +19428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
+
+## wordpress-paymob-sqli-mock
+- wordpress-paymob-for-woocommerce/CVE-2026-15205
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016

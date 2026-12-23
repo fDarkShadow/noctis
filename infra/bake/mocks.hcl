@@ -2105,6 +2105,7 @@ group "default" {
     "meshery-mock",
     "metabase-mock",
     "metacart-mock",
+    "metacat-cn-mock",
     "metacat-mock",
     "metadot-session-sqli-mock",
     "meteocontrol-weblog-detect-mock",
@@ -2146,6 +2147,7 @@ group "default" {
     "milesight-mock",
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
+    "mindsdb-mock",
     "mingle-forum-search-xss-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
@@ -4089,6 +4091,7 @@ group "default" {
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
+    "wordpress-paymob-sqli-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-php-speedy-title-xss-mock",
@@ -23224,6 +23227,15 @@ target "metacart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "metacat-cn-mock" {
+  name       = "metacat-cn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metacat-cn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metacat-cn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "metacat-mock" {
   name       = "metacat-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23588,6 +23600,15 @@ target "minalic-encoded-traversal-mock" {
   context    = "../docker/minalic-encoded-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minalic-encoded-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mindsdb-mock" {
+  name       = "mindsdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mindsdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mindsdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -40935,6 +40956,15 @@ target "wordpress-nospampti-mock" {
   context    = "../docker/wordpress-nospampti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-nospampti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-paymob-sqli-mock" {
+  name       = "wordpress-paymob-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-paymob-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-paymob-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
