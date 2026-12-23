@@ -97,6 +97,7 @@ group "default" {
     "airlink101-skyipcam-mock",
     "airlive-mock",
     "airplay-info-mock",
+    "aistore-mock",
     "aitemi-m300-mock",
     "aiwu-mock",
     "ajax-load-more-mock",
@@ -5453,6 +5454,15 @@ target "airplay-info-mock" {
   context    = "../docker/airplay-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airplay-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aistore-mock" {
+  name       = "aistore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aistore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aistore-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

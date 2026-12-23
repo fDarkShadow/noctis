@@ -302,6 +302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## aistore-mock
+- aistore/CVE-2026-65103
+
 ## aitemi-m300-mock
 - aitemi-m300/CVE-2026-58457
 
@@ -21123,6 +21126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ziproxy/CVE-2010-1513
 
 ## zitadel-mock
+- zitadel/CVE-2026-109373
 - zitadel/CVE-2026-32130
 
 ## zkbiosecurity-tomcat-manager-mock
