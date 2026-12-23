@@ -1998,6 +1998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chamilo-pens-mock
+- chamilo/CVE-2026-34160
+
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
 
@@ -2666,6 +2669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## copilot-mock
 - copilot/CVE-2026-42869
+
+## coppermine-3013-mock
+- coppermine/CVE-2026-3013
 
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
@@ -4829,6 +4835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gitlist-mock
 - gitlist/CVE-2014-4511
+
+## glances-mock
+- glances/CVE-2026-32596
 
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
@@ -7104,6 +7113,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/CVE-2025-31673
 - drupal/CVE-2025-31674
 - drupal/CVE-2025-31675
+- dynamicweb/CVE-2026-2731
 - erlang-inets/CVE-2026-28808
 - fastgpt/CVE-2026-42302
 - flagr/CVE-2026-130860
@@ -9580,6 +9590,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-learnpress/CVE-2022-45808
 - wordpress-learnpress/CVE-2022-45820
 - wordpress-learnpress/CVE-2022-47615
+- wordpress-learnpress/CVE-2026-4365
 - wordpress-library-viewer/CVE-2026-127049
 - wordpress-lifterlms/CVE-2019-15896
 - wordpress-lifterlms/CVE-2020-6008
@@ -9856,6 +9867,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-royal-elementor-addons/CVE-2022-4711
 - wordpress-royal-elementor-addons/CVE-2022-47175
 - wordpress-royal-elementor-addons/CVE-2023-3709
+- wordpress-s2member/CVE-2026-1994
 - wordpress-safe-svg/CVE-2019-18854
 - wordpress-safe-svg/CVE-2019-18855
 - wordpress-safe-svg/CVE-2022-1091
@@ -11340,6 +11352,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-smart-filters/CVE-2026-48875
 
 ## jetbooking-mock
+- wordpress-jet-booking/CVE-2026-3496
 - wordpress-jet-booking/CVE-2026-54820
 
 ## jetbrains-ide-mock
@@ -11884,6 +11897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mwembed-mock
 - kaltura/CVE-2026-19912
 
+## kan-mock
+- kan/CVE-2026-32255
+
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
 
@@ -11961,6 +11977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kimai-mock
 - kimai/CVE-2013-10033
+
+## kivicare-mock
+- kivicare/CVE-2026-2991
 
 ## kiwi-syslog-mock
 - kiwi-syslog/kiwi-syslog-login-user-enumeration
@@ -12584,6 +12603,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - majordomo/CVE-2026-27175
 - majordomo/CVE-2026-27179
 - majordomo/CVE-2026-27180
+- majordomo/CVE-2026-27181
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
@@ -16846,6 +16866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## praisonai-bridge-mock
+- praisonai/CVE-2026-40289
+
 ## praisonai-mock
 - praisonai/CVE-2026-140348
 
@@ -16892,6 +16915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prodigy-commerce-mock
 - wordpress-prodigy-commerce/CVE-2026-0926
+
+## product-table-search-sqli-mock
+- wordpress-wc-product-table-lite/CVE-2026-2232
 
 ## production-ssm-mock
 - production-ssm/CVE-2026-31271
@@ -20176,6 +20202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
+## webperfect-mock
+- unisys-webperfect/CVE-2026-39907
+
 ## webplus-mock
 - webplus/webplus-install-path-disclosure
 - webplus/webplus-version-detection
@@ -21051,6 +21080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wowstore-mock
+- wowstore/CVE-2026-2579
 
 ## wowza-engine-manager-web-detect-mock
 - wowza-streaming-engine/wowza-engine-manager-web-detect
