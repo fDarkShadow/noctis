@@ -13171,6 +13171,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## kyocera-50932-mock
+- kyocera/CVE-2022-50932
+
 ## kyocera-printer-http-detect-mock
 - kyocera/kyocera-printer-http-detect
 
@@ -16184,6 +16187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgnd3700-mock
 - netgear-dgnd3700/netgear-dgnd3700-password-recovery
+
+## netgear-funjsq-mock
+- netgear-routers/CVE-2022-40619
 
 ## netgear-gs108e-mock
 - netgear-prosafe/netgear-gs108e-default-password
@@ -20804,6 +20810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tcwphpalbum/CVE-2010-2714
 - tcwphpalbum/CVE-2010-2715
 
+## tdarr-mock
+- tdarr/CVE-2022-50919
+
 ## tdiary-mock
 - tdiary/CVE-2010-0726
 
@@ -21708,6 +21717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viart-shop-mock
 - viart-shop/sips-response-rce
 
+## viaviweb-wallpaper-mock
+- viaviweb-wallpaper-admin/CVE-2022-50893
+
 ## vibnode-detect-mock
 - pruftechnik-vibnode/vibnode-detect
 
@@ -22026,6 +22038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weaver-ecology-mock
 - weaver-ecology/CVE-2026-22679
+
+## weaver-ecology-xmlrpc-mock
+- weaver-ecology/CVE-2022-50992
 
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
