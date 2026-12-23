@@ -574,6 +574,7 @@ group "default" {
     "chamilo-cstudio-mock",
     "chamilo-mock",
     "chamilo-pens-mock",
+    "chanjet-crm-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "charx-mock",
@@ -1372,6 +1373,7 @@ group "default" {
     "filerise-mock",
     "finderview-api-callback-xss-mock",
     "finderview-detect-mock",
+    "finereport-mock",
     "finger-mock",
     "fins-tcp-detect-mock",
     "fins-udp-detect-mock",
@@ -1967,6 +1969,7 @@ group "default" {
     "jboss-on-3737-mock",
     "jboss-on-detect-mock",
     "jdwp-detect-mock",
+    "jeewms-mock",
     "jenkins-0792-mock",
     "jenkins-1000068-mock",
     "jenkins-1000861-mock",
@@ -3884,6 +3887,7 @@ group "default" {
     "servicenow-ssti-mock",
     "servision-mock",
     "servletexec-mock",
+    "servor-mock",
     "servu-28318-mock",
     "servu-4800-mock",
     "servu-mock",
@@ -10588,6 +10592,15 @@ target "chamilo-pens-mock" {
   context    = "../docker/chamilo-pens-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-pens-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chanjet-crm-mock" {
+  name       = "chanjet-crm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chanjet-crm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chanjet-crm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17726,6 +17739,15 @@ target "finderview-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "finereport-mock" {
+  name       = "finereport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finereport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finereport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "finger-mock" {
   name       = "finger-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23034,6 +23056,15 @@ target "jdwp-detect-mock" {
   context    = "../docker/jdwp-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jdwp-detect-mock:${variant}"]
+}
+
+target "jeewms-mock" {
+  name       = "jeewms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jeewms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jeewms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jenkins-0792-mock" {
@@ -40153,6 +40184,15 @@ target "servletexec-mock" {
   context    = "../docker/servletexec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servletexec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "servor-mock" {
+  name       = "servor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

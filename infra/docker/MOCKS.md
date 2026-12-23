@@ -2180,6 +2180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-pens-mock
 - chamilo/CVE-2026-34160
 
+## chanjet-crm-mock
+- chanjet-crm/CVE-2021-48008
+
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
 
@@ -4877,6 +4880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finderview-detect-mock
 - finderview/finderview-detect
+
+## finereport-mock
+- finereport/CVE-2021-48014
 
 ## finger-mock
 - general/CVE-1999-0197
@@ -12294,6 +12300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jdwp-detect-mock
 - general/jdwp-detect
 
+## jeewms-mock
+- jeewms/CVE-2021-48015
+
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
@@ -19490,6 +19499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servletexec/CVE-2002-0892
 - servletexec/CVE-2002-0893
 
+## servor-mock
+- servor/CVE-2021-48011
+
 ## servu-28318-mock
 - servu/CVE-2026-28318
 
@@ -21920,6 +21932,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wdr201a/CVE-2026-41925
 
 ## weaver-ecology-mock
+- weaver-ecology/CVE-2021-48013
 - weaver-ecology/CVE-2026-22679
 
 ## web-at-all-404-url-xss-mock
