@@ -4500,6 +4500,7 @@ group "default" {
     "zitadel-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zksoftware-webserver-mock",
+    "zlmediakit-mock",
     "zml-cgi-mock",
     "znc-irc-detect-mock",
     "znc-web-detect-mock",
@@ -44720,6 +44721,15 @@ target "zksoftware-webserver-mock" {
   context    = "../docker/zksoftware-webserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zksoftware-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zlmediakit-mock" {
+  name       = "zlmediakit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zlmediakit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zlmediakit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
