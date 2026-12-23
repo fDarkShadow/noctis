@@ -876,6 +876,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - avideo/CVE-2026-84208
 - avideo/CVE-2026-84478
 - avideo/CVE-2026-86729
+- avideo/CVE-2026-89250
 
 ## avigilon-camera-default-mock
 - avigilon/avigilon-camera-default-credentials
@@ -12462,6 +12463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mintboard-login-xss-mock
 - mintboard/mintboard-login-name-xss
 
+## mipl-checkout-mock
+- wordpress-mipl-wc-checkout-fields/CVE-2026-8778
+
 ## mirasvit-cache-warmer-mock
 - mirasvit-cache-warmer/CVE-2026-45247
 
@@ -17026,6 +17030,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sglang/CVE-2026-3060
 - sglang/CVE-2026-7302
 - sglang/CVE-2026-7304
+- sglang/CVE-2026-86793
 
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
@@ -17627,6 +17632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spip-4557-mock
 - spip/CVE-2013-4557
+
+## spip-72708-mock
+- spip/CVE-2026-72708
 
 ## spip-mock
 - spip/CVE-2006-0517
@@ -19058,6 +19066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## watson-lfi-mock
 - watson-management-console/watson-management-console-lfi
+
+## wavlink-sync-mock
+- wavlink/CVE-2026-89010
 
 ## wazuh-authd-mock
 - wazuh/CVE-2026-74038
