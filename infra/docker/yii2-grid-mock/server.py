@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mock of a Yii2 application using yii2-grid (CVE-2026-151466). Modes: vuln (default key, debug off),
-debug (own key, errors shown), patched (own key, debug off), echo (returns any posted content)."""
+v31 (default key, 3.1 signed string), debug (own key, errors shown), patched (own key, debug off), echo (returns any posted content)."""
 import os
 import hashlib
 import hmac
@@ -46,8 +46,8 @@ class Handler(BaseHTTPRequestHandler):
             cookie = self.headers.get("Cookie", "")
             if self.headers.get("X-CSRF-Token") != "tok-EN_123==" or "_csrf=c00kie" not in cookie:
                 return self._send(400, "Bad Request (#400)", "text/html")
-            key = "SET_A_SALT_FOR_YII2_GRID" if MODE == "vuln" else "a-long-private-salt"
-            data = "gridview" + name + form.get("export_mime", "") + form.get("export_encoding", "") + form.get("export_bom", "") + "0"
+            key = "SET_A_SALT_FOR_YII2_GRID" if MODE in ("vuln", "v31") else "a-long-private-salt"
+            data = "gridview" + name + form.get("export_mime", "") + form.get("export_encoding", "") + form.get("export_bom", "") + (form.get("export_config", "{}") if MODE == "v31" else "0")
             good = hmac.new(key.encode(), data.encode(), hashlib.sha256).hexdigest() + data
             if form.get("export_hash") != good:
                 text = f"parameters seem to be tampered.\nOld Hash:x\nNew Hash:{good}\n" if MODE == "debug" else "An internal server error occurred."

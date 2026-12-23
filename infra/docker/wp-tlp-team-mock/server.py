@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mock of WordPress with the Team plugin (CVE-2025-14124). Modes: vuln (5.0.9, team on /team/), readme
-(5.0.9, no team page), patched (5.0.11), other (another plugin), libs (only a bundled library)."""
+(5.0.9, no team page), patched (5.0.11), other (another plugin), libs (only a bundled library), bare (no page links the plugin)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
@@ -32,9 +32,9 @@ class Handler(BaseHTTPRequestHandler):
         css = f"/wp-content/plugins/{slug}/assets/css/tlpteam.css?ver={ver}"
         if MODE == "libs":
             css = f"/wp-content/plugins/{slug}/assets/vendor/swiper/swiper.min.css?ver=3.4.2"
-        link = f"<link rel='stylesheet' href='{css}'>"
+        link = f"<link rel='stylesheet' href='{css}'>" if MODE != "bare" else ""
         if path == "/":
-            return self._send(200, f"<html><head></head><body><a href='/team/'>Team</a></body></html>" if MODE != "readme" else f"<html><head>{link}</head></html>", "text/html")
+            return self._send(200, f"<html><head></head><body><a href='/team/'>Team</a></body></html>" if MODE not in ("readme", "bare") else f"<html><head>{link}</head></html>", "text/html")
         if path == "/team/" and MODE in ("vuln", "patched"):
             return self._send(200, f"<html><head>{link}</head><body><div class='rt-team-container' data-sc-id='6'></div>"
                               '<script>var ttp = {"ajaxurl":"x","nonceID":"tlp_nonce","nonce":"a9fa296321"};</script></body></html>', "text/html")
