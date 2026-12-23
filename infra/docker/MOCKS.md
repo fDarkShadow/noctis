@@ -285,6 +285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airplay-info-mock
 - general/airplay-info
 
+## aitemi-m300-mock
+- aitemi-m300/CVE-2026-58457
+
 ## ajax-store-locator-download-lfi-mock
 - wordpress-ajax-store-locator/ajax-store-locator-download-lfi
 
@@ -4494,6 +4497,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gradio-mock
 - gradio/CVE-2026-28414
+- gradio/CVE-2026-49119
 
 ## grafana-26148-mock
 - grafana/CVE-2022-26148
@@ -19048,6 +19052,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-5151-mock
 - wordpress/CVE-2015-5151
 
+## wordpress-57624-57625-57679-mock
+- wordpress-admin-site-enhancements-pro/CVE-2026-57625
+- wordpress-blocksy-companion-pro/CVE-2026-57624
+- wordpress-geekybot/CVE-2026-57679
+
+## wordpress-57677-mock
+- wordpress-novalnet-payment-gateway/CVE-2026-57677
+
+## wordpress-57683-mock
+- wordpress-wp-fast-total-search/CVE-2026-57683
+
 ## wordpress-6858-mock
 - wordpress-transbank-webpay/CVE-2026-6858
 
@@ -19247,6 +19262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-hitek/CVE-2026-39582
 - wordpress-malmo/CVE-2026-39558
 - wordpress-mrseo/CVE-2026-39568
+- wordpress-ninja-forms-uploads/CVE-2026-13369
+- wordpress-pearl/CVE-2026-27412
+- wordpress-perfmatters/CVE-2026-13251
 - wordpress-ppv-live-webcams/CVE-2026-27333
 - wordpress-woo-idpay-gateway/CVE-2026-34891
 - wordpress-woocommerce-product-filters-barn2/CVE-2026-40725
