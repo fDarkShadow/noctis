@@ -3622,6 +3622,7 @@ group "default" {
     "sap-diag-detect-mock",
     "sap-management-console-detect-mock",
     "sap-maxdb-detect-mock",
+    "sap-message-server-58240-mock",
     "sap-message-server-detect-mock",
     "sap-netweaver-mock",
     "sap-rfc-interface-detect-mock",
@@ -3906,6 +3907,7 @@ group "default" {
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
+    "springboot-sell-mock",
     "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlitemanager-5105-mock",
@@ -4651,6 +4653,7 @@ group "default" {
     "wordpress-easy-form-builder-mock",
     "wordpress-easy-post-submission-mock",
     "wordpress-ebook-download-mock",
+    "wordpress-event-tickets-2026-mock",
     "wordpress-events-manager-12987-mock",
     "wordpress-everest-forms-mock",
     "wordpress-everest-forms-pro-mock",
@@ -37505,6 +37508,15 @@ target "sap-maxdb-detect-mock" {
   tags       = ["noctis/sap-maxdb-detect-mock:${variant}"]
 }
 
+target "sap-message-server-58240-mock" {
+  name       = "sap-message-server-58240-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-message-server-58240-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-message-server-58240-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sap-message-server-detect-mock" {
   name       = "sap-message-server-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -40040,6 +40052,15 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "springboot-sell-mock" {
+  name       = "springboot-sell-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/springboot-sell-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/springboot-sell-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -46712,6 +46733,15 @@ target "wordpress-ebook-download-mock" {
   context    = "../docker/wordpress-ebook-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ebook-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-event-tickets-2026-mock" {
+  name       = "wordpress-event-tickets-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-event-tickets-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-event-tickets-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
