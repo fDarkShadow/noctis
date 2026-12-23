@@ -22,7 +22,9 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         head = '<head><meta name="generator" content="Apache OFBiz - eCommerce"/></head>'
         descriptor = '<?xml version="1.0"?>\n<web-app version="4.0">\n<display-name>Apache OFBiz - demostore</display-name>\n</web-app>\n'
-        if u.path == "/ecommerce/control/main":
+        if MODE == "nostore" and u.path.startswith("/ecommerce"):
+            self._send(404, "Not found")
+        elif u.path == "/ecommerce/control/main":
             self._send(200, head + '<a href="/ecommerce/best-sell-2-BEST-SELL-1-c" class="x">Best</a>'
                        '<a href="/ecommerce/tiny-gismo-GZ-1000-p">Gismo</a>')
         elif u.path == "/ecommerce/best-sell-2-BEST-SELL-1-c":
@@ -44,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
                 page += '<span class="blogheader">No Records Found</span>'
             self._send(200, page)
         elif u.path in ("/ordermgr/control/main", "/webtools/control/main"):
-            release = "24.09.08" if MODE == "vuln" else "24.09.09"
+            release = "24.09.08" if MODE in ("vuln", "nostore") else "24.09.09"
             self._send(200, '<div id="footer"><span>Powered by\n<a href="http://ofbiz.apache.org" target="_blank">'
                        f'Apache OFBiz.</a> Release\n{release}. \nrevision: 0. </span></div>')
         else:
