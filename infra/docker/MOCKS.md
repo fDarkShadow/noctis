@@ -3108,6 +3108,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-search-path-xss-mock
 - cutenews/cutenews-search-path-xss
 
+## cve-2025-lot610-mock
+- wordpress-homeroofer-theme/CVE-2025-58954
+- wordpress-learnify-theme/CVE-2025-60085
+- wordpress-modernee-theme/CVE-2025-69105
+- wordpress-raiderspirit-theme/CVE-2025-69109
+- wordpress-rosaleen-theme/CVE-2025-69107
+
 ## cve-2026-lot165-mock
 - elex-request-a-quote/CVE-2026-14962
 - lz-litchi/CVE-2026-71805
@@ -7852,6 +7859,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-custom-tables/CVE-2026-105606
 - joomla-dj-classifieds/CVE-2026-105604
 - joomla-dj-classifieds/CVE-2026-61424
+- joomla-docman/CVE-2026-146778
 - joomla-dropfiles/CVE-2026-146807
 - joomla-easy-file-uploader/CVE-2026-107904
 - joomla-edocman/CVE-2026-133348
@@ -7865,6 +7873,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla-tf-content/CVE-2026-102779
 - joomla-vikappointments/CVE-2026-141957
 - joomla-vikappointments/CVE-2026-141960
+- joomla-vikbooking/CVE-2026-146791
 - joomla-visforms/CVE-2026-129402
 - joomla-visforms/CVE-2026-129411
 - joomla-visforms/CVE-2026-149330
@@ -9579,6 +9588,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
 - sonicwall-email-security/CVE-2026-149391
+- sonicwall-email-security/CVE-2026-149392
 - spip/CVE-2016-7980
 - spip/CVE-2016-7981
 - spip/CVE-2016-7982
@@ -13114,6 +13124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lg-smart-ip-default-credentials-mock
 - lg-smart-ip/smart-ip-default-credentials
+
+## librecrawl-mock
+- librecrawl/CVE-2026-154369
 
 ## librenms-mock
 - librenms/CVE-2026-86426
