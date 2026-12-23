@@ -1762,6 +1762,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "iot-php-mock",
     "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
@@ -2737,6 +2738,8 @@ group "default" {
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-css-parser-mock",
     "nuuo-nvrmini2-mock",
+    "nuxt-devtools-mock",
+    "nuxt-island-mock",
     "nvidia-dynamo-mock",
     "oauth2-proxy-mock",
     "obby-service-detect-mock",
@@ -4441,6 +4444,7 @@ group "default" {
     "winmail-server-mock",
     "winsatan-ftp-mock",
     "winstone-mock",
+    "wisecampaign-mock",
     "wisegiga-nas-detect-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -20760,6 +20764,15 @@ target "ioserver-4680-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iot-php-mock" {
+  name       = "iot-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iot-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iot-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ip-camera-chklogin-config-disclosure-mock" {
   name       = "ip-camera-chklogin-config-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29458,6 +29471,24 @@ target "nuuo-nvrmini2-mock" {
   context    = "../docker/nuuo-nvrmini2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-devtools-mock" {
+  name       = "nuxt-devtools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-devtools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-devtools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nuxt-island-mock" {
+  name       = "nuxt-island-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuxt-island-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuxt-island-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -44684,6 +44715,15 @@ target "winstone-mock" {
   context    = "../docker/winstone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/winstone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wisecampaign-mock" {
+  name       = "wisecampaign-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisecampaign-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisecampaign-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

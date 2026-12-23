@@ -11355,6 +11355,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
+## iot-php-mock
+- iot-php/CVE-2026-71237
+
 ## ip-camera-chklogin-config-disclosure-mock
 - chklogin-ip-cameras/ip-camera-chklogin-config-disclosure
 
@@ -15568,6 +15571,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
+
+## nuxt-devtools-mock
+- nuxt/CVE-2026-71319
+
+## nuxt-island-mock
+- nuxt/CVE-2026-71321
 
 ## nvidia-dynamo-mock
 - nvidia-dynamo/CVE-2026-67467
@@ -20948,6 +20957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## winstone-mock
 - winstone/CVE-2026-56122
+
+## wisecampaign-mock
+- wisecampaign/CVE-2026-7529
 
 ## wisegiga-nas-detect-mock
 - wisegiga-nas/wisegiga-nas-detect
