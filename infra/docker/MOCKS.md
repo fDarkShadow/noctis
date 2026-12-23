@@ -7190,6 +7190,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - link-library/CVE-2026-16532
 - link-library/CVE-2026-18855
 - logmytrip/CVE-2026-16572
+- mailoptin/CVE-2026-109515
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -7265,6 +7266,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2024-34506
 - mediawiki/CVE-2024-34507
 - mennekes-amtron/CVE-2026-8979
+- modula/CVE-2026-107659
 - netis/CVE-2026-36540
 - nextcloud/CVE-2018-3761
 - nextcloud/CVE-2019-15612
@@ -8730,6 +8732,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - squirrelmail/CVE-2018-14954
 - squirrelmail/CVE-2018-14955
 - suitecrm/CVE-2026-33289
+- sunshine-photo-cart/CVE-2026-104730
 - symetrix-edge/CVE-2026-156190
 - team-password-manager/CVE-2026-84699
 - teamcity/CVE-2026-63077
@@ -8876,6 +8879,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vbulletin/CVE-2020-25123
 - vbulletin/CVE-2020-25124
 - vllm/CVE-2026-41523
+- vulnity/CVE-2026-75903
 - webinfos/CVE-2026-12872
 - webmin/CVE-2006-3392
 - webmin/CVE-2006-4542
