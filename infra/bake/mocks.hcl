@@ -371,6 +371,7 @@ group "default" {
     "bamboo-5229-mock",
     "banner-ftp-mock",
     "banner-mail-mock",
+    "barracuda-esg-116606-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
     "barracuda-waf-detect-mock",
@@ -818,6 +819,7 @@ group "default" {
     "cryptographp-lfi-mock",
     "cs-whois-lookup-mock",
     "cs121-ups-mock",
+    "csghub-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -2789,6 +2791,7 @@ group "default" {
     "netware-management-portal-mock",
     "netwave-mock",
     "netwin-webnews-mock",
+    "network-ai-mock",
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "newsletters-lite-3018-mock",
@@ -5124,6 +5127,7 @@ group "default" {
     "wpcom-member-mock",
     "wpdatatables-49080-mock",
     "wpdirectorykit-2026-mock",
+    "wpdirectorykit-idfield-mock",
     "wpdm-61948-mock",
     "wpforo-49767-mock",
     "wpn-xm-xss-mock",
@@ -8622,6 +8626,15 @@ target "banner-mail-mock" {
   context    = "../docker/banner-mail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/banner-mail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "barracuda-esg-116606-mock" {
+  name       = "barracuda-esg-116606-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/barracuda-esg-116606-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/barracuda-esg-116606-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12621,6 +12634,15 @@ target "cs121-ups-mock" {
   context    = "../docker/cs121-ups-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cs121-ups-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "csghub-mock" {
+  name       = "csghub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/csghub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/csghub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30225,6 +30247,15 @@ target "netwin-webnews-mock" {
   context    = "../docker/netwin-webnews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netwin-webnews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "network-ai-mock" {
+  name       = "network-ai-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/network-ai-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/network-ai-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -51122,6 +51153,15 @@ target "wpdirectorykit-2026-mock" {
   context    = "../docker/wpdirectorykit-2026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpdirectorykit-2026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wpdirectorykit-idfield-mock" {
+  name       = "wpdirectorykit-idfield-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wpdirectorykit-idfield-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wpdirectorykit-idfield-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
