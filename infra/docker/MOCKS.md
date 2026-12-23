@@ -272,6 +272,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## agentflow-mock
 - agentflow/CVE-2026-2095
+- agentflow/CVE-2026-2096
 
 ## agenticseek-mock
 - agenticseek/CVE-2026-72776
@@ -4588,6 +4589,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-25939
 - fuxa/CVE-2026-43945
 - fuxa/CVE-2026-43947
 
@@ -5626,10 +5628,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - drupal/drupal-7-39-multiple
 - drupal/drupal-7-39-sqli-xss
 - flowise/CVE-2026-30821
+- flowise/CVE-2026-30824
 - flowise/CVE-2026-41268
 - flowise/CVE-2026-41273
+- flowise/CVE-2026-56270
+- flowise/CVE-2026-69250
 - flowise/CVE-2026-69264
 - flowise/CVE-2026-70636
+- flowise/CVE-2026-71962
+- flowise/CVE-2026-73485
 - foreman/CVE-2016-3728
 - foreman/CVE-2016-4451
 - foreman/CVE-2016-4475
