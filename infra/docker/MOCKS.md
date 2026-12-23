@@ -3110,6 +3110,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-json-options/CVE-2026-75860
 - wordpress-truebooker/CVE-2026-18315
 
+## cve-2026-lot518-mock
+- apache-cocoon/CVE-2026-108089
+- draytek/CVE-2026-113389
+- langchain-chatchat/CVE-2026-75128
+- lavalite-cms/CVE-2026-113358
+- wordpress-eventon-subscriber/CVE-2026-93300
+
 ## cve2026-lot468-mock
 - chartbrew/CVE-2026-65980
 - mailu/CVE-2026-85751
