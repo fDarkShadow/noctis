@@ -3,7 +3,9 @@
 
 PRODUCT: fireshare | bifrost | other. MODE: vuln | patched.
 Fireshare BUNDLE=cra serves the older bundle layout. Bifrost PROVIDER=none configures no provider,
-ENFORCE=on requires a virtual key whatever the release.
+ENFORCE=on requires a virtual key whatever the release,
+ENFORCE=admin rejects anonymous inference like the admin login does, ENFORCE=rewrite answers as a routing rule
+that rewrites the model. LAYOUT=old serves the 1.4 interface and release.
 """
 import json
 import os
@@ -15,6 +17,9 @@ PRODUCT = os.environ.get("PRODUCT", "other")
 VULN = os.environ.get("MODE", "patched") == "vuln"
 CRA = os.environ.get("BUNDLE") == "cra"
 PROVIDER = os.environ.get("PROVIDER", "anthropic")
+ADMIN = os.environ.get("ENFORCE") == "admin"
+REWRITE = os.environ.get("ENFORCE") == "rewrite"
+OLD = os.environ.get("LAYOUT") == "old"
 ENFORCE = os.environ.get("ENFORCE") == "on" or not VULN
 
 
@@ -45,8 +50,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, js, "application/javascript")
         if PRODUCT == "bifrost":
             if self.path == "/":
-                return self._send(200, "<html><head><title>Bifrost</title></head></html>")
+                head = '<script>p("{\\"href\\":\\"https://getbifrost.ai\\"}")</script>' if OLD else "<title>Bifrost</title>"
+                return self._send(200, f"<html><head>{head}</head></html>")
             if self.path == "/api/version":
+                if OLD:
+                    return self._send(200, '"v1.4.20"\n', "application/json")
                 return self._send(200, '"v2.2.5"\n' if VULN else '"v2.2.6"\n', "application/json")
         if self.path == "/":
             return self._send(200, "<html><head><title>Another product</title></head></html>")
@@ -57,7 +65,13 @@ class Handler(BaseHTTPRequestHandler):
         if PRODUCT != "bifrost" or self.path != "/v1/chat/completions":
             return self._send(404, "Not found")
         provider, _, model = json.loads(body)["model"].partition("/")
-        if provider != PROVIDER:
+        if ADMIN:
+            reply = {"error": {"message": "Unauthorized"}}
+            code = 401
+        elif REWRITE:
+            reply = {"choices": [{"message": {"role": "assistant", "content": "n"}}]}
+            code = 200
+        elif provider != PROVIDER:
             reply = {"is_bifrost_error": False,
                      "error": {"message": f"failed to get config for provider {provider}: not found"},
                      "extra_fields": {"routing_info": {}, "provider": provider}}
