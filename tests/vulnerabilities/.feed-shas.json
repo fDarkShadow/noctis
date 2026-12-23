@@ -6766,7 +6766,7 @@
   "openchamber/CVE-2026-53976.yaml": "d6c7b3a88beb704c1dda44d33ff50d89179edaf3df4e48d9690a2eef644943c4",
   "openchamber/openchamber-unauthenticated-command-execution.yaml": "5c86a8402d3da53a7aa8f84a7f827839e07b00e807ccc54641cac2e3bf213d3a",
   "opencimetiere/CVE-2010-1944.yaml": "29c12d40fbddc48fd739b71339f090a78916e4657f456f721df16f57af4ecc88",
-  "openclaw/CVE-2026-32974.yaml": "e2475821f4a48c295426d47e0d8e7156187b0c31991e6c35e4e9cd0d88b203f8",
+  "openclaw/CVE-2026-32974.yaml": "16bd13384c7d189adb0a994eccb3b14c82338cbd2dbd640e491b84d9b55145e0",
   "openclaw/CVE-2026-41394.yaml": "05a9481cd9e11c018d4b3e439bdc6d0df7f93fbbc034d4e6e75bf0a7a724c2db",
   "openclaw/CVE-2026-44109.yaml": "55d53bd8f3dc38d5d2234837d099fab7e97a19cdd95b35ed9dc12b860e396108",
   "opencode-studio/CVE-2026-69110.yaml": "97d0f41014aa8651f33fb3f2b05091dbbd5e1ddd917076e6946e68030e05aac0",
