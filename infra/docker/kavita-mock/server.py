@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kavita home page and api/image/cover-upload. Modes (KAVITA_MODE): vuln, patched (rejects "..",
-as 0.5.4.1), echo (every name returns the file), other (not Kavita)."""
+as 0.5.4.1), echo (every name returns the file), other (not Kavita), windows (win.ini)."""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -33,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
             name = parse_qs(url.query).get("filename", [""])[0]
             if MODE in ("echo", "other") or (MODE == "vuln" and name == "../../../../../../etc/nsswitch.conf"):
                 return self._send(200, NSSWITCH, "image/conf")
+            if MODE == "windows" and name == "../../../../../../Windows/win.ini":
+                return self._send(200, "; for 16-bit app support\r\n[fonts]\r\n", "image/ini")
             if MODE == "patched" and ".." in name:
                 return self._send(400, "Invalid Filename", "text/plain")
             return self._send(400, "File does not exist", "text/plain")
