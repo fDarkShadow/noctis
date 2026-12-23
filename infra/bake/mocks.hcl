@@ -874,6 +874,7 @@ group "default" {
     "discuz-mock",
     "discuz-x5-mock",
     "distcc-mock",
+    "divi-booster-mock",
     "divi-plus-mock",
     "diy-cms-mock",
     "dl-stats-mock",
@@ -2840,6 +2841,7 @@ group "default" {
     "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
     "parse-server-30941-mock",
+    "parse-server-30947-mock",
     "parsp-phpinfo-mock",
     "participants-59525-mock",
     "particle-wiki-mock",
@@ -3777,6 +3779,8 @@ group "default" {
     "tembria-3684-mock",
     "ten-framework-mock",
     "tenable-nessus-detect-mock",
+    "tenda-getimage-mock",
+    "tenda-w15e-config-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -12547,6 +12551,15 @@ target "distcc-mock" {
   context    = "../docker/distcc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/distcc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "divi-booster-mock" {
+  name       = "divi-booster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/divi-booster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/divi-booster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30107,6 +30120,15 @@ target "parse-server-30941-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "parse-server-30947-mock" {
+  name       = "parse-server-30947-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parse-server-30947-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parse-server-30947-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "parsp-phpinfo-mock" {
   name       = "parsp-phpinfo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -38453,6 +38475,24 @@ target "tenable-nessus-detect-mock" {
   context    = "../docker/tenable-nessus-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tenable-nessus-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenda-getimage-mock" {
+  name       = "tenda-getimage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenda-getimage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenda-getimage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tenda-w15e-config-mock" {
+  name       = "tenda-w15e-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tenda-w15e-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tenda-w15e-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
