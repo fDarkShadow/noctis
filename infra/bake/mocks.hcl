@@ -519,6 +519,7 @@ group "default" {
     "busybox-telnet-mock",
     "busybox-tftpd-mock",
     "butterfly-organizer-mock",
+    "bytebase-mock",
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-arcserve-laptops-mock",
@@ -2209,6 +2210,7 @@ group "default" {
     "kanboard-default-credentials-mock",
     "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
+    "kavita-mock",
     "kayako-mock",
     "kazaa-morpheus-detect-mock",
     "kbpublisher-52252-mock",
@@ -3474,6 +3476,7 @@ group "default" {
     "phpnagios-detect-mock",
     "phpnagios-mock",
     "phpnuxbill-mock",
+    "phpok-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
@@ -4285,6 +4288,7 @@ group "default" {
     "synology-photo-station-detect-mock",
     "synology-srm-http-detect-mock",
     "syntax-desktop-mock",
+    "synway-downphp-mock",
     "sysaid-mock",
     "syspass-mock",
     "ta-cms-lang-lfi-mock",
@@ -10180,6 +10184,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bytebase-mock" {
+  name       = "bytebase-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bytebase-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bytebase-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25289,6 +25302,15 @@ target "kaseya-vsa-2863-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kavita-mock" {
+  name       = "kavita-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kavita-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kavita-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kayako-mock" {
   name       = "kayako-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -36598,6 +36620,15 @@ target "phpnuxbill-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpok-mock" {
+  name       = "phpok-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpok-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpok-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phportfolio-mock" {
   name       = "phportfolio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43819,6 +43850,15 @@ target "syntax-desktop-mock" {
   context    = "../docker/syntax-desktop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/syntax-desktop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synway-downphp-mock" {
+  name       = "synway-downphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synway-downphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synway-downphp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
