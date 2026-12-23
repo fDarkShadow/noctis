@@ -3599,6 +3599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dify-remote-files-mock
 - dify/CVE-2026-105762
 
+## digit-centris-mock
+- digit-centris/CVE-2019-25446
+
 ## digital-college-49830-mock
 - digital-college/digital-college-basepath-lfi
 
@@ -22023,6 +22026,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-installers-mock
 - general/unprotected-web-app-installers
 
+## web-ofisi-mock
+- web-ofisi-emlak/CVE-2019-25456
+- web-ofisi-eticaret/CVE-2019-25455
+- web-ofisi-firma/CVE-2019-25457
+
 ## web-plura-backup-mock
 - wordpress-web-plura-backup-restore-manager/CVE-2026-42630
 
@@ -24485,6 +24493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-content-mock
 - xoops/CVE-2009-4360
+
+## xoops-gerarpdf-mock
+- xoops/CVE-2019-25433
 
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
