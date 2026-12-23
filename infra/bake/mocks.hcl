@@ -231,6 +231,7 @@ group "default" {
     "argosoft-detect-mock",
     "argus-dvr-mock",
     "ariadne-loader-xss-mock",
+    "arista-eos-mock",
     "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-detect-mock",
     "arkeia-arkeiad-mock",
@@ -1863,6 +1864,7 @@ group "default" {
     "jetbrains-ide-mock",
     "jetengine-4352-mock",
     "jetengine-56068-mock",
+    "jetformbuilder-12793-mock",
     "jetsmartfilters-56067-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
@@ -2086,6 +2088,7 @@ group "default" {
     "koha-opac-xss-mock",
     "kolibri-mock",
     "komodo-periphery-mock",
+    "kong-gateway-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
     "korgo-worm-mock",
@@ -2344,6 +2347,7 @@ group "default" {
     "mcafee-mycio-detect-mock",
     "mcafee-mycio-mock",
     "mcp-atlassian-mock",
+    "mcp-gitlab-mock",
     "mcp-memory-service-mock",
     "mcp-toolbox-mock",
     "mcshoutbox-mock",
@@ -4157,6 +4161,7 @@ group "default" {
     "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
+    "truebooker-14349-mock",
     "truebooker-61950-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
@@ -7144,6 +7149,15 @@ target "ariadne-loader-xss-mock" {
   context    = "../docker/ariadne-loader-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ariadne-loader-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arista-eos-mock" {
+  name       = "arista-eos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arista-eos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arista-eos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21725,6 +21739,15 @@ target "jetengine-56068-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jetformbuilder-12793-mock" {
+  name       = "jetformbuilder-12793-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetformbuilder-12793-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetformbuilder-12793-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jetsmartfilters-56067-mock" {
   name       = "jetsmartfilters-56067-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23720,6 +23743,15 @@ target "komodo-periphery-mock" {
   context    = "../docker/komodo-periphery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/komodo-periphery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kong-gateway-mock" {
+  name       = "kong-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kong-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kong-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26026,6 +26058,15 @@ target "mcp-atlassian-mock" {
   context    = "../docker/mcp-atlassian-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mcp-atlassian-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcp-gitlab-mock" {
+  name       = "mcp-gitlab-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcp-gitlab-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcp-gitlab-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -42210,6 +42251,15 @@ target "truc-mock" {
   context    = "../docker/truc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/truc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "truebooker-14349-mock" {
+  name       = "truebooker-14349-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/truebooker-14349-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/truebooker-14349-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

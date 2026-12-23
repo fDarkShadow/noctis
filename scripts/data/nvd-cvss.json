@@ -1,4 +1,9 @@
 {
+  "CVE-2026-14916": {"primary":[],"secondary":[]},
+  "CVE-2026-73453": {"primary":[],"secondary":[10.0]},
+  "CVE-2026-14349": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-12793": {"primary":[],"secondary":[9.8]},
+  "CVE-2026-61560": {"primary":[],"secondary":[9.8]},
   "CVE-2026-73384": {"primary":[],"secondary":[7.5]},
   "CVE-2026-73385": {"primary":[],"secondary":[7.5]},
   "CVE-2026-73386": {"primary":[],"secondary":[7.5]},

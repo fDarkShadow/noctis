@@ -717,6 +717,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ariadne-loader-xss-mock
 - ariadne/ariadne-loader-system-xss
 
+## arista-eos-mock
+- arista-eos/CVE-2026-73453
+
 ## arkeia-appliance-58348-mock
 - arkeia/arkeia-appliance-lang-cookie-traversal
 
@@ -11710,6 +11713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-jet-engine/CVE-2026-52706
 - wordpress-jet-engine/CVE-2026-56068
 
+## jetformbuilder-12793-mock
+- jetformbuilder/CVE-2026-12793
+
 ## jetsmartfilters-56067-mock
 - wordpress-jet-smart-filters/CVE-2026-56067
 
@@ -12398,6 +12404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## komodo-periphery-mock
 - komodo/CVE-2026-110631
+
+## kong-gateway-mock
+- kong/CVE-2026-14916
 
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
@@ -13243,6 +13252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
+
+## mcp-gitlab-mock
+- mcp-gitlab/CVE-2026-61560
 
 ## mcp-memory-service-mock
 - mcp-memory-service/CVE-2026-157277
@@ -20096,6 +20108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## truc-mock
 - truc/CVE-2010-1095
+
+## truebooker-14349-mock
+- wordpress-truebooker/CVE-2026-14349
 
 ## truebooker-61950-mock
 - wordpress-truebooker/CVE-2026-61950
