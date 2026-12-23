@@ -3,7 +3,8 @@
 
 L699_PRODUCT: smartshop | collectric | ekrishta | pcviewer. L699_MODE: vuln or patched.
 L699_PREFIX: sub-directory. L699_VARIANT: other (another product), reflect (echoes the request),
-tarpit (every reply is slow), manifest (injection fixed, affected version announced), catchall (passwd everywhere)."""
+tarpit (every reply is slow), manifest (injection fixed, affected version announced), catchall (passwd everywhere),
+post (Collectric reads lang from the form body)."""
 import os
 import re
 import time
@@ -85,7 +86,9 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         if PRODUCT == "collectric" and VARIANT != "other" and urlsplit(self.path).path == "/index.php":
-            self._sleep(form.get("lang", [""])[0])
+            # the advisory: lang is read from the query string; L699_VARIANT=post: from the form
+            source = form if VARIANT == "post" else parse_qs(urlsplit(self.path).query)
+            self._sleep(source.get("lang", [""])[0])
             return self._send(200, "<html><body>Inloggningen misslyckades</body></html>")
         self._send(404, "Not found")
 
