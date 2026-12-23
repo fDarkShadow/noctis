@@ -5591,6 +5591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
 
+## hostinger-migrator-mock
+- wordpress-hostinger-migrator/CVE-2026-95587
+
 ## hotel-portal-xss-mock
 - hotel-portal/city-xss
 
@@ -21870,6 +21873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-booking-system-eventslist-xss-mock
 - wordpress/wordpress-booking-system-eventslist-xss
 
+## wordpress-bookly-96348-mock
+- wordpress-bookly/CVE-2026-96348
+
 ## wordpress-bookly-mock
 - wordpress-bookly/CVE-2026-13395
 
@@ -21961,6 +21967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-everest-forms-pro-mock
 - wordpress-everest-forms-pro/CVE-2026-3300
 
+## wordpress-express-checkout-mock
+- wordpress-wp-express-checkout/CVE-2026-96818
+
 ## wordpress-ezoic-mock
 - wordpress-ezoic/CVE-2026-32481
 
@@ -21996,6 +22005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-gravity-smtp-mock
 - wordpress-gravity-smtp/CVE-2026-4020
+
+## wordpress-gravityexport-lite-mock
+- wordpress-gravityexport-lite/CVE-2026-94120
 
 ## wordpress-hb-audio-gallery-mock
 - wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal
@@ -22174,6 +22186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
+
+## wordpress-motors-6806-mock
+- wordpress-motors/CVE-2026-6806
 
 ## wordpress-music-store-welcart-mock
 - wordpress-music-store/CVE-2026-82304
