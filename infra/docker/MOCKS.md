@@ -264,6 +264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## agentflow-mock
 - agentflow/CVE-2026-2095
 
+## agenticseek-mock
+- agenticseek/CVE-2026-72776
+
 ## agora-mock
 - agora/CVE-2001-1199
 
@@ -19340,6 +19343,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
+
+## wordpress-lot133-mock
+- wordpress-barista/CVE-2026-66653
+- wordpress-biagiotti-core/CVE-2026-66657
+- wordpress-foton-core/CVE-2026-66656
+- wordpress-multiparcels/CVE-2026-66655
 
 ## wordpress-lot57-mock
 - wordpress-contact-form-extender-for-divi-builder/CVE-2026-40769
