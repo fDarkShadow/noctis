@@ -1824,6 +1824,7 @@ group "default" {
     "landesk-management-agent-detect-mock",
     "langflow-10561-mock",
     "langflow-mock",
+    "language-system-34108-mock",
     "lanproxy-mock",
     "lantronix-config-tcp-mock",
     "lantronix-detect-mock",
@@ -20594,6 +20595,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "language-system-34108-mock" {
+  name       = "language-system-34108-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/language-system-34108-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/language-system-34108-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
