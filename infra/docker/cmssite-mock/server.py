@@ -3,7 +3,7 @@
 
 vuln: a UNION SELECT of ten columns reaches the query and its computed title is printed.
 patched: the parameter is cast to an integer.
-other: a different blog that echoes nothing and is not CMSsite.
+other: a different blog, injectable the same way, without the CMSsite markers.
 """
 import os
 import re
@@ -14,13 +14,14 @@ from mocklib import serve
 
 MODE = os.environ.get("CMSSITE_MODE", "patched")
 BRAND = "Some Blog" if MODE == "other" else "Victor's CMS"
+TITLE = "Some Blog" if MODE == "other" else "Victor CMS"
 UNION = re.compile(
     r"^-1 UNION SELECT 1,1,CONCAT\(0x([0-9a-f]+),(\d+)\*(\d+)\),4,5,6,7,8,9,10$")
 
 
 def page(body):
     return ('<!DOCTYPE html><html><head><title>%s</title></head><body>'
-            '<a class="navbar-brand" href="index.php">%s</a>%s</body></html>') % (BRAND, BRAND, body)
+            '<a class="navbar-brand" href="index.php">%s</a>%s</body></html>') % (TITLE, BRAND, body)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -44,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
             value = parse_qs(url.query).get(params[url.path], [""])[0]
             m = UNION.match(value)
             title = "First Post"
-            if m and MODE == "vuln":
+            if m and MODE in ("vuln", "other"):
                 title = bytes.fromhex(m.group(1)).decode() + str(int(m.group(2)) * int(m.group(3)))
             elif m:
                 self._send(200, page("<h1>No Post in this Category</h1>"))
