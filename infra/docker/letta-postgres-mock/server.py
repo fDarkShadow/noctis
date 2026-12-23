@@ -3,6 +3,7 @@
 
 PG_MODE: vuln (letta/letta) | patched (strong password)
 PG_VARIANT: "" (SCRAM) | md5 | any (accepts every proof) | trust (no password asked)
+            | drop_first (closes the first connection, then accepts every proof)
 """
 import base64
 import hashlib
@@ -69,7 +70,7 @@ def scram_login(s):
     text = bare + b"," + server + b"," + head
     signature = mac(hashlib.sha256(client_key).digest(), text)
     expected = bytes(a ^ b for a, b in zip(client_key, signature))
-    if VARIANT == "any" or base64.b64decode(proof) == expected:
+    if VARIANT in ("any", "drop_first") or base64.b64decode(proof) == expected:
         final = b"v=" + base64.b64encode(mac(mac(salted, b"Server Key"), text))
         s.sendall(auth(12, final) + OK)
     else:
@@ -82,6 +83,9 @@ class Handler(socketserver.BaseRequestHandler):
         s.settimeout(8)
         try:
             recv_n(s, struct.unpack(">I", recv_n(s, 4))[0] - 4)
+            self.server.connections += 1
+            if VARIANT == "drop_first" and self.server.connections == 1:
+                return
             if VARIANT == "trust":
                 s.sendall(OK)
             elif VARIANT == "md5":
@@ -94,6 +98,7 @@ class Handler(socketserver.BaseRequestHandler):
 
 class Server(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
+    connections = 0
 
 
 if __name__ == "__main__":

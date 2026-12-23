@@ -22204,6 +22204,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-2026-lot589-mock
 - wordpress-ali2woo-lite/CVE-2026-148824
+- wordpress-ali2woo-lite/CVE-2026-148824-include
 - wordpress-simple-user-registration/CVE-2026-9020
 
 ## wordpress-2026-proof-mock

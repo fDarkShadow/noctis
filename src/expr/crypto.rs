@@ -275,7 +275,6 @@ fn tls12_prf_hex(secret_hex: &str, label: &str, seed_hex: &str, len: i64) -> Str
     to_hex(&out)
 }
 
-/// Register the crypto/encoding builtins onto `engine`.
 /// SCRAM-SHA-256 client proof (RFC 5802 / 7677), base64 — the `p=` attribute of
 /// the client-final message. `server_first` supplies the salt and iteration
 /// count; PostgreSQL's default password authentication needs binary PBKDF2 and
@@ -317,6 +316,7 @@ fn scram_sha256_proof(
     STANDARD.encode(proof)
 }
 
+/// Register the crypto/encoding builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("md5", |s: &str| digest_hex::<md5::Md5>(s));
     engine.register_fn("sha1", |s: &str| digest_hex::<sha1::Sha1>(s));
