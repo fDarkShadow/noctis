@@ -4151,6 +4151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
+## draytek-50994-mock
+- draytek/CVE-2022-50994
+
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
@@ -16567,6 +16570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## noticeboardpro-version-mock
 - noticeboardpro/noticeboardpro-1-0-vulnerable-release
 
+## notificationx-mock
+- wordpress-notificationx/CVE-2022-51021
+
 ## novaboard-nova-lang-mock
 - novaboard/novaboard-nova-lang-lfi
 
@@ -22153,6 +22159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weaver-ecology-xmlrpc-mock
 - weaver-ecology/CVE-2022-50992
 
+## weaver-eoffice-mock
+- weaver-eoffice/CVE-2022-50993
+
 ## web-at-all-404-url-xss-mock
 - web-at-all/web-at-all-404-url-xss
 
@@ -24818,6 +24827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yoco-logs-mock
 - wordpress-yoco-payment-gateway/CVE-2025-13801
+
+## yonyou-ksoa-mock
+- yonyou-ksoa/CVE-2022-50973
 
 ## yonyou-u8-crm-emaildata-mock
 - yonyou-u8-crm/CVE-2023-54403
