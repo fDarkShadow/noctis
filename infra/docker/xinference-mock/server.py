@@ -21,13 +21,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    # vuln: authentication off, patched: authentication on (401 on protected routes)
+    # vuln: authentication off, patched: authentication on (401 on protected routes),
+    # guarded: version readable but auto-register still protected
     def _denied(self):
         self._send(401, '{"detail":"Not authenticated"}')
 
     def do_GET(self):
         if self.path == "/v1/cluster/version":
-            if MODE != "vuln":
+            if MODE not in ("vuln", "guarded"):
                 return self._denied()
             return self._send(200, json.dumps({"version": "3.3.0", "full-revisionid": "f2a6e3b16ebfc8ec88f5eac5fa44439babeb71a9"}))
         self._send(404, '{"detail":"Not Found"}')
