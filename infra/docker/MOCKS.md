@@ -1907,6 +1907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brpc-auth-mock
 - apache-brpc/CVE-2026-48830
 
+## bscw-lfi-mock
+- bscw/CVE-2021-48017
+
 ## bscw-mock
 - bscw/CVE-2014-2301
 
@@ -2191,6 +2194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chamilo-pens-mock
 - chamilo/CVE-2026-34160
+
+## chamilo-tags-sqli-mock
+- chamilo/CVE-2021-48021
 
 ## chapterone-40731-mock
 - wordpress-chapterone/CVE-2026-40731
@@ -3534,6 +3540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## demium-cms-lfi-mock
 - demium-cms/urheber-lfi
+
+## denver-sho110-mock
+- denver-sho110/CVE-2021-47796
 
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
@@ -17031,6 +17040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opensmtpd-mock
 - opensmtpd/CVE-2020-7247
 
+## opensns-mock
+- opensns/CVE-2021-48025
+
 ## openssl-ccs-mock
 - openssl/CVE-2014-0224
 
@@ -20934,6 +20946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thecartpress-postids-xss-mock
 - wordpress-thecartpress/thecartpress-tcp-post-ids-xss
+
+## thecartpress-register-mock
+- wordpress-thecartpress/CVE-2021-47932
 
 ## theia-mock
 - theia/CVE-2026-60009

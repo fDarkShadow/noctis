@@ -491,6 +491,7 @@ group "default" {
     "brotli-decoder-mock",
     "browsercrm-mock",
     "brpc-auth-mock",
+    "bscw-lfi-mock",
     "bscw-mock",
     "btcpay-mock",
     "buddypress-shortcode-mock",
@@ -580,6 +581,7 @@ group "default" {
     "chamilo-cstudio-mock",
     "chamilo-mock",
     "chamilo-pens-mock",
+    "chamilo-tags-sqli-mock",
     "chapterone-40731-mock",
     "chargen-0639-mock",
     "charx-mock",
@@ -968,6 +970,7 @@ group "default" {
     "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
     "demium-cms-lfi-mock",
+    "denver-sho110-mock",
     "deonix-web-templates-mock",
     "design-scuole-circolari-mock",
     "desknow-mock",
@@ -3098,6 +3101,7 @@ group "default" {
     "opensis-mock",
     "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
+    "opensns-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
     "openssl-http-detect-mock",
@@ -4325,6 +4329,7 @@ group "default" {
     "thanos-receive-mock",
     "thecartpress-mock",
     "thecartpress-postids-xss-mock",
+    "thecartpress-register-mock",
     "theia-mock",
     "themerex-lfi-lot616-mock",
     "theserver-mock",
@@ -9877,6 +9882,15 @@ target "brpc-auth-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bscw-lfi-mock" {
+  name       = "bscw-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bscw-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bscw-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bscw-mock" {
   name       = "bscw-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10670,6 +10684,15 @@ target "chamilo-pens-mock" {
   context    = "../docker/chamilo-pens-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-pens-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chamilo-tags-sqli-mock" {
+  name       = "chamilo-tags-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chamilo-tags-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chamilo-tags-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14142,6 +14165,15 @@ target "demium-cms-lfi-mock" {
   context    = "../docker/demium-cms-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/demium-cms-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "denver-sho110-mock" {
+  name       = "denver-sho110-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/denver-sho110-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/denver-sho110-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33172,6 +33204,15 @@ target "opensmtpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opensns-mock" {
+  name       = "opensns-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensns-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensns-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openssl-ccs-mock" {
   name       = "openssl-ccs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -44120,6 +44161,15 @@ target "thecartpress-postids-xss-mock" {
   context    = "../docker/thecartpress-postids-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thecartpress-postids-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thecartpress-register-mock" {
+  name       = "thecartpress-register-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thecartpress-register-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thecartpress-register-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
