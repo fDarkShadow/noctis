@@ -2,7 +2,8 @@
 """Mock for CVE-2026-54830, -54841, -54844 (WordPress plugins) and -56768 (Seafile).
 
 LOT366_MODE=vuln|patched, LOT366_PRODUCT=rtb|vitepos|checkview|seafile,
-LOT366_VARIANT=other (another product) | blocked (restaurant mode off) | catchall (same reply everywhere).
+LOT366_VARIANT=other (another product) | blocked (restaurant mode off) | catchall (same reply everywhere) | deactivated (readme left, no REST route) |
+uppercase (README.txt) | notag (readme without a stable tag).
 """
 import json
 import os
@@ -55,15 +56,20 @@ class Handler(BaseHTTPRequestHandler):
         slug, title, old, new = READMES[PRODUCT]
         if VARIANT == "other":
             title = "Another Plugin"
-        if url.path == "/wp-content/plugins/%s/readme.txt" % slug:
-            return self._send(200, "=== %s ===\nContributors: x\nStable tag: %s\n\n== Description ==\nx\n"
-                              % (title, old if VULN else new))
+        name = "README.txt" if VARIANT == "uppercase" else "readme.txt"
+        if url.path == "/wp-content/plugins/%s/%s" % (slug, name):
+            version = old if VULN else new
+            tag = "" if VARIANT == "notag" else "Stable tag: %s\n" % version
+            return self._send(200, "=== %s ===\nContributors: x\n%s\n== Description ==\nx\n\n"
+                              "== Changelog ==\n\n= %s (2026-01-01) =\n- x\n" % (title, tag, version))
         route = parse_qs(url.query).get("rest_route", [""])[0]
-        if PRODUCT == "vitepos" and VARIANT != "other" and route:
+        if PRODUCT == "vitepos" and VARIANT not in ("other", "deactivated") and route:
             if route == "/vitepos/v1/restaurant/sync-order-list" and self.command == "POST":
                 if VULN and VARIANT != "blocked":
                     return self._json(200, ORDERS)
                 return self._json(401, FORBIDDEN)
+            return self._json(404, {"code": "rest_no_route"})
+        if VARIANT == "deactivated" and route:
             return self._json(404, {"code": "rest_no_route"})
         self._send(404, "Not found")
 
