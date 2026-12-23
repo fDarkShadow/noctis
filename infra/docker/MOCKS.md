@@ -1559,6 +1559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bofra-mock
 - bofra/CVE-2004-1050
 
+## bold-reports-mock
+- bold-reports/CVE-2026-65687
+
 ## boltwire-2651-mock
 - boltwire/CVE-2013-2651
 
