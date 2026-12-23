@@ -85,6 +85,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acemanager-mock
 - sierra-wireless-aleos/acemanager-default-password
 
+## acer-wave7-mock
+- acer-wave7/CVE-2026-49200
+
 ## achecker-4501-mock
 - achecker/achecker-sqli-xss
 
@@ -4602,6 +4605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freepbx-recordings-mock
 - freepbx/freepbx-recordings-unauth-ajax-rce
+
+## freepbx-ucp-mock
+- freepbx/CVE-2026-46376
 
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
@@ -16554,6 +16560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
+## phpmyfaq-35672-mock
+- phpmyfaq/CVE-2026-35672
+
 ## phpmyfaq-35675-mock
 - phpmyfaq/CVE-2026-35675
 
@@ -17761,6 +17770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scrutinizer/CVE-2012-2962
 - scrutinizer/scrutinizer-uploader-file-upload
 
+## sdmc-ne6037-mock
+- sdmc-ne6037/CVE-2026-24444
+
 ## seagate-blackarmor-detect-mock
 - seagate-blackarmor/seagate-blackarmor-detect
 
@@ -18544,6 +18556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sparkleblog-mock
 - sparkleblog/sparkleblog-journal-id-sqli
+
+## sparkview-mock
+- sparkview/CVE-2026-8326
 
 ## spcdm-10737-mock
 - wordpress-sp-client-document-manager/CVE-2026-10737
