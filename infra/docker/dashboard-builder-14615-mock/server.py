@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DASHBOARD BUILDER plugin readme (CVE-2025-14615). Modes: vuln, patched."""
+"""DASHBOARD BUILDER plugin readme (CVE-2025-14615). Modes: vuln, patched, old_title (1.5.0, former readme title)."""
 import json
 import os
 import re
@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/wp-content/plugins/dashboard-builder/readme.txt":
             version = "1.5.8" if MODE == "patched" else "1.5.7"
-            return self._send(200, "=== DASHBOARD BUILDER - WordPress plugin for Charts and Graphs ===\nStable tag: %s\n" % version, "text/plain")
+            return self._send(200, "=== %s ===\nStable tag: %s\n" % (("DASHBOARDBUILDER", "1.5.0") if MODE == "old_title" else ("DASHBOARD BUILDER - WordPress plugin for Charts and Graphs", version)), "text/plain")
         return self._send(200 if self.path == "/" else 404, "<title>blog</title>")
 
 
