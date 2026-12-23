@@ -3748,6 +3748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enquiry-59512-mock
 - wordpress-product-enquiry-for-woocommerce/CVE-2026-59512
 
+## enswitch-mock
+- enswitch/CVE-2026-107640
+
 ## eocms-index-theme-lfi-mock
 - eocms/eocms-index-theme-lfi
 
@@ -6137,6 +6140,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
+- wordpress-bricksforge/CVE-2026-85097
 - wordpress-geodirectory/CVE-2026-84813
 - wordpress-miniorange-otp-verification/CVE-2026-85984
 - wordpress-ninja-forms-uploads/CVE-2026-81773
@@ -14605,6 +14609,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-old-post-spinner/old-post-spinner-logview-lfi
 
 ## ollama-mock
+- ollama/CVE-2026-103663
 - ollama/CVE-2026-5757
 
 ## ollance-member-login-mock
