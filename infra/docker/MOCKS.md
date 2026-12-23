@@ -19223,13 +19223,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-paymob-for-woocommerce/CVE-2026-56025
 - wordpress-pgall-for-woocommerce/CVE-2026-56036
 
-## wordpress-lot89-2026-mock
-- wordpress-blocksy-companion-pro/CVE-2026-58480
-- wordpress-dologin/CVE-2026-14495
-- wordpress-eventer/CVE-2026-9701
-- wordpress-jssor-slider/CVE-2026-14244
-- wordpress-simple-coherent-form/CVE-2026-14487
-
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
@@ -19550,6 +19543,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
+
+## wp-jssor-eventer-plugins-mock
+- wordpress-blocksy-companion-pro/CVE-2026-58480
+- wordpress-dologin/CVE-2026-14495
+- wordpress-eventer/CVE-2026-9701
+- wordpress-jssor-slider/CVE-2026-14244
+- wordpress-simple-coherent-form/CVE-2026-14487
 
 ## wp-kento-post-view-counter-geo-xss-mock
 - wordpress/wp-kento-post-view-counter-geo-xss

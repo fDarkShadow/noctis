@@ -4037,7 +4037,6 @@ group "default" {
     "wordpress-lot57-mock",
     "wordpress-lot69-mock",
     "wordpress-lot76-mock",
-    "wordpress-lot89-2026-mock",
     "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -4141,6 +4140,7 @@ group "default" {
     "wp-is-human-mock",
     "wp-jobsearch-54186-mock",
     "wp-jsrestaurant-mock",
+    "wp-jssor-eventer-plugins-mock",
     "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-levelfourstorefront-mock",
@@ -40411,15 +40411,6 @@ target "wordpress-lot76-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
-target "wordpress-lot89-2026-mock" {
-  name       = "wordpress-lot89-2026-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/wordpress-lot89-2026-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/wordpress-lot89-2026-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
 target "wordpress-mobilechief-captcha-xss-mock" {
   name       = "wordpress-mobilechief-captcha-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -41344,6 +41335,15 @@ target "wp-jsrestaurant-mock" {
   context    = "../docker/wp-jsrestaurant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-jsrestaurant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-jssor-eventer-plugins-mock" {
+  name       = "wp-jssor-eventer-plugins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-jssor-eventer-plugins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-jssor-eventer-plugins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
