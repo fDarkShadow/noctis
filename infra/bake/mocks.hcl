@@ -381,6 +381,7 @@ group "default" {
     "basler-ip-camera-mock",
     "bastillion-mock",
     "batavi-mock",
+    "batflat-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -3107,6 +3108,7 @@ group "default" {
     "pagekit-mock",
     "pages-pro-mock",
     "pagespeed-admin-mock",
+    "paicoding-mock",
     "paid-memberships-pro-mock",
     "palmr-mock",
     "paltalk-admin-bot-mock",
@@ -4154,6 +4156,7 @@ group "default" {
     "tenable-nessus-detect-mock",
     "tenda-getimage-mock",
     "tenda-w15e-config-mock",
+    "tensei-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -8670,6 +8673,15 @@ target "batavi-mock" {
   context    = "../docker/batavi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/batavi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "batflat-mock" {
+  name       = "batflat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/batflat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/batflat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -33035,6 +33047,15 @@ target "pagespeed-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "paicoding-mock" {
+  name       = "paicoding-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paicoding-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paicoding-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paid-memberships-pro-mock" {
   name       = "paid-memberships-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -42369,6 +42390,15 @@ target "tenda-w15e-config-mock" {
   context    = "../docker/tenda-w15e-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tenda-w15e-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tensei-mock" {
+  name       = "tensei-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tensei-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tensei-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

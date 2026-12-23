@@ -1573,6 +1573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## batavi-mock
 - batavi/batavi-info-module-lfi
 
+## batflat-mock
+- batflat/CVE-2026-111559
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -9818,6 +9821,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-astra-sites/CVE-2022-46851
 - wordpress-astra-sites/CVE-2023-41804
 - wordpress-auto-affiliate-links/CVE-2026-7330
+- wordpress-automatorwp/CVE-2026-126173
 - wordpress-autoparts-theme/CVE-2026-22331
 - wordpress-autoptimize/CVE-2020-24948
 - wordpress-autoptimize/CVE-2021-24332
@@ -9878,6 +9882,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-chatbot-chatgpt/CVE-2026-32579
 - wordpress-chatterbug-forms/CVE-2026-130010
 - wordpress-checkout-files-upload/CVE-2026-103688
+- wordpress-checkout-files-upload/CVE-2026-123122
 - wordpress-click-to-chat-for-whatsapp/CVE-2022-4480
 - wordpress-clink-gateway/CVE-2026-66431
 - wordpress-clockinator-lite/CVE-2026-124815
@@ -16891,6 +16896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagespeed-admin-mock
 - general/pagespeed-admin-pages
 
+## paicoding-mock
+- paicoding/CVE-2026-129143
+
 ## paid-memberships-pro-mock
 - wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure
 
@@ -20237,6 +20245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tenda-w15e-config-mock
 - tenda-w15e/CVE-2026-30140
 
+## tensei-mock
+- tensei/CVE-2026-129552
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
@@ -22801,6 +22812,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-checkout-files-upload-mock
 - wordpress-checkout-files-upload/CVE-2026-103688-file-upload
+- wordpress-checkout-files-upload/CVE-2026-123122-file-upload
 
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
