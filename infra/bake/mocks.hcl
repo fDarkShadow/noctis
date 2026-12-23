@@ -2356,6 +2356,7 @@ group "default" {
     "mldonkey-http-detect-mock",
     "mldonkey-mock",
     "mlflow-0545-mock",
+    "mlflow-2652-mock",
     "mlflow-53995-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -25900,6 +25901,15 @@ target "mlflow-0545-mock" {
   context    = "../docker/mlflow-0545-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mlflow-0545-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mlflow-2652-mock" {
+  name       = "mlflow-2652-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mlflow-2652-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mlflow-2652-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

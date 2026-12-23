@@ -6500,6 +6500,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-yith-woocommerce-subscription/CVE-2026-132205
 - zitadel/CVE-2026-105211
 - zitadel/CVE-2026-119128
+- zitadel/CVE-2026-44671
 
 ## http-php-backup-files-mock
 - general/http-php-backup-files
@@ -13120,6 +13121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mlflow-0545-mock
 - mlflow/CVE-2026-0545
 
+## mlflow-2652-mock
+- mlflow/CVE-2026-2652
+
 ## mlflow-53995-mock
 - mlflow/CVE-2026-53995
 
@@ -17112,6 +17116,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quick-playground-mock
 - wordpress-quick-playground/CVE-2026-1830
+- wordpress-quick-playground/CVE-2026-6403
 
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
