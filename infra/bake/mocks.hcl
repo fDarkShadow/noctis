@@ -1647,6 +1647,7 @@ group "default" {
     "ibm-http-1360-mock",
     "ibm-http-server-source-mock",
     "ibm-isim-detect-mock",
+    "ibm-qradar-10025-mock",
     "ibm-qradar-siem-detect-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
@@ -2503,6 +2504,7 @@ group "default" {
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
+    "multivendorx-mock",
     "mundi-mail-mypid-injection-mock",
     "musebot-mock",
     "music-daemon-mock",
@@ -3456,6 +3458,7 @@ group "default" {
     "resin-caucho-status-mock",
     "resin-doc-viewfile-mock",
     "responsive-filemanager-mock",
+    "rest-api-log-mock",
     "restaurant-seafile-2026-mock",
     "restrict-content-mock",
     "reviewpost-mock",
@@ -19741,6 +19744,15 @@ target "ibm-isim-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-qradar-10025-mock" {
+  name       = "ibm-qradar-10025-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-qradar-10025-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-qradar-10025-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-qradar-siem-detect-mock" {
   name       = "ibm-qradar-siem-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27378,6 +27390,15 @@ target "multiple-dvr-webgui-mock" {
   context    = "../docker/multiple-dvr-webgui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-webgui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multivendorx-mock" {
+  name       = "multivendorx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multivendorx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multivendorx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -35888,6 +35909,15 @@ target "responsive-filemanager-mock" {
   context    = "../docker/responsive-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/responsive-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rest-api-log-mock" {
+  name       = "rest-api-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rest-api-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rest-api-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
