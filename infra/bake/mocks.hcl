@@ -3429,6 +3429,7 @@ group "default" {
     "rusersd-mock",
     "ruubikcms-image-mock",
     "s3-bucket-listing-mock",
+    "s3-proxy-mock",
     "s40-cms-xss-mock",
     "safenet-sas-owa-agent-detect-mock",
     "safenet-sas-owa-mock",
@@ -4317,6 +4318,7 @@ group "default" {
     "wepresent-wipg-detect-mock",
     "wepresent-wipg-mock",
     "werss-mock",
+    "wgdashboard-mock",
     "whaticket-mock",
     "whatsup-gold-detect-mock",
     "whatsupgold-2531-mock",
@@ -35517,6 +35519,15 @@ target "s3-bucket-listing-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "s3-proxy-mock" {
+  name       = "s3-proxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s3-proxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s3-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "s40-cms-xss-mock" {
   name       = "s40-cms-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -43453,6 +43464,15 @@ target "werss-mock" {
   context    = "../docker/werss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/werss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wgdashboard-mock" {
+  name       = "wgdashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wgdashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wgdashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
