@@ -3379,6 +3379,7 @@
   "ibm-storwize/ibm-storwize-detect.yaml": "c77a910d80ae99e8f7eaf37033e19a256994f70d93097cada6f21b9df591f287",
   "ibm-tivoli-endpoint-manager/CVE-2014-6113.yaml": "171d46d3b371990b4104d67bfa264e90b7d29cc67a0970ed4c28f48d6760a494",
   "ibm-tivoli-endpoint-manager/ibm-endpoint-manager-mdm-detect.yaml": "27c1aa899bb1ff5823c7374137cde6d29f5de09f8fe3602db85a358f1ce2b1e6",
+  "ibm-verify-access/ibm-verify-access-deserialization-rce.yaml": "0dce8538d4c9ce8f07928e354dce06f0cafb798948f1f5c6cbc238971efe64a2",
   "ibm-wcm/CVE-2010-0714.yaml": "cf6dc086942c4cfb74e44aea460ac76e8025c59436959958c4461ff1332d3f09",
   "ibm-wcm/CVE-2013-6735.yaml": "a051ef6972709d366d8564e78bd973dd3be4cb942c62974f88d4b7dc26a2e731",
   "iboutique/CVE-2010-5020.yaml": "169bc6673ad8cd47021e9995996f7f26b3cfa020697fca7493efa8d4b97af0f2",
