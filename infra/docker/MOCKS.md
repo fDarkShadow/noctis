@@ -7188,6 +7188,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flatpress/CVE-2025-44108
 - free5gc/CVE-2026-42083
 - github-enterprise/CVE-2026-17556
+- github-enterprise/CVE-2026-9312
 - gogs/CVE-2018-18925
 - gogs/CVE-2018-20303
 - gogs/CVE-2019-14544
@@ -7214,6 +7215,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hadoop/CVE-2018-1296
 - hadoop/CVE-2018-8009
 - hortusfox/CVE-2026-134034
+- ibm-elm/CVE-2026-3660
 - iobroker-lovelace/CVE-2026-130841
 - joomcck/CVE-2026-154650
 - joomcck/CVE-2026-154683
@@ -7514,6 +7516,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - link-library/CVE-2026-18855
 - logmytrip/CVE-2026-16572
 - mailoptin/CVE-2026-109515
+- maxkb/CVE-2026-44847
 - mediawiki/CVE-2012-4377
 - mediawiki/CVE-2012-4378
 - mediawiki/CVE-2012-4379
@@ -14758,6 +14761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ndmp-detect-mock
 - ndmp/ndmp-detect
 
+## near-login-mock
+- near-login/CVE-2026-8994
+
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
@@ -17531,6 +17537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
+
+## roundcube-48842-mock
+- roundcube/CVE-2026-48842
 
 ## roundcube-http-detect-mock
 - roundcube/roundcube-http-detect

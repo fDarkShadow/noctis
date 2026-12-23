@@ -2519,6 +2519,7 @@ group "default" {
     "navis-webaccess-mock",
     "ncftpd-site-symlink-mock",
     "ndmp-detect-mock",
+    "near-login-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
     "neobill-install-lfi-mock",
@@ -3403,6 +3404,7 @@ group "default" {
     "rompager-rom0-mock",
     "room-juice-display-xss-mock",
     "roundcube-12641-mock",
+    "roundcube-48842-mock",
     "roundcube-http-detect-mock",
     "roundcube-mock",
     "roxen-counter-mock",
@@ -27389,6 +27391,15 @@ target "ndmp-detect-mock" {
   tags       = ["noctis/ndmp-detect-mock:${variant}"]
 }
 
+target "near-login-mock" {
+  name       = "near-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/near-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/near-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nec-aterm-mock" {
   name       = "nec-aterm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -35275,6 +35286,15 @@ target "roundcube-12641-mock" {
   context    = "../docker/roundcube-12641-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-12641-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "roundcube-48842-mock" {
+  name       = "roundcube-48842-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/roundcube-48842-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/roundcube-48842-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
