@@ -38,6 +38,10 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "patched":
                 return self._send(200, "<html><head><title>PHP File Manager</title></head><body>"
                                        "<form><input type=password name=fm_pass_login></form></body></html>")
+            if q.get("frame") == ["3"] and "action" not in q:
+                return self._send(200, "<html><head><title>PHP File Manager</title></head><body>"
+                                       "<form name=\"form_action\"><input type=hidden name=\"fm_current_dir\" "
+                                       "value=\"/var/www/html/\"><input type=hidden name=\"selected_file_list\" value=\"\"></form></body></html>")
             if q.get("action") == ["4"]:
                 FILES.pop(q.get("selected_file_list", [""])[0], None)
                 return self._send(200, "<html></html>")
