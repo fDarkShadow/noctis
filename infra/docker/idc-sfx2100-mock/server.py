@@ -2,7 +2,7 @@
 """IDC SFX2100 satellite receiver mock: FTP (21), SSH (22) and SNMP (161/udp).
 
 SFX_MODE
-  vuln     monitor/12345 over SSH, xd/xd over FTP, community "private" writable.
+  vuln     monitor/12345 and user/12345 over SSH, xd/xd over FTP, community "private" writable.
   patched  both accounts are refused and SNMP ignores "private".
   other    another host that happens to accept the same logins and community:
            `id` answers a different account, FTP answers SIZE for any path and
@@ -69,6 +69,9 @@ class SshServer(paramiko.ServerInterface):
     def check_auth_password(self, username, password):
         if OPEN and username == "monitor" and password == "12345":
             return paramiko.AUTH_SUCCESSFUL
+        if OPEN and username == "user" and password == "12345":
+            self.user = "user"
+            return paramiko.AUTH_SUCCESSFUL
         return paramiko.AUTH_FAILED
 
     def get_allowed_auths(self, username):
@@ -83,6 +86,12 @@ class SshServer(paramiko.ServerInterface):
         uid = 601 if MODE == "vuln" else 1001
         out = "uid=%d(monitor) gid=%d(monitor) groups=%d(monitor)\n" % (uid, uid, uid)
         reply = out.encode() if command == b"id" else b"IDC>: not allowed\n"
+        if getattr(self, "user", "") == "user" and os.environ.get("SFX_USER_SHELL") != "restricted":
+            # `other` hosts have the account but not the receiver's program.
+            out = "uid=602(user) gid=602(user) groups=602(user)\n"
+            if MODE == "vuln" and b"/home/xd/terminal/XDTerminal && echo" in command:
+                out += "NOCTIS%d-SFX\n" % (1337 * 7331)
+            reply = out.encode()
         # Answer after this handler returns, so the exec request is acknowledged
         # before the channel carries data and closes.
         threading.Timer(0.2, send_reply, args=(channel, reply)).start()

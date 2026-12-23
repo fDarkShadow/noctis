@@ -3084,6 +3084,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## devolutions-server-mock
 - devolutions-server/CVE-2026-138114
+- devolutions-server/CVE-2026-3224
 
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
@@ -10755,6 +10756,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## idc-sfx2100-mock
 - idc-sfx2100/CVE-2026-28775
 - idc-sfx2100/CVE-2026-28776
+- idc-sfx2100/CVE-2026-28777
 - idc-sfx2100/CVE-2026-28778
 
 ## idealbb-mock
@@ -15378,6 +15380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opentaps-mock
 - opentaps/opentaps-default-credentials
 
+## opentext-filr-mock
+- opentext-filr/CVE-2026-3266
+
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
 - openurgence-vaccin/CVE-2010-1467
@@ -16951,6 +16956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qwerty-cms-mock
 - qwerty-cms/qwerty-cms-sqli
+
+## qwik-mock
+- qwik/CVE-2026-27971
 
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
@@ -20328,6 +20336,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-give-peer-to-peer/CVE-2026-82568
 - wordpress-give-peer-to-peer/CVE-2026-82663
 - wordpress-optimole/CVE-2026-124969
+
+## wordpress-2026-lot293-mock
+- wordpress-login-with-azure/CVE-2026-2628
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
