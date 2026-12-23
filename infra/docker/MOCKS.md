@@ -6947,6 +6947,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## http-version-page-mock
 - adminer/CVE-2026-56705
 - aja-helo-plus/CVE-2026-47097
+- ansible-automation-platform/CVE-2026-84474
 - anticsrf/CVE-2026-131914
 - apache-jspwiki/CVE-2018-20242
 - apache-jspwiki/CVE-2021-40369
@@ -9934,6 +9935,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-loginpress/CVE-2019-15872
 - wordpress-loginpress/CVE-2022-0347
 - wordpress-loginpress/CVE-2022-41839
+- wordpress-loops-and-logic/loops-logic-unauthenticated-data-read
 - wordpress-lumise/CVE-2026-15323
 - wordpress-lumise/CVE-2026-9713
 - wordpress-magic-login-mail/CVE-2026-126721
@@ -10354,6 +10356,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-userfeedback-lite/CVE-2023-39308
 - wordpress-users-customers-import-export-for-wp-woocommerce/CVE-2020-12074
 - wordpress-vavo-core/CVE-2026-28570
+- wordpress-vcita/CVE-2026-95513
 - wordpress-verdure-core/CVE-2026-66671
 - wordpress-vikrentitems/CVE-2026-88926
 - wordpress-visualizer/CVE-2019-16931
@@ -11912,6 +11915,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-easystore-mock
 - joomla-easystore/CVE-2026-65761
+- joomla-easystore/CVE-2026-90899
 
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654

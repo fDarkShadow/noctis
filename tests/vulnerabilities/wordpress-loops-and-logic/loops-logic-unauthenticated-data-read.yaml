@@ -1,0 +1,108 @@
+# Loops & Logic for WordPress: version check on the plugin readme (QoD 70).
+# CVE-2026-16960 (public table data action, fixed in 4.3.0) and CVE-2026-95604 (broken access control, <= 4.2.4, same
+# impact and fix release). The public action needs a nonce only printed on pages that use a table, and reading data through
+# it would read real records, so only the readme is read.
+uid: 56d4760f-d10d-4f75-b100-79d8ccdb9fbe
+name: "Loops & Logic before 4.3.0 unauthenticated user and option disclosure (CVE-2026-16960, CVE-2026-95604)"
+description: |
+  The Loops & Logic plugin for WordPress before 4.3.0 does not restrict its public table data action to what a visitor may
+  see, which lets an unauthenticated visitor read user records, including e-mail addresses and roles, and site options.
+  The check reads /wp-content/plugins/tangible-loops-and-logic/readme.txt (or README.txt) under the web root and the common
+  WordPress folders, confirms that the file names Loops & Logic and reports the releases before 4.3.0 from the highest of the
+  "Stable tag" line and the Changelog version headings. No exploit request is sent.
+category: auth-bypass
+cves: [CVE-2026-16960, CVE-2026-95604]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+tags: [wordpress, wordpress-plugin, tangible-loops-and-logic, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2026-16960"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2026-95604"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: target
+      over: ["/wp-content/plugins/tangible-loops-and-logic/readme.txt", "/wp-content/plugins/tangible-loops-and-logic/README.txt", "/wordpress/wp-content/plugins/tangible-loops-and-logic/readme.txt", "/wordpress/wp-content/plugins/tangible-loops-and-logic/README.txt", "/wp/wp-content/plugins/tangible-loops-and-logic/readme.txt", "/wp/wp-content/plugins/tangible-loops-and-logic/README.txt", "/blog/wp-content/plugins/tangible-loops-and-logic/readme.txt", "/blog/wp-content/plugins/tangible-loops-and-logic/README.txt"]
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "{{target}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: page
+
+  - id: version
+    action: script
+    condition: 'hit == ""'
+    store_as: hit
+    code: |
+      fn vcmp(a, b) {
+        let n = if a.len() > b.len() { a.len() } else { b.len() };
+        let i = 0;
+        while i < n {
+          let x = if i < a.len() { a[i] } else { 0 };
+          let y = if i < b.len() { b[i] } else { 0 };
+          if x < y { return -1; }
+          if x > y { return 1; }
+          i += 1;
+        }
+        0
+      }
+      fn parse(s) {
+        let p = [];
+        for q in split(s, ".") { p.push(int(q)); }
+        p
+      }
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let out = "";
+      let best = [];
+      let bestv = "";
+      if page.status == 200 && ereg("(?im)^\\W*===[^\\n]*\\bLoops\\s*(&|&amp;)\\s*Logic\\b", b) {
+        let m = eregmatch("(?m)Stable tag:[ \\t]*([0-9]+(\\.[0-9]+)*)[ \\t]*\\r?$", b, true);
+        if type_of(m) == "array" && m.len() >= 2 { bestv = m[1]; best = parse(m[1]); }
+        let at = stridx(tolower(b), "== changelog");
+        if at >= 0 {
+          let heads = egrep("^=+[ \\t]*(?:[Vv]ersion[ \\t]+|v)?[0-9]+(?:\\.[0-9]+)+", substr(b, at));
+          for line in split(heads, "\n") {
+            let m = eregmatch("([0-9]+(\\.[0-9]+)+)", line);
+            if type_of(m) == "array" && m.len() >= 2 {
+              let p = parse(m[1]);
+              if !p.some(|n| n >= 1000) && vcmp(p, best) > 0 { best = p; bestv = m[1]; }
+            }
+          }
+        }
+      }
+      if best.len() > 0 && vcmp(best, [4, 3, 0]) < 0 {
+        out = target + " announces tangible-loops-and-logic " + bestv;
+      }
+      out
+
+  - id: vulnerable-version
+    action: match
+    source: hit
+    pattern: 'announces tangible-loops-and-logic [0-9]'
+    on_match:
+      finding:
+        title: "Loops & Logic announces a version affected by unauthenticated data disclosure"
+        description: "The announced Loops & Logic version is older than 4.3.0, which lets unauthenticated visitors read user records and site options."
+        remediation: "Upgrade Loops & Logic to 4.3.0 or later."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{hit}}"
+      stop: true
