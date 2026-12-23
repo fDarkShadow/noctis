@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """OpenCATS, MStore API, Balbooa Forms, Download From Files and TMD Vendor System stand-ins (lot 654).
 
-LOT654_MODE: vuln | patched | php8 (Download From Files answers 500, readme only)."""
+LOT654_MODE: vuln | patched | php8 (Download From Files answers 500, readme only)
+| old096 (OpenCATS 0.9.6 with its original feed template)."""
 import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,11 +35,17 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(url.query, keep_blank_values=True).items()}
         path = url.path
         if path == "/index.php" and q.get("m") == "login":
-            version = "0.9.4 Countach" if VULN else "0.9.7.4"
+            # The fixed 0.9.7 release still prints 0.9.6 (mode fixed097).
+            version = "0.9.4 Countach" if MODE in ("vuln", "php8") else "0.9.6"
             self._send(200, "<title>opencats - Login</title><body><!-- CATS_LOGIN -->"
                             f"<span>Version {version}</span></body>")
-        elif path == "/wp-content/plugins/mstore-api/readme.txt":
-            self._send(200, readme("MStore API", "3.4.4" if VULN else "3.4.5"), "text/plain")
+        elif path == "/modules/xml/xml_templates/indeed.xtpl":
+            publisher = "CATS" if MODE == "old096" else "OPENCATS"
+            self._send(200, f"<source><publisher>{publisher} Applicant Tracking System</publisher></source>", "text/plain")
+        elif path == "/" and q.get("rest_route") == "/api/flutter_woo":
+            route = "config_file" if VULN else "config-file"
+            self._send(200, '{"namespace":"api\\/flutter_woo","routes":{"\\/api\\/flutter_woo\\/%s":{}}}' % route,
+                       "application/json")
         elif path == "/administrator/components/com_baforms/baforms.xml":
             version = "2.0.6" if VULN else "2.0.7"
             self._send(200, '<?xml version="1.0"?><extension type="component"><name>baforms</name>'
