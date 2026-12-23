@@ -883,6 +883,7 @@ group "default" {
     "cwp-44877-mock",
     "cwp-48703-mock",
     "cwp-57517-mock",
+    "cwp-67888-mock",
     "cwp-detect-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
@@ -13333,6 +13334,15 @@ target "cwp-57517-mock" {
   context    = "../docker/cwp-57517-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cwp-57517-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cwp-67888-mock" {
+  name       = "cwp-67888-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cwp-67888-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cwp-67888-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
