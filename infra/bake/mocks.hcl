@@ -4597,6 +4597,7 @@ group "default" {
     "xweb-evo-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
+    "xx-net-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
     "yacy-2651-mock",
@@ -45764,6 +45765,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xx-net-mock" {
+  name       = "xx-net-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xx-net-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xx-net-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

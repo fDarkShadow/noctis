@@ -7816,6 +7816,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
 - photoview/CVE-2026-96673
 - phpfinance/phpfinance-group-sqli-version
@@ -8594,6 +8595,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rconfig/CVE-2022-44384
 - redcap/CVE-2026-90817
 - rembg/CVE-2026-115924
+- reposilite/CVE-2026-149483
 - revive-adserver/CVE-2014-8793
 - revive-adserver/CVE-2014-8875
 - revive-adserver/CVE-2015-7364
@@ -10233,6 +10235,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2023-5561
 - wordpress/CVE-2024-31210
 - wordpress/CVE-2024-31211
+- wordpress/CVE-2026-119082
 - wordpress/CVE-2026-60137
 - wordpress/CVE-2026-63030
 - xwiki/CVE-2020-13654
@@ -21321,6 +21324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
+
+## xx-net-mock
+- xx-net/CVE-2026-149799
 
 ## xzeres-442sr-mock
 - xzeres-442sr/CVE-2015-0985
