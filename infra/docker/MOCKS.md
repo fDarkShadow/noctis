@@ -4304,6 +4304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials
 
+## edimax-ew7438rpn-wizard-mock
+- edimax/CVE-2020-37150
+
 ## edimax-function-script-mock
 - edimax/edimax-function-script-exposure
 
@@ -11377,6 +11380,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2019-20041
 - wordpress/CVE-2019-20042
 - wordpress/CVE-2019-20043
+- wordpress/CVE-2019-25296
 - wordpress/CVE-2019-8942
 - wordpress/CVE-2019-8943
 - wordpress/CVE-2019-9787
@@ -12619,6 +12623,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
+
+## joomla-hdwplayer-mock
+- joomla-hdwplayer/CVE-2020-37218
 
 ## joomla-icagenda-mock
 - joomla-icagenda/CVE-2026-67365
@@ -22135,6 +22142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
+
+## weberp-backup-mock
+- weberp/CVE-2020-37082
 
 ## weberp-pathprefix-lfi-mock
 - weberp/weberp-pathprefix-lfi

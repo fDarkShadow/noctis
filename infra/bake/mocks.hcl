@@ -1203,6 +1203,7 @@ group "default" {
     "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-detect-mock",
     "edgecore-es3526xa-mock",
+    "edimax-ew7438rpn-wizard-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
     "edirectory-dhost-detect-mock",
@@ -2073,6 +2074,7 @@ group "default" {
     "joomla-gallery-wd-theme-id-sqli-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
+    "joomla-hdwplayer-mock",
     "joomla-icagenda-mock",
     "joomla-ignitegallery-sqli-mock",
     "joomla-informations-sqli-mock",
@@ -4704,6 +4706,7 @@ group "default" {
     "webedition-detect-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
+    "weberp-backup-mock",
     "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "weberpmesv2-api-mock",
@@ -16261,6 +16264,15 @@ target "edgecore-es3526xa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edimax-ew7438rpn-wizard-mock" {
+  name       = "edimax-ew7438rpn-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edimax-ew7438rpn-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edimax-ew7438rpn-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "edimax-function-script-mock" {
   name       = "edimax-function-script-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24028,6 +24040,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-hdwplayer-mock" {
+  name       = "joomla-hdwplayer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-hdwplayer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-hdwplayer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -47535,6 +47556,15 @@ target "webedition-openbrowser-xss-mock" {
   context    = "../docker/webedition-openbrowser-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-backup-mock" {
+  name       = "weberp-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
