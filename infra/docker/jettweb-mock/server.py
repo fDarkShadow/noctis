@@ -65,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, LOGIN, [("Set-Cookie", "PHPSESSID=%s; path=/" % sid)])
             if MODE == "vuln" and params.get("kadi") == params.get("sifre") == "'=' 'or'":
                 LOGGED.add(self._session())
-                return self._send(302, "", [("Location", "index.php")])
+                return self._send(302, "", [("Location", "index.php"), ("Set-Cookie", "lang=tr; path=/")])
             return self._send(200, LOGIN)
         if url.path == "/yonetim/index.php":
             if MODE == "open" or self._session() in LOGGED:
@@ -78,9 +78,11 @@ class Handler(BaseHTTPRequestHandler):
                 row = "<li>noctis%dend</li>" % (int(m.group(1)) * int(m.group(2)))
             return self._send(200, "<ul>%s</ul>" % row)
         if url.path in SINKS:
-            m = re.search(r"SLEEP\((\d)\)", params.get(SINKS[url.path], ""))
+            quote = "" if url.path == "/admin/index.php" else "'"
+            pattern = r"^0%s OR \(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\)a\)=2" % quote
+            m = re.search(pattern, params.get(SINKS[url.path], ""))
             if m and MODE == "vuln":
-                time.sleep(int(m.group(1)))
+                time.sleep(int(m.group(1)) * (2 if MODE == "vuln" and os.environ.get("JETTWEB_QUERIES") == "2" else 1))
             return self._send(200, "<html><body></body></html>")
         self._send(404, "Not found")
 
