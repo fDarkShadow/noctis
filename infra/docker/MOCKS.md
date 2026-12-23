@@ -808,6 +808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
 
+## autel-maxicharger-mock
+- autel-maxicharger/CVE-2026-8984
+
 ## authenex-asas-mock
 - authenex-asas/CVE-2011-4801
 
@@ -3932,6 +3935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feast-registry-mock
 - feast/CVE-2026-56121
 
+## feedbin-mock
+- feedbin/CVE-2026-65319
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
@@ -4294,6 +4300,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuxa/CVE-2026-25894
 - fuxa/CVE-2026-25895
 - fuxa/CVE-2026-25938
+- fuxa/CVE-2026-43945
+- fuxa/CVE-2026-43947
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
@@ -17739,6 +17747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telepark-wiki-mock
 - telepark-wiki/CVE-2009-4088
+
+## telerik-ajax-mock
+- telerik-ui-ajax/CVE-2026-13185
 
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358

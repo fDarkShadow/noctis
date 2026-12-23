@@ -260,6 +260,7 @@ group "default" {
     "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
+    "autel-maxicharger-mock",
     "authenex-asas-mock",
     "autobangumi-mock",
     "automad-mock",
@@ -1129,6 +1130,7 @@ group "default" {
     "fckeditor-spellchecker-xss-mock",
     "fckeditor-uploadtest-mock",
     "feast-registry-mock",
+    "feedbin-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -3549,6 +3551,7 @@ group "default" {
     "telaen-mock",
     "tele-data-traversal-mock",
     "telepark-wiki-mock",
+    "telerik-ajax-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
     "telesquare-sdt-cs3b1-detect-mock",
@@ -6733,6 +6736,15 @@ target "audistat-mock" {
   context    = "../docker/audistat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audistat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "autel-maxicharger-mock" {
+  name       = "autel-maxicharger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/autel-maxicharger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/autel-maxicharger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14501,6 +14513,15 @@ target "feast-registry-mock" {
   context    = "../docker/feast-registry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feast-registry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feedbin-mock" {
+  name       = "feedbin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feedbin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feedbin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -36085,6 +36106,15 @@ target "telepark-wiki-mock" {
   context    = "../docker/telepark-wiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telepark-wiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telerik-ajax-mock" {
+  name       = "telerik-ajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telerik-ajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telerik-ajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
