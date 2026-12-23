@@ -221,6 +221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## adminer-dsn-mock
+- adminer/CVE-2026-56705
+
 ## adminsystems-cms-mock
 - adminsystems-cms/CVE-2015-1603
 
@@ -5013,6 +5016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
+## getsimple-53952-mock
+- getsimple/CVE-2026-53952
+
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
 
@@ -6937,6 +6943,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/http-version
 
 ## http-version-page-mock
+- adminer/CVE-2026-56705
 - aja-helo-plus/CVE-2026-47097
 - anticsrf/CVE-2026-131914
 - apache-jspwiki/CVE-2018-20242
@@ -9357,6 +9364,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - traefik/CVE-2026-137478
 - traefik/CVE-2026-40912
 - traefik/CVE-2026-54762
+- typo3-html5videoplayer-powermail/CVE-2026-77138
 - typo3/CVE-2019-11832
 - typo3/CVE-2019-12747
 - typo3/CVE-2019-12748
@@ -9510,6 +9518,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmin/CVE-2026-156569
 - webmin/CVE-2026-22678
 - webmin/CVE-2026-56022
+- weidmueller-ie-sr-2tx/CVE-2026-63586
 - widzialnicms/CVE-2026-110468
 - widzialnicms/CVE-2026-110469
 - winstone/CVE-2026-56122
@@ -10220,6 +10229,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-simple-membership/CVE-2016-10884
 - wordpress-simple-membership/CVE-2019-14328
 - wordpress-single-sign-on-for-tng/CVE-2026-15964
+- wordpress-siteleads/CVE-2026-78268
 - wordpress-siteorigin-panels/CVE-2020-13642
 - wordpress-siteorigin-panels/CVE-2020-13643
 - wordpress-slide-anything/CVE-2022-1303
@@ -18103,6 +18113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## rtmedia-16482-mock
+- wordpress-rtmedia/CVE-2026-16482
+
 ## rtsp-detect-mock
 - general/rtsp-detect
 
@@ -18787,6 +18800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siteframe-search-xss-mock
 - siteframe/siteframe-search-xss
+
+## siteleads-mock
+- wordpress-siteleads/CVE-2026-78268
 
 ## sitemagic-smtpl-traversal-mock
 - sitemagic-cms/sitemagic-smtpl-traversal
@@ -19645,6 +19661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teamspeak3-udp-detect-mock
 - teamspeak/teamspeak3-udp-detect
 
+## tec-78006-mock
+- wordpress-the-events-calendar/CVE-2026-78006
+
 ## techboard-syac-mock
 - techboard-syac/backdoor-7339
 
@@ -20208,6 +20227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-fileadmin-download-mock
 - typo3/typo3-fileadmin-download-localconf-disclosure
+
+## typo3-html5vp-mock
+- typo3-html5videoplayer-powermail/CVE-2026-77138
 
 ## typo3-mock
 - typo3/CVE-2005-4875
@@ -21031,6 +21053,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wegia-login-mock
 - wegia/CVE-2026-28411
 
+## weidmueller-router-mock
+- weidmueller-ie-sr-2tx/CVE-2026-63586
+
 ## wekan-mock
 - wekan/CVE-2026-30845
 - wekan/CVE-2026-30846
@@ -21367,6 +21392,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-outranking/CVE-2026-73385
 - wordpress-pay-with-contact-form-7/CVE-2026-73384
 - wordpress-track-geolocation-contact-form-7/CVE-2026-73386
+
+## wordpress-2026-lot447-mock
+- wordpress-mail-mint/CVE-2026-84753
+- wordpress-quick-event-manager/CVE-2026-84847
+- wordpress-really-simple-ssl/CVE-2026-84777
+- wordpress-wp-jobsearch/CVE-2026-84834
 
 ## wordpress-2026-proof-mock
 - wordpress-relevanssi-light/CVE-2026-59533
@@ -22732,6 +22763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wpstorecart-84099-mock
+- wordpress-wpstorecart/CVE-2026-84099
 
 ## wpticket-15011-mock
 - wordpress-wp-ticket/CVE-2026-15011
