@@ -2,7 +2,7 @@
 """style.css of a WordPress theme (CVE-2026-40733, -40738, -40752, -40756, -40757, -62076, -62077,
 -62086, -62087, -62090).
 
-THEME: theme slug. MODE: vuln (last affected version), patched (first fixed one).
+THEME: theme slug. MODE: vuln (last affected version), patched (first version outside the CVE range).
 PREFIX: subdirectory WordPress is installed in. OTHER: another theme under the same path.
 """
 import os
