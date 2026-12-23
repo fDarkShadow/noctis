@@ -70,6 +70,7 @@ group "default" {
     "adobe-aem-mock",
     "adobe-coldfusion-detect-mock",
     "adpeeps-mock",
+    "advanced-form-integration-mock",
     "advanced-guestbook-mock",
     "advanced-image-hosting-report-img-id-xss-mock",
     "advantech-5152-mock",
@@ -970,6 +971,7 @@ group "default" {
     "drobo-mysql-mock",
     "drobo-nasd-mock",
     "drobopix-detect-mock",
+    "dromara-skyeye-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
@@ -2911,6 +2913,7 @@ group "default" {
     "phpmyvisites-mock",
     "phpnagios-detect-mock",
     "phpnagios-mock",
+    "phpnuxbill-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
@@ -5174,6 +5177,15 @@ target "adpeeps-mock" {
   context    = "../docker/adpeeps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adpeeps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advanced-form-integration-mock" {
+  name       = "advanced-form-integration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advanced-form-integration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advanced-form-integration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13218,6 +13230,15 @@ target "drobopix-detect-mock" {
   context    = "../docker/drobopix-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drobopix-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dromara-skyeye-mock" {
+  name       = "dromara-skyeye-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dromara-skyeye-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dromara-skyeye-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30555,6 +30576,15 @@ target "phpnagios-mock" {
   context    = "../docker/phpnagios-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpnagios-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpnuxbill-mock" {
+  name       = "phpnuxbill-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnuxbill-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnuxbill-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -219,6 +219,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
 
+## advanced-form-integration-mock
+- advanced-form-integration/CVE-2026-104797
+
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
@@ -3457,6 +3460,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drobopix-detect-mock
 - drobo/drobopix-detect
+
+## dromara-skyeye-mock
+- dromara-skyeye/CVE-2026-107779
+- dromara-skyeye/CVE-2026-107780
 
 ## drupal-0899-mock
 - drupal/CVE-2011-0899
@@ -15789,6 +15796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
+
+## phpnuxbill-mock
+- phpnuxbill/CVE-2026-108107
 
 ## phportfolio-mock
 - phportfolio/CVE-2008-4348
