@@ -8619,6 +8619,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - serendipity/CVE-2017-5476
 - serendipity/CVE-2017-5609
 - serendipity/CVE-2019-11870
+- siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 - slah/CVE-2026-30994
@@ -9135,6 +9136,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-easy-wp-smtp/CVE-2022-45829
 - wordpress-easy-wp-smtp/CVE-2022-45833
 - wordpress-ecoblue-theme/CVE-2026-22338
+- wordpress-elasticpress/CVE-2026-116518
 - wordpress-elementor/CVE-2020-13864
 - wordpress-elementor/CVE-2020-13865
 - wordpress-elementor/CVE-2020-15020
@@ -9754,6 +9756,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-waiting/CVE-2023-28659
 - wordpress-wc-product-table-lite/CVE-2026-34902
 - wordpress-wc-product-table-lite/CVE-2026-96814
+- wordpress-wcfm-membership/CVE-2026-120526
 - wordpress-wcfm-rest-api/CVE-2026-39794
 - wordpress-web-stories/CVE-2023-1979
 - wordpress-webp-converter-for-media/CVE-2021-25074
@@ -15067,6 +15070,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openpro/CVE-2008-7087
 
 ## openremote-mock
+- openremote/CVE-2026-134287
 - openremote/CVE-2026-66013
 - openremote/CVE-2026-66013-active
 
@@ -17623,6 +17627,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sitex/CVE-2009-1846
 
 ## siyuan-mock
+- siyuan/CVE-2026-134245
+- siyuan/CVE-2026-134249
 - siyuan/CVE-2026-54066
 - siyuan/CVE-2026-69083
 

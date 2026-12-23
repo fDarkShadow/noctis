@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path == "/api/master/info":
             if VARIANT == "other":
                 return self._send(200, '{"version":"1.0.0","name":"other"}', "application/json")
-            version = "1.26.1" if VULN_MODE else "1.26.2"
+            version = os.environ.get("OPENREMOTE_VERSION") or ("1.26.1" if VULN_MODE else "1.26.2")
             return self._send(200, '{"version":"%s","authServerUrl":"/auth"}' % version, "application/json")
         self._send(404, "Not found")
 
