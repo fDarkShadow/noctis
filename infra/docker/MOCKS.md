@@ -1697,6 +1697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bold-reports-mock
 - bold-reports/CVE-2026-65687
 
+## boldgrid-backup-mock
+- wordpress-total-upkeep/CVE-2026-66708
+
 ## bolo-mock
 - bolo/CVE-2026-129493
 
@@ -6633,8 +6636,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - spip/CVE-2023-52322
 - spip/CVE-2024-23659
 - tinywebgallery/tinywebgallery-1-8-2-xss
+- wordpress-agora-theme/CVE-2026-65578
+- wordpress-agricola-theme/CVE-2026-65579
 - wordpress-ai-engine/CVE-2026-110732
 - wordpress-ajax-load-more-cache/CVE-2026-61991
+- wordpress-ann-theme/CVE-2026-65581
 - wordpress-automation-web-platform/CVE-2026-14281
 - wordpress-automation-web-platform/CVE-2026-77264
 - wordpress-bookingpress-pro/CVE-2026-68566
@@ -9702,6 +9708,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-forminator/CVE-2026-5192
 - wordpress-frontend-admin/CVE-2026-19952
 - wordpress-frontend-admin/CVE-2026-6226
+- wordpress-frontend-admin/CVE-2026-66662
 - wordpress-funnel-builder/CVE-2026-42381
 - wordpress-gamipress/CVE-2026-59538
 - wordpress-gdpr-cookie-compliance/CVE-2023-4013

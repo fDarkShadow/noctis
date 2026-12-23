@@ -426,6 +426,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "bold-reports-mock",
+    "boldgrid-backup-mock",
     "bolo-mock",
     "boltwire-2651-mock",
     "bonita-bpm-detect-mock",
@@ -8812,6 +8813,15 @@ target "bold-reports-mock" {
   context    = "../docker/bold-reports-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bold-reports-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boldgrid-backup-mock" {
+  name       = "boldgrid-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boldgrid-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boldgrid-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
