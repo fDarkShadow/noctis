@@ -8028,6 +8028,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hexpm/CVE-2026-129514
 - hortusfox/CVE-2026-134034
 - ibm-elm/CVE-2026-3660
+- idoit/CVE-2019-25581
 - iobroker-lovelace/CVE-2026-130841
 - jay-login-register/CVE-2025-15027
 - jetformbuilder/CVE-2026-28140
@@ -8905,6 +8906,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - owncloud/xss-crlf-webdav-4-0-8
 - owncloud/xss-traversal-files-view
 - owncloud/xss-versions-ocs-7-0-12
+- owndms/CVE-2019-25580
 - pangolin/CVE-2026-136132
 - pangolin/CVE-2026-149952
 - pangolin/CVE-2026-72001
@@ -20483,6 +20485,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sqlchat-mock
 - sqlchat/CVE-2026-86123
+
+## sqli-probe-2019-mock
+- bootstrapy/CVE-2019-25642
+- meeplace/CVE-2019-25638
+- zeeways-matrimony/CVE-2019-25635
 
 ## sqlitemanager-5105-mock
 - sqlitemanager/CVE-2012-5105
