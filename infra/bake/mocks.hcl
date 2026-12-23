@@ -3374,6 +3374,7 @@ group "default" {
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "reddoxx-web-detect-mock",
+    "redeight-cms-mock",
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
@@ -35066,6 +35067,15 @@ target "reddoxx-web-detect-mock" {
   context    = "../docker/reddoxx-web-detect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reddoxx-web-detect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redeight-cms-mock" {
+  name       = "redeight-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redeight-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redeight-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
