@@ -11,6 +11,18 @@ from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
+# Exact shape of each injected value: a broken quote or comment is not delayed.
+_SUB = r"\(SELECT 1 FROM \(SELECT SLEEP\((\d)\)\) AS x\d+\)"
+_POLY = r"\(select\(0\)from\(select\(sleep\((\d)\)\)\)v\)"
+_FEATURES = _POLY + r"/\*'\+" + _POLY + r"\+'\"\+" + _POLY + r"\+\"\*/"
+PAYLOADS = {
+    "cms": r"noctis\d+' AND " + _SUB + "#",
+    "agency": _FEATURES,
+    "car": _FEATURES,
+    "portal": r"en_Contact' AND " + _SUB + "-- -",
+}
+# Another script with the same injectable field but not the markers of the product.
+NEAR_MISS = '<form><select name="car_make"></select></form><a href="index.php?page=en_Home">Home</a>'
 MODE = os.environ.get("LOT679_MODE", "patched")
 PRODUCT = os.environ.get("LOT679_PRODUCT", "cms")
 # product: (home page, injectable POST field)
@@ -40,7 +52,7 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path != "/index.php":
             return self._send(404, "Not found")
         if MODE == "other":
-            return self._send(200, "<html><title>Another site</title></html>")
+            return self._send(200, "<html>%s</html>" % NEAR_MISS)
         self._send(200, "<html>%s</html>" % PRODUCTS[PRODUCT][0])
 
     def do_POST(self):
@@ -49,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path != "/index.php":
             return self._send(404, "Not found")
         value = form.get(PRODUCTS[PRODUCT][1], [""])[0]
-        sleep = re.search(r"sleep\((\d)\)", value, re.I)
+        sleep = re.fullmatch(PAYLOADS[PRODUCT], value)
         if MODE == "slow":
             time.sleep(4)
         elif MODE in ("vuln", "other") and sleep:
