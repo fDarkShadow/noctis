@@ -4646,6 +4646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hnap-detect-mock
 - hnap/hnap-detect
 
+## home-assistant-backup-mock
+- home-assistant/CVE-2026-64825
+
 ## home-assistant-detect-mock
 - home-assistant/home-assistant-detect
 
@@ -4914,6 +4917,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atlassian-fisheye-crucible/CVE-2026-21589
 - atlassian-fisheye-crucible/fisheye-before-2-3-7-xss
 - atlassian-fisheye-crucible/fisheye-multiple-vulnerabilities-2-4-4
+- bpost-shipping-platform/CVE-2026-8082
 - bugzilla/CVE-2009-1213
 - bugzilla/CVE-2009-3125
 - bugzilla/CVE-2009-3165
@@ -5023,6 +5027,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - confluence/CVE-2023-22526
 - confluence/CVE-2024-21677
 - confluence/CVE-2026-21577
+- confluence/CVE-2026-21579
 - cups/CVE-2008-5183
 - cups/CVE-2008-5184
 - cups/CVE-2009-0163
@@ -5623,6 +5628,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jira/CVE-2022-36801
 - jira/jira-4-1-multiple
 - jira/jira-6-0-5-directory-traversal
+- joomla-jdownloads/CVE-2026-61900
 - joomla/CVE-2010-3712
 - joomla/CVE-2015-8769
 - joomla/CVE-2016-9838
@@ -11168,6 +11174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kronos-telnet-mock
 - kronos/kronos-4500-telnet-default-credentials
+
+## ktransformers-sched-mock
+- ktransformers/CVE-2026-63767
 
 ## kuang2-mock
 - kuang2/kuang2-virus-backdoor

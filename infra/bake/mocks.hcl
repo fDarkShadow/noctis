@@ -1348,6 +1348,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "hnap-detect-mock",
+    "home-assistant-backup-mock",
     "home-assistant-detect-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
@@ -1828,6 +1829,7 @@ group "default" {
     "korgo-worm-mock",
     "koschtit-mock",
     "kronos-telnet-mock",
+    "ktransformers-sched-mock",
     "kuang2-mock",
     "kubernetes-mock",
     "kusabax-animation-id-xss-mock",
@@ -16384,6 +16386,15 @@ target "hnap-detect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "home-assistant-backup-mock" {
+  name       = "home-assistant-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "home-assistant-detect-mock" {
   name       = "home-assistant-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20664,6 +20675,15 @@ target "kronos-telnet-mock" {
   context    = "../docker/kronos-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kronos-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ktransformers-sched-mock" {
+  name       = "ktransformers-sched-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ktransformers-sched-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ktransformers-sched-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
