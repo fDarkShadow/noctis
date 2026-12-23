@@ -2432,6 +2432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-4187-mock
 - clipbucket/CVE-2014-4187
 
+## clipbucket-45060-mock
+- clipbucket/CVE-2026-45060
+
 ## clipbucket-96272-mock
 - clipbucket/CVE-2026-96272
 
@@ -15013,6 +15016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
 
+## newsletters-lite-3018-mock
+- wordpress-newsletters-lite/CVE-2026-3018
+
 ## newsportal-post-xss-mock
 - newsportal/newsportal-post-newsgroups-xss
 
@@ -19718,6 +19724,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## updraftplus-10795-mock
+- wordpress-updraftplus/CVE-2026-10795
 
 ## upnp-ssdp-detect-mock
 - upnp/upnp-ssdp-udp-detect
