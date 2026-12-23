@@ -9,6 +9,7 @@ group "default" {
     "3com-nbx-1977-mock",
     "3com-officeconnect-mock",
     "4images-mock",
+    "53aihub-mock",
     "68kb-show-mock",
     "9router-56681-mock",
     "9router-59800-mock",
@@ -5375,6 +5376,15 @@ target "4images-mock" {
   context    = "../docker/4images-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/4images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "53aihub-mock" {
+  name       = "53aihub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/53aihub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/53aihub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
