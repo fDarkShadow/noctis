@@ -29,8 +29,11 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         route = parse_qs(url.query).get("rest_route", [""])[0]
         if VARIANT == "catchall":
-            # Answers every request the same way: must stay clean.
-            self._send(200, {"namespace": NS, "routes": {"post_notifications": {}}})
+            # Serves the index, then an empty list for any route, known or not: must stay clean.
+            if route == "/" + NS:
+                self._send(200, {"namespace": NS, "routes": {"post_notifications": {}}})
+            else:
+                self._send(200, [])
         elif url.path != PREFIX + "/" or VARIANT == "other":
             self._no_route()
         elif route == "/" + NS:
