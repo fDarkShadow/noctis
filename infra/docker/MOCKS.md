@@ -9530,6 +9530,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-bold-page-builder/CVE-2019-15821
 - wordpress-bold-page-builder/CVE-2021-24579
 - wordpress-bold-page-builder/CVE-2022-2089
+- wordpress-booking-activities/CVE-2026-28176
 - wordpress-bookingpress-pro/CVE-2026-68566
 - wordpress-bookingpress-pro/CVE-2026-6960
 - wordpress-booktics/CVE-2026-57621
@@ -9759,6 +9760,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-header-footer-code-manager/CVE-2023-39989
 - wordpress-hrm/CVE-2019-9574
 - wordpress-html5-maps/CVE-2019-5983
+- wordpress-hydra-booking/CVE-2026-28188
 - wordpress-i-love-it-theme/index-path-disclosure
 - wordpress-iframe/CVE-2020-12696
 - wordpress-igniteup/CVE-2019-17235
@@ -9820,6 +9822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress-litespeed-cache/CVE-2024-50550
 - wordpress-loco-translate/CVE-2021-24721
 - wordpress-login-or-logout-menu-item/CVE-2019-15820
+- wordpress-login-with-google/CVE-2026-28185
 - wordpress-loginizer/CVE-2017-12650
 - wordpress-loginizer/CVE-2017-12651
 - wordpress-loginizer/CVE-2018-11366
