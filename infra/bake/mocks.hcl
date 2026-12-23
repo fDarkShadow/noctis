@@ -328,6 +328,7 @@ group "default" {
     "axis-devices-default-credentials-mock",
     "axis-devices-detection-mock",
     "axis2-mock",
+    "axis2-version-mock",
     "axis2-web-services-detect-mock",
     "axis2-xsd-traversal-mock",
     "axxon-one-mock",
@@ -1509,6 +1510,7 @@ group "default" {
     "hisilicon-asic-traversal-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
+    "hive-saml-mock",
     "hnap-detect-mock",
     "home-assistant-backup-mock",
     "home-assistant-detect-mock",
@@ -7844,6 +7846,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis2-version-mock" {
+  name       = "axis2-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18402,6 +18413,15 @@ target "hisilicon-telnet-mock" {
   context    = "../docker/hisilicon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hive-saml-mock" {
+  name       = "hive-saml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hive-saml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hive-saml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
