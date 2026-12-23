@@ -13122,6 +13122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lmdeploy-mock
 - lmdeploy/CVE-2026-119706
 
+## lmfdb-mock
+- lmfdb/CVE-2026-123198
+
 ## lmtp-detect-mock
 - general/lmtp-detect
 
@@ -16224,6 +16227,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
+
+## ofbiz-views-2026-mock
+- ofbiz/CVE-2026-73577
+- ofbiz/CVE-2026-73578
+- ofbiz/CVE-2026-81815
 
 ## officewatch-traversal-mock
 - officewatch/officewatch-directory-traversal

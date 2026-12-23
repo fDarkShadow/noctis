@@ -2275,6 +2275,7 @@ group "default" {
     "lm-starmail-mock",
     "lmcache-mock",
     "lmdeploy-mock",
+    "lmfdb-mock",
     "lmtp-detect-mock",
     "loadmaster-mock",
     "localweb2000-mock",
@@ -2891,6 +2892,7 @@ group "default" {
     "ofbiz-82904-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
+    "ofbiz-views-2026-mock",
     "officewatch-traversal-mock",
     "offiria-2689-mock",
     "offiria-detect-mock",
@@ -25623,6 +25625,15 @@ target "lmdeploy-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lmfdb-mock" {
+  name       = "lmfdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lmfdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lmfdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lmtp-detect-mock" {
   name       = "lmtp-detect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31121,6 +31132,15 @@ target "ofbiz-mock" {
   context    = "../docker/ofbiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ofbiz-views-2026-mock" {
+  name       = "ofbiz-views-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-views-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-views-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
