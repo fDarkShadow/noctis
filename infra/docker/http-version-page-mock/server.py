@@ -11,6 +11,7 @@ HVP_BODY    the reply body, verbatim
 HVP_CT      Content-Type (default application/json)
 HVP_STATUS  status code (default 200)
 HVP_SERVER  optional Server response header value (replaces the default one)
+HVP_SERVER_COOKIE "1" sends HVP_SERVER only to a request with a sid cookie, else a bare "MiniServ" (Webmin 2.100+)
 HVP_PATH2   optional second page (HVP_BODY2 / HVP_CT2, default text/plain), served under the same HVP_PREFIX
 HVP_CATCHALL "1" answers every path like HVP_PATH (a catch-all server)
 HVP_HEADERS optional extra response headers, "Name: value" lines separated by "|"
@@ -29,6 +30,7 @@ STATUS = int(os.environ.get("HVP_STATUS", "200"))
 SERVER = os.environ.get("HVP_SERVER", "")
 PATH2 = os.environ.get("HVP_PATH2", "")
 CATCHALL = os.environ.get("HVP_CATCHALL", "") == "1"
+SERVER_COOKIE = os.environ.get("HVP_SERVER_COOKIE", "") == "1"
 BODY2 = os.environ.get("HVP_BODY2", "")
 CT2 = os.environ.get("HVP_CT2", "text/plain")
 HEADERS = [h.split(":", 1) for h in os.environ.get("HVP_HEADERS", "").split("|") if ":" in h]
@@ -42,6 +44,9 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def version_string(self):
+        headers = getattr(self, "headers", None)
+        if SERVER_COOKIE and "sid=" not in ((headers and headers.get("Cookie")) or ""):
+            return "MiniServ"
         return SERVER or super().version_string()
 
     def _send(self, code, body, ct):
