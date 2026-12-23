@@ -2871,6 +2871,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## databasus-mock
 - databasus/CVE-2026-110770
 
+## databuff-mock
+- databuff/CVE-2026-111692
+- databuff/CVE-2026-111693
+
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
@@ -10506,6 +10510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibsng-show-multistr-xss-mock
 - ibsng/ibsng-show-multistr-xss
 
+## icecms-111686-mock
+- icecms/CVE-2026-111686
+
 ## icecms-mock
 - icecms/CVE-2026-111685
 
@@ -17400,6 +17407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simatic-scalance-http-detect-mock
 - siemens-scalance/simatic-scalance-http-detect
 
+## simple-admin-mock
+- simple-admin/CVE-2026-111690
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
@@ -19667,6 +19677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wepresent-wipg-mock
 - wepresent-wipg/wepresent-wipg-login-cgi-file-read
+
+## werss-mock
+- werss/CVE-2026-111687
 
 ## whaticket-mock
 - whaticket/CVE-2026-111708
