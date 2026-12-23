@@ -4996,6 +4996,7 @@ group "default" {
     "yishaadmin-mock",
     "your-online-shop-6618-mock",
     "youtrack-mock",
+    "yu-ai-code-mother-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
     "zabbix-guest-account-dashboard-mock",
@@ -49728,6 +49729,15 @@ target "youtrack-mock" {
   context    = "../docker/youtrack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/youtrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yu-ai-code-mother-mock" {
+  name       = "yu-ai-code-mother-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yu-ai-code-mother-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yu-ai-code-mother-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

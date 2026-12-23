@@ -18380,6 +18380,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - servicenow/CVE-2026-0542
 - servicenow/CVE-2026-18885
 - servicenow/CVE-2026-6875
+- servicenow/CVE-2026-74820
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
@@ -22951,6 +22952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## youtrack-mock
 - youtrack/CVE-2026-86478
+
+## yu-ai-code-mother-mock
+- yu-ai-code-mother/CVE-2026-75337
 
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
