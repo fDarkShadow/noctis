@@ -3,7 +3,8 @@
 
 LOT491_PRODUCT picks the plugin, LOT491_MODE (vuln|patched) its release,
 LOT491_VARIANT: "other" (another plugin's readme), "catchall" (answers every request with the
-same page), "subdir" (site under /wordpress).
+same page), "subdir" (site under /wordpress),
+"bundled" (folder "sermone"), "fourpart" (release 1.1.4.4).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -18,7 +19,7 @@ VARIANT = os.environ.get("LOT491_VARIANT", "")
 # slug -> (title line, affected version, unaffected version)
 READMES = {
     "snapshotify": ('=== Snapshotify - All-in-One Backup & Restore & Migrate ===', "1.3.6", "1.3.7"),
-    "sermone": ("=== Sermon'e - Sermons Online ===", "1.0.2", "1.0.3"),
+    "sermone-online-sermons-management": ("=== Sermon'e - Sermons Online ===", "1.0.2", "1.0.3"),
     "woo-bulk-editor": ('=== BEAR - Bulk Editor and Products Manager Professional for WooCommerce by Pluginus.Net ===', "1.2.1", "1.2.3"),
 }
 
@@ -46,8 +47,15 @@ class Handler(BaseHTTPRequestHandler):
         title, old, new = READMES[PRODUCT]
         if VARIANT == "other":
             title = "=== Some Other Plugin ==="
-        if path == f"/wp-content/plugins/{PRODUCT}/readme.txt":
+        name = "README.txt" if PRODUCT.startswith("sermone") else "readme.txt"
+        if VARIANT == "bundled":
+            name, slug = "readme.txt", "sermone"
+        else:
+            slug = PRODUCT
+        if path == f"/wp-content/plugins/{slug}/{name}":
             version = old if VULN else new
+            if VARIANT == "fourpart":
+                version = "1.1.4.4"
             return self._send(200, f"{title}\nContributors: noctis\nStable tag: {version}\n\n== Changelog ==\n")
         return self._send(404, "Not found", "text/html")
 
