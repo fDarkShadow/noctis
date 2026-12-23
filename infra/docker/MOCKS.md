@@ -31,6 +31,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## 9router-59800-mock
 - 9router/CVE-2026-59800
+- 9router/CVE-2026-59800-rce
 
 ## a-blog-mock
 - a-blog/CVE-2010-4917
