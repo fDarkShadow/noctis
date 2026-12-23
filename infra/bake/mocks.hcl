@@ -657,6 +657,7 @@ group "default" {
     "cobalt-web-admin-mock",
     "cockpit-cms-mock",
     "code100x-8890-mock",
+    "codeastro-attendance-mock",
     "codemeter-help-traversal-mock",
     "codesys-detect-mock",
     "codesys-mock",
@@ -2899,6 +2900,7 @@ group "default" {
     "passwiki-mock",
     "password-protect-mock",
     "path-disclosure-mock",
+    "pay-uz-mock",
     "payara-mock",
     "payload-105844-mock",
     "payload-25544-mock",
@@ -4597,6 +4599,7 @@ group "default" {
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
     "wp-responsive-images-mock",
+    "wp-riaxe-directorypress-2026-mock",
     "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
@@ -10692,6 +10695,15 @@ target "code100x-8890-mock" {
   context    = "../docker/code100x-8890-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/code100x-8890-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codeastro-attendance-mock" {
+  name       = "codeastro-attendance-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codeastro-attendance-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codeastro-attendance-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30722,6 +30734,15 @@ target "path-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pay-uz-mock" {
+  name       = "pay-uz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pay-uz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pay-uz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "payara-mock" {
   name       = "payara-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -45901,6 +45922,15 @@ target "wp-responsive-images-mock" {
   context    = "../docker/wp-responsive-images-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-responsive-images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-riaxe-directorypress-2026-mock" {
+  name       = "wp-riaxe-directorypress-2026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-riaxe-directorypress-2026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-riaxe-directorypress-2026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
