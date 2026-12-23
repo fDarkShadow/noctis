@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Database for Contact Form 7, WPforms, Elementor forms mock (CVE-2026-9843).
+"""Database for Contact Form 7, WPforms, Elementor forms mock (CVE-2026-9843, CVE-2026-115867). CFE_VERSION overrides the announced version.
 
 CFE_MODE: vuln (1.5.1), patched (1.5.2), other (another plugin's readme at the same path), subdir (vuln, WordPress in /wordpress),
 vuln_old (1.2.3, earlier readme title).
@@ -12,6 +12,7 @@ from mocklib import serve
 MODE = os.environ.get("CFE_MODE", "patched")
 PREFIX = "/wordpress" if MODE == "subdir" else ""
 VERSION = "1.5.1" if MODE in ("vuln", "subdir") else "1.2.3" if MODE == "vuln_old" else "1.5.2"
+VERSION = os.environ.get("CFE_VERSION") or VERSION
 
 
 class Handler(BaseHTTPRequestHandler):
