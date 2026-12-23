@@ -324,6 +324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aistore-mock
 - aistore/CVE-2026-65103
 
+## ait-dsn-mock
+- ait-dsn/CVE-2026-60113
+
 ## aitemi-m300-mock
 - aitemi-m300/CVE-2026-58457
 
@@ -2734,6 +2737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coreshop-mock
 - coreshop/CVE-2026-119655
 - coreshop/CVE-2026-119656
+
+## cost-calculator-builder-pro-mock
+- wordpress-cost-calculator-builder-pro/CVE-2026-14900
 
 ## cotonti-mock
 - cotonti/CVE-2013-4789
@@ -13116,6 +13122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mesop-mock
 - mesop/CVE-2026-33057
 
+## meta-box-aio-mock
+- wordpress-meta-box-aio/CVE-2026-14488
+
 ## metabase-mock
 - metabase/CVE-2021-41277
 
@@ -13582,6 +13591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mvnforum-1183-mock
 - mvnforum/CVE-2005-1183
+
+## mwdb-core-mock
+- mwdb-core/CVE-2026-66723
 
 ## my-dealer-cms-mock
 - my-dealer-cms/login-sqli
@@ -18872,6 +18884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## strapi-2026-mock
 - strapi/CVE-2026-27886
+
+## streamit-theme-mock
+- wordpress-streamit/CVE-2026-13423
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868
