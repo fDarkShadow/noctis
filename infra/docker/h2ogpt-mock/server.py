@@ -25,7 +25,17 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _catchall(self):
+        # Honeypot: the same passwd file for any request.
+        if MODE == "catchall":
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            self._send(200, "root:x:0:0:root:/root:/bin/bash\n", "text/plain")
+            return True
+        return False
+
     def do_GET(self):
+        if self._catchall():
+            return
         parts = self.path.split("/")
         if MODE == "other" or len(parts) != 5 or parts[1:3] != ["v1", "files"] or parts[4] != "content":
             return self._send(404, '{"detail":"Not Found"}')
