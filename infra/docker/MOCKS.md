@@ -13742,6 +13742,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - career-section/CVE-2025-14868
 - synway-smg/CVE-2025-71284
 
+## lot624-2026-mock
+- branda/CVE-2025-14998
+- fts-monitoring/CVE-2025-71458
+- signalk/CVE-2025-66398
+- signalk/CVE-2025-68620
+- wordpress-zombify/CVE-2025-8387
+
 ## lot654-multi-mock
 - joomla-balbooa-forms/CVE-2021-47930
 - opencart-tmd-vendor-system/CVE-2021-47928
